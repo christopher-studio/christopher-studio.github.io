@@ -1,0 +1,8 @@
+/* PHOTOS elements addon — minimal additive styles for .pe-sec sections inside
+   the lightbox figure. Does not override host CSS. */
+.pe-addon{margin-top:10px;text-align:left}
+.pe-sec{border-top:1px solid rgba(127,127,127,.4);padding:8px 0 2px}
+.pe-sec h4{font-size:.92rem;margin:0 0 4px}
+.pe-sec p{margin:0;line-height:1.6}
+.pe-sec ul{margin:0;padding-left:1.1em;line-height:1.6}
+.pe-thumb{font:inherit;color:inherit;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer}

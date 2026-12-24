@@ -1,0 +1,3649 @@
+{
+ "records": [
+  {
+   "file": "assets/105_skyline-towers-or-sticker-wall_IMG_5395.jpg",
+   "tag": "skyline-towers-or-sticker-wall",
+   "chapter": "city",
+   "stem": "IMG_5395",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:04:28 12:10:29",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 47.62176,
+    "lon": -122.34807
+   },
+   "sourceFiles": [
+    "fetched/IMG_5395.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/109_horse-at-fence_IMG_6307.jpg",
+   "tag": "horse-at-fence",
+   "chapter": "animals",
+   "stem": "IMG_6307",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.017241379310344827,
+    "iso": 250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:06:29 10:54:54",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 49.30076,
+    "lon": -123.1309
+   },
+   "sourceFiles": [
+    "fetched/IMG_6307.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg",
+   "tag": "autumn-maple-road",
+   "chapter": "fullsize",
+   "stem": "2A1AAB73-231C-4D36-A139-74F630F410CE",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0028653295128939827,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:12:13 12:10:13",
+    "software": "Instagram"
+   },
+   "gps": {
+    "lat": 31.85234,
+    "lon": 130.87697
+   },
+   "sourceFiles": [
+    "fetched/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg",
+   "tag": "vintage-gitanes-poster",
+   "chapter": "indoors",
+   "stem": "BB44A64D-85CF-4FFB-B090-FC2032DD2AA6",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:06:14 17:08:35",
+    "software": "Instagram"
+   },
+   "gps": {
+    "lat": 49.28141,
+    "lon": -123.11964
+   },
+   "sourceFiles": [
+    "fetched/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0023.jpg",
+   "tag": "sticker-covered-wall",
+   "chapter": "street",
+   "stem": "IMG_0023",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 28.0,
+    "dateTimeOriginal": "2024:12:05 12:06:43",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 47.6181,
+    "lon": -122.34734
+   },
+   "sourceFiles": [
+    "fetched/IMG_0023.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0027.jpg",
+   "tag": "neon-sign-sticker-wall",
+   "chapter": "street",
+   "stem": "IMG_0027",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1250,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2024:12:05 12:11:12",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 47.61824,
+    "lon": -122.34747
+   },
+   "sourceFiles": [
+    "fetched/IMG_0027.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0100.jpg",
+   "tag": "grand-library-hall",
+   "chapter": "fullsize",
+   "stem": "IMG_0100",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:12:05 16:28:48",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 47.6559,
+    "lon": -122.30854
+   },
+   "sourceFiles": [
+    "fetched/IMG_0100.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0101.jpg",
+   "tag": "pigeon-by-the-pond",
+   "chapter": "animals",
+   "stem": "IMG_0101",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 6mm f/2.4",
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.00819672131147541,
+    "iso": 40,
+    "focalLengthMm": 6.0,
+    "focalLength35mm": 52.0,
+    "dateTimeOriginal": "2019:08:27 16:40:32",
+    "software": "12.4"
+   },
+   "gps": {
+    "lat": 35.60261,
+    "lon": 139.69141
+   },
+   "sourceFiles": [
+    "fetched/IMG_0101.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0554.jpg",
+   "tag": "two-orange-jellyfish",
+   "chapter": "animals",
+   "stem": "IMG_0554",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:01:18 14:08:06",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 49.30043,
+    "lon": -123.13116
+   },
+   "sourceFiles": [
+    "fetched/IMG_0554.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0559.jpg",
+   "tag": "country-road-to-sea",
+   "chapter": "green",
+   "stem": "IMG_0559",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0003850596842510589,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 54.0,
+    "dateTimeOriginal": "2022:08:15 17:38:51",
+    "software": "15.6"
+   },
+   "gps": {
+    "lat": 24.37009,
+    "lon": 124.21781
+   },
+   "sourceFiles": [
+    "fetched/IMG_0559.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0564.jpg",
+   "tag": "sea-lions-on-platform",
+   "chapter": "animals",
+   "stem": "IMG_0564",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 64,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:01:18 14:35:06",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 49.30101,
+    "lon": -123.13139
+   },
+   "sourceFiles": [
+    "fetched/IMG_0564.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0627.jpg",
+   "tag": "axolotl-in-the-dark",
+   "chapter": "animals",
+   "stem": "IMG_0627",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.02857142857142857,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:01:18 15:09:27",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 49.30043,
+    "lon": -123.13126
+   },
+   "sourceFiles": [
+    "fetched/IMG_0627.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0636.jpg",
+   "tag": "sea-lions-on-dock",
+   "chapter": "animals",
+   "stem": "IMG_0636",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.004484304932735426,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:01:18 15:33:15",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 49.30097,
+    "lon": -123.13139
+   },
+   "sourceFiles": [
+    "fetched/IMG_0636.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0661.jpg",
+   "tag": "paper-sunflowers-window",
+   "chapter": "indoors",
+   "stem": "IMG_0661",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 6.6mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.00909090909090909,
+    "iso": 20,
+    "focalLengthMm": 6.6,
+    "focalLength35mm": 57.0,
+    "dateTimeOriginal": "2017:07:25 17:24:21",
+    "software": "10.3.2"
+   },
+   "gps": {
+    "lat": 35.72948,
+    "lon": 139.75674
+   },
+   "sourceFiles": [
+    "fetched/IMG_0661.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0787.jpg",
+   "tag": "school-crossing-sign-night",
+   "chapter": "night",
+   "stem": "IMG_0787",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.030303030303030304,
+    "iso": 400,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:09:11 00:21:11",
+    "software": "15.6.1"
+   },
+   "gps": {
+    "lat": 35.69442,
+    "lon": 139.68825
+   },
+   "sourceFiles": [
+    "fetched/IMG_0787.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0796.jpg",
+   "tag": "wrapped-goods-street-stall",
+   "chapter": "street",
+   "stem": "IMG_0796",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0006949270326615705,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:09:16 11:27:46",
+    "software": "15.6.1"
+   },
+   "gps": {
+    "lat": 35.69955,
+    "lon": 139.75649
+   },
+   "sourceFiles": [
+    "fetched/IMG_0796.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_0945.jpg",
+   "tag": "sunset-clouds-over-street",
+   "chapter": "sunset",
+   "stem": "IMG_0945",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.000859106529209622,
+    "iso": 50,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:10:11 17:12:46",
+    "software": "16.0.2"
+   },
+   "gps": {
+    "lat": 35.67887,
+    "lon": 139.76118
+   },
+   "sourceFiles": [
+    "fetched/IMG_0945.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1123.jpg",
+   "tag": "empty-station-corridor",
+   "chapter": "still",
+   "stem": "IMG_1123",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 160,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:11:13 05:17:34",
+    "software": "16.0.2"
+   },
+   "gps": {
+    "lat": 35.69367,
+    "lon": 139.70007
+   },
+   "sourceFiles": [
+    "fetched/IMG_1123.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1633.jpg",
+   "tag": "cat-silhouette-wall-light",
+   "chapter": "fullsize",
+   "stem": "IMG_1633",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0006891798759476223,
+    "iso": 32,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 167.0,
+    "dateTimeOriginal": "2025:04:30 23:30:18",
+    "software": "18.4.1"
+   },
+   "gps": {
+    "lat": 49.27551,
+    "lon": -123.10909
+   },
+   "sourceFiles": [
+    "fetched/IMG_1633.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1660.jpg",
+   "tag": "words-on-a-rock",
+   "chapter": "still",
+   "stem": "IMG_1660",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:05:01 17:30:25",
+    "software": "18.4.1"
+   },
+   "gps": {
+    "lat": 49.29834,
+    "lon": -123.14501
+   },
+   "sourceFiles": [
+    "fetched/IMG_1660.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1737.jpg",
+   "tag": "goslings-at-night",
+   "chapter": "fullsize",
+   "stem": "IMG_1737",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.06666666666666667,
+    "iso": 1250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:05:04 02:09:30",
+    "software": "18.4.1"
+   },
+   "gps": {
+    "lat": 49.27653,
+    "lon": -123.10648
+   },
+   "sourceFiles": [
+    "fetched/IMG_1737.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1741.jpg",
+   "tag": "rock-tunnel-road",
+   "chapter": "green",
+   "stem": "IMG_1741",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 100,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2023:03:06 08:29:32",
+    "software": "16.1.2"
+   },
+   "gps": {
+    "lat": 35.15395,
+    "lon": 139.82402
+   },
+   "sourceFiles": [
+    "fetched/IMG_1741.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_1764.jpg",
+   "tag": "stairs-through-trees",
+   "chapter": "still",
+   "stem": "IMG_1764",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.004424778761061947,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2023:03:06 09:01:47",
+    "software": "16.1.2"
+   },
+   "gps": {
+    "lat": 35.15828,
+    "lon": 139.83109
+   },
+   "sourceFiles": [
+    "fetched/IMG_1764.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2009.jpg",
+   "tag": "spilled-ice-cream-pavement",
+   "chapter": "still",
+   "stem": "IMG_2009",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.1111111111111111,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 79.0,
+    "dateTimeOriginal": "2025:05:22 03:02:24",
+    "software": "18.4.1"
+   },
+   "gps": {
+    "lat": 49.27943,
+    "lon": -123.10096
+   },
+   "sourceFiles": [
+    "fetched/IMG_2009.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2031.jpg",
+   "tag": "monster-graffiti-wall",
+   "chapter": "fullsize",
+   "stem": "IMG_2031",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.00033400133600534405,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:11:08 13:23:52",
+    "software": "13.2"
+   },
+   "gps": {
+    "lat": 21.29948,
+    "lon": -157.85906
+   },
+   "sourceFiles": [
+    "fetched/IMG_2031.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2117.jpg",
+   "tag": "white-mugs-grid",
+   "chapter": "indoors",
+   "stem": "IMG_2117",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.01,
+    "iso": 50,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:03:08 08:14:07",
+    "software": "12.1.4"
+   },
+   "gps": {
+    "lat": 35.65299,
+    "lon": 139.6904
+   },
+   "sourceFiles": [
+    "fetched/IMG_2117.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2232.jpg",
+   "tag": "green-mountain-valley",
+   "chapter": "green",
+   "stem": "IMG_2232",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.00022999080036798528,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2023:05:27 15:32:52",
+    "software": "16.4.1"
+   },
+   "gps": {
+    "lat": 35.23907,
+    "lon": 139.04422
+   },
+   "sourceFiles": [
+    "fetched/IMG_2232.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2285.jpg",
+   "tag": "cliff-canyon-vista",
+   "chapter": "fullsize",
+   "stem": "IMG_2285",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 3.99mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005319148936170213,
+    "iso": 20,
+    "focalLengthMm": 3.99,
+    "focalLength35mm": 28.0,
+    "dateTimeOriginal": "2017:10:17 14:01:58",
+    "software": "11.0.3"
+   },
+   "gps": {
+    "lat": -34.64791,
+    "lon": 150.48256
+   },
+   "sourceFiles": [
+    "fetched/IMG_2285.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2296.jpg",
+   "tag": "grey-rabbit-on-grass",
+   "chapter": "green",
+   "stem": "IMG_2296",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.008064516129032258,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:06:14 19:13:47",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 49.19483,
+    "lon": -123.12782
+   },
+   "sourceFiles": [
+    "fetched/IMG_2296.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2337.jpg",
+   "tag": "crashing-wave-foam",
+   "chapter": "sea",
+   "stem": "IMG_2337",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 6mm f/2.4",
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.0016260162601626016,
+    "iso": 16,
+    "focalLengthMm": 6.0,
+    "focalLength35mm": 52.0,
+    "dateTimeOriginal": "2019:11:09 16:24:42",
+    "software": "13.2"
+   },
+   "gps": {
+    "lat": 21.31209,
+    "lon": -157.66054
+   },
+   "sourceFiles": [
+    "fetched/IMG_2337.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2634.jpg",
+   "tag": "two-raccoons-huddled",
+   "chapter": "animals",
+   "stem": "IMG_2634",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.05,
+    "iso": 4000,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:07:16 01:43:58",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 49.27078,
+    "lon": -123.10109
+   },
+   "sourceFiles": [
+    "fetched/IMG_2634.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2681.jpg",
+   "tag": "railway-through-dark-forest",
+   "chapter": "green",
+   "stem": "IMG_2681",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.5,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:07:17 22:00:36",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 49.14365,
+    "lon": -122.92498
+   },
+   "sourceFiles": [
+    "fetched/IMG_2681.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2682.jpg",
+   "tag": "trail-signs-at-night",
+   "chapter": "night",
+   "stem": "IMG_2682",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.25,
+    "iso": 50,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:07:17 22:09:35",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 49.15004,
+    "lon": -122.93395
+   },
+   "sourceFiles": [
+    "fetched/IMG_2682.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2814.jpg",
+   "tag": "tower-above-busy-street",
+   "chapter": "city",
+   "stem": "IMG_2814",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.005649717514124294,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 53.0,
+    "dateTimeOriginal": "2023:08:24 14:08:34",
+    "software": "16.6"
+   },
+   "gps": {
+    "lat": 34.65062,
+    "lon": 135.50566
+   },
+   "sourceFiles": [
+    "fetched/IMG_2814.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2871.jpg",
+   "tag": "small-aquarium-tank",
+   "chapter": "fullsize",
+   "stem": "IMG_2871",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 200,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2023:09:08 16:17:00",
+    "software": "16.6"
+   },
+   "gps": {
+    "lat": 35.69012,
+    "lon": 139.70436
+   },
+   "sourceFiles": [
+    "fetched/IMG_2871.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_2962.jpg",
+   "tag": "piglet-close-up",
+   "chapter": "animals",
+   "stem": "IMG_2962",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.01,
+    "iso": 200,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 294.0,
+    "dateTimeOriginal": "2025:08:07 17:29:52",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 35.67093,
+    "lon": 139.70538
+   },
+   "sourceFiles": [
+    "fetched/IMG_2962.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3066.jpg",
+   "tag": "giant-christmas-tree",
+   "chapter": "city",
+   "stem": "IMG_3066",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 3.99mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005120327700972862,
+    "iso": 20,
+    "focalLengthMm": 3.99,
+    "focalLength35mm": 38.0,
+    "dateTimeOriginal": "2017:12:19 08:35:16",
+    "software": "11.1.2"
+   },
+   "gps": {
+    "lat": 35.62391,
+    "lon": 139.88733
+   },
+   "sourceFiles": [
+    "fetched/IMG_3066.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3073.jpg",
+   "tag": "star-dome-ceiling",
+   "chapter": "fullsize",
+   "stem": "IMG_3073",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4",
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.125,
+    "iso": 800,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2023:10:03 18:33:35",
+    "software": "16.6.1"
+   },
+   "gps": {
+    "lat": 35.62601,
+    "lon": 139.88518
+   },
+   "sourceFiles": [
+    "fetched/IMG_3073.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3137.jpg",
+   "tag": "seagull-in-the-plaza",
+   "chapter": "city",
+   "stem": "IMG_3137",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0009541984732824427,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:08:11 16:11:38",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 49.28717,
+    "lon": -123.14318
+   },
+   "sourceFiles": [
+    "fetched/IMG_3137.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3206.jpg",
+   "tag": "ornate-domed-ceiling",
+   "chapter": "fullsize",
+   "stem": "IMG_3206",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 320,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2025:08:12 14:05:20",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 48.41967,
+    "lon": -123.37025
+   },
+   "sourceFiles": [
+    "fetched/IMG_3206.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3225.jpg",
+   "tag": "clock-on-purple-wall",
+   "chapter": "indoors",
+   "stem": "IMG_3225",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00021701388888888888,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 71.0,
+    "dateTimeOriginal": "2025:08:12 16:37:18",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 48.42274,
+    "lon": -123.38203
+   },
+   "sourceFiles": [
+    "fetched/IMG_3225.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3267.jpg",
+   "tag": "peacock-on-grass",
+   "chapter": "animals",
+   "stem": "IMG_3267",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 100,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:08:12 18:08:47",
+    "software": "18.5"
+   },
+   "gps": {
+    "lat": 48.4123,
+    "lon": -123.36379
+   },
+   "sourceFiles": [
+    "fetched/IMG_3267.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3391.jpg",
+   "tag": "sunset-over-the-water",
+   "chapter": "sunset",
+   "stem": "IMG_3391",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 125,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 77.0,
+    "dateTimeOriginal": "2025:08:21 05:42:11",
+    "software": "18.6.1"
+   },
+   "gps": {
+    "lat": 49.26771,
+    "lon": -123.13244
+   },
+   "sourceFiles": [
+    "fetched/IMG_3391.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3409.jpg",
+   "tag": "japanese-castle-view",
+   "chapter": "city",
+   "stem": "IMG_3409",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0003240440699935191,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 41.0,
+    "dateTimeOriginal": "2023:12:01 09:57:33",
+    "software": "17.1.1"
+   },
+   "gps": {
+    "lat": 35.18514,
+    "lon": 136.90037
+   },
+   "sourceFiles": [
+    "fetched/IMG_3409.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3439.jpg",
+   "tag": "night-street-crossing-sign",
+   "chapter": "night",
+   "stem": "IMG_3439",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1000,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 25.0,
+    "dateTimeOriginal": "2023:12:01 16:58:05",
+    "software": "17.1.1"
+   },
+   "gps": {
+    "lat": 35.80878,
+    "lon": 137.24609
+   },
+   "sourceFiles": [
+    "fetched/IMG_3439.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3452.jpg",
+   "tag": "raccoon-on-the-grass",
+   "chapter": "animals",
+   "stem": "IMG_3452",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.25,
+    "iso": 1600,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:08:23 01:06:33",
+    "software": "18.6.1"
+   },
+   "gps": {
+    "lat": 49.27751,
+    "lon": -123.06814
+   },
+   "sourceFiles": [
+    "fetched/IMG_3452.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3476.jpg",
+   "tag": "zombie-graffiti-wall",
+   "chapter": "fullsize",
+   "stem": "IMG_3476",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:08:23 06:09:48",
+    "software": "18.6.1"
+   },
+   "gps": {
+    "lat": 49.27488,
+    "lon": -123.0805
+   },
+   "sourceFiles": [
+    "fetched/IMG_3476.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3679.jpg",
+   "tag": "monkey-on-the-sand",
+   "chapter": "animals",
+   "stem": "IMG_3679",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 7.5mm f/2.2",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0055248618784530384,
+    "iso": 20,
+    "focalLengthMm": 7.5,
+    "focalLength35mm": 122.0,
+    "dateTimeOriginal": "2023:12:31 13:32:24",
+    "software": "17.1.2"
+   },
+   "gps": {
+    "lat": 35.00921,
+    "lon": 135.67491
+   },
+   "sourceFiles": [
+    "fetched/IMG_3679.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3715__2A47BB9E.jpg",
+   "tag": "bamboo-forest-looking-up",
+   "chapter": "green",
+   "stem": "IMG_3715__2A47BB9E",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4",
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 160,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2023:12:31 16:24:34",
+    "software": "17.1.2"
+   },
+   "gps": {
+    "lat": 35.01739,
+    "lon": 135.67481
+   },
+   "sourceFiles": [
+    "fetched/IMG_3715__2A47BB9E.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3715__736C8F52.jpg",
+   "tag": "north-vancouver-bike-sign",
+   "chapter": "night",
+   "stem": "IMG_3715__736C8F52",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.045454545454545456,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:09:19 23:33:54",
+    "software": "26.0"
+   },
+   "gps": {
+    "lat": 49.28674,
+    "lon": -123.02972
+   },
+   "sourceFiles": [
+    "fetched/IMG_3715__736C8F52.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3716.jpg",
+   "tag": "poster-covered-pole-night",
+   "chapter": "night",
+   "stem": "IMG_3716",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:09:20 00:43:00",
+    "software": "26.0"
+   },
+   "gps": {
+    "lat": 49.29175,
+    "lon": -123.13814
+   },
+   "sourceFiles": [
+    "fetched/IMG_3716.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3775.jpg",
+   "tag": "skunk-by-the-patio",
+   "chapter": "animals",
+   "stem": "IMG_3775",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.025,
+    "iso": 500,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2025:09:24 03:44:24",
+    "software": "26.0"
+   },
+   "gps": {
+    "lat": 49.28782,
+    "lon": -123.14096
+   },
+   "sourceFiles": [
+    "fetched/IMG_3775.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3815.jpg",
+   "tag": "coral-reef-aquarium",
+   "chapter": "sea",
+   "stem": "IMG_3815",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 80,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 25.0,
+    "dateTimeOriginal": "2024:01:08 16:09:24",
+    "software": "17.1.2"
+   },
+   "gps": {
+    "lat": 35.72885,
+    "lon": 139.72009
+   },
+   "sourceFiles": [
+    "fetched/IMG_3815.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3824.jpg",
+   "tag": "maple-leaf-in-hand",
+   "chapter": "still",
+   "stem": "IMG_3824",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.00021399529210357372,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:22 11:10:04",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 44.56811,
+    "lon": -80.91716
+   },
+   "sourceFiles": [
+    "fetched/IMG_3824.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3876.jpg",
+   "tag": "turquoise-shallow-sea",
+   "chapter": "sea",
+   "stem": "IMG_3876",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0003040437823046519,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:23 14:40:29",
+    "software": "Snapseed 2.19.251832120"
+   },
+   "gps": {
+    "lat": 44.57958,
+    "lon": -80.94528
+   },
+   "sourceFiles": [
+    "fetched/IMG_3876.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3897.jpg",
+   "tag": "pile-of-pumpkins",
+   "chapter": "indoors",
+   "stem": "IMG_3897",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:10:04 07:31:58",
+    "software": "26.0.1"
+   },
+   "gps": {
+    "lat": 49.28584,
+    "lon": -123.1245
+   },
+   "sourceFiles": [
+    "fetched/IMG_3897.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3904.jpg",
+   "tag": "spiral-cloud-over-river",
+   "chapter": "sunset",
+   "stem": "IMG_3904",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.000254000508001016,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:23 16:49:13",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 44.56094,
+    "lon": -80.94031
+   },
+   "sourceFiles": [
+    "fetched/IMG_3904.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3912.jpg",
+   "tag": "empty-country-road",
+   "chapter": "still",
+   "stem": "IMG_3912",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0003929273084479371,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:23 19:09:28",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 44.47542,
+    "lon": -81.04156
+   },
+   "sourceFiles": [
+    "fetched/IMG_3912.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_3987.jpg",
+   "tag": "sunset-harbour-promenade",
+   "chapter": "sunset",
+   "stem": "IMG_3987",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 200,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2025:10:06 06:44:40",
+    "software": "26.0.1"
+   },
+   "gps": {
+    "lat": 49.29131,
+    "lon": -123.12312
+   },
+   "sourceFiles": [
+    "fetched/IMG_3987.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4013.jpg",
+   "tag": "burger-king-haunted-house",
+   "chapter": "city",
+   "stem": "IMG_4013",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005219206680584551,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:24 14:19:12",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 43.09162,
+    "lon": -79.07559
+   },
+   "sourceFiles": [
+    "fetched/IMG_4013.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4073.jpg",
+   "tag": "snoopy-graffiti-wall",
+   "chapter": "street",
+   "stem": "IMG_4073",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 200,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:10:16 23:48:54",
+    "software": "26.0.1"
+   },
+   "gps": {
+    "lat": 49.27722,
+    "lon": -123.12633
+   },
+   "sourceFiles": [
+    "fetched/IMG_4073.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4179.jpg",
+   "tag": "wading-in-the-lake",
+   "chapter": "sea",
+   "stem": "IMG_4179",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0004130524576621231,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:28 14:44:28",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 44.57946,
+    "lon": -80.94539
+   },
+   "sourceFiles": [
+    "fetched/IMG_4179.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4219.jpg",
+   "tag": "black-kitten-closeup",
+   "chapter": "animals",
+   "stem": "IMG_4219",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 64,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:07:28 18:14:10",
+    "software": "12.3.1"
+   },
+   "gps": {
+    "lat": 44.54731,
+    "lon": -80.92326
+   },
+   "sourceFiles": [
+    "fetched/IMG_4219.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4269.jpg",
+   "tag": "narrow-city-alley",
+   "chapter": "street",
+   "stem": "IMG_4269",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.86mm f/1.78",
+    "fNumber": 1.78,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 64,
+    "focalLengthMm": 6.86,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2024:02:15 16:37:15",
+    "software": "17.2.1"
+   },
+   "gps": {
+    "lat": 49.28202,
+    "lon": -123.10985
+   },
+   "sourceFiles": [
+    "fetched/IMG_4269.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4455.jpg",
+   "tag": "pink-flowers-projection",
+   "chapter": "green",
+   "stem": "IMG_4455",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 100,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2025:12:12 14:45:41",
+    "software": "26.1"
+   },
+   "gps": {
+    "lat": 36.12011,
+    "lon": -115.16195
+   },
+   "sourceFiles": [
+    "fetched/IMG_4455.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_4691.jpg",
+   "tag": "bridge-through-the-arch",
+   "chapter": "fullsize",
+   "stem": "IMG_4691",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00030703100492240524,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2025:12:15 10:56:44",
+    "software": "26.1"
+   },
+   "gps": {
+    "lat": 40.70376,
+    "lon": -73.99171
+   },
+   "sourceFiles": [
+    "fetched/IMG_4691.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5027.jpg",
+   "tag": "duck-diving-in-pond",
+   "chapter": "sea",
+   "stem": "IMG_5027",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.86mm f/1.78",
+    "fNumber": 1.78,
+    "exposureTimeSec": 0.0005040322580645161,
+    "iso": 64,
+    "focalLengthMm": 6.86,
+    "focalLength35mm": 100.0,
+    "dateTimeOriginal": "2024:04:03 16:24:28",
+    "software": "17.3.1"
+   },
+   "gps": {
+    "lat": 49.27934,
+    "lon": -123.10693
+   },
+   "sourceFiles": [
+    "fetched/IMG_5027.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5081.jpg",
+   "tag": "rooftop-pool-at-night",
+   "chapter": "night",
+   "stem": "IMG_5081",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.25,
+    "iso": 640,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2019:08:19 19:06:31",
+    "software": "12.4"
+   },
+   "gps": {
+    "lat": 35.30218,
+    "lon": 139.4803
+   },
+   "sourceFiles": [
+    "fetched/IMG_5081.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5269.jpg",
+   "tag": "sun-glare-over-harbour",
+   "chapter": "sunset",
+   "stem": "IMG_5269",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 7.299802905321556e-05,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:04:21 19:11:28",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 49.27469,
+    "lon": -123.10362
+   },
+   "sourceFiles": [
+    "fetched/IMG_5269.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5316.jpg",
+   "tag": "neon-sign-collection-room",
+   "chapter": "indoors",
+   "stem": "IMG_5316",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008333333333333333,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2026:02:16 12:08:01",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 47.60705,
+    "lon": -122.34126
+   },
+   "sourceFiles": [
+    "fetched/IMG_5316.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5348.jpg",
+   "tag": "gum-covered-wall",
+   "chapter": "street",
+   "stem": "IMG_5348",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:04:28 09:21:39",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 47.60824,
+    "lon": -122.3402
+   },
+   "sourceFiles": [
+    "fetched/IMG_5348.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5366.jpg",
+   "tag": "brick-building-outdoor-stairs",
+   "chapter": "city",
+   "stem": "IMG_5366",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00032299741602067185,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2026:02:17 11:42:49",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 47.60981,
+    "lon": -122.34144
+   },
+   "sourceFiles": [
+    "fetched/IMG_5366.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5384.jpg",
+   "tag": "seagull-with-a-snack",
+   "chapter": "city",
+   "stem": "IMG_5384",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0005219206680584551,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2026:02:17 12:24:37",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 47.60982,
+    "lon": -122.34365
+   },
+   "sourceFiles": [
+    "fetched/IMG_5384.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5389.jpg",
+   "tag": "padlocks-on-chainlink-fence",
+   "chapter": "street",
+   "stem": "IMG_5389",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00010599957600169599,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2026:02:17 12:36:20",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 47.6093,
+    "lon": -122.3428
+   },
+   "sourceFiles": [
+    "fetched/IMG_5389.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5395.jpg",
+   "tag": "wall-of-guitars",
+   "chapter": "indoors",
+   "stem": "IMG_5395",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:04:28 12:10:29",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 47.62176,
+    "lon": -122.34807
+   },
+   "sourceFiles": [
+    "fetched/IMG_5395.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5400.jpg",
+   "tag": "aerial-city-intersection",
+   "chapter": "city",
+   "stem": "IMG_5400",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00021701388888888888,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2026:02:17 12:46:06",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 47.60798,
+    "lon": -122.34237
+   },
+   "sourceFiles": [
+    "fetched/IMG_5400.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5422.jpg",
+   "tag": "skeleton-wall-art",
+   "chapter": "indoors",
+   "stem": "IMG_5422",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:04:28 12:26:22",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 47.62099,
+    "lon": -122.34849
+   },
+   "sourceFiles": [
+    "fetched/IMG_5422.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5486.jpg",
+   "tag": "graffiti-alley",
+   "chapter": "street",
+   "stem": "IMG_5486",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.008771929824561403,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2026:02:24 15:37:29",
+    "software": "26.2.1"
+   },
+   "gps": {
+    "lat": 49.28379,
+    "lon": -123.1105
+   },
+   "sourceFiles": [
+    "fetched/IMG_5486.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5534.jpg",
+   "tag": "sunlit-railway-tracks",
+   "chapter": "street",
+   "stem": "IMG_5534",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.000429000429000429,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:05:08 18:18:03",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 49.3273,
+    "lon": -123.15694
+   },
+   "sourceFiles": [
+    "fetched/IMG_5534.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5750.jpg",
+   "tag": "lake-through-the-trees",
+   "chapter": "sea",
+   "stem": "IMG_5750",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0009442870632672333,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:05:20 12:35:40",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 48.56662,
+    "lon": -123.46936
+   },
+   "sourceFiles": [
+    "fetched/IMG_5750.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5758.jpg",
+   "tag": "light-on-tree-trunk",
+   "chapter": "still",
+   "stem": "IMG_5758",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.004807692307692308,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2026:04:25 12:05:07",
+    "software": "26.4.1"
+   },
+   "gps": {
+    "lat": 49.28831,
+    "lon": -123.12793
+   },
+   "sourceFiles": [
+    "fetched/IMG_5758.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5780.jpg",
+   "tag": "domed-parliament-building",
+   "chapter": "city",
+   "stem": "IMG_5780",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0001410039481105471,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:05:20 15:47:19",
+    "software": "17.4.1"
+   },
+   "gps": {
+    "lat": 48.42051,
+    "lon": -123.36991
+   },
+   "sourceFiles": [
+    "fetched/IMG_5780.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_5795.jpg",
+   "tag": "overflowing-ashtray",
+   "chapter": "indoors",
+   "stem": "IMG_5795",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 121.0,
+    "dateTimeOriginal": "2026:05:01 04:55:11",
+    "software": "26.4.2"
+   },
+   "gps": {
+    "lat": 37.46837,
+    "lon": 126.43292
+   },
+   "sourceFiles": [
+    "fetched/IMG_5795.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6178.jpg",
+   "tag": "frost-crystal-on-black",
+   "chapter": "green",
+   "stem": "IMG_6178",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.030303030303030304,
+    "iso": 400,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2020:12:25 17:19:20",
+    "software": "14.2"
+   },
+   "gps": {
+    "lat": 37.03226,
+    "lon": 138.82034
+   },
+   "sourceFiles": [
+    "fetched/IMG_6178.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6307.jpg",
+   "tag": "red-coral-closeup",
+   "chapter": "still",
+   "stem": "IMG_6307",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.017241379310344827,
+    "iso": 250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:06:29 10:54:54",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 49.30076,
+    "lon": -123.1309
+   },
+   "sourceFiles": [
+    "fetched/IMG_6307.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6312.jpg",
+   "tag": "blue-jellyfish-swarm",
+   "chapter": "animals",
+   "stem": "IMG_6312",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 25.0,
+    "dateTimeOriginal": "2024:06:29 10:56:38",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 49.30076,
+    "lon": -123.13088
+   },
+   "sourceFiles": [
+    "fetched/IMG_6312.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6349.jpg",
+   "tag": "seal-resting-on-rock",
+   "chapter": "animals",
+   "stem": "IMG_6349",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0051813471502590676,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 172.0,
+    "dateTimeOriginal": "2024:06:29 12:11:57",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 49.30066,
+    "lon": -123.13164
+   },
+   "sourceFiles": [
+    "fetched/IMG_6349.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6365.jpg",
+   "tag": "gondola-on-canal",
+   "chapter": "fullsize",
+   "stem": "IMG_6365",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.000462962962962963,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2021:02:03 13:43:51",
+    "software": "14.3"
+   },
+   "gps": {
+    "lat": 35.62589,
+    "lon": 139.88772
+   },
+   "sourceFiles": [
+    "fetched/IMG_6365.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6760.jpg",
+   "tag": "arms-wide-on-dune",
+   "chapter": "sunset",
+   "stem": "IMG_6760",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 17",
+    "lensModel": "iPhone 17 back dual wide camera 5.96mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 4e-05,
+    "iso": 64,
+    "focalLengthMm": 5.960000038146973,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2026:07:25 16:43:17",
+    "software": "26.5.2"
+   },
+   "gps": {
+    "lat": 35.5455,
+    "lon": 134.23251
+   },
+   "sourceFiles": [
+    "fetched/IMG_6760.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6778.jpg",
+   "tag": "black-squirrel-on-grass",
+   "chapter": "animals",
+   "stem": "IMG_6778",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 200,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2024:07:10 19:46:04",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 49.29307,
+    "lon": -123.14504
+   },
+   "sourceFiles": [
+    "fetched/IMG_6778.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6863.jpg",
+   "tag": "glowing-clock-at-night",
+   "chapter": "night",
+   "stem": "IMG_6863",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.02,
+    "iso": 50,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2021:04:05 18:21:48",
+    "software": "14.4.2"
+   },
+   "gps": {
+    "lat": 35.62414,
+    "lon": 139.88799
+   },
+   "sourceFiles": [
+    "fetched/IMG_6863.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_6991.jpg",
+   "tag": "waterfall-in-green-gorge",
+   "chapter": "fullsize",
+   "stem": "IMG_6991",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0008382229673093043,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2026:08:21 12:37:26",
+    "software": "26.6"
+   },
+   "gps": {
+    "lat": -8.5753,
+    "lon": 115.29011
+   },
+   "sourceFiles": [
+    "fetched/IMG_6991.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7080.jpg",
+   "tag": "cannabis-plant-closeup",
+   "chapter": "green",
+   "stem": "IMG_7080",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.002702702702702703,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2026:08:27 15:42:21",
+    "software": "26.6"
+   },
+   "gps": {
+    "lat": 49.27656,
+    "lon": -123.11635
+   },
+   "sourceFiles": [
+    "fetched/IMG_7080.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7130.jpg",
+   "tag": "autumn-tree-and-tower",
+   "chapter": "city",
+   "stem": "IMG_7130",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0005800463841282563,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2026:09:16 14:28:52",
+    "software": "27.0"
+   },
+   "gps": {
+    "lat": 49.28208,
+    "lon": -123.1105
+   },
+   "sourceFiles": [
+    "fetched/IMG_7130.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7186.jpg",
+   "tag": "birds-on-power-lines",
+   "chapter": "still",
+   "stem": "IMG_7186",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0006199628022318661,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2026:09:23 14:11:32",
+    "software": "27.0"
+   },
+   "gps": {
+    "lat": 49.28871,
+    "lon": -123.12877
+   },
+   "sourceFiles": [
+    "fetched/IMG_7186.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7323.jpg",
+   "tag": "narrow-alley-with-cones",
+   "chapter": "street",
+   "stem": "IMG_7323",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8",
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.02,
+    "iso": 320,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2021:05:09 17:32:49",
+    "software": "14.4.2"
+   },
+   "gps": {
+    "lat": 35.69451,
+    "lon": 139.70146
+   },
+   "sourceFiles": [
+    "fetched/IMG_7323.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7446.jpg",
+   "tag": "downtown-from-above",
+   "chapter": "city",
+   "stem": "IMG_7446",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00211864406779661,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2026:10:27 11:54:47",
+    "software": "27.0.1"
+   },
+   "gps": {
+    "lat": 49.28406,
+    "lon": -123.11207
+   },
+   "sourceFiles": [
+    "fetched/IMG_7446.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7462.jpg",
+   "tag": "turquoise-lake-through-pines",
+   "chapter": "sea",
+   "stem": "IMG_7462",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:08:08 17:16:46",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 50.35231,
+    "lon": -122.48152
+   },
+   "sourceFiles": [
+    "fetched/IMG_7462.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_7986.jpg",
+   "tag": "glowing-star-lamp",
+   "chapter": "night",
+   "stem": "IMG_7986",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.002457002457002457,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2024:08:29 14:47:07",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 34.14069,
+    "lon": -118.35818
+   },
+   "sourceFiles": [
+    "fetched/IMG_7986.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_8083.jpg",
+   "tag": "coastal-village-sea-view",
+   "chapter": "sea",
+   "stem": "IMG_8083",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4",
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.0005420054200542005,
+    "iso": 25,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2021:07:16 13:38:38",
+    "software": "14.6"
+   },
+   "gps": {
+    "lat": 35.10703,
+    "lon": 139.82816
+   },
+   "sourceFiles": [
+    "fetched/IMG_8083.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_8510.jpg",
+   "tag": "ferris-wheel-at-dusk",
+   "chapter": "sunset",
+   "stem": "IMG_8510",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "dateTimeOriginal": "2024:08:31 19:34:07",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 34.00862,
+    "lon": -118.49818
+   },
+   "sourceFiles": [
+    "fetched/IMG_8510.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_8548.jpg",
+   "tag": "dog-in-car-window",
+   "chapter": "street",
+   "stem": "IMG_8548",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.001652892561983471,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2024:09:01 14:46:01",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 34.05167,
+    "lon": -118.24917
+   },
+   "sourceFiles": [
+    "fetched/IMG_8548.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_8670.jpg",
+   "tag": "giant-moon-over-street",
+   "chapter": "night",
+   "stem": "IMG_8670",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.018518518518518517,
+    "iso": 640,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2024:09:02 22:07:32",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 36.12549,
+    "lon": -115.16824
+   },
+   "sourceFiles": [
+    "fetched/IMG_8670.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_8753.jpg",
+   "tag": "rainbow-candy-wall",
+   "chapter": "fullsize",
+   "stem": "IMG_8753",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 250,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2024:09:03 13:24:44",
+    "software": "17.5.1"
+   },
+   "gps": {
+    "lat": 36.1034,
+    "lon": -115.17263
+   },
+   "sourceFiles": [
+    "fetched/IMG_8753.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9224.jpg",
+   "tag": "aurora-over-trees",
+   "chapter": "night",
+   "stem": "IMG_9224",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 2.0,
+    "iso": 2000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:10:10 22:28:09",
+    "software": "18.0.1"
+   },
+   "gps": {
+    "lat": 49.29423,
+    "lon": -123.13912
+   },
+   "sourceFiles": [
+    "fetched/IMG_9224.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9228.jpg",
+   "tag": "moonrise-through-trees",
+   "chapter": "sunset",
+   "stem": "IMG_9228",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8",
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.5,
+    "iso": 4000,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "dateTimeOriginal": "2024:10:10 22:44:17",
+    "software": "18.0.1"
+   },
+   "gps": {
+    "lat": 49.29389,
+    "lon": -123.14964
+   },
+   "sourceFiles": [
+    "fetched/IMG_9228.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9327.jpg",
+   "tag": "fiery-sunset-over-sea",
+   "chapter": "sunset",
+   "stem": "IMG_9327",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.00022999080036798528,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:03:08 17:15:31",
+    "software": "15.3.1"
+   },
+   "gps": {
+    "lat": 35.00563,
+    "lon": 139.85855
+   },
+   "sourceFiles": [
+    "fetched/IMG_9327.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9421.jpg",
+   "tag": "autumn-trees-street",
+   "chapter": "street",
+   "stem": "IMG_9421",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.007142857142857143,
+    "iso": 40,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "dateTimeOriginal": "2024:10:24 11:04:56",
+    "software": "18.0.1"
+   },
+   "gps": {
+    "lat": 49.27909,
+    "lon": -123.11059
+   },
+   "sourceFiles": [
+    "fetched/IMG_9421.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9457.jpg",
+   "tag": "customer-parking-mural",
+   "chapter": "street",
+   "stem": "IMG_9457",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.025,
+    "iso": 500,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:03:21 20:06:06",
+    "software": "15.3.1"
+   },
+   "gps": {
+    "lat": 26.31589,
+    "lon": 127.75437
+   },
+   "sourceFiles": [
+    "fetched/IMG_9457.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9507.jpg",
+   "tag": "garden-eels-aquarium",
+   "chapter": "animals",
+   "stem": "IMG_9507",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6",
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 125,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "dateTimeOriginal": "2022:03:22 10:23:05",
+    "software": "15.3.1"
+   },
+   "gps": {
+    "lat": 26.69431,
+    "lon": 127.87783
+   },
+   "sourceFiles": [
+    "fetched/IMG_9507.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9588.jpg",
+   "tag": "shoes-in-bare-tree",
+   "chapter": "street",
+   "stem": "IMG_9588",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0022935779816513763,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 77.0,
+    "dateTimeOriginal": "2024:11:08 13:20:48",
+    "software": "18.0.1"
+   },
+   "gps": {
+    "lat": 49.28196,
+    "lon": -123.11299
+   },
+   "sourceFiles": [
+    "fetched/IMG_9588.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9951.jpg",
+   "tag": "gum-covered-pole",
+   "chapter": "street",
+   "stem": "IMG_9951",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 160,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:12:04 13:15:44",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 47.60868,
+    "lon": -122.34036
+   },
+   "sourceFiles": [
+    "fetched/IMG_9951.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/IMG_9974.jpg",
+   "tag": "gum-wall-closeup",
+   "chapter": "street",
+   "stem": "IMG_9974",
+   "exif": {
+    "make": "Apple",
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78",
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008333333333333333,
+    "iso": 125,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "dateTimeOriginal": "2024:12:04 14:28:59",
+    "software": "18.1.1"
+   },
+   "gps": {
+    "lat": 47.60829,
+    "lon": -122.34039
+   },
+   "sourceFiles": [
+    "fetched/IMG_9974.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/photo-15827_singular_display_fullPicture.jpg",
+   "tag": "walking-down-city-sidewalk",
+   "chapter": "city",
+   "stem": "photo-15827_singular_display_fullPicture",
+   "exif": {
+    "make": "Meta AI",
+    "model": "Meta Smart Glasses",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0034,
+    "iso": 54,
+    "focalLengthMm": 2.24,
+    "focalLength35mm": 13.0,
+    "dateTimeOriginal": "2026:09:16 14:41:34"
+   },
+   "gps": {
+    "lat": 49.28106,
+    "lon": -123.10844
+   },
+   "sourceFiles": [
+    "fetched/photo-15827_singular_display_fullPicture.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  },
+  {
+   "file": "assets/photo-643_singular_display_fullPicture.jpg",
+   "tag": "heron-on-calm-lake",
+   "chapter": "still",
+   "stem": "photo-643_singular_display_fullPicture",
+   "exif": {
+    "make": "Meta AI",
+    "model": "Ray-Ban Meta Smart Glasses",
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0022,
+    "iso": 54,
+    "focalLengthMm": 2.24,
+    "focalLength35mm": 13.0,
+    "dateTimeOriginal": "2025:05:01 17:21:06"
+   },
+   "gps": {
+    "lat": 49.29641,
+    "lon": -123.1448
+   },
+   "sourceFiles": [
+    "fetched/photo-643_singular_display_fullPicture.jpg"
+   ],
+   "extractionMethod": "PIL.Image.getexif()+IFD.Exif/GPSInfo (uv python, Pillow); exiftool not installed on this machine"
+  }
+ ],
+ "excluded": [
+  {
+   "file": "assets/002_white-sand-dunes_IMG_2383.jpg",
+   "tag": "white-sand-dunes",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/004_messy-desk-room_IMG_4011.jpg",
+   "tag": "messy-desk-room",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/005_concert-stage-crowd_IMG_4619.jpg",
+   "tag": "concert-stage-crowd",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/006_colorful-lights-pattern_IMG_6403.jpg",
+   "tag": "colorful-lights-pattern",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/007_starbucks-iced-coffee_IMG_2030.jpg",
+   "tag": "starbucks-iced-coffee",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/009_tea-packets-wall_IMG_2119.jpg",
+   "tag": "tea-packets-wall",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/010_green-tea-fields_IMG_2813.jpg",
+   "tag": "green-tea-fields",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/011_four-leaf-clover-hand_IMG_3615.jpg",
+   "tag": "four-leaf-clover-hand",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/012_guitar-closeup_IMG_3675.jpg",
+   "tag": "guitar-closeup",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/013_aerial-city-view_IMG_3792.jpg",
+   "tag": "aerial-city-view",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/015_riverbank-trees_IMG_3903.jpg",
+   "tag": "riverbank-trees",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/017_niagara-falls-from-rocks_IMG_3940.jpg",
+   "tag": "niagara-falls-from-rocks",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/018_niagara-waterfall-rainbow_4A6B7A1C-E527-40FC-8548-285E195B9F50.jpg",
+   "tag": "niagara-waterfall-rainbow",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/020_campfire-sparks_IMG_4109.jpg",
+   "tag": "campfire-sparks",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/022_white-kitten_IMG_4218.jpg",
+   "tag": "white-kitten",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/023_pool-canada-flag_IMG_4400.jpg",
+   "tag": "pool-canada-flag",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/024_tree-canopy-sky_IMG_0086.jpg",
+   "tag": "tree-canopy-sky",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/025_book-and-apple_IMG_0142.jpg",
+   "tag": "book-and-apple",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/026_waterfall-rocks_IMG_1032.jpg",
+   "tag": "waterfall-rocks",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/027_duck-on-rock-pond_IMG_1035.jpg",
+   "tag": "duck-on-rock-pond",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/028_beach-foam-on-sand_IMG_2115.jpg",
+   "tag": "beach-foam-on-sand",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/029_wave-foam-closeup_IMG_2333.jpg",
+   "tag": "wave-foam-closeup",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/031_tropical-beach-palms_IMG_2455.jpg",
+   "tag": "tropical-beach-palms",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/032_sunset-pier-silhouette_IMG_6069.jpg",
+   "tag": "sunset-pier-silhouette",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/033_night-streetlamp-flare_IMG_2565.jpg",
+   "tag": "night-streetlamp-flare",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/034_open-sign-shopwindow_IMG_7512.jpg",
+   "tag": "open-sign-shopwindow",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/035_rocky-shore-people_IMG_7710.jpg",
+   "tag": "rocky-shore-people",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/036_rocky-coast-cloudy_IMG_7711.jpg",
+   "tag": "rocky-coast-cloudy",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/037_waterfront-boardwalk_IMG_8073.jpg",
+   "tag": "waterfront-boardwalk",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/038_beach-signpost-people_IMG_9385.jpg",
+   "tag": "beach-signpost-people",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/039_aquarium-crowd-silhouette_IMG_9516.jpg",
+   "tag": "aquarium-crowd-silhouette",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/040_city-buildings-mirror-sunset_IMG_0099.jpg",
+   "tag": "city-buildings-mirror-sunset",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/041_night-street-lowangle_IMG_0345.jpg",
+   "tag": "night-street-lowangle",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/042_jungle-path-person_IMG_0470.jpg",
+   "tag": "jungle-path-person",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/043_forest-person-backview_IMG_0472.jpg",
+   "tag": "forest-person-backview",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/044_gray-animal-closeup-uncertain_IMG_0497.jpg",
+   "tag": "gray-animal-closeup-uncertain",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/045_seascape-gradient-vertical_IMG_0549.jpg",
+   "tag": "seascape-gradient-vertical",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/046_wet-road-windshield_IMG_0557.jpg",
+   "tag": "wet-road-windshield",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/047_cumulonimbus-powerlines_IMG_0561.jpg",
+   "tag": "cumulonimbus-powerlines",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/048_night-road-streetlights_IMG_0746.jpg",
+   "tag": "night-road-streetlights",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/049_night-fountain-plaza_IMG_0992.jpg",
+   "tag": "night-fountain-plaza",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/050_mt-fuji-over-bay_IMG_1397.jpg",
+   "tag": "mt-fuji-over-bay",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/051_summit-signpost-nokogiriyama_IMG_1757.jpg",
+   "tag": "summit-signpost-nokogiriyama",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/052_dead-tree-forest_IMG_1765.jpg",
+   "tag": "dead-tree-forest",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/054_whisky-barrels_IMG_2424.jpg",
+   "tag": "whisky-barrels",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/055_blue-wall-lamp_IMG_2533.jpg",
+   "tag": "blue-wall-lamp",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/056_mt-fuji-lakeside_IMG_2747.jpg",
+   "tag": "mt-fuji-lakeside",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/058_tv-tower-reflecting-pool_IMG_3471.jpg",
+   "tag": "tv-tower-reflecting-pool",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/059_aquarium-coral-reef_IMG_3777.jpg",
+   "tag": "aquarium-coral-reef",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/060_rock-cave-shrine_IMG_3825.jpg",
+   "tag": "rock-cave-shrine",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/061_red-patterned-street-pillars_IMG_4307.jpg",
+   "tag": "red-patterned-street-pillars",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/062_orange-cloud-city-sunset_IMG_4481.jpg",
+   "tag": "orange-cloud-city-sunset",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/063_park-lawn-river-bridge_IMG_4678.jpg",
+   "tag": "park-lawn-river-bridge",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg",
+   "tag": "climbing-glass-wall",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/065_coins-texture_IMG_5072.jpg",
+   "tag": "coins-texture",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/066_sea-and-cable-mountains_IMG_5179.jpg",
+   "tag": "sea-and-cable-mountains",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/067_two-silhouettes-sunset-bay_IMG_5210.jpg",
+   "tag": "two-silhouettes-sunset-bay",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/068_sunset-afterglow-water_IMG_5223.jpg",
+   "tag": "sunset-afterglow-water",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/069_red-skeleton-halloween_IMG_5419.jpg",
+   "tag": "red-skeleton-halloween",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/070_cabin-window-garden-view_IMG_5713.jpg",
+   "tag": "cabin-window-garden-view",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/071_moss-wall-art_IMG_5731.jpg",
+   "tag": "moss-wall-art",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/072_rainbow-green-slope_IMG_5804.jpg",
+   "tag": "rainbow-green-slope",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/073_jellyfish_IMG_6288.jpg",
+   "tag": "jellyfish",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/074_pink-coral-closeup_IMG_6300.jpg",
+   "tag": "pink-coral-closeup",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/075_suspension-bridge-forest_IMG_6411.jpg",
+   "tag": "suspension-bridge-forest",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/076_turquoise-mountain-lake_IMG_7419.jpg",
+   "tag": "turquoise-mountain-lake",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/077_milky-way-night-sky_IMG_7712.jpg",
+   "tag": "milky-way-night-sky",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/078_hollywood-sign_IMG_8325.jpg",
+   "tag": "hollywood-sign",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/079_topiary-sculpture_IMG_8484.jpg",
+   "tag": "topiary-sculpture",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/080_red-cross-artwork-shop_IMG_8544.jpg",
+   "tag": "red-cross-artwork-shop",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/081_earth-dome-night_IMG_8674.jpg",
+   "tag": "earth-dome-night",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/082_caesars-palace-sign_IMG_8715.jpg",
+   "tag": "caesars-palace-sign",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/083_friends-tv-set-room_IMG_8769.jpg",
+   "tag": "friends-tv-set-room",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/084_fremont-street-las-vegas_IMG_8790.jpg",
+   "tag": "fremont-street-las-vegas",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/085_viva-las-vegas-graffiti_IMG_8810.jpg",
+   "tag": "viva-las-vegas-graffiti",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/086_winner-chicken-dinner-neon_IMG_8833.jpg",
+   "tag": "winner-chicken-dinner-neon",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/087_cat-on-bathroom-sink_IMG_9746.jpg",
+   "tag": "cat-on-bathroom-sink",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/088_graffiti-bar-interior_IMG_0030.jpg",
+   "tag": "graffiti-bar-interior",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/089_lake-reflection-dusk_IMG_0117.jpg",
+   "tag": "lake-reflection-dusk",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg",
+   "tag": "hornby-street-courthouse-vancouver",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/091_goose-night-silhouette_IMG_1304.jpg",
+   "tag": "goose-night-silhouette",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/092_concert-red-lights-crowd_IMG_1927.jpg",
+   "tag": "concert-red-lights-crowd",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/093_white-cat-on-lap_IMG_3012.jpg",
+   "tag": "white-cat-on-lap",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/094_bc-parliament-victoria_IMG_3201.jpg",
+   "tag": "bc-parliament-victoria",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/095_coneflowers-closeup_IMG_3301.jpg",
+   "tag": "coneflowers-closeup",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/096_burrard-bridge-walkway-dusk_IMG_3891.jpg",
+   "tag": "burrard-bridge-walkway-dusk",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/097_birds-flock-over-skyline_IMG_3960.jpg",
+   "tag": "birds-flock-over-skyline",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/099_bay-mountains-from-ferry_IMG_4230.jpg",
+   "tag": "bay-mountains-from-ferry",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/100_snow-covered-trees_IMG_4563.jpg",
+   "tag": "snow-covered-trees",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/101_oculus-interior-nyc_IMG_4568.jpg",
+   "tag": "oculus-interior-nyc",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/102_manhattan-bridge-dumbo_IMG_4661.jpg",
+   "tag": "manhattan-bridge-dumbo",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/103_brooklyn-bridge-skyline_IMG_4683.jpg",
+   "tag": "brooklyn-bridge-skyline",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/104_snowy-park-or-sticker-wall_IMG_5337.jpg",
+   "tag": "snowy-park-or-sticker-wall",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/106_brick-building-bare-tree_IMG_5485.jpg",
+   "tag": "brick-building-bare-tree",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/107_turtle-on-grass_IMG_6059.jpg",
+   "tag": "turtle-on-grass",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/108_deer-in-field_IMG_6235.jpg",
+   "tag": "deer-in-field",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/110_tokyo-street-wires_IMG_6457.jpg",
+   "tag": "tokyo-street-wires",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/112_hard-rock-surfboard-sign_IMG_6963.jpg",
+   "tag": "hard-rock-surfboard-sign",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/113_colorful-signs-on-ground_IMG_7018.jpg",
+   "tag": "colorful-signs-on-ground",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/115_aerial-downtown-view_IMG_7442.jpg",
+   "tag": "aerial-downtown-view",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/116_city-skyline-aerial-sunset_FullSizeRender.jpg",
+   "tag": "city-skyline-aerial-sunset",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/117_bw-aerial-road-parking_FullSizeRender.jpg",
+   "tag": "bw-aerial-road-parking",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/118_autumn-leaves-pink-tree-NEW_IMG_7497.jpg",
+   "tag": "autumn-leaves-pink-tree-NEW",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/IMG_8059.jpg",
+   "tag": "vintage-poster-wall",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/IMG_8057.jpg",
+   "tag": "sunset-park-skyline",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/IMG_8058.jpg",
+   "tag": "sticker-covered-sign",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart not present locally",
+   "foundFields": []
+  },
+  {
+   "file": "assets/IMG_1872.jpg",
+   "tag": "playground-at-night",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart also stripped",
+   "foundFields": []
+  },
+  {
+   "file": "assets/IMG_2039.jpg",
+   "tag": "giant-sunglasses-sign",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart also stripped",
+   "foundFields": []
+  },
+  {
+   "file": "assets/od_photo-5291_singular_display_fullPicture.jpg",
+   "tag": "snowy-street-cherry-blossoms",
+   "reason": "EXIF core fields (aperture/shutter/ISO/focal/model) fewer than 2 in both display file and fetched counterpart; fetched counterpart also stripped",
+   "foundFields": [
+    "make",
+    "model"
+   ]
+  }
+ ]
+}

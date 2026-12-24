@@ -1,0 +1,99 @@
+{
+ "groups": [
+  {
+   "group": "gps:47.622,-122.348",
+   "basis": "EXIF GPS within ~110m grid cell",
+   "files": [
+    "assets/105_skyline-towers-or-sticker-wall_IMG_5395.jpg",
+    "assets/IMG_5395.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2024:04:28 12:10:29",
+    "2024:04:28 12:10:29"
+   ],
+   "seasonOrTimeVariationConfirmed": false
+  },
+  {
+   "group": "gps:49.301,-123.131",
+   "basis": "EXIF GPS within ~110m grid cell",
+   "files": [
+    "assets/109_horse-at-fence_IMG_6307.jpg",
+    "assets/IMG_0564.jpg",
+    "assets/IMG_0636.jpg",
+    "assets/IMG_6307.jpg",
+    "assets/IMG_6312.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2024:06:29 10:54:54",
+    "2024:06:29 10:54:54",
+    "2024:06:29 10:56:38",
+    "2025:01:18 14:35:06",
+    "2025:01:18 15:33:15"
+   ],
+   "seasonOrTimeVariationConfirmed": true
+  },
+  {
+   "group": "gps:47.618,-122.347",
+   "basis": "EXIF GPS within ~110m grid cell",
+   "files": [
+    "assets/IMG_0023.jpg",
+    "assets/IMG_0027.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2024:12:05 12:06:43",
+    "2024:12:05 12:11:12"
+   ],
+   "seasonOrTimeVariationConfirmed": false
+  },
+  {
+   "group": "gps:49.3,-123.131",
+   "basis": "EXIF GPS within ~110m grid cell",
+   "files": [
+    "assets/IMG_0554.jpg",
+    "assets/IMG_0627.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2025:01:18 14:08:06",
+    "2025:01:18 15:09:27"
+   ],
+   "seasonOrTimeVariationConfirmed": true
+  },
+  {
+   "group": "gps:47.608,-122.34",
+   "basis": "EXIF GPS within ~110m grid cell",
+   "files": [
+    "assets/IMG_5348.jpg",
+    "assets/IMG_9974.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2024:04:28 09:21:39",
+    "2024:12:04 14:28:59"
+   ],
+   "seasonOrTimeVariationConfirmed": true
+  },
+  {
+   "group": "place-tag:niagara",
+   "basis": "shared explicit place token in existing manifest tag (no GPS inference)",
+   "files": [
+    "assets/017_niagara-falls-from-rocks_IMG_3940.jpg",
+    "assets/018_niagara-waterfall-rainbow_4A6B7A1C-E527-40FC-8548-285E195B9F50.jpg"
+   ],
+   "dateTimeOriginals": [],
+   "seasonOrTimeVariationConfirmed": false
+  },
+  {
+   "group": "place-tag:vancouver",
+   "basis": "shared explicit place token in existing manifest tag (no GPS inference)",
+   "files": [
+    "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg",
+    "assets/IMG_3715__736C8F52.jpg"
+   ],
+   "dateTimeOriginals": [
+    "2025:09:19 23:33:54"
+   ],
+   "seasonOrTimeVariationConfirmed": false
+  }
+ ],
+ "excludedNote": "Photos not in any group: no EXIF GPS cluster mate and no shared explicit place token in manifest tag — not grouped by guesswork.",
+ "ungroupedCount": 207
+}

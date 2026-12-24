@@ -1,0 +1,2078 @@
+{
+ "rules": {
+  "aperture": "f<=2.0 open_wide; 2.0<f<=5.6 moderate; f>5.6 deep_focus",
+  "shutter": ">=0.5s slow_tripod_class; 1/60s<=t<0.5s slow_handheld_limit; t<1/60s fast_freeze",
+  "iso": "<=200 low_clean; 201-1600 mid; >1600 high_lowlight",
+  "focal35eq": "<20 ultra_wide; 20-34 wide; 35-60 standard; >60 tele (uses FocalLengthIn35mmFilm, else FocalLength)"
+ },
+ "records": [
+  {
+   "file": "assets/105_skyline-towers-or-sticker-wall_IMG_5395.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/109_horse-at-fence_IMG_6307.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.017241379310344827,
+    "iso": 250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0028653295128939827,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0023.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 28.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0027.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1250,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_0100.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0101.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.00819672131147541,
+    "iso": 40,
+    "focalLengthMm": 6.0,
+    "focalLength35mm": 52.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 6mm f/2.4"
+   }
+  },
+  {
+   "file": "assets/IMG_0554.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0559.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0003850596842510589,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 54.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_0564.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 64,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_0627.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.02857142857142857,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0636.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.004484304932735426,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_0661.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.00909090909090909,
+    "iso": 20,
+    "focalLengthMm": 6.6,
+    "focalLength35mm": 57.0,
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 6.6mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_0787.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.030303030303030304,
+    "iso": 400,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_0796.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0006949270326615705,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_0945.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.000859106529209622,
+    "iso": 50,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_1123.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 160,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_1633.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0006891798759476223,
+    "iso": 32,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 167.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_1660.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_1737.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.06666666666666667,
+    "iso": 1250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_1741.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 100,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_1764.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.004424778761061947,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_2009.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.1111111111111111,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 79.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_2031.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.00033400133600534405,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_2117.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.01,
+    "iso": 50,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_2232.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.00022999080036798528,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_2285.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005319148936170213,
+    "iso": 20,
+    "focalLengthMm": 3.99,
+    "focalLength35mm": 28.0,
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 3.99mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_2296.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.008064516129032258,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_2337.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.0016260162601626016,
+    "iso": 16,
+    "focalLengthMm": 6.0,
+    "focalLength35mm": 52.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 6mm f/2.4"
+   }
+  },
+  {
+   "file": "assets/IMG_2634.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_high_lowlight",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.05,
+    "iso": 4000,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_2681.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_tripod_class",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.5,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_2682.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.25,
+    "iso": 50,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_2814.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.005649717514124294,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 53.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_2871.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 200,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_2962.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.01,
+    "iso": 200,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 294.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3066.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005120327700972862,
+    "iso": 20,
+    "focalLengthMm": 3.99,
+    "focalLength35mm": 38.0,
+    "model": "iPhone 7 Plus",
+    "lensModel": "iPhone 7 Plus back dual camera 3.99mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3073.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.125,
+    "iso": 800,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4"
+   }
+  },
+  {
+   "file": "assets/IMG_3137.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0009541984732824427,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3206.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 320,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2"
+   }
+  },
+  {
+   "file": "assets/IMG_3225.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00021701388888888888,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 71.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3267.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 100,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3391.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 125,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 77.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3409.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.0003240440699935191,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 41.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_3439.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1000,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 25.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_3452.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.25,
+    "iso": 1600,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3476.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3679.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0055248618784530384,
+    "iso": 20,
+    "focalLengthMm": 7.5,
+    "focalLength35mm": 122.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 7.5mm f/2.2"
+   }
+  },
+  {
+   "file": "assets/IMG_3715__2A47BB9E.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 160,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4"
+   }
+  },
+  {
+   "file": "assets/IMG_3715__736C8F52.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.045454545454545456,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3716.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3775.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.025,
+    "iso": 500,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3815.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.02,
+    "iso": 80,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 25.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_3824.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.00021399529210357372,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3876.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0003040437823046519,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3897.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 640,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_3904.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.000254000508001016,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3912.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0003929273084479371,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_3987.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 200,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_4013.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0005219206680584551,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_4073.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 200,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_4179.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.0004130524576621231,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_4219.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 64,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_4269.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.78,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 64,
+    "focalLengthMm": 6.86,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.86mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_4455.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 100,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2"
+   }
+  },
+  {
+   "file": "assets/IMG_4691.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00030703100492240524,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5027.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.78,
+    "exposureTimeSec": 0.0005040322580645161,
+    "iso": 64,
+    "focalLengthMm": 6.86,
+    "focalLength35mm": 100.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.86mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5081.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.25,
+    "iso": 640,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_5269.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 7.299802905321556e-05,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5316.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008333333333333333,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5348.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 1000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5366.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00032299741602067185,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5384.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0005219206680584551,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_5389.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00010599957600169599,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5395.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.025,
+    "iso": 800,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5400.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00021701388888888888,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5422.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.03333333333333333,
+    "iso": 1250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5486.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.008771929824561403,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_5534.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.000429000429000429,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5750.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0009442870632672333,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5758.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.004807692307692308,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_5780.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0001410039481105471,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_5795.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 121.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_6178.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.030303030303030304,
+    "iso": 400,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_6307.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.017241379310344827,
+    "iso": 250,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_6312.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 400,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 25.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_6349.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0051813471502590676,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 172.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_6365.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.000462962962962963,
+    "iso": 25,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_6760.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 4e-05,
+    "iso": 64,
+    "focalLengthMm": 5.960000038146973,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 17",
+    "lensModel": "iPhone 17 back dual wide camera 5.96mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_6778.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.010101010101010102,
+    "iso": 200,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_6863.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.02,
+    "iso": 50,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_6991.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0008382229673093043,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_7080.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.002702702702702703,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_7130.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0005800463841282563,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_7186.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.0006199628022318661,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_7323.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.8,
+    "exposureTimeSec": 0.02,
+    "iso": 320,
+    "focalLengthMm": 4.25,
+    "focalLength35mm": 26.0,
+    "model": "iPhone XS Max",
+    "lensModel": "iPhone XS Max back dual camera 4.25mm f/1.8"
+   }
+  },
+  {
+   "file": "assets/IMG_7446.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.00211864406779661,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_7462.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008264462809917356,
+    "iso": 80,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_7986.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.002457002457002457,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_8083.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.4,
+    "exposureTimeSec": 0.0005420054200542005,
+    "iso": 25,
+    "focalLengthMm": 1.54,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4"
+   }
+  },
+  {
+   "file": "assets/IMG_8510.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_standard"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 100,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 48.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_8548.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.001652892561983471,
+    "iso": 50,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_8670.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.018518518518518517,
+    "iso": 640,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_8753.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 250,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2"
+   }
+  },
+  {
+   "file": "assets/IMG_9224.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_tripod_class",
+    "iso_high_lowlight",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 2.0,
+    "iso": 2000,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_9228.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_slow_tripod_class",
+    "iso_high_lowlight",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 2.8,
+    "exposureTimeSec": 0.5,
+    "iso": 4000,
+    "focalLengthMm": 15.659999847383,
+    "focalLength35mm": 120.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8"
+   }
+  },
+  {
+   "file": "assets/IMG_9327.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.00022999080036798528,
+    "iso": 32,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_9421.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.007142857142857143,
+    "iso": 40,
+    "focalLengthMm": 2.220000028611935,
+    "focalLength35mm": 14.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2"
+   }
+  },
+  {
+   "file": "assets/IMG_9457.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_mid",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.025,
+    "iso": 500,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_9507.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.6,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 125,
+    "focalLengthMm": 5.1,
+    "focalLength35mm": 26.0,
+    "model": "iPhone 12 Pro Max",
+    "lensModel": "iPhone 12 Pro Max back triple camera 5.1mm f/1.6"
+   }
+  },
+  {
+   "file": "assets/IMG_9588.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_tele"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.0022935779816513763,
+    "iso": 64,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 77.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_9951.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_slow_handheld_limit",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.016666666666666666,
+    "iso": 160,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/IMG_9974.jpg",
+   "ruleKeys": [
+    "aperture_open_wide",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 1.7799999713880652,
+    "exposureTimeSec": 0.008333333333333333,
+    "iso": 125,
+    "focalLengthMm": 6.764999865652793,
+    "focalLength35mm": 24.0,
+    "model": "iPhone 15 Pro Max",
+    "lensModel": "iPhone 15 Pro Max back triple camera 6.765mm f/1.78"
+   }
+  },
+  {
+   "file": "assets/photo-15827_singular_display_fullPicture.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0034,
+    "iso": 54,
+    "focalLengthMm": 2.24,
+    "focalLength35mm": 13.0,
+    "model": "Meta Smart Glasses"
+   }
+  },
+  {
+   "file": "assets/photo-643_singular_display_fullPicture.jpg",
+   "ruleKeys": [
+    "aperture_moderate",
+    "shutter_fast_freeze",
+    "iso_low_clean",
+    "focal_ultra_wide"
+   ],
+   "summaryInput": {
+    "fNumber": 2.2,
+    "exposureTimeSec": 0.0022,
+    "iso": 54,
+    "focalLengthMm": 2.24,
+    "focalLength35mm": 13.0,
+    "model": "Ray-Ban Meta Smart Glasses"
+   }
+  }
+ ]
+}
