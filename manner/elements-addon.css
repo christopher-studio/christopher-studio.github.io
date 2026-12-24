@@ -1,0 +1,13 @@
+/* MANNER elements addon — additive only; does not override existing styles. */
+.mx-addons{margin-top:1em}
+.mx-addon{border-top:1px solid rgba(127,127,127,.35);padding:.8em 0}
+.mx-addon h4{margin:.2em 0 .6em;font-size:1rem;letter-spacing:.04em}
+.mx-pair{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.mx-pair figure{margin:0}
+.mx-pair img{width:100%;height:auto;display:block;border-radius:8px}
+.mx-pair figcaption{display:flex;flex-direction:column;gap:.25em;padding:.45em .2em;font-size:.9rem;line-height:1.5}
+.mx-do figcaption strong{color:#2e7d32}.mx-dont figcaption strong{color:#b03a2e}
+.mx-chips{display:flex;flex-wrap:wrap;gap:.4em}
+.mx-chip{border:1px solid rgba(127,127,127,.5);border-radius:999px;padding:.15em .7em;font-size:.85rem}
+.mx-src{opacity:.75;font-size:.8rem}
+@media (max-width:560px){.mx-pair{grid-template-columns:1fr}}

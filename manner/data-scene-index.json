@@ -1,0 +1,2679 @@
+{
+ "meta": {
+  "element": "場面別索引 / Scene index",
+  "mappingRule": "Deterministic 1-category -> 1 primary axis mapping (table below), plus documented secondary axes where the category itself spans scenes (e.g. 贈り物 occurs at ceremonies and in business). No per-rule judgement calls: every rule inherits its category's mapping.",
+  "axes": {
+   "食事・もてなし": {
+    "ja": "食事・もてなし",
+    "en": "Dining & hospitality"
+   },
+   "冠婚葬祭": {
+    "ja": "冠婚葬祭",
+    "en": "Ceremonies (weddings, funerals, celebrations)"
+   },
+   "ビジネス・仕事": {
+    "ja": "ビジネス・仕事",
+    "en": "Business & work"
+   },
+   "訪問・旅行・移動": {
+    "ja": "訪問・旅行・移動",
+    "en": "Visiting, travel & transit"
+   },
+   "日常生活": {
+    "ja": "日常生活",
+    "en": "Everyday life"
+   },
+   "学び・ケア・家族": {
+    "ja": "学び・ケア・家族",
+    "en": "Learning, care & family"
+   },
+   "趣味・推し活": {
+    "ja": "趣味・推し活",
+    "en": "Hobbies & fandom"
+   }
+  },
+  "categoryMapping": {
+   "食事": {
+    "primary": "食事・もてなし",
+    "secondary": []
+   },
+   "ホテル・レストラン": {
+    "primary": "食事・もてなし",
+    "secondary": [
+     "訪問・旅行・移動"
+    ]
+   },
+   "チップ": {
+    "primary": "食事・もてなし",
+    "secondary": [
+     "訪問・旅行・移動"
+    ]
+   },
+   "冠婚葬祭": {
+    "primary": "冠婚葬祭",
+    "secondary": [
+     "日常生活"
+    ]
+   },
+   "ビジネス": {
+    "primary": "ビジネス・仕事",
+    "secondary": []
+   },
+   "リモートワーク": {
+    "primary": "ビジネス・仕事",
+    "secondary": []
+   },
+   "贈り物": {
+    "primary": "日常生活",
+    "secondary": [
+     "冠婚葬祭",
+     "ビジネス・仕事"
+    ]
+   },
+   "挨拶": {
+    "primary": "日常生活",
+    "secondary": [
+     "ビジネス・仕事",
+     "冠婚葬祭"
+    ]
+   },
+   "服装": {
+    "primary": "日常生活",
+    "secondary": [
+     "冠婚葬祭",
+     "ビジネス・仕事"
+    ]
+   },
+   "暮らしの細部": {
+    "primary": "日常生活",
+    "secondary": []
+   },
+   "デジタル": {
+    "primary": "日常生活",
+    "secondary": [
+     "ビジネス・仕事"
+    ]
+   },
+   "近所・引っ越し": {
+    "primary": "日常生活",
+    "secondary": [
+     "訪問・旅行・移動"
+    ]
+   },
+   "乗り物": {
+    "primary": "訪問・旅行・移動",
+    "secondary": []
+   },
+   "旅行": {
+    "primary": "訪問・旅行・移動",
+    "secondary": [
+     "食事・もてなし"
+    ]
+   },
+   "学校・学びの場": {
+    "primary": "学び・ケア・家族",
+    "secondary": []
+   },
+   "医療・介護の場": {
+    "primary": "学び・ケア・家族",
+    "secondary": []
+   },
+   "子育て・家族行事": {
+    "primary": "学び・ケア・家族",
+    "secondary": [
+     "冠婚葬祭"
+    ]
+   },
+   "ペット": {
+    "primary": "学び・ケア・家族",
+    "secondary": []
+   },
+   "ゲーム・スポーツ": {
+    "primary": "趣味・推し活",
+    "secondary": []
+   },
+   "推し活・ファンの場": {
+    "primary": "趣味・推し活",
+    "secondary": []
+   }
+  },
+  "total": 281,
+  "covered": 281,
+  "axisCounts": {
+   "食事・もてなし": 36,
+   "日常生活": 87,
+   "ビジネス・仕事": 24,
+   "冠婚葬祭": 12,
+   "訪問・旅行・移動": 24,
+   "趣味・推し活": 50,
+   "学び・ケア・家族": 48
+  },
+  "sourceNote": "MANNER push-bundle data.js (manner-expansion-2026-12-22/push-bundle/data.js) — 281 rules / 20 categories. NOTE: the path named in the assignment, ~/workspace/manner-atlas/site/data.js, currently holds an older 114-rule / 12-category snapshot; the 281/20 set matching the stated current count lives in this push-bundle file. Each rule record carries its own `source` field, copied verbatim into every derived record."
+ },
+ "index": [
+  {
+   "id": "1-1",
+   "title": "外から内へ",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out; Debrett's, A Practical Guide to Table Manners（既存ライブラリ）"
+  },
+  {
+   "id": "1-2",
+   "title": "ジグザグか、背に乗せるか（American vs Continental）",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute（Lizzie Post 発言、検索要約経由）; Debrett's, Golden Rules of Dining（既存）"
+  },
+  {
+   "id": "1-3",
+   "title": "終了は4時、英国は6時半",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out（公式確認）; Debrett's（既存・全文読了）"
+  },
+  {
+   "id": "1-4",
+   "title": "ナプキンは膝へ、離席は左へ",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out"
+  },
+  {
+   "id": "1-5",
+   "title": "立て箸・合わせ箸をしない（日本）",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "JNTO, Japanese Food Etiquette Guide; 農林水産省 食育資料（嫌い箸）"
+  },
+  {
+   "id": "1-6",
+   "title": "一口だけ切る、器を持つ（日欧の身体作法）",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out（\"One bite at a time. Always.\"）; 小笠原流伝書研究（名古屋女子大学紀要論文、検索要約）; JNTO"
+  },
+  {
+   "id": "2-1",
+   "title": "格下を格上へ差し出す",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Brush Up Your Introductions（既存・全文読了）; Emily Post, Etiquette (1922) Ch.II（既存・全文読了）"
+  },
+  {
+   "id": "2-2",
+   "title": "How do you do? には How do you do?",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Brush Up Your Introductions（既存）"
+  },
+  {
+   "id": "2-3",
+   "title": "握手は右手で2〜3回、目は合わせる",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Handshakes（公式ページ要約確認）"
+  },
+  {
+   "id": "2-4",
+   "title": "名乗りは正確に、挨拶は短く（レシービングライン）",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, A World of Formality（既存・全文読了）"
+  },
+  {
+   "id": "2-5",
+   "title": "お辞儀は相手と場で深さを変える（日本）",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "小笠原流礼法の伝書研究（紀要論文、要約確認）"
+  },
+  {
+   "id": "2-6",
+   "title": "頬へのキスは相手主導",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Brush Up Your Introductions（既存）"
+  },
+  {
+   "id": "3-1",
+   "title": "形式は下げられる、上げられない",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, Everyday Etiquette（公式確認）"
+  },
+  {
+   "id": "3-2",
+   "title": "会議は定刻開始、遅れるなら先に連絡",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, Meetings / Office Etiquette（要約確認）"
+  },
+  {
+   "id": "3-3",
+   "title": "書き出しと結びは対（英国式レター）",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, Business Etiquette（既存・全文読了）"
+  },
+  {
+   "id": "3-4",
+   "title": "苦情は謝って始めない、伝令を撃たない",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, How to complain（既存・全文読了）"
+  },
+  {
+   "id": "3-5",
+   "title": "名刺は「情報の設計」、日本の交換は両手と一拍",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, Business Etiquette Ch.5（既存・全文読了）／日本側は一般作法書通説"
+  },
+  {
+   "id": "3-6",
+   "title": "ハイブリッド会議の身体作法",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's hybrid work etiquette guide（既存・公式要約経由）"
+  },
+  {
+   "id": "4-1",
+   "title": "RSVP は両方に返す、経路は招待に合わせる",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "既存ライブラリ領域3前半（Debrett's／Emily Post 系ガイド群の一致見解）"
+  },
+  {
+   "id": "4-2",
+   "title": "結婚式で白を着ない、贈り物は自宅へ",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post 系 Wedding etiquette（要約確認）; 既存ライブラリ乾杯節"
+  },
+  {
+   "id": "4-3",
+   "title": "葬儀では短く、説明しない",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Etiquette Today: What To Say When Someone Dies（既存・全文読了）"
+  },
+  {
+   "id": "4-4",
+   "title": "真宗では「ご冥福」を言わない",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "真宗大谷派公式; 本願寺派公式テキスト; 秋田県神社庁（玉串）（いずれも既存・全文読了）"
+  },
+  {
+   "id": "4-5",
+   "title": "玉串は依代、神葬祭は生前の氏名",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "秋田県神社庁公式（既存・全文読了）"
+  },
+  {
+   "id": "4-6",
+   "title": "Sympathy note は定型でなく本音を1行",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Sympathy Notes 101（既存・全文読了）"
+  },
+  {
+   "id": "5-1",
+   "title": "規範表で払う、出来で発明しない",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（既存・全文読了）; Cornell 研究（hospitality_bartending 既存）"
+  },
+  {
+   "id": "5-2",
+   "title": "計算は税引前",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（既存）; ケベック州の端末規制（旅行ガイド要約確認）"
+  },
+  {
+   "id": "5-3",
+   "title": "ハウスキーピングは毎日、メモを添えて",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（既存・全文読了）; AHLA ガイドライン（要約確認）"
+  },
+  {
+   "id": "5-4",
+   "title": "渡し方は目立たせない、現金を持つ",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Finer Points of Tipping（既存・全文読了）"
+  },
+  {
+   "id": "5-5",
+   "title": "カウンターでは義務なし、端末の圧に従わない",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（既存）"
+  },
+  {
+   "id": "5-6",
+   "title": "日本では渡さない、渡された側は追わない側に立つ",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "既存ライブラリ領域8（JP↔北米注意）; JNTO の訪日案内（チップ不要の案内、要約確認）"
+  },
+  {
+   "id": "6-1",
+   "title": "梯子を暗記する：white tie ＞ black tie ＞ morning dress ＞ lounge suit ＞ smart casual",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes（既存・全文読了）"
+  },
+  {
+   "id": "6-2",
+   "title": "White tie の部品は妥協しない",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes（既存）"
+  },
+  {
+   "id": "6-3",
+   "title": "Black tie は「黒い服」ではない",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes（既存）"
+  },
+  {
+   "id": "6-4",
+   "title": "Morning dress は午後6時まで",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes（既存）"
+  },
+  {
+   "id": "6-5",
+   "title": "Smart casual は「頑張らなくてよい」ではない",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes（既存）"
+  },
+  {
+   "id": "6-6",
+   "title": "葬儀の服装は「中立に寄せる」が既定、指定があれば従う",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Dignity Funerals, A guide to funeral etiquette（既存・補助出典）"
+  },
+  {
+   "id": "7-1",
+   "title": "贈答は「あなたのため」であって「私の表明」ではない",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, The Foolproof Guide to Giving Presents（既存・全文読了）"
+  },
+  {
+   "id": "7-2",
+   "title": "開封は静かに、落胆は一瞬も見せない",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, The etiquette of giving Christmas presents（既存・全文読了）"
+  },
+  {
+   "id": "7-3",
+   "title": "感謝状は必須、手書きが原則、1月第1週まで",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Thank You!（既存・全文読了）"
+  },
+  {
+   "id": "7-4",
+   "title": "Re-gifting は「交わらない社交圏」だけ",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, The etiquette of giving Christmas presents（既存）"
+  },
+  {
+   "id": "7-5",
+   "title": "日本の贈答：中元・歳暮と「半返し」は制度、北米の型と混ぜない",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "一般作法書の通説（日本マナー・プロトコール協会系の原典は未読了）"
+  },
+  {
+   "id": "7-6",
+   "title": "職場・ホスト宅への token gift は「持参すること自体」が作法",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "既存ライブラリ領域8接続メモ（Debrett's 贈答節の裏返しとして記録）"
+  },
+  {
+   "id": "8-1",
+   "title": "重い知らせはテキストで送らない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "Emily Post Institute, Texting Etiquette: 13 Tips（既存・全文読了、最終更新2021年の留保付き）"
+  },
+  {
+   "id": "8-2",
+   "title": "即返信を期待しない、催促を重ねない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "Emily Post Institute, Texting Etiquette（既存）"
+  },
+  {
+   "id": "8-3",
+   "title": "同席者より端末を優先しない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "Emily Post Institute, Texting Etiquette（既存）"
+  },
+  {
+   "id": "8-4",
+   "title": "Reply All は「全員に関係する時」だけ",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "UWI Open Campus Netiquette Policy; University of Cumbria, Email and Messaging Etiquette（いずれも大学公式、要約確認）"
+  },
+  {
+   "id": "8-5",
+   "title": "写真の掲載は写った人の許諾が先",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "Emily Post Institute の SNS 作法系（既存ライブラリ領域7残件として「写真許諾は未検証」と明記されていた項目——本節は大学 netiquette の outing 禁止条項を根拠に置く）"
+  },
+  {
+   "id": "8-6",
+   "title": "時間帯の作法：深夜の送信は「相手の朝」に設計する",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "大学 netiquette 群（時間外送信への期待値条項、要約確認）"
+  },
+  {
+   "id": "9-1",
+   "title": "中央席に両肘掛けを譲る（飛行機）",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "Reader's Digest（専門家複数の引用）; Consumer Reports, The New Airplane Etiquette Rules"
+  },
+  {
+   "id": "9-2",
+   "title": "リクライニングは後ろを見て、ゆっくり、食事中は戻す",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "Consumer Reports（Diane Gottsman 助言）; 各社運送約款はリクライニング自体を禁止しない"
+  },
+  {
+   "id": "9-3",
+   "title": "音はイヤホンの中だけ、匂いの強い食べ物を持ち込まない",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "Consumer Reports, The New Airplane Etiquette Rules"
+  },
+  {
+   "id": "9-4",
+   "title": "降機は前の列から、席替えの依頼は断られて当然",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "旅行エチケット専門資料群（要約確認）"
+  },
+  {
+   "id": "9-5",
+   "title": "電車・バスでは「音・匂い・幅」を最小化する（日本と北米の差）",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "鉄道各社の乗車マナー啓発（一般確認）; Consumer Reports の交通作法助言"
+  },
+  {
+   "id": "9-6",
+   "title": "タクシー・配車では降り方が作法になる",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, General Tipping Guide（タクシー15–20%・最低$1、既存）／配車の10–15%はカナダ旅行ガイド要約"
+  },
+  {
+   "id": "10-1",
+   "title": "苦情はその場で、静かに、具体的に",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Debrett's, How to complain（既存・全文読了）"
+  },
+  {
+   "id": "10-2",
+   "title": "会計の合図は身体だけで、スタッフを呼ばない声を上げない",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "WIRED Japan, William Hanson Tech Support（既存ライブラリ収録）"
+  },
+  {
+   "id": "10-3",
+   "title": "予約の変更・キャンセルは「店の人数確定」より前に",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "RSVP 節の機構からの実務拡張（既存）＋業界慣行"
+  },
+  {
+   "id": "10-4",
+   "title": "ホテルの部屋は「借りた状態」で返す",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute（Peggy Post 発言、要約確認）; ホテル客側作法ガイド群"
+  },
+  {
+   "id": "10-5",
+   "title": "Do Not Disturb には限界がある、部屋番号は口に出さない",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "ホテル実務ガイド群（要約確認）"
+  },
+  {
+   "id": "10-6",
+   "title": "ワインの返品は「欠陥」のみ、好みは理由にならない",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "WIRED Japan, William Hanson（既存ライブラリ収録）"
+  },
+  {
+   "id": "11-1",
+   "title": "畳の縁（へり）を踏まない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "tatamizuki.com（畳職人系の理由整理）／小笠原流礼法31世宗家発言（プレジデントオンライン 2016）"
+  },
+  {
+   "id": "11-2",
+   "title": "敷居を踏まない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "小笠原流礼法宗家発言／児童書の理由分類調査（作法教育系資料）"
+  },
+  {
+   "id": "11-3",
+   "title": "座布団は踏まない、勧められてから",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "訪問作法の解説群（作法教育系）"
+  },
+  {
+   "id": "11-4",
+   "title": "靴は向き直って揃える",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "訪問作法解説群（着物・作法教育系サイトの一致）"
+  },
+  {
+   "id": "11-5",
+   "title": "傘かしげ——ただし来歴は創作",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "原田実『江戸しぐさの正体』（2014）／国立国会図書館デジタルコレクション検索"
+  },
+  {
+   "id": "11-6",
+   "title": "濡れた傘は外で水を切る",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "日本気象協会 tenki.jp 訪問マナー解説"
+  },
+  {
+   "id": "11-7",
+   "title": "茶碗・椀は両手で受ける",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "作法書・茶道入門資料の一致"
+  },
+  {
+   "id": "11-8",
+   "title": "手土産は袋から出して渡す",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "訪問作法解説群の一致"
+  },
+  {
+   "id": "11-9",
+   "title": "鳥居では一礼、参道の中央は歩かない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "神社本庁の参拝案内／各神社の境内案内"
+  },
+  {
+   "id": "11-10",
+   "title": "ティーカップは「つまむ」、小指は立てない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "Fairmont Hotel Vancouver エチケット解説／Myka Meier（Food Network・Veranda 経由）／Etiquette School of New York／Emily Post Institute"
+  },
+  {
+   "id": "11-11",
+   "title": "ワイングラスはステム（脚）を持つ",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "4権威の照合（plateartists.com の権威別比較経由）"
+  },
+  {
+   "id": "11-12",
+   "title": "パンはちぎる、ナイフで切らない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "Emily Post（1922年版原典）／Debrett's 等4権威"
+  },
+  {
+   "id": "11-13",
+   "title": "スープは奥へすくう",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "Debrett's／Emily Post Institute 等の権威群"
+  },
+  {
+   "id": "11-14",
+   "title": "コートは「入る前」に脱ぐ（日本）／玄関で脱ぐ（西洋）",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "日本サービスマナー協会系解説・itmedia 等の一致／1923年版エチケット百科（archive.org）"
+  },
+  {
+   "id": "11-15",
+   "title": "帽子は室内で脱ぐ（男性の古典作法）",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "MSU Extension 等の普及教育資料"
+  },
+  {
+   "id": "11-16",
+   "title": "握手では右手の手袋を外す",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "Debrett's 系作法書の一致"
+  },
+  {
+   "id": "11-17",
+   "title": "会話の時はサングラスを外す",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "ビジネスマナー解説群の一致"
+  },
+  {
+   "id": "11-18",
+   "title": "ドアは後ろの人のために押さえる",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "現代作法書（Emily Post 系）の一致"
+  },
+  {
+   "id": "11-19",
+   "title": "エレベーターでは操作盤側がボタンを引き受ける",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "ビジネス作法解説群"
+  },
+  {
+   "id": "11-20",
+   "title": "エスカレーターは片側を空ける——ただし地域差と見直し",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "鉄道事業者の安全啓発／埼玉県条例"
+  },
+  {
+   "id": "11-21",
+   "title": "席は勧められてから座る",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "訪問・ビジネス作法解説群の一致"
+  },
+  {
+   "id": "12-1",
+   "title": "打つ人の視界に入らない、後ろにも立たない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "APA エチケット規定／WPA 世界ルール（妨害の扱い）／Dr. Dave Alciatore のエチケット資料"
+  },
+  {
+   "id": "12-2",
+   "title": "チョークは台の外で、キューブは表向きに置く",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "プールホール作法の解説群（リーグ運営・専門店）の一致"
+  },
+  {
+   "id": "12-3",
+   "title": "自分のファウルは自分で申告する",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "リーグ作法解説群の一致"
+  },
+  {
+   "id": "12-4",
+   "title": "他人のキューに触らない、キューを分解して帰り支度をしない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "プールホール作法解説群の一致"
+  },
+  {
+   "id": "12-5",
+   "title": "台に寄りかからない、飲み物を置かない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "プールホール作法解説群の一致"
+  },
+  {
+   "id": "12-6",
+   "title": "スヌーカーはもっと静かに",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "スヌーカークラブ作法解説"
+  },
+  {
+   "id": "12-7",
+   "title": "パッティングラインを踏まない、影も落とさない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "R&A エチケットガイダンス／ゴルフ規則 1.2a・13.1c"
+  },
+  {
+   "id": "12-8",
+   "title": "ティーでは静粛、打つ人の横に立つ",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "R&A エチケットガイダンス／ゴルフ規則 1.2a・6.4"
+  },
+  {
+   "id": "12-9",
+   "title": "ディボットを戻し、ボールマークを直し、バンカーをならす",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "ゴルフ規則 1.2a／R&A ペース・手入れガイダンス"
+  },
+  {
+   "id": "12-10",
+   "title": "プレーファスト——40秒とレディゴルフ",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "ゴルフ規則 5.6a・5.6b／R&A ペースオブプレイガイダンス"
+  },
+  {
+   "id": "12-11",
+   "title": "危険なら「フォア！」、届く範囲では打たない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "ゴルフ規則 1.2a／R&A ガイダンス"
+  },
+  {
+   "id": "12-12",
+   "title": "服装はコースのドレスコードに従う",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "各コース規定／クラブ作法の解説群"
+  },
+  {
+   "id": "12-13",
+   "title": "フラッグは静かに扱い、グリーンをすぐ空ける",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "R&A ガイダンス／ゴルフ規則 13.2a"
+  },
+  {
+   "id": "12-14",
+   "title": "隣のコートの球はプレーが止まってから返す",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "テニス作法解説群（USTA 系プレーヤー規範の趣旨）"
+  },
+  {
+   "id": "12-15",
+   "title": "ラインコールは正直に、判定は相手側を尊重",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "USTA \"The Code\""
+  },
+  {
+   "id": "12-16",
+   "title": "サーブの前は相手の準備を見る、ネット際の謝罪",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "テニス作法解説群の一致"
+  },
+  {
+   "id": "12-17",
+   "title": "コートの出入りはポイントの切れ目で",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "クラブ作法解説群"
+  },
+  {
+   "id": "12-18",
+   "title": "レーンの譲り合い（レーン・カーテシー）",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "USBC 系作法解説群の一致"
+  },
+  {
+   "id": "12-19",
+   "title": "アプローチに飲食を持ち込まない、他人のボールを使わない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "ボウリング作法解説群の一致"
+  },
+  {
+   "id": "12-20",
+   "title": "自分の番にすぐ投げられる準備をする",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "作法解説群の一致"
+  },
+  {
+   "id": "12-21",
+   "title": "レーンの故障は自分で直しに行かない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "作法解説群の一致"
+  },
+  {
+   "id": "12-22",
+   "title": "触った駒は動かす（タッチムーブ）",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIDE Laws of Chess 第4条"
+  },
+  {
+   "id": "12-23",
+   "title": "対局中は無言、引き分けの申し出は「着手→申し出→時計」",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIDE Laws of Chess 第9条・第11条（品行）"
+  },
+  {
+   "id": "12-24",
+   "title": "投了は潔く、終わったら握手",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIDE ルール（投了の宣言）＋対局作法解説群"
+  },
+  {
+   "id": "12-25",
+   "title": "終わった人は観戦者——近くの盤のそばでは静かに",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIDE Laws of Chess（観戦者の扱い）"
+  },
+  {
+   "id": "12-26",
+   "title": "打牌は静かに、点数申告は正確に",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "競技麻雀のマナー規定（最高位戦等）＋雀荘作法の一致"
+  },
+  {
+   "id": "12-27",
+   "title": "他家の手に口を出さない、先ヅモ・先切りをしない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "雀荘・競技作法の一致"
+  },
+  {
+   "id": "12-28",
+   "title": "「ありがとうございました」で卓を立つ",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "雀荘作法の一致"
+  },
+  {
+   "id": "12-29",
+   "title": "「負けました」と言って投了する",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "将棋対局作法（日本将棋連盟の対局規定の趣旨）＋作法解説の一致"
+  },
+  {
+   "id": "12-30",
+   "title": "駒は静かに指す、盤の上に手をかざさない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "対局作法解説の一致"
+  },
+  {
+   "id": "12-31",
+   "title": "観戦は「プレーの外側」に立つ",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "各競技の観戦規定の共通項"
+  },
+  {
+   "id": "12-32",
+   "title": "サッカー観戦：応援は相手を侮辱しない範囲で",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIFA 規律規定／Jリーグ観戦規則"
+  },
+  {
+   "id": "12-33",
+   "title": "野球観戦：応援の道具と視界の配慮",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "球場観戦規則の共通項"
+  },
+  {
+   "id": "13-1",
+   "title": "書類は手元に、列は静かに",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Debrett's, The golden rules of air travel"
+  },
+  {
+   "id": "13-2",
+   "title": "通路を塞がず、素早く座る",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Debrett's, The golden rules of air travel"
+  },
+  {
+   "id": "13-3",
+   "title": "自分の席の幅に収まる",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Debrett's, The golden rules of air travel"
+  },
+  {
+   "id": "13-4",
+   "title": "倒す前に、後ろへひと声",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Debrett's, The golden rules of air travel"
+  },
+  {
+   "id": "13-5",
+   "title": "断りは短く、丁寧に",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Emily Post Institute, Spring Break Travel Tips"
+  },
+  {
+   "id": "13-6",
+   "title": "席蹴りは親へ静かに",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Emily Post Institute, Spring Break Travel Tips; Debrett's, The golden rules of air travel"
+  },
+  {
+   "id": "13-7",
+   "title": "優先席は声をかけて譲る",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "JR東日本, マナーの取組み｜JR東日本なるほどQ&A Guide"
+  },
+  {
+   "id": "13-8",
+   "title": "大荷物は置場へ、止めて置く",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "JR東日本, マナーの取組み｜JR東日本なるほどQ&A Guide"
+  },
+  {
+   "id": "13-9",
+   "title": "電車では声を落とす",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "JNTO（日本政府観光局）, 10 Smart Travel Tips for Japan 2026"
+  },
+  {
+   "id": "13-10",
+   "title": "撮る前に許可、ごみは持ち帰る",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "国土交通省 観光庁, 旅行者向け指針「未来のための旅のエチケット」と観光客向けピクトグラム"
+  },
+  {
+   "id": "13-11",
+   "title": "混雑を外し、荷物を手放す",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "国土交通省 観光庁, 旅行者向け指針「未来のための旅のエチケット」と観光客向けピクトグラム"
+  },
+  {
+   "id": "13-12",
+   "title": "清掃へのチップは毎日置く",
+   "category": "旅行",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [
+    "食事・もてなし"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（既存ライブラリ）; SmarterTravel, Should You Tip the Hotel Housekeeper?"
+  },
+  {
+   "id": "14-1",
+   "title": "入室は笑顔で挨拶",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Etiquette Today: Classroom Manners"
+  },
+  {
+   "id": "14-2",
+   "title": "始まる前に、着席と準備",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Etiquette Today: Classroom Manners"
+  },
+  {
+   "id": "14-3",
+   "title": "携帯は切り、しまっておく",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Etiquette Today: Classroom Manners"
+  },
+  {
+   "id": "14-4",
+   "title": "発言は授業の流儀で",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Etiquette Today: Classroom Manners"
+  },
+  {
+   "id": "14-5",
+   "title": "個人の質問は合間に",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Etiquette Today: Classroom Manners"
+  },
+  {
+   "id": "14-6",
+   "title": "始めと終わりは起立して礼",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "福島県立いわき総合高等学校好間校舎, 生徒心得"
+  },
+  {
+   "id": "14-7",
+   "title": "目上には敬語で、文で伝える",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "北海道立新十津川農業高等学校 生徒指導部, 基本的生活習慣を身につけるために"
+  },
+  {
+   "id": "14-8",
+   "title": "遅刻は手続き、説明は後",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "福島県立いわき総合高等学校好間校舎, 生徒心得"
+  },
+  {
+   "id": "14-9",
+   "title": "考査は正々堂々と",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "福島県立いわき総合高等学校好間校舎, 生徒心得"
+  },
+  {
+   "id": "14-10",
+   "title": "共有物は大切に、清掃は分担",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "北海道立新十津川農業高等学校 生徒指導部, 基本的生活習慣を身につけるために"
+  },
+  {
+   "id": "14-11",
+   "title": "録音は教員ごとに許可",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Western University（Western International）, Inside the Classroom"
+  },
+  {
+   "id": "14-12",
+   "title": "図書館では静かに、大切に",
+   "category": "学校・学びの場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "東京都立中央図書館, ご利用上のお願い（図書館利用のマナーについて）"
+  },
+  {
+   "id": "15-1",
+   "title": "面会時間と事前予約を守る",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "市立札幌病院, 面会・お見舞いについて; 愛知医科大学病院, 面会・お見舞いのご案内"
+  },
+  {
+   "id": "15-2",
+   "title": "体調が悪いときは面会に行かない",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "市立札幌病院, 面会・お見舞いについて; 愛知医科大学病院, 面会・お見舞いのご案内"
+  },
+  {
+   "id": "15-3",
+   "title": "面会時はマスク着用と手指消毒をする",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "市立札幌病院, 面会・お見舞いについて"
+  },
+  {
+   "id": "15-4",
+   "title": "病棟に入る前に受付・職員への申し出をする",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "愛知医科大学病院, 面会・お見舞いのご案内; 市立札幌病院, 面会・お見舞いについて"
+  },
+  {
+   "id": "15-5",
+   "title": "面会は少人数・短時間で、他の患者にも配慮する",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "市立札幌病院, 面会・お見舞いについて; 愛知医科大学病院, 面会・お見舞いのご案内"
+  },
+  {
+   "id": "15-6",
+   "title": "生花のお見舞いは持ち込む前に確認する",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "愛知医科大学病院, 面会・お見舞いのご案内; Emily Post Institute, How to Help When Someone is in the Hospital"
+  },
+  {
+   "id": "15-7",
+   "title": "飲食物の差し入れは医師・看護師の許可を得てから",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "市立札幌病院, 面会・お見舞いについて"
+  },
+  {
+   "id": "15-8",
+   "title": "院内の携帯電話はマナーモード、通話は決められた場所で",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "愛知医科大学病院, 面会・お見舞いのご案内"
+  },
+  {
+   "id": "15-9",
+   "title": "院内での撮影・録音は原則禁止、希望するときは事前に申し出る",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "地域医療機能推進機構 大阪病院, 入院準備と入院生活"
+  },
+  {
+   "id": "15-10",
+   "title": "職員への心付け・贈り物はしない（日本）",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "地域医療機能推進機構 大阪病院, 入院準備と入院生活; Emily Post Institute, How to Help When Someone is in the Hospital"
+  },
+  {
+   "id": "15-11",
+   "title": "助けの申し出は「何かあれば言って」ではなく具体的に",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, How to Help When Someone is in the Hospital"
+  },
+  {
+   "id": "15-12",
+   "title": "介護施設の面会では飲食をせず、食べ物は職員に渡し、金銭は渡さない",
+   "category": "医療・介護の場",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "地域医療機能推進機構 佐賀中部病院附属介護老人保健施設, 面会について"
+  },
+  {
+   "id": "16-1",
+   "title": "ペットは最後まで責任をもって飼う（終生飼養）",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "環境省, 飼い主の方やこれからペットを飼う方へ"
+  },
+  {
+   "id": "16-2",
+   "title": "所有者を明らかにする（マイクロチップ・迷子札・鑑札）",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "環境省, 飼い主の方やこれからペットを飼う方へ; 神奈川県, ペットの適正飼養について"
+  },
+  {
+   "id": "16-3",
+   "title": "むやみに繁殖させない（不妊去勢の検討）",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "環境省, 飼い主の方やこれからペットを飼う方へ"
+  },
+  {
+   "id": "16-4",
+   "title": "動物由来感染症を知り、触れた後は手を洗う",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "神奈川県, ペットの適正飼養について; 環境省, 飼い主の方やこれからペットを飼う方へ"
+  },
+  {
+   "id": "16-5",
+   "title": "ふん尿は飼い主が処理し、排泄は自宅で済ませてから散歩へ",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "神奈川県, ペットの適正飼養について"
+  },
+  {
+   "id": "16-6",
+   "title": "犬は常につなぐ（散歩もリード、広い場所でも放さない）",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "神奈川県, ペットの適正飼養について"
+  },
+  {
+   "id": "16-7",
+   "title": "猫は室内で飼う",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "神奈川県, ペットの適正飼養について"
+  },
+  {
+   "id": "16-8",
+   "title": "犬の登録と年1回の狂犬病予防注射は法律上の義務",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "神奈川県, ペットの適正飼養について"
+  },
+  {
+   "id": "16-9",
+   "title": "電車・新幹線ではペットをケースに全身入れ、顔を出させない",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "JREメディア（JR東日本）, 新幹線や電車に犬や猫を持ち込むには「手回り品きっぷ」が必要！利用ルールも解説"
+  },
+  {
+   "id": "16-10",
+   "title": "ドッグランには健康でワクチン済みの犬だけを連れて行く",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "American Kennel Club, PARKS & REX: Dog Park Etiquette (AKC E-Book); 富岡市, 城下公園ドッグラン利用規約"
+  },
+  {
+   "id": "16-11",
+   "title": "ドッグランでは犬から目を離さず、荒れたら介入し、ふんは拾う",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "American Kennel Club, PARKS & REX: Dog Park Etiquette (AKC E-Book)"
+  },
+  {
+   "id": "16-12",
+   "title": "ペット同伴カフェではマナーウェアを着け、自由に歩かせず、テーブルに乗せない",
+   "category": "ペット",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [],
+   "source": "EL MANY CAFE（公式）, 愛犬とご来店のお客さまへ。「愛犬同伴利用 同意書」のご確認をお願いします"
+  },
+  {
+   "id": "17-1",
+   "title": "引っ越し挨拶は両隣と上下階へ",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "コアレックス公式 楽天市場店, 引っ越しの挨拶に粗品は必要？"
+  },
+  {
+   "id": "17-2",
+   "title": "挨拶の品は500〜1,000円の消えもの",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "コアレックス公式 楽天市場店, 引っ越しの挨拶に粗品は必要？"
+  },
+  {
+   "id": "17-3",
+   "title": "のしは「御挨拶」・紅白蝶結び・名字だけ",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "おつきあいマナー辞典, 引越し挨拶の手土産に「のし」は必要？表書き・名前の書き方; コアレックス公式 楽天市場店, 引っ越しの挨拶に粗品は必要？"
+  },
+  {
+   "id": "17-4",
+   "title": "挨拶回りは10〜17時、玄関先で手短に",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "コアレックス公式 楽天市場店, 引っ越しの挨拶に粗品は必要？"
+  },
+  {
+   "id": "17-5",
+   "title": "旧居でも挨拶を — 1週間前〜前日までに",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "コアレックス公式 楽天市場店, 引っ越しの挨拶に粗品は必要？; おつきあいマナー辞典, 引越し挨拶の手土産に「のし」は必要？"
+  },
+  {
+   "id": "17-6",
+   "title": "夜22時以降は静かに — 生活音への配慮",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "新宿区, 外国人向け生活ルール・マナーについて"
+  },
+  {
+   "id": "17-7",
+   "title": "ごみは分別し、収集日の朝に出す",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "鹿沼市, お願い！ごみ出しマナーを守りましょう！; 新宿区, 外国人向け生活ルール・マナーについて; 山梨県, 生活"
+  },
+  {
+   "id": "17-8",
+   "title": "ごみ集積所は使う人みんなで清潔に",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "鹿沼市, お願い！ごみ出しマナーを守りましょう！; Emily Post Institute, Neighborly Manners"
+  },
+  {
+   "id": "17-9",
+   "title": "会えば挨拶、立ち話は切り上げサインを読む",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Neighborly Manners; 山梨県, 生活"
+  },
+  {
+   "id": "17-10",
+   "title": "近所の訪問は先に連絡、長居しない",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Neighborly Manners; Emily Post Institute, New Neighbors: Welcome to the Neighborhood!"
+  },
+  {
+   "id": "17-11",
+   "title": "聞こえた話は繰り返さない、敷地に入らない",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Neighborly Manners"
+  },
+  {
+   "id": "17-12",
+   "title": "騒がしい作業・行事は事前に伝え、外回りは自分の責任で",
+   "category": "近所・引っ越し",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Neighborly Manners"
+  },
+  {
+   "id": "18-1",
+   "title": "主催者は必要な人だけを招き、進行を担う",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences"
+  },
+  {
+   "id": "18-2",
+   "title": "発言時以外はミュート、背景音は自分で抑える",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences; Emily Post Institute, #WFH Working From Home"
+  },
+  {
+   "id": "18-3",
+   "title": "カメラは目線の高さ、背景と照明を整える",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences; Debrett's Hybrid Work Guide 報道, theHRdirector"
+  },
+  {
+   "id": "18-4",
+   "title": "会議中に食べない、歩き回らない、内職しない",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's Hybrid Work Guide 報道, theHRdirector; Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences"
+  },
+  {
+   "id": "18-5",
+   "title": "意図的に間を取り、長い沈黙を埋めない",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences; Debrett's Hybrid Work Guide 報道, theHRdirector"
+  },
+  {
+   "id": "18-6",
+   "title": "終わりに手を振る — ぶつ切りで切らない",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's Hybrid Work Guide 報道, theHRdirector, Debrett's unveils first etiquette guide for hybrid work"
+  },
+  {
+   "id": "18-7",
+   "title": "在宅でも「その場にいるつもり」の服装と場所で",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, #WFH Working From Home; Emily Post Institute, Video Calls and Online Conferencing; Debrett's Hybrid Work Guide 報道, theHRdirector"
+  },
+  {
+   "id": "18-8",
+   "title": "同居者と予定を共有し、静かな時間を取り決める",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, #WFH Working From Home"
+  },
+  {
+   "id": "18-9",
+   "title": "時間外の連絡に即返信を求めない",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Microsoft WorkLab, How to Unlock Asynchronous Collaboration"
+  },
+  {
+   "id": "18-10",
+   "title": "プレゼンス表示と離席メッセージで状態を先に伝える",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Microsoft WorkLab, How to Unlock Asynchronous Collaboration"
+  },
+  {
+   "id": "18-11",
+   "title": "体調が悪ければ無理して出社しない",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's Hybrid Work Guide 報道, theHRdirector, Debrett's unveils first etiquette guide for hybrid work"
+  },
+  {
+   "id": "18-12",
+   "title": "会議前に機材をテストし、録画は許可を取る",
+   "category": "リモートワーク",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Video Calls and Online Conferencing; Emily Post Institute, #WFH Working From Home; Emily Post Institute, Zoom Etiquette: Tips for Better Video Conferences"
+  },
+  {
+   "id": "19-1",
+   "title": "音の出る機器は電源を切る",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FAMILY CLUB, コンサート・舞台 応援マナーについての注意とお願い; 東京交響楽団, Concert Manner Guide"
+  },
+  {
+   "id": "19-2",
+   "title": "上演中の撮影・録音はしない",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FAMILY CLUB, コンサート・舞台 応援マナーについての注意とお願い; 東京交響楽団, Concert Manner Guide"
+  },
+  {
+   "id": "19-3",
+   "title": "拍手は曲の本当の終わりまで待つ",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "東京交響楽団, Concert Manner Guide"
+  },
+  {
+   "id": "19-4",
+   "title": "後ろの視界を塞がない座り方",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FAMILY CLUB, コンサート・舞台 応援マナーについての注意とお願い; 東京交響楽団, Concert Manner Guide"
+  },
+  {
+   "id": "19-5",
+   "title": "舞台にうちわ・ペンライトは持ち込まない",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FAMILY CLUB, コンサート・舞台 応援マナーについての注意とお願い"
+  },
+  {
+   "id": "19-6",
+   "title": "上演中は飲食と私語を控える",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "東京交響楽団, Concert Manner Guide; FAMILY CLUB, コンサート・舞台 応援マナーについての注意とお願い"
+  },
+  {
+   "id": "19-7",
+   "title": "入り待ち・出待ちをしない公演がある",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "ミュージカル『テニスの王子様』公式サイト, よくあるご質問; テイルズ オブ ザ ステージ実行委員会, Q&A・観劇マナー"
+  },
+  {
+   "id": "19-8",
+   "title": "チケットは正規に買い、転売で入場しない",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "STARTO ENTERTAINMENT声明（オリコンニュース掲載）, ジュニア STAR to FESTIVAL 2026 でのチケット転売等の違法行為について"
+  },
+  {
+   "id": "19-9",
+   "title": "応援ボードは規定サイズ内で低く掲げる",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "阪神タイガース公式サイト, プロ野球「応援ボード・幕・小旗等の使用について」"
+  },
+  {
+   "id": "19-10",
+   "title": "相手を挑発せず、試合中に光物を使わない",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "阪神タイガース／阪神甲子園球場, ご来場時の注意事項・観戦マナー"
+  },
+  {
+   "id": "19-11",
+   "title": "差別的・侮辱的な言動と横断幕をしない",
+   "category": "推し活・ファンの場",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "Jリーグ公式サイト, Jリーグの観戦マナー＆ルール、試合運営管理規程について"
+  },
+  {
+   "id": "20-1",
+   "title": "清潔な手と顔で食卓に着き、ナプキンは膝へ",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Top Table Manners for Kids"
+  },
+  {
+   "id": "20-2",
+   "title": "全員が揃うか合図があるまで食べ始めない",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Top Table Manners for Kids"
+  },
+  {
+   "id": "20-3",
+   "title": "飲み込んでから話し、料理への悪口を言わない",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Top Table Manners for Kids"
+  },
+  {
+   "id": "20-4",
+   "title": "頼んで取ってもらい、断ってから席を立つ",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Top Table Manners for Kids"
+  },
+  {
+   "id": "20-5",
+   "title": "感謝を伝え、片付けを申し出る",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Top Table Manners for Kids"
+  },
+  {
+   "id": "20-6",
+   "title": "挨拶は目を見て名前を呼び、握手は2〜3回",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Five-Step Children's Manners Makeover for the Holidays: Step 4 Greetings and Handshakes"
+  },
+  {
+   "id": "20-7",
+   "title": "贈り物は言葉を添えて渡し、集中して受け取る",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Five-Step Children's Manners Makeover for the Holidays: Step 5 Giving and Receiving Gifts"
+  },
+  {
+   "id": "20-8",
+   "title": "気に入らない贈り物でも良い点を見つけて感謝する",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Five-Step Children's Manners Makeover for the Holidays: Step 5 Giving and Receiving Gifts"
+  },
+  {
+   "id": "20-9",
+   "title": "洗礼式はきちんとした服装で、写真は許可を取る",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Rites of Passage（Christenings）"
+  },
+  {
+   "id": "20-10",
+   "title": "代父母の贈り物とお礼状の作法",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Debrett's, Rites of Passage（Godparents / Invitations / Replies）"
+  },
+  {
+   "id": "20-11",
+   "title": "お宮参り・七五三の祈願は受付を済ませてから",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "明治神宮, ご祈願の方(個人)"
+  },
+  {
+   "id": "20-12",
+   "title": "「包まない贈り物」を子どもと実践する",
+   "category": "子育て・家族行事",
+   "primaryAxis": "学び・ケア・家族",
+   "secondaryAxes": [
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Five-Step Children's Manners Makeover for the Holidays: Step 3 Gifts You Don't Wrap"
+  },
+  {
+   "id": "1-7",
+   "title": "全員に行き渡るまで始めない",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Debrett's, Essential table manners"
+  },
+  {
+   "id": "1-8",
+   "title": "料理は左へ勧め、右へ回す",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out"
+  },
+  {
+   "id": "1-9",
+   "title": "口は閉じる、話すのは飲み込んでから",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Debrett's, Essential table manners"
+  },
+  {
+   "id": "1-10",
+   "title": "共用皿はサービング器具で、塩は皿の脇へ",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Debrett's, Essential table manners"
+  },
+  {
+   "id": "1-11",
+   "title": "口に入った異物は、入れた方法で出す",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Top Questions for Dining Out; Debrett's, Essential table manners"
+  },
+  {
+   "id": "1-12",
+   "title": "椀の蓋は手前を持ち上げ、裏返して脇へ",
+   "category": "食事",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [],
+   "source": "農林水産省, 日本の食事 マナー講座（Google Arts & Culture ストーリー）"
+  },
+  {
+   "id": "2-7",
+   "title": "グループへは、まずグループ全員の名を呼ぶ",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, How to Introduce Someone"
+  },
+  {
+   "id": "2-8",
+   "title": "紹介には「会話の種」を一言添える",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, How to Introduce Someone"
+  },
+  {
+   "id": "2-9",
+   "title": "子どもには大人の称号で紹介する",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, How to Introduce Someone"
+  },
+  {
+   "id": "2-10",
+   "title": "呼ばれたい名前・称号・代名詞を推測しない",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, Guide to Gender-Diverse Pronouns and Gender Neutral Pronouns"
+  },
+  {
+   "id": "2-11",
+   "title": "国際場面の握手は相手の強さに合わせる",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, A Great Handshake at Home or Abroad"
+  },
+  {
+   "id": "2-12",
+   "title": "会話の距離は文化で変わる",
+   "category": "挨拶",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事",
+    "冠婚葬祭"
+   ],
+   "source": "Emily Post Institute, A Great Handshake at Home or Abroad"
+  },
+  {
+   "id": "3-7",
+   "title": "会議には「課題を済ませて」臨む",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, 10 Tips on Business Etiquette"
+  },
+  {
+   "id": "3-8",
+   "title": "電話は当日、遅くとも24時間以内に返す",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, 10 Tips on Business Etiquette"
+  },
+  {
+   "id": "3-9",
+   "title": "間違いは謝罪＋解決策の二点セット",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, 10 Tips on Business Etiquette"
+  },
+  {
+   "id": "3-10",
+   "title": "名前の綴りと発音は会う前に確かめる",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, 10 Tips on Business Etiquette"
+  },
+  {
+   "id": "3-11",
+   "title": "怒りの文面は「second thoughts」を挟む",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Debrett's, Business Etiquette（Chapter 4 Second Thoughts）"
+  },
+  {
+   "id": "3-12",
+   "title": "展示会では立って応対し、1週間以内に個別フォロー",
+   "category": "ビジネス",
+   "primaryAxis": "ビジネス・仕事",
+   "secondaryAxes": [],
+   "source": "Emily Post Institute, Trade Shows"
+  },
+  {
+   "id": "4-7",
+   "title": "結婚式の情報は、まず式のウェブサイトで確かめる",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Etiquette Today: Wedding Guest Etiquette"
+  },
+  {
+   "id": "4-8",
+   "title": "結婚の贈り物は欠席でも贈る、予算の中で",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Etiquette Today: Wedding Guest Etiquette"
+  },
+  {
+   "id": "4-9",
+   "title": "式中の撮影は控えめに、フラッシュは切る",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Etiquette Today: Wedding Guest Etiquette"
+  },
+  {
+   "id": "4-10",
+   "title": "「花の代わりに寄付を」には寄付で応える",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "Emily Post Institute, Funeral Etiquette: Donations In Lieu of Flowers"
+  },
+  {
+   "id": "4-11",
+   "title": "ご祝儀は新札・結び切り・「寿」",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "全日本冠婚葬祭互助協会, 結婚式のマナー（全互協マナー案内の要約を参照）"
+  },
+  {
+   "id": "4-12",
+   "title": "香典は新札を使わない、表書きは場面で替える",
+   "category": "冠婚葬祭",
+   "primaryAxis": "冠婚葬祭",
+   "secondaryAxes": [
+    "日常生活"
+   ],
+   "source": "全日本冠婚葬祭互助協会, お葬式のマナー（全互協マナー案内の要約を参照）"
+  },
+  {
+   "id": "5-7",
+   "title": "バーテンダーは1杯$1–2、タブなら15–20%",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（規範表の値を引用する WalletHub／NerdWallet の記事で確認）"
+  },
+  {
+   "id": "5-8",
+   "title": "食品配達は10–15%、ピザは$2–5",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（規範表の値を引用する記事で確認）"
+  },
+  {
+   "id": "5-9",
+   "title": "バレットは車が戻ってきたときに$2–5",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（規範表の値を引用する記事で確認）"
+  },
+  {
+   "id": "5-10",
+   "title": "サロン・スパは15–20%、担当した全員で分ける",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, General Tipping Guide（規範表の値を引用する記事で確認）; Emily Post Institute, Finer Points of Tipping"
+  },
+  {
+   "id": "5-11",
+   "title": "郵便配達員には現金を渡さない――制度が禁じる相手",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Holiday Tipping Guide（USPS Gift Regulations 引用部分）"
+  },
+  {
+   "id": "5-12",
+   "title": "定期の家庭サービスは「1回分〜1週間分」が年末の目安",
+   "category": "チップ",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Emily Post Institute, Holiday Tipping Guide"
+  },
+  {
+   "id": "6-7",
+   "title": "Black tie optional はタキシード歓迎の指定",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Attire Guide: Dress Codes from Casual to White Tie"
+  },
+  {
+   "id": "6-8",
+   "title": "Semi-formal／cocktail はオフィスより上、black tie 未満",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Attire Guide: Dress Codes from Casual to White Tie; Debrett's, Events and Dress Codes"
+  },
+  {
+   "id": "6-9",
+   "title": "Business casual の正本は「その会社のコード」",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Attire Guide: Dress Codes from Casual to White Tie"
+  },
+  {
+   "id": "6-10",
+   "title": "Dressy casual は「きれいめの日常着」",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Attire Guide: Dress Codes from Casual to White Tie"
+  },
+  {
+   "id": "6-11",
+   "title": "Lounge suit は招待状だけの言葉——実体は最も格の高い informal",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes (Chapter 5: Lounge Suits)"
+  },
+  {
+   "id": "6-12",
+   "title": "迷ったら「下げるより上げる」、分からなければホストに聞く",
+   "category": "服装",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "Debrett's, Events and Dress Codes (Chapter 6: Smart Casual)"
+  },
+  {
+   "id": "7-7",
+   "title": "結婚祝いの金額は「自分の予算」で決める",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Etiquette Today: Wedding Gifts (Emily Post Etiquette, Substack)"
+  },
+  {
+   "id": "7-8",
+   "title": "結婚祝いの期限は式後3か月——「1年以内」は迷信",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Etiquette Today: Wedding Gifts (Emily Post Etiquette, Substack)"
+  },
+  {
+   "id": "7-9",
+   "title": "レジストリは「便宜」であって「義務」ではない",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, The Etiquette of Gifting: Everything You Need to Know"
+  },
+  {
+   "id": "7-10",
+   "title": "ホストギフトは「小さく、受け取りやすい」が形——花は花瓶入りで",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Should I Bring a Hostess Gift?"
+  },
+  {
+   "id": "7-11",
+   "title": "泊めてもらったら——贈り物か食事のお返しを、滞在の長さに応じて",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, The Etiquette of Gifting: Everything You Need to Know"
+  },
+  {
+   "id": "7-12",
+   "title": "主賓のいる会では贈り先を分ける——主賓へ贈り、主賓はホストへ",
+   "category": "贈り物",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "冠婚葬祭",
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Should I Bring a Hostess Gift?"
+  },
+  {
+   "id": "8-7",
+   "title": "メールの件名は「要旨の予告編」——読者を宙吊りにしない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Top 10 Email Manners"
+  },
+  {
+   "id": "8-8",
+   "title": "他人のアドレスは BCC で守る——許可なく連絡先を配らない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Top 10 Email Manners"
+  },
+  {
+   "id": "8-9",
+   "title": "怒りのメールは一晩寝かせる——最初の返信は撃たない",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Top 10 Email Manners"
+  },
+  {
+   "id": "8-10",
+   "title": "SNS は「公開が既定」——プライバシー設定を使い倒す",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Social Networking Basics"
+  },
+  {
+   "id": "8-11",
+   "title": "タグを外す・写真の削除を頼むのは正当な権利",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "The Emily Post Institute, Social Networking Basics"
+  },
+  {
+   "id": "8-12",
+   "title": "ビデオ会議はミュートが既定、退出は予告してから",
+   "category": "デジタル",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [
+    "ビジネス・仕事"
+   ],
+   "source": "Refinery29, Zoom Social Etiquette Guide: Your Questions, Answered（Lizzie Post へのインタビュー）"
+  },
+  {
+   "id": "9-7",
+   "title": "空港のコンセントは分け合う——充電が済んだら譲る",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "The Emily Post Institute, Spring Break Travel Tips"
+  },
+  {
+   "id": "9-8",
+   "title": "運転者がスマホを触りたがったら、助手席が引き取る",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "The Emily Post Institute, Spring Break Travel Tips"
+  },
+  {
+   "id": "9-9",
+   "title": "優先席は「必要とする人に譲る」——ヘルプマークは見えない配慮の合図",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "JR東日本, JR東日本なるほどQ&A Guide「マナー Q&A 06 優先席・フリースペースのご案内」"
+  },
+  {
+   "id": "9-10",
+   "title": "ドア付近で立ち止まらない——降りる人を先に通す",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "JR東日本, JR東日本なるほどQ&A Guide「マナー Q&A 11」"
+  },
+  {
+   "id": "9-11",
+   "title": "駅とホームでは歩きスマホをやめる",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "JR東日本, JR東日本なるほどQ&A Guide「マナー Q&A 09」"
+  },
+  {
+   "id": "9-12",
+   "title": "大型荷物は体に近づけ、手を離さない",
+   "category": "乗り物",
+   "primaryAxis": "訪問・旅行・移動",
+   "secondaryAxes": [],
+   "source": "JR東日本, JR東日本なるほどQ&A Guide「マナー（大型荷物のご案内）」"
+  },
+  {
+   "id": "10-7",
+   "title": "料理の返品は「説明と違う」時だけ——好みは理由にならない",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Restaurant Web Experts, Restaurant Etiquette Myths: 6 Rules You Can Relax（Peggy Post／Emily Post Institute の見解を引用）"
+  },
+  {
+   "id": "10-8",
+   "title": "割り勘か別会計かは「注文前」に決める",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Restaurant Web Experts, Restaurant Etiquette Myths: 6 Rules You Can Relax（Peggy Post／Emily Post Institute の見解を引用）"
+  },
+  {
+   "id": "10-9",
+   "title": "ビュッフェは毎回新しい皿、トングは料理ごとに",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "AARP, Modern Manners: Buffet Rules Everyone Should Know（Lizzie Post）"
+  },
+  {
+   "id": "10-10",
+   "title": "レイトチェックアウトは「要求」でなく事前の「お願い」",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Splash Travels, Hotel Employees Say These Things Make You One Of Their Favorite Guests（ホテル従業員と作法専門家の証言集）"
+  },
+  {
+   "id": "10-11",
+   "title": "旅館の浴衣は「右前」、館内で着てよい範囲は宿の案内で確かめる",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Karinoya Learning Room, Etiquette at a Hot Spring Ryokan（出典として日本旅館協会「Yukata」「How to enjoy staying at a RYOKAN」を明記）"
+  },
+  {
+   "id": "10-12",
+   "title": "旅館の食事と布団は「宿の時刻」に合わせる——遅れる時は先に連絡",
+   "category": "ホテル・レストラン",
+   "primaryAxis": "食事・もてなし",
+   "secondaryAxes": [
+    "訪問・旅行・移動"
+   ],
+   "source": "Karinoya Learning Room, Etiquette at a Hot Spring Ryokan（出典として日本旅館協会の各案内を明記）"
+  },
+  {
+   "id": "11-22",
+   "title": "温泉・銭湯は「洗ってから入る」——湯船は洗う場所ではない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "JNTO (Japan National Tourism Organization), Enjoy Bath Culture in Japan"
+  },
+  {
+   "id": "11-23",
+   "title": "湯に入れるのは体だけ——タオル・髪・水着は入れない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "JNTO (Japan National Tourism Organization), Enjoy Bath Culture in Japan"
+  },
+  {
+   "id": "11-24",
+   "title": "のれんの男女を確認する——朝夕で入れ替わる宿もある",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "JNTO (Japan National Tourism Organization), Enjoy Bath Culture in Japan"
+  },
+  {
+   "id": "11-25",
+   "title": "タトゥーがある場合は「行く前に施設へ確認」が作法",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "JNTO (Japan National Tourism Organization), Enjoy Bath Culture in Japan"
+  },
+  {
+   "id": "11-26",
+   "title": "脱衣所に戻る前に、体を拭いてから出る",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "JNTO, How to Best Enjoy Japan's Onsen（JNTO 公式入浴ガイド。Japan Harbor の JNTO 引用まとめ経由で確認）"
+  },
+  {
+   "id": "11-27",
+   "title": "咳とくしゃみはティッシュか肘で——手のひらで受けない",
+   "category": "暮らしの細部",
+   "primaryAxis": "日常生活",
+   "secondaryAxes": [],
+   "source": "CDC, Healthy Habits: Coughing and Sneezing"
+  },
+  {
+   "id": "12-34",
+   "title": "後ろから来る者がラインを選ぶ——前方の人を危険にさらさない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIS (International Ski and Snowboard Federation), 10 FIS Rules for Conduct of Skiers and Snowboarders"
+  },
+  {
+   "id": "12-35",
+   "title": "止まる場所と再発進——狭い場所・合流点では止まらない",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIS (International Ski and Snowboard Federation), 10 FIS Rules for Conduct of Skiers and Snowboarders"
+  },
+  {
+   "id": "12-36",
+   "title": "事故に遭ったら援助と身元交換——目撃者も止まる",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "FIS (International Ski and Snowboard Federation), 10 FIS Rules for Conduct of Skiers and Snowboarders"
+  },
+  {
+   "id": "12-37",
+   "title": "レーンは速さで選ぶ——追い越しは壁際で、休む時は端に寄る",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "Swim England ガイダンスに基づく Wells Cathedral School プール利用案内, Lane swimming etiquette"
+  },
+  {
+   "id": "12-38",
+   "title": "レースは横に2人まで——止まる・歩く時は端へ寄って合図する",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "Road Runners Club of America (RRCA), Runner Etiquette"
+  },
+  {
+   "id": "12-39",
+   "title": "グループライドは声と手信号を後ろへ回す——車輪の重なりは禁止",
+   "category": "ゲーム・スポーツ",
+   "primaryAxis": "趣味・推し活",
+   "secondaryAxes": [],
+   "source": "British Cycling, Guide to riding in a group"
+  }
+ ]
+}
