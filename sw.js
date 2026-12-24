@@ -1219,10 +1219,14 @@ var PRECACHE_URLS = [
 "/vocab/elements-addon.css",
 "/vocab/elements-addon.js",
 "/vocab/etymology.json",
+"/vocab/expansion-addon.css",
+"/vocab/expansion-addon.js",
 "/vocab/flipside-vocab.js",
+"/vocab/illustrations.js",
 "/vocab/known-check.js",
 "/vocab/known-check.json",
 "/vocab/lottie.min.js",
+"/vocab/meanings.js",
 "/vocab/motion.js",
 ];
 var PRECACHE_FULL_URLS = [
