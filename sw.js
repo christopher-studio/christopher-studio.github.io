@@ -775,6 +775,7 @@ var PRECACHE_URLS = [
  "/photo-wall/three.min.js",
  "/portal-index-ext.js",
  "/portal-index.js",
+ "/portal-views.js",
  "/shortcuts/",
  "/signs/",
  "/signs/apple-touch-icon-b.png",
