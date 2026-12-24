@@ -73,6 +73,11 @@ function tile(r){
   if (r.img){
     var im = document.createElement('img');
     im.src = 'img/' + r.img; im.alt = bt(r.title); im.loading = 'lazy';
+    im.addEventListener('error', function(){
+      ph.innerHTML = '';
+      var ni = document.createElement('div'); ni.className = 'noimg'; ni.textContent = bt(r.title);
+      ph.appendChild(ni);
+    });
     ph.appendChild(im);
   } else {
     var ni = document.createElement('div'); ni.className = 'noimg'; ni.textContent = bt(r.title);
@@ -116,6 +121,7 @@ function openCard(id, push){
   if (r.img){
     hero.hidden = false;
     var im = document.getElementById('d-img');
+    im.onerror = function(){ hero.hidden = true; };
     im.src = 'img/' + r.img; im.alt = bt(r.title);
     var cr = document.getElementById('d-credit');
     cr.textContent = '';
