@@ -10,8 +10,14 @@
    ratio pinch zoom, two-finger centroid orbit and two-finger twist
    roll. Tap a pin for its card, tap again (or the card button) for the
    full detail, empty-space tap closes the card, double-tap resets, no
-   selection ring, no auto-rotation. Fullscreen is a fixed inset-0 layer
-   (not the FS API). */
+   selection ring, no auto-rotation. The globe lives behind the
+   "Open the Globe" button and opens as a fixed inset-0 layer (not the
+   FS API). Zoom goes deep (dist down to 1.18): heritage clusters split
+   into individual pins as you approach, pin sprites shrink with depth
+   so dense regions stay separable, and at close range a tap (or a
+   mouse hover) first raises a small preview chip — kind, name, place —
+   before the card, so a pin identifies itself on the spot without a
+   precision tap or a trip to the detail screen. */
 (function () {
   "use strict";
   var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
@@ -19,8 +25,8 @@
     globeTitle: { ja: "地球 — 作品と世界遺産と無形文化遺産の場所", en: "The Globe — Where the Works, World Heritage & Intangible Heritage Are", ko: "지구 — 작품과 세계유산의 장소", es: "El globo — dónde están las obras y el Patrimonio Mundial", fr: "Le globe — où se trouvent les œuvres et le patrimoine mondial", zh: "地球 — 作品与世界遗产所在地", zht: "地球 — 作品與世界遺產所在地", pt: "O globo — onde estão as obras e o Patrimônio Mundial", de: "Der Globus — wo die Werke & Welterbestätten sind", it: "Il globo — dove sono le opere e i siti del Patrimonio Mondiale" },
     globeBasis: { ja: "配置の根拠：全ピンを実際の緯度・経度に配置（世界遺産＝UNESCO公式座標、作品の場所＝Wikidataで裏取りした実座標、無形文化遺産＝座標を裏取りできた30要素のみ）", en: "Placement: every pin at its real latitude/longitude (World Heritage = official UNESCO coordinates; work places = Wikidata-verified coordinates; Intangible Heritage = only the 30 elements with a verified point)", ko: "배치 근거: 모든 핀을 실제 위도·경도에 배치 (세계유산=UNESCO 공식 좌표, 작품 장소=Wikidata로 확인한 실좌표)", es: "Base: cada marcador en su latitud/longitud real (Patrimonio Mundial = coordenadas oficiales UNESCO; lugares = coordenadas verificadas en Wikidata)", fr: "Base : chaque repère à sa latitude/longitude réelle (patrimoine mondial = coordonnées officielles UNESCO ; lieux = coordonnées vérifiées sur Wikidata)", zh: "布局依据：所有标记均按真实经纬度放置（世界遗产＝UNESCO官方坐标，作品地点＝Wikidata核实坐标）", zht: "佈局依據：所有標記均按真實經緯度放置（世界遺產＝UNESCO官方座標，作品地點＝Wikidata核實座標）", pt: "Base: cada marcador em sua latitude/longitude real (Patrimônio Mundial = coordenadas oficiais da UNESCO; lugares = coordenadas verificadas no Wikidata)", de: "Grundlage: jede Nadel an ihrem echten Breiten-/Längengrad (Welterbe = offizielle UNESCO-Koordinaten; Orte = Wikidata-geprüfte Koordinaten)", it: "Base: ogni segnaposto alla sua reale latitudine/longitudine (Patrimonio Mondiale = coordinate ufficiali UNESCO; luoghi = coordinate verificate su Wikidata)" },
     globeTip: { ja: "ドラッグで回転 · ピンチでズーム · ピンをタップ", en: "Drag to rotate · pinch to zoom · tap a pin", ko: "드래그로 회전 · 핀치로 확대 · 핀을 탭", es: "Arrastra para girar · pellizca para ampliar · toca un marcador", fr: "Glisser pour pivoter · pincer pour zoomer · toucher un repère", zh: "拖动旋转 · 双指缩放 · 点按标记", zht: "拖動旋轉 · 雙指縮放 · 點按標記", pt: "Arraste para girar · pinçe para ampliar · toque num marcador", de: "Ziehen zum Drehen · Ziehen zum Zoomen · Nadel antippen", it: "Trascina per ruotare · pizzica per zoomare · tocca un segnaposto" },
-    fs: { ja: "全画面", en: "Fullscreen", ko: "전체 화면", es: "Pantalla completa", fr: "Plein écran", zh: "全屏", zht: "全螢幕", pt: "Tela cheia", de: "Vollbild", it: "Schermo intero" },
-    fsExit: { ja: "全画面を終わる", en: "Exit fullscreen", ko: "전체 화면 종료", es: "Salir de pantalla completa", fr: "Quitter le plein écran", zh: "退出全屏", zht: "退出全螢幕", pt: "Sair da tela cheia", de: "Vollbild beenden", it: "Esci da schermo intero" },
+    globeGo: { ja: "地球儀をひらく", en: "Open the Globe", ko: "지구본 열기", es: "Abrir el globo", fr: "Ouvrir le globe", zh: "打开地球仪", zht: "打開地球儀", pt: "Abrir o globo", de: "Globus öffnen", it: "Apri il globo" },
+    globeLine: { ja: "作品と世界遺産と無形文化遺産の場所を、実際の緯度・経度で。ピンをタップすると、その場所のことが分かる。", en: "Every work, World Heritage site and intangible heritage element at its real latitude and longitude — tap a pin to see what is there.", ko: "작품과 세계유산, 무형문화유산의 장소를 실제 위도·경도에. 핀을 탭하면 그 장소가 보인다.", es: "Cada obra, sitio del Patrimonio Mundial y elemento inmaterial en su latitud y longitud reales: toca un marcador para ver qué hay allí.", fr: "Chaque œuvre, site du patrimoine mondial et élément immatériel à sa vraie latitude/longitude — touchez un repère pour voir ce qui s'y trouve.", zh: "每件作品、世界遗产与非物质文化遗产都在其真实经纬度上——点按标记即可查看那里有什么。", zht: "每件作品、世界遺產與非物質文化遺產都在其真實經緯度上——點按標記即可查看那裡有什麼。", pt: "Cada obra, sítio do Patrimônio Mundial e elemento imaterial em sua latitude e longitude reais — toque num marcador para ver o que há lá.", de: "Jedes Werk, jede Welterbestätte und jedes immaterielle Erbe an seinem echten Breiten- und Längengrad – tippen Sie auf eine Nadel, um zu sehen, was dort ist.", it: "Ogni opera, sito del Patrimonio Mondiale ed elemento immateriale alla sua reale latitudine e longitudine: tocca un segnaposto per vedere cosa c'è." },
     showAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
     showHeritage: { ja: "世界遺産", en: "World Heritage", ko: "세계유산", es: "Patrimonio Mundial", fr: "Patrimoine mondial", zh: "世界遗产", zht: "世界遺產", pt: "Patrimônio Mundial", de: "Welterbe", it: "Patrimonio Mondiale" },
     showWorks: { ja: "作品", en: "Works", ko: "작품", es: "Obras", fr: "Œuvres", zh: "作品", zht: "作品", pt: "Obras", de: "Werke", it: "Opere" },
@@ -114,7 +120,9 @@
     document.getElementById("globeTitle").textContent = tx("globeTitle");
     document.getElementById("globeBasis").textContent = tx("globeBasis");
     document.getElementById("globeTip").textContent = tx("globeTip");
-    document.getElementById("globeFs").textContent = tx(fsOn ? "fsExit" : "fs");
+    document.getElementById("globeFs").textContent = tx("close");
+    document.getElementById("globeGo").textContent = tx("globeGo");
+    document.getElementById("globeLine").textContent = tx("globeLine");
     gcClose.textContent = tx("close");
     refreshChips();
   }
@@ -151,7 +159,7 @@
   }
 
   var renderer, scene, camera, spinG, globeMesh;
-  var dist = 2.95, DIST_MIN = 1.55, DIST_MAX = 4.4;
+  var dist = 2.95, DIST_MIN = 1.18, DIST_MAX = 4.4;
   var HOME = { yaw: -3.98, pitch: 0.55 };
   var homeQuat = null; // HOME as a quaternion (Euler YXZ = Ry(yaw) * Rx(pitch), the old group nesting)
   var vel = { yaw: 0, pitch: 0 }; // rad per ms, cube-style smoothed flick velocity
@@ -230,7 +238,7 @@
           var sp = sprite(shapeTex(TYPEMETA[type].shape, TYPEMETA[type].color), 0.052);
           sp.position.copy(latLon(p.lat, p.lon, 1.014));
           spinG.add(sp);
-          workSprites.push({ sprite: sp, kind: "work", key: key, type: type, lat: p.lat, lon: p.lon, place: p });
+          workSprites.push({ sprite: sp, kind: "work", key: key, type: type, lat: p.lat, lon: p.lon, place: p, bs: 0.052 });
         });
       });
     });
@@ -244,7 +252,7 @@
       var sp = sprite(shapeTex("circle", ICHCOLOR), 0.046);
       sp.position.copy(latLon(p.lat, p.lon, 1.012));
       spinG.add(sp);
-      ichSprites.push({ sprite: sp, kind: "ich", pin: p, lat: p.lat, lon: p.lon });
+      ichSprites.push({ sprite: sp, kind: "ich", pin: p, lat: p.lat, lon: p.lon, bs: 0.046 });
     });
   }
   function heritageEnabled(h) {
@@ -255,9 +263,13 @@
     return HERITAGE.filter(heritageEnabled);
   }
   function cellFor() {
+    // cell size follows zoom depth: the closer you get, the finer the
+    // grid, until every pin stands individually (dist <= 1.6)
     if (dist > 3.35) return 22;
-    if (dist > 2.75) return 11;
-    if (dist > 2.15) return 5;
+    if (dist > 2.85) return 12;
+    if (dist > 2.35) return 6;
+    if (dist > 1.95) return 3;
+    if (dist > 1.6) return 1.5;
     return 0; // individual pins
   }
   function buildHeritageLayer() {
@@ -270,7 +282,7 @@
         var sp = sprite(dotTex(HCAT[h.cat]), 0.03);
         sp.position.copy(latLon(h.lat, h.lon, 1.009));
         spinG.add(sp);
-        heritageSprites.push({ sprite: sp, kind: "heritage", items: [h], lat: h.lat, lon: h.lon });
+        heritageSprites.push({ sprite: sp, kind: "heritage", items: [h], lat: h.lat, lon: h.lon, bs: 0.03 });
       });
     } else {
       var cells = {};
@@ -292,10 +304,26 @@
         }
         sp.position.copy(latLon(la, lo, 1.009));
         spinG.add(sp);
-        heritageSprites.push({ sprite: sp, kind: items.length === 1 ? "heritage" : "cluster", items: items, lat: la, lon: lo });
+        heritageSprites.push({ sprite: sp, kind: items.length === 1 ? "heritage" : "cluster", items: items, lat: la, lon: lo, bs: items.length === 1 ? 0.03 : 0.085 });
       });
     }
+    refreshPinScales();
     updateCount();
+  }
+  /* Pin sprites shrink as the camera closes in, so at deep zoom a pin
+     covers a small patch of ground and dense regions stay separable
+     instead of merging into one big overlapping blob (factor 1 at the
+     home distance, where the original sizes were tuned). */
+  function pinFactor() {
+    var f = (dist - 0.85) / 2.1;
+    return Math.max(0.30, Math.min(1, f));
+  }
+  function refreshPinScales() {
+    var f = pinFactor();
+    function set(r) { var s = (r.bs || 0.03) * f; r.sprite.scale.set(s, s, 1); }
+    workSprites.forEach(set);
+    ichSprites.forEach(set);
+    heritageSprites.forEach(set);
   }
   function visibleWorkCount() {
     if (state.mode === "heritage") return 0;
@@ -319,8 +347,73 @@
     if (state.mode !== "heritage") buildWorkSprites();
     buildIchSprites();
     buildHeritageLayer();
+    refreshPinScales();
     closeCard();
     draw();
+  }
+
+  /* ---------- close-range preview chip ----------
+     At close range (dist <= PREVIEW_DIST) the first tap on a pin — or,
+     with a mouse, simply hovering it — raises a small chip anchored to
+     the pin: kind, name and place, readable on the spot. It is a light
+     step before the card (tap the same pin again for the card, and once
+     more for the detail). The chip is pointer-events:none, so it can
+     never block a tap on another pin, and it follows its pin while the
+     globe glides. Far away it never appears: the wide view stays clean. */
+  var PREVIEW_DIST = 2.0;
+  var previewEl = document.getElementById("globePreview");
+  var gpType = document.getElementById("gpType"), gpName = document.getElementById("gpName"), gpMeta = document.getElementById("gpMeta");
+  var previewRec = null;
+  var lastTapPreview = null; // {rec, t}: the pin the last tap previewed (survives the pointerdown dismiss)
+  function fillPreview(rec) {
+    if (rec.kind === "work") {
+      var w = workByKey[rec.key]; if (!w) return false;
+      gpType.textContent = tx(TYPEMETA[rec.type].label);
+      gpType.style.color = TYPEMETA[rec.type].color;
+      gpName.textContent = txd(w.title);
+      var pl = txd(rec.place.n), ar = txd(w.artist);
+      gpMeta.textContent = pl + (ar ? " · " + ar : "");
+    } else if (rec.kind === "ich") {
+      var p = rec.pin;
+      gpType.textContent = tx("showIch");
+      gpType.style.color = ICHCOLOR;
+      gpName.textContent = txd(p.name);
+      gpMeta.textContent = (lang() === "ja" ? p.countryJa : p.countryEn) + (p.year ? " · " + p.year : "");
+    } else {
+      var h = rec.items[0];
+      gpType.textContent = tx("showHeritage") + " · " + tx(h.cat === "C" ? "catC" : h.cat === "N" ? "catN" : "catM");
+      gpType.style.color = HCAT[h.cat];
+      gpName.textContent = txd(h.name);
+      gpMeta.textContent = h.country + (h.year ? " · " + h.year : "");
+    }
+    return true;
+  }
+  function showPreview(rec) {
+    if (!fillPreview(rec)) return;
+    previewRec = rec;
+    previewEl.hidden = false;
+    positionPreview();
+  }
+  function hidePreview() {
+    previewRec = null;
+    if (previewEl) previewEl.hidden = true;
+  }
+  function positionPreview() {
+    if (!previewRec || !renderer) return;
+    if (dist > PREVIEW_DIST + 0.15) { hidePreview(); return; }
+    var v = new THREE.Vector3();
+    previewRec.sprite.getWorldPosition(v);
+    var camDir = camera.position.clone().normalize();
+    if (v.clone().normalize().dot(camDir) < 1.03 / dist) { previewEl.hidden = true; return; }
+    v.project(camera);
+    if (v.z > 1) { previewEl.hidden = true; return; }
+    var r = wrap.getBoundingClientRect();
+    var x = (v.x * 0.5 + 0.5) * r.width, y = (-v.y * 0.5 + 0.5) * r.height;
+    x = Math.max(76, Math.min(r.width - 76, x));
+    y = Math.max(58, y);
+    previewEl.style.left = x + "px";
+    previewEl.style.top = y + "px";
+    previewEl.hidden = false;
   }
 
   /* ---------- card ---------- */
@@ -332,6 +425,7 @@
   gcClose.addEventListener("click", closeCard);
   function closeCard() { selected = null; card.hidden = true; gcDesc.hidden = true; }
   function showWorkCard(rec) {
+    hidePreview();
     var w = workByKey[rec.key]; if (!w) return;
     selected = rec;
     gcImg.src = w.img || ""; gcImg.alt = "";
@@ -352,6 +446,7 @@
     card.hidden = false;
   }
   function showHeritageCard(rec) {
+    hidePreview();
     var h = rec.items[0];
     selected = rec;
     gcImg.src = h.img || ""; gcImg.alt = "";
@@ -372,6 +467,7 @@
     card.hidden = false;
   }
   function showIchCard(rec) {
+    hidePreview();
     var p = rec.pin;
     selected = rec;
     gcImg.onerror = function () { gcImg.style.display = "none"; };
@@ -393,21 +489,32 @@
     card.hidden = false;
   }
 
-  /* ---------- fullscreen (fixed layer, per STUDIO rule) ---------- */
+  /* ---------- the globe layer (fixed inset-0, per STUDIO rule) ----------
+     The globe opens from the globeGo button into #globeLayer, a fixed
+     layer covering the whole viewport with no page chrome visible; the
+     close button (or Escape) returns to the page. exitFs() keeps its
+     name: the card actions call it before handing over to a detail. */
+  var layer = document.getElementById("globeLayer");
   var fsOn = false;
+  function openGlobe() {
+    if (fsOn) return;
+    fsOn = true;
+    layer.hidden = false;
+    document.body.style.overflow = "hidden";
+    boot();
+    setTimeout(resize, 60);
+  }
   function exitFs() {
     if (!fsOn) return;
     fsOn = false;
-    wrap.classList.remove("globe-fs-on");
-    document.getElementById("globeFs").textContent = tx("fs");
-    resize();
+    layer.hidden = true;
+    document.body.style.overflow = "";
+    hidePreview();
+    closeCard();
   }
-  document.getElementById("globeFs").addEventListener("click", function () {
-    fsOn = !fsOn;
-    wrap.classList.toggle("globe-fs-on", fsOn);
-    this.textContent = tx(fsOn ? "fsExit" : "fs");
-    setTimeout(resize, 60);
-  });
+  document.getElementById("globeGo").addEventListener("click", openGlobe);
+  document.getElementById("globeFs").addEventListener("click", exitFs);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") exitFs(); });
 
   /* ---------- trackball orbit (the ARCADE Rubik's cube model, module 08) ----------
      The cube orbits its CAMERA about the camera's own current up/right
@@ -451,7 +558,13 @@
   }
 
   /* ---------- render loop (on demand, like the ART era map) ---------- */
-  function draw() { if (renderer) renderer.render(scene, camera); }
+  var lastScaleDist = -1;
+  function draw() {
+    if (!renderer) return;
+    if (Math.abs(dist - lastScaleDist) > 0.002) { lastScaleDist = dist; refreshPinScales(); }
+    renderer.render(scene, camera);
+    positionPreview();
+  }
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animMode = null; vel.yaw = 0; vel.pitch = 0; }
   function startAnim(mode) { if (anim) return; animMode = mode; animLast = 0; anim = requestAnimationFrame(animStep); }
   function animStep(ts) {
@@ -514,6 +627,7 @@
 
       var tex = new THREE.TextureLoader().load("img/earth-blue-marble.jpg", function () { draw(); });
       tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // sharper geography at grazing angles and deep zoom
       globeMesh = new THREE.Mesh(
         new THREE.SphereGeometry(1, 64, 48),
         new THREE.MeshLambertMaterial({ map: tex })
@@ -556,6 +670,7 @@
   canvas.addEventListener("pointerdown", function (e) {
     boot();
     stopAnim();
+    hidePreview();
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(ptrs).length === 2) {
       dragging = false; moved = 999;
@@ -653,12 +768,21 @@
     if (moved < 8) {
       var now = e.timeStamp;
       if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 48) {
-        lastTap = null; startReset(); return;
+        lastTap = null; lastTapPreview = null; hidePreview(); startReset(); return;
       }
       lastTap = { t: now, x: e.clientX, y: e.clientY };
       if (!booted) return;
       var rec = pickPin(e);
-      if (!rec) { closeCard(); return; }
+      if (!rec) { lastTapPreview = null; hidePreview(); closeCard(); return; }
+      if (rec.kind !== "cluster" && dist <= PREVIEW_DIST &&
+          !(lastTapPreview && lastTapPreview.rec === rec && now - lastTapPreview.t < 5000)) {
+        // first tap on this pin at close range: the light preview step
+        lastTapPreview = { rec: rec, t: now };
+        showPreview(rec);
+        return;
+      }
+      lastTapPreview = null;
+      hidePreview();
       if (selected && rec.sprite === selected.sprite) {
         // second tap on the same pin
         if (rec.kind === "work") { exitFs(); if (window.ART_openDetail) window.ART_openDetail(rec.key, false); }
@@ -679,6 +803,14 @@
       startAnim("inertia");
     }
   }
+  canvas.addEventListener("pointermove", function (e) {
+    // mouse only: hovering a pin at close range identifies it on the spot
+    if (e.pointerType !== "mouse" || e.buttons !== 0 || !booted || dist > PREVIEW_DIST || !card.hidden) return;
+    var rec = pickPin(e);
+    if (rec && rec.kind !== "cluster") { if (previewRec !== rec) showPreview(rec); }
+    else hidePreview();
+  });
+  canvas.addEventListener("pointerleave", function () { if (card.hidden) hidePreview(); });
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointercancel", onUp);
   canvas.addEventListener("wheel", function (e) {
@@ -693,6 +825,7 @@
   var langSel = document.getElementById("langSel");
   if (langSel) langSel.addEventListener("change", function () {
     applyTexts();
+    if (previewRec) fillPreview(previewRec);
     if (selected) {
       if (selected.kind === "work") showWorkCard(selected); else if (selected.kind === "ich") showIchCard(selected); else if (selected.kind === "heritage") showHeritageCard(selected);
     }
