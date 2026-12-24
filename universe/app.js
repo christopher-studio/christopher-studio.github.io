@@ -9,15 +9,17 @@
      linked rooms end up as close as the no-overlap spacing allows.
      Fixed exclusion zones keep the Sun and Earth clear of every region.
    - Constellation size = card count of the room. Every star is a
-     GLOWING 3D dot (bright core + halo, additive blending) placed at
-     its own radius inside the constellation — layered depth shells,
-     so nearer stars read larger and the field has true depth; the
-     on-sky layout (which ray each star sits on) is unchanged. Star
-     size AND glow strength = per-room log-normalised representative
-     number (card.b; bn = (b-0.25)/0.75 in [0,1]), but EVERY star
-     keeps a high floor of size and brightness: real-device legibility
-     comes first, and a bigger number only makes a star larger and
-     more strongly glowing — never dimmer. Behind everything sits a
+     SOLID 3D SPHERE (InstancedMesh — the same construction as the
+     BRAIN knowledge map: real geometry, shaded, with its own
+     emissive floor) placed at its own radius inside the
+     constellation — layered depth shells, so nearer stars read
+     larger and the field has true depth; the on-sky layout (which
+     ray each star sits on) is unchanged. Star size AND brightness =
+     per-room log-normalised representative number (card.b; bn =
+     (b-0.25)/0.75 in [0,1]), but EVERY star keeps a high floor of
+     size and brightness: real-device legibility comes first, and a
+     bigger number only makes a star larger and brighter — never
+     dimmer. Behind everything sits a
      background starfield (13,000 stars on layered shells 750..1600,
      40% gathered into a soft Milky-Way band) that fills every
      direction, zenith to nadir: pure sky texture — NOT cards, never
@@ -43,8 +45,8 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星は光るドットで、星座ごとに奥行き（距離の層）のある3D空間に配置しています。どの星もはっきり見える明るさが下限で、代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）が大きい星ほど大きく強く光ります。背景に敷いた星も全天に立体的に散らしたもので、カードではなく星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル',dots:'国ドット',cpTitle:'国を探す',cpSearch:'国名で検索',dotsBasis:' 国ドットモード：地球の陸地を約5.8万個のドットの集まりで表し（国境データ＝Natural Earth 110m）、国を選ぶと他のドットが暗く落ち、その国のドットだけが大きく橙色に光ります。国の形の薄い塗りと輪郭線も重ね、国名はリーダー線つきラベルで示します。地球のドットをタップしても国を特定できます。'},
-en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Each star is a glowing dot placed in real 3D space, with depth layers inside every constellation. Every star keeps a floor of clear visibility; a larger representative number (citations / popularity / sales..., log-normalised per room) makes a star bigger and more strongly glowing. The background stars are spread through the whole sky in 3D too — they are not cards, only the texture of the sky. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal',dots:'Country dots',cpTitle:'Find a country',cpSearch:'Search countries',dotsBasis:' Country-dots mode: the land is drawn as a field of about 58k dots (borders: Natural Earth 110m). Pick a country and every other dot dims down while that country\u2019s dots grow and glow orange, with a thin fill and outline of its shape underneath and its name on a leader-line label. Tapping the dotted globe also identifies a country.'}};
+const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星は立体の球で、星座ごとに奥行き（距離の層）のある3D空間に配置しています。どの星もはっきり見える明るさが下限で、代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）が大きい星ほど大きく強く光ります。背景に敷いた星も全天に立体的に散らしたもので、カードではなく星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル',dots:'国ドット',cpTitle:'国を探す',cpSearch:'国名で検索',dotsBasis:' 国ドットモード：地球の陸地を約5.8万個のドットの集まりで表し（国境データ＝Natural Earth 110m）、国を選ぶと他のドットが暗く落ち、その国のドットだけが大きく橙色に光ります。国の形の薄い塗りと輪郭線も重ね、国名はリーダー線つきラベルで示します。地球のドットをタップしても国を特定できます。'},
+en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Each star is a solid sphere placed in real 3D space, with depth layers inside every constellation. Every star keeps a floor of clear visibility; a larger representative number (citations / popularity / sales..., log-normalised per room) makes a star bigger and brighter. The background stars are spread through the whole sky in 3D too — they are not cards, only the texture of the sky. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal',dots:'Country dots',cpTitle:'Find a country',cpSearch:'Search countries',dotsBasis:' Country-dots mode: the land is drawn as a field of about 58k dots (borders: Natural Earth 110m). Pick a country and every other dot dims down while that country\u2019s dots grow and glow orange, with a thin fill and outline of its shape underneath and its name on a leader-line label. Tapping the dotted globe also identifies a country.'}};
 let REQ_LANG=LANG; if(!T[LANG])LANG='en'; /* page UI ships ja/en only: an unsupported ?lang must not kill the page. REQ_LANG keeps the visitor's language for country names (all 10 languages). */
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
@@ -72,6 +74,41 @@ function pointsMaterial(coreR,haloK){ const m=new THREE.ShaderMaterial({transpar
   vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),2.0,44.0); gl_Position=projectionMatrix*mv;}',
   fragmentShader:'varying vec3 vC; uniform float uCore; uniform float uHalo; void main(){ float d=length(gl_PointCoord-0.5)*2.0; float core=pow(smoothstep(uCore,0.0,d),1.5); float halo=pow(max(0.0,1.0-d),1.8)*uHalo; float b=core*1.5+halo; gl_FragColor=vec4(vC*b,1.0); }'});
   pointMats.push(m); return m; }
+/* Card stars as SOLID SPHERES (2026-12-24, Ryuichi: match the BRAIN
+   knowledge map). One shared geometry + material for every room's
+   InstancedMesh: SphereGeometry(1, 20, 14) — the BRAIN map's
+   construction (instanced real spheres, standard material, generated
+   PMREM environment); the segment count is set for THIS page's
+   closest view (the camera never leaves the centre and the fov floor
+   is 16, so the largest star tops out near 270 device px, where a
+   20-segment rim deviates from a true circle by under 2 px — no
+   visible facets — while the 12,052 instances stay light enough to
+   draw every frame). The material takes its sheen from a code-generated PMREM
+   environment (canvas softbox sheet, no image files — the standing
+   3D quality rule) and its colour per instance via setColorAt. The
+   emissive term is patched to the instance colour, so every star is
+   self-luminous with a high brightness floor and can never sink into
+   black; the scene's existing Sun directional + ambient lights add
+   real shading on top. No new lights are added — the Earth's settled
+   lighting (U-1) must not change. */
+let starSphereGeo=null, starSphereMat=null;
+function starEnvTexture(){ const cv=document.createElement('canvas'); cv.width=1024; cv.height=512;
+  const g=cv.getContext('2d'); const grad=g.createLinearGradient(0,0,0,512);
+  grad.addColorStop(0,'#8fb4e8'); grad.addColorStop(0.45,'#dfeaff'); grad.addColorStop(1,'#1a2438');
+  g.fillStyle=grad; g.fillRect(0,0,1024,512);
+  const softbox=(x,y,w,h,a)=>{ const rg=g.createRadialGradient(x+w/2,y+h/2,4,x+w/2,y+h/2,w*0.62);
+    rg.addColorStop(0,'rgba(255,255,255,'+a+')'); rg.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=rg; g.fillRect(x-w*0.2,y-h*0.4,w*1.4,h*1.8);
+    g.fillStyle='rgba(255,255,255,'+Math.min(1,a+0.25)+')'; g.fillRect(x,y,w,h); };
+  softbox(330,26,380,120,0.95); softbox(60,90,120,220,0.55); softbox(850,80,110,240,0.6);
+  const tex=new THREE.CanvasTexture(cv); tex.mapping=THREE.EquirectangularReflectionMapping;
+  const pm=new THREE.PMREMGenerator(renderer); pm.compileEquirectangularShader();
+  const rt=pm.fromEquirectangular(tex); tex.dispose(); pm.dispose(); return rt.texture; }
+function makeStarSpheres(){ if(starSphereGeo)return;
+  starSphereGeo=new THREE.SphereGeometry(1,20,14);
+  starSphereMat=new THREE.MeshStandardMaterial({roughness:0.34,metalness:0.05,envMapIntensity:0.55,emissive:0xffffff,emissiveIntensity:0.62});
+  try{ starSphereMat.envMap=starEnvTexture(); }catch(e){}
+  starSphereMat.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= vColor;'); }; }
 function build(){
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3000); camera.position.set(0,0,0);
@@ -143,7 +180,7 @@ function build(){
       P.forEach((p,i)=>{p.x*=0.995;p.y*=0.995; const o=P[(i*7+3)%P.length]; const dx=p.x-o.x,dy=p.y-o.y,d2=dx*dx+dy*dy+4; p.x+=dx/d2*0.6; p.y+=dy/d2*0.6;}); }
     const C=centers[r.id]; const up=Math.abs(C.y)>DOME*0.92?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
     const tx=new THREE.Vector3().crossVectors(up,C).normalize(); const ty=new THREE.Vector3().crossVectors(C,tx).normalize();
-    const geo=new THREE.BufferGeometry(); const arr=new Float32Array(cs.length*3); const col=new Float32Array(cs.length*3); const siz=new Float32Array(cs.length);
+    const col=new Float32Array(cs.length*3); const siz=new Float32Array(cs.length);
     const base=new THREE.Color(r.color);
     cs.forEach((c,i)=>{ /* real 3D depth: the star stays on the same ray
         from the centre as its disc position (the data layout is
@@ -153,16 +190,42 @@ function build(){
         projection on the dome. */
       const layer=(Math.floor(rnd()*5)-2)/2+(rnd()*2-1)*0.20;
       const v=C.clone().addScaledVector(tx,P[i].x*S).addScaledVector(ty,P[i].y*S).normalize().multiplyScalar(DOME+layer*Rloc*0.55); c._v=v;
-      arr.set([v.x,v.y,v.z],i*3);
-      /* glow mapping on the real representative number: bn in [0,1]
-         (card.b floor is 0.25). EVERY star keeps a clearly visible
-         floor of size and brightness — real-device legibility first;
-         a larger number only makes the star bigger, whiter and more
-         strongly glowing. */
+      /* brightness mapping on the real representative number: bn in
+         [0,1] (card.b floor is 0.25). EVERY star keeps a clearly
+         visible floor of size and brightness — real-device legibility
+         first; a larger number only makes the star bigger, whiter and
+         brighter. */
       const bn=clamp(((c.b==null?0.25:c.b)-0.25)/0.75,0,1);
       const cc=base.clone().lerp(new THREE.Color('#ffffff'),0.25+bn*0.55).multiplyScalar(0.88+0.30*bn); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=7.0+Math.pow(bn,1.5)*11.0; });
-    geo.setAttribute('position',new THREE.BufferAttribute(arr,3)); geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
-    const pts=new THREE.Points(geo,pointsMaterial()); pts.userData.room=r.id; scene.add(pts);
+    /* Solid spheres, one InstancedMesh per room: instance i = card i,
+       at the same position (c._v), in the same colour, with the sphere
+       diameter equal to the old sprite size — the on-screen footprint
+       and the layout are unchanged, only the rendering is. Picking
+       never used this object (it projects card positions in screen
+       space); starStats reads the instance matrices instead. */
+    makeStarSpheres();
+    /* Per-room frustum culling, the way the old Points had it: r147's
+       Frustum tests geometry.boundingSphere only, and InstancedMesh
+       defaults frustumCulled to false, so each room gets a clone of
+       the shared unit sphere whose boundingSphere is set to the
+       room's real extent (centre C, radius = farthest star + its
+       radius) and frustumCulled is switched back on below. Off-screen
+       constellations then cost no draw, exactly as before; the
+       geometry itself stays the shared unit sphere. */
+    let md=0; cs.forEach((c,i)=>{ const d=c._v.distanceTo(C)+siz[i]*0.5; if(d>md)md=d; });
+    const sgeo=starSphereGeo.clone(); sgeo.boundingSphere=new THREE.Sphere(C.clone(),md);
+    const pts=new THREE.InstancedMesh(sgeo,starSphereMat,cs.length);
+    { const _m4=new THREE.Matrix4(), _q0=new THREE.Quaternion(), _sv=new THREE.Vector3(), _cc=new THREE.Color();
+      cs.forEach((c,i)=>{ const rr=siz[i]*0.5; _sv.set(rr,rr,rr); _m4.compose(c._v,_q0,_sv); pts.setMatrixAt(i,_m4);
+        /* the colour array was tuned for additive glow (white-lerped,
+           up to ×1.18); fed raw into a lit material it clips to white
+           and the room colour is lost. Scaled by 0.62 the emissive +
+           Sun directional + ambient + env stack peaks near the old
+           glow brightness while the hue survives — the same balance
+           the BRAIN map's unscaled colours get from its softer lights. */
+        _cc.setRGB(col[i*3]*0.62,col[i*3+1]*0.62,col[i*3+2]*0.62); pts.setColorAt(i,_cc); });
+      pts.instanceMatrix.needsUpdate=true; if(pts.instanceColor)pts.instanceColor.needsUpdate=true; }
+    pts.userData.room=r.id; pts.frustumCulled=true; scene.add(pts);
     const lg=new THREE.BufferGeometry(); const la=new Float32Array(es.length*6);
     es.forEach((e,i)=>{ const A=cs[e[0]]._v,B=cs[e[1]]._v; la.set([A.x,A.y,A.z,B.x,B.y,B.z],i*6); });
     lg.setAttribute('position',new THREE.BufferAttribute(la,3));
@@ -244,8 +307,8 @@ function build(){
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
     pins:()=>pinData.map(p=>({kind:p.kind,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
     setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} },
-    starStats:()=>{ const rr=[],ss=[]; Object.values(roomObjs).forEach(o=>{ const p=o.pts.geometry.getAttribute('position'), s=o.pts.geometry.getAttribute('psize');
-      for(let i=0;i<p.count;i++){ rr.push(Math.hypot(p.getX(i),p.getY(i),p.getZ(i))); ss.push(s.getX(i)); } });
+    starStats:()=>{ const rr=[],ss=[]; Object.values(roomObjs).forEach(o=>{ const a=o.pts.instanceMatrix.array;
+      for(let i=0;i<o.pts.count;i++){ rr.push(Math.hypot(a[i*16+12],a[i*16+13],a[i*16+14])); ss.push(Math.hypot(a[i*16],a[i*16+1],a[i*16+2])*2); } });
       rr.sort((a,b)=>a-b); ss.sort((a,b)=>a-b); const q=(a,f)=>a[Math.min(a.length-1,Math.floor(a.length*f))];
       return {n:rr.length,rMin:rr[0],rP10:q(rr,0.1),rP50:q(rr,0.5),rP90:q(rr,0.9),rMax:rr[rr.length-1],sMin:ss[0],sP50:q(ss,0.5),sMax:ss[ss.length-1]}; },
     dots:{ set:setDotMode, select:(en)=>{ if(!dotData)return -2; const i=dotData.countries.findIndex(c=>c.names.en===en); if(i>=0)selectCountry(i); return i; }, sel:()=>dotSel, ready:()=>!!dotPts, mode:()=>dotMode } };
