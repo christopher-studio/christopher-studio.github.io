@@ -322,6 +322,7 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="stylesheet" href="papers-mow.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -357,6 +358,35 @@ section.fields:not(.open) .fld-chev{transform:rotate(-90deg)}
         <span class="sticker" data-i18n="stickerNew" data-i18n-full>新着は順次追加中</span>
       </div>
     </header>
+    <div class="colswitch" role="group" aria-label="Collection">
+      <button type="button" class="colbtn" id="colbtn-papers" aria-pressed="true">
+        <span class="t">やさしい論文</span>
+        <span class="n">世界の論文 163本をやさしく読む</span>
+      </button>
+      <button type="button" class="colbtn" id="colbtn-mow" aria-pressed="false">
+        <span class="t">世界の記憶</span>
+        <span class="n" id="colbtn-mow-n">ユネスコ「世界の記憶」国際登録</span>
+      </button>
+    </div>
+
+    <section id="view-mow" hidden aria-label="Memory of the World">
+      <div class="mow-countline">
+        <span class="count-chip" id="mow-count"></span>
+        <span class="sticker">ユネスコ公式登録</span>
+      </div>
+      <p class="mow-lede">ユネスコの「世界の記憶（Memory of the World）」は、建物ではなく、紙や石、フィルムに残された人類の記録を守る仕組みです。国際登録の全件を、所蔵機関・登録年とともに並べました。</p>
+      <section class="search-card" aria-label="Search the register">
+        <label for="mow-q">世界の記憶をさがす</label>
+        <div class="search-row">
+          <input id="mow-q" type="search" autocomplete="off" placeholder="登録名・国・所蔵機関（例：アンネの日記、敦煌）">
+        </div>
+        <p class="hits" id="mow-hits"></p>
+      </section>
+      <div class="chips" id="mow-regions" role="group" aria-label="Region"></div>
+      <div class="chips" id="mow-sort" role="group" aria-label="Sort"></div>
+      <main class="mow-shelf" id="mow-list" aria-live="polite"></main>
+    </section>
+
 
     <section class="fields" aria-label="Fields">
       <h2 class="fields-h"><span data-i18n="fieldsTitle" data-i18n-full>分野から入る</span></h2>
@@ -419,6 +449,11 @@ section.fields:not(.open) .fld-chev{transform:rotate(-90deg)}
   </div>
 
   <!-- ================= DETAIL ================= -->
+  
+  <div id="view-mow-detail" hidden>
+    <button type="button" class="mow-back" id="btn-mow-back">← 世界の記憶の一覧へ戻る</button>
+    <div id="mow-detail"></div>
+  </div>
   <div id="view-detail" hidden>
     <button class="back-btn" id="btn-back" type="button">← <span data-i18n="backList" data-i18n-full>一覧へもどる</span></button>
     <article class="detail" id="detail"></article>
@@ -426,6 +461,8 @@ section.fields:not(.open) .fld-chev{transform:rotate(-90deg)}
 
 </div>
 <script src="papers-data.js"></script>
+<script src="papers-mow-data.js"></script>
+<script src="papers-mow.js"></script>
 <script src="papers-review.js"></script>
 <script>
 /* STUDIO R — page dictionary for the global language switcher (LANG-SNIPPET v1).
