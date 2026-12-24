@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>STUDIO Universe — 星座で見るSTUDIO</title>
+<style>
+*{box-sizing:border-box;margin:0} html,body{height:100%;background:#05070f;color:#e8e6df;font-family:system-ui,"Hiragino Sans",sans-serif;overflow:hidden}
+#app{position:relative;width:100%;height:100%}
+#app.fs{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:999;background:#05070f}
+canvas{display:block;touch-action:none}
+.hud{position:absolute;pointer-events:none} .hud>*{pointer-events:auto}
+#topbar{top:0;left:0;right:0;display:flex;gap:8px;align-items:flex-start;padding:64px 12px 8px}
+#title{background:rgba(10,13,24,.82);border:1px solid #2a3050;border-radius:12px;padding:8px 12px;max-width:62%}
+#title h1{font-size:16px;letter-spacing:.08em} #title p{font-size:11px;color:#a9adc0;margin-top:2px}
+.btn{background:rgba(10,13,24,.85);color:#e8e6df;border:1px solid #2a3050;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+#side{top:120px;left:12px;width:196px;max-height:52%;overflow:auto;background:rgba(10,13,24,.85);border:1px solid #2a3050;border-radius:12px;padding:8px}
+#side h2{font-size:11px;color:#a9adc0;margin:2px 2px 6px}
+.room-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:none;color:#e8e6df;font-size:12px;padding:4px 4px;cursor:pointer;border-radius:6px}
+.room-row:hover{background:#1a2038}.dot{width:10px;height:10px;border-radius:50%;flex:none}.cnt{margin-left:auto;color:#a9adc0;font-size:11px}
+#panel{position:absolute;left:12px;bottom:12px;max-width:min(430px,calc(100% - 24px));background:rgba(10,13,24,.9);border:1px solid #2a3050;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55}
+#panel summary{cursor:pointer;color:#ffd166}
+#card{position:absolute;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:rgba(12,16,30,.95);border:1px solid #3a4266;border-radius:14px;padding:14px;display:none}
+#card h3{font-size:15px;margin:4px 0 6px}#card .meta{font-size:12px;color:#a9adc0;line-height:1.6}
+#card a{display:inline-block;margin-top:10px;background:#ffd166;color:#191204;padding:8px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+#card .x{float:right}
+.lbl{position:absolute;transform:translate(-50%,-130%);font-size:11px;letter-spacing:.06em;color:#e8e6df;text-shadow:0 1px 6px #000;pointer-events:none;white-space:nowrap}
+#ctl{top:64px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#ctl label{background:rgba(10,13,24,.85);border:1px solid #2a3050;border-radius:999px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+@media(max-width:640px){#side{display:none}#title{max-width:56%}}
+</style></head><body>
+<div id="app">
+ <div class="hud" id="topbar"><div id="title"><h1 id="t-title">STUDIO 宇宙 — 星座マップ</h1><p id="t-sub">星座＝部屋／星＝カード。星の並びと線は、カード同士の実データの関係で決まります。</p></div></div>
+ <div class="hud" id="ctl">
+   <button class="btn" id="btn-fs">全画面</button>
+   <button class="btn" id="btn-lang">EN</button>
+   <button class="btn" id="btn-home">全天に戻る</button>
+   <label><input type="checkbox" id="chk-art" checked> <span id="t-art">星座イラスト</span></label>
+   <label><span id="t-op">濃さ</span><input type="range" id="rng-op" min="0" max="60" value="16" style="width:80px"></label>
+ </div>
+ <div class="hud" id="side"><h2 id="t-legend">17星座（部屋）— タップで寄る</h2><div id="rooms"></div></div>
+ <details id="panel" class="hud"><summary id="t-basis-t">配置と線の根拠</summary><div id="t-basis" style="margin-top:6px"></div></details>
+ <div id="card"><button class="btn x" id="card-x">×</button><div class="meta" id="card-room"></div><h3 id="card-title"></h3><div class="meta" id="card-meta"></div><a id="card-link" href="#" target="_blank" rel="noopener">この部屋で詳しく見る</a></div>
+ <div id="labels"></div>
+</div>
+<script src="three.min.js"></script><script src="app.js"></script>
+</body></html>
