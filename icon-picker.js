@@ -241,7 +241,8 @@
     + ".sip .sip-export{margin-top:12px;width:100%;background:#FFB340;border:0;color:#191A1E;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}"
     + ".sip ol{margin:10px 0 0;padding-left:20px;font-size:12.5px;line-height:1.7;color:#CFC9BA}"
     + ".sip h4{font-size:13px;letter-spacing:.1em;margin:18px 0 4px}"
-    + ".sip .sip-copy{margin-top:8px;background:transparent;border:1px solid rgba(237,232,220,.25);color:#EDE8DC;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer}";
+    + ".sip .sip-copy{margin-top:8px;background:transparent;border:1px solid rgba(237,232,220,.25);color:#EDE8DC;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer}"
+    + ".sip .ctrl-body{margin-top:12px}";
   var style = document.createElement("style");
   style.textContent = CSS;
   document.head.appendChild(style);
@@ -257,8 +258,34 @@
     if (document.querySelector(".sip")) return;
     var sec = el("section", "sip");
     sec.setAttribute("aria-label", T.title);
-    var h = el("h3", null, T.title);
-    sec.appendChild(h);
+    /* portal only (2026-12-23, Ryuichi order): the section wears the
+       same entry design as the portal's customize button — mono caps
+       kick, bold title, chevron — starts collapsed, and its body sits
+       in .ctrl-body (the portal stylesheet hides it while collapsed
+       and styles the head). Other rooms keep the plain heading. */
+    var body = sec;
+    if (ROOM === "portal") {
+      sec.classList.add("sip-collapsed");
+      var head = el("div", "ctrl-head");
+      head.setAttribute("role", "button"); head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
+      var ht = el("div", "ctrl-headtext");
+      ht.appendChild(el("div", "ctrl-kick", "APP ICON"));
+      ht.appendChild(el("h3", "ctrl-title", T.title));
+      head.appendChild(ht);
+      head.addEventListener("click", function () {
+        var c = sec.classList.toggle("sip-collapsed");
+        head.setAttribute("aria-expanded", c ? "false" : "true");
+      });
+      head.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); head.click(); }
+      });
+      sec.appendChild(head);
+      body = el("div", "ctrl-body");
+      sec.appendChild(body);
+    } else {
+      sec.appendChild(el("h3", null, T.title));
+    }
     var row = el("div", "sip-row");
     var opts = {};
     ["a", "b", "c"].forEach(function (v) {
@@ -280,17 +307,17 @@
       opts[v] = b;
       row.appendChild(b);
     });
-    sec.appendChild(row);
+    body.appendChild(row);
     var applied = el("p", "sip-applied", "");
-    sec.appendChild(applied);
-    sec.appendChild(el("p", null, T.note));
+    body.appendChild(applied);
+    body.appendChild(el("p", null, T.note));
 
     var createBtn = el("button", "sip-create-btn", T.create);
     createBtn.type = "button";
-    sec.appendChild(createBtn);
+    body.appendChild(createBtn);
     var maker = buildMaker();
     maker.style.display = "none";
-    sec.appendChild(maker);
+    body.appendChild(maker);
     createBtn.addEventListener("click", function () {
       maker.style.display = maker.style.display === "none" ? "block" : "none";
     });

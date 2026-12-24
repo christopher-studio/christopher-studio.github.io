@@ -1847,6 +1847,25 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
 .pr-share select{background:var(--coal,#17181C);color:var(--bone,#EDE8DC);border:1.5px solid var(--edge,#2A2B31);border-radius:10px;padding:8px 10px;font-size:13.5px}
 .pr-share button{background:var(--rec,#FF3B30);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
 .pr-note{font-size:12px;color:var(--dim,#A79F8E);line-height:1.6;margin-top:6px}
+/* ---- bottom control row (2026-12-23, Ryuichi order): the customize
+   entry, the room-card export and the app-icon picker share ONE design
+   — the customize head (dark panel, mono caps kick, bold title, right
+   chevron) — start collapsed, and sit side by side in a single row. ---- */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;width:min(1060px,100%);max-width:1060px;margin:26px auto 8px;padding:0 clamp(12px,3vw,28px);box-sizing:border-box;position:relative;z-index:1}
+.ctrl-row>.scz-settings,.ctrl-row>#prShare,.ctrl-row>.sip{flex:1 1 300px;min-width:0;margin:0}
+.ctrl-row>.scz-settings{max-width:none}
+.ctrl-panel{background:#131418;border:1px solid #2B2C33;border-radius:16px;color:#EDE8DC;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.ctrl-row>#prShare{width:auto;padding:15px 18px 13px}
+.ctrl-row>#prShare.ctrl-collapsed{padding:12px 18px}
+.ctrl-row>.sip{max-width:none;background:#131418;border:1px solid #2B2C33;padding:15px 18px 13px}
+.ctrl-row>.sip.sip-collapsed{padding:12px 18px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.ctrl-head::after{content:"\25B8";font-size:12px;color:#A79F8E;flex:none;transition:transform .18s ease}
+.ctrl-panel:not(.ctrl-collapsed) .ctrl-head::after,.sip:not(.sip-collapsed) .ctrl-head::after{transform:rotate(90deg)}
+.ctrl-kick{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:.26em;color:#FFB340}
+.ctrl-row .ctrl-title{font-family:"Bricolage Grotesque","Avenir Next",sans-serif;font-size:clamp(18px,2.6vw,23px);font-weight:800;line-height:1.15;letter-spacing:normal;margin:4px 0 0;color:#EDE8DC}
+#prShare.ctrl-collapsed .ctrl-body{display:none}
+.sip.sip-collapsed .ctrl-body{display:none}
 #prAppSlot{margin-top:26px}
 #prAppSlot #appGuideBtn{position:static!important;transform:none!important}
 #prBgmLab{display:inline-block;margin-left:10px;font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.14em;color:var(--dim,#A79F8E)}
@@ -9879,10 +9898,14 @@ function buildBgm(){
 /* ---- P-12: a shareable room card (canvas PNG, deep link printed) ---- */
 function buildShare(){
   var foot=document.querySelector('footer'); if(!foot||document.getElementById('prShare')) return;
-  var sec=document.createElement('div'); sec.className='pr-wrap pr-block'; sec.id='prShare';
+  var sec=document.createElement('div'); sec.className='pr-wrap pr-block ctrl-panel ctrl-collapsed'; sec.id='prShare';
   var opts=Object.keys(NAME).filter(function(h){ return h!=='photo-coach/'; }).map(function(h){ return '<option value="'+h+'">'+NAME[h]+'</option>'; }).join('');
-  sec.innerHTML='<h3>'+esc(t(S.share))+'</h3><div class="pr-share"><select id="prShareSel">'+opts+'</select><button type="button" id="prShareBtn">'+esc(t(S.shareBtn))+'</button></div><p class="pr-note">'+esc(t(S.shareNote))+'</p>';
+  sec.innerHTML='<div class="ctrl-head" role="button" tabindex="0" aria-expanded="false"><div class="ctrl-headtext"><div class="ctrl-kick">EXPORT</div><h3 class="ctrl-title">'+esc(t(S.share))+'</h3></div></div><div class="ctrl-body"><div class="pr-share"><select id="prShareSel">'+opts+'</select><button type="button" id="prShareBtn">'+esc(t(S.shareBtn))+'</button></div><p class="pr-note">'+esc(t(S.shareNote))+'</p></div>';
   foot.parentNode.insertBefore(sec,foot);
+  var prHead=sec.querySelector('.ctrl-head');
+  function prToggle(){ var c=sec.classList.toggle('ctrl-collapsed'); prHead.setAttribute('aria-expanded',c?'false':'true'); }
+  prHead.addEventListener('click',prToggle);
+  prHead.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); prToggle(); } });
   document.getElementById('prShareBtn').addEventListener('click',function(){
     var h=document.getElementById('prShareSel').value; var s=serial();
     loadIdx().then(function(d){
@@ -9908,7 +9931,35 @@ function buildShare(){
   function wrap(x,text,cx,y,maxW,lh){ var words=String(text).split(/\s+/); var line='',yy=y; for(var i=0;i<words.length;i++){ var test=line?line+' '+words[i]:words[i]; if(x.measureText(test).width>maxW&&line){ x.fillText(line,cx,yy); yy+=lh; line=words[i]; } else line=test; } if(line) x.fillText(line,cx,yy); return yy; }
 }
 
-function buildAll(){ [buildTop,buildShelf,buildMeta,buildAppSlot,buildContinue,buildBgm,buildShare].forEach(function(f){ try{ f(); }catch(e){} }); }
+/* ---- bottom control row: gather customize / export / app-icon into
+   one row, in that order. Idempotent; retries while the deferred
+   builders (customize on DOMContentLoaded, icon picker on load) land. */
+var ctrlRowTries=0;
+function buildCtrlRow(){
+  var scz=document.querySelector('.scz-settings');
+  var sip=document.querySelector('.sip');
+  var share=document.getElementById('prShare');
+  if(!scz&&!sip&&!share) return;
+  var row=document.querySelector('.ctrl-row');
+  if(!row){
+    row=document.createElement('div'); row.className='ctrl-row';
+    var foot=document.querySelector('footer');
+    var first=scz||share||sip;
+    if(foot&&foot.parentNode) foot.parentNode.insertBefore(row,foot);
+    else if(first&&first.parentNode) first.parentNode.insertBefore(row,first);
+    else (document.querySelector('main')||document.body).appendChild(row);
+  }
+  /* the icon picker may have parked a bottom-bar spacer right after
+     .sip; keep it trailing the row instead of stranded before it */
+  var sp=null;
+  if(sip&&sip.parentNode!==row&&sip.nextElementSibling&&sip.nextElementSibling.tagName==='DIV'&&sip.nextElementSibling.getAttribute('aria-hidden')==='true'&&sip.nextElementSibling.style.height) sp=sip.nextElementSibling;
+  [scz,share,sip].forEach(function(e){ if(e) row.appendChild(e); });
+  if(sp&&row.parentNode) row.parentNode.insertBefore(sp,row.nextSibling);
+  if(!(scz&&share&&sip)&&ctrlRowTries<14){ ctrlRowTries++; setTimeout(buildCtrlRow,700); }
+}
+window.addEventListener('load',function(){ try{ buildCtrlRow(); }catch(e){} });
+
+function buildAll(){ [buildTop,buildShelf,buildMeta,buildAppSlot,buildContinue,buildBgm,buildShare].forEach(function(f){ try{ f(); }catch(e){} }); try{ buildCtrlRow(); }catch(e){} }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',buildAll); else buildAll();
 document.addEventListener('studio-lang-change',function(){ ['prTop','prShelf','prContinue','prShare'].forEach(function(id){ var e=document.getElementById(id); if(e) e.remove(); }); buildAll(); });
 })();
