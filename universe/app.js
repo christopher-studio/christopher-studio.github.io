@@ -54,7 +54,7 @@ const HOME={yaw:0,pitch:0.46,fov:58};
 let sunMesh, sunGlow, earthMesh, earthGroup, earthSpin, earthGlow, pinPts=null, pinData=[];
 let earthReady=false, earthLoading=false, mode='sky', transT=0;
 let earthDist=ER*3.6, tEarthDist=ER*3.6;
-let previewPin=null, pinLbls=null;
+let previewPin=null, pinLbls=null, selStar=null;
 const EARTH_MIN=ER*1.15, EARTH_MAX=ER*7, CLOSE_DIST=ER*2.2; /* deep zoom: pins separate; below CLOSE_DIST pins get name labels + tap previews */
 let figOn=qs.get('fig')==='on';
 let pointMats=[];
@@ -205,7 +205,7 @@ function build(){
     const bpts=new THREE.Points(bgeo,pointsMaterial(0.34,0.5)); bpts.userData.background=true; scene.add(bpts); }
   /* --- Sun: real-look textured 3D body (procedural solar surface) --- */
   const sunDir=new THREE.Vector3(-0.38,0.52,-0.76).normalize();
-  sunMesh=new THREE.Mesh(new THREE.SphereGeometry(22,48,32),new THREE.MeshBasicMaterial({map:sunTexture()}));
+  sunMesh=new THREE.Mesh(new THREE.SphereGeometry(22,48,32),sunMaterial());
   sunMesh.position.copy(sunDir).multiplyScalar(DOME-60); scene.add(sunMesh);
   sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:0xffb84d,transparent:true,opacity:0.85,depthWrite:false}));
   sunGlow.scale.set(120,120,1); sunGlow.position.copy(sunMesh.position); scene.add(sunGlow);
@@ -213,15 +213,32 @@ function build(){
   earthGroup=new THREE.Group(); const earthDir=new THREE.Vector3(0.28,0.34,-0.90).normalize();
   earthGroup.position.copy(earthDir).multiplyScalar(DOME-110); scene.add(earthGroup);
   earthSpin=new THREE.Group(); earthGroup.add(earthSpin);
-  const earthMat=new THREE.MeshBasicMaterial({color:0x8fb6e8});
+  const earthMat=new THREE.MeshPhongMaterial({color:0x8fb6e8,shininess:30,specular:new THREE.Color(0x54708f)});
   earthMesh=new THREE.Mesh(new THREE.SphereGeometry(ER,64,48),earthMat); earthSpin.add(earthMesh);
-  new THREE.TextureLoader().load('../art/img/earth-blue-marble.jpg',t=>{ earthMat.map=t; earthMat.color.set(0xffffff); earthMat.needsUpdate=true; });
+  /* U-1 (3D quality standard, 2026-12-24): the Sun lights the Earth. A
+     directional light placed at the Sun and aimed at the Earth gives the
+     globe a real day/night terminator instead of the flat unlit Basic
+     look; a faint ambient stands in for earthshine so the night side is
+     dim, never pitch black. Only the Earth material is lit — every other
+     material in the scene is Basic/Shader and ignores the lights. */
+  const sunLight=new THREE.DirectionalLight(0xfff2dd,1.18);
+  sunLight.position.copy(sunMesh.position); sunLight.target.position.copy(earthGroup.position);
+  scene.add(sunLight); scene.add(sunLight.target); scene.add(new THREE.AmbientLight(0x8fb0e8,0.32));
+  new THREE.TextureLoader().load('../art/img/earth-blue-marble.jpg',t=>{ earthMat.map=t; earthMat.color.set(0xffffff);
+    deriveEarthMaps(t.image,earthMat); earthMat.needsUpdate=true; });
   earthGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:0x4d8dff,transparent:true,opacity:0.5,depthWrite:false}));
   earthGlow.scale.set(ER*2.9,ER*2.9,1); earthGroup.add(earthGlow);
+  /* U-3: a thin fresnel rim hugging the limb, weighted toward the sunlit
+     side — the atmosphere edge the flat sprite glow alone cannot draw. */
+  const atmMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.BackSide,
+    uniforms:{uSun:{value:sunMesh.position.clone().sub(earthGroup.position).normalize()}},
+    vertexShader:'varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+    fragmentShader:'uniform vec3 uSun; varying vec3 vN; varying vec3 vW; void main(){ vec3 n=normalize(vN); vec3 v=normalize(cameraPosition-vW); float fr=pow(1.0-abs(dot(n,v)),4.0); float day=clamp(dot(n,uSun)*0.5+0.5,0.0,1.0); gl_FragColor=vec4(vec3(0.32,0.52,1.0)*fr*(0.22+0.78*day)*0.55,1.0); }'});
+  const atm=new THREE.Mesh(new THREE.SphereGeometry(ER*1.07,64,48),atmMat); earthGroup.add(atm);
   applyFigOpacity(); if(!figOn) figGroup.visible=false;
   window.__FIGGROUP__=figGroup;
   bindInput();
-  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0}),
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0,selStar:selStar?String(selStar.id):null}),
     centers, roomObjs, earthGroup, earthSpin,
     screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
@@ -233,6 +250,13 @@ function build(){
       return {n:rr.length,rMin:rr[0],rP10:q(rr,0.1),rP50:q(rr,0.5),rP90:q(rr,0.9),rMax:rr[rr.length-1],sMin:ss[0],sP50:q(ss,0.5),sMax:ss[ss.length-1]}; },
     dots:{ set:setDotMode, select:(en)=>{ if(!dotData)return -2; const i=dotData.countries.findIndex(c=>c.names.en===en); if(i>=0)selectCountry(i); return i; }, sel:()=>dotSel, ready:()=>!!dotPts, mode:()=>dotMode } };
 }
+function sunMaterial(){ /* U-4: limb darkening, the way the real Sun falls off
+   toward its edge (I(mu) = 1 - u(1-mu), u~0.6) — the body reads as a
+   sphere of light instead of a flat orange disc. The procedural surface
+   texture is unchanged; only the shading is new. */
+  return new THREE.ShaderMaterial({uniforms:{map:{value:sunTexture()}},
+  vertexShader:'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+  fragmentShader:'uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float mu=clamp(dot(normalize(vN),normalize(vV)),0.0,1.0); float limb=1.0-0.58*(1.0-pow(mu,0.75)); vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb*limb,1.0); }'}); }
 function sunTexture(){ const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const g=cv.getContext('2d');
   const grad=g.createLinearGradient(0,0,0,256); grad.addColorStop(0,'#ffc65c'); grad.addColorStop(0.5,'#ff9e2c'); grad.addColorStop(1,'#ffc65c');
   g.fillStyle=grad; g.fillRect(0,0,512,256);
@@ -246,6 +270,26 @@ function sunTexture(){ const cv=document.createElement('canvas'); cv.width=512; 
 function glowTexture(){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const g=cv.getContext('2d');
   const gr=g.createRadialGradient(64,64,2,64,64,64); gr.addColorStop(0,'rgba(255,255,255,0.9)'); gr.addColorStop(0.35,'rgba(255,255,255,0.28)'); gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(cv); }
+function deriveEarthMaps(img,mat){ /* U-2: relief + ocean sheen derived from the
+   SAME Blue Marble pixels (no new files, no invented data): deep-blue sea
+   pixels form the ocean mask — oceans take the specular map (sun glint on
+   water), land and ice take the bump map (relief), so the material
+   response follows the real coastlines of the texture itself. */
+  try{ const W=2048,H=1024;
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
+    g.drawImage(img,0,0,W,H); const src=g.getImageData(0,0,W,H).data;
+    const sc=document.createElement('canvas'); sc.width=W; sc.height=H; const sg=sc.getContext('2d'); const sOut=sg.createImageData(W,H);
+    const bc=document.createElement('canvas'); bc.width=W; bc.height=H; const bg2=bc.getContext('2d'); const bOut=bg2.createImageData(W,H);
+    for(let i=0;i<src.length;i+=4){ const r=src[i],gg=src[i+1],b=src[i+2];
+      const ocean=(b>r+18&&b>gg+4&&r<115)?1:0;
+      const lum=r*0.35+gg*0.45+b*0.20;
+      const sv=ocean?130:18;
+      sOut.data[i]=sOut.data[i+1]=sOut.data[i+2]=sv; sOut.data[i+3]=255;
+      const bv=ocean?92:118+lum*0.5;
+      bOut.data[i]=bOut.data[i+1]=bOut.data[i+2]=Math.min(255,bv); bOut.data[i+3]=255; }
+    sg.putImageData(sOut,0,0); bg2.putImageData(bOut,0,0);
+    mat.specularMap=new THREE.CanvasTexture(sc); mat.bumpMap=new THREE.CanvasTexture(bc); mat.bumpScale=0.55;
+  }catch(e){ /* derived maps are an enhancement only: the lit material stands without them */ } }
 /* ---------- constellation figures: the motif drawn BY stars + lines ---------- */
 function figBuilder(){ const g={pts:[],edges:[],fill:null};
   g.pt=(x,y,b)=>{ g.pts.push([x,y,b==null?1:b]); return g.pts.length-1; };
@@ -365,10 +409,18 @@ function loadHeritage(){ if(earthReady||earthLoading)return; earthLoading=true;
   s.onload=()=>{ buildPins(); earthReady=true; earthLoading=false; if(focusBody==='earth'&&mode==='sky')showEarth(); };
   s.onerror=()=>{ earthLoading=false; buildPins(); earthReady=true; };
   document.head.appendChild(s); }
-function pinMaterial(){ /* screen-clamped pin dots: small and separate at every zoom, never merging into blobs */
+function pinMaterial(){ /* screen-clamped pin dots: small and separate at every zoom, never merging into blobs.
+   U-5 (re-judged after the country-dots landing, 2026-12-24): pins stay
+   screen-clamped Points — an InstancedMesh conversion would break the
+   clamp (pins must stay visible far away and separate close up) and the
+   generous ray-threshold tap target. Instead each pin is now SHADED as a
+   lit sphere (pseudo-normal from the point sprite, one fixed light,
+   diffuse + a specular glint), so pins read as small 3D beads on the
+   globe while picking, sizes and colours are byte-for-byte the same
+   grammar as before. */
   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPx:{value:600}},
   vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),4.5,13.0); gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.12,length(d)); gl_FragColor=vec4(vC,a); }'});
+  fragmentShader:'varying vec3 vC; void main(){ vec2 q=gl_PointCoord-0.5; float r=length(q)*2.0; if(r>1.0) discard; vec3 n=vec3(q.x*2.0,-q.y*2.0,sqrt(max(0.0,1.0-r*r))); vec3 L=normalize(vec3(-0.45,0.6,0.65)); float dif=0.5+0.5*max(dot(n,L),0.0); vec3 hv=normalize(L+vec3(0.0,0.0,1.0)); float sp=pow(max(dot(n,hv),0.0),10.0)*0.45; float a=smoothstep(1.0,0.7,r); gl_FragColor=vec4(vC*dif+sp,a); }'});
   pointMats.push(m); return m; }
 function buildPins(){ if(pinPts)return; pinData=[];
   IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').forEach(c=>pinData.push({kind:'work',card:c,lat:c.lat,lng:c.lng}));
@@ -392,7 +444,21 @@ function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(c
 function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
   tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=body==='earth'?36:30; }
-function goHome(){ hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
+/* Star selection — the MEDICINE 3D-map grammar (user, 2026-12-24): one tap
+   selects the star, shows its card AND flies the camera to it. This
+   camera sits at the centre of the sky, so the flight centres the star
+   and narrows the fov to the page's closest setting until the star is
+   right in front of you; the flight runs on the same eased targets as
+   every other camera move here. Tapping another star flies to that one.
+   Tapping the selected star again keeps its card (the detail lives on
+   the card's own links) and the camera stays. Tapping empty sky closes
+   the card and clears the selection WITHOUT moving the camera — the
+   exact clearSelection behaviour of the MEDICINE map. */
+function selectStar(c,room){ if(selStar===c){ showCard(c); return; }
+  selStar=c; focusRoom=room; focusBody=null; syncLines();
+  const vt=viewTargetFor(c._v); tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=16;
+  showCard(c); }
+function goHome(){ selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
   syncLines(); hideCard(); }
 function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); hidePinPreview(); }
@@ -415,15 +481,15 @@ function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style
   $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title||c.id;
   $('#card-meta').innerHTML=[c.year!=null?('年 / Year: '+c.year):'',c.author?('作者 / Author: '+c.author):'',(c.tags&&c.tags.length)?('分類 / Tags: '+c.tags.join(' · ')):'',c.num?('代表数字 / Figure: '+c.num.kind+' = '+c.num.value):''].filter(Boolean).join('<br>');
   const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href=r.url; lk.onclick=null; setCardLink2(deepLinkFor(c)); }
-function showSun(){ focusBodyOn('sun'); $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].sun;
+function showSun(){ selStar=null; focusBodyOn('sun'); $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].sun;
   $('#card-meta').textContent=LANG==='ja'?'STUDIO全体の入口と、今日のおすすめへ。':'Entrance to all of STUDIO and today\u2019s picks.';
   const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href='https://christopher-studio.github.io/'; lk.onclick=null; setCardLink2(null); }
 function earthPinCount(){ const works=IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').length; const her=(window.ART_HERITAGE||[]).length; return {works,her,total:works+her}; }
-function showEarth(){ focusBodyOn('earth'); loadHeritage(); const pc=earthPinCount();
+function showEarth(){ selStar=null; focusBodyOn('earth'); loadHeritage(); const pc=earthPinCount();
   $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].earth;
   $('#card-meta').innerHTML=T[LANG].pins+': '+pc.total+'<br>'+T[LANG].earthMeta+'<br>'+(LANG==='ja'?'タップでもう一度地球を選ぶと、そのまま近づけます。':'Tap the Earth once more to approach it right here.');
   const lk=$('#card-link'); lk.textContent=T[LANG].enter; lk.href='#'; lk.onclick=e=>{ e.preventDefault(); enterEarth(); }; setCardLink2(null); }
-function showPin(p){ hidePinPreview(); const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style.display='block';
+function showPin(p){ selStar=null; hidePinPreview(); const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style.display='block';
   const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href=art.url; lk.onclick=null;
   if(p.kind==='work'){ const c=p.card; $('#card-room').textContent=(LANG==='ja'?art.name.ja:art.name.en)+' — '+(LANG==='ja'?'作品の場所':'Place of a work');
     $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title;
@@ -527,8 +593,8 @@ function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/i
   Object.entries(roomObjs).forEach(([id,o])=>{ (o.cards||[]).forEach(c=>{ const v=c._v.clone().project(camera); if(v.z>1)return;
     const dx=(v.x*0.5+0.5)*innerWidth-cx, dy=(-v.y*0.5+0.5)*innerHeight-cy, d=Math.hypot(dx,dy);
     if(d<bestD){ bestD=d; bestC=c; bestRoom=id; } }); });
-  if(bestC){ if(focusRoom!==bestRoom) focusOn(bestRoom); showCard(bestC); return; }
-  hideCard(); }
+  if(bestC){ selectStar(bestC,bestRoom); return; }
+  selStar=null; hideCard(); }
 /* ---------- country dots mode (Natural Earth borders) ----------
    The land is a field of ~58k dots (Fibonacci sphere samples, each assigned
    to a country by point-in-polygon over Natural Earth 110m borders, baked
