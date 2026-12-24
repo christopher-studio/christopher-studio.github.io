@@ -10700,5 +10700,43 @@ a.lamp:focus-visible{outline:2px solid var(--rec,#FF3B30);outline-offset:3px;bor
   }
 })();
 </script>
+<style id="portal-gridalign-2026-12-24">
+/* ===== portal grid alignment 2026-12-24 (Ryuichi: 「ちゃんと揃えて配置」) =====
+   ONE measure for every section of the portal: the stage's —
+   width min(1240px,100%), centred, side padding clamp(20px,4.5vw,54px),
+   the same box .stage, section.today and body>.intro already use —
+   so the left/right edges of the doors grid, today's viewpoints,
+   the lines-left-behind card, today's shelf and the Control Room
+   all land on the same two vertical lines at every width.
+   The column rhythm follows .doors: gap clamp(20px,3vw,36px),
+   11px in the square-compact range (<=899px), and the control row
+   takes the doors' column count (2, or 3 on wide square screens).
+   Layout only — no colour, art or copy changes. */
+/* pr-wrap blocks at body level (#prContinue; #prShare before it is
+   gathered into the control row): the old 1180px cap and small side
+   padding let their content spill past the stage's edges at wide
+   widths and sit inset at others — give them the stage measure. */
+.pr-wrap{width:min(1240px,100%);max-width:1240px;padding-left:clamp(20px,4.5vw,54px);padding-right:clamp(20px,4.5vw,54px)}
+/* #prTop lives INSIDE .stage (inserted before .doors): it already
+   sits in the stage's content box, so it takes no padding of its own
+   and its content lands exactly on the doors' edges. */
+.stage>.pr-wrap{width:auto;max-width:none;padding-left:0;padding-right:0}
+/* today's digest grid: the doors' gutter, so the column rhythm matches
+   wherever both grids run two columns. */
+.td-grid{gap:clamp(20px,3vw,36px)}
+@media (max-width:899px){body.sq .td-grid{gap:11px}}
+/* the footer takes the same cap, so past 1240px its edges stop
+   wandering off the grid; the signature block starts on the edge. */
+footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
+.studio-foot{padding-left:0;padding-right:0}
+/* Control Room row: off its own 1060px flex measure and onto the
+   portal grid — same container, same columns, same gutter as .doors
+   (2 columns, 3 on wide square screens, stacked full-width on phones,
+   where the panel heads need the full measure to stay readable). */
+.ctrl-row{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,36px);align-items:start;width:min(1240px,100%);max-width:1240px;padding-left:clamp(20px,4.5vw,54px);padding-right:clamp(20px,4.5vw,54px)}
+@media (min-width:1000px){body.sq .ctrl-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:899px){body.sq .ctrl-row{gap:11px}}
+@media (max-width:620px){.ctrl-row{grid-template-columns:1fr}}
+</style>
 </body>
 </html>
