@@ -21,6 +21,8 @@
     show: { ja: "形を見る", en: "Show the shape", ko: "모양 보기", es: "Ver la forma", fr: "Voir la forme", zh: "查看形状", zht: "查看形狀", pt: "Ver a forma", de: "Form ansehen", it: "Mostra la forma" },
     next: { ja: "次の文字", en: "Next letter", ko: "다음 문자", es: "Letra siguiente", fr: "Lettre suivante", zh: "下一个字母", zht: "下一個字母", pt: "Próxima letra", de: "Nächster Buchstabe", it: "Lettera successiva" },
     similar: { ja: "似た形の見分け方", en: "Telling similar signs apart", ko: "비슷한 모양 구별하기", es: "Distinguir señas parecidas", fr: "Distinguer les signes semblables", zh: "区分相似的手势", zht: "區分相似的手勢", pt: "Distinguir sinais parecidos", de: "Ähnliche Zeichen unterscheiden", it: "Distinguere i segni simili" },
+    turns: { ja: "ターン", en: "turns", ko: "턴", es: "turnos", fr: "échanges", zh: "回合", zht: "回合", pt: "turnos", de: "Äußerungen", it: "scambi" },
+    signs: { ja: "件", en: "signs", ko: "개", es: "señas", fr: "signes", zh: "个", zht: "個", pt: "sinais", de: "Zeichen", it: "segni" },
     hand: { ja: "手の形", en: "Handshape", ko: "손 모양", es: "Forma de la mano", fr: "Configuration de la main", zh: "手形", zht: "手形", pt: "Forma da mão", de: "Handform", it: "Forma della mano" },
     place: { ja: "位置", en: "Place", ko: "위치", es: "Lugar", fr: "Emplacement", zh: "位置", zht: "位置", pt: "Local", de: "Ort", it: "Posizione" },
     move: { ja: "動き", en: "Movement", ko: "움직임", es: "Movimiento", fr: "Mouvement", zh: "动作", zht: "動作", pt: "Movimento", de: "Bewegung", it: "Movimento" }
@@ -57,6 +59,19 @@
     if (!fig) return link;
     return '<div class="hx-figcell" data-sign-index="' + idx + '"><div class="hx-fig">' + fig + '</div><div class="hx-figcap">' + link + "</div></div>";
   }
+  /* Folded-index grammar (VOCAB wordbook standard): the top level is a
+     list of folded rows — name + count + chevron — and opening a row
+     shows the unit's full content in place. Nothing is removed. */
+  function countLabel(n, key) {
+    return lang() === "ja" ? n + t(key) : n + " " + t(key);
+  }
+  function foldRow(name, countText, bodyHtml) {
+    return '<button type="button" class="hx-fold-head" aria-expanded="false">' +
+      '<span class="hx-fold-name">' + esc(name) + "</span>" +
+      '<span class="hx-fold-count">' + esc(countText) + "</span>" +
+      '<span class="hx-fold-chev" aria-hidden="true"></span></button>' +
+      '<div class="hx-fold-body" hidden>' + bodyHtml + "</div>";
+  }
   function renderConversations(data, signs) {
     var turns = (data.dialogues || []).map(function (d) {
       var rows = d.turns.map(function (turn, ti) {
@@ -67,7 +82,8 @@
           : parts.join(" → ");
         return '<div class="hx-turn"><span class="hx-speaker">' + (ti % 2 === 0 ? "A" : "B") + "</span> " + inner + "</div>";
       }).join("");
-      return '<div class="hx-dialogue"><h5>' + esc(lang() === "ja" ? d.sceneJa : d.sceneEn) + "</h5>" + rows + "</div>";
+      var scene = lang() === "ja" ? d.sceneJa : d.sceneEn;
+      return '<div class="hx-dialogue hx-fold">' + foldRow(scene, countLabel(d.turns.length, "turns"), rows) + "</div>";
     }).join("");
     return '<section class="hx-addon hx-conv"><h4>' + esc(t("conv")) + '</h4><p class="hx-note">' + esc(t("convNote")) + "</p>" + turns + "</section>";
   }
@@ -104,8 +120,8 @@
         var figHtml = fig ? '<div class="hx-simfig" data-sign-index="' + m.index + '">' + fig + "</div>" : "";
         return "<tr><th>" + figHtml + entryLink(m.index, m.en + "（" + m.ja + "）") + "</th><td>" + esc(m.place[li()]) + "</td><td>" + esc(m.move[li()]) + "</td></tr>";
       }).join("");
-      return '<div class="hx-group"><h5>' + esc(t("hand")) + ": " + esc(g.sharedHandshapeEn) + "</h5>" +
-        '<table class="hx-table"><thead><tr><th></th><th>' + esc(t("place")) + "</th><th>" + esc(t("move")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+      var table = '<table class="hx-table"><thead><tr><th></th><th>' + esc(t("place")) + "</th><th>" + esc(t("move")) + "</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      return '<div class="hx-group hx-fold">' + foldRow(t("hand") + ": " + g.sharedHandshapeEn, countLabel(g.members.length, "signs"), table) + "</div>";
     }).join("");
     return '<section class="hx-addon"><h4>' + esc(t("similar")) + "</h4>" + groups + "</section>";
   }
@@ -204,6 +220,18 @@
       if (!f) return;
       var host = f.closest ? (f.closest('.hx-figcell') || f.closest('.hx-simfig')) : null;
       if (host) host.setAttribute('data-restart', '1');
+    });
+    /* Folded rows (conversations / similar-sign groups): the head button
+       toggles its body in place. Delegated, so it survives rebuilds on
+       language change. */
+    document.addEventListener('click', function (e) {
+      var head = e.target && e.target.closest ? e.target.closest('.hx-fold-head') : null;
+      if (!head) return;
+      var body = head.nextElementSibling;
+      if (!body || !body.classList.contains('hx-fold-body')) return;
+      var open = head.getAttribute('aria-expanded') === 'true';
+      head.setAttribute('aria-expanded', open ? 'false' : 'true');
+      body.hidden = open;
     });
     document.addEventListener('studio-lang-change', function () { builtKey = null; setTimeout(build, 60); });
     setInterval(function () { if (builtKey !== null && lang() !== builtKey) { builtKey = null; build(); } }, 900);
