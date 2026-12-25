@@ -43,8 +43,8 @@
     descMore: { ja: "説明を見る", en: "Read description", ko: "설명 보기", es: "Leer descripción", fr: "Lire la description", zh: "查看说明", zht: "查看說明", pt: "Ler descrição", de: "Beschreibung lesen", it: "Leggi la descrizione" },
     descLess: { ja: "説明を閉じる", en: "Hide description", ko: "설명 닫기", es: "Ocultar descripción", fr: "Masquer la description", zh: "收起说明", zht: "收起說明", pt: "Ocultar descrição", de: "Beschreibung schließen", it: "Nascondi descrizione" },
     close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
-    cpTitle: { ja: "国を探す", en: "Find a country", ko: "국가 찾기", es: "Buscar un país", fr: "Trouver un pays", zh: "查找国家", zht: "查找國家", pt: "Encontrar um país", de: "Land suchen", ru: "Найти страну" },
-    cpSearch: { ja: "国名で検索", en: "Search countries", ko: "국가 이름 검색", es: "Buscar países", fr: "Rechercher un pays", zh: "搜索国家", zht: "搜尋國家", pt: "Pesquisar países", de: "Länder suchen", ru: "Поиск страны" },
+    cpTitle: { ja: "国を探す", en: "Find a country", ko: "국가 찾기", es: "Buscar un país", fr: "Trouver un pays", zh: "查找国家", zht: "查找國家", pt: "Encontrar um país", de: "Land suchen", it: "Trova un paese" },
+    cpSearch: { ja: "国名で検索", en: "Search countries", ko: "국가 이름 검색", es: "Buscar países", fr: "Rechercher un pays", zh: "搜索国家", zht: "搜尋國家", pt: "Pesquisar países", de: "Länder suchen", it: "Cerca paesi" },
     inscribed: { ja: "登録", en: "Inscribed", ko: "등록", es: "Inscrito en", fr: "Inscrit en", zh: "登录于", zht: "登錄於", pt: "Inscrito em", de: "Eingetragen", it: "Iscritto nel" },
     danger: { ja: "危機遺産", en: "In danger", ko: "위험에 처한 유산", es: "En peligro", fr: "En danger", zh: "濒危遗产", zht: "瀕危遺產", pt: "Em perigo", de: "Gefährdet", it: "In pericolo" },
     noGl: { ja: "この端末では3D表示が使えません", en: "3D is not available on this device", ko: "이 기기에서는 3D를 사용할 수 없습니다", es: "El 3D no está disponible en este dispositivo", fr: "La 3D n'est pas disponible sur cet appareil", zh: "此设备无法使用3D", zht: "此裝置無法使用3D", pt: "O 3D não está disponível neste dispositivo", de: "3D ist auf diesem Gerät nicht verfügbar", it: "Il 3D non è disponibile su questo dispositivo" }
