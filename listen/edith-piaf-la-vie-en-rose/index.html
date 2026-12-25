@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Vie en rose — Édith Piaf | SOUND Smart Link</title>
+<meta name="description" content="La Vie en rose — Édith Piaf (1946) を Spotify / Apple Music / YouTube Music で聴く">
+<style>
+:root{--ink:#0d1424;--panel:#16233f;--paper:#f2ead9;--paper-dim:#b9b2a0;--copper:#c98a4b;--line:#2a3a5f;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px}
+.bg{position:fixed;inset:0;background:url('/sound/img/g107.jpg') center/cover;filter:blur(60px) brightness(.35);z-index:-1}
+.pill{position:fixed;top:12px;left:12px;background:rgba(13,20,36,.92);border:1px solid var(--line);color:var(--paper);border-radius:999px;padding:7px 14px;font-size:13px;text-decoration:none;letter-spacing:.12em}
+.lang{position:fixed;top:12px;right:12px;background:rgba(13,20,36,.92);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px}
+main{width:100%;max-width:430px;margin-top:56px;display:flex;flex-direction:column;align-items:center}
+.jacket{width:min(72vw,300px);aspect-ratio:1;border-radius:var(--radius);object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+h1{font-size:24px;line-height:1.3;text-align:center;margin-top:22px}
+.artist{color:var(--paper-dim);margin-top:6px;font-size:15px;text-align:center}
+.year{color:var(--copper);font-size:13px;margin-top:4px;letter-spacing:.08em}
+.choose{margin:26px 0 10px;font-size:14px;color:var(--paper-dim)}
+.list{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.svc{display:flex;align-items:center;gap:12px;padding:16px;text-decoration:none;color:var(--paper);border-top:1px solid var(--line)}
+.svc:first-child{border-top:none}
+.svc-bar{width:5px;align-self:stretch;border-radius:3px}
+.svc-name{font-weight:700;font-size:16px}
+.svc-play{margin-left:auto;background:rgba(242,234,217,.1);border:1px solid var(--line);padding:7px 14px;border-radius:8px;font-size:13px}
+.note{margin-top:16px;font-size:12px;color:var(--paper-dim);text-align:center}
+.back{margin-top:26px;color:var(--copper);text-decoration:none;font-size:14px}
+footer{margin-top:34px;font-size:11px;color:var(--paper-dim);letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<a class="pill" href="/">STUDIO</a>
+<select class="lang" id="langSel" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="zh">简体中文</option><option value="zht">繁體中文</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+<main>
+<img class="jacket" src="/sound/img/g107.jpg" alt="La Vie en rose">
+<h1>La Vie en rose</h1>
+<p class="artist">Edith Piaf</p>
+<p class="year">1946</p>
+<p class="choose" data-i18n="choose">音楽サービスを選ぶ</p>
+<div class="list">
+      <a class="svc" href="https://music.apple.com/us/album/la-vie-en-rose/726378402?i=726378511" rel="noopener"><span class="svc-bar" style="background:#fa243c"></span><span class="svc-name">Apple Music</span><span class="svc-play" data-i18n-play="apple">再生する</span></a>
+      <a class="svc" href="https://open.spotify.com/track/1UnwLYegacqZJFolcNQWmL" data-scheme="spotify:track:1UnwLYegacqZJFolcNQWmL" rel="noopener"><span class="svc-bar" style="background:#1db954"></span><span class="svc-name">Spotify</span><span class="svc-play" data-i18n-play="spotify">再生する</span></a>
+</div>
+<p class="note" data-i18n="note">アプリが入っていれば、そのままアプリで開きます。</p>
+<a class="back" href="/sound/?card=song-107"><span data-i18n="back">SOUND に戻る</span></a>
+<footer>CHRISTOPHER STUDIO — SOUND</footer>
+</main>
+<script>
+var I18N={"choose":{"ja":"音楽サービスを選ぶ","en":"Choose a music service","ko":"음악 서비스를 선택하세요","es":"Elige un servicio de música","fr":"Choisissez un service de musique","zh":"选择音乐服务","zht":"選擇音樂服務","pt":"Escolha um serviço de música","de":"Musikdienst wählen","it":"Scegli un servizio musicale"},"back":{"ja":"SOUND に戻る","en":"Back to SOUND","ko":"SOUND로 돌아가기","es":"Volver a SOUND","fr":"Retour à SOUND","zh":"返回 SOUND","zht":"返回 SOUND","pt":"Voltar ao SOUND","de":"Zurück zu SOUND","it":"Torna a SOUND"},"note":{"ja":"アプリが入っていれば、そのままアプリで開きます。","en":"Opens directly in the app if you have it installed.","ko":"앱이 설치되어 있으면 앱에서 바로 열립니다.","es":"Se abre directamente en la app si la tienes instalada.","fr":"S'ouvre directement dans l'app si elle est installée.","zh":"如果已安装应用，将直接在应用中打开。","zht":"如果已安裝應用程式，將直接在應用程式中開啟。","pt":"Abre direto no app, se estiver instalado.","de":"Öffnet sich direkt in der App, falls installiert.","it":"Si apre direttamente nell'app, se installata."},"play":{"apple":{"ja":"再生する","en":"Play","ko":"재생","es":"Reproducir","fr":"Écouter","zh":"播放","zht":"播放","pt":"Tocar","de":"Abspielen","it":"Riproduci"},"spotify":{"ja":"再生する","en":"Play","ko":"재생","es":"Reproducir","fr":"Écouter","zh":"播放","zht":"播放","pt":"Tocar","de":"Abspielen","it":"Riproduci"},"youtube":{"ja":"再生する","en":"Play","ko":"재생","es":"Reproducir","fr":"Écouter","zh":"播放","zht":"播放","pt":"Tocar","de":"Abspielen","it":"Riproduci"},"amazon":{"ja":"再生する","en":"Play","ko":"재생","es":"Reproducir","fr":"Écouter","zh":"播放","zht":"播放","pt":"Tocar","de":"Abspielen","it":"Riproduci"}}};
+function applyLang(l){
+  if(!I18N.choose[l]) l='en';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(I18N[k]&&I18N[k][l]) el.textContent=I18N[k][l]; });
+  document.querySelectorAll('[data-i18n-play]').forEach(function(el){ var k=el.getAttribute('data-i18n-play'); if(I18N.play[k]&&I18N.play[k][l]) el.textContent=I18N.play[k][l]; });
+  document.documentElement.lang = (l==='zht'?'zh-Hant':l);
+  var sel=document.getElementById('langSel'); if(sel) sel.value=l;
+  try{ localStorage.setItem('studio-lang', l); }catch(e){}
+}
+(function(){
+  var l='ja'; try{ l=localStorage.getItem('studio-lang')||'ja'; }catch(e){}
+  applyLang(l);
+  document.getElementById('langSel').addEventListener('change', function(){ applyLang(this.value); });
+  // App-first open for Spotify: try the app scheme, fall back to the web URL.
+  document.querySelectorAll('a.svc[data-scheme]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var web=a.getAttribute('href'), scheme=a.getAttribute('data-scheme'), done=false;
+      var t=setTimeout(function(){ if(!done){ done=true; location.href=web; } }, 1100);
+      document.addEventListener('visibilitychange', function h(){ if(document.hidden){ done=true; clearTimeout(t); document.removeEventListener('visibilitychange', h); } });
+      location.href=scheme;
+    });
+  });
+})();
+</script>
+</body>
+</html>
