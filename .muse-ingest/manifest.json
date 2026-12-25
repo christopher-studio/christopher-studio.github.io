@@ -1,0 +1,8 @@
+{
+  "target": "transport-test/payload.txt",
+  "sha256": "954aea97fad02b86db6d9b5652a2ab20b0f75c06c603917aa407bc638410c1de",
+  "parts": [
+    ".muse-ingest/chunks/test-payload.part000.b64",
+    ".muse-ingest/chunks/test-payload.part001.b64"
+  ]
+}
