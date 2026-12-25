@@ -396,6 +396,8 @@
       .bh-switch .seg button[aria-pressed="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(10,40,36,.2); }
       .bh-main{ display:flex; gap:16px; align-items:flex-start; }
       .bh-fig{ flex:0 0 218px; margin:0 auto; width:218px; }
+      .bh-fig:has(.b3s-frame){ flex:1 1 420px; width:auto; max-width:640px; }
+      .b3s-frame{ width:100%; height:520px; border:0; border-radius:12px; display:block; background:#101a1f; }
       .bh-fig svg{ width:100%; height:auto; display:block; }
       .bh-panel{ flex:1; min-width:0; }
       .bh-sub{ font-size:.95rem; font-weight:900; margin:18px 0 6px; }
@@ -426,7 +428,7 @@
       .symgrid.mini .chip.tile{ min-height:112px; }
       .symgrid.mini .chip.tile svg{ width:64px; height:64px; }
       .symgrid.mini .chip.tile .picwrap{ width:64px; height:64px; }
-      @media (max-width:560px){ .bh-main{ flex-direction:column; } .bh-fig{ flex-basis:230px; width:230px; } }
+      @media (max-width:560px){ .bh-main{ flex-direction:column; } .bh-fig{ flex-basis:230px; width:230px; } .bh-fig:has(.b3s-frame){ flex-basis:auto; width:100%; } .b3s-frame{ height:430px; } }
 
       /* ---------- detail header structure ---------- */
       .d-head{ display:flex; gap:14px; align-items:flex-start; }
@@ -609,7 +611,6 @@
         <button class="tab" role="tab" id="tab-supp" aria-selected="false" data-view="view-supp" data-i18n="tabSupp">サプリ</button>
         <button class="tab" role="tab" id="tab-map3d" aria-selected="false" data-view="view-map3d" data-i18n="tabMap3d">構造式3Dマップ</button>
         <a id="tab-atlas" href="atlas.html" data-i18n="tabAtlas" style="flex:1 1 0;min-width:max-content;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-weight:700;font-size:.92rem;border-radius:999px;padding:9px 4px;min-height:42px;text-decoration:none">人体の内側</a>
-        <a id="tab-body3d" href="body3d.html" data-i18n="tabBody3d" style="flex:1 1 0;min-width:max-content;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-weight:700;font-size:.92rem;border-radius:999px;padding:9px 4px;min-height:42px;text-decoration:none">人体の内側 3D</a>
       </div>
 
       <!-- ============ 症状チェック ============ -->
@@ -2487,9 +2488,7 @@ else init();
      Report / Request entry shared across ALL STUDIO pages (portal, BRAIN,
      PHOTOS / photo-wall, HANDS / signs, NOBEL, COCKTAILS, PAPERS, FILM,
      medicine-guide, photo-coach, and every future room). Do not remove.
-     New STUDIO pages include this block before <script src="../shared/fullscreen-guard.js"></script>
-<script src="../shared/poster-viewer.js" data-lpv-bind="#detailBody img.pkgthumb"></script>
-</body>, after the
+     New STUDIO pages include this block before </body>, after the
      LANG-SNIPPET block. New cards are built with the entry from the start.
 
      Behaviour:

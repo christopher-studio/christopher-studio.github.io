@@ -432,7 +432,7 @@
       }
     };
  Object.assign(UI, {"stepsT":{"ja":"仕組み3ステップ","en":"How it works — 3 steps","ko":"사용 방법 — 3단계","es":"Cómo funciona: 3 pasos","fr":"Comment ça marche — 3 étapes","zht":"運作方式 — 3 個步驟","pt":"Como funciona — 3 etapas","de":"So funktioniert es – 3 Schritte","it":"Come funziona — 3 passaggi"},"cautT":{"ja":"注意の3点セット","en":"The 3 cautions","ko":"3가지 주의사항","es":"Las tres advertencias","fr":"Les 3 mises en garde","zht":"三項注意事項","pt":"As 3 advertências","de":"Die 3 Warnhinweise","it":"Le 3 avvertenze"},"cautWhy":{"ja":"なぜ危ない","en":"Why it matters","ko":"그것이 중요한 이유","es":"Por qué es importante","fr":"Pourquoi est-ce important ?","zht":"為何這很重要","pt":"Por que isso é importante","de":"Warum das wichtig ist","it":"Perché è importante"},"cautSigns":{"ja":"どうなる","en":"What can happen","ko":"어떤 일이 일어날 수 있을까요?","es":"¿Qué puede pasar?","fr":"Que peut-il se passer ?","zht":"可能會發生什麼情況","pt":"O que pode acontecer","de":"Was kann passieren?","it":"Cosa può succedere"},"cautAct":{"ja":"どうすれば","en":"What to do","ko":"어떻게 해야 할까요?","es":"Qué hacer","fr":"Que faire ?","zht":"該怎麼做","pt":"O que fazer","de":"Was ist zu tun?","it":"Cosa fare"},"askT":{"ja":"確認したいこと","en":"Questions to check","ko":"확인할 질문들","es":"Preguntas para comprobar","fr":"Points à vérifier","zht":"待確認的問題","pt":"Questões a serem verificadas","de":"Zu prüfende Fragen","it":"Domande da verificare"},"scaleT":{"ja":"量のものさし","en":"The dose scale","ko":"용량 척도","es":"La escala de dosis","fr":"L'échelle de dosage","zht":"劑量刻度","pt":"A escala de dosagem","de":"Die Dosierungsskala","it":"La scala delle dosi"},"pairMechLbl":{"ja":"重なる仕組み","en":"Why they overlap","ko":"왜 겹치는가","es":"¿Por qué se solapan?","fr":"Pourquoi se recoupent-ils ?","zht":"為什麼它們會重疊","pt":"Por que elas se sobrepõem","de":"Warum sie sich überschneiden","it":"Perché si sovrappongono"}});
- Object.assign(UI, {"tabMap3d":{"ja":"構造式3Dマップ","en":"3D Structure Map","ko":"3D 구조식 맵","es":"Mapa 3D de estructuras","fr":"Carte 3D des structures","zh":"结构式3D地图","zht":"結構式3D地圖","pt":"Mapa 3D de estruturas","de":"3D-Strukturkarte","it":"Mappa 3D delle strutture"},"tabAtlas":{"ja":"人体の内側","en":"Inside the Human Body","ko":"인체 내부","es":"El interior del cuerpo humano","fr":"L’intérieur du corps humain","zh":"人体内部","zht":"人體內部","pt":"O interior do corpo humano","de":"Das Innere des menschlichen Körpers","it":"L’interno del corpo umano"},"tabBody3d":{"ja":"人体の内側 3D","en":"Inside the Body 3D","ko":"인체 내부 3D","es":"El interior del cuerpo en 3D","fr":"L’intérieur du corps en 3D","zh":"人体内部 3D","zht":"人體內部 3D","pt":"O interior do corpo em 3D","de":"Das Körperinnere in 3D","it":"L’interno del corpo in 3D"},"map3dBtn":{"ja":"構造式3Dマップで見る","en":"View in the 3D Structure Map","ko":"3D 구조식 맵에서 보기","es":"Ver en el mapa 3D de estructuras","fr":"Voir dans la carte 3D des structures","zh":"在结构式3D地图中查看","zht":"在結構式3D地圖中查看","pt":"Ver no mapa 3D de estruturas","de":"In der 3D-Strukturkarte ansehen","it":"Vedi nella mappa 3D delle strutture"},"libModeList":{"ja":"一覧","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"libModeStudy":{"ja":"学ぶ","en":"Study","ko":"학습","es":"Estudiar","fr":"Étudier","zh":"学习","zht":"學習","pt":"Estudar","de":"Lernen","it":"Studia"},"studyBack":{"ja":"成分一覧へ戻る","en":"Back to the ingredient list","ko":"성분 목록으로 돌아가기","es":"Volver a la lista de ingredientes","fr":"Retour à la liste des ingrédients","zh":"返回成分列表","zht":"返回成分列表","pt":"Voltar à lista de ingredientes","de":"Zurück zur Zutatenliste","it":"Torna all'elenco degli ingredienti"}});
+ Object.assign(UI, {"tabMap3d":{"ja":"構造式3Dマップ","en":"3D Structure Map","ko":"3D 구조식 맵","es":"Mapa 3D de estructuras","fr":"Carte 3D des structures","zh":"结构式3D地图","zht":"結構式3D地圖","pt":"Mapa 3D de estruturas","de":"3D-Strukturkarte","it":"Mappa 3D delle strutture"},"tabAtlas":{"ja":"人体の内側","en":"Inside the Human Body","ko":"인체 내부","es":"El interior del cuerpo humano","fr":"L’intérieur du corps humain","zh":"人体内部","zht":"人體內部","pt":"O interior do corpo humano","de":"Das Innere des menschlichen Körpers","it":"L’interno del corpo umano"},"map3dBtn":{"ja":"構造式3Dマップで見る","en":"View in the 3D Structure Map","ko":"3D 구조식 맵에서 보기","es":"Ver en el mapa 3D de estructuras","fr":"Voir dans la carte 3D des structures","zh":"在结构式3D地图中查看","zht":"在結構式3D地圖中查看","pt":"Ver no mapa 3D de estruturas","de":"In der 3D-Strukturkarte ansehen","it":"Vedi nella mappa 3D delle strutture"},"libModeList":{"ja":"一覧","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"libModeStudy":{"ja":"学ぶ","en":"Study","ko":"학습","es":"Estudiar","fr":"Étudier","zh":"学习","zht":"學習","pt":"Estudar","de":"Lernen","it":"Studia"},"studyBack":{"ja":"成分一覧へ戻る","en":"Back to the ingredient list","ko":"성분 목록으로 돌아가기","es":"Volver a la lista de ingredientes","fr":"Retour à la liste des ingrédients","zh":"返回成分列表","zht":"返回成分列表","pt":"Voltar à lista de ingredientes","de":"Zurück zur Zutatenliste","it":"Torna all'elenco degli ingredienti"}});
     function t(key){ var o = UI[key]; if(!o) return key; return o[LANG] || o.en || o.ja; }
 
     /* ================= SYMPTOMS ================= */
@@ -1430,14 +1430,57 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         renderBodyAll();
       }); });
     }
+    /* ---- stage 2: body search figure is the full-3D viewer (body3d-search.html in an iframe, postMessage bridge) ---- */
+    var B3S_FRAME = null, B3S_PARAMS_DONE = false;
+    function b3sPost(){
+      if(!B3S_FRAME || !B3S_FRAME.contentWindow) return;
+      try{ B3S_FRAME.contentWindow.postMessage({ns:"b3s", type:"set",
+        model: state.bodyModel, view: state.bodyView,
+        sel: Array.from(state.bodySel), zoom: state.bodyZoom,
+        inside: state.bodyInside, lang: LANG}, "*"); }catch(e){}
+    }
+    function b3sApplyParams(){
+      if(B3S_PARAMS_DONE) return; B3S_PARAMS_DONE = true;
+      var q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+      var model = q.get("model"), view = q.get("view"), region = q.get("region"), sub = q.get("sub");
+      if(!region && !sub && !model && !view) return;
+      if(model && ["adult","male","female","child"].indexOf(model) >= 0){
+        state.bodyModel = model;
+        if(model === "child" && state.age !== "child"){ state.age = "child"; state.childNote = true; }
+      }
+      if(view === "front" || view === "back") state.bodyView = view;
+      var fold = $("bodyFold"); if(fold) fold.setAttribute("open", "");
+      if(region){
+        var rid = region.split(":")[0], rreg = regById(rid);
+        if(rreg){
+          if(rreg.zoom && !sub){ state.bodyZoom = rreg.zoom; state.bodyZoomFrom = rid; state.bodyZoomSide = region.split(":")[1] || ""; }
+          else state.bodySel.add(region);
+        }
+      }
+      if(sub){
+        var sp = SUB_PARENT[sub.split(":")[0]];
+        if(sp){ state.bodyZoom = {face:"headface", hand:"hand", abdomen:"abdomen", foot:"foot"}[sp] || null; state.bodyZoomFrom = sp; state.bodyZoomSide = sub.split(":")[1] || ""; }
+        state.bodySel.add(sub);
+      }
+      setTimeout(function(){ var f = $("bodyFig"); if(f) f.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
+    }
+    window.addEventListener("message", function(ev){
+      var d = ev.data; if(!d || d.ns !== "b3s") return;
+      if(d.type === "tap" && d.key) selectBodyKey(d.key);
+      if(d.type === "ready") b3sPost();
+    });
     function renderBodyFig(){
       var box = $("bodyFig"); if(!box) return;
       var hero = document.querySelector(".bodyhero");
       if(hero){ hero.style.setProperty("--skin", "#9c6b3f"); hero.style.setProperty("--skin2", "#7f5530"); }
-      box.innerHTML = bodySVG() + '<p class="hint" style="margin-top:6px;font-size:.78rem">'+esc(t("bodyCaption"))+'</p>';
-      box.querySelectorAll(".bodypart").forEach(function(g){
-        g.addEventListener("click", function(){ selectBodyKey(g.getAttribute("data-bkey")); });
-      });
+      b3sApplyParams();
+      if(!B3S_FRAME || !box.contains(B3S_FRAME)){
+        box.innerHTML = '<iframe id="b3sFrame" class="b3s-frame" title="3D body search" src="body3d-search.html?embed=1"></iframe>'
+          + '<p class="hint" style="margin-top:6px;font-size:.78rem">'+esc(t("bodyCaption"))+'</p>';
+        B3S_FRAME = box.querySelector("#b3sFrame");
+        B3S_FRAME.addEventListener("load", function(){ b3sPost(); });
+      }
+      b3sPost();
     }
     function renderBodyPanel(){
       var box = $("bodyPanel"); if(!box) return;
@@ -1458,7 +1501,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         h += '</div>';
         notesForSel().forEach(function(nk){ h += '<div class="bh-note">'+esc(t(nk))+'</div>'; });
         if(state.childNote) h += '<div class="bh-note">'+esc(t("childProfileNote"))+'</div>';
-        if(state.bodyView==="front" && state.bodySel.size) h += '<div style="margin-top:10px"><button type="button" class="ghostbtn" id="insideToggle">'+esc(state.bodyInside ? t("insideHide") : t("insideBtn"))+'</button></div>';
+        if(state.bodySel.size) h += '<div style="margin-top:10px"><button type="button" class="ghostbtn" id="insideToggle">'+esc(state.bodyInside ? t("insideHide") : t("insideBtn"))+'</button></div>';
         h += '<div class="bh-note">'+esc(t("bodyNote"))+'</div>';
         h += '<button type="button" class="cta" id="bodyGoBtn" style="margin-top:12px">'+esc(t("bodyGo"))+'</button>';
       }
@@ -1489,7 +1532,6 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       var z = state.bodyZoom, parent = {headface:"face", hand:"hand", abdomen:"abdomen", foot:"foot"}[z];
       var title = z==="headface" ? (state.bodyZoomFrom==="head" ? L(regById("head")) : L(regById("face"))) : L(regById(parent));
       var h = '<div class="bh-zoom"><h4>'+esc(t("zoomingLbl"))+'：'+esc(title)+'</h4>';
-      h += zoomSVG(z);
       h += '<div class="chips" style="margin-top:10px">';
       SUBS[z].forEach(function(sb){
         var key = sb.id + (state.bodyZoomSide ? ":"+state.bodyZoomSide : "");

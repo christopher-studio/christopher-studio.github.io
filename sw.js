@@ -14268,6 +14268,12 @@ var PRECACHE_FULL_URLS = [
 
   "/medicine-guide/atlas.html",
 "/medicine-guide/body3d.html",
+"/medicine-guide/body3d-search.html",
+"/medicine-guide/body3d-search.js",
+"/medicine-guide/body3d-search-data.js",
+"/medicine-guide/body3d-assets/body3d-search-male.js",
+"/medicine-guide/body3d-assets/body3d-search-female.js",
+"/medicine-guide/body3d-assets/body3d-search-child.js",
 "/medicine-guide/body3d.js",
 "/medicine-guide/body3d-assets/fullscreen-guard.js",
 "/medicine-guide/body3d-assets/body3d-meta.js",

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部位探し 3D | お薬ガイド MEDICINE</title>
+<meta name="description" content="症状を体の部位から探す3Dビューア。実データの人体表面モデル（BodyParts3D／HuBMAP HRA）を回転・拡大・タップで選べます。">
+<style>
+  :root{
+    --bg:#eef3f2; --surface:#ffffff; --surface2:#e3ecea; --ink:#122b28; --ink2:#47635e;
+    --line:#cfddd9; --accent:#0b7285; --accent-ink:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+    line-height:1.65;font-size:16px}
+  body.embed{background:transparent}
+  body.embed .wrap{padding:0;max-width:none}
+  body.embed .pagehead, body.embed .src, body.embed .studio-foot{display:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 48px}
+  .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;text-decoration:none;font-size:.95rem;margin-bottom:8px}
+  .backlink:hover{text-decoration:underline}
+  .intro{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .mark{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+  h1{font-size:1.45rem;margin:2px 0 6px;line-height:1.35}
+  .intro p{margin:0;color:var(--ink2);font-size:.95rem;max-width:760px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  body.embed .card{border:none;border-radius:0;padding:0;background:transparent}
+  .src{margin-top:16px;font-size:.85rem;color:var(--ink2)}
+  .src a{color:var(--accent)}
+  .studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line)}
+  .sf-sig{font-weight:800;letter-spacing:.14em;font-size:.8rem;color:var(--ink2)}
+  .sf-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .sf-links a{color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
+
+  .b3s-stage{position:relative;height:min(72vh,640px);min-height:360px;border-radius:12px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 30%,#22343b 0%,#121e24 55%,#080d10 100%);touch-action:none}
+  body.embed .b3s-stage{height:100dvh;min-height:0;border-radius:0}
+  .b3s-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .b3s-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#cfe0e4;font-size:.9rem;pointer-events:none;text-align:center;padding:20px}
+  .b3s-tools{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:5}
+  .b3s-tool{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(10,18,22,.72);color:#eef4f5;
+    font-size:.8rem;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer;font-family:inherit}
+  .b3s-tool:active{transform:scale(.97)}
+  .b3s-fsonly{display:none}
+  .infs .b3s-fsonly{display:inline-block}
+  .infs #b3sfs{display:none}
+  .b3s-name{position:absolute;top:10px;left:10px;z-index:5;max-width:70%;
+    background:rgba(10,18,22,.72);color:#ffe1a8;border:1px solid rgba(255,255,255,.18);
+    font-size:.86rem;font-weight:700;border-radius:999px;padding:6px 13px;display:none}
+  .b3s-hint{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;font-size:.72rem;color:#9fb6bc;
+    background:linear-gradient(transparent,rgba(4,8,10,.65));pointer-events:none;text-align:center}
+  #fsLayer{display:none}
+  #fsLayer.open{display:flex;position:fixed;inset:0;z-index:100020;background:#0b1114;padding:10px;
+    padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #viewerCard.infs{flex:1;display:flex;flex-direction:column;margin:0;max-width:none;background:#131c20;border-color:#2a3a41;color:#e8f0f2}
+  #viewerCard.infs .b3s-stage{flex:1;height:auto;min-height:0}
+  @media (max-width:560px){ .b3s-stage{height:64vh;min-height:320px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagehead">
+    <a class="backlink" href="./" id="backLink">← お薬ガイドに戻る</a>
+    <div class="intro">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6M7 10.5h10M9 21l3-7 3 7"/></svg>
+      </div>
+      <div>
+        <h1 id="pageTitle">部位探し 3D</h1>
+        <p id="pageLead"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="fsHome">
+    <div class="card" id="viewerCard"><div id="app"></div></div>
+  </div>
+
+  <p class="src" id="srcLine"></p>
+</div>
+
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">MEDICINE</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+
+<div id="fsLayer" aria-hidden="true"></div>
+
+<script src="three-r128.min.js"></script>
+<script src="body3d-assets/fullscreen-guard.js"></script>
+<script src="body3d-search-data.js"></script>
+<script src="body3d-search.js"></script>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search);
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  window.BODY3D_SEARCH_APP.boot({
+    embed: Q.get('embed') === '1',
+    model: Q.get('model') || 'adult',
+    view: Q.get('view') || 'front',
+    zoom: Q.get('zoom') || null,
+    sel: (Q.get('sel') || '').split(',').filter(Boolean),
+    inside: Q.get('inside') === '1'
+  });
+})();
+</script>
+</body>
+</html>
