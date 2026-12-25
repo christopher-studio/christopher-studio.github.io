@@ -636,12 +636,15 @@ function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); l
    on the card popup goes to the room with that card's detail already open.
    Each room accepts ?card=<universe card id> (papers uses its existing
    #p=<slug> hash route; heritage pins use ?heritage=<UNESCO id>).
-   ARCADE has no receiver yet (its body is mid-reconciliation), so its
-   cards keep the single room button — see the lane remainder note. */
+   ARCADE accepts ?game=<view key> at boot (restoreInitialView in its
+   shell module): its view keys are all-lowercase, while universe ids
+   come from the RULES view ids (chessMpView -> chessMp), so the id is
+   lowercased for ARCADE only. Verified live 2026-12-25 (lane C):
+   ?game=chess / chessmp / museum open the matching view. */
 function deepLinkFor(c){ const r=IDX.rooms.find(x=>x.id===c.room); if(!r) return null;
   if(c.room==='papers') return r.url+'#p='+String(c.id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   if(c.room==='film') return r.url+'?film='+encodeURIComponent(c.title||'')+(c.year!=null?('&y='+c.year):'');
-  if(c.room==='arcade') return null;
+  if(c.room==='arcade') return r.url+'?game='+encodeURIComponent(String(c.id).toLowerCase());
   return r.url+'?card='+encodeURIComponent(c.id); }
 function setCardLink2(url){ const lk2=$('#card-link2'); if(!lk2) return;
   if(url){ lk2.style.display=''; lk2.textContent=T[LANG].openCard; lk2.href=url; lk2.onclick=null; }
