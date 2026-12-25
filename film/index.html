@@ -2103,9 +2103,7 @@ function exportDiary(){
     body += '<h2>' + esc(k) + ' (' + arr.length + ') · ' + esc(t("diaryAvg")) + ' ★' + avg + '</h2><ul>'
       + arr.map(function(x){ return '<li>' + esc(dispTitle(x.f)) + ' (' + x.f.year + ')' + (x.r.stars ? ' ★' + x.r.stars : '') + (x.r.memo ? ' — ' + esc(x.r.memo) : '') + '</li>'; }).join("") + '</ul>';
   });
-  var html = '<!DOCTYPE html><html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(t("diaryTitle")) + '</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:28px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:4px}li{margin:4px 0}@media print{body{margin:0}}</style></head><body>' + body + '<script src="../shared/fullscreen-guard.js"></script>
-<script src="../shared/poster-viewer.js" data-lpv-bind="#detail .d-poster img"></script>
-</body></html>';
+  var html = '<!DOCTYPE html><html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(t("diaryTitle")) + '</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:28px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:4px}li{margin:4px 0}@media print{body{margin:0}}</style></head><body>' + body + '</body></html>';
   var win = window.open("", "_blank");
   if (win){ win.document.open(); win.document.write(html); win.document.close(); }
   else {
@@ -4371,5 +4369,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="industry-addon.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
+<script src="../shared/fullscreen-guard.js"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind="#detail .d-poster img"></script>
 </body>
 </html>
