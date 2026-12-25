@@ -4,6 +4,58 @@
 (function () {
   'use strict';
   var DATA = window.HERITAGE_DATA || [];
+  /* perf lane 2 (2026-12-25): detail-only fields (descriptions, lenses,
+     facts) live in whc-detail-*.js, fetched in the background after load
+     and merged into DATA in place; openDetail waits for the merge. */
+  var WHC_DETAIL_CHUNKS = 3, whcDetailPromise = null, whcDetailMerged = false;
+  function mergeWhcDetail() {
+    var byId = {};
+    (window.WHC_DETAIL_PARTS || []).forEach(function (p) { for (var k in p) byId[k] = p[k]; });
+    DATA.forEach(function (r) {
+      var dd = byId[String(r.id)];
+      if (dd) for (var k in dd) r[k] = dd[k];
+    });
+    whcDetailMerged = true;
+  }
+  function ensureWhcDetail() {
+    if (whcDetailMerged) return Promise.resolve();
+    if (!whcDetailPromise) {
+      whcDetailPromise = new Promise(function (res) {
+        var left = WHC_DETAIL_CHUNKS;
+        if (!left) { mergeWhcDetail(); res(); return; }
+        for (var i = 1; i <= WHC_DETAIL_CHUNKS; i++) {
+          var sc = document.createElement('script');
+          sc.src = 'whc-detail-' + i + '.js';
+          sc.onload = sc.onerror = function () { if (--left === 0) { mergeWhcDetail(); res(); } };
+          document.head.appendChild(sc);
+        }
+      });
+    }
+    return whcDetailPromise;
+  }
+
+  /* perf lane 2 (2026-12-25): wall tile backgrounds load only when the tile
+     approaches the viewport (was: every tile fetched its full image at
+     page load, ~68MB across the walls). Fallback without IO: set at once. */
+  var bgObs = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        var el = e.target;
+        el.style.backgroundImage = 'url(' + el.getAttribute('data-bg') + ')';
+        el.removeAttribute('data-bg');
+        bgObs.unobserve(el);
+      }
+    });
+  }, { rootMargin: '900px 0px' }) : null;
+  function lazyBgEl(el) {
+    if (!bgObs) {
+      el.style.backgroundImage = 'url(' + el.getAttribute('data-bg') + ')';
+      el.removeAttribute('data-bg');
+      return;
+    }
+    bgObs.observe(el);
+  }
+
   var LANGS = ['ja', 'en', 'ko', 'es', 'fr', 'zh', 'zht', 'pt', 'de', 'it'];
   var STR = {
     ja: {
@@ -129,7 +181,7 @@
     var meta = (lang() === 'ja' ? r.countries.map(function (c) { return c.ja; }).join('、') : r.countries.map(function (c) { return c.en; }).join(', ')) +
       ' · ' + r.year + S.eraUnit + ' · ' + (lang() === 'ja' ? CAT_JA[r.cat] : CAT_EN[r.cat]) + (r.danger ? ' · ' + S.danger : '');
     var img = r.img
-      ? '<div class="tile-img" style="background-image:url(' + esc(r.img) + ')" role="img" aria-label="' + esc(nameOf(r)) + '"></div>'
+      ? '<div class="tile-img" data-bg="' + esc(r.img) + '" role="img" aria-label="' + esc(nameOf(r)) + '"></div>'
       : '<div class="tile-img h-nophoto"><span>' + esc(nameOf(r).slice(0, 1)) + '</span><em>' + esc(S.noPhoto) + '</em></div>';
     return img + '<div class="tile-cap"><p class="tile-title">' + esc(nameOf(r)) + '</p><p class="tile-meta">' + esc(meta) + '</p></div>';
   }
@@ -148,6 +200,8 @@
       b.type = 'button'; b.className = 'tile'; b.innerHTML = tileHTML(r);
       b.onclick = function () { openDetail(r, false); };
       wallEl.appendChild(b);
+      var timg = b.querySelector('[data-bg]');
+      if (timg) lazyBgEl(timg);
     });
     if (list.length > state.shown) {
       var more = document.createElement('button');
@@ -217,6 +271,10 @@
     return h;
   }
   function openDetail(r, push) {
+    if (!whcDetailMerged) { ensureWhcDetail().then(function () { openDetailNow(r, push); }); return; }
+    openDetailNow(r, push);
+  }
+  function openDetailNow(r, push) {
     if (current && push !== true) histStack.push(current);
     current = r;
     detailIn.innerHTML = detailHTML(r);
@@ -295,6 +353,8 @@
     if (bM) bM.addEventListener('click', function () { sec.style.display = ''; });
     initZoom();
     build();
+    if (document.readyState === 'complete') setTimeout(ensureWhcDetail, 1500);
+    else window.addEventListener('load', function () { setTimeout(ensureWhcDetail, 1500); });
   }
   /* universe-deeplink hook (2026-12-24): open a heritage detail by UNESCO id. */
   window.ART_openHeritage = function (id) {

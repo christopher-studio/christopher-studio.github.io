@@ -139,6 +139,23 @@ function matches(w) {
   }
   return true;
 }
+/* perf lane 2 (2026-12-25): wall tile backgrounds load only when the tile
+   approaches the viewport (was: all 115 full images fetched at page load). */
+var bgObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    if (e.isIntersecting) {
+      var el = e.target;
+      el.style.backgroundImage = "url(" + el.getAttribute("data-bg") + ")";
+      el.removeAttribute("data-bg");
+      bgObs.unobserve(el);
+    }
+  });
+}, { rootMargin: "900px 0px" }) : null;
+function lazyBgEl(el, url) {
+  if (!bgObs) { el.style.backgroundImage = "url(" + url + ")"; return; }
+  el.setAttribute("data-bg", url);
+  bgObs.observe(el);
+}
 function renderWall() {
   var wall = document.getElementById("wall");
   var list = works.filter(matches).slice().sort(function (a, b) {
@@ -158,7 +175,7 @@ function renderWall() {
     var b = document.createElement("button");
     b.className = "tile"; b.type = "button";
     var img = document.createElement("div"); img.className = "tile-img";
-    img.style.backgroundImage = "url(" + w.img + ")";
+    lazyBgEl(img, w.img);
     var cap = document.createElement("div"); cap.className = "tile-cap";
     var tt = document.createElement("p"); tt.className = "tile-title"; tt.textContent = wt(w, "title");
     var tm = document.createElement("p"); tm.className = "tile-meta";

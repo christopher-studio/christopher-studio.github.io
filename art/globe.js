@@ -131,6 +131,29 @@
   var HERITAGE = window.ART_HERITAGE || [];
   var ICHPINS = window.ART_GLOBE_ICH || [];
   var WORKPLACES = window.ART_GLOBE_WORKS || {};
+  /* perf lane 2 (2026-12-25): the globe's data files (heritage pins, ICH
+     pins, work places — 1.24MB) load on first globe open instead of at
+     page load; the globe is a dialog, so nothing else reads them. */
+  var globeDataPromise = null;
+  function assignGlobeData() {
+    HERITAGE = window.ART_HERITAGE || [];
+    ICHPINS = window.ART_GLOBE_ICH || [];
+    WORKPLACES = window.ART_GLOBE_WORKS || {};
+  }
+  function ensureGlobeData() {
+    if (window.ART_HERITAGE && window.ART_GLOBE_ICH && window.ART_GLOBE_WORKS) { assignGlobeData(); return Promise.resolve(); }
+    if (!globeDataPromise) {
+      globeDataPromise = Promise.all(["heritage-data.js", "globe-data.js", "globe-ich-data.js"].map(function (src) {
+        return new Promise(function (res) {
+          var s = document.createElement("script");
+          s.src = src; s.onload = s.onerror = function () { res(); };
+          document.head.appendChild(s);
+        });
+      })).then(assignGlobeData);
+    }
+    return globeDataPromise;
+  }
+
   var WORKS = (window.ART_DATA && window.ART_DATA.works) || [];
   var workByKey = {};
   WORKS.forEach(function (w) { workByKey[w.key] = w; });
@@ -497,6 +520,10 @@
   var layer = document.getElementById("globeLayer");
   var fsOn = false;
   function openGlobe() {
+    if (fsOn) return;
+    ensureGlobeData().then(openGlobeNow);
+  }
+  function openGlobeNow() {
     if (fsOn) return;
     fsOn = true;
     layer.hidden = false;

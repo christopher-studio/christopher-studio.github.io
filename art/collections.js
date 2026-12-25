@@ -21,6 +21,39 @@
     (m.works || []).forEach(function (wk) { if (!musByWork[wk]) musByWork[wk] = m; });
   });
   window.ART_MUS_BY_WORK = musByWork;
+  /* perf lane 2 (2026-12-25): ICH detail fields (summary, official
+     description, lens, domains...) live in ich-detail-*.js, fetched in
+     the background after load and merged into the ICH items in place;
+     opening an ICH detail waits for the merge. */
+  var ICH_DETAIL_CHUNKS = 2, ichDetailPromise = null, ichDetailMerged = false;
+  function mergeIchDetail() {
+    var byKey = {};
+    (window.ICH_DETAIL_PARTS || []).forEach(function (p) { for (var k in p) byKey[k] = p[k]; });
+    ICH.forEach(function (it) {
+      var dd = byKey[it.key];
+      if (dd) for (var k in dd) it[k] = dd[k];
+    });
+    ichDetailMerged = true;
+  }
+  function ensureIchDetail() {
+    if (ichDetailMerged) return Promise.resolve();
+    if (!ichDetailPromise) {
+      ichDetailPromise = new Promise(function (res) {
+        var left = ICH_DETAIL_CHUNKS;
+        if (!left) { mergeIchDetail(); res(); return; }
+        for (var i = 1; i <= ICH_DETAIL_CHUNKS; i++) {
+          var sc = document.createElement("script");
+          sc.src = "ich-detail-" + i + ".js";
+          sc.onload = sc.onerror = function () { if (--left === 0) { mergeIchDetail(); res(); } };
+          document.head.appendChild(sc);
+        }
+      });
+    }
+    return ichDetailPromise;
+  }
+  if (document.readyState === "complete") setTimeout(ensureIchDetail, 2000);
+  else window.addEventListener("load", function () { setTimeout(ensureIchDetail, 2000); });
+
 
   function lang() {
     if (window.ART_getLang) return window.ART_getLang();
@@ -308,6 +341,10 @@
     });
   }
   function openColl(sec, key, fromWork) {
+    if (sec === "ich" && !ichDetailMerged) { ensureIchDetail().then(function () { openCollNow(sec, key, fromWork); }); return; }
+    openCollNow(sec, key, fromWork);
+  }
+  function openCollNow(sec, key, fromWork) {
     var it = findItem(sec, key);
     if (!it) return;
     if (fromWork) collReturnWork = fromWork;
