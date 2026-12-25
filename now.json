@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T07:24:25.151Z",
+ "generatedAt": "2026-12-25T08:05:39.738Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -23,7 +23,7 @@
    "candidates": [
     {
      "room": "cocktails",
-     "href": "https://christopher-studio.github.io/cocktails/",
+     "href": "https://christopher-studio.github.io/cocktails/?card=irish-coffee",
      "img": "https://christopher-studio.github.io/cocktails/img/glass-irish.webp",
      "title": {
       "ja": "アイリッシュコーヒー",
@@ -361,7 +361,7 @@
    "candidates": [
     {
      "room": "sound",
-     "href": "https://christopher-studio.github.io/sound/",
+     "href": "https://christopher-studio.github.io/sound/?card=song-43",
      "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
      "title": {
       "ja": "Mariah Carey",
@@ -398,7 +398,7 @@
    "candidates": [
     {
      "room": "sound",
-     "href": "https://christopher-studio.github.io/sound/",
+     "href": "https://christopher-studio.github.io/sound/?card=song-43",
      "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
      "title": {
       "ja": "Mariah Carey",
