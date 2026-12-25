@@ -157,6 +157,35 @@ function lazyBgEl(el, url) {
   el.setAttribute("data-bg", url);
   bgObs.observe(el);
 }
+/* PosterSort (shared component, ../shared/poster-sort.js): user-chosen
+   display sort for the works wall. Display-side only — the wall's own
+   default order (fame / era chips above) is computed first and the
+   PosterSort choice, when not "default", is applied last (stable), so
+   "default" reproduces the pre-component order byte-for-byte. */
+var wallSort = null;
+function initWallSort() {
+  if (wallSort || !window.PosterSort) return;
+  wallSort = PosterSort.mount({
+    room: "art",
+    lang: function () { return lang; },
+    options: [
+      { id: "default" },
+      { id: "year-desc", key: function (r) { return r.year; }, type: "num", dir: -1 },
+      { id: "year-asc", key: function (r) { return r.year; }, type: "num", dir: 1 },
+      { id: "title", key: function (r) { return wt(r, "title"); }, type: "str" },
+      { id: "artist", key: function (r) { var a = wt(r, "artist"); return a ? a : null; }, type: "str" }
+    ],
+    onChange: function () { renderWall(); }
+  });
+  var bar = document.createElement("div");
+  bar.className = "psort-bar";
+  bar.appendChild(wallSort.el);
+  var controls = document.querySelector(".controls:not(.coll-controls)");
+  if (controls) controls.appendChild(bar);
+  renderWall();
+}
+if (window.PosterSort) initWallSort();
+else document.addEventListener("DOMContentLoaded", initWallSort);
 function renderWall() {
   var wall = document.getElementById("wall");
   var list = works.filter(matches).slice().sort(function (a, b) {
@@ -167,6 +196,7 @@ function renderWall() {
     if (dp) return dp;
     return a.key < b.key ? -1 : 1;
   });
+  if (wallSort) list = wallSort.sort(list);
   document.getElementById("countLine").textContent = list.length + " " + ui("countText");
   wall.innerHTML = "";
   if (!list.length) {
@@ -329,6 +359,7 @@ sel.value = lang;
 sel.addEventListener("change", function () {
   lang = sel.value; localStorage.setItem("art-lang", lang);
   applyStatic(); renderAll();
+  if (wallSort) wallSort.refresh();
   if (stack.length) { var k = stack[stack.length - 1]; stack = []; openDetail(k, true); }
 });
 document.getElementById("searchBox").addEventListener("input", function (e) { state.query = e.target.value.trim(); renderWall(); });
