@@ -120,11 +120,11 @@ function chipRow(el, items, current, cb) {
   });
 }
 function renderChips() {
-  var cats = [{ id: "all", label: ui("all") }].concat(Object.keys(CATS).map(function (c) { return { id: c, label: t(CATS[c]) }; }));
+  var cats = [{ id: "all", label: ui("all") + " (" + works.length + ")" }].concat(Object.keys(CATS).map(function (c) { return { id: c, label: t(CATS[c]) + " (" + works.filter(function (w) { return w.cat === c; }).length + ")" }; }));
   chipRow(document.getElementById("catChips"), cats, state.cat, function (id) { state.cat = id; renderAll(); });
-  var eras = [{ id: "all", label: ui("all") }].concat(ERAS.map(function (e) { return { id: e[0], label: t(e[3]) }; }));
+  var eras = [{ id: "all", label: ui("all") + " (" + works.length + ")" }].concat(ERAS.map(function (e) { return { id: e[0], label: t(e[3]) + " (" + works.filter(function (w) { return eraOf(w.year) === e[0]; }).length + ")" }; }));
   chipRow(document.getElementById("eraChips"), eras, state.era, function (id) { state.era = id; renderAll(); });
-  var regs = [{ id: "all", label: ui("all") }].concat(Object.keys(REGIONS).map(function (r) { return { id: r, label: t(REGIONS[r]) }; }));
+  var regs = [{ id: "all", label: ui("all") + " (" + works.length + ")" }].concat(Object.keys(REGIONS).map(function (r) { return { id: r, label: t(REGIONS[r]) + " (" + works.filter(function (w) { return w.region === r; }).length + ")" }; }));
   chipRow(document.getElementById("regionChips"), regs, state.region, function (id) { state.region = id; renderAll(); });
   var sorts = [{ id: "fame", label: ui("sortFame") }, { id: "year", label: ui("sortYear") }];
   chipRow(document.getElementById("sortChips"), sorts, state.sort, function (id) { state.sort = id; renderWall(); });

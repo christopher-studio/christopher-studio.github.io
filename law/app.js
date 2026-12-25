@@ -150,7 +150,7 @@ function applyI18n(){
 /* ---------- wall ---------- */
 function renderChips(){
   const box = $("#chips"); box.innerHTML = "";
-  const mk = (key, label) => { const b = document.createElement("button"); b.className = "chip" + (sceneFilter===key ? " on" : ""); b.innerHTML = (key !== "all" && SCENES[key] ? `<span style="color:${SCENES[key].hex}" aria-hidden="true">\u25CF</span> ` : "") + label.replace(/&/g,"&amp;").replace(/</g,"&lt;"); b.onclick = () => { sceneFilter = key; renderChips(); renderWall(); }; box.appendChild(b); };
+  const mk = (key, label) => { const b = document.createElement("button"); b.className = "chip" + (sceneFilter===key ? " on" : ""); b.innerHTML = (key !== "all" && SCENES[key] ? `<span style="color:${SCENES[key].hex}" aria-hidden="true">\u25CF</span> ` : "") + label.replace(/&/g,"&amp;").replace(/</g,"&lt;") + " (" + (key === "all" ? CARDS.length : CARDS.filter(c => c.scene === key).length) + ")"; b.onclick = () => { sceneFilter = key; renderChips(); renderWall(); }; box.appendChild(b); };
   mk("all", T().allScenes);
   Object.keys(SCENES).forEach(k => mk(k, pick(SCENES[k].names)));
 }

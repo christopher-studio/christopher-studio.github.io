@@ -78,15 +78,16 @@ function matchQ(r) {
 }
 function renderScenes() {
   const scenes = [...new Set(D.rules.map(r => r.scene))].sort((a, b) => a - b);
-  const chips = [`<button class="fchip" data-scene="0" aria-pressed="${sceneFilter === 0}">${esc(t("all"))}</button>`]
+  const chips = [`<button class="fchip" data-scene="0" aria-pressed="${sceneFilter === 0}">${esc(t("all"))} (${D.rules.length})</button>`]
     .concat(scenes.map(n => {
       const nm = L(D.rules.find(r => r.scene === n), "sceneName");
-      return `<button class="fchip" data-scene="${n}" aria-pressed="${sceneFilter === n}">${esc(nm)}</button>`;
+      const cnt = D.rules.filter(r => r.scene === n).length;
+      return `<button class="fchip" data-scene="${n}" aria-pressed="${sceneFilter === n}">${esc(nm)} (${cnt})</button>`;
     })).join("");
   let subs = "";
   if (sceneFilter === 12) {
     const cats = [...new Set(D.rules.filter(r => r.scene === 12).map(r => r.sub).filter(Boolean))];
-    subs = `<div class="chips">${[`""`, ...cats].map(c => `<button class="fchip" data-sub="${esc(c)}" aria-pressed="${subFilter === c}">${esc(c ? (L(D.rules.find(r => r.sub === c), "sub") || c) : t("all"))}</button>`).join("")}</div>`;
+    subs = `<div class="chips">${[`""`, ...cats].map(c => `<button class="fchip" data-sub="${esc(c)}" aria-pressed="${subFilter === c}">${esc(c ? (L(D.rules.find(r => r.sub === c), "sub") || c) : t("all"))} (${c ? D.rules.filter(r => r.scene === 12 && r.sub === c).length : D.rules.filter(r => r.scene === 12).length})</button>`).join("")}</div>`;
   }
   const list = D.rules.filter(r => (sceneFilter === 0 || r.scene === sceneFilter) && (!subFilter || r.sub === subFilter) && matchQ(r));
   let head = "";

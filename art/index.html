@@ -251,6 +251,16 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
   <p class="signature" data-i18n="signature"></p>
   <p class="app-sub" data-i18n="appSub"></p>
 </header>
+  <div class="controls">
+    <div class="search-row">
+      <input id="searchBox" type="search" data-i18n-ph="searchPh" autocomplete="off">
+    </div>
+    <div class="chip-group"><h5 data-i18n="grpCategory"></h5><div class="chips" id="catChips"></div></div>
+    <div class="chip-group"><h5 data-i18n="grpEra"></h5><div class="chips" id="eraChips"></div></div>
+    <div class="chip-group"><h5 data-i18n="grpRegion"></h5><div class="chips" id="regionChips"></div></div>
+    <div class="chip-group"><h5 data-i18n="grpSort"></h5><div class="chips" id="sortChips"></div></div>
+    <p class="count-line" id="countLine"></p>
+  </div>
 
 <main>
   <section class="today" id="todaySec" aria-label="Today">
@@ -299,16 +309,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
     <button id="collMore" class="coll-more" type="button" hidden></button>
   </section>
 
-  <div class="controls">
-    <div class="search-row">
-      <input id="searchBox" type="search" data-i18n-ph="searchPh" autocomplete="off">
-    </div>
-    <div class="chip-group"><h5 data-i18n="grpCategory"></h5><div class="chips" id="catChips"></div></div>
-    <div class="chip-group"><h5 data-i18n="grpEra"></h5><div class="chips" id="eraChips"></div></div>
-    <div class="chip-group"><h5 data-i18n="grpRegion"></h5><div class="chips" id="regionChips"></div></div>
-    <div class="chip-group"><h5 data-i18n="grpSort"></h5><div class="chips" id="sortChips"></div></div>
-    <p class="count-line" id="countLine"></p>
-  </div>
 
   <section class="wall" id="wall" aria-label="Collection"></section>
 
