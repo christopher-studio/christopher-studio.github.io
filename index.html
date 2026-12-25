@@ -5215,6 +5215,42 @@ window.__AG_TEXT__ = {
   "de": "Herunterladen",
   "it": "Scarica"
  },
+ "dlBtnBusy": {
+  "en": "Downloading {pct}%",
+  "ja": "ダウンロード中 {pct}%",
+  "ko": "다운로드 중 {pct}%",
+  "es": "Descargando {pct}%",
+  "fr": "Téléchargement {pct}%",
+  "zh": "下载中 {pct}%",
+  "zht": "下載中 {pct}%",
+  "pt": "Baixando {pct}%",
+  "de": "Herunterladen {pct}%",
+  "it": "Scaricamento {pct}%"
+ },
+ "dlBtnResume": {
+  "en": "Resume",
+  "ja": "再開する",
+  "ko": "이어서 받기",
+  "es": "Reanudar",
+  "fr": "Reprendre",
+  "zh": "继续下载",
+  "zht": "繼續下載",
+  "pt": "Retomar",
+  "de": "Fortsetzen",
+  "it": "Riprendi"
+ },
+ "dlBtnRetry": {
+  "en": "Retry",
+  "ja": "再試行する",
+  "ko": "다시 시도",
+  "es": "Reintentar",
+  "fr": "Réessayer",
+  "zh": "重试",
+  "zht": "重試",
+  "pt": "Tentar de novo",
+  "de": "Erneut versuchen",
+  "it": "Riprova"
+ },
  "gaugeLabel": {
   "en": "OFFLINE SAVING PROGRESS",
   "ja": "オフライン保存の進み具合",
@@ -5240,16 +5276,16 @@ window.__AG_TEXT__ = {
   "it": "{saved} file salvati su {total} finora."
  },
  "gaugeFailed": {
-  "en": "{n} files could not be saved. Tap Download to retry them.",
-  "ja": "{n} 件は保存できませんでした。「ダウンロード」を押すと再試行します。",
-  "ko": "{n}개 파일을 저장하지 못했습니다. 다운로드를 누르면 다시 시도합니다.",
-  "es": "No se pudieron guardar {n} archivos. Pulsa Descargar para reintentarlos.",
-  "fr": "{n} fichiers n'ont pas pu être enregistrés. Touchez Télécharger pour les réessayer.",
-  "zh": "有 {n} 个文件未能保存。点按下载可重试。",
-  "zht": "有 {n} 個檔案未能儲存。點按下載可重試。",
-  "pt": "Não foi possível salvar {n} arquivos. Toque em Baixar para tentar de novo.",
-  "de": "{n} Dateien konnten nicht gespeichert werden. Tippe auf Download, um sie erneut zu versuchen.",
-  "it": "Impossibile salvare {n} file. Tocca Scarica per riprovare."
+  "en": "{n} files could not be saved.",
+  "ja": "{n} 件は保存できませんでした。",
+  "ko": "{n}개 파일을 저장하지 못했습니다.",
+  "es": "No se pudieron guardar {n} archivos.",
+  "fr": "{n} fichiers n'ont pas pu être enregistrés.",
+  "zh": "有 {n} 个文件未能保存。",
+  "zht": "有 {n} 個檔案未能儲存。",
+  "pt": "Não foi possível salvar {n} arquivos.",
+  "de": "{n} Dateien konnten nicht gespeichert werden.",
+  "it": "Impossibile salvare {n} file."
  },
  "gaugeBytes": {
   "en": "{savedSize} of {totalSize} saved so far.",
@@ -5471,8 +5507,12 @@ window.__AG_TEXT__ = {
         /* saved == total IS completion for the reader: the worker's
            done marker lands one internal step after the last file,
            and the gauge should settle the moment nothing is missing. */
-        var doneAll = !!gProg.complete || (total > 0 && saved >= total);
-        var pct = total ? Math.round(saved * 100 / total) : 0;
+        /* Honest completion (2026-12-25): saved == total settles
+           the gauge only when the failed list is empty, and the
+           percent reaches 100 only at that same point — a number
+           can never contradict the failed line beneath it. */
+        var doneAll = !!gProg.complete || (total > 0 && saved >= total && !(gProg.failed > 0));
+        var pct = total ? (saved >= total ? 100 : Math.min(99, Math.floor(saved * 100 / total))) : 0;
         if(doneAll) pct = 100;
         if(gPct) gPct.textContent = pct + "%";
         if(gFill) gFill.style.width = pct + "%";
@@ -5509,7 +5549,7 @@ window.__AG_TEXT__ = {
       function gShow(p){
         if(p && typeof p.saved === "number" && typeof p.total === "number"){
           gProg = p;
-          var doneAll = !!p.complete || (p.total > 0 && p.saved >= p.total);
+          var doneAll = !!p.complete || (p.total > 0 && p.saved >= p.total && !(p.failed > 0));
           if(doneAll || (gDismissed && gDismissed === gVer(p))){ gBox.hidden = true; return; }
           gBox.hidden = false; gRender();
         }
@@ -5594,7 +5634,7 @@ window.__AG_TEXT__ = {
         if(!gBtn || !dlText) return;
         if(dlActive && gProg){
           var total = gProg.total || 0, saved = gProg.saved || 0;
-          var pct = total ? Math.round(saved * 100 / total) : 0;
+          var pct = total ? (saved >= total ? 100 : Math.min(99, Math.floor(saved * 100 / total))) : 0;
           var T = window.__AG_TEXT__ || {};
           var d = T.dlBtn, label = d && (d[gLang] || d.en);
           var bytesNote = (gProg.savedBytes > 0) ? " \u00B7 " + gFmtSize(gProg.savedBytes) : "";
@@ -5610,7 +5650,7 @@ window.__AG_TEXT__ = {
         gQuerySW().then(function(p){
           if(p){
             gProg = p;
-            dlActive = !(!!p.complete || (p.total > 0 && p.saved >= p.total));
+            dlActive = !(!!p.complete || (p.total > 0 && p.saved >= p.total && !(p.failed > 0)));
           }else{
             dlActive = false;
           }
@@ -10905,7 +10945,10 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
    Behaviour (owner decisions 2026-12-22):
    - the button under the bar is the ONLY start of the full
      download; pressing it also retries items that failed;
-   - while saving, the button is disabled and shows the percentage;
+   - the button is a small state machine (2026-12-25): Download /
+     Downloading {pct}% (disabled) / Resume / Retry, driven by the
+     worker's phase, and the percent is honest (100 only at a real
+     full save — the worker's saved/failed/remaining are disjoint);
    - at 100% the bar becomes the one-time "usable offline" notice
      and is then never shown again for that content version (the
      flag is the same one the HOW TO gauge's dismiss button uses:
@@ -10982,7 +11025,10 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       last = p;
       var total = p.total || 0;
       var saved = Math.min(p.saved || 0, total);
-      var pct = total ? Math.round(saved * 100 / total) : 0;
+      /* Honest percent (2026-12-25): 100 is claimed only when
+         every file is really saved; anything short of that caps
+         at 99, so the number can never contradict the counts. */
+      var pct = total ? (saved >= total ? 100 : Math.min(99, Math.floor(saved * 100 / total))) : 0;
       if(p.complete){
         if(flagAtStart === p.version){ bar.hidden = true; stop(); return; }
         label.textContent = T("gaugeLabel");
@@ -11022,14 +11068,37 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
         if(lt) liveEl.textContent = lt;
       }
       if(saved !== lastSaved){ lastSaved = saved; lastMove = Date.now(); }
-      var saving = !!p.started || !!p.fullStarted || startedLocal;
-      var stalled = Date.now() - lastMove > 30000;
-      if(saving && !stalled){
+      /* Button state machine (2026-12-25): the label says what a
+         press will do, driven by the worker's phase field:
+           idle    -> Download (enabled)
+           running -> Downloading {pct}% (disabled)
+           paused  -> Resume (enabled; a press resumes from the
+                      saved state for real, and retries failed
+                      items too)
+           failed  -> Retry (enabled; everything else is saved)
+         For a snapshot written by an older worker the phase is
+         derived from the same fields. Safety net: a "running"
+         report whose saved count has not moved for 45s is offered
+         as Resume, so the button can never wedge disabled. */
+      var phase = p.phase || "";
+      if(!phase){
+        if(!(p.started || p.fullStarted || startedLocal)) phase = "idle";
+        else if(p.running) phase = "running";
+        else if((typeof p.remaining === "number" ? p.remaining : total - saved - (p.failed || 0)) <= 0 && (p.failed || 0) > 0) phase = "failed";
+        else phase = "paused";
+      }
+      if(phase === "running" && Date.now() - lastMove > 45000) phase = "paused";
+      if(phase === "running"){
         btn.disabled = true;
-        btn.textContent = pct + "%";
+        var bt = T("dlBtnBusy");
+        btn.textContent = bt ? bt.split("{pct}").join(pct) : (pct + "%");
+      }else if(phase === "paused"){
+        btn.disabled = false;
+        btn.textContent = T("dlBtnResume") || T("dlBtn") || "Resume";
+      }else if(phase === "failed"){
+        btn.disabled = false;
+        btn.textContent = T("dlBtnRetry") || T("dlBtn") || "Retry";
       }else{
-        /* Not started yet, or started but no progress for a while
-           (interrupted): the button (re)starts the full download. */
         btn.disabled = false;
         btn.textContent = T("dlBtn") || "Download";
       }

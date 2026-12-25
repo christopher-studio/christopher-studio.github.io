@@ -46,10 +46,16 @@
      Online, the newest published bytes always win — the daily portal
      refresh (04:30) and BRAIN updates can never be masked by a cache.
      The cache copy is only the offline fallback.
-   - Styles, images, fonts and audio are stale-while-revalidate: the
-     cached copy renders instantly, a background fetch refreshes it,
-     and the next load is current. A stale picture is harmless; a stale
-     page or data file is not, which is why they are treated apart.
+   - Media (images, fonts, audio, video, models) is CACHE-FIRST
+     (owner decision 2026-12-25, the middle course): once stored,
+     the cached copy is served with no revalidation fetch at all,
+     so reopening a room costs zero network traffic for its heavy
+     files. Media URLs change when their content changes, so the
+     refresh this gives up was buying nothing. Styles stay
+     stale-while-revalidate: they are light, and a stale style can
+     break a freshly published page's layout, so they keep the
+     background refresh. A stale picture is harmless; a stale page,
+     data file or style is not, which is why they are treated apart.
    - Cross-origin media (TMDB posters, Google Fonts) is cached in a
      separate cache (XDOM). The FULL precache fills it too, so its
      size limit sits far above the full known inventory; the trim
@@ -244,7 +250,13 @@
 
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
-   (arcade-pwa-*) are never touched. */
+   (arcade-pwa-*) are never touched.
+   Exception (2026-12-25): the cache-first media routing, the
+   priority-ordered foreground-yielding precache rounds and the
+   honest progress state changed handlers and reply fields only —
+   no cache names, no list semantics — so VERSION stays "v6" and
+   the owner's already-saved library survives the update, exactly
+   like the list-growth changes above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -335,7 +347,18 @@ function trimCache(cacheName, limit) {
 
 /* Network-first: fresh bytes online, cache offline. Used for pages and
    for script/JSON data so a publish is visible on the very next load. */
+var lastForegroundAt = 0;
+var fgInFlight = 0;
+function noteForeground() { lastForegroundAt = Date.now(); }
+function trackForeground(p) {
+  fgInFlight++;
+  var done = function () { fgInFlight--; lastForegroundAt = Date.now(); };
+  Promise.resolve(p).then(done, done);
+  return p;
+}
+
 function networkFirst(ev, req) {
+  noteForeground();
   var fetched = fetch(req).then(function (res) {
     if (res && res.ok) {
       ev.waitUntil(putIn(CORE, req, res));
@@ -470,6 +493,7 @@ function putVerified(cacheName, req, res) {
    refreshes are stored through the verification gate above, so a
    good copy replaces a bad one and a bad copy never lands. */
 function staleWhileRevalidate(ev, req, cacheName, trim) {
+  noteForeground();
   return caches.match(req, { ignoreSearch: true }).then(function (hit) {
     var refresh = fetch(req).then(function (res) {
       if (res && (res.ok || res.type === "opaque")) {
@@ -494,6 +518,47 @@ function staleWhileRevalidate(ev, req, cacheName, trim) {
       return hit;
     }
     return refresh.then(function (res) { return res || Response.error(); });
+  });
+}
+
+/* Media test for the cache-first route (2026-12-25): a request is
+   media when its destination says so, or its extension does
+   (destinations are empty for some subresource kinds in some
+   browsers, so the extension list keeps the route stable). */
+function isMediaReq(req, url) {
+  var d = req.destination || "";
+  if (d === "image" || d === "font" || d === "audio" || d === "video") return true;
+  return /\.(png|jpe?g|webp|gif|svg|avif|ico|bmp|woff2?|ttf|otf|mp3|m4a|ogg|opus|wav|mp4|webm|mov|glb|gltf)$/i.test(url.pathname);
+}
+
+/* Cache-first for media (owner decision 2026-12-25, the middle
+   course): heavy static files are served from the device cache
+   the moment they are stored, with NO background revalidation
+   fetch — a repeat visit generates zero network traffic for them,
+   which is what makes reopening a room instant and cheap. A miss
+   goes to the network and is stored through the same verification
+   gate as everywhere else (an opaque image response gets the CORS
+   probe, exactly like the SWR path), so a bad copy never lands. */
+function cacheFirstMedia(ev, req, cacheName, trim) {
+  noteForeground();
+  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    if (hit) return hit;
+    return fetch(req).then(function (res) {
+      if (res && (res.ok || res.type === "opaque")) {
+        var p = putVerified(cacheName, req, res);
+        if (res.type === "opaque" && isImageReq(req.url, res)) {
+          p = p.then(function () {
+            return fetch(req.url, { mode: "cors" }).then(function (res2) {
+              if (res2 && res2.ok) return putVerified(cacheName, req, res2);
+              return null;
+            }).catch(function () { return null; });
+          });
+        }
+        if (trim) p = p.then(function () { return trimCache(cacheName, XDOM_LIMIT); });
+        ev.waitUntil(p);
+      }
+      return res || Response.error();
+    }).catch(function () { return Response.error(); });
   });
 }
 
@@ -16466,22 +16531,55 @@ function precacheRound(navReq, startFull) {
           });
         }
         return storedSets().then(function (sets) {
-          var queue = [];
+          /* Priority order (owner request, 2026-12-25): what the
+             reader is looking at — and is most likely to open next —
+             is saved first; everything else waits its turn instead
+             of the whole inventory racing the foreground page.
+             Tiers: (0) files of the room whose navigation kicked
+             this round, (1) the CORE tier (pages and data — they
+             make rooms openable), (2) the rest of the FULL tier,
+             (3) cross-origin media. List order is kept inside a
+             tier. The worker loop below also YIELDS while the
+             foreground is active: a fetch the reader is waiting on
+             was served within the last 1.5s, the round waits in
+             short steps (the round budget still applies), so the
+             background never competes with the page on screen. */
+          var homeRoom = "";
+          try {
+            if (navReq) {
+              var np = new URL(navReq.url).pathname.split("/").filter(function (x) { return !!x; });
+              if (np.length > 1) homeRoom = np[0];
+            }
+          } catch (e) {}
+          function roomOf(u) {
+            try {
+              var p = new URL(u, self.location.origin).pathname.split("/").filter(function (x) { return !!x; });
+              return p.length > 1 ? p[0] : "";
+            } catch (e) { return ""; }
+          }
+          var qHome = [], qCore = [], qFull = [], qXdom = [];
           PRECACHE_URLS.forEach(function (u) {
-            if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) queue.push({ cache: CORE, u: u, noCors: false });
+            if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) {
+              var it = { cache: CORE, u: u, noCors: false };
+              if (homeRoom && roomOf(u) === homeRoom) qHome.push(it); else qCore.push(it);
+            }
           });
           if (state.fullStarted) {
             PRECACHE_FULL_URLS.forEach(function (u) {
-              if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) queue.push({ cache: CORE, u: u, noCors: false });
+              if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) {
+                var it2 = { cache: CORE, u: u, noCors: false };
+                if (homeRoom && roomOf(u) === homeRoom) qHome.push(it2); else qFull.push(it2);
+              }
             });
             PRECACHE_XDOM_URLS.forEach(function (u) {
               /* CORS fetch (not no-cors): the responses must stay
                  readable so image bytes can be verified before they
                  count as saved. TMDB and Google Fonts both answer
                  CORS, which covers the whole cross-origin set. */
-              if (state.givenUp.indexOf(u) < 0 && !sets.xdom[u]) queue.push({ cache: XDOM, u: u, noCors: false });
+              if (state.givenUp.indexOf(u) < 0 && !sets.xdom[u]) qXdom.push({ cache: XDOM, u: u, noCors: false });
             });
           }
+          var queue = qHome.concat(qCore, qFull, qXdom);
           /* Persist the counts this round just enumerated, so a
              progress query can be answered instantly from the
              state entry instead of re-walking ~6,000 cache entries
@@ -16585,6 +16683,16 @@ function precacheRound(navReq, startFull) {
           var parked = {};
           function worker() {
             if (netErr || Date.now() > deadline || idx >= queue.length) return Promise.resolve();
+            if (fgInFlight > 0 || (lastForegroundAt && Date.now() - lastForegroundAt < 2000)) {
+              /* The reader is being served right now — a request
+                 of theirs is in flight, or one settled within the
+                 last two seconds: wait a short step and re-check
+                 (the deadline check above runs again on re-entry,
+                 so a busy foreground can only pause the round,
+                 never wedge it). The background saving uses the
+                 network only in genuinely idle moments. */
+              return new Promise(function (res) { setTimeout(res, 250); }).then(worker);
+            }
             var item = queue[idx++];
             return fetchInto(item.cache, item.u, item.noCors).then(function (r) {
               if (r === "NETERR") {
@@ -16654,10 +16762,44 @@ function precacheProgressRaw() {
       type: "studio-progress", version: VERSION,
       total: totalCore + totalFull, saved: 0,
       complete: false, started: false, fullStarted: false, running: false,
-      failed: 0, failedUrls: [],
+      failed: 0, failedUrls: [], remaining: totalCore + totalFull,
+      phase: "idle",
       coreTotal: totalCore, coreSaved: 0,
       fullTotal: totalFull, fullSaved: 0
     };
+  }
+  /* Honest-state reconciliation (2026-12-25): an item the rounds
+     once gave up on can later land on the device through ordinary
+     runtime caching (a page the reader opened, a poster the film
+     room displayed). Counting it as BOTH saved and failed produced
+     the impossible display "15460 of 15460 saved - 5 could not be
+     saved - 100%". The sets below are disjoint by construction:
+     an item that is physically stored counts as saved and is
+     removed from failed; remaining = total - saved - failed can
+     never go negative, and complete requires remaining == 0 AND
+     failed == 0. The failed list is reconciled against the
+     stored-set memo when the memo exists (any round builds it);
+     on a cold worker the ledger value is served as-is and the
+     next round's baseline corrects it. */
+  function reconcile(p, givenUp) {
+    var failed = (givenUp || []).slice();
+    if (storedMemo && failed.length) {
+      failed = failed.filter(function (u) {
+        if (u.indexOf("http") === 0) return !storedMemo.xdom[u];
+        return !storedMemo.same[hrefOf(u)];
+      });
+    }
+    p.failed = failed.length;
+    p.failedUrls = failed.slice(0, 20);
+    if (p.saved > p.total) p.saved = p.total;
+    p.remaining = Math.max(0, p.total - p.saved - p.failed);
+    if (p.complete && (p.failed > 0 || p.remaining > 0)) p.complete = false;
+    if (!p.started) p.phase = "idle";
+    else if (p.complete) p.phase = "complete";
+    else if (p.running) p.phase = "running";
+    else if (p.remaining === 0 && p.failed > 0) p.phase = "failed";
+    else p.phase = "paused";
+    return p;
   }
   function fromLedger(c) {
     return loadState(c).then(function (st) {
@@ -16668,14 +16810,12 @@ function precacheProgressRaw() {
       p.saved = p.coreSaved + p.fullSaved;
       p.started = !!st.started;
       p.fullStarted = !!st.fullStarted;
-      p.failed = (st.givenUp || []).length;
-      p.failedUrls = (st.givenUp || []).slice(0, 20);
       /* Running = a round is storing in this worker instance, or
          the ledger's live note is fresh (a round in a just-parked
          instance was storing moments ago). */
       p.running = !!st.started && (precacheRunning ||
         !!(st.live && st.live.now && (Date.now() - (st.live.at || 0)) < 20000));
-      return p;
+      return reconcile(p, st.givenUp || []);
     }).catch(function () { return base(); });
   }
   return caches.open(CORE).then(function (c) {
@@ -16702,8 +16842,16 @@ function precacheProgressRaw() {
         p.fullSaved = (j && typeof j.fullSaved === "number") ? j.fullSaved : totalFull;
         p.saved = p.coreSaved + p.fullSaved;
         return loadState(c).then(function (st) {
-          p.failed = (st.givenUp || []).length;
-          p.failedUrls = (st.givenUp || []).slice(0, 20);
+          /* The DONE tally is the completing round's word, but the
+             ledger may have moved since (a later round recorded
+             fresh failures, or the ledger counts fell behind the
+             tally): reconcile, and if the honest numbers say the
+             download is not actually complete, answer from the
+             ledger instead of the tally. */
+          var counts = st.counts || { coreSaved: 0, fullSaved: 0 };
+          var ledgerSaved = (counts.coreSaved || 0) + (counts.fullSaved || 0);
+          p = reconcile(p, st.givenUp || []);
+          if (!p.complete || ledgerSaved < p.saved) return fromLedger(c);
           return p;
         }).catch(function () { return p; });
       }).catch(function () {
@@ -16805,21 +16953,28 @@ self.addEventListener("fetch", function (ev) {
 
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate" || req.destination === "document") {
-      ev.respondWith(networkFirst(ev, req));
+      ev.respondWith(trackForeground(networkFirst(ev, req)));
       return;
     }
     if (req.destination === "script" || /\.(js|json|webmanifest)$/i.test(url.pathname)) {
       /* Data and code follow the same freshness rule as pages. */
-      ev.respondWith(networkFirst(ev, req));
+      ev.respondWith(trackForeground(networkFirst(ev, req)));
       return;
     }
-    ev.respondWith(staleWhileRevalidate(ev, req, CORE, false));
+    if (isMediaReq(req, url)) {
+      ev.respondWith(trackForeground(cacheFirstMedia(ev, req, CORE, false)));
+      return;
+    }
+    ev.respondWith(trackForeground(staleWhileRevalidate(ev, req, CORE, false)));
     return;
   }
 
   /* Cross-origin: cache display media only (posters, fonts). Scripts
-     and APIs from other origins always go to the network untouched. */
-  if (req.destination === "image" || req.destination === "font" || req.destination === "style") {
-    ev.respondWith(staleWhileRevalidate(ev, req, XDOM, true));
+     and APIs from other origins always go to the network untouched.
+     Media is cache-first (2026-12-25); styles keep SWR. */
+  if (req.destination === "image" || req.destination === "font") {
+    ev.respondWith(trackForeground(cacheFirstMedia(ev, req, XDOM, true)));
+  } else if (req.destination === "style") {
+    ev.respondWith(trackForeground(staleWhileRevalidate(ev, req, XDOM, true)));
   }
 });
