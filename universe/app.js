@@ -100,6 +100,50 @@ let earthReady=false, earthLoading=false, mode='sky', transT=0;
 let earthDist=ER*3.6, tEarthDist=ER*3.6;
 let previewPin=null, pinLbls=null, selStar=null;
 const EARTH_MIN=ER*1.15, EARTH_MAX=ER*7, CLOSE_DIST=ER*2.2; /* deep zoom: pins separate; below CLOSE_DIST pins get name labels + tap previews */
+/* ---------- control physics (2026-12-25 feel pass) ----------
+   The reference grammar is the ART globe (itself the ARCADE Rubik's cube
+   model): the grabbed surface follows the finger 1:1 at ANY orientation,
+   drags apply directly (no rubber-band chase while the finger is down),
+   a flick keeps a smoothed velocity that decays exponentially
+   (tau = 170ms), and every ease is a function of elapsed time, never of
+   frame count — a 120Hz screen must feel identical to a 60Hz one. */
+let skyInertia=null, earthInertia=null; /* {v: Vector3 rad/ms} while gliding */
+function dampF(base,dt){ return 1-Math.pow(1-base,dt*60); } /* per-frame factor at 60fps -> time-based */
+function applySkyDelta(dq){ /* dq = a rotation expressed in CAMERA space.
+  Post-multiplying applies it about the camera's own axes (true trackball):
+  the point under the finger tracks the finger at any pitch, straight up
+  and straight down included. (The old code premultiplied a world-axis
+  Euler, which under-tracks horizontally by cos(pitch) — 0.71x at 45
+  degrees, vanishing toward the poles.) Target and live orientation take
+  the same delta, so while dragging there is no chase lag at all; the
+  chase only ever runs for flights and inertia. */
+  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(tPitch,tYaw,0,'YXZ'));
+  q.multiply(dq); const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
+  const rep=nearestRep(e.x,e.y,tPitch,tYaw); tPitch=rep[0]; tYaw=rep[1];
+  const ql=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
+  ql.multiply(dq); const el=new THREE.Euler().setFromQuaternion(ql,'YXZ');
+  const rl=nearestRep(el.x,el.y,pitch,yaw); pitch=rl[0]; yaw=rl[1]; }
+function trackVel(store,dq,dtMs){ /* cube-style smoothed flick velocity:
+  per-event instantaneous angular velocity (rad/ms), capped against jitter
+  spikes, blended 0.55 old / 0.45 new — the ART globe's exact recipe */
+  const q=dq.clone(); if(q.w<0){ q.x*=-1; q.y*=-1; q.z*=-1; q.w*=-1; }
+  const s=Math.sqrt(Math.max(0,1-q.w*q.w)); if(s<1e-6)return;
+  const ang=2*Math.acos(clamp(q.w,-1,1));
+  const inst=new THREE.Vector3(q.x/s,q.y/s,q.z/s).multiplyScalar(ang/Math.max(1,dtMs));
+  if(inst.length()>0.007)inst.setLength(0.007);
+  store.v.multiplyScalar(0.55).addScaledVector(inst,0.45); }
+function earthDragQuat(dx,dy){ /* the globe turns about the CAMERA's right
+  and up axes (the screen's axes, as in the ART globe), with the 1:1 grab
+  gain for this geometry: (dist - R) / (fPx * R). The old fixed
+  0.005 rad/px was 30x too fast at the closest zoom, 1.7x at the default
+  distance and 0.75x at the farthest. */
+  const fPx=(innerHeight/2)/Math.tan(camera.fov*Math.PI/360);
+  const g=clamp((earthDist-ER)/(fPx*ER),0.00005,0.02);
+  const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+  const up=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+  const q=new THREE.Quaternion().setFromAxisAngle(right,dy*g);
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(up,dx*g));
+  return q; }
 let figOn=qs.get('fig')==='on';
 let pointMats=[];
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
@@ -607,11 +651,11 @@ function buildPins(){ if(pinPts)return; pinData=[];
 /* ---------- focus / cards ---------- */
 function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
 function syncLines(){ Object.entries(roomObjs).forEach(([id,o])=>{ o.lines.visible=figOn&&focusRoom===id; }); }
-function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
+function focusOn(room){ skyInertia=null; focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
   const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1];
   const R=roomObjs[room]?roomObjs[room].R:60; tFov=clamp(2*Math.atan(R*1.18/DOME)*180/Math.PI*1.2,16,72);
   syncLines(); }
-function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
+function focusBodyOn(body){ skyInertia=null; focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
   const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=body==='earth'?36:30; }
 /* Star selection — the MEDICINE 3D-map grammar (user, 2026-12-24): one tap
@@ -625,13 +669,13 @@ function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
    the card and clears the selection WITHOUT moving the camera — the
    exact clearSelection behaviour of the MEDICINE map. */
 function selectStar(c,room){ if(selStar===c){ showCard(c); return; }
-  selStar=c; focusRoom=room; focusBody=null; syncLines();
+  skyInertia=null; selStar=c; focusRoom=room; focusBody=null; syncLines();
   const vt=viewTargetFor(c._v); const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=16;
   showCard(c); }
-function goHome(){ selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
+function goHome(){ skyInertia=null; earthInertia=null; selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; const rep=nearestRep(HOME.pitch,HOME.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=HOME.fov;
   syncLines(); hideCard(); syncSide(); }
-function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); loadGenreData(); hideCard(); hidePinPreview(); syncSide(); }
+function enterEarth(){ if(mode==='earth')return; earthInertia=null; mode='earth'; loadHeritage(); loadGenreData(); hideCard(); hidePinPreview(); syncSide(); }
 /* Deep link to the card itself (2026-12-24, Ryuichi order): the second button
    on the card popup goes to the room with that card's detail already open.
    Each room accepts ?card=<universe card id> (papers uses its existing
@@ -718,6 +762,8 @@ function updatePinLabels(){ if(!pinLbls){ pinLbls=[]; for(let i=0;i<6;i++){ cons
 /* ---------- input: unified pointer events, smooth focal pinch ---------- */
 function bindInput(){ const el=renderer.domElement; const pointers=new Map();
   let moved=0, downAt=0, pinchD=0;
+  let downX=0, downY=0, maxDisp=0, pinched=false, lastMoveT=0;
+  const skyTrack={v:new THREE.Vector3()}, earthTrack={v:new THREE.Vector3()};
   const centroid=()=>{ const a=[...pointers.values()]; return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}; };
   const dist2=()=>{ const a=[...pointers.values()]; return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); };
   function rayDir(yw,pt,fv,nx,ny){ const t=Math.tan(fv*Math.PI/360);
@@ -739,24 +785,28 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       py+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
       pp+=elT-Math.asin(clamp(D2.y,-1,1)); }
     const rep=nearestRep(pp,py,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; }
-  el.addEventListener('pointerdown',e=>{ hidePinPreview(); spinTarget=null; try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pointers.size===1){ moved=0; downAt=performance.now(); }
-    if(pointers.size===2){ pinchD=dist2(); moved=99; } });
+  el.addEventListener('pointerdown',e=>{ hidePinPreview(); spinTarget=null; skyInertia=null; earthInertia=null; try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1){ moved=0; downAt=performance.now(); downX=e.clientX; downY=e.clientY; maxDisp=0; pinched=false; lastMoveT=performance.now(); skyTrack.v.set(0,0,0); earthTrack.v.set(0,0,0); }
+    if(pointers.size===2){ pinchD=dist2(); moved=99; pinched=true; } });
   el.addEventListener('pointermove',e=>{ if(!pointers.has(e.pointerId))return; const prev=pointers.get(e.pointerId);
-    const dx=e.clientX-prev.x, dy=e.clientY-prev.y; pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const dx=e.clientX-prev.x, dy=e.clientY-prev.y;
+    const now=performance.now(), dtEv=Math.max(1,now-lastMoveT); lastMoveT=now;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved+=Math.abs(dx)+Math.abs(dy);
-      if(transT>0.5){ const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*0.005,dx*0.005,0)); earthSpin.quaternion.premultiply(q); }
-      else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger.
-        The drag delta is applied as a view-space (trackball) rotation of the
-        target orientation, then read back in the (pitch, yaw) representation
-        nearest the previous target — so the view rolls continuously over the
-        poles and never dead-stops looking up or down (user, 2026-12-24).
-        Away from the poles this matches the old Euler drag to first order. */
-        const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(tPitch,tYaw,0,'YXZ'));
-        q.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*k,dx*k,0,'YXZ')));
-        const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
-        const rep=nearestRep(e.x,e.y,tPitch,tYaw); tPitch=rep[0]; tYaw=rep[1]; } }
+      maxDisp=Math.max(maxDisp,Math.hypot(e.clientX-downX,e.clientY-downY));
+      if(transT>0.5){ const q=earthDragQuat(dx,dy); earthSpin.quaternion.premultiply(q).normalize(); trackVel(earthTrack,q,dtEv); }
+      else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger */
+        const dq=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*k,dx*k,0,'YXZ'));
+        applySkyDelta(dq); trackVel(skyTrack,dq,dtEv); } }
     else if(pointers.size===2){ const d=dist2(), c=centroid();
+      /* two-finger translation pans with the same grab mapping (the ART
+        globe's centroid orbit): moving both fingers together drags the
+        world, instead of only their spread counting as zoom */
+      const other=[...pointers.entries()].find(([id])=>id!==e.pointerId);
+      if(other){ const pcx=(prev.x+other[1].x)/2, pcy=(prev.y+other[1].y)/2, cdx=c.x-pcx, cdy=c.y-pcy;
+        if(transT>0.5){ earthSpin.quaternion.premultiply(earthDragQuat(cdx,cdy)).normalize(); }
+        else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight;
+          applySkyDelta(new THREE.Quaternion().setFromEuler(new THREE.Euler(cdy*k,cdx*k,0,'YXZ'))); } }
       if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,EARTH_MIN,EARTH_MAX); }
         else { const nf=clamp(tFov*pinchD/d,16,78); pinchFocal(c.x,c.y,tFov,nf); tFov=nf; } }
       pinchD=d; } });
@@ -767,7 +817,15 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       between them are unchanged) */
       const sp=Math.round(tPitch/(2*Math.PI))*2*Math.PI; pitch-=sp; tPitch-=sp;
       const sy=Math.round(tYaw/(2*Math.PI))*2*Math.PI; yaw-=sy; tYaw-=sy;
-      if(moved<6&&performance.now()-downAt<500) pick(e.clientX,e.clientY); } };
+      if(!pinched){ /* a tap is a displacement test — how far the finger
+        strayed from where it landed — not an accumulation of jitter, and
+        has no time cap. A drag instead hands its smoothed velocity to
+        the inertia glide (the ART globe starts it above 0.00002 rad/ms);
+        the two never fire together, so a selection flight is never
+        fought by a leftover glide. */
+        if(maxDisp<10) pick(e.clientX,e.clientY);
+        else if(transT>0.5){ if(earthTrack.v.length()>0.00002) earthInertia={v:earthTrack.v.clone()}; }
+        else if(transT<0.05){ if(skyTrack.v.length()>0.00002) skyInertia={v:skyTrack.v.clone()}; } } } };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
   el.addEventListener('wheel',e=>{ e.preventDefault();
     if(transT>0.5){ tEarthDist=clamp(tEarthDist*Math.exp(e.deltaY*0.0012),EARTH_MIN,EARTH_MAX); return; }
@@ -927,8 +985,21 @@ let lastT=performance.now();
 function animate(){ requestAnimationFrame(animate); const now=performance.now(); const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
   const target=mode==='earth'?1:0; const step=dt*0.9;
   transT+=clamp(target-transT,-step,step); const e=transT*transT*(3-2*transT);
-  yaw+=(tYaw-yaw)*0.16; pitch+=(tPitch-pitch)*0.16; fov+=(tFov-fov)*0.30; earthDist+=(tEarthDist-earthDist)*0.22;
-  if(spinTarget&&transT>0.5){ earthSpin.quaternion.slerp(spinTarget,0.14); if(earthSpin.quaternion.angleTo(spinTarget)<0.002){ earthSpin.quaternion.copy(spinTarget); spinTarget=null; } }
+  /* inertia glides (flick carry): the captured velocity keeps applying,
+    decaying with the ART globe's tau = 170ms, until it is spent */
+  if(skyInertia&&transT<0.05){ const w=skyInertia.v, sp=w.length(), dtMs=dt*1000;
+    if(sp>0.000015&&sp*dtMs>0.00004){ applySkyDelta(new THREE.Quaternion().setFromAxisAngle(w.clone().normalize(),sp*dtMs)); w.multiplyScalar(Math.exp(-dtMs/170)); }
+    else skyInertia=null; }
+  if(earthInertia&&transT>0.5){ const w=earthInertia.v, sp=w.length(), dtMs=dt*1000;
+    if(sp>0.000015&&sp*dtMs>0.00004){ earthSpin.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(w.clone().normalize(),sp*dtMs)).normalize(); w.multiplyScalar(Math.exp(-dtMs/170)); }
+    else earthInertia=null; }
+  /* every chase below is time-based (dampF): the raw per-frame factors
+    made a 120Hz screen run every flight twice as fast as a 60Hz one */
+  yaw+=(tYaw-yaw)*dampF(0.16,dt); pitch+=(tPitch-pitch)*dampF(0.16,dt); fov+=(tFov-fov)*dampF(0.30,dt); earthDist+=(tEarthDist-earthDist)*dampF(0.22,dt);
+  if(Math.abs(tYaw-yaw)<0.0004&&Math.abs(tPitch-pitch)<0.0004){ yaw=tYaw; pitch=tPitch; } /* snap: no asymptotic micro-tail */
+  if(Math.abs(tFov-fov)<0.02)fov=tFov;
+  if(Math.abs(tEarthDist-earthDist)<0.005)earthDist=tEarthDist;
+  if(spinTarget&&transT>0.5){ earthSpin.quaternion.slerp(spinTarget,dampF(0.14,dt)); if(earthSpin.quaternion.angleTo(spinTarget)<0.002){ earthSpin.quaternion.copy(spinTarget); spinTarget=null; } }
   const skyQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
   const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
   const ePos=ec.clone().addScaledVector(vd,earthDist);
