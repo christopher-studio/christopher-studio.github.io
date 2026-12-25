@@ -147,7 +147,14 @@ function tile(r, idx, total){
   txw.appendChild(chips); txw.appendChild(tt);
   if (r.hook){ var hk = document.createElement('div'); hk.className = 'hook'; hk.textContent = bt(r.hook); txw.appendChild(hk); }
   b.appendChild(ph); b.appendChild(txw);
-  b.addEventListener('click', function(){ openCard(r.id, true); });
+  b.addEventListener('click', function(){
+    var thumb = ph.querySelector('img');
+    if (window.LayerPhotoExpand && thumb){
+      window.LayerPhotoExpand.expand(thumb, function(){ openCard(r.id, true); }, { target: '#d-img' });
+    } else {
+      openCard(r.id, true);
+    }
+  });
   return b;
 }
 function gapDiv(prev, cur){
