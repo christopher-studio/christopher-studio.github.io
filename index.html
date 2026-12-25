@@ -10806,20 +10806,24 @@ footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
 @media (max-width:899px){body.sq .ctrl-row{gap:11px}}
 @media (max-width:620px){.ctrl-row{grid-template-columns:1fr}}
 </style>
-<style id="portal-tdgrid-1col-2026-12-24">
-/* ===== today's viewpoints: one full-width column (2026-12-24) =====
-   Per Ryuichi (real-device iPad shot, 2026-12-24 12:58): in the
-   two-column digest grid the cards clustered toward the left column
-   and the right column held a large empty frame / void -- an odd
-   card count (15 in ja) leaves the last row's right cell empty, and
-   a card whose content fails to arrive stretches into a full-height
-   empty frame beside its row-mate. The digest now takes the same
-   measure as the lines-left-behind card below it: one full-width
-   column at every width, so no side cell can ever sit empty.
+<style id="portal-tdgrid-2col-2026-12-24">
+/* ===== today's viewpoints: two columns on wide screens (2026-12-24) =====
+   Per Ryuichi (real-device iPad shot, 2026-12-24 21:03): the digest
+   reads better in two columns, so the wide layout goes back to the
+   base two-column grid. The void that motivated the one-column pass
+   earlier today is closed structurally instead: the viewpoint cards
+   are children 1..N of the grid (the lines-left-behind card follows
+   and already spans the full row via .td-wide), so when N is odd the
+   last card is an odd-numbered child and the last <a> -- it takes
+   both columns and the final row is always full, whatever the card
+   count in any language. Below 761px nothing here applies: the base
+   rule's one phone column stands, exactly as before.
    Layout only -- card design, copy, images and the per-language
-   split are unchanged. (The phone form was already one column
-   below 760px; this extends that same form to every width.) */
-.td-grid{grid-template-columns:1fr}
+   split are unchanged. */
+@media (min-width:761px){
+.td-grid{grid-template-columns:1fr 1fr}
+.td-grid>.mv-card:last-of-type:nth-child(odd){grid-column:1/-1}
+}
 </style>
 </body>
 </html>
