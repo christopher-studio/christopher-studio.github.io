@@ -148,7 +148,7 @@ h1 .dot{color:var(--rec)}
 .cyl-fs-btn[hidden]{display:none!important}
 .cyl-fs-btn:active{transform:scale(.94)}
 .cyl-fs-btn svg{width:18px;height:18px;display:block}
-.cyl-wrap.cyl-fs{position:fixed;inset:0;z-index:100010;background:#0B0C0E;margin:0;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));height:100vh;height:100dvh}
+.cyl-wrap.cyl-fs{position:fixed;inset:0;z-index:100010;background:#0B0C0E;margin:0;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));height:100vh;height:100dvh;overscroll-behavior:none}
 .cyl-wrap.cyl-fs .cyl-stage{flex:1 1 auto;aspect-ratio:auto;min-height:0;touch-action:none;cursor:grab}
 .cyl-wrap.cyl-fs .cyl-stage:active{cursor:grabbing}
 .cyl-wrap.cyl-fs .cyl-hint{display:none}
@@ -1192,6 +1192,14 @@ function cylAnim(to, dur){
     CYL.s = to.s; CYL.tx = to.tx; CYL.ty = to.ty; CYL.rot = to.rot;
     cylStopSpring(); cylApply(); return;
   }
+  /* DC-F4 (2026-12-25): CYL.vel is shared with the drag-spin path,
+     which stores a scalar in it (pointerdown / pinch). The spring
+     needs the {s,tx,ty,rot} object — if a scalar is there, the
+     integrator threw inside rAF, the spring died with CYL.spr stale,
+     and every later cylAnim (including the reset) silently never
+     ran: the view could no longer be restored. Re-initialise the
+     velocity object here and in step() so the spring can never die. */
+  if (!CYL.vel || typeof CYL.vel !== "object") CYL.vel = { s:0, tx:0, ty:0, rot:0 };
   CYL.tgt = to;
   if (CYL.spr) return;
   var last = performance.now();
@@ -1199,6 +1207,7 @@ function cylAnim(to, dur){
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     var tg = CYL.tgt;
     if (!tg){ CYL.spr = null; return; }
+    if (!CYL.vel || typeof CYL.vel !== "object") CYL.vel = { s:0, tx:0, ty:0, rot:0 };
     var ch = ["s", "tx", "ty", "rot"];
     var sub = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / sub, i, key;
     for (i = 0; i < sub; i++){
@@ -1361,6 +1370,12 @@ function cylBind(){
     }
     if (b) openById(+b.getAttribute("data-cylid"));
   });
+  /* DC-F4 (2026-12-25): while figure fullscreen is on, the page owns
+     every gesture — iOS gesture events (which would zoom the page
+     itself) are suppressed on the stage for the FS session. */
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function(ev){
+    st.addEventListener(ev, function(e){ if (CYL.fsOn) e.preventDefault(); });
+  });
   st.addEventListener("wheel", function(e){
     if (!CYL.fsOn) return;
     e.preventDefault();
@@ -1472,6 +1487,12 @@ function cylZoomAt(vx, vy, factor){
   CYL.tx = vx - (vx - CYL.tx) * k;
   CYL.ty = vy - (vy - CYL.ty) * k;
   CYL.s = ns;
+  /* DC-F4 (2026-12-25): zooming about an off-centre point must not
+     push the figure past the pan limit the drag path already uses —
+     clamp tx/ty to the same range after every zoom. */
+  var lim = CYL.D * CYL.s * 0.5;
+  CYL.tx = Math.max(-lim, Math.min(lim, CYL.tx));
+  CYL.ty = Math.max(-lim, Math.min(lim, CYL.ty));
   cylApply();
 }
 /* ---------- cylinder figure-only fullscreen (2026-12-21) ----------

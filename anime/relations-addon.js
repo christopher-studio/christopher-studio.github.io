@@ -296,10 +296,21 @@
       '<div class="crc-ov-body"><div class="crc crc-big"></div></div>';
     document.body.appendChild(ov);
     document.documentElement.style.overflow = "hidden";
+    var prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    /* DC-F4 (2026-12-25): while this fullscreen overlay is up, the page
+       owns the gestures — suppress iOS gesture events (page pinch-zoom)
+       on the overlay for its lifetime. The chart itself has no camera:
+       no pan/zoom/rotate state exists to clamp or reset. */
+    function onGesture(ev){ ev.preventDefault(); }
+    ov.addEventListener("gesturestart", onGesture);
+    ov.addEventListener("gesturechange", onGesture);
+    ov.addEventListener("gestureend", onGesture);
     crcInit(ov.querySelector(".crc"), chart, { fs: true, focus: focusId, title: title });
     function close(){
       ov.remove();
       document.documentElement.style.overflow = "";
+      document.body.style.overflow = prevBodyOverflow;
       document.removeEventListener("keydown", onKey);
     }
     function onKey(ev){ if (ev.key === "Escape") close(); }

@@ -2298,6 +2298,7 @@
      drag, and nothing anywhere maps pinch to FOV or size. ----- */
   walk.addEventListener("gesturestart", function (e) { e.preventDefault(); });
   walk.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+  walk.addEventListener("gestureend", function (e) { e.preventDefault(); });
   wTop.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
 
   /* ----- input: joystick (left) + look drag (right) + tap + keys ----- */

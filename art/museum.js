@@ -2170,6 +2170,17 @@ var mapView = { k: 1, kFit: 1, tx: 0, ty: 0 };
 var mapSuppressClick = false;
 function applyMapView() {
   if (!fullViewG) return;
+  /* DC-F4 (2026-12-25): the full-map pan is range-limited — the plan
+     must always overlap the map viewport by at least 72 px on both
+     axes, so a two-finger / drag stress can never push it off-screen
+     with no way back (the reset is fitMap, also on double-tap). */
+  var mbr = mapBody.getBoundingClientRect();
+  if (mbr.width > 0 && mapView.kFit > 0) {
+    var pw2 = (PLANB.x1 - PLANB.x0) * mapView.k, ph2 = (PLANB.zS - PLANB.zN) * mapView.k;
+    var keep = 72;
+    mapView.tx = Math.max(-(PLANB.x0 * mapView.k) - pw2 + keep, Math.min(-(PLANB.x0 * mapView.k) + mbr.width - keep, mapView.tx));
+    mapView.ty = Math.max((PLANB.zS * mapView.k) - ph2 + keep, Math.min((PLANB.zS * mapView.k) + mbr.height - keep, mapView.ty));
+  }
   fullViewG.setAttribute("transform", "translate(" + mapView.tx.toFixed(1) + "," + mapView.ty.toFixed(1) + ") scale(" + mapView.k.toFixed(4) + ")");
   if (fullLabels) fullLabels.style.display = mapView.k >= mapView.kFit * 2.0 ? "" : "none";
 }
@@ -2287,10 +2298,18 @@ function bindMapGestures(svg) {
       lastX = e.clientX; lastY = e.clientY;
     }
   });
+  var mapLastTap = 0;
   function endPtr(e) {
     delete ptrs[e.pointerId];
     if (moved > 6) mapSuppressClick = true;
     if (nPtr() < 2) pinchD = 0;
+    /* DC-F4: double-tap on the full map resets the view to the fit
+       (position + zoom together — fitMap restores both). */
+    if (e.type === "pointerup" && moved <= 6 && nPtr() === 0) {
+      var now = Date.now();
+      if (mapLastTap && now - mapLastTap < 320) { mapLastTap = 0; fitMap(); }
+      else mapLastTap = now;
+    }
   }
   svg.addEventListener("pointerup", endPtr);
   svg.addEventListener("pointercancel", endPtr);
@@ -2795,6 +2814,7 @@ window.addEventListener("keyup", function (e) {
 });
 overlay.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 overlay.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+overlay.addEventListener("gestureend", function (e) { e.preventDefault(); });
 topBar.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
 [guideBtn, fsBtn, closeBtn, enterBtn, errBtn, mapCloseBtn, mapGoBtn, dashBtn, jumpBtn].forEach(function (b) {
   b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
