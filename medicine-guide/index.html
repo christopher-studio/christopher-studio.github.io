@@ -2488,9 +2488,7 @@ else init();
      Report / Request entry shared across ALL STUDIO pages (portal, BRAIN,
      PHOTOS / photo-wall, HANDS / signs, NOBEL, COCKTAILS, PAPERS, FILM,
      medicine-guide, photo-coach, and every future room). Do not remove.
-     New STUDIO pages include this block before <script src="../shared/fullscreen-guard.js"></script>
-<script src="../shared/poster-viewer.js" data-lpv-bind="#detailBody img.pkgthumb"></script>
-</body>, after the
+     New STUDIO pages include this block before </body>, after the
      LANG-SNIPPET block. New cards are built with the entry from the start.
 
      Behaviour:
@@ -3403,5 +3401,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="detail3d.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
+<script src="../shared/fullscreen-guard.js"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind="#detailBody img.pkgthumb"></script>
 </body>
 </html>
