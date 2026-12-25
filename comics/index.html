@@ -978,5 +978,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 </script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script src="../shared/app-install.js"></script>
+<script>LayerAppInstall.mount({});</script>
 </body>
 </html>
