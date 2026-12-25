@@ -58,11 +58,12 @@ function fld(label, val, cls) {
 function ruleCard(r) {
   return `<details class="rule" data-rid="${esc(r.id)}">
    <summary><span class="ttl">${esc(L(r, "title"))}</span>
-   <span class="cnc" style="display:block">${esc(L(r, "conclusion"))}</span>
    <span class="meta"><span class="tag scene">${esc(L(r, "sceneName"))}</span>${r.sub ? `<span class="tag sub">${esc(L(r, "sub"))}</span>` : ""}
    ${r.scope ? `<span class="tag">${esc(L(r, "scope"))}</span>` : ""}${r.grade ? `<span class="tag">${esc(L(r, "grade"))}</span>` : ""}</span>
-   <span class="fig"><span class="figp do"><img src="img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span></summary>
+</summary>
    <div class="body">
+    <span class="cnc" style="display:block">${esc(L(r, "conclusion"))}</span>
+    <span class="fig"><span class="figp do"><img src="img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span>
     ${fld(t("how"), L(r, "how"))}${fld(t("why"), L(r, "why"))}${fld(t("dont"), L(r, "dont"), "dont")}
     ${fld(t("grade"), L(r, "grade"))}${fld(t("exception"), L(r, "exception"))}${fld(t("scope"), L(r, "scope"))}
     ${fld(t("view"), L(r, "view"))}
@@ -102,8 +103,8 @@ function renderScenes() {
     (list.length ? list.map(ruleCard).join("") : `<p class="empty">—</p>`);
 }
 function renderCountries() {
-  return D.countries.map(c => `<div class="ccard"><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy"><h3>${esc(L(c, "name"))}</h3>
-    ${c.items.map(i => `<p class="it"><b>${esc(L(i, "topic"))}</b>：${esc(L(i, "text"))}</p>`).join("")}</div>`).join("");
+  return D.countries.map(c => `<details class="ccard"><summary><h3>${esc(L(c, "name"))}</h3><span class="ccount">${c.items.length}</span></summary><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy">
+    ${c.items.map(i => `<p class="it"><b>${esc(L(i, "topic"))}</b>：${esc(L(i, "text"))}</p>`).join("")}</details>`).join("");
 }
 function renderCompare() {
   return `<p class="secsub">${esc(t("cmpHint"))}</p><div class="cwrap"><table class="cmp">

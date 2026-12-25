@@ -126,6 +126,20 @@ header.hero.folded .sub,header.hero.folded .stats{display:none}
 .today.clp .card .ttl,.today.clp .card .cnc{display:none}
 </style>
 <link rel="stylesheet" href="study.css">
+<style>
+/* folded-index grammar (2026-12-25): compact rows, chevrons */
+details.rule summary{position:relative;padding-right:46px}
+details.rule summary::after{content:"\25B8";position:absolute;right:18px;top:17px;color:var(--gold);font-size:13px;transition:transform .25s}
+details.rule[open ] summary::after{transform:rotate(90deg)}
+details.rule .body .cnc{margin:10px 0 2px}
+details.ccard summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;position:relative;padding-right:30px}
+details.ccard summary::-webkit-details-marker{display:none}
+details.ccard summary::after{content:"\25B8";position:absolute;right:4px;top:2px;color:var(--gold);font-size:13px;transition:transform .25s}
+details.ccard[open ] summary::after{transform:rotate(90deg)}
+details.ccard h3{display:inline;margin:0}
+details.ccard .ccount{font-size:12.5px;color:var(--ink2);font-family:sans-serif}
+details.ccard .cimg{margin-top:10px}
+</style>
 </head>
 <body>
 <script>window.__STUDIO_ACCT_CFG__={anchor:"cluster"};</script>
