@@ -299,6 +299,28 @@ function renderStudy() {
    without a cover (and tiles whose image fails) fall back to a generated
    jacket-style art tile (CSS gradients in a per-song hue), never text. */
 function wallHue(id) { return (id * 47) % 360; }
+/* PosterSort (shared component, 2026-12-25): user-chosen display order for
+   the jacket wall. "pop" = the wall's own trending order below (the stored
+   default rule, unchanged). poster-sort.js is deferred, so the mount is
+   lazy: first render runs before it loads, DOMContentLoaded re-renders. */
+let wallSort = null;
+function ensureWallSort() {
+  if (wallSort || !window.PosterSort) return wallSort;
+  wallSort = PosterSort.mount({
+    room: "sound",
+    lang: () => LANG,
+    options: [
+      { id: "pop" },
+      { id: "year-desc", key: r => r.y, type: "num", dir: -1 },
+      { id: "year-asc", key: r => r.y, type: "num", dir: 1 },
+      { id: "title", key: r => r.t, type: "str" },
+      { id: "popularity", key: r => r.pc, type: "num", dir: -1 }
+    ],
+    onChange: function () { render(); }
+  });
+  return wallSort;
+}
+document.addEventListener("DOMContentLoaded", function () { if (ensureWallSort()) render(); });
 function renderWall() {
   /* Trending order (2026-12-23): the wall defaults to what's hot now --
      songs sort by their singer's current Spotify monthly listeners
@@ -310,7 +332,9 @@ function renderWall() {
   const keyOf = rec => (typeof rec.ml === "number" ? rec.ml : (rec.s != null && mlOf[rec.s] != null ? mlOf[rec.s] : -1));
   const ordered = SONGS.map((rec, i) => [rec, i]).sort((a, b) =>
     (keyOf(b[0]) - keyOf(a[0])) || ((b[0].pc || -1) - (a[0].pc || -1)) || (a[1] - b[1])).map(p => p[0]);
-  return `<div class="wall">${ordered.map(rec => {
+  const ws = ensureWallSort();
+  const list = ws ? ws.sort(ordered) : ordered;
+  return `<div class="wall">${list.map(rec => {
     const has = rec.cov === "g" || rec.cov === "j";
     const src = rec.cov === "g" ? `img/g${rec.id}.jpg` : (rec.cov === "j" ? `img/j${rec.j}.jpg` : "");
     const img = has ? `<img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg'); this.remove()">` : "";
@@ -410,6 +434,16 @@ function render() {
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === curTab}">${esc(t("t_" + k))}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); }));
   $("#main").innerHTML = `<section class="view on">${VIEWS[curTab]()}</section>`;
+  if (curTab === "wall") {
+    const ws2 = ensureWallSort();
+    if (ws2) {
+      const bar = document.createElement("div");
+      bar.className = "psort-bar";
+      bar.appendChild(ws2.el);
+      const sec = document.querySelector("#main .view");
+      if (sec) sec.insertBefore(bar, sec.firstChild);
+    }
+  }
   renderStudy();
   bindMain();
   if (curTab === "jackets") newQuiz();
@@ -489,7 +523,7 @@ function applyStatic(lang) {
     el.setAttribute("placeholder", entry[lang] || el.__slPh);
   });
 }
-window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; document.title = t("title"); __loadLang(lang, function () { render(); applyStatic(lang); }); };
+window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; document.title = t("title"); __loadLang(lang, function () { render(); applyStatic(lang); if (wallSort) wallSort.refresh(); }); };
 /* Language-overlay data loading (2026-12-22 lighten): data-core.js /
    songs-core.js carry Japanese + language-neutral fields only. The other
    9 languages live in data-<lang>.js / songs-<lang>.js overlays, fetched
