@@ -125,42 +125,7 @@ const PROPS = {
   vase:(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 -28 h16 l-3 10 q10 6 8 20 q-2 16 -13 24 l-3 -18 l6 -8 l-9 -4 l3 -12 Z" fill="${c}"/><path d="M5 -28 l6 12 l-8 5 l7 8 l-4 16 l-8 7 q-12 -8 -14 -24 q-2 -14 8 -20 l-3 -10 Z" fill="${c}" opacity=".62"/><path d="M-30 30 h60" stroke="#8A6D4B" stroke-width="4" stroke-linecap="round"/></g>`
 };
 function tileArt(card, big){
-  const p = PAL[card.scene]; const c = SCENES[card.scene].hex;
-  const prop = PROPS[card.motif] || PROPS.sign;
-  const seed = [...card.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
-  const indoor = seed % 2 === 0;
-  let bg = "";
-  if(indoor){
-    bg = `<rect x="0" y="0" width="400" height="212" fill="${p.wall}"/>
-    <rect x="36" y="34" width="104" height="88" rx="6" fill="#FFFDF6"/><rect x="46" y="44" width="84" height="68" rx="3" fill="${p.sky[0]}"/><rect x="46" y="44" width="84" height="68" rx="3" fill="${c}" opacity=".18"/><line x1="88" y1="44" x2="88" y2="112" stroke="#FFFDF6" stroke-width="5"/><line x1="46" y1="78" x2="130" y2="78" stroke="#FFFDF6" stroke-width="5"/>
-    <rect x="286" y="52" width="76" height="56" rx="4" fill="#FFFDF6"/><rect x="294" y="60" width="60" height="40" rx="2" fill="${c}" opacity=".30"/><circle cx="324" cy="74" r="9" fill="${c}" opacity=".55"/><path d="M294 100 l18 -14 l12 9 l10 -7 l20 12 Z" fill="${c}" opacity=".45"/>
-    <rect x="238" y="150" width="128" height="10" rx="4" fill="#8A6D4B"/><rect x="252" y="160" width="8" height="52" fill="#8A6D4B"/><rect x="348" y="160" width="8" height="52" fill="#8A6D4B"/>
-    <path d="M262 150 q2 -18 12 -22 q1 12 -6 18 q10 -2 14 -12 q8 10 -2 16 q-10 5 -18 0 Z" fill="#4E7A5F"/><rect x="266" y="146" width="18" height="9" rx="2" fill="#B56A32"/>`;
-  } else {
-    bg = `<rect x="0" y="0" width="400" height="212" fill="url(#g${card.id})"/>
-    <circle cx="${58+(seed%5)*16}" cy="50" r="25" fill="#FFF6D8" opacity=".9"/>
-    <ellipse cx="322" cy="44" rx="50" ry="13" fill="#ffffff" opacity=".55"/><ellipse cx="96" cy="88" rx="40" ry="10" fill="#ffffff" opacity=".45"/>
-    <path d="M0 178 q70 -34 150 -16 q60 13 110 -6 q80 -28 140 2 l0 60 l-400 0 Z" fill="${c}" opacity=".28"/>
-    <path d="M0 196 q90 -20 190 -8 q110 12 210 -6 l0 36 l-400 0 Z" fill="${c}" opacity=".30"/>
-    <g><rect x="300" y="118" width="64" height="52" fill="#FFF6E6"/><path d="M294 120 L332 92 L370 120 Z" fill="${c}"/><rect x="322" y="140" width="18" height="30" fill="#7A4A2B"/><rect x="306" y="126" width="14" height="13" fill="#BFE3F2"/></g>
-    <g><path d="M52 176 v-34" stroke="#6E4F2A" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="126" r="24" fill="${c}" opacity=".6"/><circle cx="34" cy="140" r="16" fill="${c}" opacity=".45"/><circle cx="70" cy="140" r="15" fill="${c}" opacity=".5"/></g>`;
-  }
-  const px = 252 + (seed%3)*16, py = 178, ps = 1.62 + (seed%2)*0.16;
-  const pose = ["point","hold","down","wave"][seed%4];
-  const cloth = ["#31517A","#7A3B3B","#3B6E57","#6B4E8E"][seed%4];
-  const cloth2 = ["#8E5B2E","#41586E","#93567A","#4E6E3B"][(seed>>2)%4];
-  let fg = "";
-  for(let i=0;i<7;i++){ const fx = 18 + ((seed*37 + i*53) % 370), fc = ["#C24B6D","#D9A83F","#FFFDF6"][i%3]; fg += `<circle cx="${fx}" cy="${282 + (i%3)*6}" r="3.2" fill="${fc}" opacity=".8"/><path d="M${fx} ${286 + (i%3)*6} v10" stroke="#4E7A5F" stroke-width="2"/>`; }
-  return `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="">
-  <defs><linearGradient id="g${card.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>
-  ${bg}
-  <rect y="212" width="400" height="88" fill="${p.floor}"/>
-  <path d="M0 226 q200 -14 400 0 l0 74 l-400 0 Z" fill="#00000012"/>
-  ${fg}
-  ${person(104,218,1.42,"#F2C297",cloth,pose)}
-  ${person(168,224,1.24,"#C98D5E",cloth2,"hold")}
-  ${prop(px,py,ps,c)}
-  </svg>`;
+  return `<img class="art" src="img/${card.id}.jpg" alt="" loading="lazy" style="display:block;width:100%">`;
 }
 
 /* ============ app logic ============ */
