@@ -30,10 +30,35 @@ var T = {
   credit:{ja:'画像',en:'Image',ko:'이미지',es:'Imagen',fr:'Image',zh:'图片',zht:'圖片',pt:'Imagem',de:'Bild',it:'Immagine'},
   circa:{ja:'約',en:'c.',ko:'약',es:'hacia',fr:'vers',zh:'约',zht:'約',pt:'cerca de',de:'um',it:'circa'},
   chainMatter:{ja:'物質の変わりよう',en:'How Matter Changed',ko:'물질의 변화',es:'Cómo cambió la materia',fr:'Comment la matière a changé',zh:'物质的变化',zht:'物質的變化',pt:'Como a matéria mudou',de:'Wie sich Materie wandelte',it:'Come è cambiata la materia'},
-  chainEra:{ja:'時代のカード',en:'Cards of the Eras',ko:'시대의 카드',es:'Fichas de las eras',fr:'Fiches des ères',zh:'时代卡片',zht:'時代卡片',pt:'Cartões das eras',de:'Karten der Ären',it:'Schede delle ere'}
-};
+  chainEra:{ja:'時代のカード',en:'Cards of the Eras',ko:'시대의 카드',es:'Fichas de las eras',fr:'Fiches des ères',zh:'时代卡片',zht:'時代卡片',pt:'Cartões das eras',de:'Karten der Ären',it:'Schede delle ere'},
+  snap:{ja:'その頃の地球',en:'Earth at that time',ko:'그 무렵의 지구',es:'La Tierra en esa época',fr:'La Terre à cette époque',zh:'那时的地球',zht:'那時的地球',pt:'A Terra naquela época',de:'Die Erde zu jener Zeit',it:'La Terra a quel tempo'},
+  facts:{ja:'数字で見る',en:'In numbers',ko:'숫자로 보기',es:'En cifras',fr:'En chiffres',zh:'用数字看',zht:'用數字看',pt:'Em números',de:'In Zahlen',it:'In numeri'},
+  take:{ja:'持ち帰り',en:'The takeaway',ko:'핵심 한 줄',es:'La idea clave',fr:'À retenir',zh:'带走的一句话',zht:'帶走的一句話',pt:'A ideia que fica',de:'Zum Mitnehmen',it:'Da portare con sé'},
+  cf:{ja:'もし無かったら',en:'What if it had never happened?',ko:'만약 없었다면',es:'¿Y si nunca hubiera ocurrido?',fr:'Et si cela n\u2019était jamais arrivé ?',zh:'如果没有它',zht:'如果沒有它',pt:'E se nunca tivesse acontecido?',de:'Was, wenn es nie geschehen wäre?',it:'E se non fosse mai accaduto?'},
+  sc:{ja:'体感換算',en:'In human scale',ko:'체감으로 환산하면',es:'A escala humana',fr:'À l\u2019échelle humaine',zh:'换算成体感',zht:'換算成體感',pt:'Em escala humana',de:'In menschlichem Maßstab',it:'In scala umana'},
+  now:{ja:'今も起きている',en:'Still happening now',ko:'지금도 일어나고 있다',es:'Sigue ocurriendo hoy',fr:'Cela se produit encore aujourd\u2019hui',zh:'现在仍在发生',zht:'現在仍在發生',pt:'Ainda acontece hoje',de:'Geschieht noch heute',it:'Accade ancora oggi'},
+  terms:{ja:'用語',en:'Terms',ko:'용어',es:'Términos',fr:'Termes',zh:'术语',zht:'術語',pt:'Termos',de:'Begriffe',it:'Termini'},
+  map:{ja:'その頃の大陸',en:'The continents then',ko:'그 무렵의 대륙',es:'Los continentes entonces',fr:'Les continents à cette époque',zh:'那时的大陆',zht:'那時的大陸',pt:'Os continentes na época',de:'Die Kontinente damals',it:'I continenti allora'},
+  fromRel:{ja:'材料になったもの',en:'What it was made from',ko:'재료가 된 것',es:'De qué se formó',fr:'Ce dont c\u2019est issu',zh:'成为它的材料',zht:'成為它的材料',pt:'Do que se formou',de:'Woraus es entstand',it:'Da cosa si è formato'},
+  toRel:{ja:'これが生んだもの',en:'What it gave rise to',ko:'이것이 낳은 것',es:'Lo que dio origen',fr:'Ce que cela a engendré',zh:'它催生的事物',zht:'它催生的事物',pt:'O que ele originou',de:'Was daraus entstand',it:'Cosa ha dato origine'},
+  prev:{ja:'前のカード',en:'Previous card',ko:'이전 카드',es:'Ficha anterior',fr:'Fiche précédente',zh:'上一张',zht:'上一張',pt:'Cartão anterior',de:'Vorige Karte',it:'Scheda precedente'},
+  next:{ja:'次のカード',en:'Next card',ko:'다음 카드',es:'Ficha siguiente',fr:'Fiche suivante',zh:'下一张',zht:'下一張',pt:'Próximo cartão',de:'Nächste Karte',it:'Scheda successiva'},
+  present:{ja:'現在',en:'the present',ko:'현재',es:'el presente',fr:'le présent',zh:'现在',zht:'現在',pt:'o presente',de:'die Gegenwart',it:'il presente'},
+  spanSep:{ja:'〜',en:' – ',ko:' ~ ',es:' – ',fr:' – ',zh:' ~ ',zht:' ~ ',pt:' – ',de:' – ',it:' – '},
+  durPre:{ja:'約',en:'about ',ko:'약 ',es:'unos ',fr:'environ ',zh:'约',zht:'約',pt:'cerca de ',de:'etwa ',it:'circa '},
+  gapTo:{ja:'ここまで ',en:'',ko:'여기까지 ',es:'Hasta aquí, ',fr:'Jusqu\u2019ici : ',zh:'到这里，',zht:'到這裡，',pt:'Até aqui, ',de:'Bis hierher: ',it:'Fin qui: '},
+  tabCards:{ja:'カード',en:'Cards',ko:'카드',es:'Fichas',fr:'Fiches',zh:'卡片',zht:'卡片',pt:'Cartões',de:'Karten',it:'Schede'},
+  tabLearn:{ja:'学ぶ',en:'Learn',ko:'학습',es:'Aprender',fr:'Apprendre',zh:'学习',zht:'學習',pt:'Aprender',de:'Lernen',it:'Impara'},
+  qScore:{ja:'問 ・ 正解 ',en:' questions · ',ko:'문항 · 정답 ',es:' preguntas · ',fr:' questions · ',zh:' 题 · 答对 ',zht:' 題 · 答對 ',pt:' perguntas · ',de:' Fragen · ',it:' domande · '},
+  qNext:{ja:'次の問題',en:'Next question',ko:'다음 문제',es:'Siguiente pregunta',fr:'Question suivante',zh:'下一题',zht:'下一題',pt:'Próxima pergunta',de:'Nächste Frage',it:'Prossima domanda'},
+  qRight:{ja:'正解。',en:'Correct. ',ko:'정답입니다. ',es:'Correcto. ',fr:'Exact. ',zh:'答对了。',zht:'答對了。',pt:'Correto. ',de:'Richtig. ',it:'Esatto. '},
+  qWrong:{ja:'不正解。正解は ',en:'Not quite. The answer is ',ko:'아쉽습니다. 정답은 ',es:'No exactamente. La respuesta es ',fr:'Pas tout à fait. La réponse est ',zh:'不对。正确答案是 ',zht:'不對。正確答案是 ',pt:'Não exatamente. A resposta é ',de:'Nicht ganz. Die Antwort ist ',it:'Non proprio. La risposta è '},
+  qOlder:{ja:'どっちが古い？',en:'Which is older?',ko:'어느 쪽이 더 오래됐을까요?',es:'¿Cuál es más antiguo?',fr:'Lequel est le plus ancien ?',zh:'哪个更古老？',zht:'哪個更古老？',pt:'Qual é mais antigo?',de:'Was ist älter?',it:'Qual è più antico?'},
+  qNext1:{ja:'{a} の次に起きたのは？',en:'What came right after {a}?',ko:'{a} 다음에 일어난 것은?',es:'¿Qué vino justo después de {a}?',fr:'Qu\u2019est-ce qui est venu juste après {a} ?',zh:'在{a}之后紧接着发生的是？',zht:'在{a}之後緊接著發生的是？',pt:'O que veio logo depois de {a}?',de:'Was kam direkt nach {a}?',it:'Cosa venne subito dopo {a}?'},
+  qNum:{ja:'{c} について：{k} は？',en:'About {c}: what was {k}?',ko:'{c}에 대해: {k}은(는)?',es:'Sobre {c}: ¿cuánto era {k}?',fr:'À propos de {c} : que valait {k} ?',zh:'关于{c}：{k}是？',zht:'關於{c}：{k}是？',pt:'Sobre {c}: qual era {k}?',de:'Zu {c}: Wie war {k}?',it:'Su {c}: quant\u2019era {k}?'},
+  qTerm:{ja:'「{t}」とは？',en:'What does “{t}” mean?',ko:'‘{t}’이란?',es:'¿Qué significa «{t}»?',fr:'Que signifie « {t} » ?',zh:'「{t}」是什么意思？',zht:'「{t}」是什麼意思？',pt:'O que significa “{t}”?',de:'Was bedeutet „{t}“?',it:'Cosa significa «{t}»?'}};
 function tx(d){ return d[lang] || d.en || d.ja; }
-function bt(d){ return d[blang()] || d.en || d.ja; }
+function bt(d){ return d[lang] || d.en || d.ja; }
 
 /* ===== 年代フォーマット（本文言語で） ===== */
 var NOW = 2026;
@@ -55,6 +80,33 @@ function ageLabel(r){
   var s = fmtAgeOf(r.born);
   return r.circa ? tx(T.circa) + (blang() === 'ja' ? '' : ' ') + s : s;
 }
+/* 間隔・期間の体感フォーマット（A4/B3） */
+function fmtSpan(years){
+  if (blang() === 'ja'){
+    if (years >= 1e8) return num(years / 1e8) + '億年';
+    if (years >= 1e7) return num(years / 1e7) + '千万年';
+    if (years >= 1e4) return num(years / 1e4) + '万年';
+    if (years >= 100) return Math.round(years).toLocaleString('en-US') + '年';
+    return years + '年';
+  }
+  if (years >= 1e9) return num(years / 1e9) + ' billion years';
+  if (years >= 1e6) return num(years / 1e6) + ' million years';
+  if (years >= 100) return Math.round(years).toLocaleString('en-US') + ' years';
+  return years + ' years';
+}
+function fmtAgeShort(born){
+  if (born >= NOW - 1) return tx(T.present);
+  var age = NOW - born;
+  if (age >= 1e6) age = Math.round(age / 10000) * 10000; // 2026年分の端数を消す
+  if (blang() === 'ja'){
+    if (age >= 1e8) return num(age / 1e8) + '億年前';
+    if (age >= 1e4) return num(age / 1e4) + '万年前';
+    return Math.round(age).toLocaleString('en-US') + '年前';
+  }
+  if (age >= 1e9) return num(age / 1e9) + ' billion years ago';
+  if (age >= 1e6) return num(age / 1e6) + ' million years ago';
+  return Math.round(age).toLocaleString('en-US') + ' years ago';
+}
 
 /* ===== データ ===== */
 var DATA = (window.EARTH_DATA && window.EARTH_DATA.records) || [];
@@ -65,7 +117,7 @@ function sorted(chain){
 }
 
 /* ===== 壁 ===== */
-function tile(r){
+function tile(r, idx, total){
   var b = document.createElement('button');
   b.className = 'tile';
   b.setAttribute('aria-label', bt(r.title));
@@ -84,20 +136,36 @@ function tile(r){
     ph.appendChild(ni);
   }
   var txw = document.createElement('div'); txw.className = 'tx';
+  var chips = document.createElement('div'); chips.className = 'chips';
   var ag = document.createElement('span'); ag.className = 'age'; ag.textContent = ageLabel(r);
+  chips.appendChild(ag);
+  if (r.key){ var kc = document.createElement('span'); kc.className = 'key'; kc.textContent = bt(r.key); chips.appendChild(kc); }
+  var pos = document.createElement('span'); pos.className = 'pos';
+  pos.textContent = tx(r.chain === 'matter' ? T.chainMatter : T.chainEra) + ' ' + (idx + 1) + '/' + total;
+  chips.appendChild(pos);
   var tt = document.createElement('div'); tt.className = 'tt'; tt.textContent = bt(r.title);
-  txw.appendChild(ag); txw.appendChild(tt);
+  txw.appendChild(chips); txw.appendChild(tt);
+  if (r.hook){ var hk = document.createElement('div'); hk.className = 'hook'; hk.textContent = bt(r.hook); txw.appendChild(hk); }
   b.appendChild(ph); b.appendChild(txw);
   b.addEventListener('click', function(){ openCard(r.id, true); });
   return b;
 }
+function gapDiv(prev, cur){
+  var g = document.createElement('div'); g.className = 'gap';
+  var d = cur.born - prev.born;
+  g.textContent = '← ' + tx(T.gapTo) + fmtSpan(d);
+  return g;
+}
 function buildWall(){
-  var wA = document.getElementById('wallA'); wA.innerHTML = '';
-  sorted('matter').forEach(function(r){ wA.appendChild(tile(r)); });
-  var wB = document.getElementById('wallB'); wB.innerHTML = '';
-  sorted('era').forEach(function(r){ wB.appendChild(tile(r)); });
-  document.getElementById('cntA').textContent = sorted('matter').length;
-  document.getElementById('cntB').textContent = sorted('era').length;
+  [['wallA', 'matter', 'cntA'], ['wallB', 'era', 'cntB']].forEach(function(cfg){
+    var w = document.getElementById(cfg[0]); w.innerHTML = '';
+    var list = sorted(cfg[1]);
+    list.forEach(function(r, i){
+      if (i > 0) w.appendChild(gapDiv(list[i - 1], r));
+      w.appendChild(tile(r, i, list.length));
+    });
+    document.getElementById(cfg[2]).textContent = list.length;
+  });
 }
 
 /* ===== 詳細（履歴スタック＋戻るボタン） ===== */
@@ -136,35 +204,134 @@ function openCard(id, push){
   } else hero.hidden = true;
   document.getElementById('d-title').textContent = bt(r.title);
   document.getElementById('d-age').textContent = ageLabel(r);
+  // B3：時代の区間と期間
+  var sp = document.getElementById('d-span');
+  if (r.chain === 'era' && typeof r.spanEnd === 'number'){
+    sp.hidden = false;
+    var dur = r.spanEnd - r.born;
+    sp.textContent = fmtAgeShort(r.born) + tx(T.spanSep) + fmtAgeShort(r.spanEnd) +
+      (dur >= 100000 ? ' ・ ' + tx(T.durPre) + fmtSpan(dur) : '') +
+      (r.spanNote ? '（' + bt(r.spanNote) + '）' : '');
+  } else sp.hidden = true;
   document.getElementById('d-chain').textContent = tx(r.chain === 'matter' ? T.chainMatter : T.chainEra);
+  // B4：持ち帰り
+  var tk = document.getElementById('d-take');
+  if (r.take){ tk.hidden = false; tk.textContent = bt(r.take); } else tk.hidden = true;
   var blocks = document.getElementById('d-blocks');
   blocks.innerHTML = '';
-  var seq = [
-    [tx(T.def), bt(r.def)], [tx(T.birth), bt(r.birth)], [tx(T.mech), bt(r.mech)],
-    [tx(T.hist), bt(r.hist)], [tx(T.view), bt(r.view)]
-  ];
-  seq.forEach(function(pair){ var el = blk(pair[0], pair[1]); if (el) blocks.appendChild(el); });
-  // 関係
+  var el;
+  el = blk(tx(T.def), bt(r.def)); if (el) blocks.appendChild(el);
+  // B1/B2：数値テーブル
+  var rows = r.chain === 'era' ? r.snap : r.facts;
+  if (rows && rows.length){
+    var fs = document.createElement('section'); fs.className = 'blk';
+    var fh = document.createElement('h3'); fh.textContent = tx(r.chain === 'era' ? T.snap : T.facts);
+    var tb = document.createElement('table'); tb.className = 'facts';
+    rows.forEach(function(row){
+      var tr = document.createElement('tr');
+      var th = document.createElement('th'); th.textContent = bt(row.label);
+      var td = document.createElement('td');
+      var fv = document.createElement('span'); fv.className = 'fv'; fv.textContent = bt(row.value);
+      td.appendChild(fv);
+      if (row.note){ var fn = document.createElement('span'); fn.className = 'fn'; fn.textContent = bt(row.note); td.appendChild(fn); }
+      tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+    });
+    fs.appendChild(fh); fs.appendChild(tb); blocks.appendChild(fs);
+  }
+  el = blk(tx(T.birth), bt(r.birth)); if (el) blocks.appendChild(el);
+  el = blk(tx(T.mech), bt(r.mech)); if (el) blocks.appendChild(el);
+  el = blk(tx(T.hist), bt(r.hist)); if (el) blocks.appendChild(el);
+  // B7：視点（主＋副、学問名チップ）
+  function viewBlk(disc, text){
+    if (!text) return;
+    var s = document.createElement('section'); s.className = 'blk';
+    var h = document.createElement('h3'); h.textContent = tx(T.view);
+    s.appendChild(h);
+    if (disc){ var dc = document.createElement('span'); dc.className = 'dchip'; dc.textContent = bt(disc); s.appendChild(dc); }
+    var p = document.createElement('p'); p.textContent = text;
+    s.appendChild(p); blocks.appendChild(s);
+  }
+  viewBlk(r.viewD, bt(r.view));
+  if (r.view2) viewBlk(r.view2.d, bt(r.view2.t));
+  // B5/B6/B10
+  el = blk(tx(T.cf), r.cf ? bt(r.cf) : null); if (el) blocks.appendChild(el);
+  el = blk(tx(T.sc), r.sc ? bt(r.sc) : null); if (el) blocks.appendChild(el);
+  el = blk(tx(T.now), r.now ? bt(r.now) : null); if (el) blocks.appendChild(el);
+  // B11：用語
+  if (r.terms && r.terms.length){
+    var ts = document.createElement('section'); ts.className = 'blk';
+    var th3 = document.createElement('h3'); th3.textContent = tx(T.terms);
+    var ul = document.createElement('ul'); ul.className = 'terms';
+    r.terms.forEach(function(tm){
+      var li = document.createElement('li');
+      var bb = document.createElement('b'); bb.textContent = bt(tm.t);
+      var ss = document.createElement('span'); ss.textContent = ' — ' + bt(tm.d);
+      li.appendChild(bb); li.appendChild(ss); ul.appendChild(li);
+    });
+    ts.appendChild(th3); ts.appendChild(ul); blocks.appendChild(ts);
+  }
+  // C2：その頃の大陸
+  if (r.map){
+    var mf = document.createElement('section'); mf.className = 'blk mapfig';
+    var mh = document.createElement('h3'); mh.textContent = tx(T.map);
+    var mi = document.createElement('img'); mi.src = 'img/' + r.map.file; mi.alt = tx(T.map); mi.loading = 'lazy';
+    mi.addEventListener('error', function(){ mf.hidden = true; });
+    var mc = document.createElement('div'); mc.className = 'credit';
+    mc.appendChild(document.createTextNode(tx(T.credit) + ': ' + (r.map.credit || '') + (r.map.license ? ' (' + r.map.license + ') ' : ' ') + (r.map.note ? bt(r.map.note) + ' ' : '')));
+    if (r.map.source){
+      var ma = document.createElement('a'); ma.href = r.map.source; ma.target = '_blank'; ma.rel = 'noopener'; ma.textContent = '(Wikimedia Commons)';
+      mc.appendChild(ma);
+    }
+    mf.appendChild(mh); mf.appendChild(mi); mf.appendChild(mc); blocks.appendChild(mf);
+  }
+  // B8：関係（方向ラベルつき）
   if (r.rel && r.rel.length){
     var s = document.createElement('section'); s.className = 'blk';
     var h = document.createElement('h3'); h.textContent = tx(T.rel);
-    var chips = document.createElement('div'); chips.className = 'relchips';
-    r.rel.forEach(function(rid){
-      var t = byId[rid]; if (!t) return;
+    s.appendChild(h);
+    function relChip(t){
       var c = document.createElement('button'); c.className = 'relchip';
       c.appendChild(document.createTextNode(bt(t.title)));
       var ra = document.createElement('span'); ra.className = 'ra'; ra.textContent = ageLabel(t);
       c.appendChild(ra);
-      c.addEventListener('click', function(){ openCard(rid, true); detail.scrollTop = 0; });
-      chips.appendChild(c);
+      c.addEventListener('click', function(){ openCard(t.id, true); detail.scrollTop = 0; });
+      return c;
+    }
+    [['from', tx(T.fromRel)], ['to', tx(T.toRel)]].forEach(function(g){
+      var mem = r.rel.map(function(rid){ return byId[rid]; }).filter(function(t){
+        return t && (g[0] === 'from' ? t.born <= r.born && t.id !== r.id : t.born > r.born);
+      });
+      if (!mem.length) return;
+      var gl = document.createElement('div'); gl.className = 'relgrouplabel'; gl.textContent = g[1];
+      var chips = document.createElement('div'); chips.className = 'relchips';
+      mem.forEach(function(t){ chips.appendChild(relChip(t)); });
+      s.appendChild(gl); s.appendChild(chips);
     });
     var rv = document.createElement('button'); rv.className = 'relchip';
     rv.textContent = tx(T.river);
     rv.addEventListener('click', function(){ location.href = '../timeline/'; });
-    chips.appendChild(rv);
-    s.appendChild(h); s.appendChild(chips);
+    var rvw = document.createElement('div'); rvw.className = 'relchips'; rvw.style.marginTop = '10px';
+    rvw.appendChild(rv); s.appendChild(rvw);
     blocks.appendChild(s);
   }
+  // B8：前後ナビ（同連鎖）
+  (function(){
+    var list = sorted(r.chain);
+    var i = list.findIndex(function(x){ return x.id === r.id; });
+    var row = document.createElement('div'); row.className = 'navrow';
+    function navBtn(t, label, cls){
+      var b = document.createElement('button'); b.className = 'navbtn ' + cls;
+      var nl = document.createElement('span'); nl.className = 'nl'; nl.textContent = label;
+      b.appendChild(nl);
+      b.appendChild(document.createTextNode(t ? bt(t.title) : '—'));
+      if (!t) b.disabled = true;
+      else b.addEventListener('click', function(){ openCard(t.id, true); detail.scrollTop = 0; });
+      return b;
+    }
+    row.appendChild(navBtn(i > 0 ? list[i - 1] : null, '← ' + tx(T.prev), 'prev'));
+    row.appendChild(navBtn(i < list.length - 1 ? list[i + 1] : null, tx(T.next) + ' →', 'next'));
+    blocks.appendChild(row);
+  })();
   // 出典
   if (r.src && r.src.length){
     var s2 = document.createElement('section'); s2.className = 'blk';
@@ -194,6 +361,104 @@ document.getElementById('btnBack').addEventListener('click', function(){
   if (stack.length > 1){ stack.pop(); openCard(stack[stack.length - 1], false); }
 });
 
+/* ===== C3：学ぶ（機械生成クイズ） ===== */
+var qState = { n: 0, right: 0, cur: null };
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function genQuestion(){
+  var kinds = ['older', 'next', 'num', 'term'];
+  var kind = pick(kinds);
+  if (kind === 'older'){
+    var a = pick(DATA), b = pick(DATA);
+    if (a.id === b.id || a.born === b.born) return genQuestion();
+    return { kind: tx(T.qOlder), text: bt(a.title) + ' / ' + bt(b.title),
+      opts: [bt(a.title), bt(b.title)], ans: a.born < b.born ? 0 : 1,
+      why: ageLabel(a) + ' ・ ' + ageLabel(b) };
+  }
+  if (kind === 'next'){
+    var chains = ['matter', 'era'];
+    var list = sorted(pick(chains));
+    var i = Math.floor(Math.random() * (list.length - 1));
+    var cur = list[i], nxt = list[i + 1];
+    var others = shuffle(DATA.filter(function(r){ return r.chain === cur.chain && r.id !== cur.id && r.id !== nxt.id; }).slice(0, 2));
+    var opts = shuffle([nxt].concat(others));
+    return { kind: tx(cur.chain === 'matter' ? T.chainMatter : T.chainEra), text: tx(T.qNext1).replace('{a}', bt(cur.title)),
+      opts: opts.map(function(r){ return bt(r.title); }), ans: opts.indexOf(nxt),
+      why: bt(nxt.title) + '（' + ageLabel(nxt) + '）' };
+  }
+  if (kind === 'num'){
+    var withNums = DATA.filter(function(r){ var rows = r.chain === 'era' ? r.snap : r.facts; return rows && rows.length; });
+    if (!withNums.length) return genQuestion();
+    var c = pick(withNums);
+    var rows = c.chain === 'era' ? c.snap : c.facts;
+    var row = pick(rows);
+    var m = String(bt(row.value)).match(/[\d][\d,\.]*\s*[^\d\s]*/);
+    var base = m ? m[0] : row.value;
+    function variant(f){
+      var mm = base.match(/([\d][\d,\.]*)(.*)/);
+      if (!mm) return base;
+      var v = parseFloat(mm[1].replace(/,/g, '')) * f;
+      var vs = v >= 100 ? Math.round(v).toLocaleString('en-US') : String(parseFloat(v.toFixed(1)));
+      return vs + mm[2];
+    }
+    var opts = shuffle([base, variant(0.5), variant(2), variant(4)]);
+    return { kind: tx(c.chain === 'era' ? T.snap : T.facts),
+      text: tx(T.qNum).replace('{c}', bt(c.title)).replace('{k}', bt(row.label)),
+      opts: opts, ans: opts.indexOf(base),
+      why: bt(row.label) + ' = ' + bt(row.value) + (row.note ? '（' + bt(row.note) + '）' : '') };
+  }
+  // term
+  var withTerms = DATA.filter(function(r){ return r.terms && r.terms.length; });
+  if (!withTerms.length) return genQuestion();
+  var cc = pick(withTerms), tm = pick(cc.terms);
+  var pool = [];
+  DATA.forEach(function(r){ (r.terms || []).forEach(function(x){ if (x.t.en !== tm.t.en) pool.push(x); }); });
+  var distract = shuffle(pool).slice(0, 3);
+  var o = shuffle([tm].concat(distract));
+  return { kind: tx(T.terms), text: tx(T.qTerm).replace('{t}', bt(tm.t)),
+    opts: o.map(function(x){ return bt(x.d); }), ans: o.indexOf(tm),
+    why: bt(tm.t) + ' — ' + bt(tm.d) };
+}
+function renderQuestion(){
+  var q = genQuestion();
+  qState.cur = q;
+  document.getElementById('qKind').textContent = q.kind;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('quizMeta').textContent = (qState.n + 1) + tx(T.qScore) + qState.right;
+  var box = document.getElementById('qOpts'); box.innerHTML = '';
+  document.getElementById('qFeed').textContent = '';
+  document.getElementById('qNext').hidden = true;
+  q.opts.forEach(function(o, i){
+    var b = document.createElement('button'); b.className = 'qopt'; b.textContent = o;
+    b.addEventListener('click', function(){
+      qState.n++;
+      var right = i === q.ans;
+      if (right) qState.right++;
+      Array.prototype.forEach.call(box.children, function(c, j){
+        c.disabled = true;
+        if (j === q.ans) c.classList.add('right');
+        else if (j === i) c.classList.add('wrong');
+      });
+      document.getElementById('qFeed').textContent = (right ? tx(T.qRight) : tx(T.qWrong) + '「' + q.opts[q.ans] + '」。 ') + q.why;
+      var nx = document.getElementById('qNext');
+      nx.textContent = tx(T.qNext); nx.hidden = false;
+      document.getElementById('quizMeta').textContent = qState.n + tx(T.qScore) + qState.right;
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById('qNext').addEventListener('click', renderQuestion);
+var tabCards = document.getElementById('tabCards'), tabLearn = document.getElementById('tabLearn');
+function showLearn(on){
+  document.getElementById('cardsView').hidden = on;
+  document.getElementById('learn').hidden = !on;
+  tabCards.classList.toggle('on', !on);
+  tabLearn.classList.toggle('on', on);
+  if (on && !qState.cur) renderQuestion();
+}
+tabCards.addEventListener('click', function(){ showLearn(false); });
+tabLearn.addEventListener('click', function(){ showLearn(true); });
+
 /* ===== 言語 ===== */
 var langSel = document.getElementById('langSel');
 langSel.value = lang;
@@ -212,8 +477,12 @@ function applyLang(){
   document.getElementById('t-foot').textContent = tx(T.foot);
   document.getElementById('btnBack').textContent = tx(T.back);
   document.getElementById('btnClose').textContent = tx(T.close);
+  tabCards.textContent = tx(T.tabCards);
+  tabLearn.textContent = tx(T.tabLearn);
   document.title = tx(T.title) + ' | Christopher Studio';
   buildWall();
+  qState.cur = null;
+  if (!document.getElementById('learn').hidden) renderQuestion();
   if (!detail.hidden && stack.length) openCard(stack[stack.length - 1], false);
 }
 langSel.addEventListener('change', function(){ lang = langSel.value; applyLang(); });
@@ -224,38 +493,3 @@ try {
   var cid = new URLSearchParams(location.search).get('card');
   if (cid && byId[cid]) openCard(cid, true);
 } catch(e){}
-
-/* ディープリンクの節スクロール (2026-12-24): &sec=birth（時間の川の地球カード等、
-   出どころが「誕生」の節のリンク）では、詳細を開いた直後に「誕生」の節へ
-   1回だけスクロールする。その後の利用者のスクロールは奪わない。 */
-(function () {
-  var sec = null;
-  try { sec = new URLSearchParams(location.search).get('sec'); } catch (e) {}
-  if (sec !== 'birth') return;
-    function landOn(el) {
-    var p = el, sc = null;
-    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
-    var r = el.getBoundingClientRect();
-    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
-  }
-  var n = 0, t = setInterval(function () {
-    n++;
-    try {
-      var label = tx(T.birth);
-      var blks = document.querySelectorAll('#d-blocks .blk');
-      for (var i = 0; i < blks.length; i++) {
-        var h = blks[i].querySelector('h3');
-        if (h && h.textContent.trim() === label) {
-          var el = blks[i];
-          /* re-assert during the short landing window until the section
-             sits stably in view; then stop forever */
-          var r = el.getBoundingClientRect();
-          if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
-          landOn(el);
-          return;
-        }
-      }
-    } catch (e) {}
-    if (n > 60) clearInterval(t);
-  }, 400);
-})();
