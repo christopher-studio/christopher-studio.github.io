@@ -1120,6 +1120,120 @@ function buildScene() {
       ctx.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3);
     }
   }
+  /* --- texture faithfulness fix (2026-12-24 audit): materials drawn
+     from how the real material behaves, not generic noise.
+     wood = wavy long grain + latewood bands + knots with rings + pores;
+     stone = crystalline flecks + mineral veins + weathered patches;
+     plaster = large soft tonal clouding under a fine grain. --- */
+  function qRnd(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function drawWoodGrain(c, W, H, base, seed, knots, bump) {
+    var rnd = qRnd(seed), i, y;
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+    var bands = 5 + Math.floor(rnd() * 3);
+    for (var b = 0; b < bands; b++) {
+      var bx = rnd() * W, bw = 8 + rnd() * 26;
+      c.fillStyle = bump ? "rgba(96,96,96,0.10)" : "rgba(122,82,42," + (0.05 + rnd() * 0.06) + ")";
+      c.fillRect(bx, 0, bw, H);
+    }
+    for (i = 0; i < 52; i++) {
+      var x0 = rnd() * W, amp = 1 + rnd() * 3.2, per = 60 + rnd() * 130, ph = rnd() * 6.28;
+      c.strokeStyle = bump ? "rgba(52,52,52," + (0.05 + rnd() * 0.08) + ")" : "rgba(105,66,30," + (0.05 + rnd() * 0.13) + ")";
+      c.lineWidth = 0.6 + rnd() * 1.7;
+      c.beginPath();
+      for (y = 0; y <= H; y += 8) { var x = x0 + Math.sin(ph + y / per * 6.28) * amp; if (y === 0) c.moveTo(x, y); else c.lineTo(x, y); }
+      c.stroke();
+    }
+    for (var k = 0; k < knots; k++) {
+      var kx = 30 + rnd() * (W - 60), ky = 30 + rnd() * (H - 60);
+      for (var r = 9; r > 1; r -= 1.6) {
+        c.strokeStyle = bump ? "rgba(40,40,40," + (0.07 + (9 - r) * 0.015) + ")" : "rgba(90,55,25," + (0.10 + (9 - r) * 0.03) + ")";
+        c.lineWidth = 1.1;
+        c.beginPath(); c.ellipse(kx, ky, r * 0.72, r * 1.25, 0, 0, 6.29); c.stroke();
+      }
+      c.fillStyle = bump ? "rgba(24,24,24,0.6)" : "rgba(60,35,15,0.55)";
+      c.beginPath(); c.ellipse(kx, ky, 1.8, 2.8, 0, 0, 6.29); c.fill();
+    }
+    if (!bump) for (var p = 0; p < 260; p++) {
+      c.fillStyle = "rgba(80,50,22," + (0.05 + rnd() * 0.08) + ")";
+      c.fillRect(rnd() * W, rnd() * H, 1, 3 + rnd() * 7);
+    }
+  }
+  function drawWoodFloor(c, W, H, base, seed, bump) {
+    var rnd = qRnd(seed);
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+    var rowH = 64;
+    for (var row = 0; row < H / rowH; row++) {
+      var y0 = row * rowH, tone = 0.90 + rnd() * 0.20;
+      if (!bump) { c.fillStyle = "rgba(" + Math.round(150 * tone) + "," + Math.round(112 * tone) + "," + Math.round(72 * tone) + ",0.28)"; c.fillRect(0, y0, W, rowH); }
+      for (var i = 0; i < 16; i++) {
+        var gy = y0 + 4 + rnd() * (rowH - 8), amp = 0.8 + rnd() * 2.0, per = 70 + rnd() * 120, ph = rnd() * 6.28;
+        c.strokeStyle = bump ? "rgba(56,56,56," + (0.05 + rnd() * 0.07) + ")" : "rgba(96,60,28," + (0.05 + rnd() * 0.08) + ")";
+        c.lineWidth = 0.6 + rnd() * 1.5;
+        c.beginPath();
+        for (var x = 0; x <= W; x += 8) { var yy = gy + Math.sin(ph + x / per * 6.28) * amp; if (x === 0) c.moveTo(x, yy); else c.lineTo(x, yy); }
+        c.stroke();
+      }
+      if (rnd() < 0.75) {
+        var kx = 26 + rnd() * (W - 52), ky = y0 + rowH / 2;
+        for (var r = 6.5; r > 1; r -= 1.3) {
+          c.strokeStyle = bump ? "rgba(44,44,44," + (0.07 + (6.5 - r) * 0.015) + ")" : "rgba(88,54,26," + (0.10 + (6.5 - r) * 0.03) + ")";
+          c.lineWidth = 1.0;
+          c.beginPath(); c.ellipse(kx, ky, r * 1.3, r * 0.66, 0, 0, 6.29); c.stroke();
+        }
+        c.fillStyle = bump ? "rgba(26,26,26,0.6)" : "rgba(58,34,16,0.55)";
+        c.beginPath(); c.ellipse(kx, ky, 2.6, 1.4, 0, 0, 6.29); c.fill();
+      }
+      var jx = rnd() * W;
+      c.fillStyle = bump ? "rgba(16,16,16,0.85)" : "rgba(52,34,16,0.6)";
+      c.fillRect(jx, y0, 2, rowH);
+      c.fillRect(0, y0 + rowH - 2, W, 2);
+    }
+    if (!bump) qNoise(c, W, H, 900, 0.08, true); else qNoise(c, W, H, 800, 0.15, true);
+  }
+  function drawStone(c, W, H, base, seed, bump) {
+    var rnd = qRnd(seed), i;
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+    if (!bump) for (i = 0; i < 9; i++) {
+      var px = rnd() * W, py = rnd() * H, pr = 30 + rnd() * 80;
+      var tones = ["120,112,100", "150,140,124", "105,102,96", "138,128,110"];
+      var rg = c.createRadialGradient(px, py, 0, px, py, pr);
+      var tn = tones[Math.floor(rnd() * tones.length)];
+      rg.addColorStop(0, "rgba(" + tn + "," + (0.05 + rnd() * 0.06) + ")");
+      rg.addColorStop(1, "rgba(" + tn + ",0)");
+      c.fillStyle = rg; c.beginPath(); c.arc(px, py, pr, 0, 6.29); c.fill();
+    }
+    for (i = 0; i < 4; i++) {
+      var vx = rnd() * W, amp = 2 + rnd() * 5, per = 60 + rnd() * 90, ph = rnd() * 6.28, dark = i === 3;
+      c.strokeStyle = bump ? "rgba(104,104,104,0.10)" : (dark ? "rgba(88,82,74,0.22)" : "rgba(242,240,233," + (0.13 + rnd() * 0.10) + ")");
+      c.lineWidth = dark ? 1.4 : 0.8 + rnd() * 0.8;
+      c.beginPath();
+      for (var yy = 0; yy <= H; yy += 8) { var xx = vx + Math.sin(ph + yy / per * 6.28) * amp; if (yy === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy); }
+      c.stroke();
+    }
+    for (i = 0; i < 2400; i++) {
+      var v = rnd();
+      c.fillStyle = bump ? "rgba(" + (v < 0.5 ? "52,52,52" : "196,196,196") + "," + (0.04 + rnd() * 0.06) + ")"
+        : (v < 0.42 ? "rgba(255,253,246," + (0.10 + rnd() * 0.20) + ")" : (v < 0.8 ? "rgba(140,134,124," + (0.08 + rnd() * 0.14) + ")" : "rgba(58,55,50," + (0.10 + rnd() * 0.16) + ")"));
+      c.fillRect(rnd() * W, rnd() * H, 1.2, 1.2);
+    }
+    if (!bump) for (i = 0; i < 46; i++) {
+      c.fillStyle = "rgba(255,252,240," + (0.20 + rnd() * 0.25) + ")";
+      c.fillRect(rnd() * W, rnd() * H, 1.6 + rnd() * 1.4, 1.2 + rnd());
+    }
+  }
+  function drawPlaster(c, W, H, seed, bump) {
+    var rnd = qRnd(seed);
+    c.fillStyle = bump ? "#808080" : "#d8d2c8"; c.fillRect(0, 0, W, H);
+    if (!bump) for (var i = 0; i < 7; i++) {
+      var px = rnd() * W, py = rnd() * H, pr = 44 + rnd() * 90;
+      var tn = rnd() < 0.5 ? "168,156,138" : "196,192,182";
+      var rg = c.createRadialGradient(px, py, 0, px, py, pr);
+      rg.addColorStop(0, "rgba(" + tn + "," + (0.05 + rnd() * 0.05) + ")");
+      rg.addColorStop(1, "rgba(" + tn + ",0)");
+      c.fillStyle = rg; c.beginPath(); c.arc(px, py, pr, 0, 6.29); c.fill();
+    }
+    qNoise(c, W, H, bump ? 2200 : 2000, bump ? 0.22 : 0.11, true);
+  }
   function qTex(size, draw, rx, ry) {
     var cv = document.createElement("canvas"); cv.width = cv.height = size;
     draw(cv.getContext("2d"), size, size);
@@ -1135,22 +1249,14 @@ function buildScene() {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
     return t;
   }
-  var wallTex = qTex(256, function (c, W, H) { c.fillStyle = "#d8d2c8"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 2600, 0.16, true); }, 3, 1);
-  var wallBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 3200, 0.5, true); }, 3, 1);
-  var floorTex = qTex(256, function (c, W, H) {
-    c.fillStyle = "#cbb9a0"; c.fillRect(0, 0, W, H);
-    for (var y = 0; y < H; y += 64) { c.fillStyle = "rgba(60,40,20,0.55)"; c.fillRect(0, y, W, 3); for (var x = 0; x < W; x += 2) { c.fillStyle = "rgba(90,60,30," + (0.05 + Math.random() * 0.10) + ")"; c.fillRect(x, y + 3, 1, 61); } }
-    qNoise(c, W, H, 1500, 0.12, true);
-  }, 5, 5);
-  var floorBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var y = 0; y < H; y += 64) { c.fillStyle = "#2a2a2a"; c.fillRect(0, y, W, 3); } qNoise(c, W, H, 1800, 0.4, true); }, 5, 5);
-  var stoneTex = qTex(256, function (c, W, H) { c.fillStyle = "#d5d0c8"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 3800, 0.20, true); }, 2, 2);
-  var stoneBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 4200, 0.55, true); }, 2, 2);
-  var woodTex = qTex(256, function (c, W, H) {
-    c.fillStyle = "#d9c3a5"; c.fillRect(0, 0, W, H);
-    for (var x = 0; x < W; x += 2) { c.fillStyle = "rgba(110,70,35," + (0.06 + Math.random() * 0.12) + ")"; c.fillRect(x, 0, 1, H); }
-    qNoise(c, W, H, 700, 0.10, true);
-  }, 2, 1);
-  var woodBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var x = 0; x < W; x += 3) { c.fillStyle = "rgba(40,40,40,0.35)"; c.fillRect(x, 0, 1, H); } }, 2, 1);
+  var wallTex = qTex(256, function (c, W, H) { drawPlaster(c, W, H, 7101, false); }, 3, 1);
+  var wallBmp = qBump(256, function (c, W, H) { drawPlaster(c, W, H, 7102, true); }, 3, 1);
+  var floorTex = qTex(256, function (c, W, H) { drawWoodFloor(c, W, H, "#cbb9a0", 7201, false); }, 5, 5);
+  var floorBmp = qBump(256, function (c, W, H) { drawWoodFloor(c, W, H, "#808080", 7201, true); }, 5, 5);
+  var stoneTex = qTex(256, function (c, W, H) { drawStone(c, W, H, "#d5d0c8", 7301, false); }, 2, 2);
+  var stoneBmp = qBump(256, function (c, W, H) { drawStone(c, W, H, "#808080", 7301, true); }, 2, 2);
+  var woodTex = qTex(256, function (c, W, H) { drawWoodGrain(c, W, H, "#d9c3a5", 7401, 2, false); }, 2, 1);
+  var woodBmp = qBump(256, function (c, W, H) { drawWoodGrain(c, W, H, "#808080", 7401, 2, true); }, 2, 1);
   var weaveBmp = qBump(128, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var i = 0; i < W; i += 6) { c.fillStyle = "#a8a8a8"; c.fillRect(i, 0, 3, H); c.fillRect(0, i, W, 3); } }, 4, 1);
   /* generated environment: warm ceiling glow, dark floor, bright
      window strips on the sides — metals reflect this, not flat colour */
