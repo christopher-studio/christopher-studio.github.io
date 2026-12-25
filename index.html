@@ -8098,13 +8098,52 @@ window.__STUDIO_APPLY_LANG__=function(lang){
    ============================================================ */
 (function(){
   var data=null, loading=null;
+  /* perf 2026-12-24: today's picks also ship in a small bundle
+     (portal-digest.js, ~117 KB) generated from the same canonical data.
+     The digest section and the pill counts only ever need today's rows,
+     so they read the bundle; the full cross-room index (8.4 MB) is now
+     fetched only when search actually needs it, or when the bundle has
+     no entry for today (stale) — the fallback is the old path, unchanged. */
+  function serialToday(){ var n=new Date(); return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000); }
+  var dayLoading=null;
+  function loadDay(){
+    if(window.__PORTAL_DIGEST__) return Promise.resolve(dayEntry());
+    if(dayLoading) return dayLoading;
+    dayLoading=new Promise(function(res){
+      var sc=document.createElement('script'); sc.src='portal-digest.js';
+      sc.onload=function(){ res(dayEntry()); };
+      sc.onerror=function(){ res(null); };
+      document.head.appendChild(sc);
+    });
+    return dayLoading;
+  }
+  function dayEntry(){
+    var D=window.__PORTAL_DIGEST__; if(!D||!D.days) return null;
+    var day=D.days[String(serialToday())]; if(!day) return null;
+    if(D.counts && !window.__PORTAL_INDEX__){
+      try{ window.__PORTAL_INDEX__={papers:Array(D.counts.papers), hands:Array(D.counts.hands)}; }catch(e){}
+    }
+    return day;
+  }
+  window.__loadPortalDay__=loadDay;
+  function synthFromDay(day){
+    return { digest:{ sign:[day.sign], paper:[day.paper], photo:[day.photo], photoQuote:[day.photoQuote], knowCount:1 },
+             cocktails:[day.drink], brain:[day.know] };
+  }
+  function loadFast(){
+    loadDay().then(function(day){
+      if(day){ data=synthFromDay(day); fillDigest(data); }
+      else load().catch(function(){});
+    }).catch(function(){ load().catch(function(){}); });
+  }
+  var dataFull=false;
   function load(){
-    if(data) return Promise.resolve(data);
+    if(data&&dataFull) return Promise.resolve(data);
     if(loading) return loading;
     loading=new Promise(function(res,rej){
       var sc=document.createElement('script');
       sc.src='portal-index.js';
-      sc.onload=function(){ var ex=document.createElement('script'); ex.src='portal-index-ext.js'; ex.onload=ex.onerror=function(){ var d=window.__PORTAL_INDEX__||null; var e=window.__PORTAL_INDEX_EXT__; if(d&&e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } } data=d; if(data)res(data); else rej(new Error('no index')); }; document.head.appendChild(ex); };
+      sc.onload=function(){ var ex=document.createElement('script'); ex.src='portal-index-ext.js'; ex.onload=ex.onerror=function(){ var d=window.__PORTAL_INDEX__||null; var e=window.__PORTAL_INDEX_EXT__; if(d&&e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } } data=d; if(data){ dataFull=true; res(data); } else rej(new Error('no index')); }; document.head.appendChild(ex); };
       sc.onerror=rej;
       document.head.appendChild(sc);
     });
@@ -8232,10 +8271,10 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   if(td){
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){
-        if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load().catch(function(){}); }
+        if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); loadFast(); }
       },{rootMargin:'400px'});
       io.observe(td);
-    }else{ load().catch(function(){}); }
+    }else{ loadFast(); }
   }
   var input=document.getElementById('xsInput'), box=document.getElementById('xsResults');
   if(!input||!box) return;
@@ -8302,7 +8341,34 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   function load(L){
     if(cache[L]) return Promise.resolve(cache[L]);
     if(loading[L]) return loading[L];
-    loading[L]=new Promise(function(res,rej){
+    /* perf 2026-12-24: today's viewpoint cards also ship as a small
+       per-language day bundle (portal-views-day.<lang>.js, tens of KB
+       instead of 2-4 MB for the full pool). The full pool file is the
+       fallback when the day bundle is missing or stale. */
+    loading[L]=loadDayViews(L).then(function(pack){
+      if(pack) { cache[L]=pack; return pack; }
+      return loadFullViews(L);
+    });
+    return loading[L];
+  }
+  function loadDayViews(L){
+    return new Promise(function(res){
+      function go(){
+        var D=window.__PORTAL_VIEWS_DAY__; if(!D||!D.days) return res(null);
+        var n=new Date(); var S=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
+        var cards=D.days[String(S)]; if(!cards) return res(null);
+        res({data:cards, labels:D.labels||{}});
+      }
+      if(window.__PORTAL_VIEWS_DAY__ && window.__PORTAL_VIEWS_DAY_LANG__===L) return go();
+      var sc=document.createElement('script');
+      sc.src='portal-views-day.'+L+'.js';
+      sc.onload=function(){ window.__PORTAL_VIEWS_DAY_LANG__=L; go(); };
+      sc.onerror=function(){ res(null); };
+      document.head.appendChild(sc);
+    });
+  }
+  function loadFullViews(L){
+    return new Promise(function(res,rej){
       var sc=document.createElement('script');
       sc.src='portal-views.'+L+'.js';
       sc.onload=function(){
@@ -8403,7 +8469,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(check); } }
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
-  setInterval(queue, 900);
+  setInterval(function(){ if(!document.hidden) queue(); }, 900);
   check();
 })();
 </script>
@@ -9867,7 +9933,7 @@ function init(){
   window.addEventListener("resize",function(){ if(resizeT) clearTimeout(resizeT); resizeT=setTimeout(placeBtn,120); });
   try{
     var lb2=el("studio-lang-btn");
-    if(lb2&&window.MutationObserver){ var mo=new MutationObserver(function(){ placeBtn(); }); mo.observe(lb2,{childList:true,subtree:true,characterData:true,attributes:true}); }
+    if(lb2&&window.MutationObserver){ var pbPend=false; var mo=new MutationObserver(function(){ if(pbPend) return; pbPend=true; requestAnimationFrame(function(){ pbPend=false; placeBtn(); }); }); mo.observe(lb2,{childList:true,subtree:true,characterData:true,attributes:true}); }
   }catch(e){}
   observeLocal();
   refreshSt();
@@ -10063,7 +10129,14 @@ function buildShelf(){
   var det=document.createElement('details'); det.className='pr-shelf-today'; det.id='prShelf';
   det.innerHTML='<summary><span class="pr-lab">'+esc(t(S.todayShelf))+'</span><span class="pr-shelf-n" id="prShelfN"></span><span class="pr-shelf-arw" aria-hidden="true"></span></summary><div class="pr-chips" id="prChips"></div>';
   sec.appendChild(det);
-  loadIdx().then(function(d){
+  /* perf 2026-12-24: the shelf chips are today's picks only — read them
+     from the small day bundle when it covers today, and fall back to the
+     full index loader (previous behaviour) when it does not. */
+  var shelfData = (window.__loadPortalDay__ ? window.__loadPortalDay__() : Promise.resolve(null)).then(function(day){
+    if(day) return { brain:[day.shelfBrain], digest:{ paper:[day.paper], sign:[day.sign], photo:[day.photo], photoQuote:[day.photoQuote] }, tobacco:[day.tobacco] };
+    return loadIdx();
+  }).catch(function(){ return loadIdx(); });
+  shelfData.then(function(d){
     var host=document.getElementById('prChips'); var det=document.getElementById('prShelf'); if(!host||!det) return; if(!d){ det.remove(); return; } var s=serial(); var chips=[];
     function pick(pool){ return pool&&pool.length?pool[s%pool.length]:null; }
     var k=pick(d.brain), p=pick(d.digest&&d.digest.paper), tb=pick(d.tobacco), sg=pick(d.digest&&d.digest.sign), ph=pick(d.digest&&d.digest.photo);
