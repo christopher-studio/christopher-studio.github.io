@@ -4980,7 +4980,9 @@ window.WORK_RELATIONS = {
     "en": "KochiKame: Tokyo Beat Cops"
    },
    "year": 1976,
-   "ids": {},
+   "ids": {
+    "kitsu": 1618
+   },
    "chart": {
     "nodes": [
      {
@@ -7777,7 +7779,9 @@ window.WORK_RELATIONS = {
     "en": "Fairy Tail Plus"
    },
    "year": 2006,
-   "ids": {},
+   "ids": {
+    "kitsu": 26002
+   },
    "chart": {
     "nodes": [
      {
