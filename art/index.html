@@ -133,6 +133,29 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 48px}
   padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer}
 .gc-btns #gcClose{background:transparent;color:var(--cream);font-weight:400}
 .globe-count{margin:8px 2px 0;font-size:12.5px;color:var(--cream-dim)}
+/* ---------- globe: pin overlap grammar (spider fan / candidate list) ---------- */
+.globe-spider{position:absolute;inset:0;z-index:8;pointer-events:none}
+.globe-spider[hidden]{display:none}
+.globe-sp-chip{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;
+  background:rgba(16,24,34,.94);border:1.5px solid var(--gilt);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;pointer-events:auto;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.globe-sp-chip:active{transform:scale(.93)}
+.globe-sp-glyph{width:20px;height:20px;display:block}
+.globe-sp-glyph.circle{border-radius:50%}
+.globe-sp-glyph.triangle{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.globe-sp-glyph.diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.globe-sp-glyph.star{clip-path:polygon(50% 0,63% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,37% 35%)}
+.globe-pick{position:absolute;z-index:9;width:260px;max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(13,20,29,.97);border:1px solid var(--gilt);border-radius:10px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.globe-pick[hidden]{display:none}
+.globe-pick-row{display:flex;width:100%;gap:9px;align-items:flex-start;text-align:left;background:none;border:none;
+  color:var(--cream);padding:7px 8px;border-radius:7px;cursor:pointer;font:inherit}
+.globe-pick-row:hover{background:rgba(193,154,61,.14)}
+.globe-pick-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;margin-top:4px;border:1px solid rgba(255,255,255,.75)}
+.globe-pick-tx{display:flex;flex-direction:column;min-width:0}
+.globe-pick-type{font-size:10.5px;letter-spacing:.06em;font-weight:700}
+.globe-pick-name{font-size:13.5px;line-height:1.35}
+.globe-pick-meta{font-size:11.5px;color:var(--cream-dim);line-height:1.4}
 /* ---------- globe: country search (the Universe "Find a country" pattern) ---------- */
 .globe-cp-btn{position:absolute;top:10px;right:10px;z-index:8;background:rgba(24,20,16,.88);color:var(--cream);
   border:1px solid var(--gilt);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
@@ -352,6 +375,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
         <input id="globeCpSearch" type="search" placeholder="">
         <div id="globeCpList"></div>
       </div>
+      <div class="globe-spider" id="globeSpider" hidden></div>
+      <div class="globe-pick" id="globePickList" hidden><div id="globePickRows"></div></div>
       <svg class="globe-leader" id="globeLeader"><line id="globeLeaderLine" x1="0" y1="0" x2="0" y2="0"/><circle id="globeLeaderDot" r="3" cx="0" cy="0"/></svg>
       <div class="globe-country-label" id="globeCountryLabel"></div>
     </div>

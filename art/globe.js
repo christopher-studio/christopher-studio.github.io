@@ -197,6 +197,7 @@
   var workSprites = [];      // {sprite, kind:'work', key, type, lat, lon, place}
   var ichSprites = [];       // {sprite, kind:'ich', pin, lat, lon}
   var heritageSprites = [];  // current layer: {sprite, kind:'heritage'|'cluster', items:[...]}
+  var groupSprites = [];     // overlap groups: {sprite, kind:'group', members:[rec...], lat, lon, bs}
   var texCache = {};
   var selected = null;       // sprite record currently shown in the card
 
@@ -340,13 +341,14 @@
     refreshPinScales();
     updateCount();
     applyCountryHighlight();
+    buildGroups();
   }
   /* Pin sprites shrink as the camera closes in, so at deep zoom a pin
      covers a small patch of ground and dense regions stay separable
      instead of merging into one big overlapping blob (factor 1 at the
      home distance, where the original sizes were tuned). */
-  function pinFactor() {
-    var f = (dist - 0.85) / 2.1;
+  function pinFactor(d) {
+    var f = ((d == null ? dist : d) - 0.85) / 2.1;
     return Math.max(0.30, Math.min(1, f));
   }
   function refreshPinScales() {
@@ -355,7 +357,237 @@
     workSprites.forEach(set);
     ichSprites.forEach(set);
     heritageSprites.forEach(set);
+    groupSprites.forEach(set);
   }
+  /* ---------- pin overlap grammar (bundle -> separate -> list) ----------
+     The standing grammar for pin maps (owner decision 2026-12-25,
+     registered in the layer library as nav/pin-overlap.js):
+       1. Pins that overlap ON SCREEN at the current zoom are bundled
+          into one count badge (a "group"); their own sprites hide.
+       2. Tapping a bundle zooms toward it when a zoom step can pull
+          the members apart on screen; when it cannot (deep zoom or a
+          tight knot), the members fan out around the point (spider)
+          and each fanned pin is directly tappable.
+       3. Members sitting on (nearly) the same coordinates — or too
+          many to fan out — open as a small candidate list instead.
+     Only the presentation changes: pin coordinates and data never
+     move. Heritage pins already aggregate through the lat/lon cell
+     clusters above; this pass covers what the cells cannot — the
+     individual pins (heritage singles, work places, ICH) that still
+     collide on screen, across kinds as well as within a kind.
+     Groups are rebuilt wherever the layer settles: layer rebuilds,
+     zoom settles, glide landings, drag/inertia ends. */
+  var spiderEl = document.getElementById("globeSpider");
+  var pickListEl = document.getElementById("globePickList");
+  var pickRowsEl = document.getElementById("globePickRows");
+  var openGroup = null;
+  function pinScreen(rec) {
+    var v = new THREE.Vector3();
+    rec.sprite.getWorldPosition(v);
+    var camDir = camera.position.clone().normalize();
+    if (v.clone().normalize().dot(camDir) < 1.03 / dist) return null;
+    v.project(camera);
+    if (v.z > 1) return null;
+    var r = wrap.getBoundingClientRect();
+    return { x: (v.x * 0.5 + 0.5) * r.width, y: (-v.y * 0.5 + 0.5) * r.height };
+  }
+  function pinRadiusPx(rec, atDist) {
+    var r = wrap.getBoundingClientRect();
+    var dd = atDist == null ? dist : atDist;
+    var d = Math.max(0.25, dd - 1.0);
+    var worldH = 2 * d * Math.tan(21 * Math.PI / 180);
+    var s = (rec.bs || 0.03) * pinFactor(dd) * (rec.boost || 1);
+    return Math.max(8, s / worldH * r.height * 0.5);
+  }
+  function buildGroups() {
+    groupSprites.forEach(function (g) {
+      spinG.remove(g.sprite);
+      g.members.forEach(function (m) { m.sprite.visible = true; });
+    });
+    groupSprites = [];
+    closeSpider();
+    if (!renderer || !camera || !spinG) return;
+    var cands = [];
+    heritageSprites.forEach(function (r) { if (r.kind === "heritage") cands.push(r); });
+    workSprites.forEach(function (r) { cands.push(r); });
+    ichSprites.forEach(function (r) { cands.push(r); });
+    var pts = [];
+    cands.forEach(function (r) {
+      var p = pinScreen(r);
+      if (p) pts.push({ rec: r, x: p.x, y: p.y, rad: pinRadiusPx(r) });
+    });
+    var parent = pts.map(function (_, i) { return i; });
+    function find(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+      var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      var rr = (pts[i].rad + pts[j].rad) * 0.62;
+      if (dx * dx + dy * dy < rr * rr) { var a = find(i), b = find(j); if (a !== b) parent[a] = b; }
+    }
+    var byRoot = {};
+    pts.forEach(function (p, i) { var k = find(i); (byRoot[k] = byRoot[k] || []).push(p.rec); });
+    Object.keys(byRoot).forEach(function (k) {
+      var members = byRoot[k];
+      if (members.length < 2) return;
+      var la = 0, lo = 0;
+      members.forEach(function (m) { la += m.lat; lo += m.lon; m.sprite.visible = false; });
+      la /= members.length; lo /= members.length;
+      var sp = sprite(badgeTex(members.length), 0.085);
+      sp.position.copy(latLon(la, lo, 1.012));
+      spinG.add(sp);
+      groupSprites.push({ sprite: sp, kind: "group", members: members, lat: la, lon: lo, bs: 0.085 });
+    });
+    refreshPinScales();
+    syncGroupBadges();
+  }
+  function syncGroupBadges() {
+    groupSprites.forEach(function (g) {
+      var op = 1, boost = 1;
+      if (selCountry >= 0 && typeof CDATA !== "undefined" && CDATA) {
+        var anyVis = false, allMine = g.members.length > 0;
+        g.members.forEach(function (m) {
+          if ((m.op == null ? 1 : m.op) > 0.2) anyVis = true;
+          if (m.kind === "heritage") {
+            if (!m.items.some(function (h) { return CDATA.attrH[h.id] === selCountry; })) allMine = false;
+          } else if (m.kind === "ich") {
+            if (CDATA.attrI[m.pin.key] !== selCountry) allMine = false;
+          }
+        });
+        if (!anyVis) op = 0.16;
+        if (allMine) boost = 1.25;
+      }
+      g.boost = boost;
+      if (g.sprite.material) g.sprite.material.opacity = op;
+    });
+    if (renderer) refreshPinScales();
+  }
+  function pinLabel(rec) {
+    if (rec.kind === "work") {
+      var w = workByKey[rec.key]; if (!w) return null;
+      var pl = txd(rec.place.n), ar = txd(w.artist);
+      return { type: tx(TYPEMETA[rec.type].label), color: TYPEMETA[rec.type].color, shape: TYPEMETA[rec.type].shape, name: txd(w.title), meta: pl + (ar ? " · " + ar : "") };
+    }
+    if (rec.kind === "ich") {
+      var p = rec.pin;
+      return { type: tx("showIch"), color: ICHCOLOR, shape: "circle", name: txd(p.name), meta: (lang() === "ja" ? p.countryJa : p.countryEn) + (p.year ? " · " + p.year : "") };
+    }
+    var h = rec.items[0];
+    return { type: tx("showHeritage") + " · " + tx(h.cat === "C" ? "catC" : h.cat === "N" ? "catN" : "catM"), color: HCAT[h.cat], shape: "circle", name: txd(h.name), meta: h.country + (h.year ? " · " + h.year : "") };
+  }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function closeSpider() {
+    openGroup = null;
+    if (spiderEl) { spiderEl.hidden = true; spiderEl.innerHTML = ""; }
+    if (pickListEl) pickListEl.hidden = true;
+    if (pickRowsEl) pickRowsEl.innerHTML = "";
+  }
+  function choosePin(m) {
+    closeSpider();
+    hidePreview();
+    lastTapPreview = null;
+    if (m.kind === "work") showWorkCard(m);
+    else if (m.kind === "ich") showIchCard(m);
+    else showHeritageCard(m);
+  }
+  function showSpider(g) {
+    closeSpider();
+    var p = pinScreen(g); if (!p) return;
+    openGroup = g;
+    var r = wrap.getBoundingClientRect();
+    var n = g.members.length;
+    var R = n <= 4 ? 58 : 70;
+    g.members.forEach(function (m, i) {
+      var lab = pinLabel(m); if (!lab) return;
+      var a = -Math.PI / 2 + i * (Math.PI * 2 / n);
+      var x = Math.max(30, Math.min(r.width - 30, p.x + Math.cos(a) * R));
+      var y = Math.max(30, Math.min(r.height - 30, p.y + Math.sin(a) * R));
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "globe-sp-chip";
+      b.title = lab.name; b.setAttribute("aria-label", lab.name);
+      b.innerHTML = '<span class="globe-sp-glyph ' + lab.shape + '" style="background:' + lab.color + '"></span>';
+      b.style.left = x + "px"; b.style.top = y + "px";
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); choosePin(m); });
+      spiderEl.appendChild(b);
+    });
+    spiderEl.hidden = false;
+  }
+  function showPickList(g) {
+    closeSpider();
+    var p = pinScreen(g); if (!p) return;
+    openGroup = g;
+    g.members.forEach(function (m) {
+      var lab = pinLabel(m); if (!lab) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "globe-pick-row";
+      b.innerHTML = '<span class="globe-pick-dot" style="background:' + lab.color + '"></span>' +
+        '<span class="globe-pick-tx"><span class="globe-pick-type" style="color:' + lab.color + '">' + escHtml(lab.type) + '</span>' +
+        '<span class="globe-pick-name">' + escHtml(lab.name) + '</span>' +
+        '<span class="globe-pick-meta">' + escHtml(lab.meta) + '</span></span>';
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); choosePin(m); });
+      pickRowsEl.appendChild(b);
+    });
+    var r = wrap.getBoundingClientRect();
+    pickListEl.style.left = Math.max(8, Math.min(r.width - 268, p.x - 130)) + "px";
+    pickListEl.style.top = Math.max(8, Math.min(r.height - 250, p.y + 26)) + "px";
+    pickListEl.hidden = false;
+  }
+  /* Would one zoom step toward d1 pull this bundle apart into two or
+     more smaller bundles? The same screen-overlap grouping is simulated
+     at the target distance. A same-spot knot never splits (its members
+     coincide at every distance), so it falls through to the list. */
+  function splitsAt(members, d1) {
+    var save = camera.position.z;
+    camera.position.z = d1;
+    camera.updateMatrixWorld();
+    var pts = [], ok = true;
+    members.forEach(function (m) {
+      var p = pinScreen(m);
+      if (!p) { ok = false; return; }
+      pts.push({ x: p.x, y: p.y, rad: pinRadiusPx(m, d1) });
+    });
+    camera.position.z = save;
+    camera.updateMatrixWorld();
+    if (!ok || pts.length < 2) return false;
+    var parent = pts.map(function (_, i) { return i; });
+    function find(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+      var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      var rr = (pts[i].rad + pts[j].rad) * 0.62;
+      if (dx * dx + dy * dy < rr * rr) { var a = find(i), b = find(j); if (a !== b) parent[a] = b; }
+    }
+    var roots = {};
+    pts.forEach(function (_, i) { roots[find(i)] = true; });
+    return Object.keys(roots).length >= 2;
+  }
+  function glideToPoint(lat, lon, d1) {
+    stopAnim();
+    var anchor = latLon(lat, lon, 1).normalize().applyQuaternion(spinG.quaternion);
+    var qAlign = new THREE.Quaternion().setFromUnitVectors(anchor, new THREE.Vector3(0, 0, 1));
+    var q1 = qAlign.multiply(spinG.quaternion.clone());
+    glideFrom = { q0: spinG.quaternion.clone(), q1: q1, d0: dist, d1: d1 };
+    var ang = glideFrom.q0.angleTo(q1);
+    glideDur = Math.max(500, Math.min(1700, 550 + ang * 380));
+    animT0 = performance.now();
+    startAnim("glide");
+  }
+  function handleGroupTap(g) {
+    closeCard();
+    var target = Math.max(DIST_MIN, dist * 0.55);
+    if (dist > DIST_MIN + 0.03 && splitsAt(g.members, target)) {
+      glideToPoint(g.lat, g.lon, target);
+      return;
+    }
+    var sameSpot = true;
+    g.members.forEach(function (m) {
+      if (Math.abs(m.lat - g.lat) > 0.02 || Math.abs(m.lon - g.lon) > 0.02) sameSpot = false;
+    });
+    if (sameSpot || g.members.length > 8) showPickList(g);
+    else showSpider(g);
+  }
+
   function visibleWorkCount() {
     if (state.mode === "heritage") return 0;
     return workSprites.length;
@@ -546,6 +778,7 @@
     document.body.style.overflow = "";
     hidePreview();
     closeCard();
+    closeSpider();
     setCpPanel(false);
     clearCountry();
   }
@@ -612,13 +845,13 @@
     if (animMode === "inertia") {
       // cube glide: captured flick velocity, ~170ms exponential decay
       var dYaw = vel.yaw * dtMs, dPitch = vel.pitch * dtMs;
-      if (Math.abs(dYaw) < 0.00004 && Math.abs(dPitch) < 0.00004) { vel.yaw = 0; vel.pitch = 0; animMode = null; return; }
+      if (Math.abs(dYaw) < 0.00004 && Math.abs(dPitch) < 0.00004) { vel.yaw = 0; vel.pitch = 0; animMode = null; scheduleClusterRebuild(); return; }
       applyOrbit(dYaw, dPitch);
       var dk = Math.exp(-dtMs / 170);
       vel.yaw *= dk; vel.pitch *= dk;
       draw();
       if (Math.abs(vel.yaw) > 0.000015 || Math.abs(vel.pitch) > 0.000015) { anim = requestAnimationFrame(animStep); return; }
-      vel.yaw = 0; vel.pitch = 0; animMode = null; return;
+      vel.yaw = 0; vel.pitch = 0; animMode = null; scheduleClusterRebuild(); return;
     }
     if (animMode === "glide" && glideFrom) {
       var gp = Math.min(1, (ts - animT0) / glideDur), ge = gp * gp * (3 - 2 * gp);
@@ -637,7 +870,7 @@
       spinG.quaternion.copy(animFrom.q0).slerp(homeQuat, e);
       draw();
       if (p < 1) { anim = requestAnimationFrame(animStep); return; }
-      animMode = null; animFrom = null; return;
+      animMode = null; animFrom = null; scheduleClusterRebuild(); return;
     }
   }
   function startReset() {
@@ -775,6 +1008,7 @@
     boot();
     stopAnim();
     hidePreview();
+    closeSpider();
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(ptrs).length === 2) {
       dragging = false; moved = 999;
@@ -849,6 +1083,7 @@
     var v = new THREE.Vector3();
     var camDir = camera.position.clone().normalize();
     function consider(rec) {
+      if (rec.sprite.visible === false) return;
       rec.sprite.getWorldPosition(v);
       // hide pins on the far side of the globe (past the horizon)
       if (v.clone().normalize().dot(camDir) < 1.03 / dist) return;
@@ -861,6 +1096,7 @@
     workSprites.forEach(consider);
     ichSprites.forEach(consider);
     heritageSprites.forEach(consider);
+    groupSprites.forEach(consider);
     return best;
   }
   function onUp(e) {
@@ -878,7 +1114,7 @@
       if (!booted) return;
       var rec = pickPin(e);
       if (!rec) { lastTapPreview = null; hidePreview(); closeCard(); return; }
-      if (rec.kind !== "cluster" && dist <= PREVIEW_DIST &&
+      if (rec.kind !== "cluster" && rec.kind !== "group" && dist <= PREVIEW_DIST &&
           !(lastTapPreview && lastTapPreview.rec === rec && now - lastTapPreview.t < 5000)) {
         // first tap on this pin at close range: the light preview step
         lastTapPreview = { rec: rec, t: now };
@@ -887,6 +1123,7 @@
       }
       lastTapPreview = null;
       hidePreview();
+      if (rec.kind === "group") { handleGroupTap(rec); return; }
       if (selected && rec.sprite === selected.sprite) {
         // second tap on the same pin
         if (rec.kind === "work") { exitFs(); if (window.ART_openDetail) window.ART_openDetail(rec.key, false); }
@@ -895,23 +1132,23 @@
         return;
       }
       if (rec.kind === "cluster") {
-        // zoom one step toward the cluster instead of a card
-        dist = Math.max(DIST_MIN, dist * 0.62);
-        camera.position.z = dist;
-        buildHeritageLayer(); draw();
+        // glide toward the cluster until its pins pull apart (grammar step 2)
+        glideToPoint(rec.lat, rec.lon, Math.max(DIST_MIN, dist * 0.62));
         closeCard();
         return;
       }
       if (rec.kind === "work") showWorkCard(rec); else if (rec.kind === "ich") showIchCard(rec); else showHeritageCard(rec);
     } else if (Math.abs(vel.yaw) > 0.00002 || Math.abs(vel.pitch) > 0.00002) {
       startAnim("inertia");
+    } else {
+      scheduleClusterRebuild();
     }
   }
   canvas.addEventListener("pointermove", function (e) {
     // mouse only: hovering a pin at close range identifies it on the spot
     if (e.pointerType !== "mouse" || e.buttons !== 0 || !booted || dist > PREVIEW_DIST || !card.hidden) return;
     var rec = pickPin(e);
-    if (rec && rec.kind !== "cluster") { if (previewRec !== rec) showPreview(rec); }
+    if (rec && rec.kind !== "cluster" && rec.kind !== "group") { if (previewRec !== rec) showPreview(rec); }
     else hidePreview();
   });
   canvas.addEventListener("pointerleave", function () { if (card.hidden) hidePreview(); });
@@ -1018,6 +1255,7 @@
       if (!cpBuilt) buildCountryPanel();
       closeCard();
       hidePreview();
+      closeSpider();
     }
   }
   function selectCountry(ci) {
@@ -1059,6 +1297,7 @@
       if (CDATA.attrI[rec.pin.key] === selCountry) set(rec, 1, 1.5); else set(rec, 0.16, 1);
     });
     refreshPinScales();
+    syncGroupBadges();
   }
   function glideToCountry(ci) {
     var c = CDATA.countries[ci];
