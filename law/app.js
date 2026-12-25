@@ -357,3 +357,41 @@ applyI18n();
     if (n > 30) clearInterval(t);
   }, 400);
 })();
+
+/* deeplink section scroll (2026-12-24): when a deeplink carries &sec=view
+   (the questions entrance, whose answer is the legal-studies viewpoint of
+   the card), scroll that section into view once, right after the sheet
+   opens. Later user scrolling is never touched. */
+(function () {
+  var sec = new URLSearchParams(location.search).get('sec');
+  if (sec !== 'view') return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var sheet = document.getElementById('sheet');
+      if (sheet) {
+        var label = (typeof T === 'function' && T().view) || '';
+        var blks = sheet.querySelectorAll('.blk');
+        for (var i = 0; i < blks.length; i++) {
+          var h = blks[i].querySelector('h4');
+          if (h && label && h.textContent.trim() === label) {
+            var el = blks[i];
+            /* re-assert during the short landing window until the section
+               sits stably in view; then stop forever */
+            var r = el.getBoundingClientRect();
+            if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+            landOn(el);
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+    if (n > 60) clearInterval(t);
+  }, 400);
+})();
