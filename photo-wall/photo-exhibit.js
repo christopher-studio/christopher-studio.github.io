@@ -1241,7 +1241,11 @@
   Batch.prototype.quad = function (a, b, c, d, nx, ny, nz, col) {
     var P = this.p, N = this.n, C = this.c, U = this.u, I = this.i, v = this.v, k;
     var pts = [a, b, c, d];
-    for (k = 0; k < 4; k++) { P.push(pts[k][0], pts[k][1], pts[k][2]); N.push(nx, ny, nz); C.push(col[0], col[1], col[2]); U.push(0, 0); }
+    /* faithfulness fix (2026-12-24 audit): UVs were all (0,0), which
+       made any surface texture sample a single texel. Real 0..1 UVs
+       per quad let the wood batch carry an actual grain map; batches
+       without maps are unaffected. */
+    for (k = 0; k < 4; k++) { P.push(pts[k][0], pts[k][1], pts[k][2]); N.push(nx, ny, nz); C.push(col[0], col[1], col[2]); U.push(k === 1 || k === 2 ? 1 : 0, k >= 2 ? 1 : 0); }
     I.push(v, v + 1, v + 2, v, v + 2, v + 3);
     this.v += 4;
   };
@@ -1281,10 +1285,44 @@
   };
   MatBatch.prototype.box = function (cx, cy, cz, sx, sy, sz, col) { this.route(col).box(cx, cy, cz, sx, sy, sz, col); };
   MatBatch.prototype.quad = function (a, b, c, d, nx, ny, nz, col) { this.route(col).quad(a, b, c, d, nx, ny, nz, col); };
+  /* faithfulness fix (2026-12-24 audit): the oak batch was colour +
+     roughness only — no grain. Near-neutral wavy grain + a knot,
+     multiplied by the settled oak vertex colour. */
+  function woodGrainMaps() {
+    try {
+      var cv = document.createElement("canvas"); cv.width = cv.height = 256;
+      var g = cv.getContext("2d");
+      g.fillStyle = "#f4ead9"; g.fillRect(0, 0, 256, 256);
+      var sd = 424243;
+      function rnd() { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }
+      for (var i = 0; i < 44; i++) {
+        var y0 = rnd() * 256, amp = 1 + rnd() * 2.6, per = 60 + rnd() * 120, ph = rnd() * 6.28;
+        g.strokeStyle = "rgba(150,108,64," + (0.10 + rnd() * 0.16) + ")";
+        g.lineWidth = 0.7 + rnd() * 1.6;
+        g.beginPath();
+        for (var x = 0; x <= 256; x += 8) { var yy = y0 + Math.sin(ph + x / per * 6.28) * amp; if (x === 0) g.moveTo(x, yy); else g.lineTo(x, yy); }
+        g.stroke();
+      }
+      var kx = 52 + rnd() * 150, ky = 52 + rnd() * 150;
+      for (var r = 8; r > 1; r -= 1.5) {
+        g.strokeStyle = "rgba(140,100,58," + (0.12 + (8 - r) * 0.03) + ")";
+        g.lineWidth = 1.0;
+        g.beginPath(); g.ellipse(kx, ky, r * 1.3, r * 0.66, 0, 0, 6.29); g.stroke();
+      }
+      var map = new THREE.CanvasTexture(cv);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping; map.encoding = THREE.sRGBEncoding; map.anisotropy = 4;
+      var bmp = new THREE.CanvasTexture(cv);
+      bmp.wrapS = bmp.wrapT = THREE.RepeatWrapping;
+      return { map: map, bump: bmp };
+    } catch (e) { return null; }
+  }
   MatBatch.prototype.buildInto = function (scn) {
+    var wg = woodGrainMaps();
+    var woodParams = { vertexColors: true, side: THREE.DoubleSide, roughness: 0.58, metalness: 0.0 };
+    if (wg) { woodParams.map = wg.map; woodParams.bumpMap = wg.bump; woodParams.bumpScale = 0.12; }
     var defs = [
       [this.matte, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.93, metalness: 0.0 }],
-      [this.wood, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.58, metalness: 0.0 }],
+      [this.wood, woodParams],
       [this.metal, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.32, metalness: 0.88, envMapIntensity: 1.15 }],
       [this.glass, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }]
     ];
@@ -1345,19 +1383,55 @@
         g.fillStyle = "rgba(90,60,35,.55)"; g.fillRect(0, y + 512 / rows - 2, 512, 2);
         var joint = ((i * 173) % 512);
         g.fillRect(joint, y, 2, 512 / rows - 2);
-        g.strokeStyle = "rgba(120,84,50,.16)";
-        for (j = 0; j < 7; j++) {
+        /* faithfulness fix (2026-12-24 audit): sine-wavy grain with
+           per-line amplitude/period and clustered spacing, a knot
+           with rings on most planks, and fine open pores — not
+           evenly spaced identical strokes */
+        for (j = 0; j < 16; j++) {
+          g.strokeStyle = "rgba(110,74,42," + (0.07 + ((i * 17 + j * 29) % 10) / 60) + ")";
+          g.lineWidth = 0.7 + ((i * 13 + j * 41) % 10) / 6;
+          var gy = y + 4 + ((i * 31 + j * 53) % 68), gAmp = 0.8 + ((i * 7 + j * 19) % 10) / 4.5, gPer = 70 + ((i * 3 + j * 23) % 120), gPh = ((i * 11 + j * 7) % 62) / 10;
           g.beginPath();
-          var gy = y + 6 + ((i * 31 + j * 53) % 66);
-          g.moveTo(0, gy); g.bezierCurveTo(150, gy + 3, 340, gy - 3, 512, gy + 2); g.stroke();
+          for (var gx = 0; gx <= 512; gx += 16) { var gyy = gy + Math.sin(gPh + gx / gPer * 6.28) * gAmp; if (gx === 0) g.moveTo(gx, gyy); else g.lineTo(gx, gyy); }
+          g.stroke();
         }
+        if (i % 3 !== 2) {
+          var kx = 60 + ((i * 211) % 390), ky = y + 512 / rows / 2;
+          for (var r = 7; r > 1; r -= 1.4) {
+            g.strokeStyle = "rgba(96,62,30," + (0.10 + (7 - r) * 0.03) + ")";
+            g.lineWidth = 1.0;
+            g.beginPath(); g.ellipse(kx, ky, r * 1.35, r * 0.62, 0, 0, 6.29); g.stroke();
+          }
+          g.fillStyle = "rgba(62,38,18,.5)";
+          g.beginPath(); g.ellipse(kx, ky, 2.4, 1.2, 0, 0, 6.29); g.fill();
+        }
+        g.fillStyle = "rgba(96,64,34,.10)";
+        for (j = 0; j < 130; j++) g.fillRect((i * 97 + j * 61) % 512, y + ((i * 43 + j * 37) % 76), 3.2, 1);
       }
     } else {
       g.fillStyle = "#98938a"; g.fillRect(0, 0, 512, 512);
+      /* faithfulness fix (2026-12-24 audit): polished concrete is
+         cloudy large-scale mottling + exposed aggregate + trowel
+         sweeps, not uniform speckle alone */
+      for (i = 0; i < 11; i++) {
+        var px = (i * 149) % 512, py = (i * 233) % 512, pr = 60 + ((i * 67) % 110);
+        var rg2 = g.createRadialGradient(px, py, 0, px, py, pr);
+        var tn2 = i % 2 ? "128,124,116" : "168,164,156";
+        rg2.addColorStop(0, "rgba(" + tn2 + "," + (0.06 + ((i * 29) % 10) / 130) + ")");
+        rg2.addColorStop(1, "rgba(" + tn2 + ",0)");
+        g.fillStyle = rg2; g.beginPath(); g.arc(px, py, pr, 0, 6.29); g.fill();
+      }
+      g.strokeStyle = "rgba(210,206,198,.05)"; g.lineWidth = 9;
+      for (i = 0; i < 5; i++) { g.beginPath(); g.arc((i * 173) % 512, 560, 190 + i * 36, 3.6, 4.6); g.stroke(); }
       for (i = 0; i < 2600; i++) {
         var v = 150 + ((i * 89) % 40) - 20;
         g.fillStyle = "rgba(" + v + "," + (v - 4) + "," + (v - 12) + ",.25)";
         g.fillRect((i * 197) % 512, (i * 281) % 512, 2.4, 2.4);
+      }
+      for (i = 0; i < 150; i++) {
+        var av = 96 + ((i * 53) % 90);
+        g.fillStyle = "rgba(" + av + "," + (av - 3) + "," + (av - 10) + ",.30)";
+        g.beginPath(); g.ellipse((i * 181) % 512, (i * 307) % 512, 1.6 + ((i * 7) % 10) / 4, 1.2 + ((i * 11) % 10) / 5, (i % 6) / 2, 0, 6.29); g.fill();
       }
       g.fillStyle = "rgba(70,66,60,.5)";
       g.fillRect(0, 0, 512, 2); g.fillRect(0, 0, 2, 512);
@@ -1684,7 +1758,7 @@
       var bump = tex.clone();
       bump.needsUpdate = true;
       var mat = new THREE.MeshStandardMaterial({
-        map: tex, bumpMap: bump, bumpScale: kind === "wood" ? 0.6 : 0.35,
+        map: tex, bumpMap: bump, bumpScale: kind === "wood" ? 0.35 : 0.12,
         roughness: kind === "wood" ? 0.62 : 0.38, metalness: 0.04, envMapIntensity: 0.55
       });
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d, Math.max(1, Math.round(w / 1.6)), Math.max(1, Math.round(d / 1.6))), mat);
