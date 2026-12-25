@@ -1,5 +1,5 @@
 // 地球と生命データ — build-data.js により執筆JSONから生成（手編集は執筆JSON側で）
-// generated: 2026-12-25T10:29:20.881Z / records: 26
+// generated: 2026-12-25T10:37:51.651Z / records: 26
 window.EARTH_DATA = {
  "records": [
   {
@@ -963,27 +963,33 @@ window.EARTH_DATA = {
    "circa": false,
    "title": {
     "en": "The Hadean",
-    "ja": "冥王代"
+    "ja": "冥王代",
+    "ko": "하데스기"
    },
    "def": {
     "en": "The first era of Earth's history, from the planet's formation until about 4 billion years ago. The surface was covered in molten rock, with no stable crust or ocean yet — the planet itself had only just been born.",
-    "ja": "地球が誕生してから約40億年前までの、地球史で最初の時代。地表は溶けた岩に覆われ、まだ安定した地殻も海もなかった、惑星そのものが生まれたばかりの時間である。"
+    "ja": "地球が誕生してから約40億年前までの、地球史で最初の時代。地表は溶けた岩に覆われ、まだ安定した地殻も海もなかった、惑星そのものが生まれたばかりの時間である。",
+    "ko": "지구의 역사에서 최초의 시대로, 행성 형성부터 약 40억 년 전까지입니다. 표면은 용암으로 덮여 있었고, 안정적인 지각이나 대양은 아직 존재하지 않았습니다. 행성 자체가 막 태어난 상태였습니다."
    },
    "birth": {
     "en": "About 4.54 billion years ago, Earth formed as dust and rock orbiting the young Sun gathered together. Soon after, a body about the size of Mars is thought to have struck the Earth; material thrown out by this giant impact gathered to form the Moon. The heat of the collision melted the whole planet, covering it in a magma ocean.",
-    "ja": "約45億4000万年前、太陽の周りを回る塵と岩が集まって地球ができた。その直後、火星ほどの大きさの天体が地球に衝突したと考えられており、この巨大衝突で飛び散った物質が集まって月ができたとされる。地球は衝突の熱で全体が溶け、マグマオーシャンに覆われた。"
+    "ja": "約45億4000万年前、太陽の周りを回る塵と岩が集まって地球ができた。その直後、火星ほどの大きさの天体が地球に衝突したと考えられており、この巨大衝突で飛び散った物質が集まって月ができたとされる。地球は衝突の熱で全体が溶け、マグマオーシャンに覆われた。",
+    "ko": "약 45억 4천만 년 전, 어린 태양 주위를 돌던 먼지와 바위가 모여 지구가 형성되었습니다. 그 직후, 화성 크기의 천체가 지구에 충돌했을 것으로 추정되며, 이 거대한 충돌로 튕겨 나간 물질이 모여 달을 형성했습니다. 충돌의 열기는 행성 전체를 녹여 마그마 대양으로 덮었습니다."
    },
    "mech": {
     "en": "Heavy iron and nickel sank to the centre to form the core, while lighter rocky material floated upward to become the beginnings of the crust. As Earth cooled, rain fell from an atmosphere rich in water vapour, and oceans eventually formed. Toward the end of the era, frequent impacts by asteroids and comets are thought to have caused a period called the Late Heavy Bombardment.",
-    "ja": "重い鉄やニッケルは中心へ沈んで核を作り、軽い岩の成分は表面に浮かんで、地殻の元になった。地球が冷えるにつれて水蒸気を多く含む大気から雨が降り、やがて海ができたとされる。時代の終わり頃には、小惑星や彗星が頻繁に衝突する後期重爆撃期があったと考えられている。"
+    "ja": "重い鉄やニッケルは中心へ沈んで核を作り、軽い岩の成分は表面に浮かんで、地殻の元になった。地球が冷えるにつれて水蒸気を多く含む大気から雨が降り、やがて海ができたとされる。時代の終わり頃には、小惑星や彗星が頻繁に衝突する後期重爆撃期があったと考えられている。",
+    "ko": "무거운 철과 니켈은 중심부로 가라앉아 핵을 형성했고, 가벼운 암석 물질은 위로 떠올라 지각의 시초가 되었습니다. 지구가 식으면서 수증기가 풍부한 대기에서 비가 내렸고, 마침내 대양이 형성되었습니다. 이 시대의 말기에는 소행성과 혜성의 잦은 충돌로 인해 '후기 중폭격기'라 불리는 시기가 발생했을 것으로 추정됩니다."
    },
    "hist": {
     "en": "As impacts decreased and the surface cooled and solidified, the first rocks and oceans became stable. Almost no rock older than about 4 billion years survives, so this era can only be traced indirectly through surviving minerals and the record of the Moon. Toward the following Archean, the stage on which life would appear was slowly being set.",
-    "ja": "衝突が減り、地表が冷え固まるにつれて、最初の岩石と海が安定していった。約40億年前より古い岩石はほとんど残っていないため、この時代は残された鉱物や月の記録から間接的にたどるしかない。次の太古代へ、生命が現れる舞台が少しずつ整っていった。"
+    "ja": "衝突が減り、地表が冷え固まるにつれて、最初の岩石と海が安定していった。約40億年前より古い岩石はほとんど残っていないため、この時代は残された鉱物や月の記録から間接的にたどるしかない。次の太古代へ、生命が現れる舞台が少しずつ整っていった。",
+    "ko": "충돌이 줄어들고 지표면이 식어 단단해지면서 최초의 암석과 대양이 안정되었습니다. 약 40억 년보다 오래된 암석은 거의 남아 있지 않아, 이 시대는 생존한 광물과 달의 기록을 통해 간접적으로만 추적할 수 있습니다. 이후 아르케안 시대로 넘어가면서, 생명이 등장할 무대가 서서히 마련되었습니다."
    },
    "view": {
     "en": "The Hadean shows how geology handles an era with almost no surviving rock record. By combining chemical traces in tiny crystals of the mineral zircon with the crater record of the Moon, geologists reconstruct Earth's first few hundred million years. Where evidence is scarcest, the discipline of inference matters most.",
-    "ja": "冥王代は、岩石そのものがほぼ残っていないため、地質学が「記録のない時代」をどう扱うかを示す時代でもある。ジルコンという小さな鉱物の結晶に残る化学的な痕跡や、月のクレーターの記録を組み合わせて、地球の最初の数億年を復元する。証拠が乏しい場所ほど、推論の作法が問われる。"
+    "ja": "冥王代は、岩石そのものがほぼ残っていないため、地質学が「記録のない時代」をどう扱うかを示す時代でもある。ジルコンという小さな鉱物の結晶に残る化学的な痕跡や、月のクレーターの記録を組み合わせて、地球の最初の数億年を復元する。証拠が乏しい場所ほど、推論の作法が問われる。",
+    "ko": "해데안 시대는 거의 남아 있지 않은 암석 기록을 지질학이 어떻게 다루는지를 보여줍니다. 지질학자들은 지르콘이라는 광물의 미세한 결정에 남은 화학적 흔적과 달의 충돌구 기록을 결합하여 지구의 초기 수억 년을 재구성합니다. 증거가 가장 부족한 곳에서 추론의 역량이 가장 중요합니다."
    },
    "rel": [
     "e02"
@@ -1170,11 +1176,13 @@ window.EARTH_DATA = {
    },
    "hist": {
     "en": "The early crust differed from today's continental crust, and once plate motion began, crust was continually created, subducted and renewed. As a result, almost none of the crust from 4.4 billion years ago survives itself. The continents grew over long ages into their present form.",
-    "ja": "初期の地殻は現在の大陸地殻とは異なり、その後プレート運動が始まると、地殻は作られては沈み込み、更新され続けた。そのため44億年前の地殻そのものはほとんど残っていない。大陸は長い時間をかけて成長し、現在の姿になった。"
+    "ja": "初期の地殻は現在の大陸地殻とは異なり、その後プレート運動が始まると、地殻は作られては沈み込み、更新され続けた。そのため44億年前の地殻そのものはほとんど残っていない。大陸は長い時間をかけて成長し、現在の姿になった。",
+    "ko": "초기 지각은 오늘날의 대륙 지각과 달랐으며, 판 운동이 시작되면서 지각은 끊임없이 생성되고, 섭입되고, 갱신되었습니다. 그 결과, 44억 년 전의 지각은 거의 남아 있지 않습니다. 대륙은 오랜 세월에 걸쳐 현재의 형태로 성장했습니다."
    },
    "view": {
     "en": "Rocks are documents recording Earth's history, and durable minerals such as zircon are its oldest pages. Oxygen isotopes in zircons about 4.4 billion years old suggest that liquid water may already have existed then, so the environment of the early Earth is being read from single grains of mineral.",
-    "ja": "岩石は地球の歴史を記録した文書であり、ジルコンのような耐久性の高い鉱物は、その最も古いページである。約44億年前のジルコンに含まれる酸素の同位体は、当時すでに液体の水が存在した可能性を示しており、岩石一粒から初期地球の環境が読み解かれている。"
+    "ja": "岩石は地球の歴史を記録した文書であり、ジルコンのような耐久性の高い鉱物は、その最も古いページである。約44億年前のジルコンに含まれる酸素の同位体は、当時すでに液体の水が存在した可能性を示しており、岩石一粒から初期地球の環境が読み解かれている。",
+    "ko": "암석은 지구의 역사를 기록한 문서이며, 지르콘과 같은 내구성 있는 광물은 그 가장 오래된 페이지입니다. 약 44억 년 된 지르콘의 산소 동위원소는 당시 이미 액체 상태의 물이 존재했을 가능성을 시사하며, 초기 지구의 환경은 단일 광물 입자를 통해 읽히고 있습니다."
    },
    "rel": [
     "m05",
@@ -1337,27 +1345,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Water and the Oceans",
-    "ja": "水と海"
+    "ja": "水と海",
+    "ko": "물과 바다"
    },
    "def": {
     "en": "The event in which water that had gathered on Earth pooled as liquid on the surface and formed the oceans. Water is the compound of hydrogen and oxygen made inside stars.",
-    "ja": "地球に集まった水が液体として地表に溜まり、海を形作ったできごと。水は星の中で作られた水素と酸素が結びついた物質である。"
+    "ja": "地球に集まった水が液体として地表に溜まり、海を形作ったできごと。水は星の中で作られた水素と酸素が結びついた物質である。",
+    "ko": "지구 위에 모인 물이 표면에서 액체 상태로 고여 바다를 형성한 사건. 물은 별 내부에서 생성된 수소와 산소의 화합물입니다."
    },
    "birth": {
     "en": "The main source of Earth's water is thought to be water contained in the very material that built Earth. As the early Earth cooled, water vapour released from its interior cooled in the atmosphere, fell as rain and poured onto the surface. Some later delivery by meteorites and comets is also considered likely. Evidence from the oldest minerals and rocks indicates that oceans existed by around 4.4 to 4.35 billion years ago.",
-    "ja": "地球の水の主な起源は、地球を作った材料そのものに含まれていた水であると考えられている。冷えていく原始地球の内部から水蒸気が噴き出し、大気中で冷えて雨となり、地表に降り注いだ。隕石や彗星による後からの供給も一部あったとされる。約44億〜43億年前頃には海が存在したことを示す証拠が、最古の鉱物や岩石から見つかっている。"
+    "ja": "地球の水の主な起源は、地球を作った材料そのものに含まれていた水であると考えられている。冷えていく原始地球の内部から水蒸気が噴き出し、大気中で冷えて雨となり、地表に降り注いだ。隕石や彗星による後からの供給も一部あったとされる。約44億〜43億年前頃には海が存在したことを示す証拠が、最古の鉱物や岩石から見つかっている。",
+    "ko": "지구의 물의 주요 원천은 지구를 형성한 물질 자체에 포함된 물로 추정됩니다. 초기 지구가 식으면서 내부에서 방출된 수증기는 대기 중에서 식어 비로 내렸고, 지표면에 쏟아졌습니다. 이후 운석과 혜성에 의해 물이 추가로 공급되었을 가능성도 높게 평가됩니다. 가장 오래된 광물과 암석에 대한 증거는 약 44억 년에서 43억 5천만 년 전쯤에는 이미 대양이 존재했음을 시사합니다."
    },
    "mech": {
     "en": "Water could remain liquid because Earth lies at just the right distance from the Sun, maintaining suitable atmospheric pressure and temperature. The oceans dissolved components out of rocks and provided a venue for chemical reactions. Water's ability to dissolve many substances made it the stage on which molecules could meet, an environment indispensable for the later origin of life.",
-    "ja": "水が液体でいられるのは、地球が太陽からちょうどよい距離にあり、適度な大気圧と温度が保たれたからである。海は岩石から成分を溶かし出し、化学反応の場を提供した。水は多くの物質を溶かす性質を持ち、分子どうしを出会わせる舞台として、後の生命誕生に欠かせない環境となった。"
+    "ja": "水が液体でいられるのは、地球が太陽からちょうどよい距離にあり、適度な大気圧と温度が保たれたからである。海は岩石から成分を溶かし出し、化学反応の場を提供した。水は多くの物質を溶かす性質を持ち、分子どうしを出会わせる舞台として、後の生命誕生に欠かせない環境となった。",
+    "ko": "지구는 태양에서 적절한 거리에 위치해 있어 적절한 대기압과 온도를 유지할 수 있었고, 덕분에 물은 액체 상태로 남을 수 있었습니다. 대양은 암석에서 성분을 용해시키고 화학 반응이 일어날 수 있는 장을 제공했습니다. 많은 물질을 용해할 수 있는 물의 특성은 분자들이 만나게 하는 무대가 되었으며, 이는 이후 생명의 기원에 필수적인 환경이었습니다."
    },
    "hist": {
     "en": "The volume and salinity of the oceans changed over long ages, interacting with the growth of continents and the climate. The oceans eventually became the place where life arose, and life's activity in turn would change the oceans' chemistry. The water cycle remains one of Earth's fundamental systems to this day.",
-    "ja": "海の量と塩分は長い時間をかけて変化し、大陸の成長や気候と影響し合ってきた。海はやがて生命が生まれる場所となり、生命の活動そのものが海の化学組成を変えていくことになる。水の循環は現在まで続く地球の基本システムの一つである。"
+    "ja": "海の量と塩分は長い時間をかけて変化し、大陸の成長や気候と影響し合ってきた。海はやがて生命が生まれる場所となり、生命の活動そのものが海の化学組成を変えていくことになる。水の循環は現在まで続く地球の基本システムの一つである。",
+    "ko": "대양의 부피와 염분은 오랜 세월에 걸쳐 변화했으며, 대륙의 성장과 기후와 상호작용했습니다. 대양은 마침내 생명이 탄생한 곳이 되었으며, 생명의 활동은 다시 대양의 화학적 조성을 변화시켰습니다. 물 순환은 오늘날까지도 지구의 근본적인 시스템 중 하나로 남아 있습니다."
    },
    "view": {
     "en": "Comparing hydrogen isotope ratios in seawater and meteorites tests where Earth's water came from. Water may look ordinary, but its hydrogen was made in the Big Bang and its oxygen inside stars, so a glass of water connects two eras of cosmic history.",
-    "ja": "海水と隕石の水素同位体比を比べることで、地球の水がどこから来たのかが検証されている。水はありふれた存在に見えるが、その水素はビッグバンで、酸素は星の中で作られたものであり、一杯の水は宇宙史の二つの時代を結びつけている。"
+    "ja": "海水と隕石の水素同位体比を比べることで、地球の水がどこから来たのかが検証されている。水はありふれた存在に見えるが、その水素はビッグバンで、酸素は星の中で作られたものであり、一杯の水は宇宙史の二つの時代を結びつけている。",
+    "ko": "해수와 운석의 수소 동위원소 비율을 비교함으로써 지구의 물이 어디에서 왔는지를 검증할 수 있습니다. 물은 평범해 보일 수 있지만, 그 수소는 빅뱅 때 생성되었고 산소는 별 내부에서 생성되었으므로, 물 한 잔은 우주사의 두 시대를 연결해 줍니다."
    },
    "rel": [
     "m06",
@@ -1520,27 +1534,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Organic Molecules",
-    "ja": "有機分子"
+    "ja": "有機分子",
+    "ko": "유기 분자"
    },
    "def": {
     "en": "Molecules built on a carbon skeleton that serve as the materials of life, such as amino acids. They are known to form through chemical reactions alone, without any life present.",
-    "ja": "炭素を骨格とする分子のうち、アミノ酸など生命の材料になるもの。生命がいなくても、化学反応だけで生まれることが分かっている。"
+    "ja": "炭素を骨格とする分子のうち、アミノ酸など生命の材料になるもの。生命がいなくても、化学反応だけで生まれることが分かっている。",
+    "ko": "아미노산과 같이 생명의 재료가 되는 탄소 골격을 기반으로 한 분자입니다. 생명체가 존재하지 않는 상태에서도 화학 반응만으로 형성될 수 있음이 알려져 있습니다."
    },
    "birth": {
     "en": "On the early Earth around 4.1 billion years ago, venues for chemistry were in place: an atmosphere of volcanic gases and water vapour, the oceans, and the seafloor where hot water vented. With energy from lightning, ultraviolet light and heat, simple molecules are thought to have formed organic molecules such as amino acids. Amino acids have also been found in space and in meteorites, so organic molecules were being made beyond Earth as well.",
-    "ja": "約41億年前頃の原始地球では、火山ガスや水蒸気を含む大気、海、そして熱水の噴き出す海底など、化学反応の場がそろっていた。雷や紫外線、熱などのエネルギーが加わることで、単純な分子からアミノ酸などの有機分子が生まれたと考えられている。宇宙空間や隕石の中からもアミノ酸が見つかっており、有機分子は地球以外でも作られていた。"
+    "ja": "約41億年前頃の原始地球では、火山ガスや水蒸気を含む大気、海、そして熱水の噴き出す海底など、化学反応の場がそろっていた。雷や紫外線、熱などのエネルギーが加わることで、単純な分子からアミノ酸などの有機分子が生まれたと考えられている。宇宙空間や隕石の中からもアミノ酸が見つかっており、有機分子は地球以外でも作られていた。",
+    "ko": "약 41억 년 전 초기 지구에는 화학 반응이 일어날 무대가 마련되었습니다. 화산 가스与水蒸気で 이루어진 대기, 바다, 그리고 뜨거운 물이 분출하는 해저였습니다. 번개, 자외선, 열 등의 에너지로 인해 단순한 분자에서 아미노산 같은 유기 분자가 형성된 것으로 추정됩니다. 아미노산은 우주와 운석에서도 발견되었기 때문에 지구 밖에서도 유기 분자가 만들어지고 있었을 것입니다."
    },
    "mech": {
     "en": "Carbon has four bonding arms and can link into chains and rings, creating a great variety of molecules. This versatility underlies complex molecules such as proteins and nucleic acids. In the 1953 Miller-Urey experiment, electric discharge through a mixture of water, methane, ammonia and hydrogen produced amino acids, demonstrating that life's materials can arise without life. Current research considers several venues and routes, including hydrothermal vents and delivery by meteorites.",
-    "ja": "炭素は4本の結合の手を持ち、鎖状にも環状にもつながって多様な分子を作れる。この多様性が、タンパク質や核酸のような複雑な分子の土台になる。1953年のミラーとユーリーの実験では、水・メタン・アンモニア・水素の混合ガスに放電することでアミノ酸が生成し、生命の材料が非生物的に生まれうることが実証された。現在の研究では、熱水噴出孔や隕石由来の供給など、複数の場と経路が検討されている。"
+    "ja": "炭素は4本の結合の手を持ち、鎖状にも環状にもつながって多様な分子を作れる。この多様性が、タンパク質や核酸のような複雑な分子の土台になる。1953年のミラーとユーリーの実験では、水・メタン・アンモニア・水素の混合ガスに放電することでアミノ酸が生成し、生命の材料が非生物的に生まれうることが実証された。現在の研究では、熱水噴出孔や隕石由来の供給など、複数の場と経路が検討されている。",
+    "ko": "탄소는 결합 팔이 4개 있어 사슬이나 고리를 형성할 수 있으며, 이를 통해 다양한 분자를 만들 수 있습니다. 이러한 다재다능성은 단백질과 핵산 같은 복잡한 분자의 기반이 됩니다. 1953년 밀러-유리 실험에서는 물, 메탄, 암모니아, 수소의 혼합물에 전기 방전을 가해 아미노산을 생성함으로써, 생명체가 없어도 생명의 재료가 만들어질 수 있음을 보여주었습니다. 현재 연구에서는 수열 분출구와 운석에 의한 운반 등 여러 장소와 경로를 고려하고 있습니다."
    },
    "hist": {
     "en": "In the early oceans and shallow waters where organic molecules accumulated, reactions among molecules are thought to have advanced further. Eventually, self-replicating molecules combined with membranes enclosing them, taking the step toward life itself. The age of organic molecules sits on the boundary between chemistry and life.",
-    "ja": "有機分子が蓄積した原始の海や浅い水域では、分子どうしの反応がさらに進んだとされる。やがて自己複製する分子と、それを包む膜が結びつくことで、生命そのものへの一歩が踏み出される。有機分子の段階は、化学と生命の境界に位置する時代だった。"
+    "ja": "有機分子が蓄積した原始の海や浅い水域では、分子どうしの反応がさらに進んだとされる。やがて自己複製する分子と、それを包む膜が結びつくことで、生命そのものへの一歩が踏み出される。有機分子の段階は、化学と生命の境界に位置する時代だった。",
+    "ko": "유기 분자가 축적되었던 초기 바다와 얕은 물속에서 분자 간 반응이 더 진전된 것으로 추정됩니다. 마침내 자기 복제 분자를 막이 감싸는 구조가 형성되면서 생명으로 나아가는 한 걸음을 내디뎠습니다. 유기 분자의 나이는 화학과 생명의 경계에 위치합니다."
    },
    "view": {
     "en": "Because organic molecules are found in meteorites, comets and even interstellar space, the making of life's materials is not thought to be unique to Earth. The question has shifted from whether the materials formed to how they assembled into life.",
-    "ja": "隕石や彗星、さらには星間空間でも有機分子が見つかることから、生命の材料作りは地球だけの特殊な現象ではないと考えられている。問いは「材料ができたか」から「材料がどう組み上がって生命になったか」へと移っている。"
+    "ja": "隕石や彗星、さらには星間空間でも有機分子が見つかることから、生命の材料作りは地球だけの特殊な現象ではないと考えられている。問いは「材料ができたか」から「材料がどう組み上がって生命になったか」へと移っている。",
+    "ko": "유기 분자가 운석, 혜성, 심지어 성간 공간에서도 발견되므로 생명의 재료가 만들어지는 과정은 지구에 국한된 것이 아니라고 여겨집니다. 질문의 초점은 재료가 형성되었는지가 아니라, 어떻게 조립되어 생명이 되었는가로 이동했습니다."
    },
    "rel": [
     "m07",
@@ -1707,27 +1727,33 @@ window.EARTH_DATA = {
    "circa": false,
    "title": {
     "en": "The Archean",
-    "ja": "太古代"
+    "ja": "太古代",
+    "ko": "원생대"
    },
    "def": {
     "en": "The era from 4 billion to 2.5 billion years ago. The cores of the continents first formed, and the first life appeared in the oceans — the time when Earth began to become a living planet.",
-    "ja": "40億年前から25億年前までの時代。大陸の核が初めて生まれ、海の中で最初の生命が現れた、地球が「生きている惑星」になり始めた時間である。"
+    "ja": "40億年前から25億年前までの時代。大陸の核が初めて生まれ、海の中で最初の生命が現れた、地球が「生きている惑星」になり始めた時間である。",
+    "ko": "40억 년 전부터 25억 년 전까지의 시대. 대륙의 핵이 처음 형성되고, 최초의 생물이 바다에 출현하여 지구가 살아있는 행성이 되기 시작한 시기입니다."
    },
    "birth": {
     "en": "Oceans spread over the cooled crust, and in shallow seas with active volcanoes and around hot vents, chemical reactions that supplied the materials for life are thought to have advanced. Traces of life may date to around 3.8 billion years ago, and single-celled organisms eventually appeared in the sea. There was still almost no oxygen in the atmosphere.",
-    "ja": "冷え固まった地殻の上に海が広がり、火山活動の活発な浅い海や熱水の噴き出す場所で、生命の材料となる化学反応が進んだと考えられている。約38億年前頃には生命の痕跡があったとされ、やがて海の中に単細胞の生物が現れた。酸素はまだ大気中にほとんどなかった。"
+    "ja": "冷え固まった地殻の上に海が広がり、火山活動の活発な浅い海や熱水の噴き出す場所で、生命の材料となる化学反応が進んだと考えられている。約38億年前頃には生命の痕跡があったとされ、やがて海の中に単細胞の生物が現れた。酸素はまだ大気中にほとんどなかった。",
+    "ko": "냉각된 지각 위에 바다가 퍼졌고, 활발한 화산 활동이 있는 얕은 바다와 열수구 주변에서 생물의 재료를 공급하는 화학 반응이 진전된 것으로 여겨집니다. 생물의 흔적은 약 38억 년 전까지 거슬러 올라갈 수 있으며, 결국 단세포 생물이 바다에 출현했습니다. 당시 대기는 산소가 거의 없었습니다."
    },
    "mech": {
     "en": "On the surface, volcanoes were active and the first continental cores, called cratons, were growing, while the oceans held much dissolved iron. The atmosphere was mainly nitrogen and carbon dioxide, with no oxygen and therefore no ozone layer to block ultraviolet light. Life lived in the sea using chemical energy, and cyanobacteria that perform photosynthesis eventually appeared, releasing oxygen as a waste product. Layered structures called stromatolites, built by microbes, spread through shallow seas.",
-    "ja": "地表では火山と初期の大陸の核（クラトン）が成長し、海は鉄分を多く含んでいた。大気は主に窒素と二酸化炭素で、酸素はなかったため、紫外線を遮るオゾン層もなかった。生命は海の中で化学エネルギーを利用して生き、やがて光合成を行うシアノバクテリアが現れ、その老廃物として酸素を出し始めた。ストロマトライトと呼ばれる、微生物の作る層状の構造が浅い海に広がった。"
+    "ja": "地表では火山と初期の大陸の核（クラトン）が成長し、海は鉄分を多く含んでいた。大気は主に窒素と二酸化炭素で、酸素はなかったため、紫外線を遮るオゾン層もなかった。生命は海の中で化学エネルギーを利用して生き、やがて光合成を行うシアノバクテリアが現れ、その老廃物として酸素を出し始めた。ストロマトライトと呼ばれる、微生物の作る層状の構造が浅い海に広がった。",
+    "ko": "지표에서는 화산 활동이 활발했고 크라톤이라 불리는 최초의 대륙 핵이 성장했으며, 바다에는 많은 양의 용존 철이 포함되어 있었습니다. 대기는 주로 질소와 이산화탄소로 이루어져 있어 산소가 없었고, 따라서 자외선을 차단하는 오존층도 없었습니다. 생물은 바다에서 화학 에너지를 이용해 살았고, 광합성을 하는 남세균이 결국 출현하여 산소를 부산물로 방출했습니다. 미생물이 만들어낸 층상 구조인 스트로마톨라이트가 얕은 바다에 퍼져나갔습니다."
    },
    "hist": {
     "en": "Through the era the continental cores slowly grew larger, and the distinction between sea and land became clearer. Life diversified while remaining single-celled, and the quiet release of oxygen by photosynthesis continued. Once that oxygen had combined with all the iron in the oceans, the stage was set for the Great Oxidation Event that would transform the atmosphere itself in the next era.",
-    "ja": "時代を通じて大陸の核は少しずつ大きくなり、海と陸の区別がはっきりしていった。生命は単細胞のまま多様化し、光合成による酸素の放出が静かに続いた。その酸素が海の鉄と結びつき尽くしたとき、次の時代に大気そのものを変える大酸化イベントへの準備が整った。"
+    "ja": "時代を通じて大陸の核は少しずつ大きくなり、海と陸の区別がはっきりしていった。生命は単細胞のまま多様化し、光合成による酸素の放出が静かに続いた。その酸素が海の鉄と結びつき尽くしたとき、次の時代に大気そのものを変える大酸化イベントへの準備が整った。",
+    "ko": "이 시대를 통해 대륙의 핵은 서서히 커졌고, 바다와 육지의 구분이 명확해졌습니다. 생명은 단세포 상태로 남아 있으면서 다양해졌고, 광합성을 통한 조용한 산소 방출은 계속되었습니다. 그 산소가 바다 속의 모든 철과 결합한 후, 다음 시대에 대기를 근본적으로 변화시킬 대산소화 사건이 일어날 무대가 마련되었습니다."
    },
    "view": {
     "en": "Archean life rarely survives as fossils, so it is read from indirect evidence such as skewed carbon isotope ratios in rocks and the shapes of stromatolites. The origin of life is not proved by a single fossil; it is an outline drawn gradually by layering chemical, geological and biological evidence — a lesson this era makes clear.",
-    "ja": "太古代の生命は化石として残りにくいため、岩石中の炭素の同位体の偏りや、ストロマトライトの形といった間接的な証拠から読み解く。生命の誕生は一つの化石で証明されるものではなく、化学・地質・生物の証拠を重ねて少しずつ輪郭を描く営みであることが、この時代から分かる。"
+    "ja": "太古代の生命は化石として残りにくいため、岩石中の炭素の同位体の偏りや、ストロマトライトの形といった間接的な証拠から読み解く。生命の誕生は一つの化石で証明されるものではなく、化学・地質・生物の証拠を重ねて少しずつ輪郭を描く営みであることが、この時代から分かる。",
+    "ko": "원생대 생명체는 화석으로 잘 보존되지 않으므로, 암석의 탄소 동위원소 비율 왜곡이나 스트로마톨라이트의 형태와 같은 간접 증거를 통해 파악됩니다. 생명의 기원은 단일 화석으로 증명되는 것이 아니라, 화학적, 지질학적, 생물학적 증거를 겹쳐서 서서히 그려지는 윤곽입니다. 이 시대는 그 사실을 분명히 보여줍니다."
    },
    "rel": [
     "e01",
@@ -1906,27 +1932,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "The Cell",
-    "ja": "細胞"
+    "ja": "細胞",
+    "ko": "세포"
    },
    "def": {
     "en": "The smallest unit of life, enclosed in a lipid membrane, carrying out chemical reactions inside and capable of self-replication. All living things today are made of cells.",
-    "ja": "脂質の膜に包まれ、内部で化学反応を営み、自己複製する最小の生命単位。現存する全ての生物は細胞からできている。"
+    "ja": "脂質の膜に包まれ、内部で化学反応を営み、自己複製する最小の生命単位。現存する全ての生物は細胞からできている。",
+    "ko": "지질 막으로 둘러싸여 내부에서 화학 반응을 수행하고 자기 복제가 가능한 생명의 최소 단위입니다. 오늘날 모든 생물은 세포로 이루어져 있습니다."
    },
    "birth": {
     "en": "By around 3.8 billion years ago, a membrane-enclosed self-replicating system is thought to have been established in the oceans. Lipid molecules readily form bag-like membranes in water, and the leading idea is that self-replicating molecules such as RNA became enclosed within them, beginning the cell. The common ancestor of all living things, called LUCA, is estimated to have already possessed systems using DNA, RNA and proteins. Rocks about 3.8 billion years old have yielded carbon isotope signatures reported as traces of living activity.",
-    "ja": "約38億年前頃までに、海の中で膜に包まれた自己複製の仕組みが成立したと考えられている。脂質分子は水中で自然に袋状の膜を作りやすく、その内部に RNA などの自己複製分子が取り込まれたことが、細胞の始まりとする説が有力である。現存する全生物の共通祖先は LUCA と呼ばれ、すでに DNA・RNA・タンパク質を使う仕組みを備えていたと推定されている。約38億年前の岩石には、生命活動の痕跡とされる炭素の同位体の偏りが報告されている。"
+    "ja": "約38億年前頃までに、海の中で膜に包まれた自己複製の仕組みが成立したと考えられている。脂質分子は水中で自然に袋状の膜を作りやすく、その内部に RNA などの自己複製分子が取り込まれたことが、細胞の始まりとする説が有力である。現存する全生物の共通祖先は LUCA と呼ばれ、すでに DNA・RNA・タンパク質を使う仕組みを備えていたと推定されている。約38億年前の岩石には、生命活動の痕跡とされる炭素の同位体の偏りが報告されている。",
+    "ko": "약 38억 년 전, 막으로 둘러싸인 자기 복제 시스템이 바다에서 형성되었을 것으로 추정됩니다. 지질 분자는 물 속에서 쉽게 주머니 모양의 막을 형성하며, RNA와 같은 자기 복제 분자가 그 안에 갇히면서 세포가 시작되었다는 것이 주류 이론입니다. 모든 생물의 공통 조상인 LUCA(최초의 보편적 공통 조상)는 DNA, RNA, 단백질을 활용하는 시스템을 이미 갖추고 있었을 것으로 추정됩니다. 약 38억 년 된 암석에서는 생명 활동의 흔적으로 보고된 탄소 동위원소 신호가 발견되었습니다."
    },
    "mech": {
     "en": "A cell uses its membrane to separate inside from outside, keeping internal concentrations and chemistry distinct from the outer world. It drives reactions with ATP, its energy currency, builds proteins according to genetic information, and eventually replicates and divides itself. Once membrane, metabolism and heredity came together, changes in matter changed in kind, becoming changes that could evolve.",
-    "ja": "細胞は膜によって内外を区切り、内部の濃度や化学組成を外の世界とは別に保つ。エネルギー通貨である ATP を使って反応を駆動し、遺伝情報に基づいてタンパク質を作り、やがて自分自身を複製して分裂する。膜・代謝・遺伝という三つの仕組みがそろったことで、物質の変化は「進化する変化」へと質を変えた。"
+    "ja": "細胞は膜によって内外を区切り、内部の濃度や化学組成を外の世界とは別に保つ。エネルギー通貨である ATP を使って反応を駆動し、遺伝情報に基づいてタンパク質を作り、やがて自分自身を複製して分裂する。膜・代謝・遺伝という三つの仕組みがそろったことで、物質の変化は「進化する変化」へと質を変えた。",
+    "ko": "세포는 막을 이용해 내부를 외부와 분리하여 내부의 농도와 화학 환경을 외부 세계와 구별합니다. 에너지 화폐인 ATP를 이용해 반응을 촉진하고, 유전 정보에 따라 단백질을 합성하며, 결국 자기 자신을 복제하고 분열합니다. 막, 대사, 유전이 하나로 결합되면서 물질의 변화는 질적으로 달라져 진화할 수 있는 변화가 되었습니다."
    },
    "hist": {
     "en": "Cells continued to diversify for a long time while remaining single-celled. Among them appeared cyanobacteria, which photosynthesised and caused the oxygenation of the atmosphere (m08). By taking in other cells as symbionts, eukaryotic cells with mitochondria and chloroplasts also arose. The invention of the cell became the foundation of all later life.",
-    "ja": "細胞は長い間、単細胞のまま多様化を続けた。その中から光合成を行うシアノバクテリアが現れ、大気の酸素化を引き起こした（m08）。別の細胞を取り込んで共生させることで、ミトコンドリアや葉緑体を持つ真核細胞も生まれた。細胞の発明は、その後の全ての生命の土台となった。"
+    "ja": "細胞は長い間、単細胞のまま多様化を続けた。その中から光合成を行うシアノバクテリアが現れ、大気の酸素化を引き起こした（m08）。別の細胞を取り込んで共生させることで、ミトコンドリアや葉緑体を持つ真核細胞も生まれた。細胞の発明は、その後の全ての生命の土台となった。",
+    "ko": "세포는 단세포 상태로 남아 있으면서도 오랫동안 다양하게 진화했습니다. 그중 광합성을 하는 남세균이 등장하여 대기의 산소화를 일으켰습니다(m08). 또한 다른 세포를 공생체로 받아들여 미토콘드리아와 엽록체를 가진 진핵세포도 출현했습니다. 세포의 발명은 이후 모든 생명의 기초가 되었습니다."
    },
    "view": {
     "en": "LUCA is not a fossil but an ancestor reconstructed by comparing the genes of all living things. Evidence for the date of about 3.8 billion years involves debated interpretations of isotopes and microfossils, and the exact timing of life's origin remains under study. What is certain is that all present life shares a single origin.",
-    "ja": "LUCA は化石として残る存在ではなく、全生物の遺伝子を比較することで復元される祖先である。約38億年前という年代の証拠は同位体や微化石の解釈に議論もあり、生命誕生の正確な時期は今も研究が続いている。確かなのは、現在の全生命が一つの起源を共有するという点である。"
+    "ja": "LUCA は化石として残る存在ではなく、全生物の遺伝子を比較することで復元される祖先である。約38億年前という年代の証拠は同位体や微化石の解釈に議論もあり、生命誕生の正確な時期は今も研究が続いている。確かなのは、現在の全生命が一つの起源を共有するという点である。",
+    "ko": "LUCA는 화석이 아니라 모든 생물의 유전자를 비교하여 재구성한 조상입니다. 약 38억 년 전이라는 시기는 동위원소와 미세화석에 대한 해석이 논쟁을 불러일으키고 있어, 생명의 기원 시점은 여전히 연구 중입니다. 확실한 것은 현재의 모든 생명이 하나의 기원을 공유한다는 것입니다."
    },
    "rel": [
     "m09",
@@ -2090,27 +2122,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "The Atmosphere and Oxygen",
-    "ja": "大気と酸素"
+    "ja": "大気と酸素",
+    "ko": "대기와 산소"
    },
    "def": {
     "en": "The layer of gas surrounding Earth, and the appearance of oxygen, which transformed its composition. The oxygen that now makes up about one fifth of the atmosphere was produced by life.",
-    "ja": "地球を包むガスの層と、その組成を大きく変えた酸素の登場。現在の大気の約5分の1を占める酸素は、生命が作り出したものである。"
+    "ja": "地球を包むガスの層と、その組成を大きく変えた酸素の登場。現在の大気の約5分の1を占める酸素は、生命が作り出したものである。",
+    "ko": "지구를 둘러싼 기체층과, 그 조성을 변화시킨 산소의 출현. 현재 대기의 약 5분의 1을 차지하는 산소는 생명에 의해 생성되었습니다."
    },
    "birth": {
     "en": "Earth's early atmosphere contained almost no oxygen. Then, in the oceans, cyanobacteria began photosynthesis, releasing oxygen from water and carbon dioxide. The released oxygen first combined with iron dissolved in the sea, forming iron oxides that settled on the seafloor as banded iron formations. Around 2.4 billion years ago, once the sea's iron had rusted out, oxygen began to spill into the atmosphere. This is called the Great Oxidation Event.",
-    "ja": "初期の地球の大気には、酸素はほとんど含まれていなかった。やがて海の中でシアノバクテリアが光合成を始め、水と二酸化炭素から酸素を放出するようになった。放出された酸素はまず海に溶けた鉄と結びついて酸化鉄となり、海底に縞状鉄鉱層として堆積した。約24億年前頃、海の鉄が錆び尽くされると、酸素は大気中へ溢れ出し始めた。これを大酸化イベントと呼ぶ。"
+    "ja": "初期の地球の大気には、酸素はほとんど含まれていなかった。やがて海の中でシアノバクテリアが光合成を始め、水と二酸化炭素から酸素を放出するようになった。放出された酸素はまず海に溶けた鉄と結びついて酸化鉄となり、海底に縞状鉄鉱層として堆積した。約24億年前頃、海の鉄が錆び尽くされると、酸素は大気中へ溢れ出し始めた。これを大酸化イベントと呼ぶ。",
+    "ko": "초기 지구의 대기에는 산소가 거의 없었습니다. 그러다 바다에서 남세균이 광합성을 시작하여 물과 이산화탄소에서 산소를 방출하기 시작했습니다. 방출된 산소는 먼저 바다에 녹아 있는 철과 결합하여 산화철을 형성했고, 이는 철대수층(BIF)이라는 형태로 해저에 퇴적되었습니다. 약 24억 년 전, 바다의 철이 모두 산화되어 소진된 후 산소가 대기로 유입되기 시작했습니다. 이를 대산소화 사건(Great Oxidation Event)이라고 합니다."
    },
    "mech": {
     "en": "Photosynthesis uses the energy of light to split water, releasing oxygen as a by-product. Oxygen is highly reactive and was a deadly poison to many organisms of the time. Yet respiration using oxygen extracts energy far more efficiently than fermentation. In the upper atmosphere, oxygen also formed the ozone layer, which blocked ultraviolet radiation and helped life move onto land.",
-    "ja": "光合成は、光のエネルギーを使って水を分解し、酸素を副産物として放出する反応である。酸素は反応性が高く、当時の多くの生物にとっては猛毒だった。一方で酸素を使う呼吸は、発酵よりもはるかに効率よくエネルギーを取り出せる。さらに大気上層では酸素からオゾン層ができ、紫外線を遮って生物の陸上進出を助けた。"
+    "ja": "光合成は、光のエネルギーを使って水を分解し、酸素を副産物として放出する反応である。酸素は反応性が高く、当時の多くの生物にとっては猛毒だった。一方で酸素を使う呼吸は、発酵よりもはるかに効率よくエネルギーを取り出せる。さらに大気上層では酸素からオゾン層ができ、紫外線を遮って生物の陸上進出を助けた。",
+    "ko": "광합성은 빛의 에너지를 이용해 물을 분해하고 부산물로 산소를 방출합니다. 산소는 반응성이 매우 높아 당시 많은 생물에게 치명적인 독이었습니다. 그러나 산소를 이용한 호흡은 발효보다 훨씬 효율적으로 에너지를 추출합니다. 또한 대기의 상층부에서 산소는 오존층을 형성하여 자외선을 차단했고, 이는 생물이 육지로 진출하는 데 도움을 주었습니다."
    },
    "hist": {
     "en": "The Great Oxidation Event may also have reduced the greenhouse gas methane, possibly triggering cooling severe enough to freeze the whole Earth. Oxygen levels rose and fell afterwards, approaching present levels in the era when animals and plants grew large. The history of oxygen is the history of life and Earth's environment remaking each other.",
-    "ja": "大酸化イベントは、温室効果ガスであるメタンを減らし、地球全体が凍るほどの寒冷化を引き起こした可能性も指摘されている。その後も酸素濃度は上下を繰り返し、動植物が大型化する時代には現在の水準に近づいた。酸素の歴史は、生命と地球環境が互いを作り変えてきた歴史そのものである。"
+    "ja": "大酸化イベントは、温室効果ガスであるメタンを減らし、地球全体が凍るほどの寒冷化を引き起こした可能性も指摘されている。その後も酸素濃度は上下を繰り返し、動植物が大型化する時代には現在の水準に近づいた。酸素の歴史は、生命と地球環境が互いを作り変えてきた歴史そのものである。",
+    "ko": "대산화 사건은 온실 가스인 메탄의 양을 줄여 지구 전체가 얼 정도로 심각한 냉각을 유발했을 수도 있습니다. 이후 산소 농도는 오르내리다가 동식물이 거대해지던 시기에 현재의 수준에 가까워졌습니다. 산소의 역사는 곧 생명과 지구의 환경이 서로를 재창조해 온 역사입니다."
    },
    "view": {
     "en": "Banded iron formations are the stratigraphic record of the age when oxygen rusted the oceans, and they are still mined as iron ore today. Atmospheric oxygen is the product not of geological forces but of living activity, and the perspective that life creates a planet's environment itself became indispensable after this event.",
-    "ja": "縞状鉄鉱層は、酸素が海を錆びさせた時代の地層としての記録であり、今も鉄鉱石として採掘されている。大気の酸素は地質学的な力ではなく生物の営みの産物であり、「生命が惑星の環境そのものを作る」という視点は、この事件を境に欠かせないものになった。"
+    "ja": "縞状鉄鉱層は、酸素が海を錆びさせた時代の地層としての記録であり、今も鉄鉱石として採掘されている。大気の酸素は地質学的な力ではなく生物の営みの産物であり、「生命が惑星の環境そのものを作る」という視点は、この事件を境に欠かせないものになった。",
+    "ko": "층상 철광석은 산소가 바다를 부식시켰던 시대의 지질학적 기록으로, 오늘날에도 철광석으로 채굴되고 있습니다. 대기 중 산소는 지질학적 힘의 산물이 아니라 생명 활동의 결과이며, 이 사건 이후 생명체가 행성의 환경을 스스로 만든다는 관점은 필수불가결한 것이 되었습니다."
    },
    "rel": [
     "m10",
@@ -2269,27 +2307,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "The Great Oxidation Event",
-    "ja": "大酸化イベント"
+    "ja": "大酸化イベント",
+    "ko": "대산소화 사건"
    },
    "def": {
     "en": "A turning point around 2.4 billion years ago, when oxygen released by photosynthetic organisms first began to fill the atmosphere. The composition of Earth's air changed fundamentally, remaking the conditions for all later evolution.",
-    "ja": "約24億年前頃、光合成生物が出した酸素が初めて大気に満ち始めた転換点。地球の空気の組成が根本から変わり、その後の生命の進化の条件が作り替えられた。"
+    "ja": "約24億年前頃、光合成生物が出した酸素が初めて大気に満ち始めた転換点。地球の空気の組成が根本から変わり、その後の生命の進化の条件が作り替えられた。",
+    "ko": "약 24억 년 전, 광합성 생물이 방출한 산소가 처음으로 대기를 채우기 시작한 전환점입니다. 지구의 대기 조성이 근본적으로 바뀌어 이후 모든 진화의 조건을 재편했습니다."
    },
    "birth": {
     "en": "Cyanobacteria had been photosynthesizing since the Archean, but the oxygen they released was first consumed by combining with iron dissolved in the oceans. Once that iron was used up, oxygen with nowhere else to go began to accumulate in the atmosphere. That was the Great Oxidation Event.",
-    "ja": "シアノバクテリアの光合成は太古代から続いていたが、出された酸素はまず海に溶けた鉄と結びついて消費されていた。鉄が酸化し尽くすと、行き場を失った酸素が大気中に蓄積し始めた。これが大酸化イベントである。"
+    "ja": "シアノバクテリアの光合成は太古代から続いていたが、出された酸素はまず海に溶けた鉄と結びついて消費されていた。鉄が酸化し尽くすと、行き場を失った酸素が大気中に蓄積し始めた。これが大酸化イベントである。",
+    "ko": "청색세균은 원시대부터 광합성을 해왔지만, 이들이 방출한 산소는 먼저 해양에 녹아 있는 철과 결합하여 소비되었습니다. 그 철이 모두 소진되자, 갈 곳이 없는 산소가 대기 중으로 쌓이기 시작했습니다. 이것이 바로 대산소화 사건입니다."
    },
    "mech": {
     "en": "In the oceans, oxidized iron settled out to form banded iron formations — layered deposits of iron and silica found around the world. Much of today's iron ore is a gift of this era. Oxygen, however, was highly toxic to many organisms of the time, and anaerobic life that could not tolerate it is thought to have died out in large numbers or been driven into oxygen-free refuges. As methane in the atmosphere was oxidized and declined, the greenhouse effect may have weakened, possibly triggering global cooling.",
-    "ja": "海では酸化した鉄が沈殿し、縞状鉄鉱と呼ばれる鉄とシリカの縞模様の地層が世界各地にできた。今日の鉄鉱石の多くはこの時代の贈り物である。一方、酸素は当時の多くの生物にとって猛毒で、酸素を嫌う嫌気性生物は大量に死んだか、酸素のない場所へ追いやられたと考えられている。大気中のメタンが酸化されて減ると温室効果が弱まり、地球規模の寒冷化が起きた可能性も指摘されている。"
+    "ja": "海では酸化した鉄が沈殿し、縞状鉄鉱と呼ばれる鉄とシリカの縞模様の地層が世界各地にできた。今日の鉄鉱石の多くはこの時代の贈り物である。一方、酸素は当時の多くの生物にとって猛毒で、酸素を嫌う嫌気性生物は大量に死んだか、酸素のない場所へ追いやられたと考えられている。大気中のメタンが酸化されて減ると温室効果が弱まり、地球規模の寒冷化が起きた可能性も指摘されている。",
+    "ko": "해양에서는 산화된 철이 가라앉아 철층암을 형성했습니다. 이는 전 세계적으로 발견되는 철과 규소의 층상 퇴적물입니다. 오늘날의 철광석 대부분은 이 시대의 선물입니다. 그러나 산소는 당시 많은 생물에게 극도로 독성이 있었으며, 이를 견디지 못하는 무산소 생물은 대량으로 멸종하거나 산소가 없는 피난처로 밀려난 것으로 추정됩니다. 대기 중의 메탄이 산화되어 감소하면서 온실효과가 약해졌을 수 있으며, 이는 전 지구적 냉각을 유발했을 가능성이 있습니다."
    },
    "hist": {
     "en": "Atmospheric oxygen stayed far below modern levels for a long time afterwards. Even so, oxygen-based respiration — a far more efficient way of extracting energy — became possible, opening the way to larger bodies and more complex cells. By changing the air, the event changed the very design of life.",
-    "ja": "大気中の酸素はその後も長い間、今よりずっと低い濃度にとどまった。それでも酸素呼吸という、はるかに効率のよいエネルギーの取り出し方が可能になり、大きな体や複雑な細胞への道が開けた。空気が変わることで、生命の設計そのものが変わっていった。"
+    "ja": "大気中の酸素はその後も長い間、今よりずっと低い濃度にとどまった。それでも酸素呼吸という、はるかに効率のよいエネルギーの取り出し方が可能になり、大きな体や複雑な細胞への道が開けた。空気が変わることで、生命の設計そのものが変わっていった。",
+    "ko": "이후 대기 중 산소 농도는 오랫동안 현대 수준에 훨씬 못 미쳤습니다. 그럼에도 불구하고, 에너지 추출 효율이 훨씬 높은 산소 호흡이 가능해지면서 더 큰 몸체와 더 복잡한 세포의 출현을 가능하게 했습니다. 이 사건은 대기를 변화시킴으로써 생명의 설계 자체를 바꾸어 놓았습니다."
    },
    "view": {
     "en": "The Great Oxidation Event can be read as the first great episode in which life changed the planet's environment with its own waste, and was then forced to adapt to that change itself. The environment is not life's backdrop; life and environment make each other — a perspective that returns again and again when reading later mass extinctions and climate shifts.",
-    "ja": "大酸化イベントは、生命が自らの老廃物で惑星の環境を変え、その変化に生命自身が適応を迫られた最初の大事件として読める。環境は生命の背景ではなく、生命と環境が互いを作り合う関係にある——この視点は、後の時代の大量絶滅や気候変動を読むときにも繰り返し現れる。"
+    "ja": "大酸化イベントは、生命が自らの老廃物で惑星の環境を変え、その変化に生命自身が適応を迫られた最初の大事件として読める。環境は生命の背景ではなく、生命と環境が互いを作り合う関係にある——この視点は、後の時代の大量絶滅や気候変動を読むときにも繰り返し現れる。",
+    "ko": "대산소화 사건은 생명이 자신의 폐기물로 행성의 환경을 변화시켰다가, 그 변화에 적응해야 했던 최초의 큰 사건으로 읽을 수 있습니다. 환경은 생명의 배경이 아니라, 생명과 환경이 서로를 만들어 갑니다. 이 관점은 이후의 대멸종과 기후 변화를 읽을 때 반복적으로 등장합니다."
    },
    "rel": [
     "e02",
@@ -2454,27 +2498,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Multicellular Life",
-    "ja": "多細胞"
+    "ja": "多細胞",
+    "ko": "다세포 생명"
    },
    "def": {
     "en": "A way of living in which many cells gather, divide labour and function as one body. It rests on cells adhering to one another, communicating and differentiating.",
-    "ja": "多数の細胞が集まり、役割分担をしながら一つの体として生きる仕組み。細胞どうしが接着し、連絡し合い、分化することが土台になる。"
+    "ja": "多数の細胞が集まり、役割分担をしながら一つの体として生きる仕組み。細胞どうしが接着し、連絡し合い、分化することが土台になる。",
+    "ko": "많은 세포가 모여 역할을 분담하고 하나의 몸으로 기능하는 생활 방식입니다. 이는 세포가 서로 달라붙고, 소통하며, 분화하는 데 기반을 둡니다."
    },
    "birth": {
     "en": "Multicellularity is thought to have begun when single-celled organisms stayed together after dividing instead of separating. Reliable fossils regarded as multicellular organisms have been found in strata from around 1.6 billion years ago. As molecules for cell adhesion and systems for exchanging signals developed, colonies changed from mere gatherings into bodies.",
-    "ja": "単細胞生物が分裂した後も離れずに集団を作ることが、多細胞化の出発点だったと考えられている。約16億年前頃の地層からは、多細胞生物とされる確実な化石が見つかっている。細胞どうしを接着させる分子や、信号をやり取りする仕組みが発達し、集団は単なる集まりから「体」へと変わっていった。"
+    "ja": "単細胞生物が分裂した後も離れずに集団を作ることが、多細胞化の出発点だったと考えられている。約16億年前頃の地層からは、多細胞生物とされる確実な化石が見つかっている。細胞どうしを接着させる分子や、信号をやり取りする仕組みが発達し、集団は単なる集まりから「体」へと変わっていった。",
+    "ko": "다세포화는 단세포 생물이 분열 후 흩어지지 않고 함께 머무르기 시작하면서 시작되었을 것으로 추정됩니다. 다세포 생물로 인정되는 신뢰할 수 있는 화석은 약 16억 년 전 지층에서 발견되었습니다. 세포 부착 분자와 신호 교환 체계가 발달하면서 집단은 단순한 모임에서 벗어나 하나의 몸체로 변해갔습니다."
    },
    "mech": {
     "en": "In a multicellular body, cells take on different roles by using their genes differently, a process called differentiation. Division of labour, with outer cells protecting the body and inner cells handling digestion, made sizes and complexity impossible for single cells. At the same time, maintaining a body required systems to control cell proliferation.",
-    "ja": "多細胞の体では、細胞ごとに遺伝子の使い方を変えることで、異なる役割を持つ細胞が生まれる。これを分化と呼ぶ。外側の細胞が体を守り、内側の細胞が消化を担うといった分担により、単細胞では不可能な大きさと複雑さが可能になった。一方で、体を維持するには細胞の増殖を制御する仕組みも必要になった。"
+    "ja": "多細胞の体では、細胞ごとに遺伝子の使い方を変えることで、異なる役割を持つ細胞が生まれる。これを分化と呼ぶ。外側の細胞が体を守り、内側の細胞が消化を担うといった分担により、単細胞では不可能な大きさと複雑さが可能になった。一方で、体を維持するには細胞の増殖を制御する仕組みも必要になった。",
+    "ko": "다세포 생물체에서 세포는 유전자를 다르게 활용하는 분화 과정을 통해 서로 다른 역할을 맡게 됩니다. 외부 세포가 몸을 보호하고 내부 세포가 소화 기능을 담당하는 분업은 단세포 생물로는 불가능했던 크기와 복잡성을 가능하게 했습니다. 동시에 몸을 유지하기 위해서는 세포 증식을 조절하는 체계가 필요했습니다."
    },
    "hist": {
     "en": "Multicellularity arose independently many times, in algae, fungi, animals and other lineages. In later ages bodies grew larger, giving rise to animals such as sponges and jellyfish, and to large seaweeds. Only with multicellular bodies could organisms bearing hard parts such as bones and shells appear.",
-    "ja": "多細胞化は、藻類・菌類・動物など、異なる系統で何度も独立に起きた。その後の時代に体は大型化し、海綿やクラゲのような動物、大きな海藻などが現れた。多細胞の体があって初めて、骨や殻のような硬い部分を持つ生物も登場できるようになる。"
+    "ja": "多細胞化は、藻類・菌類・動物など、異なる系統で何度も独立に起きた。その後の時代に体は大型化し、海綿やクラゲのような動物、大きな海藻などが現れた。多細胞の体があって初めて、骨や殻のような硬い部分を持つ生物も登場できるようになる。",
+    "ko": "다세포화는 조류, 균류, 동물 등 여러 계통에서 독립적으로 여러 번 발생했습니다. 이후 시대에 몸집이 커지면서 해면동물과 해파리 같은 동물과 대형 해조류가 등장했습니다. 뼈와 껍데기 같은 단단한 구조물을 가진 생물은 다세포 생물체에서만 나타날 수 있었습니다."
    },
    "view": {
     "en": "Multicellularity is regarded as one of evolution's major transitions, raising the level of individuality by one tier. The nested structure, in which individual cells combine to form a larger individual, became the prototype leading to organs and sociality. Understanding how descendants of single cells cooperate also offers clues to breakdowns of cooperation such as cancer.",
-    "ja": "多細胞化は、進化における「個体の階層が一段上がる」大きな転換の一つとされる。細胞という個体が集まって、より大きな個体を作るという入れ子構造は、その後の器官や社会性へとつながる原型になった。単細胞の子孫どうしが協力する仕組みの解明は、がんのような協力の破綻を理解する手がかりにもなっている。"
+    "ja": "多細胞化は、進化における「個体の階層が一段上がる」大きな転換の一つとされる。細胞という個体が集まって、より大きな個体を作るという入れ子構造は、その後の器官や社会性へとつながる原型になった。単細胞の子孫どうしが協力する仕組みの解明は、がんのような協力の破綻を理解する手がかりにもなっている。",
+    "ko": "다세포화는 진화의 주요 전환점 중 하나로, 개체성의 수준을 한 단계 높였습니다. 개별 세포가 결합하여 더 큰 개체를 형성하는 중첩 구조는 장기와 사회성으로 이어지는 원형이 되었습니다. 단세포의 후손들이 어떻게 협력하는지를 이해하는 것은 암과 같은 협력 붕괴 현상에 대한 단서도 제공합니다."
    },
    "rel": [
     "m10",
@@ -2637,27 +2687,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Snowball Earth",
-    "ja": "雪玉地球"
+    "ja": "雪玉地球",
+    "ko": "눈덩이 지구"
    },
    "def": {
     "en": "A period of global freezing thought to have begun around 717 million years ago, when the whole Earth froze over. Even the equatorial oceans are believed to have been covered in ice, making the planet look like a white snowball.",
-    "ja": "約7億1700万年前頃から始まったとされる、地球全体が凍りついた全球凍結の時代。赤道の海まで氷に覆われ、惑星が白い雪玉のように見えたと考えられている。"
+    "ja": "約7億1700万年前頃から始まったとされる、地球全体が凍りついた全球凍結の時代。赤道の海まで氷に覆われ、惑星が白い雪玉のように見えたと考えられている。",
+    "ko": "약 7억 1,700만 년 전에 시작되어 지구가 완전히 얼어붙은 것으로 여겨지는 시기입니다. 적도 부근의 바다까지 얼음으로 덮였을 것으로 추정되며, 이로 인해 지구는 하얀 눈덩이처럼 보였을 것입니다."
    },
    "birth": {
     "en": "A drop in atmospheric carbon dioxide, driven by continental positions and advancing rock weathering, is thought to have triggered the cooling. As ice spread, it reflected more sunlight and made the planet colder still — a positive feedback that made the freeze run away. Glacial deposits found in rocks that were once in the tropics are key evidence for a global freeze.",
-    "ja": "大陸の配置や風化の進み方によって大気中の二酸化炭素が減り、地球が寒冷化したことが引き金になったと考えられている。氷が広がると太陽光を反射してさらに寒くなる正のフィードバックが働き、凍結は止まらなくなった。熱帯の地層に氷河の堆積物が残っていることが、全球凍結の有力な証拠とされる。"
+    "ja": "大陸の配置や風化の進み方によって大気中の二酸化炭素が減り、地球が寒冷化したことが引き金になったと考えられている。氷が広がると太陽光を反射してさらに寒くなる正のフィードバックが働き、凍結は止まらなくなった。熱帯の地層に氷河の堆積物が残っていることが、全球凍結の有力な証拠とされる。",
+    "ko": "대륙의 위치 변화와 암석 풍화 작용의 증가로 대기 중 이산화탄소 농도가 낮아진 것이 냉각을 유발한 것으로 보입니다. 얼음이 퍼지면서 더 많은 햇빛을 반사시켜 지구를 더욱 차갑게 만들었고, 이는 냉각을 가속화하는 양의 피드백 작용으로 작용했습니다. 한때 열대 지역에 위치했던 암석에서 발견된 빙하 퇴적물은 지구 전체가 얼어붙었다는 중요한 증거입니다."
    },
    "mech": {
     "en": "With the oceans sealed under thick ice, photosynthesis was greatly limited, and much life is thought to have survived in cracks in the ice or in small patches of open water, such as near volcanoes. Volcanoes, meanwhile, kept releasing carbon dioxide. Because weathering — which removes carbon dioxide — could not proceed on an ice-covered surface, the greenhouse gas kept accumulating in the atmosphere.",
-    "ja": "海が厚い氷に閉ざされると、光合成は大きく制限され、多くの生命は氷の割れ目や火山周辺のわずかな開けた水面などで生き延びたと考えられている。一方で火山は止まらず、二酸化炭素を出し続けた。氷に覆われた地表では二酸化炭素を吸収する風化が進まないため、温室効果ガスが大気に蓄積し続けた。"
+    "ja": "海が厚い氷に閉ざされると、光合成は大きく制限され、多くの生命は氷の割れ目や火山周辺のわずかな開けた水面などで生き延びたと考えられている。一方で火山は止まらず、二酸化炭素を出し続けた。氷に覆われた地表では二酸化炭素を吸収する風化が進まないため、温室効果ガスが大気に蓄積し続けた。",
+    "ko": "바다가 두꺼운 얼음에 갇히면서 광합성이 크게 제한되었고, 많은 생명체는 얼음 틈이나 화산 근처의 작은 개방 수역 등에서 생존한 것으로 추정됩니다. 한편 화산은 지속적으로 이산화탄소를 방출했습니다. 얼음으로 덮인 표면에서는 이산화탄소를 제거하는 풍화 작용이 진행될 수 없었기 때문에, 온실 가스는 대기 중으로 계속 축적되었습니다."
    },
    "hist": {
     "en": "After millions to tens of millions of years, enough carbon dioxide built up that a powerful greenhouse effect melted the ice rapidly. Nutrients flowed from the continents into the newly thawed oceans, and life is thought to have become more active. After this violent swing between freezing and thawing came the era in which multicellular life diversified conspicuously.",
-    "ja": "数百万年から数千万年かけて二酸化炭素が十分にたまると、強い温室効果で氷は急速に解けた。解けた直後の海には大陸から栄養分が流れ込み、生命の活動が活発化したと考えられている。この凍結と解凍の激しい揺れの後、多細胞生物が目立って多様化していく時代へつながった。"
+    "ja": "数百万年から数千万年かけて二酸化炭素が十分にたまると、強い温室効果で氷は急速に解けた。解けた直後の海には大陸から栄養分が流れ込み、生命の活動が活発化したと考えられている。この凍結と解凍の激しい揺れの後、多細胞生物が目立って多様化していく時代へつながった。",
+    "ko": "수백만 년에서 수천만 년에 걸쳐 이산화탄소가 충분히 축적되어 강력한 온실효과가 빙하를 빠르게 녹였습니다. 대륙에서 영양분이 새로 얼음이 녹은 바다로 흘러들었고, 생명 활동이 더 활발해졌을 것으로 추정됩니다. 이 급격한 동결과 해빙의 변동 이후에는 다세포 생명이 눈에 띄게 다양해진 시대가 찾아왔습니다."
    },
    "view": {
     "en": "Snowball Earth showed that climate does not only change gradually — past a certain threshold it can jump abruptly into a different state. A simple combination of ice reflectivity and greenhouse-gas accumulation flipped the state of an entire planet. This idea of tipping points remains essential when thinking about climate today.",
-    "ja": "雪玉地球は、気候には「少しずつ変わる」だけでなく、ある境界を越えると別の状態へ一気に跳ぶ性質があることを示した。氷の反射率と温室効果ガスの蓄積という単純な仕組みの組み合わせで、惑星全体の姿が切り替わる。現在の気候を考えるときも、この「転換点」の考え方は欠かせない。"
+    "ja": "雪玉地球は、気候には「少しずつ変わる」だけでなく、ある境界を越えると別の状態へ一気に跳ぶ性質があることを示した。氷の反射率と温室効果ガスの蓄積という単純な仕組みの組み合わせで、惑星全体の姿が切り替わる。現在の気候を考えるときも、この「転換点」の考え方は欠かせない。",
+    "ko": "스노볼 어스는 기후가 점진적으로만 변하는 것이 아니라, 특정 임계점을 넘으면 완전히 다른 상태로 갑자기 바뀔 수 있음을 보여줍니다. 얼음의 반사율과 온실가스 축적이라는 단순한 조합이 행성 전체의 상태를 뒤바꿨습니다. 이러한 임계점의 개념은 오늘날 기후를 생각할 때 여전히 필수적입니다."
    },
    "rel": [
     "e03",
@@ -2818,27 +2874,33 @@ window.EARTH_DATA = {
    "circa": false,
    "title": {
     "en": "The Cambrian Explosion",
-    "ja": "カンブリア爆発"
+    "ja": "カンブリア爆発",
+    "ko": "캄브리아기 대폭발"
    },
    "def": {
     "en": "An event at the start of the Cambrian Period, 541 million years ago, in which the basic body plans of animals appeared together within a geologically short time. Trilobites and the ancestors of nearly all major animal groups living today made their appearance.",
-    "ja": "5億4100万年前から始まるカンブリア紀の初期に、動物の体の基本設計が短い地質学的時間の中で一斉に現れた出来事。三葉虫をはじめ、今日の動物の主要なグループの祖先がそろって登場した。"
+    "ja": "5億4100万年前から始まるカンブリア紀の初期に、動物の体の基本設計が短い地質学的時間の中で一斉に現れた出来事。三葉虫をはじめ、今日の動物の主要なグループの祖先がそろって登場した。",
+    "ko": "5억 4,100만 년 전 캄브리아기 초기에 지질학적으로 짧은 시간 안에 동물의 기본적인 체형이 함께 나타난 사건입니다. 삼엽충과 오늘날 생존하는 거의 모든 주요 동물 그룹의 조상이 이때 등장했습니다."
    },
    "birth": {
     "en": "In the oceans after Snowball Earth, oxygen levels rose and the bodies of multicellular organisms grew larger and more complex. Entering the Cambrian, animals with hard shells, jointed legs and eyes began appearing one after another in the fossil record. Fossil sites such as the Burgess Shale reveal the strange and varied animals of the time.",
-    "ja": "雪玉地球の後の海では酸素濃度が上がり、多細胞生物の体は大きく複雑になっていった。カンブリア紀に入ると、硬い殻や関節のある脚、目を持つ動物が次々に化石記録に現れるようになった。バージェス頁岩などの化石産地から、当時の奇妙で多様な動物の姿が知られている。"
+    "ja": "雪玉地球の後の海では酸素濃度が上がり、多細胞生物の体は大きく複雑になっていった。カンブリア紀に入ると、硬い殻や関節のある脚、目を持つ動物が次々に化石記録に現れるようになった。バージェス頁岩などの化石産地から、当時の奇妙で多様な動物の姿が知られている。",
+    "ko": "설공주 지구(Snowball Earth) 이후의 바다에서는 산소 농도가 상승했고, 다세포 생물의 몸집이 더 커지고 복잡해졌습니다. 캄브리아기로 접어들면서 단단한 껍질, 마디가 있는 다리, 눈이 있는 동물들이 화석 기록에 하나둘 등장하기 시작했습니다. 버거스 셰일(Burgess Shale)과 같은 화석 지층은 당시의 기이하고 다양한 동물들을 보여줍니다."
    },
    "mech": {
     "en": "Competition between predators and prey is thought to have driven both defences such as shells and spines, and the development of senses and movement such as eyes and swimming legs. As more animals burrowed into the seafloor, the seafloor environment itself changed, creating new habitats one after another. At the genetic level, the toolkit for building bodies is believed to have been largely in place by this time, forming the foundation for the explosive diversification.",
-    "ja": "捕食する側とされる側の競争が、殻や棘といった防御と、目や泳ぐ脚といった感覚と運動の発達を互いに促したと考えられている。海底を掘る動物が増えると海底の環境自体が変わり、新しいすみかが次々に生まれた。遺伝子の仕組みのレベルでは、体を作る設計の道具立てがこの頃までにそろっていたことが、爆発的な多様化の土台になったとされる。"
+    "ja": "捕食する側とされる側の競争が、殻や棘といった防御と、目や泳ぐ脚といった感覚と運動の発達を互いに促したと考えられている。海底を掘る動物が増えると海底の環境自体が変わり、新しいすみかが次々に生まれた。遺伝子の仕組みのレベルでは、体を作る設計の道具立てがこの頃までにそろっていたことが、爆発的な多様化の土台になったとされる。",
+    "ko": "포식자와 피식자 간의 경쟁이 껍질과 가시 같은 방어 구조와 눈과 헤엄치는 다리 같은 감각 및 운동 능력의 발달을 촉진한 것으로 여겨집니다. 더 많은 동물들이 해저에 굴을 파고 들어가면서 해저 환경 자체가 변해 새로운 서식지가 하나둘 생겨났습니다. 유전적 수준에서, 몸을 만드는 데 필요한 유전적 도구 세트(toolkit)는 이 시기에 이미 대부분 갖춰져 있었으며, 이는 폭발적인 다양화의 토대가 되었습니다."
    },
    "hist": {
     "en": "Despite the name 'explosion', it unfolded over tens of millions of years, not in an instant. During that span the major animal body plans all appeared, and later evolution proceeded largely by recombining those plans. Several mass extinctions also occurred toward the end of the Cambrian, but the era's character as the opening of the age of animals did not change.",
-    "ja": "「爆発」とはいっても、それは数千万年規模の広がりであり、一瞬の出来事ではない。その間に動物の主要な体の設計は出そろい、その後の進化は基本的にその設計の組み替えとして進んでいった。カンブリア紀の終わり頃にはいくつかの大量絶滅も起きたが、動物の時代の幕開けという性格は変わらなかった。"
+    "ja": "「爆発」とはいっても、それは数千万年規模の広がりであり、一瞬の出来事ではない。その間に動物の主要な体の設計は出そろい、その後の進化は基本的にその設計の組み替えとして進んでいった。カンブリア紀の終わり頃にはいくつかの大量絶滅も起きたが、動物の時代の幕開けという性格は変わらなかった。",
+    "ko": "'폭발'이라는 이름과 달리, 이 과정은 순식간에 일어난 것이 아니라 수천만 년에 걸쳐 진행되었습니다. 그 기간 동안 주요한 동물 체형(body plans)이 모두 등장했으며, 이후 진화는 주로 이러한 체형들을 재조합하는 방식으로 진행되었습니다. 캄브리아기 말기에 몇몇 대량 멸종 사건이 발생했지만, 이 시대가 동물 시대의 개막이라는 성격은 변하지 않았습니다."
    },
    "view": {
     "en": "The Cambrian Explosion is also a lesson in why the fossil record can appear to start 'suddenly'. Animals with hard parts fossilize more readily, so the way the record appears must be distinguished from the actual speed of evolution. Separating what can be seen from what actually happened is basic to palaeontology.",
-    "ja": "カンブリア爆発は、化石記録が「突然」始まって見える理由を考える教材でもある。硬い部分を持つ動物が増えたことで化石に残りやすくなった面もあり、記録の現れ方と実際の進化の速さを区別して読む必要がある。見えることと起きたことを分けて考える姿勢が、古生物学の基本にある。"
+    "ja": "カンブリア爆発は、化石記録が「突然」始まって見える理由を考える教材でもある。硬い部分を持つ動物が増えたことで化石に残りやすくなった面もあり、記録の現れ方と実際の進化の速さを区別して読む必要がある。見えることと起きたことを分けて考える姿勢が、古生物学の基本にある。",
+    "ko": "캄브리아기 폭발은 화석 기록이 왜 '갑자기' 시작되는 것처럼 보이는지에 대한 교훈이기도 합니다. 단단한 부위를 가진 동물은 더 쉽게 화석이 되므로, 기록이 보이는 방식과 실제 진화의 속도를 구별해야 합니다. 보이는 것과 실제로 일어난 것을 구분하는 것은 고생물학의 기본입니다."
    },
    "rel": [
     "e04",
@@ -3010,27 +3072,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Bones and Shells",
-    "ja": "骨と殻"
+    "ja": "骨と殻",
+    "ko": "뼈와 껍질"
    },
    "def": {
     "en": "The process by which organisms build minerals such as calcium carbonate and calcium phosphate in their bodies and use them as shells and bones. It is called biomineralisation.",
-    "ja": "生物が炭酸カルシウムやリン酸カルシウムなどの鉱物を体内に作り、殻や骨として使う仕組み。生体鉱化作用（バイオミネラリゼーション）と呼ばれる。"
+    "ja": "生物が炭酸カルシウムやリン酸カルシウムなどの鉱物を体内に作り、殻や骨として使う仕組み。生体鉱化作用（バイオミネラリゼーション）と呼ばれる。",
+    "ko": "생물이 탄산칼슘과 인산칼슘 같은 광물을 체내에 만들어 껍질과 뼈로 사용하는 과정입니다. 이를 생체 광물화라고 합니다."
    },
    "birth": {
     "en": "Just before the Cambrian Period began about 541 million years ago, from around 537 million years ago, fossils of animals bearing small shells and spines appear in strata around the world. These are called the small shelly fossils. They are the earliest record of multicellular animals taking up components such as calcium from seawater to build hard parts.",
-    "ja": "カンブリア紀が始まる約5億4100万年前の直前、約5億3700万年前頃から、小さな殻や棘を持つ動物の化石が世界各地の地層に現れる。これらは「小さな殻の化石群（スモール・シェリー化石）」と呼ばれる。多細胞の体を持つ動物たちが、海水中のカルシウムなどの成分を取り込んで硬い部分を作るようになった最初期の記録である。"
+    "ja": "カンブリア紀が始まる約5億4100万年前の直前、約5億3700万年前頃から、小さな殻や棘を持つ動物の化石が世界各地の地層に現れる。これらは「小さな殻の化石群（スモール・シェリー化石）」と呼ばれる。多細胞の体を持つ動物たちが、海水中のカルシウムなどの成分を取り込んで硬い部分を作るようになった最初期の記録である。",
+    "ko": "약 5억 4,100만 년 전 캄브리아기 직전인 약 5억 3,700만 년 전부터, 작은 껍질과 가시를 가진 동물 화석들이 전 세계의 지층에서 발견됩니다. 이를 작은 껍질 화석이라고 합니다. 이는 다세포 생물이 바닷물에서 칼슘 같은 성분을 섭취해 단단한 부분을 만들기 시작한 가장 초기의 기록입니다."
    },
    "mech": {
     "en": "In biomineralisation, organisms use cellular activity to regulate ion concentrations and acidity, growing crystals of set shapes in set places. Calcium carbonate is used in shells and coral skeletons, while calcium phosphate is used in vertebrate bones and teeth. Hard parts support the body, protect against predators and provide anchorage for muscles. The use of minerals is an example of life incorporating the inorganic world into body design.",
-    "ja": "生体鉱化作用では、生物が細胞の働きでイオンの濃度や酸性度を調整し、決まった場所に決まった形の結晶を成長させる。炭酸カルシウムは貝殻やサンゴの骨格に、リン酸カルシウムは脊椎動物の骨や歯に使われる。硬い部分は体を支え、捕食者から身を守り、筋肉が付着する足場にもなる。鉱物の使い方は、生物が無機物の世界を体の設計に取り込んだ例である。"
+    "ja": "生体鉱化作用では、生物が細胞の働きでイオンの濃度や酸性度を調整し、決まった場所に決まった形の結晶を成長させる。炭酸カルシウムは貝殻やサンゴの骨格に、リン酸カルシウムは脊椎動物の骨や歯に使われる。硬い部分は体を支え、捕食者から身を守り、筋肉が付着する足場にもなる。鉱物の使い方は、生物が無機物の世界を体の設計に取り込んだ例である。",
+    "ko": "생체 광물화 과정에서 생물은 세포 활동을 통해 이온 농도와 산도를 조절하여, 정해진 위치에 정해진 형태의 결정이 자라도록 합니다. 탄산칼슘은 껍질과 산호 골격에, 인산칼슘은 척추동물의 뼈와 이빨에 사용됩니다. 단단한 부분은 몸을 지탱하고 포식자로부터 보호하며 근육이 붙는 지점을 제공합니다. 광물의 이용은 생물이 무기 세계를 신체 구조에 통합한 사례입니다."
    },
    "hist": {
     "en": "Animals with shells and bones diversified rapidly in the Cambrian, and because hard parts fossilise readily, the fossil record from this time on becomes far richer. Accumulations of coral and shells formed limestone, becoming part of Earth's carbon cycle. Vertebrate bone later developed into the skeletons that supported large bodies on land.",
-    "ja": "殻や骨を持つ動物はカンブリア紀に急速に多様化し、硬い部分は化石として残りやすくなったため、この時代以降の化石記録は格段に豊かになる。サンゴや貝の殻の集積は石灰岩を作り、地球の炭素循環の一部にもなった。脊椎動物の骨は、やがて陸上での大型化を支える骨格へと発達した。"
+    "ja": "殻や骨を持つ動物はカンブリア紀に急速に多様化し、硬い部分は化石として残りやすくなったため、この時代以降の化石記録は格段に豊かになる。サンゴや貝の殻の集積は石灰岩を作り、地球の炭素循環の一部にもなった。脊椎動物の骨は、やがて陸上での大型化を支える骨格へと発達した。",
+    "ko": "캄브리아기에는 껍질과 뼈를 가진 동물들이 빠르게 다양해졌고, 단단한 부위는 쉽게 화석이 되므로 이 시점부터 화석 기록이 훨씬 풍부해졌습니다. 산호와 껍질의 퇴적은 석회암을 형성하여 지구의 탄소 순환의 일부가 되었습니다. 척추동물의 뼈는 나중에 육지에서 큰 몸을 지탱하는 골격으로 발전했습니다."
    },
    "view": {
     "en": "The appearance of bones and shells changed the very visibility of the fossil record. Soft-bodied organisms of earlier ages rarely survived as fossils, and only with the invention of hard parts could evolutionary history be read continuously. Why so many lineages began mineralising at this time is still debated, in connection with predation pressure and changes in seawater chemistry.",
-    "ja": "骨と殻の登場は、化石記録の見え方そのものを変えた事件である。柔らかい体だけの時代の生物は残りにくく、硬い部分の発明によって初めて、進化の歴史を連続して読めるようになった。なぜこの時期に多くの系統が一斉に鉱物化を始めたのかは、捕食の圧力や海水の化学組成の変化と結びつけて今も議論されている。"
+    "ja": "骨と殻の登場は、化石記録の見え方そのものを変えた事件である。柔らかい体だけの時代の生物は残りにくく、硬い部分の発明によって初めて、進化の歴史を連続して読めるようになった。なぜこの時期に多くの系統が一斉に鉱物化を始めたのかは、捕食の圧力や海水の化学組成の変化と結びつけて今も議論されている。",
+    "ko": "뼈와 껍질의 출현은 화석 기록의 가시성 자체를 변화시켰습니다. 이전 시대의 연체 생물들은 화석으로 잘 보존되지 않았으며, 단단한 부위가 발명된 후에야 진화사가 연속적으로 읽힐 수 있었습니다. 왜 이 시기에 수많은 계통이 광물화를 시작했는지는 아직 논쟁의 대상이며, 포식 압력과 해수 화학의 변화와 관련하여 논의되고 있습니다."
    },
    "rel": [
     "m11",
@@ -3207,27 +3275,33 @@ window.EARTH_DATA = {
    "circa": true,
    "title": {
     "en": "Land Plants and Soil",
-    "ja": "陸の植物と土"
+    "ja": "陸の植物と土",
+    "ko": "육상 식물과 토양"
    },
    "def": {
     "en": "The event in which plants moved from the sea onto land, and their roots and symbiotic fungi broke down rock to create soil. Soil is a layer formed by the mixing of rock and life.",
-    "ja": "植物が海から陸へ進出し、その根や共生する菌類が岩石を砕いて土を作り出したできごと。土は岩石と生命が混ざり合ってできた層である。"
+    "ja": "植物が海から陸へ進出し、その根や共生する菌類が岩石を砕いて土を作り出したできごと。土は岩石と生命が混ざり合ってできた層である。",
+    "ko": "식물이 바다에서 육지로 이동하고, 그 뿌리와 공생 균류가 암석을 분해하여 토양을 만든 사건입니다. 토양은 암석과 생명의 혼합으로 형성된 층입니다."
    },
    "birth": {
     "en": "Around 470 million years ago, fossils thought to be plant spores appear in strata, marking the beginning of plants' move onto land. Early land plants were small and could not stray far from water. Plants then developed roots and symbiosis with fungi to extract nutrients from rock, spreading into the interior of the land.",
-    "ja": "約4億7000万年前頃、植物の胞子とされる化石が地層に現れ、植物の陸上進出が始まったとされる。初期の陸上植物は小さく、水辺から離れられなかった。やがて根を持ち、菌類と共生して岩から養分を取り出す仕組みを発達させた植物が、陸の奥へと広がっていった。"
+    "ja": "約4億7000万年前頃、植物の胞子とされる化石が地層に現れ、植物の陸上進出が始まったとされる。初期の陸上植物は小さく、水辺から離れられなかった。やがて根を持ち、菌類と共生して岩から養分を取り出す仕組みを発達させた植物が、陸の奥へと広がっていった。",
+    "ko": "약 4억 7천만 년 전, 식물 포자로 추정되는 화석이 지층에 나타나 육지로의 식물 진출의 시작을 알렸다. 초기 육상 식물은 작았고 물에서 멀리 떨어질 수 없었다. 이후 식물은 뿌리를 발달시키고 균류와 공생하여 암석에서 영양분을 추출해 육지 내륙으로 퍼져 나갔다."
    },
    "mech": {
     "en": "Plant roots enter cracks in rock, and acids released from roots together with fungal activity dissolve minerals and accelerate weathering. When dead plant matter mixes in, soil is born. Soil stores water and nutrients and grows still more plants, which in turn deepen the soil. Plants and soil are in a relationship of making each other.",
-    "ja": "植物の根は岩の割れ目に入り込み、根から出る酸や菌類の働きが鉱物を溶かして風化を早める。枯れた植物の有機物がそこに混ざることで、土が生まれる。土は水と養分を蓄え、さらに多くの植物を育て、その植物がまた土を深くする。植物と土は、互いを作り合う関係にある。"
+    "ja": "植物の根は岩の割れ目に入り込み、根から出る酸や菌類の働きが鉱物を溶かして風化を早める。枯れた植物の有機物がそこに混ざることで、土が生まれる。土は水と養分を蓄え、さらに多くの植物を育て、その植物がまた土を深くする。植物と土は、互いを作り合う関係にある。",
+    "ko": "식물의 뿌리는 암석의 틈으로 들어가고, 뿌리에서 나오는 산과 균류의 활동이 광물을 용해시켜 풍화를 촉진한다. 죽은 식물 잔해가 섞이면 토양이 탄생한다. 토양은 물과 영양분을 저장하고 더 많은 식물을 자라나게 하며, 이는 다시 토양을 깊게 만든다. 식물과 토양은 서로를 만들어 내는 관계에 있다."
    },
    "hist": {
     "en": "As forests spread over the land, rock weathering accelerated and more nutrients were carried by rivers to the sea. It has also been proposed that carbon dioxide in the atmosphere fell through weathering and plant photosynthesis, contributing to climatic cooling. The formation of soil prepared the stage for land animals such as insects and amphibians.",
-    "ja": "陸に森林が広がると、岩石の風化が加速し、川を通じて海へ運ばれる養分も増えた。大気中の二酸化炭素は風化と植物の光合成で減り、気候の寒冷化に関わったとする説もある。土の形成は、昆虫や両生類など、陸に生きる動物たちの舞台を用意した。"
+    "ja": "陸に森林が広がると、岩石の風化が加速し、川を通じて海へ運ばれる養分も増えた。大気中の二酸化炭素は風化と植物の光合成で減り、気候の寒冷化に関わったとする説もある。土の形成は、昆虫や両生類など、陸に生きる動物たちの舞台を用意した。",
+    "ko": "숲이 육지에 퍼지면서 암석 풍화가 가속화되고, 강을 통해 바다로 운반되는 영양분도 늘어났다. 또한 대기 중 이산화탄소가 풍화와 식물 광합성을 통해 감소하여 기후 냉각에 기여했다는 주장도 제기되었다. 토양의 형성은 곤충과 양서류 같은 육상 동물의 출현을 위한 무대를 마련했다."
    },
    "view": {
     "en": "Soil is not merely crushed rock but a layer unique to Earth, created by living activity. The Moon and Mars have weathered sand and dust, but no soil made by life. The move of plants onto land is read as an Earth-scale event that changed the atmosphere, the climate and even the chemistry of the oceans.",
-    "ja": "土は単なる砕けた岩ではなく、生命活動が作り出した地球固有の層である。月や火星には風化した砂や塵はあっても、生物の営みでできた土はない。陸上植物の進出は、大気・気候・海の化学まで変えた、地球史規模の事件として読み解かれている。"
+    "ja": "土は単なる砕けた岩ではなく、生命活動が作り出した地球固有の層である。月や火星には風化した砂や塵はあっても、生物の営みでできた土はない。陸上植物の進出は、大気・気候・海の化学まで変えた、地球史規模の事件として読み解かれている。",
+    "ko": "토양은 단순히 부서진 암석이 아니라, 생명 활동에 의해 만들어진 지구만의 고유한 층이다. 달과 화성에는 풍화된 모래와 먼지가 있지만, 생명에 의해 만들어진 토양은 없다. 식물의 육지 진출은 대기, 기후, 심지어 해양의 화학적 구성까지 바꾼 지구 규모의 사건으로 읽힌다."
    },
    "rel": [
     "m12",
@@ -4709,27 +4783,33 @@ window.EARTH_DATA = {
    "circa": false,
    "title": {
     "en": "The Elements of the Human Body",
-    "ja": "人体の元素"
+    "ja": "人体の元素",
+    "ko": "인체의 구성 원소"
    },
    "def": {
     "en": "The roster of elements that make up the body of Homo sapiens. Oxygen, carbon, hydrogen and nitrogen account for most of body weight, followed by calcium, phosphorus and others. Every one of them is a product of this chain.",
-    "ja": "ホモ・サピエンスの体を作る元素の顔ぶれ。酸素・炭素・水素・窒素が体重の大部分を占め、カルシウムやリンなどがそれに続く。その全てがこの連鎖の産物である。"
+    "ja": "ホモ・サピエンスの体を作る元素の顔ぶれ。酸素・炭素・水素・窒素が体重の大部分を占め、カルシウムやリンなどがそれに続く。その全てがこの連鎖の産物である。",
+    "ko": "현생인류(Homo sapiens)의 몸을 구성하는 원소 목록입니다. 산소, 탄소, 수소, 질소가 체중의 대부분을 차지하며, 그 뒤를 칼슘, 인 등이 잇습니다. 이 모든 원소는 이 연쇄의 산물입니다."
    },
    "birth": {
     "en": "When Homo sapiens appeared in Africa about 300,000 years ago, the pedigrees of the elements forming its body were already complete. Hydrogen was made in the Big Bang; carbon and oxygen in stellar fusion; calcium and phosphorus also in stellar interiors and their explosions. Nitrogen, too, is an element synthesised inside stars. Gathered on Earth, they passed through oceans, cells and multicellular bodies, and were finally assembled into the form of a human body.",
-    "ja": "約30万年前にアフリカでホモ・サピエンスが現れたとき、その体を作る元素の来歴はすでにそろっていた。水素はビッグバンで、炭素・酸素は星の核融合で、カルシウムやリンも星の内部とその爆発で作られた。窒素もまた星の中で合成された元素である。これらが地球に集まり、海と細胞と多細胞の体を経て、最終的に人体という形に組み上がった。"
+    "ja": "約30万年前にアフリカでホモ・サピエンスが現れたとき、その体を作る元素の来歴はすでにそろっていた。水素はビッグバンで、炭素・酸素は星の核融合で、カルシウムやリンも星の内部とその爆発で作られた。窒素もまた星の中で合成された元素である。これらが地球に集まり、海と細胞と多細胞の体を経て、最終的に人体という形に組み上がった。",
+    "ko": "약 30만 년 전 아프리카에 현생인류가 등장했을 때, 그 몸을 구성하는 원소들의 기원은 이미 완성되어 있었습니다. 수소는 빅뱅 때, 탄소와 산소는 항성 핵융합 때, 칼슘과 인도 항성 내부와 그 폭발 때 생성되었습니다. 질소 역시 항성 내부에서 합성된 원소입니다. 지구에 모인 이 원소들은 바다와 세포, 그리고 다세포 생체를 거치며 마침내 인체의 형태로 조립되었습니다."
    },
    "mech": {
     "en": "In the human body, oxygen and hydrogen make up most of it as water, while carbon forms the skeletons of proteins, lipids and sugars. Nitrogen is indispensable in proteins and DNA, calcium and phosphorus are the main components of bone and teeth (the biomineralisation of m12), and iron carries oxygen in the blood. These elements constantly flow in and out through eating and breathing, so the body can be seen as a structure holding its shape within a flow of elements.",
-    "ja": "人体では、酸素と水素が水として体の大部分を構成し、炭素がタンパク質・脂質・糖の骨格を作る。窒素はタンパク質と DNA に欠かせず、カルシウムとリンは骨と歯（m12の生体鉱化作用）の主成分であり、鉄は血液中で酸素を運ぶ。これらの元素は食事と呼吸を通じて絶えず出入りしており、体は元素の流れの中に形を保つ構造だと言える。"
+    "ja": "人体では、酸素と水素が水として体の大部分を構成し、炭素がタンパク質・脂質・糖の骨格を作る。窒素はタンパク質と DNA に欠かせず、カルシウムとリンは骨と歯（m12の生体鉱化作用）の主成分であり、鉄は血液中で酸素を運ぶ。これらの元素は食事と呼吸を通じて絶えず出入りしており、体は元素の流れの中に形を保つ構造だと言える。",
+    "ko": "인체에서 산소와 수소는 물의 형태로 대부분을 차지하고, 탄소는 단백질, 지질, 당류의 골격을 형성합니다. 질소는 단백질과 DNA에 필수적이며, 칼슘과 인은 뼈와 치아의 주요 구성 성분(생물 광물화, m12)입니다. 철은 혈액에서 산소를 운반합니다. 이러한 원소들은 먹고 호흡하는 과정을 통해 끊임없이 유입되고 유출되므로, 인체는 원소의 흐름 속에서 형태를 유지하는 구조로 볼 수 있습니다."
    },
    "hist": {
     "en": "The elemental composition of the human body extends the composition common to Earth's organisms. The internal environment of cells born in the sea leaves traces in today's body fluids, and the minerals of bone inherit a system dating back to the Cambrian. Seen in terms of elements, human history is not about 300,000 years but the latest frame in a chain 13.8 billion years long.",
-    "ja": "人体の元素組成は、地球の生物に共通する組成の延長にある。海で生まれた細胞の内部環境は今の体液にも痕跡を残し、骨の鉱物はカンブリア紀以来の仕組みを受け継ぐ。元素の視点で見れば、人間の歴史は約30万年ではなく、138億年の連鎖の最新の一コマである。"
+    "ja": "人体の元素組成は、地球の生物に共通する組成の延長にある。海で生まれた細胞の内部環境は今の体液にも痕跡を残し、骨の鉱物はカンブリア紀以来の仕組みを受け継ぐ。元素の視点で見れば、人間の歴史は約30万年ではなく、138億年の連鎖の最新の一コマである。",
+    "ko": "인체의 원소 구성은 지구의 생물들에게 공통적인 구성을 확장한 것입니다. 바다에서 태어난 세포의 내부 환경은 오늘날의 체액에 흔적을 남겼고, 뼈의 광물은 캄브리아기까지 거슬러 올라가는 체계를 계승했습니다. 원소의 관점에서 보면, 인류의 역사는 약 30만 년이 아니라 138억 년에 걸친 사슬의 최신 장면입니다."
    },
    "view": {
     "en": "The saying that we are made of stardust is not a metaphor but a fact at the level of elements. Every element composing the human body has an origin, and all of them can be traced. This chain following the transformations of matter begins with the start of the universe and continues, right now, in the body of you who are reading this.",
-    "ja": "「私たちは星の塵でできている」という言葉は、比喩ではなく元素レベルの事実である。人体を構成する元素の一つひとつに出どころがあり、その全てを辿ることができる。物質の変わりようを追うこの連鎖は、宇宙の始まりから始まって、読んでいるあなた自身の体で現在も続いている。"
+    "ja": "「私たちは星の塵でできている」という言葉は、比喩ではなく元素レベルの事実である。人体を構成する元素の一つひとつに出どころがあり、その全てを辿ることができる。物質の変わりようを追うこの連鎖は、宇宙の始まりから始まって、読んでいるあなた自身の体で現在も続いている。",
+    "ko": "우리가 별의 먼지로 만들어졌다는 말은 비유가 아니라 원소 수준에서의 사실입니다. 인체를 구성하는 모든 원소에는 기원이 있으며, 그 기원은 모두 추적할 수 있습니다. 물질의 변환을 따라가는 이 사슬은 우주의 시작에서 비롯되어, 지금 이 글을 읽고 있는 당신의 몸속에서 계속되고 있습니다."
    },
    "rel": [
     "m13",
