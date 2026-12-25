@@ -132,24 +132,26 @@ body{
 .meta{font-size:12.5px;color:var(--dim);margin:0;line-height:1.7}
 .one-line{font-size:14.5px;line-height:1.8;margin:10px 0 0}
 .one-line b{color:var(--red)}
-/* atlas-opening-unify 2026-12-22: the shelf becomes the common atlas
-   wall — uniform visual tiles (plate first) in an aligned grid, tap for
-   detail. Same grammar as the FILM poster wall; PAPERS' paper-plate
-   look (ruled conclusion box, slight tilt, offset shadow) is kept. */
-.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
-@media (min-width:760px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-.shelf .pcard{width:auto;margin:0;padding:12px 12px 11px;display:flex;flex-direction:column;min-width:0}
-.shelf .pcard>*{min-width:0}
-.shelf .pplate{margin:-12px -12px 10px}
-.shelf .pplate img{max-width:100%}
-.shelf .clead{padding:9px 10px 8px;margin:0 0 9px}
-.shelf .clead .q{font-size:10px;margin:0 0 4px}
-.shelf .clead .a{font-size:13.5px;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.shelf .clead .a.ruby-on{line-height:2.0}
-.shelf .pcard h3{font-size:16.5px;line-height:1.45;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.shelf .orig-title{font-size:12px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shelf .meta{font-size:11.5px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shelf .badges{margin-top:auto;padding-top:9px;margin-bottom:0;flex-wrap:wrap;min-height:26px}
+/* folded-index 2026-12-25 (owner decision, overriding the 2026-12-21
+   card-face layout for the LIST only): the shelf is a folded-row index —
+   each row is title + field + state, and opens the detail view, where the
+   conclusion, level texts and glossary all remain in full. */
+.shelf{display:block}
+.prow{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  font-family:inherit;color:var(--ink);background:transparent;
+  border:0;border-bottom:1.6px solid rgba(34,48,74,.28);
+  padding:13px 8px;margin:0;
+}
+.prow:hover{background:rgba(46,95,163,.06)}
+.prow:active{transform:scale(.995)}
+.prow .ptitle{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho',serif;font-size:16.5px;line-height:1.5;font-weight:700;flex:1 1 auto;min-width:0}
+.prow .pstate{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:0 1 auto}
+.prow .chev{color:var(--dim);font-size:16px;flex:0 0 auto}
+@media (max-width:559px){
+  .prow{flex-wrap:wrap;row-gap:6px}
+  .prow .ptitle{flex:1 1 100%}
+}
 
 .nohits{
   background:var(--paper);border:2px dashed rgba(34,48,74,.45);border-radius:12px;
@@ -796,13 +798,10 @@ window.__STUDIO_DICT__ = {
     $("nohits").hidden = list.length > 0;
     $("list").innerHTML = list.map(function (p) {
       var L = loc(p);
-      return '<button type="button" class="pcard" data-open="' + esc(p.slug) + '">' +
-        '<span class="pplate"><img src="img/plates/' + esc(p.slug) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' +
-        '<span class="clead"><span class="q">' + esc(T("conclusionQ")) + '</span><span class="a one-line' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</span></span>" +
-        "<h3>" + esc(L.title) + "</h3>" +
-        (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
-        '<p class="meta">' + esc(metaLine(p)) + "</p>" +
-        '<span class="badges">' + badgesHTML(p) + "</span>" +
+      return '<button type="button" class="prow" data-open="' + esc(p.slug) + '">' +
+        '<span class="ptitle">' + esc(L.title) + "</span>" +
+        '<span class="pstate">' + badgesHTML(p) + "</span>" +
+        '<span class="chev" aria-hidden="true">›</span>' +
         "</button>";
     }).join("");
     Array.prototype.forEach.call($("list").querySelectorAll("[data-open]"), function (b) {

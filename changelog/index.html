@@ -38,6 +38,8 @@ input:focus,select:focus{border-color:var(--gold)}
 .row .s{color:var(--dim);font-size:12.5px;font-family:"IBM Plex Mono",ui-monospace,monospace}
 details{border:1px solid var(--edge);border-radius:12px;background:var(--panel);margin:0 0 12px;padding:4px 16px}
 summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:16px;list-style:none}
+.dayh{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--gold);margin:14px 0 2px}
+.dayh .n{color:var(--dim);margin-left:8px;letter-spacing:.04em}
 summary::-webkit-details-marker{display:none}
 summary .n{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:15px}
@@ -57,7 +59,7 @@ td,th{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left;vertic
 <body>
 <div class="wrap">
 <header class="top"><a class="pill" href="../"><span class="dot" aria-hidden="true"></span>STUDIO</a><span class="wm">CHRISTOPHER STUDIO</span></header>
-<h1 data-t="changelog.title"></h1><p class="lede" data-t="changelog.lede"></p><p class="small"><a data-t="changelog.journalLink" href="../journal/"></a></p><p class="small" id="note"></p><div id="out"></div>
+<h1 data-t="changelog.title"></h1><p class="lede" data-t="changelog.lede"></p><p class="small"><a data-t="changelog.journalLink" href="../journal/"></a></p><p class="small" id="count"></p><p class="small" id="note"></p><div id="out"></div>
 <p class="found" data-t="common.foundNote"></p>
 </div>
 <script src="changelog-data.js"></script><script>
@@ -72,12 +74,32 @@ document.addEventListener("studio-lang-change",function(){applyStatic();if(windo
 
 
 var CL=window.__STUDIO_CHANGELOG__||{days:[],total:0,generated:""};
+var MONTHS={en:["January","February","March","April","May","June","July","August","September","October","November","December"],ko:["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"],es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],de:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],it:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]};
+function monthLabel(ym){
+  var y=ym.slice(0,4),m=parseInt(ym.slice(5,7),10),L=curLang();
+  if(L==="ja"||L==="zh"||L==="zht")return y+"年"+m+"月";
+  if(L==="ko")return y+"년 "+MONTHS.ko[m-1];
+  if(L==="es")return MONTHS.es[m-1]+" de "+y;
+  if(L==="pt")return MONTHS.pt[m-1]+" de "+y;
+  return (MONTHS[L]||MONTHS.en)[m-1]+" "+y;
+}
 function render(){
   document.getElementById("note").textContent=T(DICT.changelog.note).replace("{n}",CL.total.toLocaleString()).replace("{date}",CL.generated);
+  /* folded-index 2026-12-25: one folded row per month; expanding a month
+     shows every entry of that month, day by day, in order. */
+  var months=[],byKey={};
+  CL.days.forEach(function(day){
+    var k=day.d.slice(0,7);
+    if(!byKey[k]){byKey[k]={key:k,days:[],n:0};months.push(byKey[k]);}
+    byKey[k].days.push(day);byKey[k].n+=day.items.length;
+  });
   var h="";
-  CL.days.forEach(function(day,i){
-    h+='<details'+(i===0?" open":"")+'><summary>'+esc(day.d)+'<span class="n">'+day.items.length+" "+esc(T(DICT.changelog.updatesWord))+'</span></summary>';
-    day.items.forEach(function(it){h+='<div class="row" style="cursor:default"><span class="s">'+esc(it.t)+'</span> <span style="font-size:14.5px">'+esc(it.m)+'</span> <a class="small" href="'+esc(it.u)+'" rel="noopener">commit</a></div>';});
+  months.forEach(function(mo){
+    h+='<details class="month"><summary>'+esc(monthLabel(mo.key))+'<span class="n">'+mo.n+" "+esc(T(DICT.changelog.updatesWord))+'</span></summary>';
+    mo.days.forEach(function(day){
+      h+='<div class="dayh">'+esc(day.d)+'<span class="n">'+day.items.length+" "+esc(T(DICT.changelog.updatesWord))+'</span></div>';
+      day.items.forEach(function(it){h+='<div class="row" style="cursor:default"><span class="s">'+esc(it.t)+'</span> <span style="font-size:14.5px">'+esc(it.m)+'</span> <a class="small" href="'+esc(it.u)+'" rel="noopener">commit</a></div>';});
+    });
     h+='</details>';
   });
   document.getElementById("out").innerHTML=h;
