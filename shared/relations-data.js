@@ -7486,6 +7486,2500 @@ window.WORK_RELATIONS = {
     ],
     "sourceUrl": "https://en.wikipedia.org/wiki/Tokyo_Revengers"
    }
+  },
+  "sangokushi": {
+   "titles": {
+    "ja": "三国志",
+    "en": "Romance of the Three Kingdoms"
+   },
+   "year": 1971,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "liu-bei",
+      "nameJa": "劉備",
+      "nameEn": "Liu Bei",
+      "role": "主人公・蜀漢の昭烈帝"
+     },
+     {
+      "id": "guan-yu",
+      "nameJa": "関羽",
+      "nameEn": "Guan Yu",
+      "role": "義兄弟・武将"
+     },
+     {
+      "id": "zhang-fei",
+      "nameJa": "張飛",
+      "nameEn": "Zhang Fei",
+      "role": "義兄弟・武将"
+     },
+     {
+      "id": "zhuge-liang",
+      "nameJa": "諸葛亮",
+      "nameEn": "Zhuge Liang",
+      "role": "軍師"
+     },
+     {
+      "id": "zhao-yun",
+      "nameJa": "趙雲",
+      "nameEn": "Zhao Yun",
+      "role": "武将"
+     },
+     {
+      "id": "cao-cao",
+      "nameJa": "曹操",
+      "nameEn": "Cao Cao",
+      "role": "魏の創始者"
+     },
+     {
+      "id": "sun-quan",
+      "nameJa": "孫権",
+      "nameEn": "Sun Quan",
+      "role": "呉の大帝"
+     },
+     {
+      "id": "zhou-yu",
+      "nameJa": "周瑜",
+      "nameEn": "Zhou Yu",
+      "role": "呉の都督"
+     },
+     {
+      "id": "lu-bu",
+      "nameJa": "呂布",
+      "nameEn": "Lu Bu",
+      "role": "最強の武将"
+     },
+     {
+      "id": "diaochan",
+      "nameJa": "貂蝉",
+      "nameEn": "Diaochan",
+      "role": "絶世の美女"
+     }
+    ],
+    "edges": [
+     {
+      "a": "liu-bei",
+      "b": "guan-yu",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "liu-bei",
+      "b": "zhang-fei",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "guan-yu",
+      "b": "zhang-fei",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "liu-bei",
+      "b": "zhuge-liang",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "liu-bei",
+      "b": "zhao-yun",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "liu-bei",
+      "b": "cao-cao",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "liu-bei",
+      "b": "sun-quan",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "sun-quan",
+      "b": "zhou-yu",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "cao-cao",
+      "b": "sun-quan",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "liu-bei",
+      "b": "lu-bu",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "lu-bu",
+      "b": "diaochan",
+      "rel": "恋愛",
+      "relEn": "romance"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sangokushi_(manga)"
+   }
+  },
+  "gintama": {
+   "titles": {
+    "ja": "銀魂",
+    "en": "Gin Tama"
+   },
+   "year": 2003,
+   "ids": {
+    "kitsu": 116
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "gintoki",
+      "nameJa": "坂田銀時",
+      "nameEn": "Gintoki Sakata",
+      "role": "主人公・万事屋"
+     },
+     {
+      "id": "shinpachi",
+      "nameJa": "志村新八",
+      "nameEn": "Shinpachi Shimura",
+      "role": "万事屋"
+     },
+     {
+      "id": "kagura",
+      "nameJa": "神楽",
+      "nameEn": "Kagura",
+      "role": "万事屋"
+     },
+     {
+      "id": "sadaharu",
+      "nameJa": "定春",
+      "nameEn": "Sadaharu",
+      "role": "万事屋の犬神"
+     },
+     {
+      "id": "katsura",
+      "nameJa": "桂小太郎",
+      "nameEn": "Kotaro Katsura",
+      "role": "攘夷志士"
+     },
+     {
+      "id": "takasugi",
+      "nameJa": "高杉晋助",
+      "nameEn": "Shinsuke Takasugi",
+      "role": "鬼兵隊総督"
+     },
+     {
+      "id": "hijikata",
+      "nameJa": "土方十四郎",
+      "nameEn": "Toshiro Hijikata",
+      "role": "真選組副長"
+     },
+     {
+      "id": "okita",
+      "nameJa": "沖田総悟",
+      "nameEn": "Sougo Okita",
+      "role": "真選組一番隊隊長"
+     },
+     {
+      "id": "kondo",
+      "nameJa": "近藤勲",
+      "nameEn": "Isao Kondo",
+      "role": "真選組局長"
+     },
+     {
+      "id": "tae",
+      "nameJa": "志村妙",
+      "nameEn": "Tae Shimura",
+      "role": "新八の姉"
+     }
+    ],
+    "edges": [
+     {
+      "a": "gintoki",
+      "b": "shinpachi",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "gintoki",
+      "b": "kagura",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "shinpachi",
+      "b": "kagura",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "gintoki",
+      "b": "sadaharu",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "shinpachi",
+      "b": "tae",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "gintoki",
+      "b": "katsura",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "gintoki",
+      "b": "takasugi",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "gintoki",
+      "b": "hijikata",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "hijikata",
+      "b": "okita",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "hijikata",
+      "b": "kondo",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "kagura",
+      "b": "okita",
+      "rel": "ライバル",
+      "relEn": "rival"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Gintama_characters"
+   }
+  },
+  "fairy-tail": {
+   "titles": {
+    "ja": "FAIRY TAIL+",
+    "en": "Fairy Tail Plus"
+   },
+   "year": 2006,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "natsu",
+      "nameJa": "ナツ・ドラグニル",
+      "nameEn": "Natsu Dragneel",
+      "role": "主人公・滅竜魔導士"
+     },
+     {
+      "id": "lucy",
+      "nameJa": "ルーシィ・ハートフィリア",
+      "nameEn": "Lucy Heartfilia",
+      "role": "星霊魔導士"
+     },
+     {
+      "id": "happy",
+      "nameJa": "ハッピー",
+      "nameEn": "Happy",
+      "role": "エクシード"
+     },
+     {
+      "id": "erza",
+      "nameJa": "エルザ・スカーレット",
+      "nameEn": "Erza Scarlet",
+      "role": "S級魔導士"
+     },
+     {
+      "id": "gray",
+      "nameJa": "グレイ・フルバスター",
+      "nameEn": "Gray Fullbuster",
+      "role": "氷の造形魔導士"
+     },
+     {
+      "id": "wendy",
+      "nameJa": "ウェンディ・マーベル",
+      "nameEn": "Wendy Marvell",
+      "role": "天空の滅竜魔導士"
+     },
+     {
+      "id": "juvia",
+      "nameJa": "ジュビア・ロクサー",
+      "nameEn": "Juvia Lockser",
+      "role": "水の魔導士"
+     },
+     {
+      "id": "gajeel",
+      "nameJa": "ガジル・レッドフォックス",
+      "nameEn": "Gajeel Redfox",
+      "role": "鉄の滅竜魔導士"
+     },
+     {
+      "id": "laxus",
+      "nameJa": "ラクサス・ドレアー",
+      "nameEn": "Laxus Dreyar",
+      "role": "雷の滅竜魔導士"
+     },
+     {
+      "id": "makarov",
+      "nameJa": "マカロフ・ドレアー",
+      "nameEn": "Makarov Dreyar",
+      "role": "ギルドマスター"
+     },
+     {
+      "id": "zeref",
+      "nameJa": "ゼレフ・ドラグニル",
+      "nameEn": "Zeref Dragneel",
+      "role": "黒魔導士"
+     }
+    ],
+    "edges": [
+     {
+      "a": "natsu",
+      "b": "lucy",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "natsu",
+      "b": "happy",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "lucy",
+      "b": "happy",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "natsu",
+      "b": "erza",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "natsu",
+      "b": "gray",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "gray",
+      "b": "juvia",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "natsu",
+      "b": "wendy",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "natsu",
+      "b": "gajeel",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "natsu",
+      "b": "laxus",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "makarov",
+      "b": "laxus",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "natsu",
+      "b": "zeref",
+      "rel": "家族",
+      "relEn": "family"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+   }
+  },
+  "rurouni-kenshin": {
+   "titles": {
+    "ja": "るろうに剣心 -明治剣客浪漫譚-",
+    "en": "Rurouni Kenshin: Meiji Swordsman Romantic Story"
+   },
+   "year": 1994,
+   "ids": {
+    "kitsu": 60
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "kenshin",
+      "nameJa": "緋村剣心",
+      "nameEn": "Kenshin Himura",
+      "role": "主人公・流浪人"
+     },
+     {
+      "id": "kaoru",
+      "nameJa": "神谷薫",
+      "nameEn": "Kaoru Kamiya",
+      "role": "神谷活心流師範代"
+     },
+     {
+      "id": "sanosuke",
+      "nameJa": "相楽左之助",
+      "nameEn": "Sanosuke Sagara",
+      "role": "喧嘩屋"
+     },
+     {
+      "id": "yahiko",
+      "nameJa": "明神弥彦",
+      "nameEn": "Yahiko Myojin",
+      "role": "薫の弟子"
+     },
+     {
+      "id": "megumi",
+      "nameJa": "高荷恵",
+      "nameEn": "Megumi Takani",
+      "role": "女医"
+     },
+     {
+      "id": "aoshi",
+      "nameJa": "四乃森蒼紫",
+      "nameEn": "Aoshi Shinomori",
+      "role": "御庭番衆御頭"
+     },
+     {
+      "id": "shishio",
+      "nameJa": "志々雄真実",
+      "nameEn": "Makoto Shishio",
+      "role": "影の人斬り"
+     },
+     {
+      "id": "saito",
+      "nameJa": "斎藤一",
+      "nameEn": "Hajime Saito",
+      "role": "元新選組三番隊組長"
+     },
+     {
+      "id": "misao",
+      "nameJa": "巻町操",
+      "nameEn": "Misao Makimachi",
+      "role": "御庭番衆"
+     },
+     {
+      "id": "tomoe",
+      "nameJa": "雪代巴",
+      "nameEn": "Tomoe Yukishiro",
+      "role": "剣心の亡き妻"
+     }
+    ],
+    "edges": [
+     {
+      "a": "kenshin",
+      "b": "kaoru",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "kenshin",
+      "b": "sanosuke",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "kenshin",
+      "b": "yahiko",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "kaoru",
+      "b": "yahiko",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "kenshin",
+      "b": "megumi",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "kenshin",
+      "b": "aoshi",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "kenshin",
+      "b": "shishio",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "kenshin",
+      "b": "saito",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "aoshi",
+      "b": "misao",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "kenshin",
+      "b": "tomoe",
+      "rel": "恋愛",
+      "relEn": "romance"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+   }
+  },
+  "major": {
+   "titles": {
+    "ja": "MAJOR",
+    "en": "Major"
+   },
+   "year": 1994,
+   "ids": {
+    "kitsu": 20820
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "goro",
+      "nameJa": "茂野吾郎",
+      "nameEn": "Goro Shigeno",
+      "role": "主人公・投手"
+     },
+     {
+      "id": "shigeharu",
+      "nameJa": "本田茂治",
+      "nameEn": "Shigeharu Honda",
+      "role": "父・プロ野球選手"
+     },
+     {
+      "id": "chiaki",
+      "nameJa": "本田千秋",
+      "nameEn": "Chiaki Honda",
+      "role": "母"
+     },
+     {
+      "id": "momoko",
+      "nameJa": "茂野桃子",
+      "nameEn": "Momoko Shigeno",
+      "role": "養母"
+     },
+     {
+      "id": "hideki",
+      "nameJa": "茂野英毅",
+      "nameEn": "Hideki Shigeno",
+      "role": "養父"
+     },
+     {
+      "id": "toshiya",
+      "nameJa": "佐藤寿也",
+      "nameEn": "Toshiya Sato",
+      "role": "幼なじみ・捕手"
+     },
+     {
+      "id": "kaoru",
+      "nameJa": "清水薫",
+      "nameEn": "Kaoru Shimizu",
+      "role": "幼なじみ"
+     },
+     {
+      "id": "gibson",
+      "nameJa": "ジョー・ギブソン",
+      "nameEn": "Joe Gibson",
+      "role": "メジャーリーガー"
+     },
+     {
+      "id": "sawamura",
+      "nameJa": "沢村涼太",
+      "nameEn": "Ryota Sawamura",
+      "role": "チームメイト"
+     },
+     {
+      "id": "komori",
+      "nameJa": "小森大介",
+      "nameEn": "Daisuke Komori",
+      "role": "捕手"
+     }
+    ],
+    "edges": [
+     {
+      "a": "goro",
+      "b": "shigeharu",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "goro",
+      "b": "chiaki",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "goro",
+      "b": "momoko",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "goro",
+      "b": "hideki",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "goro",
+      "b": "toshiya",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "goro",
+      "b": "kaoru",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "shigeharu",
+      "b": "gibson",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "goro",
+      "b": "gibson",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "goro",
+      "b": "sawamura",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "goro",
+      "b": "komori",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Major_(manga)"
+   }
+  },
+  "blue-lock": {
+   "titles": {
+    "ja": "ブルーロック",
+    "en": "Blue Lock"
+   },
+   "year": 2018,
+   "ids": {
+    "kitsu": 53928
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "isagi",
+      "nameJa": "潔世一",
+      "nameEn": "Yoichi Isagi",
+      "role": "主人公"
+     },
+     {
+      "id": "bachira",
+      "nameJa": "蜂楽廻",
+      "nameEn": "Meguru Bachira",
+      "role": "ドリブラー"
+     },
+     {
+      "id": "kunigami",
+      "nameJa": "國神錬介",
+      "nameEn": "Rensuke Kunigami",
+      "role": "ストライカー"
+     },
+     {
+      "id": "chigiri",
+      "nameJa": "千切豹馬",
+      "nameEn": "Hyoma Chigiri",
+      "role": "快足のストライカー"
+     },
+     {
+      "id": "baro",
+      "nameJa": "馬狼照英",
+      "nameEn": "Shoei Baro",
+      "role": "王様"
+     },
+     {
+      "id": "nagi",
+      "nameJa": "凪誠士郎",
+      "nameEn": "Seishiro Nagi",
+      "role": "天才"
+     },
+     {
+      "id": "reo",
+      "nameJa": "御影玲王",
+      "nameEn": "Reo Mikage",
+      "role": "御曹司"
+     },
+     {
+      "id": "rin",
+      "nameJa": "糸師凛",
+      "nameEn": "Rin Itoshi",
+      "role": "ブルーロック最上位"
+     },
+     {
+      "id": "sae",
+      "nameJa": "糸師冴",
+      "nameEn": "Sae Itoshi",
+      "role": "凛の兄・天才MF"
+     },
+     {
+      "id": "ego",
+      "nameJa": "絵心甚八",
+      "nameEn": "Jinpachi Ego",
+      "role": "ブルーロック主宰"
+     }
+    ],
+    "edges": [
+     {
+      "a": "isagi",
+      "b": "bachira",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "isagi",
+      "b": "kunigami",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "isagi",
+      "b": "chigiri",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "isagi",
+      "b": "baro",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "isagi",
+      "b": "nagi",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "nagi",
+      "b": "reo",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "isagi",
+      "b": "rin",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "rin",
+      "b": "sae",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "isagi",
+      "b": "ego",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "isagi",
+      "b": "sae",
+      "rel": "ライバル",
+      "relEn": "rival"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Blue_Lock_characters"
+   }
+  },
+  "tensei-shitara-slime-datta-ken": {
+   "titles": {
+    "ja": "転生したらスライムだった件",
+    "en": "That Time I Got Reincarnated as a Slime"
+   },
+   "year": 2015,
+   "ids": {
+    "kitsu": 35483
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "rimuru",
+      "nameJa": "リムル・テンペスト",
+      "nameEn": "Rimuru Tempest",
+      "role": "主人公・魔王"
+     },
+     {
+      "id": "veldora",
+      "nameJa": "ヴェルドラ・テンペスト",
+      "nameEn": "Veldora Tempest",
+      "role": "暴風竜"
+     },
+     {
+      "id": "shizue",
+      "nameJa": "井沢静江",
+      "nameEn": "Shizue Izawa",
+      "role": "勇者・リムルの運命の人"
+     },
+     {
+      "id": "benimaru",
+      "nameJa": "ベニマル",
+      "nameEn": "Benimaru",
+      "role": "侍大将"
+     },
+     {
+      "id": "shuna",
+      "nameJa": "シュナ",
+      "nameEn": "Shuna",
+      "role": "ベニマルの妹・巫女"
+     },
+     {
+      "id": "shion",
+      "nameJa": "シオン",
+      "nameEn": "Shion",
+      "role": "秘書"
+     },
+     {
+      "id": "souei",
+      "nameJa": "ソウエイ",
+      "nameEn": "Souei",
+      "role": "諜報員"
+     },
+     {
+      "id": "hakuro",
+      "nameJa": "ハクロウ",
+      "nameEn": "Hakuro",
+      "role": "剣術指南"
+     },
+     {
+      "id": "diablo",
+      "nameJa": "ディアブロ",
+      "nameEn": "Diablo",
+      "role": "原初の黒"
+     },
+     {
+      "id": "milim",
+      "nameJa": "ミリム・ナーヴァ",
+      "nameEn": "Milim Nava",
+      "role": "魔王"
+     }
+    ],
+    "edges": [
+     {
+      "a": "rimuru",
+      "b": "veldora",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "shizue",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "benimaru",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "benimaru",
+      "b": "shuna",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "rimuru",
+      "b": "shuna",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "shion",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "souei",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "hakuro",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "diablo",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "rimuru",
+      "b": "milim",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_That_Time_I_Got_Reincarnated_as_a_Slime_characters"
+   }
+  },
+  "hana-yori-dango": {
+   "titles": {
+    "ja": "花より男子",
+    "en": "Boys Over Flowers"
+   },
+   "year": 1992,
+   "ids": {
+    "kitsu": 1908
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "tsukushi",
+      "nameJa": "牧野つくし",
+      "nameEn": "Tsukushi Makino",
+      "role": "主人公"
+     },
+     {
+      "id": "tsukasa",
+      "nameJa": "道明寺司",
+      "nameEn": "Tsukasa Domyoji",
+      "role": "F4リーダー"
+     },
+     {
+      "id": "rui",
+      "nameJa": "花沢類",
+      "nameEn": "Rui Hanazawa",
+      "role": "F4"
+     },
+     {
+      "id": "sojiro",
+      "nameJa": "西門総二郎",
+      "nameEn": "Sojiro Nishikado",
+      "role": "F4"
+     },
+     {
+      "id": "akira",
+      "nameJa": "美作あきら",
+      "nameEn": "Akira Mimasaka",
+      "role": "F4"
+     },
+     {
+      "id": "shizuka",
+      "nameJa": "藤堂静",
+      "nameEn": "Shizuka Todo",
+      "role": "類の初恋の人"
+     },
+     {
+      "id": "tsubaki",
+      "nameJa": "道明寺椿",
+      "nameEn": "Tsubaki Domyoji",
+      "role": "司の姉"
+     },
+     {
+      "id": "kaede",
+      "nameJa": "道明寺楓",
+      "nameEn": "Kaede Domyoji",
+      "role": "司の母"
+     },
+     {
+      "id": "yuki",
+      "nameJa": "松岡優紀",
+      "nameEn": "Yuki Matsuoka",
+      "role": "つくしの親友"
+     }
+    ],
+    "edges": [
+     {
+      "a": "tsukushi",
+      "b": "tsukasa",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "tsukushi",
+      "b": "rui",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "rui",
+      "b": "shizuka",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "tsukasa",
+      "b": "rui",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "tsukasa",
+      "b": "sojiro",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "tsukasa",
+      "b": "akira",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "tsukasa",
+      "b": "tsubaki",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "tsukasa",
+      "b": "kaede",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "tsukushi",
+      "b": "yuki",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "tsukushi",
+      "b": "kaede",
+      "rel": "敵対",
+      "relEn": "enemy"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Boys_Over_Flowers"
+   }
+  },
+  "tennis-no-oujisama": {
+   "titles": {
+    "ja": "テニスの王子様",
+    "en": "Tennis no Ouji-sama"
+   },
+   "year": 1999,
+   "ids": {
+    "kitsu": 128
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "ryoma",
+      "nameJa": "越前リョーマ",
+      "nameEn": "Ryoma Echizen",
+      "role": "主人公"
+     },
+     {
+      "id": "tezuka",
+      "nameJa": "手塚国光",
+      "nameEn": "Kunimitsu Tezuka",
+      "role": "青学部長"
+     },
+     {
+      "id": "fuji",
+      "nameJa": "不二周助",
+      "nameEn": "Shusuke Fuji",
+      "role": "天才"
+     },
+     {
+      "id": "kikumaru",
+      "nameJa": "菊丸英二",
+      "nameEn": "Eiji Kikumaru",
+      "role": "ゴールデンペア"
+     },
+     {
+      "id": "oishi",
+      "nameJa": "大石秀一郎",
+      "nameEn": "Shuichiro Oishi",
+      "role": "青学副部長"
+     },
+     {
+      "id": "kawamura",
+      "nameJa": "河村隆",
+      "nameEn": "Takashi Kawamura",
+      "role": "パワープレイヤー"
+     },
+     {
+      "id": "inui",
+      "nameJa": "乾貞治",
+      "nameEn": "Sadaharu Inui",
+      "role": "データテニス"
+     },
+     {
+      "id": "kaidoh",
+      "nameJa": "海堂薫",
+      "nameEn": "Kaoru Kaido",
+      "role": "スネーク"
+     },
+     {
+      "id": "momoshiro",
+      "nameJa": "桃城武",
+      "nameEn": "Takeshi Momoshiro",
+      "role": "パワープレイヤー"
+     },
+     {
+      "id": "atobe",
+      "nameJa": "跡部景吾",
+      "nameEn": "Keigo Atobe",
+      "role": "氷帝部長"
+     },
+     {
+      "id": "nanjiro",
+      "nameJa": "越前南次郎",
+      "nameEn": "Nanjiro Echizen",
+      "role": "リョーマの父"
+     }
+    ],
+    "edges": [
+     {
+      "a": "ryoma",
+      "b": "tezuka",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "ryoma",
+      "b": "fuji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ryoma",
+      "b": "momoshiro",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ryoma",
+      "b": "kaidoh",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "oishi",
+      "b": "kikumaru",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ryoma",
+      "b": "atobe",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "ryoma",
+      "b": "nanjiro",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "tezuka",
+      "b": "fuji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "tezuka",
+      "b": "atobe",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "momoshiro",
+      "b": "kaidoh",
+      "rel": "ライバル",
+      "relEn": "rival"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Prince_of_Tennis_characters"
+   }
+  },
+  "rokudenashi-blues": {
+   "titles": {
+    "ja": "ろくでなしBLUES",
+    "en": "Good-For-Nothing Blues"
+   },
+   "year": 1988,
+   "ids": {
+    "kitsu": 9613
+   },
+   "chart": {
+    "nodes": [
+     {
+      "id": "taison",
+      "nameJa": "前田太尊",
+      "nameEn": "Taison Maeda",
+      "role": "主人公・四天王"
+     },
+     {
+      "id": "yoneji",
+      "nameJa": "沢村米示",
+      "nameEn": "Yoneji Sawamura",
+      "role": "親友"
+     },
+     {
+      "id": "katsuji",
+      "nameJa": "山下勝嗣",
+      "nameEn": "Katsuji Yamashita",
+      "role": "親友"
+     },
+     {
+      "id": "chiaki",
+      "nameJa": "七瀬千秋",
+      "nameEn": "Chiaki Nanase",
+      "role": "ヒロイン"
+     },
+     {
+      "id": "hatanaka",
+      "nameJa": "畑中優太郎",
+      "nameEn": "Yutaro Hatanaka",
+      "role": "ボクサー"
+     },
+     {
+      "id": "onizuka",
+      "nameJa": "鬼塚",
+      "nameEn": "Onizuka",
+      "role": "四天王・渋谷"
+     },
+     {
+      "id": "yakushiji",
+      "nameJa": "薬師寺",
+      "nameEn": "Yakushiji",
+      "role": "四天王・浅草"
+     },
+     {
+      "id": "kasai",
+      "nameJa": "葛西",
+      "nameEn": "Kasai",
+      "role": "四天王・池袋"
+     }
+    ],
+    "edges": [
+     {
+      "a": "taison",
+      "b": "yoneji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "taison",
+      "b": "katsuji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "yoneji",
+      "b": "katsuji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "taison",
+      "b": "chiaki",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "chiaki",
+      "b": "yakushiji",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "taison",
+      "b": "onizuka",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "taison",
+      "b": "kasai",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "taison",
+      "b": "yakushiji",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "taison",
+      "b": "hatanaka",
+      "rel": "ライバル",
+      "relEn": "rival"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Rokudenashi_Blues"
+   }
+  },
+  "gatchaman": {
+   "titles": {
+    "ja": "科学忍者隊ガッチャマン",
+    "en": "Science Ninja Team Gatchaman"
+   },
+   "year": 1972,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "ken",
+      "nameJa": "鷲尾健",
+      "nameEn": "Ken Washio",
+      "role": "リーダー・大鷲の健"
+     },
+     {
+      "id": "joe",
+      "nameJa": "コンドルのジョー",
+      "nameEn": "Joe Asakura",
+      "role": "サブリーダー"
+     },
+     {
+      "id": "jun",
+      "nameJa": "白鳥のジュン",
+      "nameEn": "Jun",
+      "role": "紅一点"
+     },
+     {
+      "id": "jinpei",
+      "nameJa": "燕の甚平",
+      "nameEn": "Jinpei",
+      "role": "最年少"
+     },
+     {
+      "id": "ryu",
+      "nameJa": "みみずくの竜",
+      "nameEn": "Ryu Nakanishi",
+      "role": "ゴッドフェニックス操縦士"
+     },
+     {
+      "id": "nambu",
+      "nameJa": "南部考三郎",
+      "nameEn": "Kozaburo Nambu",
+      "role": "博士・司令"
+     },
+     {
+      "id": "katse",
+      "nameJa": "ベルク・カッツェ",
+      "nameEn": "Berg Katse",
+      "role": "ギャラクター幹部"
+     },
+     {
+      "id": "sosai-x",
+      "nameJa": "総裁X",
+      "nameEn": "Sosai X",
+      "role": "ギャラクターの首領"
+     }
+    ],
+    "edges": [
+     {
+      "a": "ken",
+      "b": "joe",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ken",
+      "b": "jun",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ken",
+      "b": "jinpei",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ken",
+      "b": "ryu",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ken",
+      "b": "nambu",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "ken",
+      "b": "katse",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "katse",
+      "b": "sosai-x",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "joe",
+      "b": "jun",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Science_Ninja_Team_Gatchaman"
+   }
+  },
+  "future-boy-conan": {
+   "titles": {
+    "ja": "未来少年コナン",
+    "en": "Future Boy Conan"
+   },
+   "year": 1978,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "conan",
+      "nameJa": "コナン",
+      "nameEn": "Conan",
+      "role": "主人公"
+     },
+     {
+      "id": "lana",
+      "nameJa": "ラナ",
+      "nameEn": "Lana",
+      "role": "ヒロイン"
+     },
+     {
+      "id": "jimsy",
+      "nameJa": "ジムシー",
+      "nameEn": "Jimsy",
+      "role": "相棒"
+     },
+     {
+      "id": "lao",
+      "nameJa": "ラオ博士",
+      "nameEn": "Briac Lao",
+      "role": "ラナの祖父・科学者"
+     },
+     {
+      "id": "monsley",
+      "nameJa": "モンスリー",
+      "nameEn": "Monsley",
+      "role": "インダストリア行政局長代理"
+     },
+     {
+      "id": "lepka",
+      "nameJa": "レプカ",
+      "nameEn": "Lepka",
+      "role": "インダストリア行政局長"
+     },
+     {
+      "id": "dyce",
+      "nameJa": "ダイス",
+      "nameEn": "Dyce",
+      "role": "バラクーダ号船長"
+     }
+    ],
+    "edges": [
+     {
+      "a": "conan",
+      "b": "lana",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "conan",
+      "b": "jimsy",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "lana",
+      "b": "lao",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "conan",
+      "b": "lao",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "conan",
+      "b": "monsley",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "conan",
+      "b": "lepka",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "conan",
+      "b": "dyce",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "monsley",
+      "b": "lepka",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Future_Boy_Conan"
+   }
+  },
+  "macross": {
+   "titles": {
+    "ja": "超時空要塞マクロス",
+    "en": "Super Dimension Fortress Macross"
+   },
+   "year": 1982,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "hikaru",
+      "nameJa": "一条輝",
+      "nameEn": "Hikaru Ichijyo",
+      "role": "主人公・バルキリー隊長"
+     },
+     {
+      "id": "minmay",
+      "nameJa": "リン・ミンメイ",
+      "nameEn": "Lynn Minmay",
+      "role": "歌手"
+     },
+     {
+      "id": "misa",
+      "nameJa": "早瀬未沙",
+      "nameEn": "Misa Hayase",
+      "role": "マクロス航宙艦長代理"
+     },
+     {
+      "id": "roy",
+      "nameJa": "ロイ・フォッカー",
+      "nameEn": "Roy Focker",
+      "role": "スカル小隊隊長"
+     },
+     {
+      "id": "claudia",
+      "nameJa": "クローディア・ラサール",
+      "nameEn": "Claudia LaSalle",
+      "role": "オペレーター"
+     },
+     {
+      "id": "global",
+      "nameJa": "ブルーノ・グローバル",
+      "nameEn": "Bruno Global",
+      "role": "マクロス艦長"
+     },
+     {
+      "id": "max",
+      "nameJa": "マクシミリアン・ジーナス",
+      "nameEn": "Maximilian Jenius",
+      "role": "天才パイロット"
+     },
+     {
+      "id": "milia",
+      "nameJa": "ミリア・ファリーナ",
+      "nameEn": "Milia Fallyna",
+      "role": "ゼントラーディのエース"
+     },
+     {
+      "id": "quamzin",
+      "nameJa": "カムジン・クラヴシェラ",
+      "nameEn": "Quamzin Kravshera",
+      "role": "ゼントラーディ指揮官"
+     }
+    ],
+    "edges": [
+     {
+      "a": "hikaru",
+      "b": "minmay",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "hikaru",
+      "b": "misa",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "hikaru",
+      "b": "roy",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "roy",
+      "b": "claudia",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "hikaru",
+      "b": "global",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "max",
+      "b": "milia",
+      "rel": "恋愛",
+      "relEn": "romance"
+     },
+     {
+      "a": "hikaru",
+      "b": "max",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "milia",
+      "b": "quamzin",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "hikaru",
+      "b": "quamzin",
+      "rel": "敵対",
+      "relEn": "enemy"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Macross_characters"
+   }
+  },
+  "patlabor": {
+   "titles": {
+    "ja": "機動警察パトレイバー",
+    "en": "Patlabor: The TV Series"
+   },
+   "year": 1989,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "noa",
+      "nameJa": "泉野明",
+      "nameEn": "Noa Izumi",
+      "role": "主人公・特車二課パイロット"
+     },
+     {
+      "id": "asuma",
+      "nameJa": "篠原遊馬",
+      "nameEn": "Asuma Shinohara",
+      "role": "指揮担当"
+     },
+     {
+      "id": "ohta",
+      "nameJa": "太田功",
+      "nameEn": "Isao Ohta",
+      "role": "パイロット"
+     },
+     {
+      "id": "shinshi",
+      "nameJa": "進士幹泰",
+      "nameEn": "Mikiyasu Shinshi",
+      "role": "指揮担当"
+     },
+     {
+      "id": "yamazaki",
+      "nameJa": "山崎弘道",
+      "nameEn": "Hiromi Yamazaki",
+      "role": "キャリア運転手"
+     },
+     {
+      "id": "kanuka",
+      "nameJa": "香貫花・クランシー",
+      "nameEn": "Kanuka Clancy",
+      "role": "ニューヨーク市警からの出向"
+     },
+     {
+      "id": "goto",
+      "nameJa": "後藤喜一",
+      "nameEn": "Kiichi Goto",
+      "role": "第二小隊長"
+     },
+     {
+      "id": "nagumo",
+      "nameJa": "南雲しのぶ",
+      "nameEn": "Shinobu Nagumo",
+      "role": "第一小隊長"
+     },
+     {
+      "id": "sakaki",
+      "nameJa": "榊清太郎",
+      "nameEn": "Seitaro Sakaki",
+      "role": "整備班長"
+     }
+    ],
+    "edges": [
+     {
+      "a": "noa",
+      "b": "asuma",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "noa",
+      "b": "ohta",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "asuma",
+      "b": "ohta",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "noa",
+      "b": "shinshi",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "noa",
+      "b": "yamazaki",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "noa",
+      "b": "kanuka",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "goto",
+      "b": "nagumo",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "noa",
+      "b": "goto",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "noa",
+      "b": "sakaki",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Patlabor_characters"
+   }
+  },
+  "pokemon-anime": {
+   "titles": {
+    "ja": "ポケットモンスター",
+    "en": "Pokémon"
+   },
+   "year": 1997,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "ash",
+      "nameJa": "サトシ",
+      "nameEn": "Ash Ketchum",
+      "role": "主人公"
+     },
+     {
+      "id": "pikachu",
+      "nameJa": "ピカチュウ",
+      "nameEn": "Pikachu",
+      "role": "相棒ポケモン"
+     },
+     {
+      "id": "misty",
+      "nameJa": "カスミ",
+      "nameEn": "Misty",
+      "role": "旅の仲間"
+     },
+     {
+      "id": "brock",
+      "nameJa": "タケシ",
+      "nameEn": "Brock",
+      "role": "旅の仲間"
+     },
+     {
+      "id": "jessie",
+      "nameJa": "ムサシ",
+      "nameEn": "Jessie",
+      "role": "ロケット団"
+     },
+     {
+      "id": "james",
+      "nameJa": "コジロウ",
+      "nameEn": "James",
+      "role": "ロケット団"
+     },
+     {
+      "id": "meowth",
+      "nameJa": "ニャース",
+      "nameEn": "Meowth",
+      "role": "ロケット団のポケモン"
+     },
+     {
+      "id": "oak",
+      "nameJa": "オーキド博士",
+      "nameEn": "Professor Oak",
+      "role": "ポケモン研究者"
+     },
+     {
+      "id": "tracey",
+      "nameJa": "ケンジ",
+      "nameEn": "Tracey Sketchit",
+      "role": "ポケモンウォッチャー"
+     }
+    ],
+    "edges": [
+     {
+      "a": "ash",
+      "b": "pikachu",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ash",
+      "b": "misty",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ash",
+      "b": "brock",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "misty",
+      "b": "brock",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "jessie",
+      "b": "james",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "jessie",
+      "b": "meowth",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "james",
+      "b": "meowth",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ash",
+      "b": "jessie",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "ash",
+      "b": "oak",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "ash",
+      "b": "tracey",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)"
+   }
+  },
+  "serial-experiments-lain": {
+   "titles": {
+    "ja": "serial experiments lain",
+    "en": "Serial Experiments Lain"
+   },
+   "year": 1998,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "lain",
+      "nameJa": "岩倉玲音",
+      "nameEn": "Lain Iwakura",
+      "role": "主人公"
+     },
+     {
+      "id": "alice",
+      "nameJa": "瑞城ありす",
+      "nameEn": "Alice Mizuki",
+      "role": "親友"
+     },
+     {
+      "id": "mika",
+      "nameJa": "岩倉美香",
+      "nameEn": "Mika Iwakura",
+      "role": "姉"
+     },
+     {
+      "id": "yasuo",
+      "nameJa": "岩倉康男",
+      "nameEn": "Yasuo Iwakura",
+      "role": "父"
+     },
+     {
+      "id": "miho",
+      "nameJa": "岩倉美穂",
+      "nameEn": "Miho Iwakura",
+      "role": "母"
+     },
+     {
+      "id": "eiri",
+      "nameJa": "英利政美",
+      "nameEn": "Masami Eiri",
+      "role": "プロトコル7の設計者"
+     },
+     {
+      "id": "taro",
+      "nameJa": "タロウ",
+      "nameEn": "Taro",
+      "role": "ネット仲間"
+     }
+    ],
+    "edges": [
+     {
+      "a": "lain",
+      "b": "alice",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "lain",
+      "b": "mika",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "lain",
+      "b": "yasuo",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "lain",
+      "b": "miho",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "yasuo",
+      "b": "miho",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "lain",
+      "b": "eiri",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "lain",
+      "b": "taro",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Serial_Experiments_Lain"
+   }
+  },
+  "psycho-pass": {
+   "titles": {
+    "ja": "PSYCHO-PASS サイコパス",
+    "en": "Psycho-Pass"
+   },
+   "year": 2012,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "akane",
+      "nameJa": "常守朱",
+      "nameEn": "Akane Tsunemori",
+      "role": "主人公・監視官"
+     },
+     {
+      "id": "kogami",
+      "nameJa": "狡噛慎也",
+      "nameEn": "Shinya Kogami",
+      "role": "執行官"
+     },
+     {
+      "id": "ginoza",
+      "nameJa": "宜野座伸元",
+      "nameEn": "Nobuchika Ginoza",
+      "role": "監視官"
+     },
+     {
+      "id": "masaoka",
+      "nameJa": "征陸智己",
+      "nameEn": "Tomomi Masaoka",
+      "role": "執行官・最古参"
+     },
+     {
+      "id": "makishima",
+      "nameJa": "槙島聖護",
+      "nameEn": "Shogo Makishima",
+      "role": "犯罪者"
+     },
+     {
+      "id": "kagari",
+      "nameJa": "縢秀星",
+      "nameEn": "Shusei Kagari",
+      "role": "執行官"
+     },
+     {
+      "id": "yayoi",
+      "nameJa": "六合塚弥生",
+      "nameEn": "Yayoi Kunizuka",
+      "role": "執行官"
+     },
+     {
+      "id": "shion",
+      "nameJa": "唐之杜志恩",
+      "nameEn": "Shion Karanomori",
+      "role": "分析官"
+     }
+    ],
+    "edges": [
+     {
+      "a": "akane",
+      "b": "kogami",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "akane",
+      "b": "ginoza",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "kogami",
+      "b": "ginoza",
+      "rel": "ライバル",
+      "relEn": "rival"
+     },
+     {
+      "a": "kogami",
+      "b": "masaoka",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "akane",
+      "b": "makishima",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "kogami",
+      "b": "makishima",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "akane",
+      "b": "kagari",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "akane",
+      "b": "yayoi",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "akane",
+      "b": "shion",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Psycho-Pass_characters"
+   }
+  },
+  "shirobako": {
+   "titles": {
+    "ja": "SHIROBAKO",
+    "en": "SHIROBAKO"
+   },
+   "year": 2014,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "aoi",
+      "nameJa": "宮森あおい",
+      "nameEn": "Aoi Miyamori",
+      "role": "主人公・制作進行"
+     },
+     {
+      "id": "ema",
+      "nameJa": "安原絵麻",
+      "nameEn": "Ema Yasuhara",
+      "role": "原画マン"
+     },
+     {
+      "id": "misa",
+      "nameJa": "藤堂美沙",
+      "nameEn": "Misa Todo",
+      "role": "3Dクリエイター"
+     },
+     {
+      "id": "shizuka",
+      "nameJa": "坂木しずか",
+      "nameEn": "Shizuka Sakaki",
+      "role": "声優志望"
+     },
+     {
+      "id": "midori",
+      "nameJa": "今井みどり",
+      "nameEn": "Midori Imai",
+      "role": "設定考証志望"
+     },
+     {
+      "id": "kinoshita",
+      "nameJa": "木下誠一",
+      "nameEn": "Seiichi Kinoshita",
+      "role": "監督"
+     },
+     {
+      "id": "sugie",
+      "nameJa": "杉江茂",
+      "nameEn": "Shigeru Sugie",
+      "role": "ベテラン原画マン"
+     },
+     {
+      "id": "yano",
+      "nameJa": "矢野エリカ",
+      "nameEn": "Erika Yano",
+      "role": "制作進行の先輩"
+     },
+     {
+      "id": "takanashi",
+      "nameJa": "高梨太郎",
+      "nameEn": "Tarou Takanashi",
+      "role": "制作進行"
+     }
+    ],
+    "edges": [
+     {
+      "a": "aoi",
+      "b": "ema",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "misa",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "shizuka",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "midori",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "ema",
+      "b": "misa",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "kinoshita",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "sugie",
+      "rel": "師弟",
+      "relEn": "mentor"
+     },
+     {
+      "a": "aoi",
+      "b": "yano",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "aoi",
+      "b": "takanashi",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Shirobako"
+   }
+  },
+  "castle-in-the-sky": {
+   "titles": {
+    "ja": "天空の城ラピュタ",
+    "en": "Castle in the Sky"
+   },
+   "year": 1986,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "pazu",
+      "nameJa": "パズー",
+      "nameEn": "Pazu",
+      "role": "主人公・見習い機械工"
+     },
+     {
+      "id": "sheeta",
+      "nameJa": "シータ",
+      "nameEn": "Sheeta",
+      "role": "ヒロイン・ラピュタ王家末裔"
+     },
+     {
+      "id": "dola",
+      "nameJa": "ドーラ",
+      "nameEn": "Dola",
+      "role": "空中海賊の女頭目"
+     },
+     {
+      "id": "muska",
+      "nameJa": "ムスカ",
+      "nameEn": "Muska",
+      "role": "政府の特務機関員"
+     },
+     {
+      "id": "pom",
+      "nameJa": "ポムじい",
+      "nameEn": "Uncle Pom",
+      "role": "炭鉱の老人"
+     }
+    ],
+    "edges": [
+     {
+      "a": "pazu",
+      "b": "sheeta",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "pazu",
+      "b": "dola",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "sheeta",
+      "b": "muska",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "pazu",
+      "b": "muska",
+      "rel": "敵対",
+      "relEn": "enemy"
+     },
+     {
+      "a": "pazu",
+      "b": "pom",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "sheeta",
+      "b": "pom",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Castle_in_the_Sky"
+   }
+  },
+  "my-neighbor-totoro": {
+   "titles": {
+    "ja": "となりのトトロ",
+    "en": "My Neighbor Totoro"
+   },
+   "year": 1988,
+   "ids": {},
+   "chart": {
+    "nodes": [
+     {
+      "id": "satsuki",
+      "nameJa": "草壁サツキ",
+      "nameEn": "Satsuki Kusakabe",
+      "role": "長女"
+     },
+     {
+      "id": "mei",
+      "nameJa": "草壁メイ",
+      "nameEn": "Mei Kusakabe",
+      "role": "次女"
+     },
+     {
+      "id": "tatsuo",
+      "nameJa": "草壁タツオ",
+      "nameEn": "Tatsuo Kusakabe",
+      "role": "父"
+     },
+     {
+      "id": "yasuko",
+      "nameJa": "草壁靖子",
+      "nameEn": "Yasuko Kusakabe",
+      "role": "母"
+     },
+     {
+      "id": "totoro",
+      "nameJa": "トトロ",
+      "nameEn": "Totoro",
+      "role": "森の主"
+     },
+     {
+      "id": "kanta",
+      "nameJa": "カンタ",
+      "nameEn": "Kanta",
+      "role": "近所の少年"
+     },
+     {
+      "id": "granny",
+      "nameJa": "おばあちゃん",
+      "nameEn": "Granny",
+      "role": "近所のおばあちゃん"
+     }
+    ],
+    "edges": [
+     {
+      "a": "satsuki",
+      "b": "mei",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "satsuki",
+      "b": "tatsuo",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "mei",
+      "b": "tatsuo",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "satsuki",
+      "b": "yasuko",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "mei",
+      "b": "yasuko",
+      "rel": "家族",
+      "relEn": "family"
+     },
+     {
+      "a": "satsuki",
+      "b": "totoro",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "mei",
+      "b": "totoro",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "satsuki",
+      "b": "kanta",
+      "rel": "仲間",
+      "relEn": "ally"
+     },
+     {
+      "a": "satsuki",
+      "b": "granny",
+      "rel": "仲間",
+      "relEn": "ally"
+     }
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+   }
   }
  },
  "byComics": {
@@ -7533,8 +10027,18 @@ window.WORK_RELATIONS = {
   "42": "kinnikuman",
   "43": "vagabond",
   "44": "tokyo-revengers",
+  "46": "sangokushi",
   "47": "haikyu",
+  "48": "gintama",
+  "49": "fairy-tail",
+  "50": "rurouni-kenshin",
   "51": "berserk",
+  "52": "major",
+  "53": "blue-lock",
+  "54": "tensei-shitara-slime-datta-ken",
+  "55": "hana-yori-dango",
+  "56": "tennis-no-oujisama",
+  "57": "rokudenashi-blues",
   "61": "nanatsu-no-taizai",
   "81": "tokyo-ghoul",
   "97": "one-punch-man",
@@ -7544,6 +10048,16 @@ window.WORK_RELATIONS = {
   "211": "koe-no-katachi"
  },
  "byAnime": {
+  "w8": "gatchaman",
+  "w15": "future-boy-conan",
+  "w20": "macross",
+  "w26": "patlabor",
+  "w33": "pokemon-anime",
+  "w36": "serial-experiments-lain",
+  "w61": "psycho-pass",
+  "w65": "shirobako",
+  "w84": "castle-in-the-sky",
+  "w86": "my-neighbor-totoro",
   "w70": "kimetsu-no-yaiba",
   "w745": "kimetsu-no-yaiba",
   "w784": "kimetsu-no-yaiba",
@@ -7614,7 +10128,10 @@ window.WORK_RELATIONS = {
   "w459": "baki",
   "w1": "tetsuwan-atom",
   "w42": "fullmetal-alchemist",
-  "w288": "tokyo-revengers"
+  "w288": "tokyo-revengers",
+  "w32": "rurouni-kenshin",
+  "w325": "blue-lock",
+  "w230": "tensei-shitara-slime-datta-ken"
  }
 };
 
