@@ -1304,6 +1304,10 @@ function createBoardView(wrapEl, onSquareTap) {
       controls.addEventListener("change", () => { if (g3) g3.dirty = true; });
       controls.minPolarAngle = 0.18;
       controls.maxPolarAngle = 1.32;
+      // DC-F4 (2026-12-25): double-click / double-tap on the 3D board resets
+      // the whole view (position + target + zoom) to the orientation default
+      // saved by setCameraForOrientation via controls.saveState().
+      renderer.domElement.addEventListener("dblclick", () => { controls.reset(); });
       const boardGroup = new THREE.Group(); scene.add(boardGroup);
       const hlGroup = new THREE.Group(); scene.add(hlGroup);
       const labelGroup = new THREE.Group(); scene.add(labelGroup);
@@ -1387,7 +1391,9 @@ function createBoardView(wrapEl, onSquareTap) {
     const az = isW ? 0 : Math.PI;
     g3.controls.minAzimuthAngle = az - 0.85;
     g3.controls.maxAzimuthAngle = az + 0.85;
+    g3.controls.target.set(0, 0, 0);
     g3.controls.update();
+    g3.controls.saveState(); // DC-F4: this orientation's default is the reset target
     buildLabels(orientation);
   }
   function buildLabels(orientation) {
