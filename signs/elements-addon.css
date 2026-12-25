@@ -10,3 +10,15 @@
 
 .hx-stage{max-width:220px;margin:.4em 0}
 .hx-stage svg{width:100%;height:auto;display:block}
+
+/* Conversation figures (2026-12-25): each turn shows the canonical
+   dictionary figures in entry order, arrows between them so composite
+   turns read as a flow. Panel look matches the dictionary .diagram. */
+.hx-figs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:.35em 0 .15em}
+.hx-figcell{width:150px;max-width:42vw}
+.hx-fig{background:#121317;border:2px solid rgba(127,127,127,.35);border-radius:14px;padding:8px 8px 4px;cursor:pointer}
+.hx-fig svg{width:100%;height:auto;display:block}
+.hx-figcap{text-align:center;font-size:.85rem;margin-top:4px;line-height:1.5}
+.hx-arrow{align-self:center;font-size:1.25rem;opacity:.75;padding-top:2.2em}
+.hx-simfig{width:110px;max-width:32vw;margin-bottom:5px;background:#121317;border:2px solid rgba(127,127,127,.35);border-radius:12px;padding:6px 6px 2px;cursor:pointer}
+.hx-simfig svg{width:100%;height:auto;display:block}

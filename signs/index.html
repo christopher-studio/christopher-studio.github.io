@@ -2359,11 +2359,12 @@ render();
     states.forEach(function(st){
       if (!st.active || !st.svg.getClientRects().length) return;
       if (st.acc === undefined) st.acc = st.off;
-      var hcard = st.svg.closest ? st.svg.closest('.sign') : null;
+      var hcard = st.svg.closest ? st.svg.closest('.sign, .hx-figcell, .hx-simfig') : null;
       var hspd = hcard ? parseFloat(hcard.getAttribute('data-speed') || '1') : 1;
       var hhold = hcard ? hcard.getAttribute('data-hold') : null;
       var hstp = hcard ? hcard.getAttribute('data-step') : null;
       if (hstp){ st.acc += st.T * parseFloat(hstp); hcard.removeAttribute('data-step'); }
+      if (hcard && hcard.getAttribute('data-restart')){ st.acc = 0; hcard.removeAttribute('data-restart'); }
       if (hhold === 'start') st.acc = 1;
       else if (hhold === 'end') st.acc = st.T * 0.845;
       else if (!(hcard && hcard.getAttribute('data-pause') === '1')) st.acc += dt * 1000 * hspd;
@@ -2494,7 +2495,7 @@ render();
         states.splice(i, 1);
       }
     }
-    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig, #travelPanel svg.sg-fig").forEach(function(svg){
+    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig, #travelPanel svg.sg-fig, #view-dict .hx-addon svg.sg-fig").forEach(function(svg){
       if (seen.has(svg)) return;
       seen.add(svg);
       var st = buildState(svg);
@@ -2518,6 +2519,15 @@ render();
   var worldSec = document.getElementById("view-world");
   if (worldSec && "MutationObserver" in window){
     new MutationObserver(function(){ scan(); }).observe(worldSec, {childList: true, subtree: true});
+  }
+  /* Conversation examples + similar-sign sections (elements addon):
+     the addon inserts its sections into #view-dict after load and
+     rebuilds them on language change, so watch the dict view too —
+     their diagrams are the same canonical figures and join this
+     animator (2026-12-25). */
+  var dictSec = document.getElementById("view-dict");
+  if (dictSec && "MutationObserver" in window){
+    new MutationObserver(function(){ scan(); }).observe(dictSec, {childList: true, subtree: true});
   }
   var lastT = performance.now();
   requestAnimationFrame(frame);

@@ -41,17 +41,35 @@
   function entryLink(idx, label) {
     return '<a href="#sign-' + idx + '" data-sign-index="' + idx + '" class="hx-entry-link">' + esc(label) + "</a>";
   }
+  /* Canonical dictionary figure for one entry, drawn by the host page's
+     own figureSVG (same bytes as the dictionary cards; never redrawn
+     here). Returns "" when the entry or its figure is unavailable, so
+     callers fall back to the plain text link. */
+  function figOf(s) {
+    if (!s || !s.fig || typeof window.figureSVG !== "function") return "";
+    try { return window.figureSVG(s) || ""; } catch (e) { return ""; }
+  }
+  function figCell(idx, signs) {
+    var s = signs[idx];
+    if (!s) return "";
+    var link = entryLink(idx, s.en + "（" + s.ja + "）");
+    var fig = figOf(s);
+    if (!fig) return link;
+    return '<div class="hx-figcell" data-sign-index="' + idx + '"><div class="hx-fig">' + fig + '</div><div class="hx-figcap">' + link + "</div></div>";
+  }
   function renderConversations(data, signs) {
     var turns = (data.dialogues || []).map(function (d) {
       var rows = d.turns.map(function (turn, ti) {
-        var links = turn.entryIndices.map(function (idx) {
-          var s = signs[idx]; return s ? entryLink(idx, s.en + "（" + s.ja + "）") : "";
-        }).join(" → ");
-        return '<div class="hx-turn"><span class="hx-speaker">' + (ti % 2 === 0 ? "A" : "B") + "</span> " + links + "</div>";
+        var parts = turn.entryIndices.map(function (idx) { return figCell(idx, signs); }).filter(Boolean);
+        var hasFig = parts.some(function (p) { return p.indexOf("hx-figcell") !== -1; });
+        var inner = hasFig
+          ? '<div class="hx-figs">' + parts.join('<div class="hx-arrow" aria-hidden="true">→</div>') + "</div>"
+          : parts.join(" → ");
+        return '<div class="hx-turn"><span class="hx-speaker">' + (ti % 2 === 0 ? "A" : "B") + "</span> " + inner + "</div>";
       }).join("");
       return '<div class="hx-dialogue"><h5>' + esc(lang() === "ja" ? d.sceneJa : d.sceneEn) + "</h5>" + rows + "</div>";
     }).join("");
-    return '<section class="hx-addon"><h4>' + esc(t("conv")) + '</h4><p class="hx-note">' + esc(t("convNote")) + "</p>" + turns + "</section>";
+    return '<section class="hx-addon hx-conv"><h4>' + esc(t("conv")) + '</h4><p class="hx-note">' + esc(t("convNote")) + "</p>" + turns + "</section>";
   }
   /* Fingerspelling practice state machine: question -> reveal -> next.
      Uses the canonical ALPHA finger-configuration {f, th, spread}; the host page
@@ -78,10 +96,13 @@
       '<button type="button" data-hx-reveal>' + esc(t("show")) + '</button> ' +
       '<button type="button" data-hx-next>' + esc(t("next")) + "</button></section>";
   }
-  function renderSimilar(data) {
+  function renderSimilar(data, signs) {
+    signs = signs || window.SIGNS || [];
     var groups = (data.groups || []).map(function (g) {
       var rows = g.members.map(function (m) {
-        return "<tr><th>" + entryLink(m.index, m.en + "（" + m.ja + "）") + "</th><td>" + esc(m.place[li()]) + "</td><td>" + esc(m.move[li()]) + "</td></tr>";
+        var fig = figOf(signs[m.index]);
+        var figHtml = fig ? '<div class="hx-simfig" data-sign-index="' + m.index + '">' + fig + "</div>" : "";
+        return "<tr><th>" + figHtml + entryLink(m.index, m.en + "（" + m.ja + "）") + "</th><td>" + esc(m.place[li()]) + "</td><td>" + esc(m.move[li()]) + "</td></tr>";
       }).join("");
       return '<div class="hx-group"><h5>' + esc(t("hand")) + ": " + esc(g.sharedHandshapeEn) + "</h5>" +
         '<table class="hx-table"><thead><tr><th></th><th>' + esc(t("place")) + "</th><th>" + esc(t("move")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
@@ -155,7 +176,7 @@
     var dict = document.getElementById('view-dict');
     if (dict && DATA.conv && DATA.similar) {
       var holder = document.createElement('div');
-      holder.innerHTML = renderConversations(DATA.conv, signs) + renderSimilar(DATA.similar);
+      holder.innerHTML = renderConversations(DATA.conv, signs) + renderSimilar(DATA.similar, signs);
       var foot = dict.querySelector('footer');
       while (holder.firstChild) dict.insertBefore(holder.firstChild, foot || null);
     }
@@ -173,6 +194,16 @@
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[data-sign-index]') : null;
       if (a) { e.preventDefault(); bridgeJump(parseInt(a.getAttribute('data-sign-index'), 10)); }
+    });
+    /* Tap a conversation / similar-sign figure to replay it from the
+       start: flag the figure's host cell; the host page's sign-motion
+       loop consumes data-restart (the same mechanism as the dictionary
+       cards' playback controls). */
+    document.addEventListener('click', function (e) {
+      var f = e.target && e.target.closest ? e.target.closest('.hx-fig, .hx-simfig') : null;
+      if (!f) return;
+      var host = f.closest ? (f.closest('.hx-figcell') || f.closest('.hx-simfig')) : null;
+      if (host) host.setAttribute('data-restart', '1');
     });
     document.addEventListener('studio-lang-change', function () { builtKey = null; setTimeout(build, 60); });
     setInterval(function () { if (builtKey !== null && lang() !== builtKey) { builtKey = null; build(); } }, 900);
