@@ -1,5 +1,5 @@
 // 地球と生命データ — build-data.js により執筆JSONから生成（手編集は執筆JSON側で）
-// generated: 2026-12-25T11:47:46.055Z / records: 26
+// generated: 2026-12-25T12:16:36.877Z / records: 26
 window.EARTH_DATA = {
  "records": [
   {
@@ -3479,13 +3479,15 @@ window.EARTH_DATA = {
     "en": "As forests spread over the land, rock weathering accelerated and more nutrients were carried by rivers to the sea. It has also been proposed that carbon dioxide in the atmosphere fell through weathering and plant photosynthesis, contributing to climatic cooling. The formation of soil prepared the stage for land animals such as insects and amphibians.",
     "ja": "陸に森林が広がると、岩石の風化が加速し、川を通じて海へ運ばれる養分も増えた。大気中の二酸化炭素は風化と植物の光合成で減り、気候の寒冷化に関わったとする説もある。土の形成は、昆虫や両生類など、陸に生きる動物たちの舞台を用意した。",
     "ko": "숲이 육지에 퍼지면서 암석 풍화가 가속화되고, 강을 통해 바다로 운반되는 영양분도 늘어났다. 또한 대기 중 이산화탄소가 풍화와 식물 광합성을 통해 감소하여 기후 냉각에 기여했다는 주장도 제기되었다. 토양의 형성은 곤충과 양서류 같은 육상 동물의 출현을 위한 무대를 마련했다.",
-    "es": "A medida que los bosques se extendieron por la tierra, la meteorización de las rocas se aceleró y los ríos transportaron más nutrientes al mar. También se ha propuesto que el dióxido de carbono en la atmósfera disminuyó debido a la meteorización y la fotosíntesis de las plantas, lo que contribuyó al enfriamiento climático. La formación del suelo preparó el escenario para los animales terrestres, como los insectos y los anfibios."
+    "es": "A medida que los bosques se extendieron por la tierra, la meteorización de las rocas se aceleró y los ríos transportaron más nutrientes al mar. También se ha propuesto que el dióxido de carbono en la atmósfera disminuyó debido a la meteorización y la fotosíntesis de las plantas, lo que contribuyó al enfriamiento climático. La formación del suelo preparó el escenario para los animales terrestres, como los insectos y los anfibios.",
+    "fr": "À mesure que les forêts se sont étendues sur les terres, l'altération des roches s'est accélérée et les rivières ont transporté davantage de nutriments vers la mer. Il a également été suggéré que le dioxyde de carbone atmosphérique a diminué grâce à l'altération et à la photosynthèse des plantes, contribuant ainsi au refroidissement du climat. La formation du sol a préparé le terrain pour les animaux terrestres tels que les insectes et les amphibiens."
    },
    "view": {
     "en": "Soil is not merely crushed rock but a layer unique to Earth, created by living activity. The Moon and Mars have weathered sand and dust, but no soil made by life. The move of plants onto land is read as an Earth-scale event that changed the atmosphere, the climate and even the chemistry of the oceans.",
     "ja": "土は単なる砕けた岩ではなく、生命活動が作り出した地球固有の層である。月や火星には風化した砂や塵はあっても、生物の営みでできた土はない。陸上植物の進出は、大気・気候・海の化学まで変えた、地球史規模の事件として読み解かれている。",
     "ko": "토양은 단순히 부서진 암석이 아니라, 생명 활동에 의해 만들어진 지구만의 고유한 층이다. 달과 화성에는 풍화된 모래와 먼지가 있지만, 생명에 의해 만들어진 토양은 없다. 식물의 육지 진출은 대기, 기후, 심지어 해양의 화학적 구성까지 바꾼 지구 규모의 사건으로 읽힌다.",
-    "es": "El suelo no es simplemente roca triturada, sino una capa única de la Tierra, creada por la actividad de los seres vivos. La Luna y Marte tienen arena y polvo meteorizados, pero no suelo creado por la vida. La llegada de las plantas a la tierra firme se interpreta como un evento a escala planetaria que cambió la atmósfera, el clima e incluso la química de los océanos."
+    "es": "El suelo no es simplemente roca triturada, sino una capa única de la Tierra, creada por la actividad de los seres vivos. La Luna y Marte tienen arena y polvo meteorizados, pero no suelo creado por la vida. La llegada de las plantas a la tierra firme se interpreta como un evento a escala planetaria que cambió la atmósfera, el clima e incluso la química de los océanos.",
+    "fr": "Le sol n'est pas simplement de la roche broyée, mais une couche unique à la Terre, créée par l'activité vivante. La Lune et Mars ont du sable et de la poussière altérés, mais pas de sol façonné par la vie. L'installation des plantes sur les continents est considérée comme un événement à l'échelle de la planète qui a modifié l'atmosphère, le climat et même la chimie des océans."
    },
    "rel": [
     "m12",
@@ -5053,37 +5055,43 @@ window.EARTH_DATA = {
     "en": "The Elements of the Human Body",
     "ja": "人体の元素",
     "ko": "인체의 구성 원소",
-    "es": "Los elementos del cuerpo humano"
+    "es": "Los elementos del cuerpo humano",
+    "fr": "Les éléments du corps humain"
    },
    "def": {
     "en": "The roster of elements that make up the body of Homo sapiens. Oxygen, carbon, hydrogen and nitrogen account for most of body weight, followed by calcium, phosphorus and others. Every one of them is a product of this chain.",
     "ja": "ホモ・サピエンスの体を作る元素の顔ぶれ。酸素・炭素・水素・窒素が体重の大部分を占め、カルシウムやリンなどがそれに続く。その全てがこの連鎖の産物である。",
     "ko": "현생인류(Homo sapiens)의 몸을 구성하는 원소 목록입니다. 산소, 탄소, 수소, 질소가 체중의 대부분을 차지하며, 그 뒤를 칼슘, 인 등이 잇습니다. 이 모든 원소는 이 연쇄의 산물입니다.",
-    "es": "La lista de elementos que componen el cuerpo del Homo sapiens. El oxígeno, el carbono, el hidrógeno y el nitrógeno representan la mayor parte del peso corporal, seguidos por el calcio, el fósforo y otros. Cada uno de ellos es un producto de esta cadena."
+    "es": "La lista de elementos que componen el cuerpo del Homo sapiens. El oxígeno, el carbono, el hidrógeno y el nitrógeno representan la mayor parte del peso corporal, seguidos por el calcio, el fósforo y otros. Cada uno de ellos es un producto de esta cadena.",
+    "fr": "L'inventaire des éléments qui composent le corps de l'Homo sapiens. L'oxygène, le carbone, l'hydrogène et l'azote représentent la majeure partie du poids corporel, suivis par le calcium, le phosphore et d'autres. Chacun d'entre eux est le produit de cette chaîne."
    },
    "birth": {
     "en": "When Homo sapiens appeared in Africa about 300,000 years ago, the pedigrees of the elements forming its body were already complete. Hydrogen was made in the Big Bang; carbon and oxygen in stellar fusion; calcium and phosphorus also in stellar interiors and their explosions. Nitrogen, too, is an element synthesised inside stars. Gathered on Earth, they passed through oceans, cells and multicellular bodies, and were finally assembled into the form of a human body.",
     "ja": "約30万年前にアフリカでホモ・サピエンスが現れたとき、その体を作る元素の来歴はすでにそろっていた。水素はビッグバンで、炭素・酸素は星の核融合で、カルシウムやリンも星の内部とその爆発で作られた。窒素もまた星の中で合成された元素である。これらが地球に集まり、海と細胞と多細胞の体を経て、最終的に人体という形に組み上がった。",
     "ko": "약 30만 년 전 아프리카에 현생인류가 등장했을 때, 그 몸을 구성하는 원소들의 기원은 이미 완성되어 있었습니다. 수소는 빅뱅 때, 탄소와 산소는 항성 핵융합 때, 칼슘과 인도 항성 내부와 그 폭발 때 생성되었습니다. 질소 역시 항성 내부에서 합성된 원소입니다. 지구에 모인 이 원소들은 바다와 세포, 그리고 다세포 생체를 거치며 마침내 인체의 형태로 조립되었습니다.",
-    "es": "Cuando Homo sapiens apareció en África hace unos 300.000 años, los orígenes de los elementos que forman su cuerpo ya estaban completos. El hidrógeno se formó en el Big Bang; el carbono y el oxígeno en la fusión estelar; el calcio y el fósforo también en el interior de las estrellas y en sus explosiones. El nitrógeno también es un elemento sintetizado dentro de las estrellas. Reunidos en la Tierra, pasaron por océanos, células y cuerpos multicelulares, y finalmente se ensamblaron en la forma de un cuerpo humano."
+    "es": "Cuando Homo sapiens apareció en África hace unos 300.000 años, los orígenes de los elementos que forman su cuerpo ya estaban completos. El hidrógeno se formó en el Big Bang; el carbono y el oxígeno en la fusión estelar; el calcio y el fósforo también en el interior de las estrellas y en sus explosiones. El nitrógeno también es un elemento sintetizado dentro de las estrellas. Reunidos en la Tierra, pasaron por océanos, células y cuerpos multicelulares, y finalmente se ensamblaron en la forma de un cuerpo humano.",
+    "fr": "Lorsque Homo sapiens est apparu en Afrique il y a environ 300 000 ans, les généalogies des éléments constituant son corps étaient déjà complètes. L'hydrogène a été créé lors du Big Bang ; le carbone et l'oxygène par la fusion stellaire ; le calcium et le phosphore également dans les intérieurs stellaires et leurs explosions. L'azote est aussi un élément synthétisé à l'intérieur des étoiles. Rassemblés sur Terre, ils ont traversé les océans, les cellules et les organismes multicellulaires, pour être enfin assemblés sous la forme d'un corps humain."
    },
    "mech": {
     "en": "In the human body, oxygen and hydrogen make up most of it as water, while carbon forms the skeletons of proteins, lipids and sugars. Nitrogen is indispensable in proteins and DNA, calcium and phosphorus are the main components of bone and teeth (the biomineralisation of m12), and iron carries oxygen in the blood. These elements constantly flow in and out through eating and breathing, so the body can be seen as a structure holding its shape within a flow of elements.",
     "ja": "人体では、酸素と水素が水として体の大部分を構成し、炭素がタンパク質・脂質・糖の骨格を作る。窒素はタンパク質と DNA に欠かせず、カルシウムとリンは骨と歯（m12の生体鉱化作用）の主成分であり、鉄は血液中で酸素を運ぶ。これらの元素は食事と呼吸を通じて絶えず出入りしており、体は元素の流れの中に形を保つ構造だと言える。",
     "ko": "인체에서 산소와 수소는 물의 형태로 대부분을 차지하고, 탄소는 단백질, 지질, 당류의 골격을 형성합니다. 질소는 단백질과 DNA에 필수적이며, 칼슘과 인은 뼈와 치아의 주요 구성 성분(생물 광물화, m12)입니다. 철은 혈액에서 산소를 운반합니다. 이러한 원소들은 먹고 호흡하는 과정을 통해 끊임없이 유입되고 유출되므로, 인체는 원소의 흐름 속에서 형태를 유지하는 구조로 볼 수 있습니다.",
-    "es": "En el cuerpo humano, el oxígeno y el hidrógeno constituyen la mayor parte como agua, mientras que el carbono forma los esqueletos de las proteínas, los lípidos y los azúcares. El nitrógeno es indispensable en las proteínas y el ADN, el calcio y el fósforo son los componentes principales de los huesos y los dientes (la biomineralización de m12), y el hierro transporta el oxígeno en la sangre. Estos elementos fluyen constantemente hacia dentro y hacia fuera a través de la alimentación y la respiración, por lo que el cuerpo puede verse como una estructura que mantiene su forma dentro de un flujo de elementos."
+    "es": "En el cuerpo humano, el oxígeno y el hidrógeno constituyen la mayor parte como agua, mientras que el carbono forma los esqueletos de las proteínas, los lípidos y los azúcares. El nitrógeno es indispensable en las proteínas y el ADN, el calcio y el fósforo son los componentes principales de los huesos y los dientes (la biomineralización de m12), y el hierro transporta el oxígeno en la sangre. Estos elementos fluyen constantemente hacia dentro y hacia fuera a través de la alimentación y la respiración, por lo que el cuerpo puede verse como una estructura que mantiene su forma dentro de un flujo de elementos.",
+    "fr": "Dans le corps humain, l'oxygène et l'hydrogène en constituent la plus grande partie sous forme d'eau, tandis que le carbone forme les squelettes des protéines, des lipides et des sucres. L'azote est indispensable dans les protéines et l'ADN, le calcium et le phosphore sont les principaux composants des os et des dents (la biominéralisation de m12), et le fer transporte l'oxygène dans le sang. Ces éléments circulent constamment en entrant et en sortant par l'alimentation et la respiration, si bien que le corps peut être vu comme une structure qui maintient sa forme au sein d'un flux d'éléments."
    },
    "hist": {
     "en": "The elemental composition of the human body extends the composition common to Earth's organisms. The internal environment of cells born in the sea leaves traces in today's body fluids, and the minerals of bone inherit a system dating back to the Cambrian. Seen in terms of elements, human history is not about 300,000 years but the latest frame in a chain 13.8 billion years long.",
     "ja": "人体の元素組成は、地球の生物に共通する組成の延長にある。海で生まれた細胞の内部環境は今の体液にも痕跡を残し、骨の鉱物はカンブリア紀以来の仕組みを受け継ぐ。元素の視点で見れば、人間の歴史は約30万年ではなく、138億年の連鎖の最新の一コマである。",
     "ko": "인체의 원소 구성은 지구의 생물들에게 공통적인 구성을 확장한 것입니다. 바다에서 태어난 세포의 내부 환경은 오늘날의 체액에 흔적을 남겼고, 뼈의 광물은 캄브리아기까지 거슬러 올라가는 체계를 계승했습니다. 원소의 관점에서 보면, 인류의 역사는 약 30만 년이 아니라 138억 년에 걸친 사슬의 최신 장면입니다.",
-    "es": "La composición elemental del cuerpo humano extiende la composición común a los organismos de la Tierra. El entorno interno de las células nacidas en el mar deja huellas en los fluidos corporales de hoy, y los minerales de los huesos heredan un sistema que data del Cámbrico. Visto en términos de elementos, la historia humana no son unos 300.000 años, sino el último eslabón de una cadena de 13.800 millones de años."
+    "es": "La composición elemental del cuerpo humano extiende la composición común a los organismos de la Tierra. El entorno interno de las células nacidas en el mar deja huellas en los fluidos corporales de hoy, y los minerales de los huesos heredan un sistema que data del Cámbrico. Visto en términos de elementos, la historia humana no son unos 300.000 años, sino el último eslabón de una cadena de 13.800 millones de años.",
+    "fr": "La composition élémentaire du corps humain prolonge la composition commune aux organismes de la Terre. Le milieu intérieur des cellules nées dans la mer laisse des traces dans les fluides corporels d'aujourd'hui, et les minéraux des os héritent d'un système datant du Cambrien. Vu en termes d'éléments, l'histoire humaine ne dure pas 300 000 ans, mais constitue le dernier maillon d'une chaîne longue de 13,8 milliards d'années."
    },
    "view": {
     "en": "The saying that we are made of stardust is not a metaphor but a fact at the level of elements. Every element composing the human body has an origin, and all of them can be traced. This chain following the transformations of matter begins with the start of the universe and continues, right now, in the body of you who are reading this.",
     "ja": "「私たちは星の塵でできている」という言葉は、比喩ではなく元素レベルの事実である。人体を構成する元素の一つひとつに出どころがあり、その全てを辿ることができる。物質の変わりようを追うこの連鎖は、宇宙の始まりから始まって、読んでいるあなた自身の体で現在も続いている。",
     "ko": "우리가 별의 먼지로 만들어졌다는 말은 비유가 아니라 원소 수준에서의 사실입니다. 인체를 구성하는 모든 원소에는 기원이 있으며, 그 기원은 모두 추적할 수 있습니다. 물질의 변환을 따라가는 이 사슬은 우주의 시작에서 비롯되어, 지금 이 글을 읽고 있는 당신의 몸속에서 계속되고 있습니다.",
-    "es": "La frase de que estamos hechos de polvo de estrellas no es una metáfora, sino un hecho a nivel de elementos. Cada elemento que compone el cuerpo humano tiene un origen, y todos pueden rastrearse. Esta cadena que sigue las transformaciones de la materia comienza con el inicio del universo y continúa, ahora mismo, en el cuerpo de quien está leyendo esto."
+    "es": "La frase de que estamos hechos de polvo de estrellas no es una metáfora, sino un hecho a nivel de elementos. Cada elemento que compone el cuerpo humano tiene un origen, y todos pueden rastrearse. Esta cadena que sigue las transformaciones de la materia comienza con el inicio del universo y continúa, ahora mismo, en el cuerpo de quien está leyendo esto.",
+    "fr": "L'expression selon laquelle nous sommes faits de poussière d'étoiles n'est pas une métaphore, mais un fait au niveau des éléments. Chaque élément composant le corps humain a une origine, et tous peuvent être retracés. Cette chaîne suivant les transformations de la matière commence avec le début de l'univers et continue, en ce moment même, dans le corps de celui ou celle qui lit ceci."
    },
    "rel": [
     "m13",
