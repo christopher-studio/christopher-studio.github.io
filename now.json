@@ -1,0 +1,418 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-25T07:24:25.151Z",
+ "signals": [
+  {
+   "id": "food-jp-winter-2026",
+   "category": "food",
+   "layer": "country",
+   "cc": [
+    "JP"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "冬の旬",
+    "en": "Winter food season in Japan"
+   },
+   "startsAt": "2026-12-01T00:00:00+09:00",
+   "endsAt": "2027-02-28T23:59:59+09:00",
+   "strength": 0.45,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "cocktails",
+     "href": "https://christopher-studio.github.io/cocktails/",
+     "img": "https://christopher-studio.github.io/cocktails/img/glass-irish.webp",
+     "title": {
+      "ja": "アイリッシュコーヒー",
+      "en": "Irish Coffee"
+     },
+     "reason": {
+      "ja": "冬の旬の信号から、熱いコーヒーにウイスキーとクリームを重ねた冬の夜の一杯。",
+      "en": "The winter food-season signal — hot coffee with whiskey under cream, a winter-night cup from COCKTAILS."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-au-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "AU"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "オーストラリアのクリスマス",
+    "en": "Christmas in Australia"
+   },
+   "startsAt": "2026-12-24T00:00:00+11:00",
+   "endsAt": "2026-12-26T23:59:59+11:00",
+   "strength": 0.95,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=l",
+     "img": "https://image.tmdb.org/t/p/w500/jDdntrv2j64KB0Zpr63cko4Mebt.jpg",
+     "title": {
+      "ja": "エンドレス・サマー",
+      "en": "The Endless Summer"
+     },
+     "reason": {
+      "ja": "南半球のクリスマスは真夏。ビーチの季節のクリスマスなので、夏の映画を選びました。",
+      "en": "Christmas here falls in midsummer — a beach-season Christmas, so the pick is a summer film."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-ca-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "CA"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "カナダのクリスマス",
+    "en": "Christmas in Canada"
+   },
+   "startsAt": "2026-12-24T00:00:00-08:00",
+   "endsAt": "2026-12-26T23:59:59-08:00",
+   "strength": 0.95,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=7bb",
+     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+     "title": {
+      "ja": "ナイトメアー・ビフォア・クリスマス",
+      "en": "The Nightmare Before Christmas"
+     },
+     "reason": {
+      "ja": "カナダは今日がクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
+      "en": "It is Christmas in Canada — the season's own film, where Halloween and Christmas collide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-gb-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "GB"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "イギリスのクリスマス",
+    "en": "Christmas in the United Kingdom"
+   },
+   "startsAt": "2026-12-24T00:00:00+00:00",
+   "endsAt": "2026-12-26T23:59:59+00:00",
+   "strength": 0.95,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=7bb",
+     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+     "title": {
+      "ja": "ナイトメアー・ビフォア・クリスマス",
+      "en": "The Nightmare Before Christmas"
+     },
+     "reason": {
+      "ja": "イギリスはクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
+      "en": "It is Christmas in the United Kingdom — the season's own film, where Halloween and Christmas collide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-jp-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "JP"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "クリスマス",
+    "en": "Christmas in Japan"
+   },
+   "startsAt": "2026-12-24T00:00:00+09:00",
+   "endsAt": "2026-12-25T23:59:59+09:00",
+   "strength": 0.8,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=181",
+     "img": "https://image.tmdb.org/t/p/w500/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+     "title": {
+      "ja": "素晴らしき哉、人生！",
+      "en": "It's a Wonderful Life"
+     },
+     "reason": {
+      "ja": "今日はクリスマス。年末の信号に次ぐ候補として残ります。",
+      "en": "Christmas Day — held as the runner-up behind the year-end signal."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-jp-yearend-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "JP"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "年末",
+    "en": "Year-end in Japan"
+   },
+   "startsAt": "2026-12-25T00:00:00+09:00",
+   "endsAt": "2026-12-31T23:59:59+09:00",
+   "strength": 0.9,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=ac6",
+     "img": "https://image.tmdb.org/t/p/w500/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
+     "title": {
+      "ja": "東京ゴッドファーザーズ",
+      "en": "Tokyo Godfathers"
+     },
+     "reason": {
+      "ja": "日本は年末。クリスマスの夜の東京から大晦日へ向かう、今の暦に重なる一本です。",
+      "en": "Japan is in its year-end week — a Tokyo Christmas-night story that runs straight into New Year."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-nz-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "NZ"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "ニュージーランドのクリスマス",
+    "en": "Christmas in New Zealand"
+   },
+   "startsAt": "2026-12-24T00:00:00+13:00",
+   "endsAt": "2026-12-26T23:59:59+13:00",
+   "strength": 0.95,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=l",
+     "img": "https://image.tmdb.org/t/p/w500/jDdntrv2j64KB0Zpr63cko4Mebt.jpg",
+     "title": {
+      "ja": "エンドレス・サマー",
+      "en": "The Endless Summer"
+     },
+     "reason": {
+      "ja": "南半球のクリスマスは真夏。ビーチの季節のクリスマスなので、夏の映画を選びました。",
+      "en": "Christmas here falls in midsummer — a beach-season Christmas, so the pick is a summer film."
+     }
+    }
+   ]
+  },
+  {
+   "id": "holiday-us-christmas-2026",
+   "category": "holiday",
+   "layer": "country",
+   "cc": [
+    "US"
+   ],
+   "lang": [],
+   "name": {
+    "ja": "アメリカのクリスマス",
+    "en": "Christmas in the United States"
+   },
+   "startsAt": "2026-12-24T00:00:00-05:00",
+   "endsAt": "2026-12-26T23:59:59-05:00",
+   "strength": 0.95,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "film",
+     "href": "https://christopher-studio.github.io/film/#a=7bb",
+     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+     "title": {
+      "ja": "ナイトメアー・ビフォア・クリスマス",
+      "en": "The Nightmare Before Christmas"
+     },
+     "reason": {
+      "ja": "アメリカはクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
+      "en": "It is Christmas in the United States — the season's own film, where Halloween and Christmas collide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "season-north-winter-2026",
+   "category": "season",
+   "layer": "world",
+   "cc": [],
+   "lang": [],
+   "hemisphere": "N",
+   "name": {
+    "ja": "北半球の冬",
+    "en": "Northern winter"
+   },
+   "startsAt": "2026-12-01T00:00:00Z",
+   "endsAt": "2027-02-28T23:59:59Z",
+   "strength": 0.5,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "earth",
+     "href": "https://christopher-studio.github.io/earth/?card=e11",
+     "img": "https://christopher-studio.github.io/earth/img/e11.jpg",
+     "title": {
+      "ja": "哺乳類の時代と氷期",
+      "en": "Mammals and the Ice Ages"
+     },
+     "reason": {
+      "ja": "北半球は冬の只中。行事やトレンドが無い時に出る季節の層として、地球の氷期を描いたカードです。",
+      "en": "Deep in the northern winter — the season layer: Earth's own ice-age chapter, shown when no event or trend outranks it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "season-south-summer-2026",
+   "category": "season",
+   "layer": "world",
+   "cc": [],
+   "lang": [],
+   "hemisphere": "S",
+   "name": {
+    "ja": "南半球の夏",
+    "en": "Southern summer"
+   },
+   "startsAt": "2026-12-01T00:00:00Z",
+   "endsAt": "2027-02-28T23:59:59Z",
+   "strength": 0.5,
+   "decay": {
+    "type": "window"
+   },
+   "candidates": [
+    {
+     "room": "earth",
+     "href": "https://christopher-studio.github.io/earth/?card=e08",
+     "img": "https://christopher-studio.github.io/earth/img/e08.jpg",
+     "title": {
+      "ja": "ペルム紀末の大絶滅",
+      "en": "The Great Dying"
+     },
+     "reason": {
+      "ja": "南半球は真夏。クリスマスの信号の下にいる季節の層として、地球が最も熱かった時代のカードです。",
+      "en": "Midsummer in the southern hemisphere — the season layer under the Christmas signal: Earth's hottest chapter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trend-music-en-2026w52",
+   "category": "music",
+   "layer": "lang",
+   "cc": [],
+   "lang": [
+    "en"
+   ],
+   "name": {
+    "ja": "英語圏チャートの今",
+    "en": "Charting now in English-language charts"
+   },
+   "startsAt": "2026-12-25T00:00:00Z",
+   "strength": 0.6,
+   "decay": {
+    "type": "exp",
+    "halfLifeDays": 3
+   },
+   "candidates": [
+    {
+     "room": "sound",
+     "href": "https://christopher-studio.github.io/sound/",
+     "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
+     "title": {
+      "ja": "Mariah Carey",
+      "en": "Mariah Carey"
+     },
+     "aliases": [
+      "マライア・キャリー"
+     ],
+     "reason": {
+      "ja": "英語圏のチャートで今まさに季節の頂点にいる声です。SOUND のカードへ。",
+      "en": "The English-language chart signal points at the season's defining voice in SOUND."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trend-music-ja-2026w52",
+   "category": "music",
+   "layer": "lang",
+   "cc": [],
+   "lang": [
+    "ja"
+   ],
+   "name": {
+    "ja": "日本のチャートの今",
+    "en": "Charting now in Japan"
+   },
+   "startsAt": "2026-12-25T00:00:00Z",
+   "strength": 0.6,
+   "decay": {
+    "type": "exp",
+    "halfLifeDays": 3
+   },
+   "candidates": [
+    {
+     "room": "sound",
+     "href": "https://christopher-studio.github.io/sound/",
+     "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
+     "title": {
+      "ja": "Mariah Carey",
+      "en": "Mariah Carey"
+     },
+     "aliases": [
+      "マライア・キャリー"
+     ],
+     "reason": {
+      "ja": "日本のチャートでも上位にいる、この季節の声です。SOUND のカードへ。",
+      "en": "Charting near the top in Japan too — the season's defining voice in SOUND."
+     }
+    }
+   ]
+  }
+ ]
+}
