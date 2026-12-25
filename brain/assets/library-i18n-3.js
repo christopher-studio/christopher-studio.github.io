@@ -5,3 +5,6 @@
 
 /* BRAIN full-sync 2026-12-25: index alignment placeholders for topics 2155..21713 (19,559 room-synced topics; translations fall back to ja originals until the i18n streams cover them). */
 (function(a){ if(a){ for (var i=2155;i<21714;i++){ if(!a[i]) a[i]={}; } } })(window.__LIBRARY_I18N__);
+
+/* BRAIN full-sync remainder 2026-12-25: index alignment placeholders for topics 21714..22046 (cocktails 307 + earth 26; translations fall back to ja originals until the i18n streams cover them). */
+(function(a){ if(a){ for (var i=21714;i<22047;i++){ if(!a[i]) a[i]={}; } } })(window.__LIBRARY_I18N__);
