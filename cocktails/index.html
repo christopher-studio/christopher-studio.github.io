@@ -44,7 +44,7 @@ section.shelf{margin-top:30px}
 .plank{height:12px;border-radius:3px;background:linear-gradient(180deg,var(--walnut2),var(--walnut) 60%,#33241200),linear-gradient(180deg,#6B4E2E,#4A3421);box-shadow:0 10px 18px rgba(0,0,0,.45);margin:0 2px}
 .drink{flex:0 0 auto;width:98px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 2px;border-radius:10px;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
 .drink:active{transform:scale(.94)}
-.drink svg{display:block}
+.drink svg{display:block} .dimg{display:block;object-fit:cover;border-radius:8px} .dzwrap{position:relative;display:inline-block;line-height:0} .dzbub{position:absolute;left:0;top:0;pointer-events:none} .mkzoom-view .dzwrap{display:block;margin:-140px auto 0} .mkzoom-view>img.dimg{margin:-140px auto 0}
 .drink .nm{font-size:12.5px;line-height:1.25;text-align:center;color:var(--cream);font-weight:600;padding:0 2px}
 .drink .ct{font-size:9.5px;letter-spacing:.05em;color:var(--faint);text-transform:uppercase;text-align:center;line-height:1.3}
 /* ---- index ---- */
@@ -598,7 +598,14 @@ function paintDefs(id,col,floatC,bodyC){
   if(bodyC) d+=`<linearGradient id="${id}B" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mixC(bodyC,'#FFFFFF',.30)}"/><stop offset=".55" stop-color="${bodyC}"/><stop offset="1" stop-color="${mixC(bodyC,'#140A02',.30)}"/></linearGradient>`;
   return d;
 }
+/* photoreal drink images (2026-12-25): file img-drinks/<id>.webp, SVG fallback */
+const DRINK_IMG_OK={"alexander":1,"americano":1,"angel-face":1,"aviation":1,"between-the-sheets":1,"boulevardier":1,"brandy-crusta":1,"casino":1,"clover-club":1,"daiquiri":1,"dry-martini":1,"gin-fizz":1,"hanky-panky":1,"john-collins":1,"last-word":1,"manhattan":1,"martinez":1,"mary-pickford":1,"monkey-gland":1,"negroni":1,"old-fashioned":1,"paradise":1,"planters-punch":1,"porto-flip":1,"ramos-fizz":1,"remember-the-maine":1,"rusty-nail":1,"sazerac":1,"sidecar":1,"stinger":1,"tuxedo":1,"vieux-carre":1,"whiskey-sour":1,"white-lady":1,"bellini":1,"black-russian":1,"bloody-mary":1,"caipirinha":1,"cardinale":1,"champagne-cocktail":1,"corpse-reviver-2":1,"cosmopolitan":1,"cuba-libre":1,"french-75":1,"french-connection":1,"garibaldi":1,"grasshopper":1,"hemingway-special":1,"horses-neck":1,"irish-coffee":1,"kir":1,"lemon-drop-martini":1,"long-island-iced-tea":1,"mai-tai":1,"margarita":1,"mimosa":1,"mint-julep":1,"mojito":1,"moscow-mule":1,"pina-colada":1,"pisco-sour":1,"rabo-de-galo":1,"sea-breeze":1,"sex-on-the-beach":1,"singapore-sling":1,"tequila-sunrise":1,"vesper":1,"zombie":1,"bees-knees":1,"bramble":1,"canchanchara":1,"chartreuse-swizzle":1,"dark-n-stormy":1,"dons-special-daiquiri":1,"espresso-martini":1,"fernandito":1,"french-martini":1,"gin-basil-smash":1,"grand-margarita":1,"iba-tiki":1,"illegal":1,"jungle-bird":1,"missionarys-downfall":1,"naked-and-famous":1,"new-york-sour":1,"old-cuban":1,"paloma":1,"paper-plane":1,"penicillin":1,"pisco-punch":1,"porn-star-martini":1,"russian-spring-punch":1,"sherry-cobbler":1,"south-side":1,"spicy-fifty":1,"spritz":1,"suffering-bastard":1,"three-dots-and-a-dash":1,"tipperary":1,"tommys-margarita":1,"trinidad-sour":1,"ve-n-to":1,"oaxaca-old-fashioned":1,"gold-rush":1,"breakfast-martini":1,"red-hook":1,"industry-sour":1,"kingston-negroni":1,"division-bell":1,"amaretto-sour":1,"toronto":1,"bijou":1,"rob-roy":1,"bobby-burns":1,"bamboo":1,"adonis":1,"painkiller":1,"saturn":1,"jet-pilot":1,"navy-grog":1,"blue-hawaiian":1,"caesar":1,"carajillo":1,"michelada":1,"pimms-cup":1,"tinto-de-verano":1,"chilcano":1,"mizuwari":1,"saketini":1,"matcha-martini":1,"shirley-temple":1,"seedlip-garden-tonic":1,"el-presidente":1,"army-and-navy":1,"hugo-spritz":1,"sarti-spritz":1,"matchatini":1,"phony-negroni":1,"pickle-margarita":1,"frozen-espresso-martini":1};
+window.drinkImgFallback=function(img){var d=byId[img.dataset.did];if(!d)return;var o={};for(var k in d)o[k]=d[k];o._noimg=1;img.outerHTML=drinkSVG(o);};
 function drinkSVG(d){
+  if(!d._noimg){var _pid=DRINK_IMG_OK[d.id]?d.id:null;
+  if(!_pid&&d.id.indexOf('--')>0){var _pp=byId[d.id.split('--')[0]];
+  if(_pp&&DRINK_IMG_OK[_pp.id]&&_pp.glass===d.glass&&_pp.col===d.col&&_pp.ice===d.ice&&(_pp.foam||0)===(d.foam||0)&&(_pp.gar||[]).join()===(d.gar||[]).join()&&(_pp.rim||'')===(d.rim||'')&&(_pp.straw||0)===(d.straw||0)&&(_pp.float||'')===(d.float||''))_pid=_pp.id;}
+  if(_pid)return `<img class="dimg" src="img-drinks/${_pid}.webp" width="76" height="114" alt="${d.name}" data-did="${_pid}" onerror="drinkImgFallback(this)">`;}
   const g=GEO[d.glass], id='cp'+(++__uid);
   if(d.glass==='tiki'||d.glass==='mug'||d.glass==='julep'){
     const bodyC=d.glass==='tiki'?'#8A5A30':(d.glass==='mug'?'#B87333':'#C9CED4'), lineC=d.glass==='julep'?'#8E959E':'#5E3A1A';
@@ -1997,13 +2004,13 @@ function mkFinish(){
   const lt=g.mug?46:(g.lt||40), n=Math.round(6+(MK.chillF||.6)*20)+(MK.freshIce?6:0); let drops='';
   for(let i=0;i<n;i++){ const x=31+rnd()*38, y=lt-7+rnd()*24; drops+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7+rnd()*1.5).toFixed(1)}" fill="#FFFFFF" opacity="${(.22+rnd()*.35).toFixed(2)}"/>`; }
   for(let i=0;i<3;i++){ const x=36+rnd()*28, y=lt+16+rnd()*8; drops+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} q1.5 7 0 13" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity=".3"/>`; }
-  svg=svg.replace('</svg>',`<g>${drops}</g></svg>`);
+  svg=(svg.indexOf('<img')===0)?('<span class="dzwrap">'+svg+'<svg class="dzbub" viewBox="0 0 100 150" width="190" height="285" aria-hidden="true"><g>'+drops+'</g></svg></span>'):svg.replace('</svg>','<g>'+drops+'</g></svg>');
   const carb=d.ing.some(i=>['Soda Water','Champagne','Sparkling Wine','Prosecco','Ginger Beer','Ginger Ale','Tonic Water','Cola'].includes(i.k));
   let zsvg=drinkSVG(d).replace('width="76" height="114"','width="300" height="450"');
   if(carb){ let bs='',sd=7; const rnd2=()=>{sd=(sd*37+11)%97;return sd/97;};
     for(let i=0;i<14;i++){ const bx=(34+rnd2()*32).toFixed(1), by=(58+rnd2()*62).toFixed(1), br=(0.8+rnd2()*1.6).toFixed(1), dur=(1.6+rnd2()*1.8).toFixed(1), top=(18+rnd2()*22).toFixed(1);
       bs+=`<circle cx="${bx}" cy="${by}" r="${br}" fill="#FFFFFF" opacity=".5"><animate attributeName="cy" values="${by};${top}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="${dur}s" repeatCount="indefinite"/></circle>`; }
-    zsvg=zsvg.replace('</svg>',`<g>${bs}</g></svg>`); }
+    zsvg=(zsvg.indexOf('<img')===0)?('<span class="dzwrap">'+zsvg+'<svg class="dzbub" viewBox="0 0 100 150" width="300" height="450" aria-hidden="true"><g>'+bs+'</g></svg></span>'):zsvg.replace('</svg>','<g>'+bs+'</g></svg>'); }
   const zoomHtml=`<div class="mkzoom"><div class="mkzoom-view">${zsvg}</div><div class="mkzoom-cap">${(CKT('zoomCap')||'仕上がり拡大 — {0}').replace('{0}',d.foam?(CKT('zoomFoam')||'泡の帽子'):(carb?(CKT('zoomFizz')||'炭酸の泡'):(CKT('zoomLayers')||'層と色のグラデーション')))}</div></div>`;
   mkStage().innerHTML=`<div style="display:flex;justify-content:center;padding:8px 0 4px">${svg}</div>${zoomHtml}`;
   mkSetText('mk-steplabel',(CKT('completePrefix')||'完成 — ')+d.name);
