@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>体の断層アトラス | お薬ガイド MEDICINE</title>
+<meta name="description" content="実CTデータ（TotalSegmentator dataset）から作った、頭頂から骨盤までの体の断層アトラス。層をめくりながら臓器・骨・血管などの名前と系統を見られます。">
+<style>
+  :root{
+    --bg:#eef3f2; --surface:#ffffff; --surface2:#e3ecea; --ink:#122b28; --ink2:#47635e;
+    --line:#cfddd9; --accent:#0b7285; --accent-ink:#ffffff; --accent-soft:#d9edf0;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+    line-height:1.65; font-size:16px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 48px}
+  .langrow{display:flex;justify-content:flex-end;gap:10px;margin-bottom:10px}
+  .sellabel{font-size:.85rem;color:var(--ink2);font-weight:700;display:flex;align-items:center;gap:6px}
+  .selbox{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+  .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;text-decoration:none;font-size:.95rem;margin-bottom:8px}
+  .backlink:hover{text-decoration:underline}
+  .intro{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .mark{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+  h1{font-size:1.45rem;margin:2px 0 6px;line-height:1.35}
+  .intro p{margin:0;color:var(--ink2);font-size:.95rem;max-width:760px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  #picked{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;display:none}
+  #picked.show{display:block}
+  #picked .pname{font-size:1.15rem;font-weight:800}
+  #picked .psys{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink2);margin-top:2px}
+  #picked .pdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+  #picked .pclose{float:right;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink2)}
+  .src{margin-top:16px;font-size:.85rem;color:var(--ink2)}
+  .src a{color:var(--accent)}
+  .note{margin-top:8px;font-size:.85rem;color:var(--ink2)}
+  .studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line)}
+  .sf-sig{font-weight:800;letter-spacing:.14em;font-size:.8rem;color:var(--ink2)}
+  .sf-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .sf-links a{color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
+  /* LayerStack stage: dark CT stage reads better slightly narrower on wide screens */
+  .ls-stage{max-width:860px;margin:0 auto}
+  .ls-bar{max-width:860px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langrow">
+    <label class="sellabel"><span id="langLbl">言語</span>
+      <select id="langSel" class="selbox">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="zh">中文（简体）</option>
+        <option value="zht">中文（繁體）</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+      </select>
+    </label>
+  </div>
+
+  <a class="backlink" href="./" id="backLink">← お薬ガイドに戻る</a>
+
+  <div class="intro">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8c2 1.2 4.5 1.8 7 1.8S17 9.2 19 8M5 15c2 1.2 4.5 1.8 7 1.8s5-.6 7-1.8"/></svg>
+    </div>
+    <div>
+      <h1 id="pageTitle">体の断層アトラス</h1>
+      <p id="pageLead">実際のCTスキャン（1名の被験者）から作った、頭頂から骨盤までの体の断面です。スクロール・ドラッグ・スライダーで層をめくると、臓器や骨、血管の位置と名前が分かります。名前をタップすると詳しく表示します。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="app"></div>
+    <div id="picked" role="status"></div>
+  </div>
+
+  <p class="note" id="rangeNote">収録範囲：頭頂〜骨盤（深さ 1.9〜79.2 cm、全28層）。この被験者のスキャン範囲が骨盤までのため、脚・足の層はありません。神経系は脊髄のみです（データセットの対象範囲による）。</p>
+
+  <p class="src" id="srcLine">
+    データ出典：<a href="https://doi.org/10.5281/zenodo.10047263" target="_blank" rel="noopener">TotalSegmentator dataset</a>
+    （small subset v2.0.1、被験者 s0812、University Hospital Basel、Wasserthal et al.）／ ライセンス：
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。
+    論文：Wasserthal et al., Radiology: Artificial Intelligence 2023（doi:10.1148/ryai.230024）。
+  </p>
+</div>
+
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">MEDICINE</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+
+<script src="atlas-assets/spring.js"></script>
+<script src="atlas-assets/layer-stack.js"></script>
+<script src="atlas-assets/atlas-data.js"></script>
+<script>
+'use strict';
+var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+var UI = {
+  title: {ja:'体の断層アトラス', en:'Body Slice Atlas', ko:'인체 단층 아틀라스', es:'Atlas de cortes del cuerpo', fr:'Atlas des coupes du corps', zh:'人体断层图谱', zht:'人體斷層圖譜', pt:'Atlas de cortes do corpo', de:'Körper-Schnittatlas', it:'Atlante delle sezioni del corpo'},
+  docTitle: {ja:'体の断層アトラス | お薬ガイド', en:'Body Slice Atlas | Medicine Guide', ko:'인체 단층 아틀라스 | 의약품 가이드', es:'Atlas de cortes del cuerpo | Guía de medicamentos', fr:'Atlas des coupes du corps | Guide des médicaments', zh:'人体断层图谱 | 药品指南', zht:'人體斷層圖譜 | 藥品指南', pt:'Atlas de cortes do corpo | Guia de medicamentos', de:'Körper-Schnittatlas | Medikamentenratgeber', it:'Atlante delle sezioni del corpo | Guida ai farmaci'},
+  lead: {
+    ja:'実際のCTスキャン（1名の被験者）から作った、頭頂から骨盤までの体の断面です。スクロール・ドラッグ・スライダーで層をめくると、臓器や骨、血管の位置と名前が分かります。名前をタップすると詳しく表示します。',
+    en:'Cross-sections of the body from the top of the head to the pelvis, built from a real CT scan (one subject). Scroll, drag, or use the slider to flip through the layers and see where organs, bones, and vessels are and what they are called. Tap a name to see details.',
+    ko:'실제 CT 스캔(피험자 1명)으로 만든 정수리부터 골반까지의 인체 단면입니다. 스크롤·드래그·슬라이더로 층을 넘기면 장기와 뼈, 혈관의 위치와 이름을 알 수 있습니다. 이름을 탭하면 자세히 표시됩니다.',
+    es:'Cortes del cuerpo desde la parte superior de la cabeza hasta la pelvis, creados a partir de una tomografía real (un sujeto). Desplázate, arrastra o usa el control deslizante para pasar las capas y ver dónde están los órganos, los huesos y los vasos, y cómo se llaman. Toca un nombre para ver los detalles.',
+    fr:'Coupes du corps, du sommet de la tête au bassin, réalisées à partir d’un scanner réel (un sujet). Faites défiler, glissez ou utilisez le curseur pour feuilleter les couches et voir où se trouvent les organes, les os et les vaisseaux, ainsi que leurs noms. Touchez un nom pour afficher les détails.',
+    zh:'这是根据真实CT扫描（1名受试者）制作的人体断面图，范围从头顶到骨盆。滚动、拖动或使用滑块翻动图层，即可查看器官、骨骼和血管的位置与名称。点按名称可查看详情。',
+    zht:'這是根據真實CT掃描（1名受試者）製作的人體斷面圖，範圍從頭頂到骨盆。捲動、拖曳或使用滑桿翻動圖層，即可查看器官、骨骼和血管的位置與名稱。點按名稱可查看詳情。',
+    pt:'Cortes do corpo do topo da cabeça à pelve, criados a partir de uma tomografia real (um sujeito). Role, arraste ou use o controle deslizante para folhear as camadas e ver onde ficam os órgãos, os ossos e os vasos, e como se chamam. Toque em um nome para ver os detalhes.',
+    de:'Körperschnitte vom Scheitel bis zum Becken, erstellt aus einem echten CT-Scan (eine Person). Scrollen, ziehen oder den Regler bewegen, um durch die Schichten zu blättern und zu sehen, wo Organe, Knochen und Gefäße liegen und wie sie heißen. Tippen Sie auf einen Namen, um Details zu sehen.',
+    it:'Sezioni del corpo dalla sommità della testa al bacino, create da una vera TAC (un soggetto). Scorri, trascina o usa il cursore per sfogliare gli strati e vedere dove si trovano organi, ossa e vasi e come si chiamano. Tocca un nome per vedere i dettagli.'},
+  back: {ja:'← お薬ガイドに戻る', en:'← Back to the Medicine Guide', ko:'← 의약품 가이드로 돌아가기', es:'← Volver a la Guía de medicamentos', fr:'← Retour au Guide des médicaments', zh:'← 返回药品指南', zht:'← 返回藥品指南', pt:'← Voltar ao Guia de medicamentos', de:'← Zurück zum Medikamentenratgeber', it:'← Torna alla Guida ai farmaci'},
+  langLbl: {ja:'言語', en:'Language', ko:'언어', es:'Idioma', fr:'Langue', zh:'语言', zht:'語言', pt:'Idioma', de:'Sprache', it:'Lingua'},
+  depth: {ja:'深さ', en:'Depth', ko:'깊이', es:'Profundidad', fr:'Profondeur', zh:'深度', zht:'深度', pt:'Profundidade', de:'Tiefe', it:'Profondità'},
+  layer: {ja:'層', en:'Layer', ko:'층', es:'Capa', fr:'Couche', zh:'层', zht:'層', pt:'Camada', de:'Schicht', it:'Strato'},
+  systems: {ja:'系統', en:'Systems', ko:'계통', es:'Sistemas', fr:'Systèmes', zh:'系统', zht:'系統', pt:'Sistemas', de:'Systeme', it:'Sistemi'},
+  hint: {ja:'スクロール / ドラッグ / ↑↓ で層をめくる', en:'Scroll, drag, or use ↑↓ to flip through layers', ko:'스크롤 / 드래그 / ↑↓ 로 층 넘기기', es:'Desplázate, arrastra o usa ↑↓ para pasar las capas', fr:'Défilez, glissez ou utilisez ↑↓ pour feuilleter les couches', zh:'滚动 / 拖动 / ↑↓ 翻动图层', zht:'捲動 / 拖曳 / ↑↓ 翻動圖層', pt:'Role, arraste ou use ↑↓ para folhear as camadas', de:'Scrollen, ziehen oder ↑↓, um durch die Schichten zu blättern', it:'Scorri, trascina o usa ↑↓ per sfogliare gli strati'},
+  fromTop: {ja:'頭頂から', en:'from the top of the head', ko:'정수리에서', es:'desde la parte superior de la cabeza', fr:'depuis le sommet de la tête', zh:'距头顶', zht:'距頭頂', pt:'do topo da cabeça', de:'ab dem Scheitel', it:'dalla sommità della testa'},
+  close: {ja:'閉じる', en:'Close', ko:'닫기', es:'Cerrar', fr:'Fermer', zh:'关闭', zht:'關閉', pt:'Fechar', de:'Schließen', it:'Chiudi'},
+  rangeNote: {
+    ja:'収録範囲：頭頂〜骨盤（深さ 1.9〜79.2 cm、全28層）。この被験者のスキャン範囲が骨盤までのため、脚・足の層はありません。神経系は脊髄のみです（データセットの対象範囲による）。',
+    en:'Coverage: top of the head to the pelvis (depth 1.9–79.2 cm, 28 layers). This subject’s scan ends at the pelvis, so there are no leg or foot layers. The nervous system shows the spinal cord only (the dataset’s scope).',
+    ko:'수록 범위: 정수리~골반(깊이 1.9~79.2cm, 총 28개 층). 이 피험자의 스캔 범위가 골반까지이므로 다리와 발의 층은 없습니다. 신경계는 척수만 표시됩니다(데이터셋의 대상 범위에 따름).',
+    es:'Cobertura: de la parte superior de la cabeza a la pelvis (profundidad 1,9–79,2 cm, 28 capas). La exploración de este sujeto termina en la pelvis, por lo que no hay capas de piernas ni pies. El sistema nervioso muestra solo la médula espinal (alcance del conjunto de datos).',
+    fr:'Couverture : du sommet de la tête au bassin (profondeur 1,9–79,2 cm, 28 couches). Le scanner de ce sujet s’arrête au bassin : il n’y a donc pas de couches pour les jambes ni les pieds. Le système nerveux ne montre que la moelle épinière (portée du jeu de données).',
+    zh:'收录范围：头顶至骨盆（深度1.9～79.2厘米，共28层）。该受试者的扫描范围止于骨盆，因此没有腿部和足部的图层。神经系统仅显示脊髓（取决于数据集的收录范围）。',
+    zht:'收錄範圍：頭頂至骨盆（深度1.9～79.2厘米，共28層）。該受試者的掃描範圍止於骨盆，因此沒有腿部和足部的圖層。神經系統僅顯示脊髓（取決於資料集的收錄範圍）。',
+    pt:'Cobertura: do topo da cabeça à pelve (profundidade 1,9–79,2 cm, 28 camadas). A tomografia deste sujeito termina na pelve, por isso não há camadas de pernas nem pés. O sistema nervoso mostra apenas a medula espinhal (âmbito do conjunto de dados).',
+    de:'Abdeckung: vom Scheitel bis zum Becken (Tiefe 1,9–79,2 cm, 28 Schichten). Der Scan dieser Person endet am Becken, daher gibt es keine Bein- oder Fußschichten. Das Nervensystem zeigt nur das Rückenmark (Umfang des Datensatzes).',
+    it:'Copertura: dalla sommità della testa al bacino (profondità 1,9–79,2 cm, 28 strati). La scansione di questo soggetto termina al bacino, quindi non ci sono strati di gambe e piedi. Il sistema nervoso mostra solo il midollo spinale (ambito del set di dati).'},
+  srcPre: {ja:'データ出典：', en:'Data source: ', ko:'데이터 출처: ', es:'Fuente de datos: ', fr:'Source des données : ', zh:'数据来源：', zht:'資料來源：', pt:'Fonte de dados: ', de:'Datenquelle: ', it:'Fonte dei dati: '},
+  srcMid: {ja:'（small subset v2.0.1、被験者 s0812、University Hospital Basel、Wasserthal et al.）／ ライセンス：', en:' (small subset v2.0.1, subject s0812, University Hospital Basel, Wasserthal et al.) / License: ', ko:' (small subset v2.0.1, 피험자 s0812, University Hospital Basel, Wasserthal et al.) / 라이선스: ', es:' (subconjunto pequeño v2.0.1, sujeto s0812, University Hospital Basel, Wasserthal et al.) / Licencia: ', fr:' (petit sous-ensemble v2.0.1, sujet s0812, University Hospital Basel, Wasserthal et al.) / Licence : ', zh:'（小型子集 v2.0.1，受试者 s0812，University Hospital Basel，Wasserthal et al.）／ 许可证：', zht:'（小型子集 v2.0.1，受試者 s0812，University Hospital Basel，Wasserthal et al.）／ 授權：', pt:' (subconjunto pequeno v2.0.1, sujeito s0812, University Hospital Basel, Wasserthal et al.) / Licença: ', de:' (kleine Teilmenge v2.0.1, Person s0812, University Hospital Basel, Wasserthal et al.) / Lizenz: ', it:' (piccolo sottoinsieme v2.0.1, soggetto s0812, University Hospital Basel, Wasserthal et al.) / Licenza: '},
+  srcPost: {ja:'。論文：Wasserthal et al., Radiology: Artificial Intelligence 2023（doi:10.1148/ryai.230024）。', en:'. Paper: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', ko:'. 논문: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', es:'. Artículo: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', fr:'. Article : Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', zh:'。论文：Wasserthal et al., Radiology: Artificial Intelligence 2023（doi:10.1148/ryai.230024）。', zht:'。論文：Wasserthal et al., Radiology: Artificial Intelligence 2023（doi:10.1148/ryai.230024）。', pt:'. Artigo: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', de:'. Paper: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).', it:'. Articolo: Wasserthal et al., Radiology: Artificial Intelligence 2023 (doi:10.1148/ryai.230024).'}
+};
+
+function storedLang() {
+  var v = null;
+  try { v = localStorage.getItem('studio-lang'); } catch (e) {}
+  return LANGS.indexOf(v) >= 0 ? v : 'ja';
+}
+var LANG = storedLang();
+
+function pick(o) {
+  if (!o) return '';
+  return o[LANG] || o.en || o.ja || '';
+}
+/* Label names: missing translations stay missing in the data (registered remainder).
+   Display fallback is ja, then en — never an invented translation. */
+function pickName(names) {
+  if (!names) return '';
+  if (names[LANG]) return names[LANG];
+  return names.ja || names.en || '';
+}
+
+var data = window.ATLAS_DATA;
+var layers = data.layers.map(function (L) {
+  return {
+    id: L.id,
+    depth: L.depth,
+    depthLabel: null, /* filled per language below */
+    img: L.img,
+    overlays: L.overlays,
+    labels: L.labels
+  };
+});
+function fillDepthLabels() {
+  layers.forEach(function (L, i) {
+    var o = {};
+    LANGS.forEach(function (lg) {
+      var u = UI.layer[lg] || UI.layer.en;
+      o[lg] = u + ' ' + (i + 1) + ' / ' + layers.length + ' — ' + UI.fromTop[lg] + ' ' + L.depth.toFixed(1) + ' cm';
+    });
+    L.depthLabel = o;
+  });
+}
+fillDepthLabels();
+
+var sysById = {};
+data.systems.forEach(function (s) { sysById[s.id] = s; });
+
+var pickedEl = document.getElementById('picked');
+function showPicked(label, layer) {
+  var name = pickName(label.names);
+  var sys = label.system ? sysById[label.system] : null;
+  pickedEl.innerHTML = '';
+  var close = document.createElement('button');
+  close.type = 'button'; close.className = 'pclose'; close.textContent = pick(UI.close);
+  close.addEventListener('click', function () { pickedEl.classList.remove('show'); });
+  var nm = document.createElement('div'); nm.className = 'pname'; nm.textContent = name;
+  pickedEl.appendChild(close); pickedEl.appendChild(nm);
+  if (sys) {
+    var row = document.createElement('div'); row.className = 'psys';
+    var dot = document.createElement('span'); dot.className = 'pdot'; dot.style.background = sys.color;
+    row.appendChild(dot);
+    row.appendChild(document.createTextNode(pickName(sys.names) + ' — ' + pick(UI.fromTop) + ' ' + layer.depth.toFixed(1) + ' cm'));
+    pickedEl.appendChild(row);
+  }
+  pickedEl.classList.add('show');
+  pickedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+var viewer = LayerStack.create(document.getElementById('app'), {
+  layers: layers,
+  systems: data.systems,
+  unit: 'cm',
+  lang: LANG,
+  ui: { depth: UI.depth, layer: UI.layer, systems: UI.systems, hint: UI.hint },
+  onSelect: showPicked
+});
+window.__atlasViewer = viewer;
+viewer.ready.then(function () { window.__atlasReady = true; });
+
+function applyLang() {
+  document.documentElement.lang = LANG === 'zht' ? 'zh-Hant' : LANG;
+  document.title = pick(UI.docTitle);
+  document.getElementById('pageTitle').textContent = pick(UI.title);
+  document.getElementById('pageLead').textContent = pick(UI.lead);
+  document.getElementById('backLink').textContent = pick(UI.back);
+  document.getElementById('langLbl').textContent = pick(UI.langLbl);
+  document.getElementById('rangeNote').textContent = pick(UI.rangeNote);
+  var src = document.getElementById('srcLine');
+  src.innerHTML = '';
+  src.appendChild(document.createTextNode(pick(UI.srcPre)));
+  var a1 = document.createElement('a');
+  a1.href = 'https://doi.org/10.5281/zenodo.10047263'; a1.target = '_blank'; a1.rel = 'noopener';
+  a1.textContent = 'TotalSegmentator dataset';
+  src.appendChild(a1);
+  src.appendChild(document.createTextNode(pick(UI.srcMid)));
+  var a2 = document.createElement('a');
+  a2.href = 'https://creativecommons.org/licenses/by/4.0/'; a2.target = '_blank'; a2.rel = 'noopener';
+  a2.textContent = 'CC BY 4.0';
+  src.appendChild(a2);
+  src.appendChild(document.createTextNode(pick(UI.srcPost)));
+  viewer.setLang(LANG);
+  if (pickedEl.classList.contains('show')) pickedEl.classList.remove('show');
+}
+var langSel = document.getElementById('langSel');
+langSel.value = LANG;
+langSel.addEventListener('change', function () {
+  LANG = langSel.value;
+  try { localStorage.setItem('studio-lang', LANG); } catch (e) {}
+  applyLang();
+});
+applyLang();
+</script>
+</body>
+</html>
