@@ -310,3 +310,29 @@
     if (n > 70) clearInterval(t);
   }, 400);
 })();
+
+/* lane-f pilot (2026-12-25, DC-E9 named return): load the shared
+   LayerLanding helper and mount the named return button. Addition only —
+   the deeplink receivers above are untouched. When the visitor arrived
+   from another entrance (e.g. the questions entrance), the button reads
+   "← <origin name>に戻る" and restores that page's state; on a direct
+   open it falls back to a FILM top button. */
+(function () {
+  if (window.__laneFReturn) return;
+  window.__laneFReturn = true;
+  var mounted = false;
+  function mount() {
+    if (mounted || !window.LayerLanding) return false;
+    mounted = true;
+    try {
+      window.LayerLanding.mountReturn({ roomName: 'FILM', roomTopUrl: './', fallback: 'room' });
+    } catch (e) {}
+    return true;
+  }
+  if (window.LayerLanding) { mount(); return; }
+  var s = document.createElement('script');
+  s.src = new URL('../shared/landing.js', location.href).toString();
+  s.onload = function () { mount(); };
+  (document.head || document.documentElement).appendChild(s);
+  var n = 0, t = setInterval(function () { if (mount() || ++n > 60) clearInterval(t); }, 300);
+})();
