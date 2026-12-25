@@ -31,6 +31,7 @@ museumCard: { ja: "所蔵館", en: "Holding museum", ko: "소장 박물관", es:
 museumCardBtn: { ja: "美術館カードで見る", en: "View the museum card", ko: "박물관 카드로 보기", es: "Ver la ficha del museo", fr: "Voir la fiche du musée", zh: "查看博物馆卡片", zht: "查看博物館卡片", pt: "Ver o cartão do museu", de: "Museumskarte ansehen", it: "Vedi la scheda del museo" },
 lensTitle: { ja: "あらゆる視点", en: "Every Angle", ko: "모든 시점", es: "Todos los ángulos", fr: "Tous les angles", zh: "多重视角", zht: "多重視角", pt: "Todos os ângulos", de: "Alle Blickwinkel", it: "Ogni angolazione" },
 lensNote: { ja: "この作品を、それぞれの学問の目で読む。", en: "This work, read through the eyes of each discipline.", ko: "이 작품을 각 학문의 눈으로 읽는다.", es: "Esta obra, leída con los ojos de cada disciplina.", fr: "Cette œuvre, lue avec les yeux de chaque discipline.", zh: "用每门学问的眼睛来读这件作品。", zht: "用每門學問的眼睛來讀這件作品。", pt: "Esta obra, lida com os olhos de cada disciplina.", de: "Dieses Werk, mit den Augen jeder Disziplin gelesen.", it: "Quest'opera, letta con gli occhi di ogni disciplina." },
+lensMissing: { ja: "まだ書かれていない視点", en: "Viewpoints not yet written", ko: "아직 쓰이지 않은 시점", es: "Puntos de vista aún no escritos", fr: "Points de vue pas encore écrits", zh: "尚未写下的视角", zht: "尚未寫下的視角", pt: "Pontos de vista ainda não escritos", de: "Noch nicht geschriebene Blickwinkel", it: "Punti di vista non ancora scritti" },
 related: { ja: "関連する作品", en: "Related works", ko: "관련 작품", es: "Obras relacionadas", fr: "Œuvres liées", zh: "相关作品", zht: "相關作品", pt: "Obras relacionadas", de: "Verwandte Werke", it: "Opere correlate" },
 fArtist: { ja: "作者", en: "Artist", ko: "작가", es: "Artista", fr: "Artiste", zh: "作者", zht: "作者", pt: "Artista", de: "Künstler", it: "Artista" },
 fYear: { ja: "制作年", en: "Year", ko: "제작 연도", es: "Año", fr: "Année", zh: "创作年份", zht: "創作年份", pt: "Ano", de: "Jahr", it: "Anno" },
@@ -240,6 +241,10 @@ function openDetail(key, pushOnly) {
       var body = w.lenses[k][lang] || w.lenses[k].en || w.lenses[k].ja || "";
       html += '<div class="lens"><h4>' + t(LENSES[k]) + "</h4><p>" + esc(body) + "</p></div>";
     });
+    var missingLens = LENS_ORDER.filter(function (k) { return !(w.lenses && w.lenses[k]); });
+    if (missingLens.length) {
+      html += '<p class="lens-note lens-missing">' + ui("lensMissing") + ": " + missingLens.map(function (k) { return t(LENSES[k]); }).join(" · ") + "</p>";
+    }
     html += "</section>";
   }
   var rel = works.filter(function (o) {
