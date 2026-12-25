@@ -44,7 +44,7 @@ section.view{display:none} section.view.on{display:block}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;box-shadow:0 2px 8px rgba(29,36,51,.06);transition:transform .15s ease, box-shadow .15s ease;display:flex;flex-direction:column}
 .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .tile .art{aspect-ratio:4/3;width:100%;display:block}
-img.art{object-fit:cover;background:#EFE6D8}
+img.art{object-fit:contain;background:#EFE6D8}
 .tile .tt{padding:9px 11px 11px}
 .tile .sc{font-size:10.5px;font-weight:700;letter-spacing:.08em}
 .tile h3{font-size:14.5px;line-height:1.4;margin:2px 0 3px;font-family:"Hiragino Mincho ProN","Shippori Mincho",serif}
@@ -59,7 +59,8 @@ img.art{object-fit:cover;background:#EFE6D8}
 .sheet .shead button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
 .sheet .shead .back{visibility:hidden}
 .sheet .shead .back.show{visibility:visible}
-.sheet .art{width:100%;aspect-ratio:16/8;display:block}
+.sheet .sheet-art{display:block;width:100%;aspect-ratio:16/8;background:#EFE6D8}
+.sheet .art{width:100%;height:100%;display:block}
 .sbody{padding:16px 20px 0}
 .sbody .sc{font-size:11px;font-weight:700;letter-spacing:.1em}
 .sbody h2{font-family:"Hiragino Mincho ProN","Shippori Mincho",serif;font-size:clamp(21px,4.4vw,30px);margin:2px 0 6px}
@@ -186,8 +187,9 @@ footer .rep{margin-top:14px;background:none;border:1px solid var(--line);color:v
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>
-<script src="../shared/poster-viewer.js" data-lpv-bind="#sheetBody>img.art"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind="#sheetBody .art"></script>
 </body></html>

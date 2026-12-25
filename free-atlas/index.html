@@ -223,7 +223,8 @@ details.fold[open ]>summary::after{content:"–"}
   font:inherit;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}
 .fimg{display:block;aspect-ratio:4/3;background:#1C0207;overflow:hidden;position:relative;
   transition:aspect-ratio .5s var(--ease-out)}
-.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fimg img{width:100%;height:100%;object-fit:contain;display:block}
+.fimg::after{z-index:2}
 /* plate mark — the indented hairline an etching press leaves around the
    image, drawn inside the frame so it never covers the subject. */
 .fimg::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,232,235,.09);
@@ -808,7 +809,7 @@ function srcList(list){
 }
 function faceImg(id,name){
   var src=(window.__ATLAS_IMG__||{})[id];
-  if(src) return '<span class="fimg"><img src="'+src+'" alt="'+esc(name)+'" loading="lazy" decoding="async"></span>';
+  if(src) return '<span class="fimg afit"><img src="'+src+'" alt="'+esc(name)+'" loading="lazy" decoding="async"></span>';
   return '<span class="fimg"><span class="ph">¥0</span></span>';
 }
 function recordHTML(rec,D){
@@ -3259,6 +3260,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   <script src="free-atlas-dual.js" defer></script>
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js" defer></script>
+<script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
 </body>

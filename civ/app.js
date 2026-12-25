@@ -162,7 +162,7 @@ var stack = [];
 function tierName(t){ return t==="product" ? T.tProduct : t==="mechanism" ? T.tMechanism : T.tPrinciple; }
 function detailHTML(n){
   var c = C[n.id];
-  var hero = c ? '<img class="heroimg" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
+  var hero = c ? '<span class="afit civ-hero"><img class="heroimg" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'"></span>'
                : '<div class="plateHero">' + esc(nm(n).charAt(0)) + '</div>';
   var meta = '<span>' + esc(T.stage) + ': ' + esc(stageName[n.stage]) + '</span><span>' + esc(T.branch) + ': ' + esc(branchName[n.branch]) + '</span><span>' + esc(T.tier) + ': ' + esc(tierName(n.tier)) + '</span><span>' + esc(T.diff) + ' ' + "★".repeat(n.diff) + '</span>';
   var h = '<div class="topbar"><button data-act="back"' + (stack.length ? '' : ' style="visibility:hidden" aria-hidden="true" tabindex="-1"') + '>' + esc(stack.length ? T.back : T.close) + '</button><span class="ttl">CIVILIZATION ROADMAP</span><button data-act="close">' + esc(T.close) + '</button></div>' +

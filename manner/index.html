@@ -112,8 +112,10 @@ details.folk .vd{display:inline-block; font-size:11px; border:1px solid var(--wi
 .ent img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
 .ent .en{display:block; padding:8px 10px; font-weight:700; font-size:14px; color:var(--ink)}
 .ent .ec{font-weight:400; color:var(--ink2); font-size:12px}
-.entbanner{width:100%; aspect-ratio:21/9; object-fit:cover; display:block; border-radius:12px; margin-bottom:12px}
-.cimg{width:100%; aspect-ratio:16/7; object-fit:cover; display:block; border-radius:10px; margin-bottom:8px}
+.entbanner-wrap{display:block; width:100%; aspect-ratio:21/9; border-radius:12px; margin-bottom:12px}
+.entbanner{width:100%; height:100%; object-fit:contain; display:block}
+.cimg-wrap{display:block; width:100%; aspect-ratio:16/7; border-radius:10px; margin-bottom:8px}
+.cimg{width:100%; height:100%; object-fit:contain; display:block}
 </style>
 <style>
 .hero-fold{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.14em;cursor:pointer;font-family:sans-serif}
@@ -138,7 +140,7 @@ details.ccard summary::after{content:"\25B8";position:absolute;right:4px;top:2px
 details.ccard[open ] summary::after{transform:rotate(90deg)}
 details.ccard h3{display:inline;margin:0}
 details.ccard .ccount{font-size:12.5px;color:var(--ink2);font-family:sans-serif}
-details.ccard .cimg{margin-top:10px}
+details.ccard .cimg-wrap{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2252,6 +2254,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   <script src="manner-dual.js" defer></script>
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js"></script>
+<script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>

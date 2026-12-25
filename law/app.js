@@ -125,7 +125,8 @@ const PROPS = {
   vase:(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 -28 h16 l-3 10 q10 6 8 20 q-2 16 -13 24 l-3 -18 l6 -8 l-9 -4 l3 -12 Z" fill="${c}"/><path d="M5 -28 l6 12 l-8 5 l7 8 l-4 16 l-8 7 q-12 -8 -14 -24 q-2 -14 8 -20 l-3 -10 Z" fill="${c}" opacity=".62"/><path d="M-30 30 h60" stroke="#8A6D4B" stroke-width="4" stroke-linecap="round"/></g>`
 };
 function tileArt(card, big){
-  return `<img class="art" src="img/${card.id}.jpg" alt="" loading="lazy" style="display:block;width:100%">`;
+  const im = `<img class="art" src="img/${card.id}.jpg" alt="" loading="lazy" style="display:block;width:100%">`;
+  return big ? `<span class="afit sheet-art">${im}</span>` : im;
 }
 
 /* ============ app logic ============ */

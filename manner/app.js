@@ -97,13 +97,13 @@ function renderScenes() {
       return `<button class="ent" data-scene="${n}"><img src="img/ent/ENT-S${String(n).padStart(2, "0")}.jpg" alt="" loading="lazy"><span class="en">${esc(nm)}<span class="ec"> — ${cnt}</span></span></button>`;
     }).join("") + `</div>`;
   } else if (sceneFilter > 0) {
-    head = `<img class="entbanner" src="img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt="">`;
+    head = `<span class="afit entbanner-wrap"><img class="entbanner" src="img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt=""></span>`;
   }
   return `<div class="chips">${chips}</div>${subs}${head}` +
     (list.length ? list.map(ruleCard).join("") : `<p class="empty">—</p>`);
 }
 function renderCountries() {
-  return D.countries.map(c => `<details class="ccard"><summary><h3>${esc(L(c, "name"))}</h3><span class="ccount">${c.items.length}</span></summary><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy">
+  return D.countries.map(c => `<details class="ccard"><summary><h3>${esc(L(c, "name"))}</h3><span class="ccount">${c.items.length}</span></summary><span class="afit cimg-wrap"><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy"></span>
     ${c.items.map(i => `<p class="it"><b>${esc(L(i, "topic"))}</b>：${esc(L(i, "text"))}</p>`).join("")}</details>`).join("");
 }
 function renderCompare() {

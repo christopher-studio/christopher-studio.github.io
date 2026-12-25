@@ -135,7 +135,7 @@ footer{max-width:1240px; margin:0 auto; padding:0 18px 26px; color:var(--dim); f
 .dbtn:hover{border-color:var(--amber); color:var(--amber);}
 .dbtn.close{margin-left:auto;}
 #detail .hero{border-radius:18px; overflow:hidden; border:1px solid var(--edge); background:var(--rack2);}
-#detail .hero img{width:100%; max-height:46dvh; object-fit:cover; display:block;}
+#detail .hero img{width:100%; max-height:46dvh; object-fit:contain; display:block;}
 #detail .credit{color:var(--dim); font-size:11px; padding:7px 12px; line-height:1.5;}
 #detail .credit a{color:var(--dim);}
 #detail h2.dtitle{font-family:var(--display); font-size:clamp(22px,4vw,32px); line-height:1.25; margin:18px 0 6px;}
@@ -256,7 +256,7 @@ footer{max-width:1240px; margin:0 auto; padding:0 18px 26px; color:var(--dim); f
       <button class="dbtn" id="btnBack" hidden></button>
       <button class="dbtn close" id="btnClose"></button>
     </div>
-    <div class="hero" id="d-hero" hidden>
+    <div class="hero afit" id="d-hero" hidden>
       <img id="d-img" alt="">
       <div class="credit" id="d-credit"></div>
     </div>
@@ -272,6 +272,7 @@ footer{max-width:1240px; margin:0 auto; padding:0 18px 26px; color:var(--dim); f
 <script src="data.js"></script>
 <script src="photo-expand.js"></script>
 <script src="app.js"></script>
+<script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>

@@ -39,7 +39,7 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 48px}
 .today{margin:22px 0 6px;background:var(--panel);color:var(--ink);border-radius:6px;
   border:1px solid var(--gilt);outline:3px solid rgba(193,154,61,.25);overflow:hidden}
 .today-in{display:grid;grid-template-columns:1fr;gap:0}
-.today-img{min-height:260px;background:#111;background-size:cover;background-position:center;cursor:pointer}
+.today-img{min-height:260px;background:#111;cursor:pointer}
 .today-body{padding:18px 20px 20px}
 .today-kicker{font-size:12px;letter-spacing:.22em;color:var(--gilt2);font-weight:700}
 .today-title{font-family:var(--serif);font-size:clamp(24px,4.6vw,36px);margin:6px 0 2px;line-height:1.25}
@@ -199,7 +199,7 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 48px}
   border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
 .d-nav .sp{flex:1}
 .d-hero{background:var(--panel);border:1px solid var(--gilt);padding:10px;border-radius:6px}
-.d-hero img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#100e0c;cursor:zoom-in}
+.d-hero img{display:block;width:100%;max-height:62vh;object-fit:contain;cursor:zoom-in}
 .d-credit{font-size:11px;color:var(--ink-soft);background:var(--panel);padding:6px 12px 10px;line-height:1.6}
 .d-head{margin:18px 2px 0}
 .d-title{font-family:var(--serif);font-size:clamp(26px,5vw,40px);margin:0;line-height:1.25}
@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 <main>
   <section class="today" id="todaySec" aria-label="Today">
     <div class="today-in">
-      <div class="today-img" id="todayImg" role="img"></div>
+      <div class="today-img afit-bg" id="todayImg" role="img"></div>
       <div class="today-body">
         <div class="today-kicker" data-i18n="todayKicker"></div>
         <h2 class="today-title" id="todayTitle"></h2>
@@ -513,6 +513,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 
 </style>
 <script src="../shared/poster-sort.js" defer></script>
+<script src="../shared/artfit.js"></script>
 <script src="app.js"></script>
 <script src="study.js"></script>
 <script src="flipside-art.js"></script>

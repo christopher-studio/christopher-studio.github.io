@@ -55,7 +55,7 @@
     var vid = spk ? spk.getAttribute('data-speak') : null;
     var frag = '';
     if (vid && ILLUS[vid]) {
-      frag += '<img class="d-illus" src="' + esc(ILLUS[vid]) + '" alt="" onerror="this.remove()">';
+      frag += '<span class="afit d-illus-wrap"><img class="d-illus" src="' + esc(ILLUS[vid]) + '" alt="" onerror="this.parentElement.remove()"></span>';
     }
     var m = MEAN[sid + '|' + genre];
     if (m) {

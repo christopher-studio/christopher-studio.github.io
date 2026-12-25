@@ -221,7 +221,8 @@ function renderToday() {
   var now = new Date();
   var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
   var w = works[seed % works.length];
-  document.getElementById("todayImg").style.backgroundImage = "url(" + w.img + ")";
+  var __ti = document.getElementById("todayImg");
+  if (window.LayerArtFit) LayerArtFit.setBg(__ti, w.img); else __ti.style.backgroundImage = "url(" + w.img + ")";
   document.getElementById("todayTitle").textContent = wt(w, "title");
   document.getElementById("todayMeta").textContent = wt(w, "artist") + " · " + yearLabel(w.year) + " · " + wt(w, "holder");
   document.getElementById("todaySum").textContent = wt(w, "summary");
@@ -245,7 +246,7 @@ function openDetail(key, pushOnly) {
   if (stack[stack.length - 1] !== key) stack.push(key);
   var d = document.getElementById("detail");
   var html = "";
-  html += '<div class="d-hero"><img id="dImg" src="' + w.imgLg + '" alt="' + esc(wt(w, "title")) + '"></div>';
+  html += '<div class="d-hero afit"><img id="dImg" src="' + w.imgLg + '" alt="' + esc(wt(w, "title")) + '"></div>';
   html += '<div class="d-credit">' + ui("imgCredit") + ": " + esc(w.credit || "") + (w.license ? " · " + esc(w.license) : "") + (w.qid ? ' · Wikidata <a href="https://www.wikidata.org/wiki/' + w.qid + '" target="_blank" rel="noopener">' + w.qid + "</a>" : "") + "</div>";
   html += '<div class="d-head"><h2 class="d-title">' + esc(wt(w, "title")) + '</h2><p class="d-artist">' + esc(wt(w, "artist")) + "</p></div>";
   html += '<p class="d-sum">' + esc(wt(w, "summary")) + "</p>";

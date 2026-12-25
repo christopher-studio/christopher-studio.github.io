@@ -73,7 +73,7 @@
       '<div class="cul-bar">' +
       (stack.length > 0 ? '<button class="cul-btn" id="culBack">' + esc(t.back) + '</button>' : '') +
       '<button class="cul-btn" id="culClose">' + esc(t.close) + '</button></div>' +
-      '<img class="cul-hero" src="' + esc(r.img) + '" alt="" onerror="this.remove()">' +
+      '<span class="afit cul-hero-wrap"><img class="cul-hero" src="' + esc(r.img) + '" alt="" onerror="this.parentNode.remove()"></span>' +
       '<h3 class="cul-title">' + esc(tx(r.name)) + ' <span class="cul-yr">' + esc(r.year) + '</span></h3>' +
       '<p class="cul-head">' + esc(bt(r.head)) + '</p>' +
       '<h4 class="cul-sh">' + esc(t.spec) + '</h4><p>' + esc(bt(r.spec)) + '</p>' +

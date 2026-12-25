@@ -74,7 +74,8 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 #detailOverlay{position:fixed;inset:0;z-index:80;background:rgba(16,14,8,.62);display:none;overflow-y:auto}
 #detailOverlay.open{display:block}
 .sheet{background:var(--paper);max-width:860px;margin:0 auto;min-height:100%;box-shadow:var(--shadow)}
-.sheet .heroimg{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;background:var(--night2)}
+.sheet .civ-hero{display:block;width:100%;aspect-ratio:16/8;background:var(--night2)}
+.sheet .heroimg{width:100%;height:100%;object-fit:contain;display:block}
 .sheet .plateHero{width:100%;aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--night2),var(--night));color:var(--gold);font-size:110px;font-family:Georgia,serif}
 .sheet .body{padding:18px 20px 44px}
 .sheet h2{font-size:26px;margin:4px 0 2px;line-height:1.4}
@@ -153,6 +154,7 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 
 <script src="data.js"></script>
 <script src="data-content.js"></script>
+<script src="../shared/artfit.js"></script>
 <script src="app.js"></script>
 <script src="../shared/poster-sort.js" defer></script>
 <script src="../shared/app-install.js"></script>

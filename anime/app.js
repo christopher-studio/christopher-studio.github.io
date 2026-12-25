@@ -272,7 +272,7 @@ function renderToday() {
   $("#today-study-hd").textContent = T("todayStudy");
   if (W.length) {
     const w = W[dayIndex(W.length)];
-    $("#today-anime").innerHTML = `<div class="today-flex"><img src="${esc(w.img)}" alt=""><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(nameL(w.studio)) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
+    $("#today-anime").innerHTML = `<div class="today-flex"><span class="afit"><img src="${esc(w.img)}" alt=""></span><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(nameL(w.studio)) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
     $("#today-anime").querySelector("img").onclick = () => openWork(w.id);
     $("#today-anime").querySelector(".tt").style.cursor = "pointer";
     $("#today-anime").querySelector(".tt").onclick = () => openWork(w.id);
@@ -569,7 +569,7 @@ function openWorkFull(id) {
   const _sh = $("#modal .sheet"); if (_sh) _sh.scrollTop = 0;
   const genres = (w.genres || []).map(g => (GENRES[g] && LT(GENRES[g])) || g).join(" / ");
   $("#modal-body").innerHTML = `
-    <div class="m-flex"><img src="${esc(w.img)}" alt=""><div>
+    <div class="m-flex"><span class="afit"><img src="${esc(w.img)}" alt=""></span><div>
       <div class="mt">${esc(workTitle(w))}</div>
       <div class="mo">${esc(w.originalTitle || "")}</div>
       <dl class="m-rows">
@@ -588,7 +588,7 @@ function openSong(id) {
   const s = S.find(x => x.id === id); if (!s) return;
   mhistNote("song", id);
   $("#modal-body").innerHTML = `
-    <div class="m-flex"><img src="${esc(s.img)}" alt=""><div>
+    <div class="m-flex"><span class="afit"><img src="${esc(s.img)}" alt=""></span><div>
       <div class="mt">${esc(s.title)}</div>
       <div class="mo">${esc(nameA(s.artist))}</div>
       <dl class="m-rows">

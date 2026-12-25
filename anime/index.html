@@ -61,7 +61,8 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 .today-card.clp .hd::after{transform:rotate(-90deg)}
 .today-card.clp>:not(.hd){display:none}
 .today-flex{display:flex;gap:14px;padding:12px 16px 16px}
-.today-flex img{width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#22264a}
+.today-flex .afit{width:104px;aspect-ratio:2/3;border-radius:10px;flex:0 0 auto;align-self:flex-start;background:#22264a}
+.today-flex img{width:100%;height:100%;object-fit:contain;border-radius:10px;display:block}
 .today-flex .tt{font-size:17px;font-weight:700;line-height:1.4}
 .today-flex .meta{color:var(--mut);font-size:12.5px;margin:3px 0 8px}
 .today-flex .vp{font-size:13.5px;color:var(--ink)}
@@ -161,8 +162,9 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 #modal .backbtn{position:absolute;top:12px;right:56px;height:36px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;line-height:1;z-index:2;display:none;color:var(--tx)}
 #modal .backbtn.show{display:block}
 .m-flex{display:flex;gap:16px}
-.m-flex img{width:148px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;flex:0 0 auto;background:#22264a}
-@media(max-width:560px){.m-flex{flex-direction:column}.m-flex img{width:128px}}
+.m-flex .afit{width:148px;aspect-ratio:2/3;border-radius:12px;flex:0 0 auto;align-self:flex-start;background:#22264a}
+.m-flex img{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block}
+@media(max-width:560px){.m-flex{flex-direction:column}.m-flex .afit{width:128px}}
 .m-flex .mt{font-size:20px;font-weight:800;line-height:1.35}
 .m-flex .mo{color:var(--mut);font-size:13px;margin-top:2px}
 .m-rows{margin-top:12px;font-size:13.5px}
@@ -301,6 +303,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 <script src="study-data.js"></script>
 <script src="studios-data.js"></script>
 <script src="../shared/poster-sort.js" defer></script>
+<script src="../shared/artfit.js"></script>
 <script src="app.js"></script>
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js"></script>
