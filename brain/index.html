@@ -1871,6 +1871,18 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
      mode. Default view = shelf list. */
   var BV_VIEW_ORDER = ["rings", "brain", "globe", "stars", "list"];
   var BV_DEFAULT_MODE = "rings";
+  /* 2026-12-25 (owner's real-device report): a small swipe in the
+     globe / brain view reloaded the page (pull-to-refresh armed from
+     the head zone or the report-footer overlay over the stage), and
+     the boot path then forced the default view — the chosen mode
+     was lost to a gesture. The mode may change ONLY on an explicit
+     tab tap: setView() persists the choice for the session, and the
+     boot path restores it instead of forcing the default. A fresh
+     session still opens on the default view, exactly as before. */
+  function bvBootView() {
+    try { var s = sessionStorage.getItem("bv-view"); if (s && BV_VIEW_ORDER.indexOf(s) >= 0) return s; } catch (e) {}
+    return BV_DEFAULT_MODE;
+  }
   var mode = "list";
   function viewOf() { return mode === "list" ? "list" : mode === "brain" ? "brain" : mode === "stars" ? "stars" : (arrange === "sphere" ? "globe" : "rings"); }
   function hintForView(v) { return v === "rings" ? L("hintRings") : v === "globe" ? L("hintSphere") : v === "brain" ? L("hintBrain") : v === "stars" ? L("hintStars") : L("hintList"); }
@@ -2152,7 +2164,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     dataReady = true;
     builtLang = lang();
     resize();
-    if (viewOf() !== BV_DEFAULT_MODE) setView(BV_DEFAULT_MODE);
+    if (viewOf() !== bvBootView()) setView(bvBootView());
     runBoot();
     /* Address-code deep link: #t=<base36 library index> opens that
        topic's full article directly. */
@@ -4282,6 +4294,7 @@ function geoClassify(title, body, genreCode, idx) {
      remain as thin shims for legacy callers and probes. */
   function setView(v) {
     if (!dataReady) return;
+    try { sessionStorage.setItem("bv-view", v); } catch (e) {}
     if (v === viewOf()) { root.classList.toggle("bv-listmode", v === "list"); if (v === "list") buildList(); return; }
     stopGlide();
     var prevMode = mode;
@@ -5633,12 +5646,15 @@ function geoClassify(title, body, genreCode, idx) {
     if (view.classList.contains("open")) enter();
   }
   function enter() {
-    if (!built) { buildSkeleton(); viewBtns[BV_DEFAULT_MODE].classList.add("on"); }
+    if (!built) { buildSkeleton(); viewBtns[bvBootView()].classList.add("on"); }
     /* 2026-12-07: every open starts on the shelf list (the mode
        row's first view). In-session switching is untouched. Before
        the data lands, the skeleton's stage carries the loading
-       card as before; onBrainDataInner reveals the list. */
-    if (dataReady && viewOf() !== BV_DEFAULT_MODE) setView(BV_DEFAULT_MODE);
+       card as before; onBrainDataInner reveals the list.
+       2026-12-25: "starts on" now means the session's chosen view
+       (bvBootView) — the default only when nothing was chosen yet,
+       so a pull-to-refresh reload can no longer reset the mode. */
+    if (dataReady && viewOf() !== bvBootView()) setView(bvBootView());
     lastGrab = performance.now();
     if (!dataReady && !loadFailed) startLoad();
     if (dataReady && lang() !== builtLang) { var L1 = lang(); if (window.__libEnsureLang) window.__libEnsureLang(L1, function () { if (lang() === L1 && builtLang !== L1) onLangChanged(); }); else onLangChanged(); }
@@ -5729,7 +5745,11 @@ function geoClassify(title, body, genreCode, idx) {
 <script src="assets/brain-features.js"></script>
 <script src="assets/brain-lenses.js"></script>
 <script src="assets/brain-review.js"></script>
-<script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"]';window.__ptrZone='.signbar,.bv-head';</script>
+<script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"],#studio-rpt-foot';window.__ptrZone='.signbar,.bv-head';</script>
+<!-- 2026-12-25: #studio-rpt-foot (the report-button overlay floating
+     over the stage's lower area) added to this page's PTR exclusions:
+     a swipe starting on it armed pull-to-refresh and reloaded the
+     page mid-interaction. The head-zone PTR stays as designed. -->
 <!-- PTR-SNIPPET v1.5 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. v1.5 (2026-12-23, trackpad fix): wheel input at the very top (trackpad two-finger pull / mouse wheel) arms the same pull-to-refresh; see the wheel handler at the end of the script. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
