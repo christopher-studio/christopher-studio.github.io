@@ -1,0 +1,52 @@
+name: muse-ingest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".muse-ingest/manifest.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: muse-ingest
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble target file from chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          MANIFEST=".muse-ingest/manifest.json"
+          TARGET="$(jq -r '.target' "$MANIFEST")"
+          EXPECTED="$(jq -r '.sha256' "$MANIFEST")"
+          case "$TARGET" in
+            ""|/*|*..*) echo "unsafe target path: $TARGET" >&2; exit 1 ;;
+          esac
+          mkdir -p "$(dirname "$TARGET")"
+          : > .muse-ingest/assembled.bin
+          while IFS= read -r part; do
+            base64 --decode "$part" >> .muse-ingest/assembled.bin
+          done < <(jq -r '.parts[]' "$MANIFEST")
+          ACTUAL="$(sha256sum .muse-ingest/assembled.bin | awk '{print $1}')"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "sha256 mismatch: expected $EXPECTED got $ACTUAL" >&2
+            exit 1
+          fi
+          mv .muse-ingest/assembled.bin "$TARGET"
+          while IFS= read -r part; do
+            rm -f "$part"
+          done < <(jq -r '.parts[]' "$MANIFEST")
+          rm -f "$MANIFEST"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "muse-ingest: publish $TARGET [skip ci]"
+          git push
