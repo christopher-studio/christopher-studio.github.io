@@ -6,6 +6,42 @@ const SD = window.ANIME_STUDIOS || [];
 const SDBID = {}; SD.forEach(s => { SDBID[s.id] = s; });
 const SDKEY = {}; SD.forEach(s => { SDKEY[s.key] = s; });
 const $ = s => document.querySelector(s);
+/* perf lane 2 (2026-12-25): overview / view / providers moved out of the
+   initial data file into data-detail-*.js chunks. They are fetched in the
+   background after the first render and merged into W in place; openWork
+   waits for the merge, so detail views always show complete data. */
+const DETAIL_CHUNKS = 5;
+let detailPromise = null, detailMerged = false;
+function mergeDetailParts() {
+  const byId = {};
+  for (const p of (window.ANIME_DETAIL_PARTS || [])) for (const id in p) byId[id] = p[id];
+  for (const w of W) {
+    const dd = byId[w.id];
+    if (!dd) continue;
+    if (dd.overview !== undefined) w.overview = dd.overview;
+    if (dd.view !== undefined) w.view = dd.view;
+    if (dd.providers !== undefined) w.providers = dd.providers;
+  }
+  detailMerged = true;
+}
+function ensureDetail() {
+  if (detailMerged) return Promise.resolve();
+  if (!detailPromise) {
+    detailPromise = new Promise(res => {
+      let left = DETAIL_CHUNKS;
+      if (!left) { mergeDetailParts(); res(); return; }
+      for (let i = 1; i <= DETAIL_CHUNKS; i++) {
+        const sc = document.createElement("script");
+        sc.src = "data-detail-" + i + ".js";
+        sc.onload = sc.onerror = () => { if (--left === 0) { mergeDetailParts(); res(); } };
+        document.head.appendChild(sc);
+      }
+    });
+  }
+  return detailPromise;
+}
+function refreshViewTexts() { try { renderToday(); } catch (e) {} try { renderShelf(); } catch (e) {} }
+
 const WBID = {}; W.forEach(w => { WBID[w.id] = w; });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
@@ -493,6 +529,10 @@ function mhistBack() {
   mhistSync();
 }
 function openWork(id) {
+  if (detailMerged) { openWorkFull(id); return; }
+  ensureDetail().then(() => openWorkFull(id));
+}
+function openWorkFull(id) {
   const w = W.find(x => x.id === id); if (!w) return;
   mhistNote("work", id);
   const _sh = $("#modal .sheet"); if (_sh) _sh.scrollTop = 0;
@@ -544,3 +584,7 @@ document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.cla
 menu.querySelectorAll("button").forEach(b => b.onclick = () => { LANG = b.dataset.l; localStorage.setItem("studio-lang", LANG); menu.classList.remove("open"); render(); });
 
 render();
+
+/* perf lane 2: warm the detail data in the background once the wall is up. */
+if ("requestIdleCallback" in window) requestIdleCallback(() => ensureDetail().then(refreshViewTexts), { timeout: 2500 });
+else setTimeout(() => ensureDetail().then(refreshViewTexts), 1200);
