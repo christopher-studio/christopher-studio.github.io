@@ -156,17 +156,63 @@ function gapDiv(prev, cur){
   g.textContent = '← ' + tx(T.gapTo) + fmtSpan(d);
   return g;
 }
+function gapLink(prev, cur){
+  var g = document.createElement('div'); g.className = 'gaplink';
+  var d = cur.born - prev.born;
+  g.textContent = '← ' + tx(T.gapTo) + fmtSpan(d);
+  return g;
+}
+/* 壁のレイアウト：タイルを複数列グリッドに流し、間隔デバイダは
+   行境界に来るものは全幅行（.gap）、同じ行で隣り合う間は溝の小ピル（.gaplink）にする。
+   全幅デバイダを全カード間に挟むと自動配置で1列に潰れるため、この2形に分ける。
+   デバイダの文言は両形とも同一で、情報量は変わらない。 */
+var wallLists = {};
 function buildWall(){
   [['wallA', 'matter', 'cntA'], ['wallB', 'era', 'cntB']].forEach(function(cfg){
     var w = document.getElementById(cfg[0]); w.innerHTML = '';
     var list = sorted(cfg[1]);
-    list.forEach(function(r, i){
-      if (i > 0) w.appendChild(gapDiv(list[i - 1], r));
-      w.appendChild(tile(r, i, list.length));
-    });
+    wallLists[cfg[0]] = list;
+    list.forEach(function(r, i){ w.appendChild(tile(r, i, list.length)); });
     document.getElementById(cfg[2]).textContent = list.length;
   });
+  requestLayoutWalls();
 }
+function layoutWall(w, list){
+  if (!w || !list || list.length < 2 || !w.clientWidth) return;
+  Array.prototype.forEach.call(w.querySelectorAll('.gap,.gaplink'), function(el){ el.remove(); });
+  var tiles = Array.prototype.slice.call(w.querySelectorAll('.tile'));
+  if (tiles.length !== list.length) return;
+  var top0 = tiles[0].offsetTop, cols = 0;
+  while (cols < tiles.length && tiles[cols].offsetTop === top0) cols++;
+  if (cols < 1) cols = 1;
+  var i;
+  for (i = list.length - 1; i > 0; i--){
+    if (i % cols === 0) w.insertBefore(gapDiv(list[i - 1], list[i]), tiles[i]);
+  }
+  for (i = 1; i < list.length; i++){
+    if (i % cols === 0) continue;
+    var p = gapLink(list[i - 1], list[i]);
+    p.style.visibility = 'hidden';
+    w.appendChild(p);
+    var prev = tiles[i - 1], cur = tiles[i];
+    var x = (prev.offsetLeft + prev.offsetWidth + cur.offsetLeft) / 2 - p.offsetWidth / 2;
+    var y = (prev.offsetTop + prev.offsetHeight / 2 + cur.offsetTop + cur.offsetHeight / 2) / 2 - p.offsetHeight / 2;
+    p.style.left = Math.round(x) + 'px';
+    p.style.top = Math.round(y) + 'px';
+    p.style.visibility = '';
+  }
+}
+function layoutWalls(){
+  layoutWall(document.getElementById('wallA'), wallLists.wallA);
+  layoutWall(document.getElementById('wallB'), wallLists.wallB);
+}
+var layoutRaf = null;
+function requestLayoutWalls(){
+  if (layoutRaf) cancelAnimationFrame(layoutRaf);
+  layoutRaf = requestAnimationFrame(function(){ layoutRaf = null; layoutWalls(); });
+}
+window.addEventListener('resize', requestLayoutWalls);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutWalls(); });
 
 /* ===== 詳細（履歴スタック＋戻るボタン） ===== */
 var stack = [];
@@ -455,6 +501,7 @@ function showLearn(on){
   tabCards.classList.toggle('on', !on);
   tabLearn.classList.toggle('on', on);
   if (on && !qState.cur) renderQuestion();
+  if (!on) requestLayoutWalls();
 }
 tabCards.addEventListener('click', function(){ showLearn(false); });
 tabLearn.addEventListener('click', function(){ showLearn(true); });
