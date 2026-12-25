@@ -962,8 +962,18 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
    overlaps the brain-view title (starts x:12 y:86). Shift the title right of the button. */
 @media (min-width:1200px){ .bv-title{ margin-left:46px; } }
 </style>
+<script src="loading.js"></script>
 </head>
 <body>
+<script>
+(function(){try{
+  if(!window.LayerLoading||LayerLoading.reduced)return;
+  LayerLoading.auto({pattern:'countup',label:'BRAIN',bg:'#080c18',maxMs:6000,readyFn:function(){
+    var s=document.querySelector('.bv-stagewrap');
+    return !!(window.__LIBRARY__&&window.__LIBRARY__.topics&&s&&s.children.length>0);
+  }});
+}catch(e){}})();
+</script>
 
 <header class="signbar">
   <a class="sign-name" href="../"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</a>
