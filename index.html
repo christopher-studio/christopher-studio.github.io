@@ -1172,6 +1172,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .hero-plate.uv-go .uv-veil{opacity:1;transition:opacity .12s ease}
 .hero-plate.uv-go .uv-veil i{transform:translate(-50%,-50%) scale(15);transition:transform .58s cubic-bezier(.55,0,.75,.4)}
 .hero-plate.uv-go .hero-inner{opacity:.25;transition:opacity .4s ease}
+/* the entrance Earth (2026-12-25): uv-earth.js replaces the ringed
+   pictogram planet with the canonical 3D Earth on a canvas laid over
+   the hero; it rides the same orbit. z-index stays under the launch
+   veil (z 5). Without WebGL the pictogram simply stays. */
+#uvEarth{z-index:2}
 
 /* the doors' logo stages — each framed by its own logo's construction */
 .logo-stage{
@@ -2693,7 +2698,7 @@ html.lai-standalone .lai-guide{display:none!important}
   <script>
   (function(){
     /* ★ the Universe's published path — change it here only */
-    var UNIVERSE_URL = "universe/";
+    var UNIVERSE_URL = "universe/?earth=1"; /* ?earth=1 (2026-12-25): arriving through the Earth entrance lands with the Earth in view first (the Universe's own showEarth focus) */
     var hero = document.getElementById("heroLogo");
     if(!hero) return;
     var plate = hero.querySelector(".hero-plate");
@@ -2717,6 +2722,7 @@ html.lai-standalone .lai-guide{display:none!important}
     });
   })();
   </script>
+  <script src="uv-earth.js" defer></script>
 
   <div class="doors">
 
