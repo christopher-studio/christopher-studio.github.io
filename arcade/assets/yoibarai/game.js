@@ -520,7 +520,7 @@ const B = {
   state: 'idle', t: 0, atkCd: 1.6, staggerMeter: 0, staggerCount: 0,
   chargeDirX: 0, chargeDirZ: 1, ringVolley: 0, ringTimer: 0, dead: false, walkPhase: 0,
 };
-const cam = { yaw: Math.PI, pitch: 0.32, dist: 10.5, shake: 0 };
+const cam = { yaw: 0, pitch: 0.32, dist: 10.5, shake: 0 };
 let hitStop = 0;
 
 /* ================= 入力 ================= */
@@ -567,6 +567,15 @@ function moveInput() {
   if (d > 1) { x /= d; y /= d; }
   return { x, y };
 }
+/* 入力→ワールド変換（カメラ基準）。カメラは P + (sin yaw, cos yaw)*dist にいて
+   視線はその逆向きなので、画面奥＝ -(sin yaw, cos yaw)、画面右＝ (cos yaw, -sin yaw)。
+   速度 = 右*x + 奥*(-y) とする回転行列（行列式 +1）でなければならない。
+   y 項の符号を誤って鏡映（行列式 -1）にすると前後軸だけ反転し、
+   「前に進んでいるのに後ろに歩く」バグになる（2026-12-25 実機指摘で修正）。 */
+function inputToWorld(mv) {
+  const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+  return { x: mv.x * cy + mv.y * sy, z: -mv.x * sy + mv.y * cy };
+}
 function tryAttack() {
   if (P.state === 'attack') { if (P.t > 0.14) P.bufferedAtk = true; return; }
   if (P.state !== 'idle' && P.state !== 'run') return;
@@ -584,8 +593,8 @@ function tryDodge() {
   const mv = moveInput();
   let dx = Math.sin(P.face), dz = Math.cos(P.face);
   if (mv.x || mv.y) {
-    const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
-    dx = mv.x * cy - mv.y * sy; dz = -mv.x * sy - mv.y * cy;
+    const w = inputToWorld(mv);
+    dx = w.x; dz = w.z;
     const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
   }
   P.dodgeDirX = dx; P.dodgeDirZ = dz;
@@ -687,8 +696,8 @@ function updatePlayer(dt) {
   P.hurtT = Math.max(0, P.hurtT - dt);
   G.comboTimer -= dt; if (G.comboTimer <= 0) G.combo = 0;
   const mv = moveInput();
-  const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
-  const wx = mv.x * cy - mv.y * sy, wz = -mv.x * sy - mv.y * cy;
+  const w = inputToWorld(mv);
+  const wx = w.x, wz = w.z;
   let moving = false;
 
   if (P.state === 'idle' || P.state === 'run') {
@@ -1041,7 +1050,7 @@ function resetBattle() {
   rings.forEach(r => { r.active = false; r.mesh.visible = false; });
   flames.forEach(f => { f.state = 'idle'; f.grp.visible = false; });
   parts.length = 0;
-  cam.yaw = Math.PI; cam.pitch = 0.32;
+  cam.yaw = 0; cam.pitch = 0.32; // カメラは祓い手の背後（+Z側）からボス（-Z）を見る
 }
 function startBattle() {
   resetBattle();
@@ -1100,7 +1109,7 @@ function enterFromMap(opts = {}) {
   introT = 0;
   P.x = 0; P.z = 26; P.face = Math.PI;      // 大鳥居の手前から歩き入る
   playerMesh.position.set(0, 0, 26);
-  cam.yaw = Math.PI;
+  cam.yaw = 0; // 背後から歩き入る姿を見る（従来は正面側にカメラがあり本人が映らなかった）
   sfx.dodge();
 }
 let introT = 0;
@@ -1329,7 +1338,8 @@ addEventListener('resize', () => {
 
 /* ================= プローブ用フック ================= */
 window.__yoibarai = {
-  G, P, B,
+  G, P, B, cam, camera,
+  project: (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return { x: v.x, y: v.y, z: v.z }; },
   startBattle, enterFromMap, exitToMap, toTitle,
   setDifficulty: setDiff,
   setSky: (dusk, eclipse) => { duskTarget = dusk; duskValue = dusk; skyUni.uDusk.value = dusk; skyUni.uEclipse.value = eclipse; },
@@ -1544,7 +1554,7 @@ window.LayerFSGuard = (function () {
 ;(function () {
   if (window.__ybFsgInstalled || !window.LayerFSGuard) return;
   window.__ybFsgInstalled = true;
-  var DEF = { yaw: Math.PI, pitch: 0.32, dist: 10.5 };
+  var DEF = { yaw: 0, pitch: 0.32, dist: 10.5 };
   function resetView() {
     cam.yaw = DEF.yaw; cam.pitch = DEF.pitch; cam.dist = DEF.dist; cam.shake = 0;
   }
