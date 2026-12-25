@@ -142,6 +142,10 @@ var furniture = [];    /* {kind, x, z, rotY} — gallery furniture from buildLay
 var furnColliders = []; /* {x, z, hx, hz} — furniture collider rects */
 var segments = [];     /* per-era compat {era, z0, z1, count} for the guide + HUD */
 var PLANB = { x0: 0, x1: 0, zN: 0, zS: 0 };
+/* map projection (owner decision 2026-12-25): north is UP. The world
+   runs north = -z, so the 2D map's y is z - PLANB.zN (not -z, which put
+   north at the bottom). Every map-space y goes through mapY(). */
+function mapY(z) { return z - PLANB.zN; }
 var SPAWN = { x: 0, z: 6.5 };   /* visitor spawn; buildLayout sets it to the lobby */
 
 function slotWOf(s) { return s.kind === "wall" ? s.w + 0.55 : Math.max(s.w, 0.9) + 0.5; }
@@ -2051,16 +2055,16 @@ function buildMapWorld(registry, withWorkLabels) {
   var g = svgEl("g", {});
   rooms.forEach(function (r) {
     var fill = r.kind === "lobby" ? "#3a332a" : (ZONECOLORS[r.era] || "#444");
-    g.appendChild(svgEl("rect", { x: r.x0, y: -r.zS, width: r.x1 - r.x0, height: r.zS - r.zN,
+    g.appendChild(svgEl("rect", { x: r.x0, y: mapY(r.zN), width: r.x1 - r.x0, height: r.zS - r.zN,
       fill: fill, stroke: "rgba(232,201,106,.30)", "stroke-width": 0.07 }));
   });
   doors.forEach(function (d) {
-    if (d.axis === "z") g.appendChild(svgEl("rect", { x: d.c - d.w / 2, y: -d.at - 0.32, width: d.w, height: 0.64, fill: "#14100d", opacity: 0.9 }));
-    else g.appendChild(svgEl("rect", { x: d.at - 0.32, y: -(d.c + d.w / 2), width: 0.64, height: d.w, fill: "#14100d", opacity: 0.9 }));
+    if (d.axis === "z") g.appendChild(svgEl("rect", { x: d.c - d.w / 2, y: mapY(d.at) - 0.32, width: d.w, height: 0.64, fill: "#14100d", opacity: 0.9 }));
+    else g.appendChild(svgEl("rect", { x: d.at - 0.32, y: mapY(d.c) - d.w / 2, width: 0.64, height: d.w, fill: "#14100d", opacity: 0.9 }));
   });
   var zoneRects = [];
   rooms.forEach(function (r) {
-    var cx = (r.x0 + r.x1) / 2, cy = -(r.zN + r.zS) / 2;
+    var cx = (r.x0 + r.x1) / 2, cy = mapY((r.zN + r.zS) / 2);
     if (r.kind === "lobby") {
       mapLabel(g, cx, cy + 0.4, tt(T.musTitle), 1.0);
       zoneRects.push({ x0: cx - tt(T.musTitle).length * 0.34, x1: cx + tt(T.musTitle).length * 0.34, y0: cy - 0.75, y1: cy + 0.75 });
@@ -2076,7 +2080,7 @@ function buildMapWorld(registry, withWorkLabels) {
   if (registry) {
     placements.forEach(function (p) {
       var d = dotPos(p);
-      var c = svgEl("circle", { cx: d.x, cy: -d.z, r: 0.42,
+      var c = svgEl("circle", { cx: d.x, cy: mapY(d.z), r: 0.42,
         fill: M.seen[p.w.key] ? "#e8c96a" : "rgba(243,239,227,.85)",
         stroke: "rgba(10,8,6,.65)", "stroke-width": 0.09 });
       (registry[p.w.key] = registry[p.w.key] || []).push(c);
@@ -2095,10 +2099,10 @@ function buildMapWorld(registry, withWorkLabels) {
       var title = wt(p.w, "title") || p.w.key;
       var fs = 0.72, wpx = title.length * fs * 0.56 + 0.25, hpx = fs * 1.3;
       var cands = [
-        { x: d.x + 0.5, y: -d.z - hpx / 2 },
-        { x: d.x - 0.5 - wpx, y: -d.z - hpx / 2 },
-        { x: d.x - wpx / 2, y: -d.z - 0.55 - hpx },
-        { x: d.x - wpx / 2, y: -d.z + 0.55 }
+        { x: d.x + 0.5, y: mapY(d.z) - hpx / 2 },
+        { x: d.x - 0.5 - wpx, y: mapY(d.z) - hpx / 2 },
+        { x: d.x - wpx / 2, y: mapY(d.z) - 0.55 - hpx },
+        { x: d.x - wpx / 2, y: mapY(d.z) + 0.55 }
       ];
       for (var i = 0; i < cands.length; i++) {
         var r = { x0: cands[i].x, x1: cands[i].x + wpx, y0: cands[i].y, y1: cands[i].y + hpx };
@@ -2123,9 +2127,9 @@ function buildMapWorld(registry, withWorkLabels) {
   var pg = svgEl("g", {});
   var pc = svgEl("circle", { r: 0.62, fill: "#e8c96a", stroke: "#14100d", "stroke-width": 0.14 });
   /* view fan: a 70-degree sector ahead of the marker. The map is
-     drawn in (x, -z) space, so the fan's local -y axis must be
-     rotated by yaw + 180 to point where the visitor actually
-     looks — see updateMinimap / updateFullMapPlayer. */
+     drawn in north-up (x, z - zN) space, so the fan's local -y
+     axis must be rotated by -yaw to point where the visitor
+     actually looks — see updateMinimap / updateFullMapPlayer. */
   var pw = svgEl("path", { d: "M0,0 L-1.25,-1.78 A2.18,2.18 0 0 1 1.25,-1.78 Z", fill: "rgba(232,201,106,.45)" });
   pg.appendChild(pw); pg.appendChild(pc);
   g.appendChild(pg);
@@ -2152,15 +2156,15 @@ function updateMinimap() {
   /* circular minimap (2026-12-24): the window stays centred on
      the visitor, so the marker sits at the middle of the circle
      and its view fan reads directly against the rooms around it.
-     The fan rotation is yaw + 180: in the map's (x, -z) space the
-     visitor's forward vector is (-sin yaw, +cos yaw), which is
-     where rotate(yaw + 180) aims the fan's local -y axis. */
+     The fan rotation is -yaw: in the map's north-up (x, z - zN)
+     space the visitor's forward vector is (-sin yaw, -cos yaw),
+     which is where rotate(-yaw) aims the fan's local -y axis. */
   var WINW = 15, s = MM_W / WINW, winH = MM_H / s;
   var ox = M.x - WINW / 2;
-  var oyT = -M.z - winH / 2;
+  var oyT = mapY(M.z) - winH / 2;
   mmWorld.setAttribute("transform", "translate(" + (-ox * s).toFixed(1) + "," + (-oyT * s).toFixed(1) + ") scale(" + s.toFixed(3) + ")");
   if (mmPlayer) mmPlayer.setAttribute("transform",
-    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + ((M.yaw * 180 / Math.PI) + 180).toFixed(1) + ")");
+    "translate(" + M.x.toFixed(2) + "," + mapY(M.z).toFixed(2) + ") rotate(" + (-(M.yaw * 180 / Math.PI)).toFixed(1) + ")");
   if (M.mapOpen) updateFullMapPlayer();
 }
 
@@ -2179,7 +2183,7 @@ function applyMapView() {
     var pw2 = (PLANB.x1 - PLANB.x0) * mapView.k, ph2 = (PLANB.zS - PLANB.zN) * mapView.k;
     var keep = 72;
     mapView.tx = Math.max(-(PLANB.x0 * mapView.k) - pw2 + keep, Math.min(-(PLANB.x0 * mapView.k) + mbr.width - keep, mapView.tx));
-    mapView.ty = Math.max((PLANB.zS * mapView.k) - ph2 + keep, Math.min((PLANB.zS * mapView.k) + mbr.height - keep, mapView.ty));
+    mapView.ty = Math.max(keep - mapY(PLANB.zS) * mapView.k, Math.min(mbr.height - keep - mapY(PLANB.zN) * mapView.k, mapView.ty));
   }
   fullViewG.setAttribute("transform", "translate(" + mapView.tx.toFixed(1) + "," + mapView.ty.toFixed(1) + ") scale(" + mapView.k.toFixed(4) + ")");
   if (fullLabels) fullLabels.style.display = mapView.k >= mapView.kFit * 2.0 ? "" : "none";
@@ -2192,7 +2196,7 @@ function fitMap() {
   var k = Math.min(bw / pw, bh / ph) * 0.985;
   mapView.k = k; mapView.kFit = k;
   mapView.tx = (bw - pw * k) / 2 - PLANB.x0 * k;
-  mapView.ty = (bh - ph * k) / 2 - (-PLANB.zS) * k;
+  mapView.ty = (bh - ph * k) / 2 - mapY(PLANB.zN) * k;
   applyMapView();
 }
 function zoomMap(nk, cxPx, cyPx) {
@@ -2210,7 +2214,7 @@ function buildFullMap() {
   fullPlayer = built.player; fullLabels = built.labels;
   rooms.forEach(function (r) {
     if (!r.era) return;
-    var rc = svgEl("rect", { x: r.x0, y: -r.zS, width: r.x1 - r.x0, height: r.zS - r.zN,
+    var rc = svgEl("rect", { x: r.x0, y: mapY(r.zN), width: r.x1 - r.x0, height: r.zS - r.zN,
       fill: "none", stroke: "#e8c96a", "stroke-width": 0.16, opacity: 0 });
     built.g.appendChild(rc);
     (fullZoneRects[r.era] = fullZoneRects[r.era] || []).push(rc);
@@ -2219,7 +2223,7 @@ function buildFullMap() {
   built.g.appendChild(selRing);
   placements.forEach(function (p) {
     var d = dotPos(p);
-    var hit = svgEl("circle", { cx: d.x, cy: -d.z, r: 1.05, fill: "rgba(0,0,0,0)" });
+    var hit = svgEl("circle", { cx: d.x, cy: mapY(d.z), r: 1.05, fill: "rgba(0,0,0,0)" });
     hit.addEventListener("click", function (ev) {
       ev.stopPropagation();
       if (mapSuppressClick) return;
@@ -2229,10 +2233,10 @@ function buildFullMap() {
   });
   rooms.forEach(function (r) {
     var v = roomCentreTarget(r);
-    var mark = svgEl("circle", { cx: v.x, cy: -v.z, r: 0.55, fill: "none",
+    var mark = svgEl("circle", { cx: v.x, cy: mapY(v.z), r: 0.55, fill: "none",
       stroke: "rgba(232,201,106,.85)", "stroke-width": 0.13 });
     built.g.appendChild(mark);
-    var hit = svgEl("circle", { cx: v.x, cy: -v.z, r: 2.6, fill: "rgba(0,0,0,0)" });
+    var hit = svgEl("circle", { cx: v.x, cy: mapY(v.z), r: 2.6, fill: "rgba(0,0,0,0)" });
     hit.addEventListener("click", function (ev) {
       ev.stopPropagation();
       if (mapSuppressClick) return;
@@ -2322,7 +2326,7 @@ function bindMapGestures(svg) {
 function updateFullMapPlayer() {
   if (!M.mapsBuilt || !fullPlayer) return;
   fullPlayer.setAttribute("transform",
-    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + ((M.yaw * 180 / Math.PI) + 180).toFixed(1) + ")");
+    "translate(" + M.x.toFixed(2) + "," + mapY(M.z).toFixed(2) + ") rotate(" + (-(M.yaw * 180 / Math.PI)).toFixed(1) + ")");
   if (fullZoneRects) {
     var cur = roomAt(M.x, M.z);
     Object.keys(fullZoneRects).forEach(function (era) {
@@ -2348,10 +2352,10 @@ function selectMapWork(p) {
   mapGoBtn.textContent = tt(T.mapToWork);
   mapGoBtn.disabled = false;
   var d = dotPos(p);
-  if (selRing) { selRing.setAttribute("cx", d.x); selRing.setAttribute("cy", -d.z); selRing.setAttribute("opacity", 1); }
+  if (selRing) { selRing.setAttribute("cx", d.x); selRing.setAttribute("cy", mapY(d.z)); selRing.setAttribute("opacity", 1); }
 }
 function selectMapSpot(x, zMap) {
-  var z = -zMap;
+  var z = zMap + PLANB.zN;
   var r = roomAt(x, z);
   x = Math.max(r.x0 + 0.6, Math.min(r.x1 - 0.6, x));
   z = Math.max(r.zN + 0.6, Math.min(r.zS - 0.6, z));
@@ -2359,7 +2363,7 @@ function selectMapSpot(x, zMap) {
   mapInfo.textContent = tt(T.mapSpot) + " · " + (r.era ? tt(eraDef(r.era)[4]) : tt(T.musTitle));
   mapGoBtn.textContent = tt(T.mapGo);
   mapGoBtn.disabled = false;
-  if (selRing) { selRing.setAttribute("cx", x); selRing.setAttribute("cy", -z); selRing.setAttribute("opacity", 1); }
+  if (selRing) { selRing.setAttribute("cx", x); selRing.setAttribute("cy", mapY(z)); selRing.setAttribute("opacity", 1); }
 }
 function roomRegionName(r) {
   if (!r || r.kind === "lobby") return tt(T.musTitle);
@@ -2417,7 +2421,7 @@ function selectMapRoom(r) {
   mapInfo.textContent = roomThemeName(r) + " · " + tt(T.mapCentre);
   mapGoBtn.textContent = tt(T.mapGo);
   mapGoBtn.disabled = false;
-  if (selRing) { selRing.setAttribute("cx", v.x); selRing.setAttribute("cy", -v.z); selRing.setAttribute("opacity", 1); }
+  if (selRing) { selRing.setAttribute("cx", v.x); selRing.setAttribute("cy", mapY(v.z)); selRing.setAttribute("opacity", 1); }
 }
 function openMap() {
   if (!M.open || M.glideLock) return;
