@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>体の断層アトラス | お薬ガイド MEDICINE</title>
-<meta name="description" content="実CTデータ（TotalSegmentator dataset）から作った、頭頂から骨盤までの体の断層アトラス。層をめくりながら臓器・骨・血管などの名前と系統を見られます。">
+<title>人体の内側 | お薬ガイド MEDICINE</title>
+<meta name="description" content="人体の内側は、実CTデータ（TotalSegmentator dataset）から作った、頭頂から骨盤までの断層アトラスと、同じCTから再構成した3Dビューアで体の内側を見る機能です。">
 <style>
   :root{
     --bg:#eef3f2; --surface:#ffffff; --surface2:#e3ecea; --ink:#122b28; --ink2:#47635e;
@@ -44,6 +44,11 @@
   /* LayerStack stage: dark CT stage reads better slightly narrower on wide screens */
   .ls-stage{max-width:860px;margin:0 auto}
   .ls-bar{max-width:860px;margin-left:auto;margin-right:auto}
+.b3-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 0 12px;background:var(--surface)}
+.b3-switch a{padding:6px 18px;font-size:.88rem;font-weight:700;color:var(--accent);text-decoration:none}
+.b3-switch a.on{background:var(--accent);color:var(--accent-ink)}
+.p3d{display:inline-block;margin-top:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+  font-size:.88rem;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -72,9 +77,14 @@
       <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8c2 1.2 4.5 1.8 7 1.8S17 9.2 19 8M5 15c2 1.2 4.5 1.8 7 1.8s5-.6 7-1.8"/></svg>
     </div>
     <div>
-      <h1 id="pageTitle">体の断層アトラス</h1>
+      <h1 id="pageTitle">人体の内側</h1>
       <p id="pageLead">実際のCTスキャン（1名の被験者）から作った、頭頂から骨盤までの体の断面です。スクロール・ドラッグ・スライダーで層をめくると、臓器や骨、血管の位置と名前が分かります。名前をタップすると詳しく表示します。</p>
     </div>
+  </div>
+
+  <div class="b3-switch" role="navigation">
+    <a href="atlas.html" class="on" aria-current="page" id="vsSlices">断層</a>
+    <a href="body3d.html" id="vs3d">3D</a>
   </div>
 
   <div class="card">
@@ -100,12 +110,16 @@
 <script src="atlas-assets/spring.js"></script>
 <script src="atlas-assets/layer-stack.js"></script>
 <script src="atlas-assets/atlas-data.js"></script>
+<script src="atlas-assets/atlas-extra-names.js"></script>
 <script>
 'use strict';
 var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
 var UI = {
-  title: {ja:'体の断層アトラス', en:'Body Slice Atlas', ko:'인체 단층 아틀라스', es:'Atlas de cortes del cuerpo', fr:'Atlas des coupes du corps', zh:'人体断层图谱', zht:'人體斷層圖譜', pt:'Atlas de cortes do corpo', de:'Körper-Schnittatlas', it:'Atlante delle sezioni del corpo'},
-  docTitle: {ja:'体の断層アトラス | お薬ガイド', en:'Body Slice Atlas | Medicine Guide', ko:'인체 단층 아틀라스 | 의약품 가이드', es:'Atlas de cortes del cuerpo | Guía de medicamentos', fr:'Atlas des coupes du corps | Guide des médicaments', zh:'人体断层图谱 | 药品指南', zht:'人體斷層圖譜 | 藥品指南', pt:'Atlas de cortes do corpo | Guia de medicamentos', de:'Körper-Schnittatlas | Medikamentenratgeber', it:'Atlante delle sezioni del corpo | Guida ai farmaci'},
+  title: {ja:'人体の内側', en:'Inside the Human Body', ko:'인체 내부', es:'El interior del cuerpo humano', fr:'L’intérieur du corps humain', zh:'人体内部', zht:'人體內部', pt:'O interior do corpo humano', de:'Das Innere des menschlichen Körpers', it:'L’interno del corpo umano'},
+  docTitle: {ja:'人体の内側 | お薬ガイド', en:'Inside the Human Body | Medicine Guide', ko:'인체 내부 | 의약품 가이드', es:'El interior del cuerpo humano | Guía de medicamentos', fr:'L’intérieur du corps humain | Guide des médicaments', zh:'人体内部 | 药品指南', zht:'人體內部 | 藥品指南', pt:'O interior do corpo humano | Guia de medicamentos', de:'Das Innere des menschlichen Körpers | Medikamentenratgeber', it:'L’interno del corpo umano | Guida ai farmaci'},
+  viewSlices: {ja:'断層', en:'Slices', ko:'단층', es:'Cortes', fr:'Coupes', zh:'断层', zht:'斷層', pt:'Cortes', de:'Schnitte', it:'Sezioni'},
+  view3d: {ja:'3D', en:'3D', ko:'3D', es:'3D', fr:'3D', zh:'3D', zht:'3D', pt:'3D', de:'3D', it:'3D'},
+  in3d: {ja:'3Dで見る', en:'View in 3D', ko:'3D로 보기', es:'Ver en 3D', fr:'Voir en 3D', zh:'在3D中查看', zht:'在3D中查看', pt:'Ver em 3D', de:'In 3D ansehen', it:'Vedi in 3D'},
   lead: {
     ja:'実際のCTスキャン（1名の被験者）から作った、頭頂から骨盤までの体の断面です。スクロール・ドラッグ・スライダーで層をめくると、臓器や骨、血管の位置と名前が分かります。名前をタップすると詳しく表示します。',
     en:'Cross-sections of the body from the top of the head to the pelvis, built from a real CT scan (one subject). Scroll, drag, or use the slider to flip through the layers and see where organs, bones, and vessels are and what they are called. Tap a name to see details.',
@@ -203,6 +217,37 @@ function showPicked(label, layer) {
     row.appendChild(document.createTextNode(pickName(sys.names) + ' — ' + pick(UI.fromTop) + ' ' + layer.depth.toFixed(1) + ' cm'));
     pickedEl.appendChild(row);
   }
+  var key3d = label.structure ? (label.structure.indexOf('rib_') === 0 ? 'ribs' : label.structure) : null;
+  if (key3d && window.BODY3D_KEYS && window.BODY3D_KEYS[key3d]) {
+    var b3 = document.createElement('a');
+    b3.className = 'p3d'; b3.href = 'body3d.html?s=' + encodeURIComponent(key3d);
+    b3.textContent = pick(UI.in3d);
+    pickedEl.appendChild(b3);
+  }
+  pickedEl.classList.add('show');
+  pickedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function showExtraPicked(keyS) {
+  var ex = window.ATLAS_EXTRA[keyS];
+  pickedEl.innerHTML = '';
+  var close = document.createElement('button');
+  close.type = 'button'; close.className = 'pclose'; close.textContent = pick(UI.close);
+  close.addEventListener('click', function () { pickedEl.classList.remove('show'); });
+  var nm = document.createElement('div'); nm.className = 'pname'; nm.textContent = pickName(ex.names);
+  pickedEl.appendChild(close); pickedEl.appendChild(nm);
+  var sys = ex.system ? sysById[ex.system] : null;
+  if (sys) {
+    var row = document.createElement('div'); row.className = 'psys';
+    var dot = document.createElement('span'); dot.className = 'pdot'; dot.style.background = sys.color;
+    row.appendChild(dot);
+    row.appendChild(document.createTextNode(pickName(sys.names) + ' — ' + pick(UI.fromTop) + ' ' + ex.depth[0].toFixed(1) + '–' + ex.depth[1].toFixed(1) + ' cm'));
+    pickedEl.appendChild(row);
+  }
+  var b3 = document.createElement('a');
+  b3.className = 'p3d'; b3.href = 'body3d.html?s=' + encodeURIComponent(keyS);
+  b3.textContent = pick(UI.in3d);
+  pickedEl.appendChild(b3);
   pickedEl.classList.add('show');
   pickedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -216,7 +261,34 @@ var viewer = LayerStack.create(document.getElementById('app'), {
   onSelect: showPicked
 });
 window.__atlasViewer = viewer;
-viewer.ready.then(function () { window.__atlasReady = true; });
+viewer.ready.then(function () {
+  window.__atlasReady = true;
+  var q = new URLSearchParams(location.search);
+  var wantLayer = parseInt(q.get('layer') || '', 10);
+  var wantS = q.get('s');
+  function findLabel(keyS) {
+    var keys = keyS === 'ribs' ? ['rib_left_6', 'rib_right_6'] : [keyS];
+    var found = null;
+    layers.forEach(function (L, li) {
+      L.labels.forEach(function (lb) {
+        if (!found && keys.indexOf(lb.structure) >= 0) found = { label: lb, layer: L, index: li };
+      });
+    });
+    return found;
+  }
+  if (wantS) {
+    var f = findLabel(wantS);
+    if (f) { viewer.goToIndex(f.index); showPicked(f.label, f.layer); return; }
+    if (window.ATLAS_EXTRA && window.ATLAS_EXTRA[wantS]) {
+      var exLayer = (wantLayer >= 1 && wantLayer <= layers.length) ? wantLayer - 1
+        : (window.ATLAS_EXTRA[wantS].rep || 1) - 1;
+      viewer.goToIndex(exLayer);
+      showExtraPicked(wantS);
+      return;
+    }
+  }
+  if (wantLayer >= 1 && wantLayer <= layers.length) viewer.goToIndex(wantLayer - 1);
+});
 
 function applyLang() {
   document.documentElement.lang = LANG === 'zht' ? 'zh-Hant' : LANG;
@@ -225,6 +297,8 @@ function applyLang() {
   document.getElementById('pageLead').textContent = pick(UI.lead);
   document.getElementById('backLink').textContent = pick(UI.back);
   document.getElementById('langLbl').textContent = pick(UI.langLbl);
+  document.getElementById('vsSlices').textContent = pick(UI.viewSlices);
+  document.getElementById('vs3d').textContent = pick(UI.view3d);
   document.getElementById('rangeNote').textContent = pick(UI.rangeNote);
   var src = document.getElementById('srcLine');
   src.innerHTML = '';
