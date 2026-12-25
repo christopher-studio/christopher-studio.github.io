@@ -453,6 +453,9 @@ body{padding-top:0}
   #gestureSection{margin-top:28px}
   .gcard .gart{background:linear-gradient(160deg, rgba(237,232,220,.07), rgba(237,232,220,.02));border:2px solid var(--edge);border-radius:var(--r-md);padding:10px 6px 4px;margin-bottom:14px}
   .gcard .gart svg{width:100%;height:96px;display:block}
+  .gcard .gart img.gart-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:10px}
+  .gcard .ganim{margin-bottom:14px}
+  .gcard .ganim img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid var(--edge);border-radius:var(--r-md)}
   .gcard h2.gname{font-size:21px;line-height:1.3;margin-top:8px}
   .grows{margin-top:4px}
   .grow{padding:8px 0;border-top:1.5px dashed var(--edge)}
@@ -6586,6 +6589,7 @@ GESTURES.push(
 );
 
 </script>
+<script src="gesture-media.js"></script>
 <script>
 /* ================================================================
    GESTURE CULTURE — emblem gestures beyond sign language, added
@@ -6661,9 +6665,19 @@ function gHand(pose){
 function grow(labKey, cur, ja){
   return '<div class="grow"><div class="glab">' + gesc(gpick(GESTURE_UI[labKey])) + '</div><p><span class="en">' + gesc(cur) + '</span><span class="ja" lang="ja">' + gesc(ja) + '</span></p></div>';
 }
+function gArt(g){
+  var m = (window.GESTURE_MEDIA || {})[g.id];
+  if (m && m.img) return '<img class="gart-img" src="' + m.img + '" alt="" loading="lazy" onerror="this.parentNode.innerHTML=gHand(\'' + g.art + '\')">';
+  return gHand(g.art);
+}
+function gAnim(g){
+  var m = (window.GESTURE_MEDIA || {})[g.id];
+  if (m && m.anim) return '<div class="ganim"><img src="' + m.anim + '" alt="" loading="lazy"></div>';
+  return '';
+}
 function gcard(g){
   return '<article class="sign wcard gcard" id="ggest-' + g.id + '" data-gsearch="' + gesc((g.name.en + ' ' + g.name.ja + ' ' + g.region.en + ' ' + g.region.ja).toLowerCase()) + '">'
-    + '<div class="gart">' + gHand(g.art) + '</div>'
+    + '<div class="gart">' + gArt(g) + '</div>'
     + '<div class="cat" style="color:var(--amber)">' + gesc(gpick(GESTURE_UI.cat)) + ' · <span class="en">' + gesc(gpick(g.region)) + '</span><span class="ja" lang="ja">' + gesc(g.region.ja) + '</span></div>'
     + '<h2 class="gname">' + gesc(gpick(g.name)) + '</h2>'
     + '<div class="gloss">' + gesc(g.name.en) + '</div>'
@@ -6671,6 +6685,7 @@ function gcard(g){
     + '<p class="wsig"><span class="en">' + gesc(gfirst(gpick(g.what), false)) + '</span><span class="ja" lang="ja">' + gesc(gfirst(g.what.ja, true)) + '</span></p>'
     + '<div class="wbtns"><button type="button" class="wmore" aria-expanded="false">MORE</button></div>'
     + '<div class="wdetails" hidden><div class="grows">'
+    + gAnim(g)
     + grow('labWhat', gpick(g.what), g.what.ja)
     + grow('labMean', gpick(g.mean), g.mean.ja)
     + grow('labView', gpick(g.view), g.view.ja)
