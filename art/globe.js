@@ -44,6 +44,8 @@
     descLess: { ja: "説明を閉じる", en: "Hide description", ko: "설명 닫기", es: "Ocultar descripción", fr: "Masquer la description", zh: "收起说明", zht: "收起說明", pt: "Ocultar descrição", de: "Beschreibung schließen", it: "Nascondi descrizione" },
     close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
     cpTitle: { ja: "国を探す", en: "Find a country", ko: "국가 찾기", es: "Buscar un país", fr: "Trouver un pays", zh: "查找国家", zht: "查找國家", pt: "Encontrar um país", de: "Land suchen", it: "Trova un paese" },
+    cpTravel: { ja: "旅カード", en: "Travel Card", ko: "여행 카드", es: "Tarjeta de viaje", fr: "Carte de voyage", zh: "旅行卡", zht: "旅行卡", pt: "Cartão de viagem", de: "Reisekarte", it: "Carta di viaggio" },
+    travelOpen: { ja: "タップでもう一度押すと旅カードが開きます", en: "Tap again to open the travel card", ko: "한 번 더 누르면 여행 카드가 열립니다", es: "Toca de nuevo para abrir la tarjeta de viaje", fr: "Touchez à nouveau pour ouvrir la carte de voyage", zh: "再点一次打开旅行卡", zht: "再點一次打開旅行卡", pt: "Toque de novo para abrir o cartão de viagem", de: "Erneut tippen, um die Reisekarte zu öffnen", it: "Tocca di nuovo per aprire la carta di viaggio" },
     cpSearch: { ja: "国名で検索", en: "Search countries", ko: "국가 이름 검색", es: "Buscar países", fr: "Rechercher un pays", zh: "搜索国家", zht: "搜尋國家", pt: "Pesquisar países", de: "Länder suchen", it: "Cerca paesi" },
     cpNoHit: { ja: "その名前の国はまだありません。別の表記で探してみてください。", en: "No country with that name yet. Try a different spelling.", ko: "그 이름의 국가는 아직 없습니다. 다른 표기로 찾아보세요.", es: "Todavía no hay un país con ese nombre. Prueba con otra grafía.", fr: "Aucun pays à ce nom pour l’instant. Essayez une autre orthographe.", zh: "还没有这个名字的国家。请换个写法试试。", zht: "還沒有這個名字的國家。請換個寫法試試。", pt: "Ainda não há país com esse nome. Tente outra grafia.", de: "Noch kein Land mit diesem Namen. Andere Schreibweise versuchen.", it: "Nessun paese con quel nome, per ora. Prova un’altra grafia." },
     inscribed: { ja: "登録", en: "Inscribed", ko: "등록", es: "Inscrito en", fr: "Inscrit en", zh: "登录于", zht: "登錄於", pt: "Inscrito em", de: "Eingetragen", it: "Iscritto nel" },
@@ -200,6 +202,7 @@
   var ichSprites = [];       // {sprite, kind:'ich', pin, lat, lon}
   var heritageSprites = [];  // current layer: {sprite, kind:'heritage'|'cluster', items:[...]}
   var groupSprites = [];     // overlap groups: {sprite, kind:'group', members:[rec...], lat, lon, bs}
+  var travelSprites = [];    // TRAVEL-MERGE: {sprite, kind:'travel', cc, name, lat, lon}
   var texCache = {};
   var selected = null;       // sprite record currently shown in the card
 
@@ -275,6 +278,37 @@
         });
       });
     });
+  }
+  /* ---------- travel layer (TRAVEL-MERGE) ----------
+     One gold pin per country that has a travel card. The pin data is read
+     from the canonical travel country records (../travel/countries.js);
+     this layer holds no facts of its own. Preview on first tap, the
+     travel card opens on the second (the globe's usual grammar). */
+  var TRAVEL_CC_EN = { JP: "Japan", US: "United States of America", CA: "Canada", GB: "United Kingdom", FR: "France", DE: "Germany", ES: "Spain", IT: "Italy", KR: "South Korea", CN: "People's Republic of China", BR: "Brazil" };
+  function buildTravelSprites() {
+    var D = window.TRAVEL_DATA;
+    if (!D || !D.countries || travelSprites.length) return;
+    var tex = dotTex("#e8b23a");
+    D.countries.forEach(function (c) {
+      var sp = sprite(tex, 0.07);
+      sp.position.copy(latLon(c.lat, c.lon, 1.014));
+      spinG.add(sp);
+      travelSprites.push({ sprite: sp, kind: "travel", cc: c.cc, name: c.name, lat: c.lat, lon: c.lon, bs: 0.07 });
+    });
+  }
+  function loadTravelData() {
+    if (window.TRAVEL_DATA) { buildTravelSprites(); return; }
+    var sc = document.createElement("script");
+    sc.src = "../travel/countries.js";
+    sc.onload = function () { buildTravelSprites(); draw(); };
+    document.head.appendChild(sc);
+  }
+  function openTravelCard(cc) {
+    var token = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try {
+      sessionStorage.setItem("layer-landing:" + token, JSON.stringify({ v: 1, name: tx("globeTitle"), url: location.pathname + "?globe=" + cc, card: null, extra: { globe: cc }, scrolls: [{ target: "window", y: window.scrollY || 0 }], ts: Date.now() }));
+    } catch (e) {}
+    location.href = "../travel/?card=" + cc + "&restore=" + token;
   }
   var ICHCOLOR = "#e77fb0";
   function buildIchSprites() {
@@ -653,6 +687,11 @@
       gpName.textContent = txd(w.title);
       var pl = txd(rec.place.n), ar = txd(w.artist);
       gpMeta.textContent = pl + (ar ? " · " + ar : "");
+    } else if (rec.kind === "travel") {
+      gpType.textContent = tx("cpTravel");
+      gpType.style.color = "#e8b23a";
+      gpName.textContent = txd(rec.name);
+      gpMeta.textContent = tx("travelOpen");
     } else if (rec.kind === "ich") {
       var p = rec.pin;
       gpType.textContent = tx("showIch");
@@ -1016,6 +1055,7 @@
       buildWorkSprites();
       buildIchSprites();
       buildHeritageLayer();
+      loadTravelData();
       booted = true;
       resize();
       draw();
@@ -1115,6 +1155,7 @@
     }
     workSprites.forEach(consider);
     ichSprites.forEach(consider);
+    travelSprites.forEach(consider);
     heritageSprites.forEach(consider);
     groupSprites.forEach(consider);
     return best;
@@ -1157,7 +1198,7 @@
         closeCard();
         return;
       }
-      if (rec.kind === "work") showWorkCard(rec); else if (rec.kind === "ich") showIchCard(rec); else showHeritageCard(rec);
+      if (rec.kind === "work") showWorkCard(rec); else if (rec.kind === "ich") showIchCard(rec); else if (rec.kind === "travel") openTravelCard(rec.cc); else showHeritageCard(rec);
     } else if (Math.abs(vel.yaw) > 0.00002 || Math.abs(vel.pitch) > 0.00002) {
       startAnim("inertia");
     } else {
@@ -1367,6 +1408,26 @@
   cpBtn.addEventListener("click", function () { setCpPanel(!cpPanel.classList.contains("open")); });
   document.getElementById("globeCpX").addEventListener("click", function () { setCpPanel(false); clearCountry(); draw(); });
   cpSearchEl.addEventListener("input", function (e) { filterCountries(e.target.value); });
+  /* TRAVEL-MERGE: ?globe=<cc> — open the globe and glide to that country
+     (the travel card's "view on the globe" lands here, information visible). */
+  (function () {
+    var m = /[?&]globe=([A-Z]{2})/.exec(location.search || "");
+    if (!m) return;
+    var cc = m[1], tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (tries > 160) { clearInterval(iv); return; }
+      openGlobe();
+      if (!booted || !CDATA) return;
+      var ci = -1, en = TRAVEL_CC_EN[cc];
+      if (en) { for (var i = 0; i < CDATA.countries.length; i++) { if (CDATA.countries[i].names && CDATA.countries[i].names.en === en) { ci = i; break; } } }
+      if (true) {
+        if (ci >= 0) { clearInterval(iv); selectCountry(ci); }
+        else if (window.TRAVEL_DATA) { clearInterval(iv); var tc = null; window.TRAVEL_DATA.countries.forEach(function (c) { if (c.cc === cc) tc = c; }); if (tc) glideToPoint(tc.lat, tc.lon, 2.2); }
+        else loadTravelData();
+      }
+    }, 250);
+  })();
 
   /* ---------- language follow ---------- */
   var langSel = document.getElementById("langSel");

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRAVEL — 旅カード | STUDIO</title>
+<meta name="description" content="国を選ぶと、その国の旅行情報（行きたい・準備・緊急・文化・言葉・薬・実用）が1か所に集まる横断ビュー。各部屋の正本を参照して同期します。">
+<style>
+:root{
+  --ink:#1d2733; --ink2:#5a6a7a; --paper:#f7f3ea; --card:#fffdf7; --line:#ddd3bf;
+  --teal:#0e6b6e; --teal2:#0a4f52; --gold:#c9973f; --red:#b3352b; --redbg:#fbeae7;
+  --chip:#efe7d6; --shadow:0 2px 10px rgba(29,39,51,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.65}
+a{color:var(--teal)}
+.top{position:relative;padding:14px 16px 4px;max-width:920px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.08em;border-radius:999px;padding:6px 14px}
+h1{font-size:26px;margin:12px 0 2px;letter-spacing:.02em}
+.sub{color:var(--ink2);font-size:13.5px;margin:0 0 6px;max-width:720px}
+.langrow{display:flex;justify-content:flex-end;margin-top:-34px}
+select#langSel{font-size:13.5px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+main{max-width:920px;margin:0 auto;padding:6px 16px 30px}
+.fv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.fv input[type=search]{width:100%;font-size:16.5px;padding:12px 14px;border:1.5px solid var(--teal);border-radius:12px;background:#fff;color:var(--ink)}
+.counts{font-size:13px;color:var(--ink2);margin-top:9px}
+.counts b{color:var(--ink)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.badge{font-size:12px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:3px 10px;color:var(--ink2)}
+.badge.ok{border-color:var(--teal);color:var(--teal2);background:#e7f3f1;font-weight:700}
+button.herebtn{font-size:12.5px;border:1px solid var(--teal);color:var(--teal2);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:700}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:22px 2px 8px}
+.ghead h2{font-size:16.5px;margin:0}
+.ghead .n{font-size:12.5px;color:var(--gold);font-weight:800}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.crow>button.head{all:unset;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer}
+.crow .chipdot{width:11px;height:11px;border-radius:50%;flex:none}
+.crow .nm{font-size:16.5px;font-weight:700}
+.crow .st{font-size:12px;color:var(--ink2)}
+.crow .cnt{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+.crow .chev{font-size:13px;color:var(--ink2);transition:transform .2s}
+.crow.open .chev{transform:rotate(90deg)}
+.crow .here-tag{font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:999px;padding:2px 8px}
+.cdetail{border-top:1px solid var(--line);padding:12px 14px 14px}
+.hero{border-radius:12px;overflow:hidden;margin-bottom:10px}
+.hero .afit{width:100%;height:210px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.herocap{font-size:12px;color:var(--ink2);margin-top:4px}
+.emerg{background:var(--redbg);border:1.5px solid var(--red);border-radius:12px;padding:11px 13px;margin:10px 0}
+.emerg b.t{color:var(--red);font-size:14px}
+.emerg .num{font-size:16.5px;font-weight:800;display:block;margin:3px 0}
+.emerg p{font-size:13px;margin:5px 0 0}
+.srow{border:1px solid var(--line);border-radius:12px;margin-top:9px;background:#fff}
+.srow>button.head{all:unset;display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;cursor:pointer}
+.srow .nm{font-size:15px;font-weight:700}
+.srow .cnt{margin-left:auto;font-size:12px;color:var(--ink2)}
+.srow .chev{font-size:12px;color:var(--ink2);transition:transform .2s}
+.srow.open .chev{transform:rotate(90deg)}
+.sbody{border-top:1px solid var(--line);padding:11px 13px 13px;font-size:14px}
+.sbody p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;margin:4px 0 8px}
+.kv b{font-size:12.5px;color:var(--ink2);padding-top:2px}
+.kv div{font-size:14px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;vertical-align:2px;margin-left:6px}
+.tag.inh{background:#e8e2d2;color:#6b5d3a}
+.tag.own{background:var(--teal);color:#fff}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:6px 0}
+.site{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.site .afit{height:92px}
+.site img{width:100%;height:100%;object-fit:cover;display:block}
+.site .sn{font-size:12px;padding:5px 8px;line-height:1.45}
+.site .sy{font-size:11px;color:var(--ink2);padding:0 8px 6px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.links a{display:inline-block;font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--teal);color:var(--teal2);border-radius:999px;padding:5px 12px;background:#fff}
+.mitem{border-top:1px dashed var(--line);padding:8px 0}
+.mitem:first-child{border-top:none;padding-top:0}
+.mitem b{font-size:13.5px}
+.mitem p{font-size:13.5px;margin:3px 0 0}
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.phr .p{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.phr .big{font-size:16.5px;font-weight:700}
+.phr .sm{font-size:12px;color:var(--ink2)}
+.chk{list-style:none;margin:4px 0;padding:0}
+.chk li{display:flex;gap:9px;padding:6px 0;border-top:1px dashed var(--line);font-size:14px}
+.chk li:first-child{border-top:none}
+.chk .when{flex:none;font-size:11.5px;font-weight:800;color:var(--teal2);background:#e7f3f1;border-radius:999px;padding:2px 9px;height:fit-content;margin-top:1px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px 16px;background:var(--card);margin-top:14px}
+.empty b{font-size:15.5px}
+.empty p{font-size:13.5px;color:var(--ink2);margin:5px 0 0}
+.regrow{border:1px solid var(--line);border-radius:12px;margin-top:9px;background:#fff}
+.regrow>button.head{all:unset;display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;cursor:pointer}
+.regrow .nm{font-size:15px;font-weight:700}
+.regrow .kind{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--gold);color:#fff}
+.regrow .kind.reg{background:#8a97a5}
+footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--ink2);font-size:12.5px}
+.src{font-size:11.5px;color:var(--ink2)}
+@media (max-width:560px){ .phr{grid-template-columns:1fr} .hero .afit{height:170px} h1{font-size:22px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="pill" href="../">STUDIO</a>
+  <div class="langrow"><select id="langSel" aria-label="Language"></select></div>
+  <h1 id="ttl">旅カード</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<main>
+  <section class="fv">
+    <input type="search" id="q" autocomplete="off">
+    <div class="counts" id="counts"></div>
+    <div class="badges">
+      <span class="badge" id="savedBadge"></span>
+      <button type="button" class="herebtn" id="hereBtn"></button>
+      <a class="badge" id="globeLink" href="../art/" style="text-decoration:none"></a>
+    </div>
+  </section>
+  <div id="hereSlot"></div>
+  <div id="destWrap"></div>
+  <div id="groups"></div>
+  <div id="empty" class="empty" hidden></div>
+</main>
+<footer>
+  <p id="footNote"></p>
+  <p><a href="../" id="footBack"></a></p>
+</footer>
+<script src="countries.js"></script>
+<script src="../shared/landing.js"></script>
+<script src="../shared/artfit.js"></script>
+<script src="../shared/app-install.js"></script>
+<script>
+"use strict";
+var LANGS = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+var LANG_NAMES = {ja:"日本語",en:"English",ko:"한국어",es:"Español",fr:"Français",zh:"简体中文",zht:"繁體中文",pt:"Português",de:"Deutsch",it:"Italiano"};
+var UI = {
+ja:{title:"旅カード",sub:"国を選ぶと、その国へ行きたい理由から、出発前の準備、現地での緊急・文化・言葉・薬・実用までが1か所に集まります。内容は各部屋の正本（MEDICINE／LAW／BRAIN／MANNER／HANDS／TOBACCO／VOCAB／ART）から同期しています。",searchPh:"国名で探す（例：フランス）",here:"今いる国",hereBtn:"現在地から探す",hereFail:"現在地が対象国に当てはまりませんでした",savedY:"保存済み：オフラインでも開けます",savedN:"オンライン表示中（保存が進むとオフラインでも開けます）",globe:"地球で見る",destT:"人気の行き先",want:"行きたい",prepT:"行く前の準備",chkT:"出発前の準備リスト",emergT:"緊急",cultT:"文化・ルール",wordsT:"言葉",healthT:"薬・健康",pracT:"実用",regionsT:"地域・行き先",heritageT:"見どころ・世界遺産",inh:"国から継承",own:"固有",regB:"地域",destB:"行き先",notYetT:"この国はまだ旅カードがありません",notYetB:"旅カードは、緊急・入国・文化・言葉・薬の全層がそろう国から順に作っています。対象は下の12か国です。",noHitT:"見つかりませんでした",noHitB:"その名前の国・行き先は一覧にありません。綴りを確認するか、下の国一覧から選んでください。",sources:"出典（公式）",signT:"手話",phrT:"旅行フレーズ",gesT:"ジェスチャーの文化",manT:"マナー・文化",tobT:"たばこの規制",visa:"ビザ",passport:"旅券の残存期間",entry:"入国手続き",insurance:"海外旅行保険",driving:"運転",water:"飲み水",vaccine:"予防接種",embassy:"日本大使館・領事館",emergCard:"MEDICINE の緊急カードを開く",openRoom:"で開く",backPortal:"← STUDIO ポータルへ",countsC:"か国",countsD:"行き先",countsR:"地域",when_m3:"3か月前まで",when_m2:"2か月前まで",when_m1:"1か月前まで",when_w2:"2週間前まで",when_w1:"1週間前まで",when_d3:"3日前まで",task_passport:"旅券の残存期間を確認し、足りなければ更新する",task_auth:"渡航認証を申請する",task_visa:"ビザを申請する",task_vaccine:"予防接種を相談・予約する（2回接種は間隔が必要）",task_insurance:"海外旅行保険に入る",task_esim:"eSIM／現地SIMなど通信手段を用意する",task_money:"両替とカードの準備（海外利用設定）をする",task_emergency:"緊急連絡先を控えて、オフライン保存を確認する",users:"話者数",recog:"法的承認",assumption:"前提：日本の一般旅券・観光目的の短期滞在。出発前に公式情報で最新を確認してください。",sitesUnit:"件"},
+en:{title:"Travel Cards",sub:"Pick a country and everything for the trip gathers in one place: why go, what to prepare, and on the ground — emergency, culture, words, health and practical facts. Content is synced from each room's canonical records (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Search by country (e.g. France)",here:"You are here",hereBtn:"Find from my location",hereFail:"Your location did not match a covered country",savedY:"Saved: opens offline",savedN:"Online (once saved, it also opens offline)",globe:"View on the globe",destT:"Popular destinations",want:"Why go",prepT:"Before you go",chkT:"Departure checklist",emergT:"Emergency",cultT:"Culture & rules",wordsT:"Words",healthT:"Health & medicine",pracT:"Practical",regionsT:"Regions & destinations",heritageT:"Sights & World Heritage",inh:"Inherited",own:"Local",regB:"Region",destB:"Destination",notYetT:"No travel card for this country yet",notYetB:"Travel cards are built country by country, once every layer — emergency, entry, culture, words, health — is complete. The 12 covered countries are listed below.",noHitT:"Nothing found",noHitB:"No country or destination matches that name. Check the spelling, or pick from the list below.",sources:"Sources (official)",signT:"Sign language",phrT:"Travel phrases",gesT:"Gesture culture",manT:"Manners & culture",tobT:"Tobacco rules",visa:"Visa",passport:"Passport validity",entry:"Entry procedures",insurance:"Travel insurance",driving:"Driving",water:"Drinking water",vaccine:"Vaccinations",embassy:"Japanese embassy / consulate",emergCard:"Open the MEDICINE emergency card",openRoom:"Open in",backPortal:"← Back to the STUDIO portal",countsC:"countries",countsD:"destinations",countsR:"regions",when_m3:"By 3 months before",when_m2:"By 2 months before",when_m1:"By 1 month before",when_w2:"By 2 weeks before",when_w1:"By 1 week before",when_d3:"By 3 days before",task_passport:"Check passport validity; renew if short",task_auth:"Apply for the travel authorisation",task_visa:"Apply for the visa",task_vaccine:"Consult and book vaccinations (some need two doses, spaced)",task_insurance:"Take out travel insurance",task_esim:"Prepare connectivity (eSIM / local SIM)",task_money:"Prepare cash exchange and cards (overseas use settings)",task_emergency:"Note emergency contacts and confirm offline saving",users:"Users",recog:"Legal status",assumption:"Assumes a Japanese ordinary passport and a short tourist stay. Check the latest official information before departure.",sitesUnit:"sites"},
+ko:{title:"여행 카드",sub:"나라를 고르면 가고 싶은 이유부터 출발 전 준비, 현지의 긴급·문화·말·건강·실용 정보까지 한곳에 모입니다. 내용은 각 방의 정본(MEDICINE/LAW/BRAIN/MANNER/HANDS/TOBACCO/VOCAB/ART)에서 동기화됩니다.",searchPh:"나라 이름으로 찾기 (예: 프랑스)",here:"지금 있는 나라",hereBtn:"현재 위치로 찾기",hereFail:"현재 위치가 대상 국가와 맞지 않았습니다",savedY:"저장됨: 오프라인에서도 열립니다",savedN:"온라인 표시 중 (저장되면 오프라인에서도 열립니다)",globe:"지구에서 보기",destT:"인기 여행지",want:"가고 싶은 이유",prepT:"가기 전 준비",chkT:"출발 전 준비 목록",emergT:"긴급",cultT:"문화·규칙",wordsT:"말",healthT:"건강·약",pracT:"실용",regionsT:"지역·여행지",heritageT:"볼거리·세계유산",inh:"국가에서 상속",own:"고유",regB:"지역",destB:"여행지",notYetT:"이 나라는 아직 여행 카드가 없습니다",notYetB:"여행 카드는 긴급·입국·문화·말·건강의 모든 층이 갖춰진 나라부터 만듭니다. 대상은 아래 12개국입니다.",noHitT:"찾을 수 없습니다",noHitB:"그 이름의 나라·여행지가 목록에 없습니다. 철자를 확인하거나 아래 목록에서 골라 주세요.",sources:"출처 (공식)",signT:"수화",phrT:"여행 표현",gesT:"제스처 문화",manT:"매너·문화",tobT:"담배 규제",visa:"비자",passport:"여권 유효기간",entry:"입국 절차",insurance:"여행 보험",driving:"운전",water:"식수",vaccine:"예방접종",embassy:"일본 대사관·영사관",emergCard:"MEDICINE 긴급 카드 열기",openRoom:"에서 열기",backPortal:"← STUDIO 포털로",countsC:"개국",countsD:"여행지",countsR:"지역",when_m3:"3개월 전까지",when_m2:"2개월 전까지",when_m1:"1개월 전까지",when_w2:"2주 전까지",when_w1:"1주 전까지",when_d3:"3일 전까지",task_passport:"여권 유효기간을 확인하고 부족하면 갱신하기",task_auth:"여행 허가를 신청하기",task_visa:"비자를 신청하기",task_vaccine:"예방접종 상담·예약하기 (2회 접종은 간격 필요)",task_insurance:"여행 보험에 가입하기",task_esim:"eSIM/현지 SIM 등 통신 수단 준비하기",task_money:"환전과 카드 준비 (해외 사용 설정) 하기",task_emergency:"긴급 연락처를 적어 두고 오프라인 저장 확인하기",users:"사용자 수",recog:"법적 지위",assumption:"전제: 일본 일반 여권·관광 목적 단기 체류. 출발 전에 공식 정보로 최신 내용을 확인하세요.",sitesUnit:"건"},
+es:{title:"Tarjetas de viaje",sub:"Elige un país y todo el viaje se reúne en un solo lugar: por qué ir, qué preparar y, ya allí, emergencias, cultura, palabras, salud y datos prácticos. El contenido se sincroniza desde los registros canónicos de cada sala (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Buscar por país (ej.: Francia)",here:"Estás aquí",hereBtn:"Buscar desde mi ubicación",hereFail:"Tu ubicación no coincidió con un país cubierto",savedY:"Guardado: se abre sin conexión",savedN:"En línea (al guardarse, también se abre sin conexión)",globe:"Ver en el globo",destT:"Destinos populares",want:"Por qué ir",prepT:"Antes de ir",chkT:"Lista de preparación",emergT:"Emergencia",cultT:"Cultura y reglas",wordsT:"Palabras",healthT:"Salud y medicina",pracT:"Práctico",regionsT:"Regiones y destinos",heritageT:"Lugares y Patrimonio Mundial",inh:"Heredado",own:"Propio",regB:"Región",destB:"Destino",notYetT:"Este país aún no tiene tarjeta de viaje",notYetB:"Las tarjetas se crean país por país, cuando todas las capas —emergencia, entrada, cultura, palabras, salud— están completas. Los 12 países cubiertos están abajo.",noHitT:"Sin resultados",noHitB:"Ningún país o destino coincide con ese nombre. Revisa la ortografía o elige de la lista.",sources:"Fuentes (oficiales)",signT:"Lengua de señas",phrT:"Frases de viaje",gesT:"Cultura de gestos",manT:"Modales y cultura",tobT:"Reglas del tabaco",visa:"Visado",passport:"Validez del pasaporte",entry:"Trámites de entrada",insurance:"Seguro de viaje",driving:"Conducción",water:"Agua potable",vaccine:"Vacunas",embassy:"Embajada / consulado de Japón",emergCard:"Abrir la tarjeta de emergencia de MEDICINE",openRoom:"Abrir en",backPortal:"← Volver al portal STUDIO",countsC:"países",countsD:"destinos",countsR:"regiones",when_m3:"Hasta 3 meses antes",when_m2:"Hasta 2 meses antes",when_m1:"Hasta 1 mes antes",when_w2:"Hasta 2 semanas antes",when_w1:"Hasta 1 semana antes",when_d3:"Hasta 3 días antes",task_passport:"Revisar la validez del pasaporte y renovarlo si falta",task_auth:"Solicitar la autorización de viaje",task_visa:"Solicitar el visado",task_vaccine:"Consultar y reservar vacunas (algunas requieren dos dosis)",task_insurance:"Contratar el seguro de viaje",task_esim:"Preparar la conexión (eSIM / SIM local)",task_money:"Preparar cambio de moneda y tarjetas (uso en el extranjero)",task_emergency:"Anotar los contactos de emergencia y confirmar el guardado sin conexión",users:"Usuarios",recog:"Estatus legal",assumption:"Supone un pasaporte japonés ordinario y una estancia turística corta. Verifica la información oficial más reciente antes de partir.",sitesUnit:"sitios"},
+fr:{title:"Cartes de voyage",sub:"Choisissez un pays et tout le voyage se rassemble au même endroit : pourquoi y aller, quoi préparer et, sur place, urgences, culture, mots, santé et infos pratiques. Le contenu est synchronisé depuis les registres canoniques de chaque salle (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Rechercher par pays (ex. : France)",here:"Vous êtes ici",hereBtn:"Chercher depuis ma position",hereFail:"Votre position ne correspond à aucun pays couvert",savedY:"Enregistré : s'ouvre hors ligne",savedN:"En ligne (une fois enregistré, s'ouvre aussi hors ligne)",globe:"Voir sur le globe",destT:"Destinations populaires",want:"Pourquoi y aller",prepT:"Avant de partir",chkT:"Liste de préparation",emergT:"Urgence",cultT:"Culture et règles",wordsT:"Mots",healthT:"Santé et médicaments",pracT:"Pratique",regionsT:"Régions et destinations",heritageT:"Sites et patrimoine mondial",inh:"Hérité",own:"Propre",regB:"Région",destB:"Destination",notYetT:"Ce pays n'a pas encore de carte de voyage",notYetB:"Les cartes sont créées pays par pays, quand toutes les couches — urgence, entrée, culture, mots, santé — sont complètes. Les 12 pays couverts sont ci-dessous.",noHitT:"Aucun résultat",noHitB:"Aucun pays ni destination ne correspond à ce nom. Vérifiez l'orthographe ou choisissez dans la liste.",sources:"Sources (officielles)",signT:"Langue des signes",phrT:"Phrases de voyage",gesT:"Culture des gestes",manT:"Manières et culture",tobT:"Règles du tabac",visa:"Visa",passport:"Validité du passeport",entry:"Formalités d'entrée",insurance:"Assurance voyage",driving:"Conduite",water:"Eau potable",vaccine:"Vaccins",embassy:"Ambassade / consulat du Japon",emergCard:"Ouvrir la carte d'urgence MEDICINE",openRoom:"Ouvrir dans",backPortal:"← Retour au portail STUDIO",countsC:"pays",countsD:"destinations",countsR:"régions",when_m3:"Jusqu'à 3 mois avant",when_m2:"Jusqu'à 2 mois avant",when_m1:"Jusqu'à 1 mois avant",when_w2:"Jusqu'à 2 semaines avant",when_w1:"Jusqu'à 1 semaine avant",when_d3:"Jusqu'à 3 jours avant",task_passport:"Vérifier la validité du passeport, le renouveler si besoin",task_auth:"Demander l'autorisation de voyage",task_visa:"Demander le visa",task_vaccine:"Consulter et réserver les vaccins (certains en deux doses)",task_insurance:"Souscrire une assurance voyage",task_esim:"Préparer la connexion (eSIM / SIM locale)",task_money:"Préparer le change et les cartes (usage à l'étranger)",task_emergency:"Noter les contacts d'urgence et vérifier l'enregistrement hors ligne",users:"Utilisateurs",recog:"Statut légal",assumption:"Suppose un passeport japonais ordinaire et un court séjour touristique. Vérifiez les informations officielles les plus récentes avant le départ.",sitesUnit:"sites"},
+zh:{title:"旅行卡",sub:"选择一个国家，整个旅行的信息都汇集在一处：为什么去、出发前准备什么、到了当地的紧急、文化、语言、健康和实用信息。内容与各房间的正本（MEDICINE／LAW／BRAIN／MANNER／HANDS／TOBACCO／VOCAB／ART）同步。",searchPh:"按国家搜索（例：法国）",here:"你在这里",hereBtn:"从我的位置查找",hereFail:"你的位置不在覆盖国家内",savedY:"已保存：可离线打开",savedN:"在线显示（保存后也可离线打开）",globe:"在地球上看",destT:"热门目的地",want:"为什么去",prepT:"出发前准备",chkT:"出发前清单",emergT:"紧急",cultT:"文化与规则",wordsT:"语言",healthT:"健康与药物",pracT:"实用",regionsT:"地区与目的地",heritageT:"景点与世界遗产",inh:"继承自国家",own:"本地特有",regB:"地区",destB:"目的地",notYetT:"这个国家还没有旅行卡",notYetB:"旅行卡按国家逐一制作，需紧急、入境、文化、语言、健康各层齐全。覆盖的12个国家如下。",noHitT:"没有找到",noHitB:"没有与该名称相符的国家或目的地。请检查拼写，或从下面的列表中选择。",sources:"来源（官方）",signT:"手语",phrT:"旅行短语",gesT:"手势文化",manT:"礼仪与文化",tobT:"烟草规定",visa:"签证",passport:"护照有效期",entry:"入境手续",insurance:"旅行保险",driving:"驾驶",water:"饮用水",vaccine:"疫苗",embassy:"日本大使馆／领事馆",emergCard:"打开 MEDICINE 紧急卡",openRoom:"在以下打开",backPortal:"← 返回 STUDIO 门户",countsC:"个国家",countsD:"目的地",countsR:"地区",when_m3:"提前3个月",when_m2:"提前2个月",when_m1:"提前1个月",when_w2:"提前2周",when_w1:"提前1周",when_d3:"提前3天",task_passport:"检查护照有效期，不足则更新",task_auth:"申请旅行授权",task_visa:"申请签证",task_vaccine:"咨询并预约疫苗（有些需要两剂）",task_insurance:"购买旅行保险",task_esim:"准备通信（eSIM／当地SIM）",task_money:"准备换汇和银行卡（境外使用设置）",task_emergency:"记下紧急联系人并确认离线保存",users:"使用者",recog:"法律地位",assumption:"前提：日本普通护照、短期观光。出发前请查看最新官方信息。",sitesUnit:"处"},
+zht:{title:"旅行卡",sub:"選擇一個國家，整個旅行的資訊都匯集在一處：為什麼去、出發前準備什麼、到了當地的緊急、文化、語言、健康和實用資訊。內容與各房間的正本（MEDICINE／LAW／BRAIN／MANNER／HANDS／TOBACCO／VOCAB／ART）同步。",searchPh:"按國家搜尋（例：法國）",here:"你在這裡",hereBtn:"從我的位置查找",hereFail:"你的位置不在覆蓋國家內",savedY:"已保存：可離線打開",savedN:"線上顯示（保存後也可離線打開）",globe:"在地球上看",destT:"熱門目的地",want:"為什麼去",prepT:"出發前準備",chkT:"出發前清單",emergT:"緊急",cultT:"文化與規則",wordsT:"語言",healthT:"健康與藥物",pracT:"實用",regionsT:"地區與目的地",heritageT:"景點與世界遺產",inh:"繼承自國家",own:"本地特有",regB:"地區",destB:"目的地",notYetT:"這個國家還沒有旅行卡",notYetB:"旅行卡按國家逐一製作，需緊急、入境、文化、語言、健康各層齊全。覆蓋的12個國家如下。",noHitT:"沒有找到",noHitB:"沒有與該名稱相符的國家或目的地。請檢查拼寫，或從下面的列表中選擇。",sources:"來源（官方）",signT:"手語",phrT:"旅行短語",gesT:"手勢文化",manT:"禮儀與文化",tobT:"菸草規定",visa:"簽證",passport:"護照效期",entry:"入境手續",insurance:"旅行保險",driving:"駕駛",water:"飲用水",vaccine:"疫苗",embassy:"日本大使館／領事館",emergCard:"打開 MEDICINE 緊急卡",openRoom:"在以下打開",backPortal:"← 返回 STUDIO 門戶",countsC:"個國家",countsD:"目的地",countsR:"地區",when_m3:"提前3個月",when_m2:"提前2個月",when_m1:"提前1個月",when_w2:"提前2週",when_w1:"提前1週",when_d3:"提前3天",task_passport:"檢查護照效期，不足則更新",task_auth:"申請旅行授權",task_visa:"申請簽證",task_vaccine:"諮詢並預約疫苗（有些需要兩劑）",task_insurance:"購買旅行保險",task_esim:"準備通訊（eSIM／當地SIM）",task_money:"準備換匯和銀行卡（境外使用設定）",task_emergency:"記下緊急聯絡人並確認離線保存",users:"使用者",recog:"法律地位",assumption:"前提：日本普通護照、短期觀光。出發前請查看最新官方資訊。",sitesUnit:"處"},
+pt:{title:"Cartões de viagem",sub:"Escolha um país e toda a viagem se reúne num só lugar: por que ir, o que preparar e, no local, emergência, cultura, palavras, saúde e dados práticos. O conteúdo é sincronizado dos registros canônicos de cada sala (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Buscar por país (ex.: França)",here:"Você está aqui",hereBtn:"Buscar da minha localização",hereFail:"Sua localização não coincidiu com um país coberto",savedY:"Salvo: abre offline",savedN:"Online (quando salvo, também abre offline)",globe:"Ver no globo",destT:"Destinos populares",want:"Por que ir",prepT:"Antes de ir",chkT:"Lista de preparação",emergT:"Emergência",cultT:"Cultura e regras",wordsT:"Palavras",healthT:"Saúde e medicina",pracT:"Prático",regionsT:"Regiões e destinos",heritageT:"Pontos e Patrimônio Mundial",inh:"Herdado",own:"Próprio",regB:"Região",destB:"Destino",notYetT:"Este país ainda não tem cartão de viagem",notYetB:"Os cartões são criados país por país, quando todas as camadas — emergência, entrada, cultura, palavras, saúde — estão completas. Os 12 países cobertos estão abaixo.",noHitT:"Nada encontrado",noHitB:"Nenhum país ou destino corresponde a esse nome. Verifique a ortografia ou escolha da lista.",sources:"Fontes (oficiais)",signT:"Língua de sinais",phrT:"Frases de viagem",gesT:"Cultura de gestos",manT:"Modos e cultura",tobT:"Regras do tabaco",visa:"Visto",passport:"Validade do passaporte",entry:"Trâmites de entrada",insurance:"Seguro de viagem",driving:"Condução",water:"Água potável",vaccine:"Vacinas",embassy:"Embaixada / consulado do Japão",emergCard:"Abrir o cartão de emergência do MEDICINE",openRoom:"Abrir em",backPortal:"← Voltar ao portal STUDIO",countsC:"países",countsD:"destinos",countsR:"regiões",when_m3:"Até 3 meses antes",when_m2:"Até 2 meses antes",when_m1:"Até 1 mês antes",when_w2:"Até 2 semanas antes",when_w1:"Até 1 semana antes",when_d3:"Até 3 dias antes",task_passport:"Verificar a validade do passaporte e renovar se faltar",task_auth:"Solicitar a autorização de viagem",task_visa:"Solicitar o visto",task_vaccine:"Consultar e agendar vacinas (algumas em duas doses)",task_insurance:"Contratar o seguro de viagem",task_esim:"Preparar a conexão (eSIM / SIM local)",task_money:"Preparar câmbio e cartões (uso no exterior)",task_emergency:"Anotar os contatos de emergência e confirmar o salvamento offline",users:"Usuários",recog:"Status legal",assumption:"Supõe um passaporte japonês comum e uma estadia turística curta. Verifique as informações oficiais mais recentes antes de partir.",sitesUnit:"sítios"},
+de:{title:"Reisekarten",sub:"Wählen Sie ein Land, und alles zur Reise sammelt sich an einem Ort: warum hinfahren, was vorbereiten und vor Ort — Notfall, Kultur, Worte, Gesundheit und Praktisches. Die Inhalte werden aus den kanonischen Datensätzen jeder Räume synchronisiert (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Nach Land suchen (z. B. Frankreich)",here:"Sie sind hier",hereBtn:"Von meinem Standort suchen",hereFail:"Ihr Standort entsprach keinem abgedeckten Land",savedY:"Gespeichert: öffnet offline",savedN:"Online (nach dem Speichern auch offline)",globe:"Auf dem Globus ansehen",destT:"Beliebte Reiseziele",want:"Warum hinfahren",prepT:"Vor der Reise",chkT:"Vorbereitungsliste",emergT:"Notfall",cultT:"Kultur & Regeln",wordsT:"Worte",healthT:"Gesundheit & Medizin",pracT:"Praktisches",regionsT:"Regionen & Ziele",heritageT:"Sehenswürdigkeiten & Welterbe",inh:"Geerbt",own:"Eigen",regB:"Region",destB:"Reiseziel",notYetT:"Für dieses Land gibt es noch keine Reisekarte",notYetB:"Reisekarten entstehen Land für Land, sobald alle Schichten — Notfall, Einreise, Kultur, Worte, Gesundheit — vollständig sind. Die 12 abgedeckten Länder stehen unten.",noHitT:"Nichts gefunden",noHitB:"Kein Land oder Ziel entspricht diesem Namen. Prüfen Sie die Schreibweise oder wählen Sie aus der Liste.",sources:"Quellen (offiziell)",signT:"Gebärdensprache",phrT:"Reisesätze",gesT:"Gestenkultur",manT:"Manieren & Kultur",tobT:"Tabakregeln",visa:"Visum",passport:"Passgültigkeit",entry:"Einreiseverfahren",insurance:"Reiseversicherung",driving:"Fahren",water:"Trinkwasser",vaccine:"Impfungen",embassy:"Japanische Botschaft / Konsulat",emergCard:"Die MEDICINE-Notfallkarte öffnen",openRoom:"Öffnen in",backPortal:"← Zurück zum STUDIO-Portal",countsC:"Länder",countsD:"Reiseziele",countsR:"Regionen",when_m3:"Bis 3 Monate vorher",when_m2:"Bis 2 Monate vorher",when_m1:"Bis 1 Monat vorher",when_w2:"Bis 2 Wochen vorher",when_w1:"Bis 1 Woche vorher",when_d3:"Bis 3 Tage vorher",task_passport:"Passgültigkeit prüfen, ggf. erneuern",task_auth:"Die Reisegenehmigung beantragen",task_visa:"Das Visum beantragen",task_vaccine:"Impfungen beraten und buchen (manche in zwei Dosen)",task_insurance:"Reiseversicherung abschließen",task_esim:"Konnektivität vorbereiten (eSIM / lokale SIM)",task_money:"Geldwechsel und Karten vorbereiten (Auslandsnutzung)",task_emergency:"Notfallkontakte notieren und Offline-Speicherung prüfen",users:"Nutzer",recog:"Rechtsstatus",assumption:"Vorausgesetzt wird ein japanischer Reisepass und ein kurzer touristischer Aufenthalt. Prüfen Sie vor Abreise die neuesten offiziellen Informationen.",sitesUnit:"Stätten"},
+it:{title:"Carte di viaggio",sub:"Scegli un paese e tutto il viaggio si raccoglie in un unico posto: perché andarci, cosa preparare e, sul posto, emergenze, cultura, parole, salute e dati pratici. I contenuti sono sincronizzati dai record canonici di ogni stanza (MEDICINE / LAW / BRAIN / MANNER / HANDS / TOBACCO / VOCAB / ART).",searchPh:"Cerca per paese (es.: Francia)",here:"Sei qui",hereBtn:"Cerca dalla mia posizione",hereFail:"La tua posizione non corrisponde a un paese coperto",savedY:"Salvato: si apre offline",savedN:"Online (una volta salvato, si apre anche offline)",globe:"Vedi sul globo",destT:"Destinazioni popolari",want:"Perché andarci",prepT:"Prima di partire",chkT:"Lista di preparazione",emergT:"Emergenza",cultT:"Cultura e regole",wordsT:"Parole",healthT:"Salute e medicina",pracT:"Pratico",regionsT:"Regioni e destinazioni",heritageT:"Luoghi e Patrimonio Mondiale",inh:"Ereditato",own:"Proprio",regB:"Regione",destB:"Destinazione",notYetT:"Questo paese non ha ancora una carta di viaggio",notYetB:"Le carte nascono paese per paese, quando tutti gli strati — emergenza, ingresso, cultura, parole, salute — sono completi. I 12 paesi coperti sono sotto.",noHitT:"Nessun risultato",noHitB:"Nessun paese o destinazione corrisponde a quel nome. Controlla l'ortografia o scegli dall'elenco.",sources:"Fonti (ufficiali)",signT:"Lingua dei segni",phrT:"Frasi di viaggio",gesT:"Cultura dei gesti",manT:"Maniere e cultura",tobT:"Regole sul tabacco",visa:"Visto",passport:"Validità del passaporto",entry:"Procedure di ingresso",insurance:"Assicurazione di viaggio",driving:"Guida",water:"Acqua potabile",vaccine:"Vaccini",embassy:"Ambasciata / consolato del Giappone",emergCard:"Apri la carta di emergenza MEDICINE",openRoom:"Apri in",backPortal:"← Torna al portale STUDIO",countsC:"paesi",countsD:"destinazioni",countsR:"regioni",when_m3:"Entro 3 mesi prima",when_m2:"Entro 2 mesi prima",when_m1:"Entro 1 mese prima",when_w2:"Entro 2 settimane prima",when_w1:"Entro 1 settimana prima",when_d3:"Entro 3 giorni prima",task_passport:"Controllare la validità del passaporto, rinnovarlo se serve",task_auth:"Richiedere l'autorizzazione di viaggio",task_visa:"Richiedere il visto",task_vaccine:"Consultare e prenotare i vaccini (alcuni in due dosi)",task_insurance:"Stipulare l'assicurazione di viaggio",task_esim:"Preparare la connessione (eSIM / SIM locale)",task_money:"Preparare cambio e carte (uso all'estero)",task_emergency:"Annotare i contatti di emergenza e verificare il salvataggio offline",users:"Utenti",recog:"Status legale",assumption:"Si presuppone un passaporto giapponese ordinario e un breve soggiorno turistico. Verifica le informazioni ufficiali più recenti prima di partire.",sitesUnit:"siti"}
+};
+</script>
+<script>
+"use strict";
+var D = window.TRAVEL_DATA;
+var LANG = localStorage.getItem("studio-lang") || "ja";
+if (LANGS.indexOf(LANG) < 0) LANG = "ja";
+var T = function () { return UI[LANG] || UI.en; };
+var L = function (o) { if (!o) return ""; return o[LANG] || o.en || o.ja || ""; };
+var LJ = function (o) { if (!o) return ""; return o[LANG] || o.ja || o.en || ""; };
+var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+var CONT_COLOR = { AS: "#0e6b6e", EU: "#7a4b8e", AF: "#c97b2d", NA: "#2e6da4", SA: "#3f9142", OC: "#b3352b", AN: "#8a97a5" };
+var byCc = {};
+D.countries.forEach(function (c) { byCc[c.cc] = c; });
+var destList = [];
+D.countries.forEach(function (c) { (c.regions || []).forEach(function (r) { if (r.direct) destList.push({ c: c, r: r }); }); });
+
+function sortedCountries() {
+  var order = D.meta.contOrder;
+  return D.countries.slice().sort(function (a, b) {
+    var d = order.indexOf(a.cont) - order.indexOf(b.cont);
+    if (d) return d;
+    return L(a.name).localeCompare(L(b.name), LANG);
+  });
+}
+function sectionCount(c) {
+  /* fixed section order: want, regions?, prep, checklist, culture, words, health, practical */
+  return 7 + ((c.regions || []).length ? 1 : 0);
+}
+function topicBlock(tp) {
+  if (!tp) return "";
+  return '<div class="mitem"><b>' + esc(tp.t) + '</b><p>' + esc(tp.b) + '</p><p class="src">BRAIN · #' + tp.n + '</p></div>';
+}
+function sitesGrid(sites) {
+  if (!sites || !sites.length) return "";
+  var h = '<div class="sites">';
+  sites.forEach(function (s) {
+    h += '<div class="site"><div class="afit"><img loading="lazy" src="../art/' + esc(s.img) + '" alt=""></div><div class="sn">' + esc(L(s.name)) + '</div><div class="sy">' + s.year + '</div></div>';
+  });
+  return h + '</div>';
+}
+function roomLinks(cc, sec) {
+  var links = [
+    ["ART", "../art/"], ["MEDICINE", "../medicine-guide/"], ["LAW", "../law/"],
+    ["BRAIN", "../brain/"], ["HANDS", "../signs/"], ["FREE ATLAS", "../free-atlas/"], ["EARTH", "../earth/"]
+  ];
+  var h = '<div class="links">';
+  links.forEach(function (x) {
+    h += '<a href="' + x[1] + '" data-origin data-cc="' + cc + '">' + x[0] + ' ' + esc(T().openRoom) + '</a>';
+  });
+  h += '<a href="../art/?globe=' + cc + '" data-origin data-cc="' + cc + '">' + esc(T().globe) + '</a>';
+  return h + '</div>';
+}
+function foldRow(key, title, count, bodyHtml) {
+  return '<div class="srow" data-sec="' + key + '"><button type="button" class="head"><span class="nm">' + esc(title) + '</span>' +
+    (count != null ? '<span class="cnt">' + count + '</span>' : '') + '<span class="chev">▶</span></button>' +
+    '<div class="sbody" hidden>' + bodyHtml + '</div></div>';
+}
+function kv(labelHtml, value) {
+  return '<b>' + labelHtml + '</b><div>' + value + '</div>';
+}
+function buildDetail(c) {
+  var t = T();
+  var h = "";
+  /* hero */
+  if (c.heritage.hero) {
+    h += '<div class="hero"><div class="afit"><img src="' + (c.heritage.hero.indexOf("img/") === 0 ? esc(c.heritage.hero) : "../art/" + esc(c.heritage.hero)) + '" alt=""></div></div>' +
+      '<div class="herocap">' + esc(c.heritage.sites.length ? L(c.heritage.sites[0].name) : L(c.name)) + (c.heritage.illustration ? ' · illustration' : '') + '</div>';
+  }
+  /* emergency — always visible */
+  h += '<div class="emerg"><b class="t">' + esc(t.emergT) + '</b><span class="num">' + esc(L(c.emerg)) + '</span>' +
+    '<p><b>' + esc(t.embassy) + '</b>：' + esc(LJ(D.meta.embassy)) + ' <a href="' + esc(D.meta.embassy.url) + '" target="_blank" rel="noopener">MOFA</a></p>' +
+    '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a></div></div>';
+  /* want */
+  var want = "";
+  if (c.topics.climate) want += topicBlock(c.topics.climate);
+  want += '<b>' + esc(t.heritageT) + '（' + c.heritage.count + ' ' + esc(t.sitesUnit) + '）</b>' + sitesGrid(c.heritage.sites);
+  want += roomLinks(c.cc);
+  h += foldRow("want", t.want, c.heritage.count, want);
+  /* regions */
+  if ((c.regions || []).length) {
+    var rh = "";
+    c.regions.forEach(function (r) { rh += regionRow(c, r); });
+    h += foldRow("regions", t.regionsT, c.regions.length, rh);
+  }
+  /* prep */
+  var prep = '<p class="src">' + esc(LJ(D.meta.assumption)) + '</p><div class="kv">' +
+    kv(t.visa, esc(LJ(c.law.visa))) + kv(t.passport, esc(LJ(c.law.passport))) + kv(t.entry, esc(LJ(c.law.entry))) +
+    kv(t.insurance, esc(LJ(c.law.insurance))) + kv(t.vaccine, esc(L(c.health.vaccine))) + '</div>' +
+    '<p class="src">' + esc(t.sources) + ': ' + c.law.sources.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace("https://", "").split("/")[0]) + '</a>'; }).join(' / ') + ' · LAW</p>' +
+    '<div class="links"><a href="../law/" data-origin data-cc="' + c.cc + '">LAW ' + esc(t.openRoom) + '</a></div>';
+  h += foldRow("prep", t.prepT, null, prep);
+  /* checklist */
+  var chk = '<ul class="chk">';
+  c.prep.forEach(function (p) {
+    var label = t["task_" + p.key] || p.key;
+    if (p.key === "auth" && p.auth) label += "（" + p.auth + "）";
+    if (p.key === "insurance" && p.strong) label += " ★";
+    chk += '<li><span class="when">' + esc(t["when_" + p.when]) + '</span><span>' + esc(label) + '</span></li>';
+  });
+  chk += '</ul>';
+  h += foldRow("checklist", t.chkT, c.prep.length, chk);
+  /* culture */
+  var cult = "";
+  if (c.manner) {
+    cult += '<b>' + esc(t.manT) + '</b>';
+    c.manner.items.forEach(function (it) {
+      var topic = it["topic" + (LANG === "ja" ? "" : LANG[0].toUpperCase() + LANG.slice(1))] || it.topicEn || it.topic;
+      var text = it["text" + (LANG === "ja" ? "" : LANG[0].toUpperCase() + LANG.slice(1))] || it.textEn || it.text;
+      cult += '<div class="mitem"><b>' + esc(topic) + '</b><p>' + esc(text) + '</p></div>';
+    });
+    cult += '<p class="src">MANNER</p>';
+  }
+  if (c.gestures && c.gestures.length) {
+    cult += '<b>' + esc(t.gesT) + '</b>';
+    c.gestures.forEach(function (g) {
+      cult += '<div class="mitem"><b>' + esc(L(g.name)) + '</b><p>' + esc(L(g.mean)) + '</p><p>' + esc(L(g.what)) + '</p></div>';
+    });
+    cult += '<p class="src">HANDS</p>';
+  }
+  if (c.tobacco) {
+    cult += '<b>' + esc(t.tobT) + '</b><div class="mitem"><p>' + esc(LJ(c.tobacco.reg)) + '</p></div><p class="src">TOBACCO</p>';
+  }
+  h += foldRow("culture", t.cultT, (c.manner ? c.manner.items.length : 0) + (c.gestures ? c.gestures.length : 0) + (c.tobacco ? 1 : 0), cult);
+  /* words */
+  var w = '<b>' + esc(t.phrT) + '（' + esc(LANG_NAMES[c.spoken] || c.spoken) + '）</b><div class="phr" style="margin-top:7px">';
+  c.phrases.forEach(function (p) {
+    w += '<div class="p"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></div>';
+  });
+  w += '</div><p class="src">VOCAB · HANDS</p>';
+  (c.sign || []).forEach(function (s) {
+    w += '<div class="mitem"><b>' + esc(t.signT) + '：' + esc(LANG === "ja" ? s.nameJa : s.nameEn) + '（' + esc(s.nameLocal) + '）</b>' +
+      '<p>' + esc(LANG === "ja" ? (s.historyJa || "") : (s.historyEn || "")) + '</p>' +
+      '<p class="src">' + esc(t.users) + ': ' + esc(LANG === "ja" ? (s.usersJa || "") : (s.usersEn || "")) + ' · ' + esc(t.recog) + ': ' + esc(LANG === "ja" ? (s.recogJa || "") : (s.recogEn || "")) + '</p></div>';
+  });
+  w += '<div class="links"><a href="../signs/" data-origin data-cc="' + c.cc + '">HANDS ' + esc(t.openRoom) + '</a><a href="../vocab/" data-origin data-cc="' + c.cc + '">VOCAB ' + esc(t.openRoom) + '</a></div>';
+  h += foldRow("words", t.wordsT, c.phrases.length + (c.sign ? c.sign.length : 0), w);
+  /* health */
+  var he = '<div class="kv">' + kv(t.water, esc(L(c.health.water))) + kv(t.vaccine, esc(L(c.health.vaccine))) + '</div>' +
+    '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a><a href="../medicine-guide/" data-origin data-cc="' + c.cc + '">MEDICINE ' + esc(t.openRoom) + '</a></div>';
+  h += foldRow("health", t.healthT, null, he);
+  /* practical */
+  var pr = topicBlock(c.topics.voltage) + topicBlock(c.topics.currency) + topicBlock(c.topics.ride) +
+    '<div class="kv">' + kv(t.driving, esc(LJ(c.law.driving))) + '</div><p class="src">LAW</p>';
+  h += foldRow("practical", t.pracT, 4, pr);
+  return h;
+}
+function regionRow(c, r) {
+  var t = T();
+  return '<div class="regrow" data-region="' + r.id + '"><button type="button" class="head"><span class="nm">' + esc(L(r.name)) + '</span>' +
+    '<span class="kind' + (r.kind === "region" ? ' reg' : '') + '">' + esc(r.kind === "region" ? t.regB : t.destB) + '</span>' +
+    '<span class="chev" style="margin-left:auto">▶</span></button><div class="sbody" hidden>' + buildRegion(c, r) + '</div></div>';
+}
+function buildRegion(c, r) {
+  var t = T();
+  var h = "";
+  var hero = r.hero || c.heritage.hero;
+  if (hero) h += '<div class="hero"><div class="afit"><img loading="lazy" src="' + (hero.indexOf("img/") === 0 ? esc(hero) : "../art/" + esc(hero)) + '" alt=""></div></div>';
+  h += '<p class="src">' + esc(L(c.name)) + ' · ' + esc(L(r.name)) + '</p>';
+  /* inherited basics */
+  h += '<div class="kv">' +
+    kv(t.emergT + '<span class="tag inh">' + esc(t.inh) + '</span>', esc(L(c.emerg))) +
+    kv(t.driving + (r.override && r.override.driving ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>'), esc(LJ(r.override && r.override.driving ? r.override.driving : c.law.driving))) +
+    (r.override && r.override.visa ? kv(t.visa + '<span class="tag own">' + esc(t.own) + '</span>', esc(LJ(r.override.visa))) : kv(t.visa + '<span class="tag inh">' + esc(t.inh) + '</span>', esc(LJ(c.law.visa)))) +
+    '</div>';
+  if (r.lawDelta) h += '<div class="mitem"><b>' + esc(t.cultT) + '／' + esc(t.prepT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + esc(LJ(r.lawDelta)) + '</p><p class="src">LAW</p></div>';
+  var climate = r.climate || c.topics.climate;
+  if (climate) h += '<div class="mitem"><b>' + esc(climate.t) + (r.climate ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + esc(climate.b) + '</p><p class="src">BRAIN · #' + climate.n + '</p></div>';
+  if (r.voltageTopic) h += topicBlock(r.voltageTopic);
+  if (r.currencyTopic) h += topicBlock(r.currencyTopic);
+  if (r.practical) h += '<div class="mitem"><b>' + esc(t.pracT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + esc(LJ(r.practical)) + '</p></div>';
+  var sites = (r.sites && r.sites.length) ? r.sites : c.heritage.sites;
+  if (sites && sites.length) h += '<b>' + esc(t.heritageT) + ((r.sites && r.sites.length) ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b>' + sitesGrid(sites);
+  if (r.sign && r.sign.length) h += '<div class="mitem"><b>' + esc(t.signT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + r.sign.map(function (s) { return esc(LANG === "ja" ? s.nameJa : s.nameEn) + '（' + esc(s.nameLocal) + '）'; }).join(' · ') + '</p><p class="src">HANDS</p></div>';
+  h += '<div class="links"><a href="../art/?globe=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.globe) + '</a></div>';
+  return h;
+}
+function countryRow(c, isHere) {
+  var t = T();
+  var el = document.createElement("div");
+  el.className = "crow"; el.dataset.cc = c.cc;
+  el.innerHTML = '<button type="button" class="head"><span class="chipdot" style="background:' + (CONT_COLOR[c.cont] || "#888") + '"></span>' +
+    '<span class="nm">' + esc(L(c.name)) + '</span>' +
+    (isHere ? '<span class="here-tag">' + esc(t.here) + '</span>' : '') +
+    '<span class="st">' + esc(L(D.meta.contNames[c.cont] || {})) + '</span>' +
+    '<span class="cnt">' + sectionCount(c) + '</span><span class="chev">▶</span></button>' +
+    '<div class="cdetail" hidden></div>';
+  el.querySelector(".head").addEventListener("click", function () { toggleCountry(c.cc); });
+  return el;
+}
+var builtLang = null;
+function ensureBuilt(row) {
+  var det = row.querySelector(".cdetail");
+  if (builtLang !== LANG || !det.dataset.built) {
+    det.innerHTML = buildDetail(byCc[row.dataset.cc]);
+    det.dataset.built = "1";
+    bindDetail(row);
+  }
+}
+function bindDetail(scope) {
+  scope.querySelectorAll(".srow > .head, .regrow > .head").forEach(function (b) {
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", function () {
+      var row = b.parentElement, body = row.querySelector(".sbody");
+      var open = row.classList.toggle("open");
+      body.hidden = !open;
+    });
+  });
+  scope.querySelectorAll("a[data-origin]").forEach(function (a) {
+    if (a.dataset.bound) return; a.dataset.bound = "1";
+    if (window.LayerLanding) LayerLanding.bindOrigin(a, { name: "TRAVEL " + L(byCc[a.dataset.cc].name), getCard: function () { return a.dataset.cc; } });
+  });
+}
+function toggleCountry(cc, forceOpen) {
+  var row = document.querySelector('#groups .crow[data-cc="' + cc + '"]');
+  if (!row) return;
+  ensureBuilt(row);
+  var det = row.querySelector(".cdetail");
+  var open = forceOpen ? true : !row.classList.contains("open");
+  row.classList.toggle("open", open);
+  det.hidden = !open;
+}
+function openRegion(cc, rid) {
+  toggleCountry(cc, true);
+  var row = document.querySelector('#groups .crow[data-cc="' + cc + '"]');
+  var sec = row.querySelector('.srow[data-sec="regions"]');
+  if (sec && !sec.classList.contains("open")) sec.querySelector(".head").click();
+  var reg = row.querySelector('.regrow[data-region="' + rid + '"]');
+  if (reg && !reg.classList.contains("open")) reg.querySelector(".head").click();
+  if (reg) reg.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function render() {
+  var t = T();
+  document.title = "TRAVEL — " + t.title + " | STUDIO";
+  document.getElementById("ttl").textContent = t.title;
+  document.getElementById("sub").textContent = t.sub;
+  var q = document.getElementById("q");
+  q.placeholder = t.searchPh;
+  document.getElementById("hereBtn").textContent = t.hereBtn;
+  document.getElementById("globeLink").textContent = t.globe;
+  var nReg = 0; D.countries.forEach(function (c) { nReg += (c.regions || []).length; });
+  document.getElementById("counts").innerHTML = "<b>" + D.countries.length + "</b> " + esc(t.countsC) + " · <b>" + destList.length + "</b> " + esc(t.countsD) + " · <b>" + nReg + "</b> " + esc(t.countsR) + " · " +
+    D.meta.contOrder.filter(function (k) { return D.countries.some(function (c) { return c.cont === k; }); }).map(function (k) { return esc(L(D.meta.contNames[k])) + " " + D.countries.filter(function (c) { return c.cont === k; }).length; }).join(" / ");
+  document.getElementById("footNote").textContent = t.assumption;
+  document.getElementById("footBack").textContent = t.backPortal;
+  /* destinations */
+  var dw = document.getElementById("destWrap");
+  dw.innerHTML = '<div class="ghead"><h2>' + esc(t.destT) + '</h2><span class="n">' + destList.length + '</span></div>';
+  destList.forEach(function (x) {
+    var el = document.createElement("div");
+    el.className = "crow dest"; el.dataset.cc = x.c.cc; el.dataset.region = x.r.id;
+    el.innerHTML = '<button type="button" class="head"><span class="chipdot" style="background:' + (CONT_COLOR[x.c.cont] || "#888") + '"></span><span class="nm">' + esc(L(x.r.name)) + '</span><span class="st">' + esc(L(x.c.name)) + '</span><span class="cnt">' + esc(t.destB) + '</span><span class="chev">▶</span></button>';
+    el.querySelector(".head").addEventListener("click", function () { openRegion(x.c.cc, x.r.id); });
+    dw.appendChild(el);
+  });
+  /* groups */
+  var g = document.getElementById("groups");
+  g.innerHTML = "";
+  builtLang = LANG;
+  var sorted = sortedCountries();
+  D.meta.contOrder.forEach(function (k) {
+    var list = sorted.filter(function (c) { return c.cont === k; });
+    if (!list.length) return;
+    var head = document.createElement("div");
+    head.className = "ghead"; head.dataset.cont = k;
+    head.innerHTML = "<h2>" + esc(L(D.meta.contNames[k])) + '</h2><span class="n">' + list.length + "</span>";
+    g.appendChild(head);
+    list.forEach(function (c) { g.appendChild(countryRow(c, false)); });
+  });
+  applySearch();
+  checkSaved();
+}
+function applySearch() {
+  var t = T();
+  var qv = document.getElementById("q").value.trim().toLowerCase();
+  var empty = document.getElementById("empty");
+  if (!qv) {
+    document.querySelectorAll(".crow").forEach(function (r) { r.style.display = ""; });
+    document.querySelectorAll(".ghead[data-cont]").forEach(function (hd) { hd.style.display = ""; });
+    document.getElementById("destWrap").style.display = "";
+    empty.hidden = true;
+    return;
+  }
+  var hitWorld = null;
+  (D.meta.world || []).forEach(function (w) {
+    if (hitWorld) return;
+    for (var k in w.names) { if (w.names[k] && w.names[k].toLowerCase().indexOf(qv) >= 0) { hitWorld = w; break; } }
+  });
+  var anyVisible = false;
+  document.querySelectorAll("#groups .crow").forEach(function (r) {
+    var c = byCc[r.dataset.cc];
+    var hit = false;
+    for (var k in c.name) { if (c.name[k] && c.name[k].toLowerCase().indexOf(qv) >= 0) hit = true; }
+    (c.regions || []).forEach(function (rg) { for (var k2 in rg.name) { if (rg.name[k2] && rg.name[k2].toLowerCase().indexOf(qv) >= 0) hit = true; } });
+    r.style.display = hit ? "" : "none";
+    if (hit) anyVisible = true;
+  });
+  document.querySelectorAll("#destWrap .crow").forEach(function (r) {
+    var c = byCc[r.dataset.cc]; var rg = (c.regions || []).find(function (x) { return x.id === r.dataset.region; });
+    var hit = false;
+    if (rg) for (var k in rg.name) { if (rg.name[k] && rg.name[k].toLowerCase().indexOf(qv) >= 0) hit = true; }
+    r.style.display = hit ? "" : "none";
+    if (hit) anyVisible = true;
+  });
+  document.querySelectorAll(".ghead[data-cont]").forEach(function (hd) {
+    var k = hd.dataset.cont;
+    var vis = sortedCountries().some(function (c) {
+      if (c.cont !== k) return false;
+      var row = document.querySelector('#groups .crow[data-cc="' + c.cc + '"]');
+      return row && row.style.display !== "none";
+    });
+    hd.style.display = vis ? "" : "none";
+  });
+  document.getElementById("destWrap").style.display = document.querySelectorAll("#destWrap .crow:not([style*='none'])").length ? "" : "none";
+  if (!anyVisible) {
+    empty.hidden = false;
+    if (hitWorld && !D.countries.some(function (c) { for (var k in c.name) { if (c.name[k] === hitWorld.names[k]) return true; } return false; })) {
+      empty.innerHTML = "<b>" + esc(t.notYetT) + "：" + esc(L(hitWorld.names)) + "</b><p>" + esc(t.notYetB) + "</p>";
+    } else {
+      empty.innerHTML = "<b>" + esc(t.noHitT) + "</b><p>" + esc(t.noHitB) + "</p>";
+    }
+  } else empty.hidden = true;
+}
+function checkSaved() {
+  var badge = document.getElementById("savedBadge");
+  var t = T();
+  if (!("caches" in window)) { badge.textContent = t.savedN; return; }
+  var urls = [location.href, new URL("countries.js", location.href).href];
+  caches.keys().then(function (names) {
+    var chain = Promise.resolve(false);
+    names.forEach(function (n) {
+      chain = chain.then(function (found) {
+        if (found) return true;
+        return caches.open(n).then(function (c) {
+          return Promise.all(urls.map(function (u) { return c.match(u); })).then(function (rs) { return rs.every(Boolean); });
+        }).catch(function () { return false; });
+      });
+    });
+    return chain;
+  }).then(function (ok) {
+    badge.textContent = ok ? t.savedY : t.savedN;
+    badge.classList.toggle("ok", !!ok);
+  }).catch(function () { badge.textContent = t.savedN; });
+}
+function nearestCountry(lat, lon) {
+  var best = null, bd = 1e9;
+  D.countries.forEach(function (c) {
+    var dLat = (lat - c.lat) * Math.PI / 180, dLon = (lon - c.lon) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat * Math.PI / 180) * Math.cos(c.lat * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    var d = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    if (d < bd) { bd = d; best = c; }
+  });
+  return { c: best, d: bd };
+}
+function pinHere(c) {
+  var slot = document.getElementById("hereSlot");
+  slot.innerHTML = "";
+  var row = countryRow(c, true);
+  slot.appendChild(row);
+}
+function findHere(silent) {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var n = nearestCountry(pos.coords.latitude, pos.coords.longitude);
+    if (n.c && n.d < 1600) pinHere(n.c);
+    else if (!silent) alert(T().hereFail);
+  }, function () { if (!silent) alert(T().hereFail); }, { timeout: 8000, maximumAge: 3600000 });
+}
+/* init */
+var sel = document.getElementById("langSel");
+LANGS.forEach(function (l) { var o = document.createElement("option"); o.value = l; o.textContent = LANG_NAMES[l]; sel.appendChild(o); });
+sel.value = LANG;
+sel.addEventListener("change", function () { LANG = sel.value; localStorage.setItem("studio-lang", LANG); builtLang = null; document.querySelectorAll(".cdetail").forEach(function (d) { delete d.dataset.built; }); render(); });
+document.getElementById("q").addEventListener("input", applySearch);
+document.getElementById("hereBtn").addEventListener("click", function () { findHere(false); });
+render();
+if (window.LayerAppInstall) LayerAppInstall.mount({});
+if (window.LayerLanding) {
+  LayerLanding.mountReturn({ roomName: "STUDIO", roomTopUrl: "../" });
+  var addr = LayerLanding.parse();
+  if (addr.card && byCc[addr.card]) {
+    if (addr.sec && (byCc[addr.card].regions || []).some(function (r) { return r.id === addr.sec; })) openRegion(addr.card, addr.sec);
+    else {
+      toggleCountry(addr.card, true);
+      var row = document.querySelector('#groups .crow[data-cc="' + addr.card + '"]');
+      if (row) { if (addr.sec) { var s = row.querySelector('.srow[data-sec="' + addr.sec + '"]'); if (s && !s.classList.contains("open")) s.querySelector(".head").click(); } row.scrollIntoView({ block: "start" }); }
+    }
+  }
+  LayerLanding.restore({ ready: function () { return !!window.TRAVEL_DATA; }, open: function (card) { if (byCc[card]) toggleCountry(card, true); } }).catch(function () {});
+}
+if (navigator.permissions && navigator.permissions.query) {
+  navigator.permissions.query({ name: "geolocation" }).then(function (st) { if (st.state === "granted") findHere(true); }).catch(function () {});
+}
+if ("serviceWorker" in navigator) { try { var swp = navigator.serviceWorker.register("../sw.js"); if (swp && swp.catch) swp.catch(function () {}); } catch (e) {} }
+</script>
+</body>
+</html>

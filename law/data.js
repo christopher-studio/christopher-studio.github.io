@@ -3645,3 +3645,505 @@ const CARDS = [
   ]
  }
 ];
+
+/* TRAVEL-MERGE: TRAVEL_LAW (visa/entry/driving; home = LAW) */
+const TRAVEL_LAW = {
+ "note": "TRAVEL-MERGE: entry/visa/driving facts homed in LAW. Authored in travel-card-2026-12-25/src/law-travel.json + regions.json; do not hand-edit here.",
+ "assumption": {
+  "en": "These rules assume a Japanese ordinary passport and a short tourist stay. Different nationality or purpose changes the answer. Always check the latest official information before departure.",
+  "ja": "日本の一般旅券で、観光目的の短期滞在をする場合のルールです。国籍や滞在目的が違うと結論が変わります。出発前に必ず公式情報で最新を確認してください。"
+ },
+ "embassy": {
+  "ja": "現地で旅券の紛失や事件・事故に遭ったときは、その国の日本大使館・総領事館が窓口になる。所在地と連絡先は外務省の在外公館リストが正本。緊急時は外務省の領事サービスセンター（+81-3-3580-3311）でも受け付ける。",
+  "en": "If you lose your passport or are involved in an incident or accident, the Japanese embassy or consulate in that country is your point of contact. The Ministry of Foreign Affairs official list of diplomatic missions is the canonical source for addresses and phone numbers; in an emergency, the MOFA Consular Service Center (+81-3-3580-3311) also takes calls.",
+  "url": "https://www.mofa.go.jp/mofaj/annai/zaigai/list/index.html"
+ },
+ "countries": {
+  "BR": {
+   "driving": {
+    "en": "Traffic keeps right. How IDPs are treated varies by authority and state — if you plan to drive, confirm in advance with the rental company and official sources. In cities, ride-hailing apps are the norm.",
+    "ja": "右側通行。国際運転免許証の扱いは機関・州で確認が要るため、運転する場合はレンタカー会社と公式情報で事前に確認する。都市部では配車アプリの利用が一般的。"
+   },
+   "entry": {
+    "en": "A yellow fever vaccination certificate may be required when arriving from a country with yellow fever risk.",
+    "ja": "黄熱病の流行国から入国する場合は黄熱予防接種証明書（イエローカード）が必要になることがある。"
+   },
+   "insurance": {
+    "en": "Private hospital care is expensive. Travel insurance is strongly recommended.",
+    "ja": "私立病院の医療費は高額。海外旅行保険の加入を強く推奨。"
+   },
+   "passport": {
+    "en": "Passport valid on entry (at least 6 months' validity recommended).",
+    "ja": "入国時に有効な旅券（6か月以上の残存が推奨される）。"
+   },
+   "sources": [
+    "https://www.gov.br/mre/pt-br",
+    "https://www.gov.br/anvisa/pt-br"
+   ],
+   "visa": {
+    "en": "Since 30 Sep 2023 a reciprocal exemption applies: Japanese ordinary passport holders may stay up to 90 days for tourism without a visa.",
+    "ja": "2023年9月30日から日本とブラジルの相互免除が始まり、日本の一般旅券で90日まで観光滞在がビザ不要。"
+   }
+  },
+  "CA": {
+   "driving": {
+    "en": "Traffic keeps right. Most provinces allow short-term driving with a Geneva IDP plus your Japanese licence. Note winter-tire rules (designated BC highways, Quebec, etc.).",
+    "ja": "右側通行。州により異なるが、国際運転免許証（ジュネーブ条約）と日本の免許証で短期運転が認められる州が多い。冬季は冬タイヤ規制のある州（BC州の指定道路、ケベック州など）に注意。"
+   },
+   "entry": {
+    "en": "Apply for the eTA only on the official Government of Canada site (fee CA$7). Declarations can be made at airport kiosks or in advance with the ArriveCAN app.",
+    "ja": "eTA はカナダ政府公式サイトからのみ申請する（手数料 CA$7）。申告は空港のキオスクまたは ArriveCAN アプリで事前にできる。"
+   },
+   "insurance": {
+    "en": "Medical costs are high. Travel insurance is strongly recommended.",
+    "ja": "医療費は高額。海外旅行保険の加入を強く推奨。"
+   },
+   "passport": {
+    "en": "Passport valid for the stay (6 months' validity recommended).",
+    "ja": "滞在期間中有効な旅券（6か月以上の残存が推奨）。"
+   },
+   "sources": [
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html"
+   ],
+   "visa": {
+    "en": "Visa-exempt for tourism, up to 6 months (decided at inspection). An eTA is required to fly in; it is valid for 5 years and linked to your passport. Not needed for land/sea entry.",
+    "ja": "観光はビザ不要で最長6か月まで滞在可（入国審査で決まる）。空路で入国する場合は eTA（電子渡航認証）が必須。eTA は5年間有効（旅券に紐づく）。陸路・海路の入国では eTA 不要。"
+   }
+  },
+  "CN": {
+   "driving": {
+    "en": "Traffic keeps right. China belongs to neither the Geneva nor Vienna convention, so foreign licences and IDPs are not valid; a Chinese licence (including a temporary driving permit) is required.",
+    "ja": "右側通行。中国はジュネーブ・ウィーン両条約とも未加盟で、外国の免許証・国際運転免許証では運転できない。運転するには中国の免許（短期の臨時運転許可を含む）が必要。"
+   },
+   "entry": {
+    "en": "An arrival card is required (online pre-filing is being introduced). Hotels report guests to police; fingerprints are taken on entry.",
+    "ja": "入国カードの記入が必要（オンラインで事前入力できる仕組みが始まっている）。宿泊はホテルが公安へ届け出る。指紋採取が入国時にある。"
+   },
+   "insurance": {
+    "en": "International hospitals in big cities can be expensive for foreigners. Travel insurance is recommended.",
+    "ja": "外国人は都市部の国際病院等では高額になる。海外旅行保険を推奨。"
+   },
+   "passport": {
+    "en": "Passport valid on entry (at least 6 months' validity recommended).",
+    "ja": "入国時に有効な旅券（残存6か月以上が推奨される）。"
+   },
+   "sources": [
+    "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+    "https://www.mfa.gov.cn/"
+   ],
+   "visa": {
+    "en": "Under China's unilateral visa-free policy, Japanese ordinary passport holders may stay up to 30 days for tourism/business without a visa. The policy has been extended to 24:00 Beijing time, 31 Dec 2028 (MFA Consular Department notice). Longer stays, work or study require a visa.",
+    "ja": "中国の一方的なビザ免除措置により、日本の一般旅券で30日以内の観光・商用等の滞在はビザ不要。この措置は2028年12月31日24時（北京時間）まで延長された（中国外交部領事司の通知）。30日を超える場合や就労・留学等はビザが必要。"
+   }
+  },
+  "DE": {
+   "driving": {
+    "en": "Traffic keeps right. Your Japanese licence is valid for 6 months with a Geneva IDP or an official German translation. Parts of the Autobahn have no speed limit, with a 130 km/h advisory speed.",
+    "ja": "右側通行。日本の免許証は国際運転免許証（ジュネーブ条約）またはドイツ語の公的翻訳と一緒であれば6か月まで有効。アウトバーンの一部は速度無制限だが推奨速度130km/hがある。"
+   },
+   "entry": {
+    "en": "The Entry/Exit System (EES) began phased rollout in October 2025; biometric registration may occur on entry.",
+    "ja": "2025年10月から出入国システム（EES）の段階運用が始まり、入国時に生体情報の登録がある場合がある。"
+   },
+   "insurance": {
+    "en": "Medical care can be expensive. Travel insurance is recommended.",
+    "ja": "医療費は高額になりうる。海外旅行保険の加入を推奨。"
+   },
+   "passport": {
+    "en": "Passport issued within the last 10 years and valid at least 3 months beyond your planned departure from the Schengen area.",
+    "ja": "シェンゲン域を出る予定日から3か月以上の残存有効期間があり、発行から10年以内の旅券。"
+   },
+   "sources": [
+    "https://www.auswaertiges-amt.de/en/visa-service",
+    "https://travel-europe.europa.eu/etias_en"
+   ],
+   "visa": {
+    "en": "Under Schengen rules, visa-free stays of up to 90 days in any 180-day period. ETIAS has not started yet (expected in late 2026).",
+    "ja": "シェンゲン協定により、180日間のうち最長90日までビザなしで滞在可。ETIAS はまだ開始されていない（2026年後半の開始見込みとされる）。"
+   }
+  },
+  "ES": {
+   "driving": {
+    "en": "Traffic keeps right. Spain is a Geneva-convention party; short-term driving is allowed with an IDP plus your Japanese licence.",
+    "ja": "右側通行。スペインはジュネーブ条約の締約国で、国際運転免許証と日本の免許証で短期運転が可。"
+   },
+   "entry": {
+    "en": "The Entry/Exit System (EES) began phased rollout in October 2025; biometric registration may occur on entry.",
+    "ja": "2025年10月から出入国システム（EES）の段階運用が始まり、入国時に生体情報の登録がある場合がある。"
+   },
+   "insurance": {
+    "en": "Medical care can be expensive. Travel insurance is recommended.",
+    "ja": "医療費は高額になりうる。海外旅行保険の加入を推奨。"
+   },
+   "passport": {
+    "en": "Passport issued within the last 10 years and valid at least 3 months beyond your planned departure from the Schengen area.",
+    "ja": "シェンゲン域を出る予定日から3か月以上の残存有効期間があり、発行から10年以内の旅券。"
+   },
+   "sources": [
+    "https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/visados.aspx",
+    "https://travel-europe.europa.eu/etias_en"
+   ],
+   "visa": {
+    "en": "Under Schengen rules, visa-free stays of up to 90 days in any 180-day period. ETIAS has not started yet (expected in late 2026).",
+    "ja": "シェンゲン協定により、180日間のうち最長90日までビザなしで滞在可。ETIAS はまだ開始されていない（2026年後半の開始見込みとされる）。"
+   }
+  },
+  "FR": {
+   "driving": {
+    "en": "Traffic keeps right. Short-term driving is allowed with your Japanese licence plus a Geneva IDP or an official translation.",
+    "ja": "右側通行。日本の免許証に国際運転免許証（ジュネーブ条約）または公的翻訳を添えれば短期運転が可。"
+   },
+   "entry": {
+    "en": "The Entry/Exit System (EES) began phased rollout in October 2025; your photo and fingerprints may be registered on entry. Proof of accommodation or a return ticket may be requested.",
+    "ja": "2025年10月から出入国システム（EES）の段階運用が始まり、入国時に顔写真・指紋の登録がある場合がある。滞在先の証明や帰りの航空券を求められることがある。"
+   },
+   "insurance": {
+    "en": "Medical care can be expensive. Travel insurance is recommended (as across Schengen).",
+    "ja": "医療費は高額になりうる。海外旅行保険の加入を推奨（シェンゲン各国共通）。"
+   },
+   "passport": {
+    "en": "Passport issued within the last 10 years and valid at least 3 months beyond your planned departure from the Schengen area.",
+    "ja": "シェンゲン域を出る予定日から3か月以上の残存有効期間があり、発行から10年以内の旅券。"
+   },
+   "sources": [
+    "https://www.diplomatie.gouv.fr/en/coming-to-france/",
+    "https://travel-europe.europa.eu/etias_en"
+   ],
+   "visa": {
+    "en": "Under Schengen rules, visa-free stays of up to 90 days in any 180-day period. ETIAS has not started yet (expected in late 2026).",
+    "ja": "シェンゲン協定により、180日間のうち最長90日までビザなしで滞在可。ETIAS（欧州渡航情報・認証制度）はまだ開始されていない（2026年後半の開始見込みとされる）。"
+   }
+  },
+  "GB": {
+   "driving": {
+    "en": "Traffic keeps left, as in Japan. You may drive for up to 12 months from entry on your Japanese licence (an IDP smooths checks).",
+    "ja": "左側通行（日本と同じ側）。日本の免許証で入国から12か月まで運転できる（国際運転免許証があると確認が円滑）。"
+   },
+   "entry": {
+    "en": "Apply for the ETA via the official UK ETA app or GOV.UK. You may be asked about onward travel and accommodation at the border.",
+    "ja": "ETA は英国政府公式アプリまたは GOV.UK から申請する。入国審査で帰りの予定や宿泊先を聞かれることがある。"
+   },
+   "insurance": {
+    "en": "NHS emergency care is available, but some treatment is chargeable for visitors. Travel insurance is recommended.",
+    "ja": "NHS の緊急治療は受けられるが、外国人には請求される治療もある。海外旅行保険を推奨。"
+   },
+   "passport": {
+    "en": "Passport valid for the duration of the stay.",
+    "ja": "滞在期間中有効な旅券。"
+   },
+   "sources": [
+    "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta"
+   ],
+   "visa": {
+    "en": "Visa-free tourism for up to 6 months. Since 8 Jan 2025, visa-exempt nationals including Japanese citizens must hold an ETA before travel; it is valid for 2 years. Some routes (e.g. via Ireland) differ — check officially.",
+    "ja": "観光はビザ不要で最長6か月まで滞在可。2025年1月8日から、日本を含むビザ免除国籍者は ETA（電子渡航認証）の事前取得が必須になった。ETA は2年間有効。アイルランド経由など対象外の経路もあるため公式確認を。"
+   }
+  },
+  "IT": {
+   "driving": {
+    "en": "Traffic keeps right. Short-term driving is allowed with a Geneva IDP plus your Japanese licence. Watch for ZTL limited-traffic zones in city centres — entering by mistake means a fine.",
+    "ja": "右側通行。国際運転免許証（ジュネーブ条約）と日本の免許証で短期運転が可。市街地の ZTL（交通制限区域）に誤って入ると罰金になるため標識に注意。"
+   },
+   "entry": {
+    "en": "The Entry/Exit System (EES) began phased rollout in October 2025; biometric registration may occur on entry. Accommodation providers must register guests with the authorities.",
+    "ja": "2025年10月から出入国システム（EES）の段階運用が始まり、入国時に生体情報の登録がある場合がある。宿泊施設は宿泊客を当局へ届け出る義務がある。"
+   },
+   "insurance": {
+    "en": "Medical care can be expensive. Travel insurance is recommended.",
+    "ja": "医療費は高額になりうる。海外旅行保険の加入を推奨。"
+   },
+   "passport": {
+    "en": "Passport issued within the last 10 years and valid at least 3 months beyond your planned departure from the Schengen area.",
+    "ja": "シェンゲン域を出る予定日から3か月以上の残存有効期間があり、発行から10年以内の旅券。"
+   },
+   "sources": [
+    "https://www.esteri.it/en/servizi-consolari-e-visti/",
+    "https://travel-europe.europa.eu/etias_en"
+   ],
+   "visa": {
+    "en": "Under Schengen rules, visa-free stays of up to 90 days in any 180-day period. ETIAS has not started yet (expected in late 2026).",
+    "ja": "シェンゲン協定により、180日間のうち最長90日までビザなしで滞在可。ETIAS はまだ開始されていない（2026年後半の開始見込みとされる）。"
+   }
+  },
+  "JP": {
+   "driving": {
+    "en": "Traffic keeps left. Your Japanese licence is valid as-is.",
+    "ja": "左側通行。日本の運転免許証でそのまま運転できる。"
+   },
+   "entry": {
+    "en": "On return, a customs declaration is needed if you carry dutiable items; Visit Japan Web allows pre-registration.",
+    "ja": "帰国時は税関申告（携帯品・別送品申告書）が対象品目がある場合に必要。Visit Japan Web で事前登録できる。"
+   },
+   "insurance": {
+    "en": "Domestic public health insurance applies. When meeting family coming from abroad, check the other country's section.",
+    "ja": "国内の公的医療保険が使える。海外に出る家族を迎える場合などは相手国の欄を見る。"
+   },
+   "passport": {
+    "en": "Passport valid until your return. Keep a note of its number and issue date in case of loss.",
+    "ja": "滞在中（帰国まで）有効な旅券。紛失に備えて番号と発行日を控えておく。"
+   },
+   "sources": [
+    "https://www.mofa.go.jp/mofaj/"
+   ],
+   "visa": {
+    "en": "Your home country — no visa needed; re-entry with your passport only.",
+    "ja": "自国のためビザは不要。再入国も旅券のみで可。"
+   }
+  },
+  "KR": {
+   "driving": {
+    "en": "Traffic keeps right. South Korea is a Geneva-convention party; short-term driving is allowed with an IDP plus your Japanese licence.",
+    "ja": "右側通行。韓国はジュネーブ条約の締約国で、国際運転免許証と日本の免許証で短期運転が可。"
+   },
+   "entry": {
+    "en": "The electronic Arrival Card (e-Arrival Card) is required even for Japanese passports; submit free of charge on the official site (www.e-arrivalcard.go.kr) from 3 days before arrival. Fee-charging lookalike sites are not official. Quarantine declaration (Q-CODE) may also apply.",
+    "ja": "電子入国申告書（e-Arrival Card）の提出が日本の旅券でも必要。到着3日前から公式サイト（www.e-arrivalcard.go.kr）で無料で提出できる。手数料を取る類似サイトは公式ではない。検疫申告（Q-CODE）の対象になる場合がある。"
+   },
+   "insurance": {
+    "en": "Care is comparatively affordable, but foreign visitors are billed differently. Travel insurance is recommended.",
+    "ja": "医療費は比較的抑えめだが外国人料金は別体系。海外旅行保険を推奨。"
+   },
+   "passport": {
+    "en": "Passport valid on entry (validity covering your stay is recommended).",
+    "ja": "入国時に有効な旅券（滞在期間をカバーする残存期間が推奨）。"
+   },
+   "sources": [
+    "https://www.k-eta.go.kr/",
+    "https://www.e-arrivalcard.go.kr/"
+   ],
+   "visa": {
+    "en": "Visa-free stays up to 90 days. Japanese nationals are temporarily exempt from K-ETA, and the exemption has been extended to 31 Dec 2027 (Korean Ministry of Justice). Voluntary application remains possible.",
+    "ja": "90日までビザなしで滞在可。K-ETA（電子旅行許可）は日本国籍者が一時免除の対象で、免除は2027年12月31日まで延長された（韓国法務部発表）。免除期間中も任意で申請はできる。"
+   }
+  },
+  "TW": {
+   "driving": {
+    "en": "Traffic keeps right. Japan and Taiwan have a reciprocal arrangement: you may drive with your Japanese licence plus a Chinese translation (e.g. from JAF); no IDP is needed.",
+    "ja": "右側通行。台湾と日本は相互承認があり、日本の免許証に JAF 等の中国語翻訳文を添えれば運転できる（国際運転免許証は不要）。"
+   },
+   "entry": {
+    "en": "Arrival cards are now online-only (TWAC), submittable from 3 days before arrival; paper cards were abolished, so file online before departure.",
+    "ja": "入国カードはオンライン（TWAC）での事前提出に一本化された（到着3日前から提出可）。紙のカードは廃止されたため、出発前にオンラインで済ませる。"
+   },
+   "insurance": {
+    "en": "Care is high-quality and comparatively affordable; travel insurance is still recommended.",
+    "ja": "医療水準は高く費用も比較的抑えめだが、海外旅行保険を推奨。"
+   },
+   "passport": {
+    "en": "Passport with at least 6 months' validity on entry.",
+    "ja": "入国時に6か月以上の残存有効期間がある旅券。"
+   },
+   "sources": [
+    "https://www.boca.gov.tw/",
+    "https://twac.immigration.gov.tw/"
+   ],
+   "visa": {
+    "en": "Visa-free stays up to 90 days (not extendable).",
+    "ja": "90日までビザなしで滞在可（滞在期間の延長はできない）。"
+   }
+  },
+  "US": {
+   "driving": {
+    "en": "Traffic keeps right. Rules vary by state, but most states allow driving with a Geneva-convention IDP plus your Japanese licence. Confirm with the rental company too.",
+    "ja": "右側通行。州法により扱いが異なるが、多くの州で国際運転免許証（ジュネーブ条約）と日本の免許証の携帯で運転できる。レンタカー会社にも事前確認を。"
+   },
+   "entry": {
+    "en": "At inspection you may be asked your purpose, address and return ticket. Apply for ESTA only on the official site (esta.cbp.dhs.gov) — avoid overcharging intermediaries.",
+    "ja": "入国審査で滞在目的・宿泊先・帰りの航空券を聞かれることがある。ESTA は公式サイト（esta.cbp.dhs.gov）からのみ申請する（代行サイトの高額請求に注意）。"
+   },
+   "insurance": {
+    "en": "Medical care is extremely expensive. Travel insurance is effectively essential — choose generous medical coverage limits.",
+    "ja": "医療費が非常に高額な国。海外旅行保険は実質必須級（治療費の上限が高いプランを選ぶ）。"
+   },
+   "passport": {
+    "en": "Japan is in the US 'six-month club', so the passport only needs to be valid for the stay (no 6-month rule). Extra margin is still wise.",
+    "ja": "日本は米国の「6か月クラブ」対象国のため、旅券は滞在期間中有効であればよい（6か月の残存は不要）。ただし余裕を持った期限が無難。"
+   },
+   "sources": [
+    "https://esta.cbp.dhs.gov/",
+    "https://jp.usembassy.gov/ja/visas-ja/"
+   ],
+   "visa": {
+    "en": "Visa Waiver Program (VWP): stays up to 90 days. ESTA approval is required before travel; ESTA is valid for 2 years (or until your passport expires).",
+    "ja": "ビザ免除プログラム（VWP）で90日まで滞在可。渡航前に ESTA（電子渡航認証）の承認が必須。ESTA は2年間有効（旅券の期限が先に来ればその時点まで）。"
+   }
+  }
+ },
+ "regions": {
+  "CA": [
+   {
+    "id": "bc",
+    "name": {
+     "ja": "ブリティッシュコロンビア",
+     "en": "British Columbia"
+    },
+    "lawDelta": {
+     "en": "On designated BC highways, winter tires (snowflake symbol) or chains are mandatory from 1 October to 30 April. Taxes are two-tier: GST 5% plus provincial PST 7%.",
+     "ja": "BC州の指定道路では冬タイヤ（スノーフレークマーク）またはチェーンの携帯が10月1日〜4月30日に義務。消費税は GST 5%＋州税 PST 7% の二段構造。"
+    },
+    "override": null
+   },
+   {
+    "id": "ontario",
+    "name": {
+     "ja": "オンタリオ",
+     "en": "Ontario"
+    },
+    "lawDelta": {
+     "en": "Sales tax is the harmonised HST at 13%. Highway 407 ETR (toward Niagara) is fully electronic tolling; in a rental car, later billing may add fees.",
+     "ja": "消費税は HST（連邦・州の統合税）13%。ナイアガラ方面の有料道路 407 ETR は完全自動課金で、レンタカーでは後日請求に手数料が乗ることがある。"
+    },
+    "override": null
+   },
+   {
+    "id": "quebec",
+    "name": {
+     "ja": "ケベック",
+     "en": "Quebec"
+    },
+    "lawDelta": {
+     "en": "Quebec's official language is French — signage and service start in French (Charter of the French Language). Its legal system is civil law (Civil Code of Québec), distinct within Canada. Winter tires are mandatory for all vehicles from 1 December to 15 March. Taxes: GST 5% plus QST 9.975%.",
+     "ja": "ケベック州はフランス語が公用語で、看板や接客はフランス語が先に来る（仏語憲章）。法体系も英米法でなく民法系（ケベック民法典）という、カナダの中で別系統の州。冬タイヤの装着が12月1日〜3月15日に全車両へ義務付けられる。消費税は GST 5%＋州税 QST 9.975%。"
+    },
+    "override": null
+   }
+  ],
+  "CN": [
+   {
+    "id": "hong-kong",
+    "name": {
+     "ja": "香港",
+     "en": "Hong Kong"
+    },
+    "lawDelta": {
+     "en": "Hong Kong is a Special Administrative Region under 'one country, two systems', with a common-law legal system. Currency, immigration and customs are separate from the mainland, and crossing the boundary counts as an international move.",
+     "ja": "香港は「一国二制度」の特別行政区で、法体系は英米法系。本土とは通貨・入国・関税が別で、境界を越える移動は国際移動として扱われる。"
+    },
+    "override": {
+     "visa": {
+      "en": "Hong Kong has an immigration system separate from mainland China: Japanese ordinary passport holders may stay up to 90 days without a visa (a separate allowance from the mainland's 30-day policy). Travelling between the mainland and Hong Kong involves separate exit/entry procedures.",
+      "ja": "香港は中国本土と別の入国制度。日本の一般旅券では90日までビザなしで滞在できる（本土の30日免除とは別枠）。本土と香港の間を移動すると出入国の手続きがそれぞれ発生する。"
+     },
+     "driving": {
+      "en": "Traffic keeps left (opposite of the mainland). A Japanese licence is generally used together with an IDP, but dense public transport makes driving rarely necessary.",
+      "ja": "左側通行（本土の右側通行と逆）。日本の免許証は国際運転免許証と併せて使う形が基本だが、市街地は公共交通が密で運転の必要性は低い。"
+     }
+    }
+   },
+   {
+    "id": "beijing",
+    "name": {
+     "ja": "北京",
+     "en": "Beijing"
+    },
+    "lawDelta": {
+     "en": "As the capital, Beijing may change traffic controls and booking quotas during major events. Major sights such as the Forbidden City basically require real-name reservations.",
+     "ja": "北京は首都として大規模行事の際に交通規制や参観予約の枠が変わることがある。故宮など主要観光地は実名予約制が基本。"
+    },
+    "override": null
+   },
+   {
+    "id": "shanghai",
+    "name": {
+     "ja": "上海",
+     "en": "Shanghai"
+    },
+    "lawDelta": {
+     "en": "Shanghai is among the cities covered by 144-hour transit exemption schemes, though Japanese passports normally use the standard 30-day policy instead. The maglev links Pudong Airport with the city.",
+     "ja": "上海は144時間トランジット免除などの対象都市だが、日本の旅券では通常の免除（30日）が使えるため実務上は関係が薄い。浦東空港と市内を結ぶリニアモーターカー（磁浮）が営業している。"
+    },
+    "override": null
+   }
+  ],
+  "GB": [
+   {
+    "id": "scotland",
+    "name": {
+     "ja": "スコットランド",
+     "en": "Scotland"
+    },
+    "lawDelta": {
+     "en": "Scotland has its own legal system (Scots law) within the UK, with civil rules such as contract and property differing from England. Alcohol rules are also distinct, including minimum unit pricing.",
+     "ja": "スコットランドは英国の中でも別の法体系（スコットランド法）を持ち、契約や不動産などの民事ルールがイングランドと違う。飲酒の最低価格制度（ミニマム・ユニット・プライシング）など、アルコール規制も独自。"
+    },
+    "override": null
+   }
+  ],
+  "JP": [
+   {
+    "id": "okinawa",
+    "name": {
+     "ja": "沖縄",
+     "en": "Okinawa"
+    },
+    "lawDelta": {
+     "en": "The legal system is the same as mainland Japan. Local cautions: US military facilities have off-limits areas scattered around — do not cross marked boundaries. Some waters restrict collecting coral and shells under local ordinances and fishing rights.",
+     "ja": "法制度は本土と同じ。固有の注意として、米軍施設の立入禁止区域が点在し、境界の標識を越えないこと。サンゴや貝などの自然物の採取が条例・漁業権で制限される海域がある。"
+    },
+    "override": null
+   },
+   {
+    "id": "hokkaido",
+    "name": {
+     "ja": "北海道",
+     "en": "Hokkaido"
+    },
+    "lawDelta": {
+     "en": "The legal system is the same as the mainland. Local cautions are winter driving (winter tires are effectively mandatory) and brown-bear safety rules in bear country, per municipal advisories.",
+     "ja": "法制度は本土と同じ。冬季は雪道の運転規則（冬タイヤ必須級）と、ヒグマ出没地域での行動ルール（自治体の注意喚起）が現地固有の注意になる。"
+    },
+    "override": null
+   }
+  ],
+  "US": [
+   {
+    "id": "hawaii",
+    "name": {
+     "ja": "ハワイ",
+     "en": "Hawaii"
+    },
+    "lawDelta": {
+     "en": "Hawaii-specific rules: state law bans the sale of sunscreens containing oxybenzone and similar chemicals to protect coral reefs (in force since 2021). An agriculture declaration form must be completed on the arriving flight; fruits and plants are subject to declaration and inspection. The state levy is a general excise tax (GET) of about 4% (plus county surcharges).",
+     "ja": "ハワイ州の固有ルール：サンゴへの有害性から、オキシベンゾン等を含む日焼け止めの販売が州法で禁止されている（2021年施行）。到着便の機内で農産物申告書の記入が必要で、果物・植物の持ち込みは申告・検査の対象。州の消費税は一般消費税（GET）として約4%台（郡の追加あり）。"
+    },
+    "override": null
+   },
+   {
+    "id": "guam",
+    "name": {
+     "ja": "グアム",
+     "en": "Guam"
+    },
+    "lawDelta": {
+     "en": "Guam is a US territory with entry procedures separate from the mainland: Japanese passport holders enter under the Guam-CNMI Visa Waiver Program (up to 45 days) or with ESTA/a visa. Customs and quarantine are handled by Guam's own counters, and a customs declaration is required on arrival.",
+     "ja": "グアムは米国の準州で、入国は米国本土と別扱い。日本の旅券では Guam-CNMI ビザ免除プログラム（45日まで）か、ESTA／ビザでの入国になる。税関・検疫も米国本土とは別にグアムの窓口で受ける。到着時に税関申告書の提出が必要。"
+    },
+    "override": null
+   },
+   {
+    "id": "california",
+    "name": {
+     "ja": "カリフォルニア",
+     "en": "California"
+    },
+    "lawDelta": {
+     "en": "State sales tax is topped up by city/county taxes, so rates vary by city (roughly 7-10%). Cannabis is legal for adults under state law but remains illegal under federal law; public use and any attempt to bring it to Japan are strictly prohibited — note the dual structure.",
+     "ja": "州の売上税に市・郡の税が上乗せされ、税率は都市で違う（おおむね7〜10%台）。大麻は州法で成人に合法だが、連邦法では違法で、公共の場での使用や日本への持ち帰りは厳禁という二重構造に注意。"
+    },
+    "override": null
+   },
+   {
+    "id": "new-york",
+    "name": {
+     "ja": "ニューヨーク",
+     "en": "New York"
+    },
+    "lawDelta": {
+     "en": "New York City introduced Manhattan congestion pricing in January 2025, charging vehicles entering the zone. City sales tax is about 8.875%. Traffic rules include city-specific exceptions (e.g. no turn on red within NYC in principle).",
+     "ja": "ニューヨーク市はマンハッタンの混雑課金（コンジェスチョン・プライシング）を2025年1月から開始し、対象区域に入る車両に課金される。市の売上税は約8.875%。州内では右折の扱いなど交通ルールに市の独自規制がある（NY市内は原則、赤信号での右折禁止）。"
+    },
+    "override": null
+   }
+  ]
+ }
+};

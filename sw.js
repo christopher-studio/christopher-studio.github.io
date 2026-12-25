@@ -1230,7 +1230,7 @@ var PRECACHE_URLS = [
  "/tobacco/manifest.webmanifest",
  "/tobacco/tobacco-dual.js",
  "/tobacco/toblaw.js",
- "/universe/",
+ "/travel/", "/travel/countries.js", "/travel/index.html", "/universe/",
  "/universe/app.js",
  "/universe/country-data.js",
  "/universe/illustrations/anime.svg",
