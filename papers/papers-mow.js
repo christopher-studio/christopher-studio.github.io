@@ -8,6 +8,7 @@
   var DATA = window.__MOW__ || [];
   var state = { q: "", region: "all", sort: "new", open: null };
   var detailsLoaded = false, detailsLoading = false;
+  var wallSort = null;
 
   var REGIONS = [
     ["all", "すべて"], ["eu", "ヨーロッパ・北米"], ["ap", "アジア太平洋"],
@@ -35,7 +36,7 @@
   }
   function filtered() {
     var q = state.q.trim().toLowerCase();
-    return DATA.filter(function (e) {
+    var list = DATA.filter(function (e) {
       if (state.region !== "all" && e.region !== state.region) return false;
       if (!q) return true;
       var hay = (e.name + " " + (e.jaTitle || "") + " " + (e.countries || []).join(" ") +
@@ -46,6 +47,7 @@
       if (state.sort === "old") return (a.year - b.year) || a.name.localeCompare(b.name);
       return titleOf(a).localeCompare(titleOf(b), "ja");
     });
+    return wallSort ? wallSort.sort(list) : list;
   }
   function renderChips() {
     $("mow-regions").innerHTML = REGIONS.map(function (r) {
@@ -88,6 +90,31 @@
     Array.prototype.forEach.call($("mow-list").querySelectorAll("[data-mow-open]"), function (b) {
       b.addEventListener("click", function () { openEntry(b.getAttribute("data-mow-open")); });
     });
+  }
+  /* PosterSort (shared component, 2026-12-25): user-chosen display order
+     for the plate shelf (.mow-shelf). Display-side only \u2014 the shelf's own
+     sort chips (state.sort: new/old/name) run first inside filtered() and
+     the PosterSort choice, when not "default", is applied last (stable),
+     so "default" reproduces the pre-component order exactly. */
+  function ensureWallSort() {
+    if (wallSort || !window.PosterSort) return wallSort;
+    wallSort = PosterSort.mount({
+      room: "papers-mow",
+      lang: function () { try { return localStorage.getItem("studio-lang") || "ja"; } catch (e) { return "ja"; } },
+      options: [
+        { id: "default" },
+        { id: "year-desc", key: function (e) { return e.year; }, type: "num", dir: -1 },
+        { id: "year-asc", key: function (e) { return e.year; }, type: "num", dir: 1 },
+        { id: "title", key: function (e) { return titleOf(e); }, type: "str" }
+      ],
+      onChange: function () { renderList(); }
+    });
+    var bar = document.createElement("div");
+    bar.className = "psort-bar";
+    bar.appendChild(wallSort.el);
+    var shelf = $("mow-list");
+    if (shelf && shelf.parentNode) shelf.parentNode.insertBefore(bar, shelf);
+    return wallSort;
   }
   function ensureDetails(cb) {
     if (detailsLoaded) return cb();
@@ -151,6 +178,7 @@
   function init() {
     if (!$("view-mow")) return;
     $("mow-count").textContent = "世界の記憶 " + DATA.length + "件";
+    ensureWallSort();
     $("colbtn-mow-n").textContent = "ユネスコ「世界の記憶」国際登録 全" + DATA.length + "件";
     $("colbtn-papers").addEventListener("click", function () { setMode(false); });
     $("colbtn-mow").addEventListener("click", function () { setMode(true); });

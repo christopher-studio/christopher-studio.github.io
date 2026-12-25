@@ -506,6 +506,35 @@ function regionFirst(recs){
     return rank(a.r)-rank(b.r)||a.i-b.i;
   }).map(function(w){return w.r;});
 }
+/* PosterSort (shared component, 2026-12-25): user-chosen display order for
+   the record shelves. Display-side only — the wall's own default order
+   (locale-first, regionFirst above) is computed first and the PosterSort
+   choice, when not "default", is applied last (stable), so "default"
+   reproduces the pre-component order exactly. The discovery cards keep
+   their own deadline rule (sortDiscs) and are not re-sorted here.
+   poster-sort.js is deferred, so the mount is lazy: the first render runs
+   before it loads, and DOMContentLoaded re-renders once it is mounted. */
+var wallSort = null;
+function ensureWallSort(){
+  if(wallSort || !window.PosterSort) return wallSort;
+  wallSort = PosterSort.mount({
+    room: "free-atlas",
+    lang: function(){ return state.lang; },
+    options: [
+      { id: "default" },
+      { id: "title", key: function(r){ return r.name; }, type: "str" },
+      { id: "artist", label: { ja: "提供者順", en: "Provider", ko: "제공자순", es: "Proveedor", fr: "Fournisseur", zh: "提供者", zht: "提供者", pt: "Fornecedor", de: "Anbieter", it: "Fornitore" }, key: function(r){ return r.provider; }, type: "str" }
+    ],
+    onChange: function(){ render(); }
+  });
+  var row = document.createElement("div");
+  row.className = "f-row";
+  row.appendChild(wallSort.el);
+  var fb = document.querySelector("#filtersBox .f-body");
+  if (fb) fb.appendChild(row);
+  return wallSort;
+}
+document.addEventListener("DOMContentLoaded", function(){ if(ensureWallSort()) render(); });
 var extra={}; /* lang -> dataset for non-ja/en, lazy-loaded */
 var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 /* the only new visible string of this redesign — the daily entrance label,
@@ -935,7 +964,10 @@ function render(){
       html+='<div class="investigating"><span class="iv-t">'+esc(ui.investigating)+'</span><p>'+esc(ui.investigatingNote)+'</p></div>';
     } else {
       html+='<div class="grid">';
-      regionFirst(recs).forEach(function(r){ html+=recordHTML(r,D); });
+      var ordered = regionFirst(recs);
+      var wsSort = ensureWallSort();
+      if (wsSort) ordered = wsSort.sort(ordered);
+      ordered.forEach(function(r){ html+=recordHTML(r,D); });
       html+='</div>';
     }
     if(discs.length){
@@ -3223,6 +3255,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 })();
 </script>
 <script>(function(){var sub=document.querySelector("header.mast .sub");if(sub){sub.setAttribute("role","button");sub.setAttribute("tabindex","0");sub.setAttribute("aria-expanded","false");var tg=function(){var m=document.querySelector("header.mast");var f=m.classList.toggle("pre");sub.setAttribute("aria-expanded",String(!f));};sub.addEventListener("click",tg);sub.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});}document.addEventListener("click",function(e){var h=e.target.closest?e.target.closest("#entrance .ent-head"):null;if(h)document.getElementById("entrance").classList.toggle("open");});})();</script>
+  <script src="../shared/poster-sort.js" defer></script>
   <script src="free-atlas-dual.js" defer></script>
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js" defer></script>
