@@ -212,6 +212,8 @@ function doSearch(q){
   resList = DATA.filter(function(e){ return searchIdx[e.vid].indexOf(q) >= 0; });
   resShown = Math.min(RESCHUNK, resList.length);
   $('resultsTitle').textContent = resList.length ? T('results') : T('noResults');
+  $('resultsHint').hidden = resList.length > 0;
+  if (!resList.length) $('resultsHint').textContent = T('noResultsHint');
   sec.hidden = false; $('genreList').style.display = 'none';
   paintResults();
 }

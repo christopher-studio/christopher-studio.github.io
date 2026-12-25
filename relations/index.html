@@ -676,6 +676,8 @@ document.getElementById('p-expand').addEventListener('click', function(){
 });
 
 /* ===== 検索 ===== */
+var NOHIT = {ja:'その名前の記録はまだありません。別の言葉で探してみてください。',en:'No record with that name yet. Try a different word.',ko:'그 이름의 레코드는 아직 없습니다. 다른 말로 찾아보세요.',es:'Todavía no hay un registro con ese nombre. Prueba con otra palabra.',fr:'Aucune fiche à ce nom pour l’instant. Essayez un autre mot.',zh:'还没有这个名字的记录。请换个词试试。',zht:'還沒有這個名字的記錄。請換個詞試試。',pt:'Ainda não há registro com esse nome. Tente outra palavra.',de:'Noch kein Eintrag mit diesem Namen. Anderes Wort versuchen.',it:'Nessun record con quel nome, per ora. Prova un’altra parola.'};
+/* ===== 検索 ===== */
 var searchEl = document.getElementById('search');
 var resEl = document.getElementById('searchRes');
 searchEl.addEventListener('input', function(){
@@ -688,7 +690,14 @@ searchEl.addEventListener('input', function(){
     if (nd.ja.toLowerCase().indexOf(q) >= 0 || nd.en.toLowerCase().indexOf(q) >= 0) hits.push(i);
   }
   hits.sort(function(a, b){ return NODES[b].deg - NODES[a].deg; });
-  if (!hits.length){ resEl.hidden = true; return; }
+  if (!hits.length){
+    var nd0 = document.createElement('div');
+    nd0.textContent = tx(NOHIT);
+    nd0.style.cssText = 'padding:10px 12px;color:var(--dim);font-size:13px;line-height:1.6';
+    resEl.appendChild(nd0);
+    resEl.hidden = false;
+    return;
+  }
   hits.slice(0, 12).forEach(function(i){
     var nd = NODES[i];
     var b = document.createElement('button');

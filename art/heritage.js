@@ -71,7 +71,7 @@
       unescoPage: 'ユネスコ公式ページ', wikidata: 'Wikidata', related: '同じ地域の遺産',
       back: '← 戻る', close: '閉じる', zoomOpen: '大きく見る', zoomHint: 'ピンチ / ホイールで拡大、ドラッグで移動',
       noPhoto: '写真未取得', credit: '写真', trans: '国境を越える遺産', serial: 'シリアル遺産（連続遺産）',
-      empty: '条件に合う遺産がありません', more: 'もっと見る', eraUnit: '年'
+      empty: '条件に合う遺産がありません。検索語や絞り込みを変えてみてください。', more: 'もっと見る', eraUnit: '年'
     },
     en: {
       title: 'World Heritage', sub: 'The complete UNESCO World Heritage List — real inscription data (year, criteria, country, category) read through conservation and heritage studies.',
@@ -85,7 +85,7 @@
       descNote: '', unescoPage: 'UNESCO official page', wikidata: 'Wikidata', related: 'More from this region',
       back: '← Back', close: 'Close', zoomOpen: 'Enlarge', zoomHint: 'Pinch / scroll to zoom, drag to pan',
       noPhoto: 'No photo yet', credit: 'Photo', trans: 'Transboundary property', serial: 'Serial property',
-      empty: 'No properties match these filters', more: 'Show more', eraUnit: ''
+      empty: 'No properties match these filters. Try a different search word or change the filters.', more: 'Show more', eraUnit: ''
     }
   };
   var REGION_JA = { africa: 'アフリカ', arab: 'アラブ諸国', asia: 'アジア・太平洋', europe: 'ヨーロッパ・北米', latin: 'ラテンアメリカ・カリブ海' };
