@@ -43,6 +43,8 @@
     descMore: { ja: "説明を見る", en: "Read description", ko: "설명 보기", es: "Leer descripción", fr: "Lire la description", zh: "查看说明", zht: "查看說明", pt: "Ler descrição", de: "Beschreibung lesen", it: "Leggi la descrizione" },
     descLess: { ja: "説明を閉じる", en: "Hide description", ko: "설명 닫기", es: "Ocultar descripción", fr: "Masquer la description", zh: "收起说明", zht: "收起說明", pt: "Ocultar descrição", de: "Beschreibung schließen", it: "Nascondi descrizione" },
     close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
+    cpTitle: { ja: "国を探す", en: "Find a country", ko: "국가 찾기", es: "Buscar un país", fr: "Trouver un pays", zh: "查找国家", zht: "查找國家", pt: "Encontrar um país", de: "Land suchen", ru: "Найти страну" },
+    cpSearch: { ja: "国名で検索", en: "Search countries", ko: "국가 이름 검색", es: "Buscar países", fr: "Rechercher un pays", zh: "搜索国家", zht: "搜尋國家", pt: "Pesquisar países", de: "Länder suchen", ru: "Поиск страны" },
     inscribed: { ja: "登録", en: "Inscribed", ko: "등록", es: "Inscrito en", fr: "Inscrit en", zh: "登录于", zht: "登錄於", pt: "Inscrito em", de: "Eingetragen", it: "Iscritto nel" },
     danger: { ja: "危機遺産", en: "In danger", ko: "위험에 처한 유산", es: "En peligro", fr: "En danger", zh: "濒危遗产", zht: "瀕危遺產", pt: "Em perigo", de: "Gefährdet", it: "In pericolo" },
     noGl: { ja: "この端末では3D表示が使えません", en: "3D is not available on this device", ko: "이 기기에서는 3D를 사용할 수 없습니다", es: "El 3D no está disponible en este dispositivo", fr: "La 3D n'est pas disponible sur cet appareil", zh: "此设备无法使用3D", zht: "此裝置無法使用3D", pt: "O 3D não está disponível neste dispositivo", de: "3D ist auf diesem Gerät nicht verfügbar", it: "Il 3D non è disponibile su questo dispositivo" }
@@ -124,6 +126,9 @@
     document.getElementById("globeGo").textContent = tx("globeGo");
     document.getElementById("globeLine").textContent = tx("globeLine");
     gcClose.textContent = tx("close");
+    cpBtn.textContent = tx("cpTitle");
+    cpTitleEl.textContent = tx("cpTitle");
+    cpSearchEl.placeholder = tx("cpSearch");
     refreshChips();
   }
 
@@ -131,6 +136,7 @@
   var HERITAGE = window.ART_HERITAGE || [];
   var ICHPINS = window.ART_GLOBE_ICH || [];
   var WORKPLACES = window.ART_GLOBE_WORKS || {};
+  var CDATA = window.ART_GLOBE_COUNTRIES || null;
   /* perf lane 2 (2026-12-25): the globe's data files (heritage pins, ICH
      pins, work places — 1.24MB) load on first globe open instead of at
      page load; the globe is a dialog, so nothing else reads them. */
@@ -139,11 +145,12 @@
     HERITAGE = window.ART_HERITAGE || [];
     ICHPINS = window.ART_GLOBE_ICH || [];
     WORKPLACES = window.ART_GLOBE_WORKS || {};
+    CDATA = window.ART_GLOBE_COUNTRIES || null;
   }
   function ensureGlobeData() {
-    if (window.ART_HERITAGE && window.ART_GLOBE_ICH && window.ART_GLOBE_WORKS) { assignGlobeData(); return Promise.resolve(); }
+    if (window.ART_HERITAGE && window.ART_GLOBE_ICH && window.ART_GLOBE_WORKS && window.ART_GLOBE_COUNTRIES) { assignGlobeData(); return Promise.resolve(); }
     if (!globeDataPromise) {
-      globeDataPromise = Promise.all(["heritage-data.js", "globe-data.js", "globe-ich-data.js"].map(function (src) {
+      globeDataPromise = Promise.all(["heritage-data.js", "globe-data.js", "globe-ich-data.js", "globe-countries.js"].map(function (src) {
         return new Promise(function (res) {
           var s = document.createElement("script");
           s.src = src; s.onload = s.onerror = function () { res(); };
@@ -332,6 +339,7 @@
     }
     refreshPinScales();
     updateCount();
+    applyCountryHighlight();
   }
   /* Pin sprites shrink as the camera closes in, so at deep zoom a pin
      covers a small patch of ground and dense regions stay separable
@@ -343,7 +351,7 @@
   }
   function refreshPinScales() {
     var f = pinFactor();
-    function set(r) { var s = (r.bs || 0.03) * f; r.sprite.scale.set(s, s, 1); }
+    function set(r) { var s = (r.bs || 0.03) * f * (r.boost || 1); r.sprite.scale.set(s, s, 1); }
     workSprites.forEach(set);
     ichSprites.forEach(set);
     heritageSprites.forEach(set);
@@ -538,6 +546,8 @@
     document.body.style.overflow = "";
     hidePreview();
     closeCard();
+    setCpPanel(false);
+    clearCountry();
   }
   document.getElementById("globeGo").addEventListener("click", openGlobe);
   document.getElementById("globeFs").addEventListener("click", exitFs);
@@ -591,6 +601,7 @@
     if (Math.abs(dist - lastScaleDist) > 0.002) { lastScaleDist = dist; refreshPinScales(); }
     renderer.render(scene, camera);
     positionPreview();
+    positionCountryLabel();
   }
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animMode = null; vel.yaw = 0; vel.pitch = 0; }
   function startAnim(mode) { if (anim) return; animMode = mode; animLast = 0; anim = requestAnimationFrame(animStep); }
@@ -609,6 +620,18 @@
       if (Math.abs(vel.yaw) > 0.000015 || Math.abs(vel.pitch) > 0.000015) { anim = requestAnimationFrame(animStep); return; }
       vel.yaw = 0; vel.pitch = 0; animMode = null; return;
     }
+    if (animMode === "glide" && glideFrom) {
+      var gp = Math.min(1, (ts - animT0) / glideDur), ge = gp * gp * (3 - 2 * gp);
+      spinG.quaternion.copy(glideFrom.q0).slerp(glideFrom.q1, ge);
+      dist = glideFrom.d0 + (glideFrom.d1 - glideFrom.d0) * ge;
+      camera.position.z = dist;
+      draw();
+      if (gp < 1) { anim = requestAnimationFrame(animStep); return; }
+      animMode = null; glideFrom = null;
+      buildHeritageLayer(); // re-cluster at the landing zoom, like a zoom settle
+      draw();
+      return;
+    }
     if (animMode === "reset" && animFrom) {
       var p = Math.min(1, (ts - animT0) / 600), e = p * p * (3 - 2 * p);
       spinG.quaternion.copy(animFrom.q0).slerp(homeQuat, e);
@@ -619,6 +642,7 @@
   }
   function startReset() {
     if (!spinG || !homeQuat) return;
+    clearCountry();
     animFrom = { q0: spinG.quaternion.clone() };
     animT0 = performance.now();
     startAnim("reset");
@@ -901,10 +925,183 @@
     scheduleClusterRebuild();
   }, { passive: false });
 
+  /* ---------- country search (the Universe "Find a country" pattern) ----------
+     A button on the globe opens a panel: a search box and the country
+     list grouped by continent, each row with its pin count (the
+     Universe panel's grammar, recoloured to ART's gilt). Picking a
+     country glides the globe along the shortest arc until the country
+     faces the camera (quaternion slerp with a smoothstep — the same
+     glide model as the Universe's glideToCountry), zooms to a distance
+     fitted to the spread of that country's pins, and highlights its
+     pins: they grow, the other attributed pins dim, and a gilt ring
+     plus a leader-line name label mark the country. Work-place pins
+     carry no country in the source data, so they are never dimmed or
+     boosted. The country data (globe-countries.js) is generated from
+     the pins themselves: the list, counts, centres and landing
+     distances all come from the heritage + ICH pins' own lat/lon and
+     country attribution. Dragging or zooming cancels the glide (the
+     pointer/wheel handlers call stopAnim), and the highlight stays
+     until the country is tapped again, the panel is closed with x, the
+     view is reset, or the globe is closed. */
+  var cpBtn = document.getElementById("globeCpBtn");
+  var cpPanel = document.getElementById("globeCpPanel");
+  var cpTitleEl = document.getElementById("globeCpTitle");
+  var cpSearchEl = document.getElementById("globeCpSearch");
+  var cpListEl = document.getElementById("globeCpList");
+  var cpLabel = document.getElementById("globeCountryLabel");
+  var leaderSvg = document.getElementById("globeLeader");
+  var leaderLine = document.getElementById("globeLeaderLine");
+  var leaderDot = document.getElementById("globeLeaderDot");
+  var selCountry = -1, cpBuilt = false;
+  var glideFrom = null, glideDur = 0;
+
+  function cpName(ci) {
+    var c = CDATA.countries[ci];
+    return (c.names && (c.names[lang()] || c.names.en)) || "";
+  }
+  function buildCountryPanel() {
+    if (!CDATA) return;
+    cpListEl.innerHTML = "";
+    var L = lang();
+    CDATA.contOrder.forEach(function (cc) {
+      var cs = CDATA.countries.map(function (c, i) { return [c, i]; }).filter(function (p) { return p[0].cont === cc; });
+      if (!cs.length) return;
+      cs.sort(function (a, b) { return cpName(a[1]).localeCompare(cpName(b[1]), L); });
+      var gEl = document.createElement("div"); gEl.className = "globe-cp-group";
+      var hd = document.createElement("button"); hd.type = "button"; hd.className = "globe-cp-ghead";
+      hd.setAttribute("aria-expanded", "false");
+      var hn = document.createElement("span"); hn.textContent = (CDATA.contNames[cc] || {})[L] || cc; hd.appendChild(hn);
+      var chv = document.createElement("span"); chv.className = "globe-cp-chev"; chv.textContent = "▾"; hd.appendChild(chv);
+      hd.addEventListener("click", function () {
+        var open = gEl.classList.toggle("open");
+        hd.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      gEl.appendChild(hd);
+      var rowsEl = document.createElement("div"); rowsEl.className = "globe-cp-rows";
+      cs.forEach(function (p) {
+        var c = p[0], i = p[1];
+        var b = document.createElement("button"); b.type = "button"; b.className = "globe-cp-row"; b.dataset.ci = i;
+        var nm = document.createElement("span"); nm.textContent = cpName(i); b.appendChild(nm);
+        var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = c.n; b.appendChild(cnt);
+        b.addEventListener("click", function () { selectCountry(i); });
+        rowsEl.appendChild(b);
+      });
+      gEl.appendChild(rowsEl);
+      cpListEl.appendChild(gEl);
+    });
+    cpBuilt = true;
+    syncCpSel();
+  }
+  function syncCpSel() {
+    cpListEl.querySelectorAll(".globe-cp-row").forEach(function (r) {
+      r.classList.toggle("sel", +r.dataset.ci === selCountry);
+    });
+  }
+  function filterCountries(q) {
+    if (!CDATA) return;
+    q = (q || "").trim().toLowerCase();
+    cpListEl.classList.toggle("searching", !!q);
+    cpListEl.querySelectorAll(".globe-cp-group").forEach(function (gEl) {
+      var any = false;
+      gEl.querySelectorAll(".globe-cp-row").forEach(function (r) {
+        var c = CDATA.countries[+r.dataset.ci];
+        var hit = !q || Object.keys(c.names).some(function (k) { return c.names[k] && c.names[k].toLowerCase().indexOf(q) >= 0; });
+        r.style.display = hit ? "" : "none";
+        if (hit) any = true;
+      });
+      gEl.style.display = any ? "" : "none";
+    });
+  }
+  function setCpPanel(open) {
+    cpPanel.classList.toggle("open", open);
+    if (open) {
+      if (!cpBuilt) buildCountryPanel();
+      closeCard();
+      hidePreview();
+    }
+  }
+  function selectCountry(ci) {
+    if (!CDATA || !booted) return;
+    if (ci === selCountry) { clearCountry(); draw(); return; }
+    selCountry = ci;
+    syncCpSel();
+    cpLabel.textContent = cpName(ci);
+    applyCountryHighlight();
+    glideToCountry(ci);
+  }
+  function clearCountry() {
+    if (selCountry < 0) { hideCountryLabel(); return; }
+    selCountry = -1;
+    syncCpSel();
+    applyCountryHighlight();
+    hideCountryLabel();
+  }
+  function hideCountryLabel() {
+    cpLabel.style.display = "none";
+    leaderSvg.style.display = "none";
+  }
+  function applyCountryHighlight() {
+    function set(rec, op, boost) {
+      rec.op = op; rec.boost = boost;
+      if (rec.sprite.material) rec.sprite.material.opacity = op;
+    }
+    heritageSprites.forEach(function (rec) {
+      if (selCountry < 0 || !CDATA) { set(rec, 1, 1); return; }
+      var mine = 0;
+      rec.items.forEach(function (h) { if (CDATA.attrH[h.id] === selCountry) mine++; });
+      if (!mine) set(rec, 0.16, 1);
+      else if (mine === rec.items.length) set(rec, 1, 1.5);
+      else if (mine / rec.items.length >= 0.5) set(rec, 1, 1.3);
+      else set(rec, 0.55, 1.1);
+    });
+    ichSprites.forEach(function (rec) {
+      if (selCountry < 0 || !CDATA) { set(rec, 1, 1); return; }
+      if (CDATA.attrI[rec.pin.key] === selCountry) set(rec, 1, 1.5); else set(rec, 0.16, 1);
+    });
+    refreshPinScales();
+  }
+  function glideToCountry(ci) {
+    var c = CDATA.countries[ci];
+    stopAnim();
+    var anchor = latLon(c.lat, c.lon, 1).normalize().applyQuaternion(spinG.quaternion);
+    var qAlign = new THREE.Quaternion().setFromUnitVectors(anchor, new THREE.Vector3(0, 0, 1));
+    var q1 = qAlign.multiply(spinG.quaternion.clone());
+    glideFrom = { q0: spinG.quaternion.clone(), q1: q1, d0: dist, d1: c.dist };
+    var ang = glideFrom.q0.angleTo(q1);
+    glideDur = Math.max(700, Math.min(1900, 600 + ang * 380));
+    animT0 = performance.now();
+    startAnim("glide");
+  }
+  function positionCountryLabel() {
+    if (selCountry < 0 || !CDATA || !renderer) { hideCountryLabel(); return; }
+    var c = CDATA.countries[selCountry];
+    var v = latLon(c.lat, c.lon, 1.03).applyQuaternion(spinG.quaternion);
+    var camDir = camera.position.clone().normalize();
+    if (v.clone().normalize().dot(camDir) < 1.03 / dist) { hideCountryLabel(); return; }
+    v.project(camera);
+    if (v.z > 1) { hideCountryLabel(); return; }
+    var r = wrap.getBoundingClientRect();
+    var sx = (v.x * 0.5 + 0.5) * r.width, sy = (-v.y * 0.5 + 0.5) * r.height;
+    var lx = Math.max(80, Math.min(r.width - 80, sx));
+    var ly = Math.max(56, sy - 84);
+    cpLabel.style.display = "block";
+    cpLabel.style.left = lx + "px";
+    cpLabel.style.top = ly + "px";
+    leaderSvg.style.display = "block";
+    leaderLine.setAttribute("x1", sx); leaderLine.setAttribute("y1", sy);
+    leaderLine.setAttribute("x2", lx); leaderLine.setAttribute("y2", ly + 16);
+    leaderDot.setAttribute("cx", sx); leaderDot.setAttribute("cy", sy);
+  }
+  cpBtn.addEventListener("click", function () { setCpPanel(!cpPanel.classList.contains("open")); });
+  document.getElementById("globeCpX").addEventListener("click", function () { setCpPanel(false); clearCountry(); draw(); });
+  cpSearchEl.addEventListener("input", function (e) { filterCountries(e.target.value); });
+
   /* ---------- language follow ---------- */
   var langSel = document.getElementById("langSel");
   if (langSel) langSel.addEventListener("change", function () {
     applyTexts();
+    if (cpBuilt) buildCountryPanel();
+    if (selCountry >= 0 && CDATA) cpLabel.textContent = cpName(selCountry);
     if (previewRec) fillPreview(previewRec);
     if (selected) {
       if (selected.kind === "work") showWorkCard(selected); else if (selected.kind === "ich") showIchCard(selected); else if (selected.kind === "heritage") showHeritageCard(selected);

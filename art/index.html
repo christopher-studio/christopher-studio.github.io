@@ -133,6 +133,39 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 48px}
   padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer}
 .gc-btns #gcClose{background:transparent;color:var(--cream);font-weight:400}
 .globe-count{margin:8px 2px 0;font-size:12.5px;color:var(--cream-dim)}
+/* ---------- globe: country search (the Universe "Find a country" pattern) ---------- */
+.globe-cp-btn{position:absolute;top:10px;right:10px;z-index:8;background:rgba(24,20,16,.88);color:var(--cream);
+  border:1px solid var(--gilt);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
+.globe-cp{position:absolute;right:12px;bottom:12px;width:252px;max-height:54%;display:none;flex-direction:column;
+  background:rgba(13,20,29,.95);border:1px solid var(--gilt);border-radius:12px;padding:10px;z-index:9}
+.globe-cp.open{display:flex}
+.globe-cp-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--cream-dim);margin-bottom:6px}
+.globe-cp-x{background:rgba(24,20,16,.88);color:var(--cream);border:1px solid var(--gilt);border-radius:999px;
+  padding:2px 9px;font-size:12px;cursor:pointer;line-height:1.4}
+#globeCpSearch{background:#0d1120;border:1px solid var(--line);border-radius:8px;color:var(--cream);
+  padding:7px 9px;font-size:13px;width:100%;margin-bottom:4px;outline:none;box-sizing:border-box;font-family:inherit}
+#globeCpSearch:focus{border-color:var(--gilt)}
+#globeCpList{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.globe-cp-ghead{display:flex;width:100%;align-items:center;gap:6px;background:none;border:none;cursor:pointer;
+  color:var(--cream-dim);font-size:11px;letter-spacing:.06em;padding:7px 2px 5px;font-family:inherit;text-align:left}
+.globe-cp-ghead:hover{color:var(--cream)}
+.globe-cp-chev{margin-left:auto;font-size:9px;opacity:.7;transition:transform .18s}
+.globe-cp-group.open .globe-cp-chev{transform:rotate(180deg)}
+.globe-cp-rows{display:none}
+.globe-cp-group.open .globe-cp-rows{display:block}
+#globeCpList.searching .globe-cp-rows{display:block}
+.globe-cp-row{display:flex;width:100%;text-align:left;background:none;border:none;color:var(--cream);
+  font-size:12.5px;padding:5px 6px;cursor:pointer;border-radius:6px;align-items:center;gap:6px;font-family:inherit}
+.globe-cp-row:hover{background:rgba(193,154,61,.12)}
+.globe-cp-row.sel{background:rgba(193,154,61,.20);color:#e8cf8f}
+.globe-cp-row .cnt{margin-left:auto;color:var(--cream-dim);font-size:10.5px;opacity:.6}
+.globe-country-label{position:absolute;transform:translate(-50%,-100%);background:rgba(13,20,29,.95);
+  border:1px solid var(--gilt);color:#e8cf8f;font-size:14px;font-weight:700;letter-spacing:.12em;
+  padding:5px 12px;border-radius:8px;pointer-events:none;display:none;white-space:nowrap;z-index:8;font-family:var(--serif)}
+.globe-leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:7}
+.globe-leader line{stroke:var(--gilt);stroke-width:1.5}
+.globe-leader circle{fill:var(--gilt)}
+@media(max-width:640px){.globe-cp{left:12px;right:12px;width:auto;max-height:42%}}
 .globe-nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream-dim);font-size:14px}
 /* ---------- detail ---------- */
 .detail{position:fixed;inset:0;z-index:100;background:var(--wall);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -313,6 +346,14 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
           <div class="gc-btns"><button id="gcOpen" type="button"></button><button id="gcClose" type="button"></button></div>
         </div>
       </div>
+      <button class="globe-cp-btn" id="globeCpBtn" type="button"></button>
+      <div class="globe-cp" id="globeCpPanel">
+        <div class="globe-cp-head"><span id="globeCpTitle"></span><button class="globe-cp-x" id="globeCpX" type="button">×</button></div>
+        <input id="globeCpSearch" type="search" placeholder="">
+        <div id="globeCpList"></div>
+      </div>
+      <svg class="globe-leader" id="globeLeader"><line id="globeLeaderLine" x1="0" y1="0" x2="0" y2="0"/><circle id="globeLeaderDot" r="3" cx="0" cy="0"/></svg>
+      <div class="globe-country-label" id="globeCountryLabel"></div>
     </div>
     <p class="globe-count" id="globeCount"></p>
   </div>
