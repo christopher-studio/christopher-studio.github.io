@@ -3317,5 +3317,36 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script>(function(){var h=document.querySelector("section.fields .fields-h");if(!h)return;var c=document.createElement("span");c.className="fld-chev";c.setAttribute("aria-hidden","true");c.textContent="\u25BE";h.appendChild(c);h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");var sec=h.closest("section.fields");function tg(){var o=sec.classList.toggle("open");h.setAttribute("aria-expanded",String(o));}h.addEventListener("click",tg);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});})();</script>
 <script src="papers-enrich-data.js"></script>
 <script src="papers-enrich.js"></script>
+<script>
+/* deeplink section scroll (2026-12-24): when a deeplink hash carries
+   &sec=conc (the questions entrance, whose answer is the paper's
+   conclusion), scroll the conclusion block (.tensec) into view once, right
+   after the detail opens. Later user scrolling is never touched. */
+(function () {
+  var m = (location.hash || '').match(/sec=(\w+)/);
+  if (!m || m[1] !== 'conc') return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = document.querySelector('#detail .tensec');
+      if (el) {
+        /* re-assert during the short landing window until the block sits
+           stably in view; then stop forever — later user scrolling is
+           never touched */
+        var r = el.getBoundingClientRect();
+        if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+        landOn(el);
+      }
+    } catch (e) {}
+    if (n > 70) clearInterval(t);
+  }, 400);
+})();
+</script>
 </body>
 </html>

@@ -173,7 +173,11 @@
         clearInterval(t);
         var p = d;
         while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
-        setTimeout(function () { d.scrollIntoView({ block: 'center' }); }, 60);
+        /* deeplink-verify fix (2026-12-24): block:'center' centred the whole
+           (tall) opened rule, pushing its title above the viewport — the
+           record landed out of sight. Land on the title instead: align the
+           record's top (with a margin for the fixed header) to the top. */
+        setTimeout(function () { d.style.scrollMarginTop = '84px'; d.scrollIntoView({ block: 'start' }); }, 60);
         return;
       }
     } catch (e) {}

@@ -892,7 +892,7 @@ function renderCard(d,wrap){
     ${d.word?`<p class="rword"><span class="lab">${CKT('wordLab')||'カクテル言葉'}</span><span class="txt">「${d.word}」</span>${d.wordSrc==='studio'?'<span class="tag">' + (CKT("studioTag")||'STUDIO 創作') + '</span>':''}</p>`:''}
     ${d.lens?`<div class="rsec">${CKT('lensHead')||'LENS'}</div><p class="rtext">${d.lens}</p>${d.lensSrc?`<p class="rsrc">LENS — ${d.lensSrc}</p>`:''}`:''}
     ${window.__flipCocktailHtml?window.__flipCocktailHtml(d):''}
-    ${d.nameOrigin?`<div class="rsec">${CKT('nameOriginHead')||'NAME & ORIGIN'}</div><p class="rtext">${d.nameOrigin}</p>`:''}
+    ${d.nameOrigin?`<div class="rsec" data-sec="nameorigin">${CKT('nameOriginHead')||'NAME & ORIGIN'}</div><p class="rtext">${d.nameOrigin}</p>`:''}
     ${d.history?`<div class="rsec">${CKT('historyHead')||'HISTORY'}</div><p class="rtext">${d.history}</p>`:''}
     <div class="rsec">${CKT('ingHead')||'INGREDIENTS — TAP TO OPEN THE INDEX'}</div>
     <div class="ring">${rows||(CKT('specNone')?'<p class="rtext">'+CKT('specNone')+'</p>':'<p class="rtext">No ingredient list is published on the IBA page for this drink.</p>')}</div>

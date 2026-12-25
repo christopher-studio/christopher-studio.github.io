@@ -187,7 +187,11 @@ if (typeof customBoot === "function") customBoot(boot); else boot();
   var card = qs.get('card'), her = qs.get('heritage');
   if (!card && !her) return;
   var m = card ? /^art-(\d+)$/.exec(card) : null;
-  if (card && !m) return;
+  /* deeplink-verify fix (2026-12-24): key-form ids (e.g. ?card=napalm-girl,
+     used by COMICS' cross-room chips) were rejected outright, so those
+     chips landed on the room without opening anything. Resolve them
+     against the works' keys as well. */
+  if (card && !m && !/^[a-z0-9][a-z0-9-]*$/.test(card)) return;
   var n = 0, t = setInterval(function () {
     n++;
     try {
@@ -197,8 +201,15 @@ if (typeof customBoot === "function") customBoot(boot); else boot();
         }
       } else {
         var W = window.ART_DATA && window.ART_DATA.works;
-        if (W && W[+m[1]] && typeof window.ART_openDetail === 'function') {
-          clearInterval(t); window.ART_openDetail(W[+m[1]].key); return;
+        if (W && typeof window.ART_openDetail === 'function') {
+          if (m) {
+            if (W[+m[1]]) { clearInterval(t); window.ART_openDetail(W[+m[1]].key); return; }
+          } else {
+            for (var i = 0; i < W.length; i++) {
+              if (W[i].key === card) { clearInterval(t); window.ART_openDetail(card); return; }
+            }
+            if (n > 40) clearInterval(t);
+          }
         }
       }
     } catch (e) {}

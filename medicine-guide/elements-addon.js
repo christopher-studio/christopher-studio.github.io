@@ -117,20 +117,86 @@
 })();
 
 /* universe-deeplink receiver (2026-12-24): ?card=<ingredient id> opens that
-   ingredient's detail via the library tab's own detail buttons. */
+   ingredient's detail via the library tab's own detail buttons.
+   Supplement ids (2026-12-24 deeplink-verify fix): records that live in the
+   supplements tab render as <details data-supp-id> cards, not [data-detail]
+   buttons — those links used to open nothing. Route to the supp card
+   instead: activate the supp tab, open the card, scroll it into view.
+   When the link carries &sec=why (questions entrance, supplement questions),
+   the supp route wins even for the 5 ids listed as both ingredient and
+   supplement; otherwise the ingredient route wins. */
 (function () {
-  var id = new URLSearchParams(location.search).get('card');
+  var params = new URLSearchParams(location.search);
+  var id = params.get('card');
   if (!id) return;
-  var clickedTab = false, n = 0, t = setInterval(function () {
+  var suppFirst = params.get('sec') === 'why';
+  var clickedLib = false, clickedSupp = false, n = 0, t = setInterval(function () {
     n++;
     try {
       var b = document.querySelector('[data-detail="' + id + '"]');
-      if (b) { clearInterval(t); b.click(); return; }
-      if (!clickedTab) {
-        var tab = document.getElementById('tab-lib');
-        if (tab) { clickedTab = true; tab.click(); }
+      var sd = document.querySelector('details[data-supp-id="' + id + '"]');
+      function openSupp(d) {
+        clearInterval(t);
+        d.open = true;
+        setTimeout(function () { try { d.scrollIntoView({ block: 'start' }); } catch (e) {} }, 150);
+      }
+      if (suppFirst) {
+        if (sd && clickedSupp) { openSupp(sd); return; }
+        if (sd && !clickedSupp) { var st1 = document.getElementById('tab-supp'); if (st1) { clickedSupp = true; st1.click(); } return; }
+        if (!sd && !clickedSupp) { var st2 = document.getElementById('tab-supp'); if (st2) { clickedSupp = true; st2.click(); } }
+        if (!sd && b && n > 10) { clearInterval(t); b.click(); return; }
+      } else {
+        if (b) { clearInterval(t); b.click(); return; }
+        if (sd && clickedSupp) { openSupp(sd); return; }
+        if (sd && !clickedSupp) { var st3 = document.getElementById('tab-supp'); if (st3) { clickedSupp = true; st3.click(); } return; }
+        if (!clickedLib && !sd && n > 6) { var tab = document.getElementById('tab-lib'); if (tab) { clickedLib = true; tab.click(); } }
+        if (!clickedSupp && n > 14) { var st4 = document.getElementById('tab-supp'); if (st4) { clickedSupp = true; st4.click(); } }
       }
     } catch (e) {}
     if (n > 40) clearInterval(t);
+  }, 400);
+})();
+
+/* deeplink section scroll (2026-12-24): &sec=mech opens the mechanism fold
+   (#d-mech) and scrolls to it once; &sec=why scrolls to the first
+   substantive block (the "why" text) inside the opened supplement card.
+   Later user scrolling is never touched. */
+(function () {
+  var params = new URLSearchParams(location.search);
+  var sec = params.get('sec'), id = params.get('card');
+  if (!sec || !id) return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = null;
+      if (sec === 'mech') {
+        var d = document.getElementById('d-mech');
+        if (d) { if (d.tagName === 'DETAILS' && !d.open) d.open = true; el = d; }
+      } else if (sec === 'why') {
+        var sd = document.querySelector('details[data-supp-id="' + id + '"]');
+        if (sd && sd.open) {
+          var blocks = sd.querySelectorAll('.st-body > *');
+          for (var i = 0; i < blocks.length; i++) {
+            if ((blocks[i].textContent || '').replace(/\s+/g, '').length >= 40) { el = blocks[i]; break; }
+          }
+          if (!el) el = sd.querySelector('summary');
+        }
+      }
+      if (el) {
+        /* re-assert during the short landing window until the section sits
+           stably in view; then stop forever — later user scrolling is
+           never touched */
+        var r = el.getBoundingClientRect();
+        if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+        landOn(el);
+      }
+    } catch (e) {}
+    if (n > 70) clearInterval(t);
   }, 400);
 })();

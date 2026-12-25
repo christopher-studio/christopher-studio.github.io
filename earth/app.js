@@ -224,3 +224,38 @@ try {
   var cid = new URLSearchParams(location.search).get('card');
   if (cid && byId[cid]) openCard(cid, true);
 } catch(e){}
+
+/* ディープリンクの節スクロール (2026-12-24): &sec=birth（時間の川の地球カード等、
+   出どころが「誕生」の節のリンク）では、詳細を開いた直後に「誕生」の節へ
+   1回だけスクロールする。その後の利用者のスクロールは奪わない。 */
+(function () {
+  var sec = null;
+  try { sec = new URLSearchParams(location.search).get('sec'); } catch (e) {}
+  if (sec !== 'birth') return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var label = tx(T.birth);
+      var blks = document.querySelectorAll('#d-blocks .blk');
+      for (var i = 0; i < blks.length; i++) {
+        var h = blks[i].querySelector('h3');
+        if (h && h.textContent.trim() === label) {
+          var el = blks[i];
+          /* re-assert during the short landing window until the section
+             sits stably in view; then stop forever */
+          var r = el.getBoundingClientRect();
+          if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+          landOn(el);
+          return;
+        }
+      }
+    } catch (e) {}
+    if (n > 60) clearInterval(t);
+  }, 400);
+})();

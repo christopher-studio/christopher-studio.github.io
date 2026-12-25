@@ -187,13 +187,30 @@
           if (cc) Object.keys(cc).forEach(function (k) {
             if (typeof cc[k] === 'string' && cc[k].length < 40) names.push(cc[k]);
           });
+          /* deeplink-verify fix (2026-12-24): CONST_CONTENT carries no name
+             fields (only myth/view text), so name matching above almost
+             never hit and the old tiles[0] fallback opened the WRONG
+             constellation (e.g. ?card=Phe opened Cepheus, whose English
+             name contains "phe"). Resolve the names from SKY_DATA — the
+             same data the wall renders tile names from — and drop the
+             first-tile fallback: opening nothing beats opening the wrong
+             record. */
+          var sky = (window.SKY_DATA || {}).consts || [];
+          for (var si = 0; si < sky.length; si++) {
+            if (sky[si].abbr === id) {
+              var nm = sky[si].names || {};
+              Object.keys(nm).forEach(function (k) {
+                if (typeof nm[k] === 'string' && names.indexOf(nm[k]) < 0) names.push(nm[k]);
+              });
+              break;
+            }
+          }
           var pick = null;
           for (var i = 0; i < tiles.length && !pick; i++) {
             var tn = tiles[i].querySelector('.tile-name');
             if (tn && names.indexOf(tn.textContent) >= 0) pick = tiles[i];
           }
           if (!pick && tiles.length === 1) pick = tiles[0];
-          if (!pick && n > 10) pick = tiles[0];
           if (pick) { clearInterval(t); pick.click(); return; }
         }
       }

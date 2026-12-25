@@ -278,3 +278,35 @@
     if (n > 30) clearInterval(t);
   }, 400);
 })();
+
+/* deeplink section scroll (2026-12-24): when a deeplink carries &sec=lens
+   (e.g. from the questions entrance, whose answer comes from the film-studies
+   viewpoint), scroll that section into view once, right after the detail
+   opens. Later user scrolling is never touched. */
+(function () {
+  var sec = new URLSearchParams(location.search).get('sec');
+  if (sec !== 'lens') return;
+  function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = document.getElementById('dSecLens');
+      if (el) {
+        /* The detail re-renders in stages right after it opens (layout
+           shifts defeat an animated scroll), so set the scroll position
+           directly and re-assert it during a short landing window until
+           the section sits stably in view; then stop forever — later user
+           scrolling is never touched. */
+        var r = el.getBoundingClientRect();
+        if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+        landOn(el);
+      }
+    } catch (e) {}
+    if (n > 70) clearInterval(t);
+  }, 400);
+})();

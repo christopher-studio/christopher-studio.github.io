@@ -115,7 +115,79 @@
           return;
         }
       }
+      /* deeplink-verify fix (2026-12-24): variant ids (d.vars[].id, e.g.
+         gin-alexander) are not top-level drinks, so byId has no entry and
+         the link used to open nothing. Variants live inside their parent
+         drink's card: open the parent, expand its variants section and
+         scroll the variant entry into view once. */
+      if (!d && typeof DRINKS !== 'undefined' && typeof openCard === 'function') {
+        for (var di = 0; di < DRINKS.length; di++) {
+          var vs = DRINKS[di].vars || [];
+          for (var vi = 0; vi < vs.length; vi++) {
+            if (vs[vi].id === id) {
+              clearInterval(t);
+              var parent = DRINKS[di], vname = vs[vi].name;
+              var wrap2 = (typeof currentCardWrap === 'function') ? currentCardWrap() : document.querySelector('#coll-card');
+              openCard(parent, wrap2);
+              var m = 0, t2 = setInterval(function () {
+                m++;
+                try {
+                  var card = document.querySelector('article.card');
+                  if (card) {
+                    var varsBox = card.querySelector('.vars');
+                    if (varsBox && !varsBox.classList.contains('open')) {
+                      var head = varsBox.querySelector('.vars-head');
+                      if (head) head.click();
+                    }
+                    var entries = card.querySelectorAll('.var');
+                    for (var ei = 0; ei < entries.length; ei++) {
+                      var h4 = entries[ei].querySelector('h4');
+                      if (h4 && h4.textContent.indexOf(vname) === 0) {
+                        clearInterval(t2);
+                        entries[ei].scrollIntoView({ block: 'center', behavior: 'smooth' });
+                        return;
+                      }
+                    }
+                  }
+                } catch (e) {}
+                if (m > 25) clearInterval(t2);
+              }, 300);
+              return;
+            }
+          }
+        }
+      }
     } catch (e) {}
     if (n > 30) clearInterval(t);
+  }, 400);
+})();
+
+/* deeplink section scroll (2026-12-24): when a deeplink carries &sec=origin
+   (the questions entrance, whose answer is the drink's origin story), scroll
+   the NAME & ORIGIN section into view once, right after the card opens.
+   Later user scrolling is never touched. */
+(function () {
+  var sec = new URLSearchParams(location.search).get('sec');
+  if (sec !== 'origin') return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = document.querySelector('article.card [data-sec="nameorigin"]') || document.querySelector('article.card .ck-el-origin');
+      if (el) {
+        /* re-assert during the short landing window until the section sits
+           stably in view; then stop forever — later user scrolling is
+           never touched */
+        var r = el.getBoundingClientRect();
+        if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+        landOn(el);
+      }
+    } catch (e) {}
+    if (n > 70) clearInterval(t);
   }, 400);
 })();

@@ -171,6 +171,11 @@
         if (st && st.selected === idx) { clearInterval(t); return; }
       }
     } catch (e) {}
-    if (n > 40) clearInterval(t);
+    /* deeplink-verify fix (2026-12-24): the library data is several MB;
+       on a slow device/connection 40 tries (20s) could expire before the
+       data arrived and the deeplink silently opened nothing. Keep trying
+       for up to ~150s; the interval still stops the moment the selection
+       sticks, and it never touches user scrolling. */
+    if (n > 300) clearInterval(t);
   }, 500);
 })();

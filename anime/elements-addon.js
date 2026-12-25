@@ -234,3 +234,33 @@
     if (n > 30) clearInterval(t);
   }, 400);
 })();
+
+/* deeplink section scroll (2026-12-24): when a deeplink carries &sec=view
+   (e.g. from the questions entrance, whose answer comes from the
+   anime-studies viewpoint), scroll that section into view once, right after
+   the detail opens. Later user scrolling is never touched. */
+(function () {
+  var sec = new URLSearchParams(location.search).get('sec');
+  if (sec !== 'view') return;
+    function landOn(el) {
+    var p = el, sc = null;
+    while (p && p !== document.body) { var cs = getComputedStyle(p); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) { sc = p; break; } p = p.parentElement; }
+    var r = el.getBoundingClientRect();
+    if (sc) sc.scrollTop += r.top - 12; else window.scrollBy(0, r.top - 12);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = document.querySelector('#modal.open .view-sec');
+      if (el) {
+        /* re-assert during the short landing window until the section sits
+           stably in view (the detail is still settling right after it
+           opens); then stop forever — later user scrolling is untouched */
+        var r = el.getBoundingClientRect();
+        if (r.top >= -40 && r.top < innerHeight * 0.75 && r.bottom > 0 && n > 3) { clearInterval(t); return; }
+        landOn(el);
+      }
+    } catch (e) {}
+    if (n > 70) clearInterval(t);
+  }, 400);
+})();
