@@ -1,5 +1,5 @@
 // 地球と生命データ — build-data.js により執筆JSONから生成（手編集は執筆JSON側で）
-// generated: 2026-12-25T11:10:15.856Z / records: 26
+// generated: 2026-12-25T11:47:46.055Z / records: 26
 window.EARTH_DATA = {
  "records": [
   {
@@ -631,25 +631,29 @@ window.EARTH_DATA = {
     "en": "When an iron core forms at the centre of a massive star, fusion stops, the star collapses under its own gravity and explodes as a supernova. In that extreme environment, neutrons are captured by nuclei one after another, rapidly building heavy elements such as gold and uranium (the r-process). Around 4.57 billion years ago, just before the solar system formed, elements made in nearby supernovae and neutron star mergers are thought to have mixed into the protosolar nebula.",
     "ja": "大質量星の中心に鉄のコアができると、核融合は止まり、星は自らの重力で崩壊して超新星爆発を起こす。その極限の環境では中性子が原子核に次々と取り込まれ、金やウランなどの重い元素が一気に合成される（r過程）。太陽系が生まれる直前の約45億7000万年前頃、近傍の超新星や中性子星合体で作られたこうした元素が、原始太陽系星雲に混ざったと考えられている。",
     "ko": "대질량 별의 중심에 철 핵이 형성되면 핵융합이 멈추고, 별은 자체 중력에 의해 붕괴하여 초신성으로 폭발합니다. 이 극한 환경에서 중성자가 핵에 하나씩 연속적으로 포획되어 금과 우라늄과 같은 무거운 원소가 빠르게 생성됩니다(r-과정). 약 45억 7천만 년 전, 태양계 형성 직전, 인근 초신성과 중성자별 병합에서 생성된 원소들이 원시태양성운에 섞였을 것으로 추정됩니다.",
-    "es": "Cuando se forma un núcleo de hierro en el centro de una estrella masiva, la fusión se detiene, la estrella colapsa bajo su propia gravedad y explota como supernova. En ese entorno extremo, los neutrones son capturados por los núcleos uno tras otro, construyendo rápidamente elementos pesados como el oro y el uranio (el proceso r). Hace unos 4.570 millones de años, justo antes de que se formara el sistema solar, se cree que los elementos creados en supernovas cercanas y fusiones de estrellas de neutrones se mezclaron con la nebulosa protosolar."
+    "es": "Cuando se forma un núcleo de hierro en el centro de una estrella masiva, la fusión se detiene, la estrella colapsa bajo su propia gravedad y explota como supernova. En ese entorno extremo, los neutrones son capturados por los núcleos uno tras otro, construyendo rápidamente elementos pesados como el oro y el uranio (el proceso r). Hace unos 4.570 millones de años, justo antes de que se formara el sistema solar, se cree que los elementos creados en supernovas cercanas y fusiones de estrellas de neutrones se mezclaron con la nebulosa protosolar.",
+    "fr": "Lorsqu'un cœur de fer se forme au centre d'une étoile massive, la fusion s'arrête, l'étoile s'effondre sous l'effet de sa propre gravité et explose en supernova. Dans cet environnement extrême, les noyaux captent des neutrons les uns après les autres, formant rapidement des éléments lourds tels que l'or et l'uranium (le processus r). Il y a environ 4,57 milliards d'années, juste avant la formation du système solaire, les éléments produits par des supernovae voisines et des fusions d'étoiles à neutrons sont censés s'être mélangés à la nébuleuse protosolaire."
    },
    "mech": {
     "en": "The 'r' in r-process stands for rapid: it proceeds only where nuclei absorb neutrons faster than they can decay radioactively. Nuclei loaded with neutrons are unstable and later undergo repeated beta decays to become stable heavy elements. The process requires the most violent events in the universe, such as neutron star mergers. In 2017, gravitational waves and light from a neutron star merger were observed, confirming that heavy elements are created there.",
     "ja": "r過程の「r」は rapid（速い）の意味で、中性子を吸収する速さが放射性崩壊より速い環境でのみ進む。中性子を大量に取り込んだ原子核は不安定で、その後ベータ崩壊を繰り返して安定な重い元素へと変わる。この過程には、中性子星の合体のような、宇宙で最も激しい現象が必要である。2017年には中性子星合体の重力波と光が観測され、そこで重い元素が作られることが裏付けられた。",
     "ko": "r-과정의 'r'은 'rapid(빠른)'를 의미합니다. 이 과정은 핵이 방사성 붕괴보다 빠르게 중성자를 흡수하는 환경에서만 진행됩니다. 중성자로 가득 찬 핵은 불안정하여 이후 반복적인 베타 붕괴를 거쳐 안정된 무거운 원소가 됩니다. 이 과정에는 중성자별 병합과 같은 우주에서 가장 격렬한 사건이 필요합니다. 2017년 중성자별 병합에서 발생한 중력파와 빛이 관측되어, 그곳에서 무거운 원소가 생성된다는 것이 확인되었습니다.",
-    "es": "La 'r' de proceso r significa rápido: solo ocurre donde los núcleos absorben neutrones más rápido de lo que pueden desintegrarse radiactivamente. Los núcleos cargados con neutrones son inestables y luego sufren desintegraciones beta repetidas para convertirse en elementos pesados estables. El proceso requiere los eventos más violentos del universo, como las fusiones de estrellas de neutrones. En 2017, se observaron ondas gravitacionales y luz de una fusión de estrellas de neutrones, confirmando que allí se crean elementos pesados."
+    "es": "La 'r' de proceso r significa rápido: solo ocurre donde los núcleos absorben neutrones más rápido de lo que pueden desintegrarse radiactivamente. Los núcleos cargados con neutrones son inestables y luego sufren desintegraciones beta repetidas para convertirse en elementos pesados estables. El proceso requiere los eventos más violentos del universo, como las fusiones de estrellas de neutrones. En 2017, se observaron ondas gravitacionales y luz de una fusión de estrellas de neutrones, confirmando que allí se crean elementos pesados.",
+    "fr": "Le « r » de processus r signifie rapide : il ne se produit que là où les noyaux absorbent des neutrons plus vite qu'ils ne peuvent se désintégrer radioactivement. Les noyaux chargés de neutrons sont instables et subissent ensuite des désintégrations bêta répétées pour devenir des éléments lourds stables. Ce processus nécessite les événements les plus violents de l'univers, tels que les fusions d'étoiles à neutrons. En 2017, l'observation d'ondes gravitationnelles et de lumière provenant d'une fusion d'étoiles à neutrons a confirmé que des éléments lourds y sont créés."
    },
    "hist": {
     "en": "The gold and uranium mixed in this way became part of Earth's material. Radioactive elements such as uranium continue to generate decay heat inside Earth, one of the heat sources driving volcanic activity and plate motion. Gold remained an extremely rare element in the crust, later to appear in human history as well.",
     "ja": "こうして混ざった金やウランは、地球の材料の一部となった。ウランなどの放射性元素は地球内部で崩壊熱を生み続け、火山活動やプレート運動を支える熱源の一つになっている。金は地殻では極めて稀な元素として残り、やがて人類の歴史にも登場することになる。",
     "ko": "이렇게 혼합된 금과 우라늄은 지구의 일부가 되었습니다. 우라늄과 같은 방사성 원소는 지구 내부에서 붕괴열을 계속 만들어 내며, 이는 화산 활동과 판 운동을 일으키는 열원 중 하나입니다. 금은 지각에서 극히 희귀한 원소로 남아 있었으며, 이후 인류의 역사에서도 등장하게 되었습니다.",
-    "es": "El oro y el uranio mezclados de esta manera se convirtieron en parte del material de la Tierra. Los elementos radiactivos, como el uranio, continúan generando calor de desintegración dentro de la Tierra, una de las fuentes de calor que impulsan la actividad volcánica y el movimiento de las placas tectónicas. El oro permaneció como un elemento extremadamente raro en la corteza, para luego aparecer también en la historia humana."
+    "es": "El oro y el uranio mezclados de esta manera se convirtieron en parte del material de la Tierra. Los elementos radiactivos, como el uranio, continúan generando calor de desintegración dentro de la Tierra, una de las fuentes de calor que impulsan la actividad volcánica y el movimiento de las placas tectónicas. El oro permaneció como un elemento extremadamente raro en la corteza, para luego aparecer también en la historia humana.",
+    "fr": "L'or et l'uranium mélangés de cette manière sont devenus partie intégrante de la matière terrestre. Les éléments radioactifs tels que l'uranium continuent de générer de la chaleur de désintégration à l'intérieur de la Terre, l'une des sources de chaleur qui alimentent l'activité volcanique et le mouvement des plaques tectoniques. L'or est resté un élément extrêmement rare dans la croûte terrestre, avant de faire son apparition dans l'histoire humaine."
    },
    "view": {
     "en": "The gold in a ring and the uranium used as nuclear fuel both originate in the deaths of stars. The isotope ratios of elements in meteorites are like fossils recording what explosions occurred nearby just before the solar system formed, and geochemists read them to reconstruct the solar system's beginnings.",
     "ja": "指輪の金も、原子力の燃料となるウランも、その起源は星の死の瞬間にある。隕石に含まれる元素の同位体比は、太陽系誕生直前にどんな爆発が近くで起きたかを記録した化石のようなもので、地球化学者はそれを読み解いて太陽系の生い立ちを復元している。",
     "ko": "반지에 있는 금과 핵연료로 사용되는 우라늄은 모두 별의 죽음에서 기원합니다. 운석에 포함된 원소의 동위원소 비율은 태양계 형성 직전 인근에서 일어난 폭발을 기록한 화석과 같으며, 지구화학자들은 이를 통해 태양계의 시작을 재구성합니다.",
-    "es": "El oro de un anillo y el uranio utilizado como combustible nuclear tienen su origen en la muerte de estrellas. Las proporciones de isótopos de los elementos en los meteoritos son como fósiles que registran qué explosiones ocurrieron cerca justo antes de la formación del sistema solar, y los geoquímicos las interpretan para reconstruir los inicios del sistema solar."
+    "es": "El oro de un anillo y el uranio utilizado como combustible nuclear tienen su origen en la muerte de estrellas. Las proporciones de isótopos de los elementos en los meteoritos son como fósiles que registran qué explosiones ocurrieron cerca justo antes de la formación del sistema solar, y los geoquímicos las interpretan para reconstruir los inicios del sistema solar.",
+    "fr": "L'or d'une bague et l'uranium utilisé comme combustible nucléaire proviennent tous deux de la mort d'étoiles. Les rapports d'isotopes des éléments dans les météorites sont comme des fossiles qui enregistrent les explosions survenues à proximité juste avant la formation du système solaire, et les géochimistes les analysent pour reconstituer les origines du système solaire."
    },
    "rel": [
     "m03",
@@ -810,37 +814,43 @@ window.EARTH_DATA = {
     "en": "The Material of the Solar System and Earth",
     "ja": "太陽系と地球の材料",
     "ko": "태양계와 지구의 물질",
-    "es": "El material del sistema solar y de la Tierra"
+    "es": "El material del sistema solar y de la Tierra",
+    "fr": "La matière du système solaire et de la Terre"
    },
    "def": {
     "en": "The event in which a cloud of gas and dust containing the ash of stars gathered to form the Sun and planets. Earth is the planet that accumulated from that material 4.54 billion years ago.",
     "ja": "星々の灰を含んだガスと塵の雲が集まって、太陽と惑星ができたできごと。地球はその材料が45億4000万年前に集積して生まれた惑星である。",
     "ko": "별의 재를 포함한 가스 및 먼지 구름이 모여 태양과 행성을 형성한 사건입니다. 지구는 45억 4천만 년 전 그 물질이 축적되어 형성된 행성입니다.",
-    "es": "El evento en el que una nube de gas y polvo que contenía las cenizas de las estrellas se reunió para formar el Sol y los planetas. La Tierra es el planeta que se acumuló a partir de ese material hace 4.540 millones de años."
+    "es": "El evento en el que una nube de gas y polvo que contenía las cenizas de las estrellas se reunió para formar el Sol y los planetas. La Tierra es el planeta que se acumuló a partir de ese material hace 4.540 millones de años.",
+    "fr": "L'événement au cours duquel un nuage de gaz et de poussière contenant les cendres des étoiles s'est rassemblé pour former le Soleil et les planètes. La Terre est la planète qui s'est constituée à partir de cette matière il y a 4,54 milliards d'années."
    },
    "birth": {
     "en": "About 4.6 billion years ago, part of an interstellar cloud began to contract under gravity, flattening as it rotated into a protoplanetary disk. The Sun ignited at the centre, while in the disk dust grains stuck together and grew into planetesimals. Through repeated collisions and mergers, the planetesimals grew until, about 4.54 billion years ago, Earth had reached roughly its present size.",
     "ja": "約46億年前、星間雲の一部が重力で収縮を始め、回転しながら平たい原始惑星系円盤になった。中心には太陽が点火し、円盤の中では塵がくっついて微惑星へと成長した。微惑星どうしが衝突と合体を繰り返し、約45億4000万年前に地球がほぼ現在の大きさにまで成長したと考えられている。",
     "ko": "약 46억 년 전, 성간 구름의 일부가 중력에 의해 수축하기 시작했고, 회전하면서 원시행성계 원반으로 납작해졌습니다. 중심부에서 태양이 점화되었고, 원반 안에서는 먼지 입자들이 서로 달라붙어 행성형성체로 성장했습니다. 행성형성체들은 반복적인 충돌과 합쳐짐을 통해 성장하여, 약 45억 4천만 년 전에 지구는 현재 크기에 거의 도달했습니다.",
-    "es": "Hace unos 4.600 millones de años, una parte de una nube interestelar comenzó a contraerse por la gravedad, aplanándose mientras giraba para formar un disco protoplanetario. El Sol se encendió en el centro, mientras que en el disco los granos de polvo se unieron y crecieron hasta convertirse en planetesimales. A través de colisiones y fusiones repetidas, los planetesimales crecieron hasta que, hace unos 4.540 millones de años, la Tierra alcanzó aproximadamente su tamaño actual."
+    "es": "Hace unos 4.600 millones de años, una parte de una nube interestelar comenzó a contraerse por la gravedad, aplanándose mientras giraba para formar un disco protoplanetario. El Sol se encendió en el centro, mientras que en el disco los granos de polvo se unieron y crecieron hasta convertirse en planetesimales. A través de colisiones y fusiones repetidas, los planetesimales crecieron hasta que, hace unos 4.540 millones de años, la Tierra alcanzó aproximadamente su tamaño actual.",
+    "fr": "Il y a environ 4,6 milliards d'années, une partie d'un nuage interstellaire a commencé à se contracter sous l'effet de la gravité, s'aplatissant en tournant pour former un disque protoplanétaire. Le Soleil s'est allumé au centre, tandis que dans le disque, les grains de poussière se sont agglomérés pour former des planétésimaux. Par des collisions et des fusions répétées, les planétésimaux ont grandi jusqu'à ce que, il y a environ 4,54 milliards d'années, la Terre ait atteint approximativement sa taille actuelle."
    },
    "mech": {
     "en": "The distribution of material was set by distance from the Sun and temperature. In the hot inner region only rock and metal could be solid, while in the cold outer region water and gases could also gather as solids. Thus rocky planets like Earth formed inside, and giant gas planets like Jupiter outside. Within Earth, heavy iron sank to the centre to form the core, leaving lighter rocky material outside it.",
     "ja": "材料の分布は、太陽からの距離と温度で決まった。太陽に近い高温の領域では岩石や金属だけが固体になり、遠方の低温の領域では水やガスも固体として集まった。そのため内側には地球のような岩石惑星が、外側には木星のような巨大ガス惑星ができた。地球の内部では重い鉄が中心へ沈んで核を作り、軽い岩石成分がその外側に残った。",
     "ko": "물질의 분포는 태양과의 거리와 온도에 의해 결정되었습니다. 뜨거운 내측에서는 암석과 금속만 고체로 존재할 수 있었지만, 차가운 외측에서는 물과 가스도 고체로 모일 수 있었습니다. 따라서 지구와 같은 암석 행성은 내측에서, 목성과 같은 거대 가스 행성은 외측에서 형성되었습니다. 지구 내부에서는 무거운 철이 중심부로 가라앉아 핵을 형성했고, 가벼운 암석 물질은 그 바깥에 남았습니다.",
-    "es": "La distribución del material estaba determinada por la distancia al Sol y la temperatura. En la región interna caliente, solo la roca y el metal podían estar en estado sólido, mientras que en la región externa fría, el agua y los gases también podían acumularse como sólidos. Así, los planetas rocosos como la Tierra se formaron en la parte interna, y los gigantes gaseosos como Júpiter en la externa. Dentro de la Tierra, el hierro pesado se hundió hacia el centro para formar el núcleo, dejando el material rocoso más ligero en el exterior."
+    "es": "La distribución del material estaba determinada por la distancia al Sol y la temperatura. En la región interna caliente, solo la roca y el metal podían estar en estado sólido, mientras que en la región externa fría, el agua y los gases también podían acumularse como sólidos. Así, los planetas rocosos como la Tierra se formaron en la parte interna, y los gigantes gaseosos como Júpiter en la externa. Dentro de la Tierra, el hierro pesado se hundió hacia el centro para formar el núcleo, dejando el material rocoso más ligero en el exterior.",
+    "fr": "La répartition de la matière a été déterminée par la distance au Soleil et la température. Dans la région interne chaude, seuls la roche et le métal pouvaient être solides, tandis que dans la région externe froide, l'eau et les gaz pouvaient également se rassembler sous forme solide. Ainsi, les planètes rocheuses comme la Terre se sont formées à l'intérieur, et les géantes gazeuses comme Jupiter à l'extérieur. À l'intérieur de la Terre, le fer lourd a coulé vers le centre pour former le noyau, laissant le matériau rocheux plus léger à l'extérieur."
    },
    "hist": {
     "en": "The newborn Earth is thought to have been covered by a magma ocean, its surface melted by the heat of impacts. The leading theory holds that the Moon formed when a Mars-sized body struck the early Earth. Afterwards Earth began to cool and solidify, becoming a planet with rock, oceans and an atmosphere.",
     "ja": "生まれたばかりの地球は、衝突の熱で表面が溶けたマグマの海に覆われていたとされる。月は、火星ほどの大きさの天体が原始地球に衝突してできたという説が有力である。その後、地球は冷えて固まり始め、岩石と海と大気を持つ惑星へと変わっていく。",
     "ko": "갓 태어난 지구는 충돌의 열로 표면이 녹아 마그마 대륙으로 덮여 있었을 것으로 추정됩니다. 주류 이론에 따르면, 화성 크기의 천체가 초기 지구에 충돌하면서 달이 형성되었습니다. 이후 지구는 식어 단단해지며 암석, 바다, 대기를 가진 행성이 되었습니다.",
-    "es": "Se cree que la Tierra recién nacida estaba cubierta por un océano de magma, con su superficie fundida por el calor de los impactos. La teoría predominante sostiene que la Luna se formó cuando un cuerpo del tamaño de Marte impactó contra la Tierra primitiva. Después, la Tierra comenzó a enfriarse y solidificarse, convirtiéndose en un planeta con rocas, océanos y una atmósfera."
+    "es": "Se cree que la Tierra recién nacida estaba cubierta por un océano de magma, con su superficie fundida por el calor de los impactos. La teoría predominante sostiene que la Luna se formó cuando un cuerpo del tamaño de Marte impactó contra la Tierra primitiva. Después, la Tierra comenzó a enfriarse y solidificarse, convirtiéndose en un planeta con rocas, océanos y una atmósfera.",
+    "fr": "La Terre naissante est censée avoir été recouverte par un océan de magma, sa surface fondue par la chaleur des impacts. La théorie dominante soutient que la Lune s'est formée lorsqu'un corps de la taille de Mars a heurté la Terre primitive. Par la suite, la Terre a commencé à se refroidir et à se solidifier, devenant une planète dotée de roches, d'océans et d'une atmosphère."
    },
    "view": {
     "en": "Earth's elemental composition records how much of which stars' ash the solar system inherited. Meteorites are samples of the original material that was never incorporated into planets, and Earth's age of 4.54 billion years was itself derived from dating meteorites. Reading Earth is also reading the solar system's inventory of materials.",
     "ja": "地球の元素組成は、太陽系がどの星の灰をどれだけ受け継いだかの記録である。隕石は惑星に取り込まれなかった当時の材料の標本であり、地球の年齢45億4000万年も隕石の年代測定から求められた。地球を読むことは、太陽系の材料帳を読むことでもある。",
     "ko": "지구의 원소 조성은 태양계가 별들의 재에서 얼마나 많은 물질을 물려받았는지를 기록하고 있습니다. 운석은 행성에 편입되지 않은 원래 물질의 표본이며, 지구의 나이인 45억 4천만 년도 운석의 연대 측정을 통해 도출되었습니다. 지구를 읽는 것은 곧 태양계의 물질 목록을 읽는 것입니다.",
-    "es": "La composición elemental de la Tierra registra cuánto de las cenizas de qué estrellas heredó el sistema solar. Los meteoritos son muestras del material original que nunca se incorporó a los planetas, y la edad de la Tierra de 4.540 millones de años se determinó a partir de la datación de meteoritos. Leer la Tierra es también leer el inventario de materiales del sistema solar."
+    "es": "La composición elemental de la Tierra registra cuánto de las cenizas de qué estrellas heredó el sistema solar. Los meteoritos son muestras del material original que nunca se incorporó a los planetas, y la edad de la Tierra de 4.540 millones de años se determinó a partir de la datación de meteoritos. Leer la Tierra es también leer el inventario de materiales del sistema solar.",
+    "fr": "La composition élémentaire de la Terre enregistre la quantité de cendre stellaire que le système solaire a héritée. Les météorites sont des échantillons de la matière primitive qui n'a jamais été incorporée aux planètes, et l'âge de la Terre, de 4,54 milliards d'années, a lui-même été déterminé par la datation de météorites. Lire la Terre, c'est aussi lire l'inventaire des matériaux du système solaire."
    },
    "rel": [
     "m04",
@@ -1214,37 +1224,43 @@ window.EARTH_DATA = {
     "en": "Magma and Rock",
     "ja": "マグマと岩",
     "ko": "마그마와 암석",
-    "es": "Magma y roca"
+    "es": "Magma y roca",
+    "fr": "Magma et roche"
    },
    "def": {
     "en": "Rock is what magma, molten rock, becomes when it cools and solidifies, and accumulations of rock form the crust. This is the beginning of solid land.",
     "ja": "溶けた岩石であるマグマが冷えて固まったものが岩石であり、その集まりが地殻を作る。固体としての大地の始まりである。",
     "ko": "암석은 용암인 마그마가 식어 단단해지고 쌓여 형성되며, 이러한 암석의 축적이 지각을 이룹니다. 이는 단단한 대륙의 시작입니다.",
-    "es": "La roca es lo que el magma, la roca fundida, se convierte cuando se enfría y solidifica, y las acumulaciones de roca forman la corteza. Este es el comienzo de la tierra firme."
+    "es": "La roca es lo que el magma, la roca fundida, se convierte cuando se enfría y solidifica, y las acumulaciones de roca forman la corteza. Este es el comienzo de la tierra firme.",
+    "fr": "La roche est ce que devient le magma, roche en fusion, lorsqu'il se refroidit et se solidifie, et les accumulations de roche forment la croûte. C'est le début de la terre ferme."
    },
    "birth": {
     "en": "The magma ocean covering the early Earth's surface cooled as it radiated heat into space. By around 4.4 billion years ago, solidified crust is thought to have existed. Zircon crystals from Australia dated to about 4.4 billion years ago are among the oldest surviving pieces of Earth material.",
     "ja": "原始地球の表面を覆ったマグマの海は、宇宙空間へ熱を逃がしながら冷えていった。約44億年前頃までには、固まった地殻が存在していたとされる。オーストラリアで見つかった約44億年前のジルコン結晶は、現存する最古級の地球の物質である。",
     "ko": "초기 지구 표면을 덮고 있던 마그마 오션은 우주로 열을 방출하며 식어갔습니다. 약 44억 년 전에는 이미 굳은 지각이 존재했을 것으로 추정됩니다. 호주에서 발견된 약 44억 년 전의 지르콘 결정은 지구 물질 중 가장 오래된 잔해 중 하나입니다.",
-    "es": "El océano de magma que cubría la superficie de la Tierra primitiva se enfrió al irradiar calor al espacio. Se cree que, hacia hace 4.400 millones de años, ya existía una corteza sólida. Los cristales de circonita de Australia, datados en unos 4.400 millones de años, son algunas de las piezas más antiguas de material terrestre que han sobrevivido."
+    "es": "El océano de magma que cubría la superficie de la Tierra primitiva se enfrió al irradiar calor al espacio. Se cree que, hacia hace 4.400 millones de años, ya existía una corteza sólida. Los cristales de circonita de Australia, datados en unos 4.400 millones de años, son algunas de las piezas más antiguas de material terrestre que han sobrevivido.",
+    "fr": "L'océan de magma recouvrant la surface de la Terre primitive s'est refroidi en rayonnant sa chaleur dans l'espace. Il est estimé qu'une croûte solide existait déjà il y a environ 4,4 milliards d'années. Les cristaux de zircon d'Australie, datés d'environ 4,4 milliards d'années, comptent parmi les plus anciens fragments de matière terrestre encore existants."
    },
    "mech": {
     "en": "Rocks are made of assemblages of minerals. Depending on how fast magma cools and at what pressure, crystal sizes and combinations vary, producing different igneous rocks. Solid rock can also be transformed by heat and pressure (metamorphism), while at the surface weathering and erosion break it down into sediment that eventually becomes rock again. This rock cycle continually remakes the face of the land.",
     "ja": "岩石は、鉱物が集まってできている。マグマが冷える速さや圧力によって、結晶の大きさや組み合わせが変わり、さまざまな火成岩が生まれる。固まった岩石も、熱や圧力で姿を変え（変成作用）、地表では風化と侵食で砕かれ、やがて堆積物になって再び岩石になる。この岩石の循環が、大地の姿を絶えず作り替えていく。",
     "ko": "암석은 광물의 집합체로 이루어져 있습니다. 마그마가 식는 속도와 압력에 따라 결정의 크기와 조합이 달라지며, 다양한 화산암이 생성됩니다. 단단한 암석은 열과 압력(변성)에 의해 변형될 수 있으며, 지표면에서는 풍화와 침식에 의해 퇴적물로 분해되어 결국 다시 암석이 됩니다. 이러한 암석 순환은 끊임없이 대륙의 지형을 재형성합니다.",
-    "es": "Las rocas están formadas por agregados de minerales. Según la velocidad a la que se enfría el magma y la presión a la que se encuentra, varían el tamaño de los cristales y sus combinaciones, lo que produce diferentes rocas ígneas. La roca sólida también puede transformarse por el calor y la presión (metamorfismo), mientras que, en la superficie, la meteorización y la erosión la descomponen en sedimento que, finalmente, vuelve a convertirse en roca. Este ciclo de las rocas remodela continuamente la superficie terrestre."
+    "es": "Las rocas están formadas por agregados de minerales. Según la velocidad a la que se enfría el magma y la presión a la que se encuentra, varían el tamaño de los cristales y sus combinaciones, lo que produce diferentes rocas ígneas. La roca sólida también puede transformarse por el calor y la presión (metamorfismo), mientras que, en la superficie, la meteorización y la erosión la descomponen en sedimento que, finalmente, vuelve a convertirse en roca. Este ciclo de las rocas remodela continuamente la superficie terrestre.",
+    "fr": "Les roches sont constituées d'assemblages de minéraux. Selon la vitesse de refroidissement du magma et la pression exercée, la taille et la combinaison des cristaux varient, donnant naissance à différentes roches ignées. La roche solide peut également être transformée par la chaleur et la pression (métamorphisme), tandis qu'en surface, l'altération et l'érosion la réduisent en sédiments qui finissent par redevenir de la roche. Ce cycle des roches façonne continuellement le visage des terres."
    },
    "hist": {
     "en": "The early crust differed from today's continental crust, and once plate motion began, crust was continually created, subducted and renewed. As a result, almost none of the crust from 4.4 billion years ago survives itself. The continents grew over long ages into their present form.",
     "ja": "初期の地殻は現在の大陸地殻とは異なり、その後プレート運動が始まると、地殻は作られては沈み込み、更新され続けた。そのため44億年前の地殻そのものはほとんど残っていない。大陸は長い時間をかけて成長し、現在の姿になった。",
     "ko": "초기 지각은 오늘날의 대륙 지각과 달랐으며, 판 운동이 시작되면서 지각은 끊임없이 생성되고, 섭입되고, 갱신되었습니다. 그 결과, 44억 년 전의 지각은 거의 남아 있지 않습니다. 대륙은 오랜 세월에 걸쳐 현재의 형태로 성장했습니다.",
-    "es": "La corteza primitiva era diferente a la corteza continental actual y, una vez que comenzó el movimiento de las placas, la corteza se creó, subdujo y renovó continuamente. Como resultado, casi ninguna de la corteza de hace 4.400 millones de años ha sobrevivido. Los continentes crecieron a lo largo de eras hasta alcanzar su forma actual."
+    "es": "La corteza primitiva era diferente a la corteza continental actual y, una vez que comenzó el movimiento de las placas, la corteza se creó, subdujo y renovó continuamente. Como resultado, casi ninguna de la corteza de hace 4.400 millones de años ha sobrevivido. Los continentes crecieron a lo largo de eras hasta alcanzar su forma actual.",
+    "fr": "La croûte primitive différait de la croûte continentale actuelle, et dès le début du mouvement des plaques, la croûte a été continuellement créée, subduite et renouvelée. En conséquence, presque aucune croûte de l'époque de 4,4 milliards d'années n'a survécu. Les continents ont pris leur forme actuelle au fil de longues ères."
    },
    "view": {
     "en": "Rocks are documents recording Earth's history, and durable minerals such as zircon are its oldest pages. Oxygen isotopes in zircons about 4.4 billion years old suggest that liquid water may already have existed then, so the environment of the early Earth is being read from single grains of mineral.",
     "ja": "岩石は地球の歴史を記録した文書であり、ジルコンのような耐久性の高い鉱物は、その最も古いページである。約44億年前のジルコンに含まれる酸素の同位体は、当時すでに液体の水が存在した可能性を示しており、岩石一粒から初期地球の環境が読み解かれている。",
     "ko": "암석은 지구의 역사를 기록한 문서이며, 지르콘과 같은 내구성 있는 광물은 그 가장 오래된 페이지입니다. 약 44억 년 된 지르콘의 산소 동위원소는 당시 이미 액체 상태의 물이 존재했을 가능성을 시사하며, 초기 지구의 환경은 단일 광물 입자를 통해 읽히고 있습니다.",
-    "es": "Las rocas son documentos que registran la historia de la Tierra, y los minerales duraderos, como la circonita, son sus páginas más antiguas. Los isótopos de oxígeno en circonas de unos 4.400 millones de años sugieren que el agua líquida ya podría haber existido entonces, por lo que el entorno de la Tierra primitiva se está leyendo a partir de granos individuales de mineral."
+    "es": "Las rocas son documentos que registran la historia de la Tierra, y los minerales duraderos, como la circonita, son sus páginas más antiguas. Los isótopos de oxígeno en circonas de unos 4.400 millones de años sugieren que el agua líquida ya podría haber existido entonces, por lo que el entorno de la Tierra primitiva se está leyendo a partir de granos individuales de mineral.",
+    "fr": "Les roches sont des documents qui enregistrent l'histoire de la Terre, et les minéraux durables comme le zircon en sont les pages les plus anciennes. Les isotopes d'oxygène présents dans des zircons âgés d'environ 4,4 milliards d'années suggèrent que de l'eau liquide existait peut-être déjà à cette époque, si bien que l'environnement de la Terre primitive est lu à travers de simples grains de minéral."
    },
    "rel": [
     "m05",
@@ -1409,37 +1425,43 @@ window.EARTH_DATA = {
     "en": "Water and the Oceans",
     "ja": "水と海",
     "ko": "물과 바다",
-    "es": "El agua y los océanos"
+    "es": "El agua y los océanos",
+    "fr": "L'eau et les océans"
    },
    "def": {
     "en": "The event in which water that had gathered on Earth pooled as liquid on the surface and formed the oceans. Water is the compound of hydrogen and oxygen made inside stars.",
     "ja": "地球に集まった水が液体として地表に溜まり、海を形作ったできごと。水は星の中で作られた水素と酸素が結びついた物質である。",
     "ko": "지구 위에 모인 물이 표면에서 액체 상태로 고여 바다를 형성한 사건. 물은 별 내부에서 생성된 수소와 산소의 화합물입니다.",
-    "es": "El evento en el que el agua que se había acumulado en la Tierra se reunió en estado líquido en la superficie y formó los océanos. El agua es el compuesto de hidrógeno y oxígeno formado en el interior de las estrellas."
+    "es": "El evento en el que el agua que se había acumulado en la Tierra se reunió en estado líquido en la superficie y formó los océanos. El agua es el compuesto de hidrógeno y oxígeno formado en el interior de las estrellas.",
+    "fr": "L'événement au cours duquel l'eau accumulée sur Terre s'est regroupée à l'état liquide en surface pour former les océans. L'eau est le composé d'hydrogène et d'oxygène formé à l'intérieur des étoiles."
    },
    "birth": {
     "en": "The main source of Earth's water is thought to be water contained in the very material that built Earth. As the early Earth cooled, water vapour released from its interior cooled in the atmosphere, fell as rain and poured onto the surface. Some later delivery by meteorites and comets is also considered likely. Evidence from the oldest minerals and rocks indicates that oceans existed by around 4.4 to 4.35 billion years ago.",
     "ja": "地球の水の主な起源は、地球を作った材料そのものに含まれていた水であると考えられている。冷えていく原始地球の内部から水蒸気が噴き出し、大気中で冷えて雨となり、地表に降り注いだ。隕石や彗星による後からの供給も一部あったとされる。約44億〜43億年前頃には海が存在したことを示す証拠が、最古の鉱物や岩石から見つかっている。",
     "ko": "지구의 물의 주요 원천은 지구를 형성한 물질 자체에 포함된 물로 추정됩니다. 초기 지구가 식으면서 내부에서 방출된 수증기는 대기 중에서 식어 비로 내렸고, 지표면에 쏟아졌습니다. 이후 운석과 혜성에 의해 물이 추가로 공급되었을 가능성도 높게 평가됩니다. 가장 오래된 광물과 암석에 대한 증거는 약 44억 년에서 43억 5천만 년 전쯤에는 이미 대양이 존재했음을 시사합니다.",
-    "es": "Se cree que la principal fuente del agua de la Tierra es el agua contenida en el mismo material que formó el planeta. A medida que la Tierra primitiva se enfriaba, el vapor de agua liberado de su interior se condensaba en la atmósfera, caía en forma de lluvia y se vertía sobre la superficie. También se considera probable una entrega posterior por parte de meteoritos y cometas. Las pruebas procedentes de los minerales y rocas más antiguos indican que los océanos existían hace entre 4.400 y 4.350 millones de años."
+    "es": "Se cree que la principal fuente del agua de la Tierra es el agua contenida en el mismo material que formó el planeta. A medida que la Tierra primitiva se enfriaba, el vapor de agua liberado de su interior se condensaba en la atmósfera, caía en forma de lluvia y se vertía sobre la superficie. También se considera probable una entrega posterior por parte de meteoritos y cometas. Las pruebas procedentes de los minerales y rocas más antiguos indican que los océanos existían hace entre 4.400 y 4.350 millones de años.",
+    "fr": "La principale source d'eau de la Terre est considérée comme étant l'eau contenue dans la matière même qui a formé la planète. À mesure que la Terre primitive se refroidissait, la vapeur d'eau libérée de son intérieur se condensait dans l'atmosphère, tombait sous forme de pluie et se déversait à la surface. Une livraison ultérieure par des météorites et des comètes est également jugée probable. Les preuves tirées des minéraux et des roches les plus anciens indiquent que les océans existaient déjà il y a environ 4,4 à 4,35 milliards d'années."
    },
    "mech": {
     "en": "Water could remain liquid because Earth lies at just the right distance from the Sun, maintaining suitable atmospheric pressure and temperature. The oceans dissolved components out of rocks and provided a venue for chemical reactions. Water's ability to dissolve many substances made it the stage on which molecules could meet, an environment indispensable for the later origin of life.",
     "ja": "水が液体でいられるのは、地球が太陽からちょうどよい距離にあり、適度な大気圧と温度が保たれたからである。海は岩石から成分を溶かし出し、化学反応の場を提供した。水は多くの物質を溶かす性質を持ち、分子どうしを出会わせる舞台として、後の生命誕生に欠かせない環境となった。",
     "ko": "지구는 태양에서 적절한 거리에 위치해 있어 적절한 대기압과 온도를 유지할 수 있었고, 덕분에 물은 액체 상태로 남을 수 있었습니다. 대양은 암석에서 성분을 용해시키고 화학 반응이 일어날 수 있는 장을 제공했습니다. 많은 물질을 용해할 수 있는 물의 특성은 분자들이 만나게 하는 무대가 되었으며, 이는 이후 생명의 기원에 필수적인 환경이었습니다.",
-    "es": "El agua pudo permanecer en estado líquido porque la Tierra se encuentra a la distancia justa del Sol, lo que mantiene una presión atmosférica y una temperatura adecuadas. Los océanos disolvieron componentes de las rocas y proporcionaron un lugar para las reacciones químicas. La capacidad del agua para disolver muchas sustancias la convirtió en el escenario donde las moléculas podían encontrarse, un entorno indispensable para el posterior origen de la vida."
+    "es": "El agua pudo permanecer en estado líquido porque la Tierra se encuentra a la distancia justa del Sol, lo que mantiene una presión atmosférica y una temperatura adecuadas. Los océanos disolvieron componentes de las rocas y proporcionaron un lugar para las reacciones químicas. La capacidad del agua para disolver muchas sustancias la convirtió en el escenario donde las moléculas podían encontrarse, un entorno indispensable para el posterior origen de la vida.",
+    "fr": "L'eau pouvait rester à l'état liquide car la Terre se trouve à la distance idéale du Soleil, maintenant une pression atmosphérique et une température appropriées. Les océans ont dissous des composants dans les roches et ont offert un lieu pour les réactions chimiques. La capacité de l'eau à dissoudre de nombreuses substances en a fait le théâtre où les molécules pouvaient se rencontrer, un environnement indispensable à l'origine ultérieure de la vie."
    },
    "hist": {
     "en": "The volume and salinity of the oceans changed over long ages, interacting with the growth of continents and the climate. The oceans eventually became the place where life arose, and life's activity in turn would change the oceans' chemistry. The water cycle remains one of Earth's fundamental systems to this day.",
     "ja": "海の量と塩分は長い時間をかけて変化し、大陸の成長や気候と影響し合ってきた。海はやがて生命が生まれる場所となり、生命の活動そのものが海の化学組成を変えていくことになる。水の循環は現在まで続く地球の基本システムの一つである。",
     "ko": "대양의 부피와 염분은 오랜 세월에 걸쳐 변화했으며, 대륙의 성장과 기후와 상호작용했습니다. 대양은 마침내 생명이 탄생한 곳이 되었으며, 생명의 활동은 다시 대양의 화학적 조성을 변화시켰습니다. 물 순환은 오늘날까지도 지구의 근본적인 시스템 중 하나로 남아 있습니다.",
-    "es": "El volumen y la salinidad de los océanos cambiaron a lo largo de eras, interactuando con el crecimiento de los continentes y el clima. Los océanos se convirtieron finalmente en el lugar donde surgió la vida, y la actividad de esta, a su vez, transformó la química de los océanos. El ciclo del agua sigue siendo uno de los sistemas fundamentales de la Tierra hasta el día de hoy."
+    "es": "El volumen y la salinidad de los océanos cambiaron a lo largo de eras, interactuando con el crecimiento de los continentes y el clima. Los océanos se convirtieron finalmente en el lugar donde surgió la vida, y la actividad de esta, a su vez, transformó la química de los océanos. El ciclo del agua sigue siendo uno de los sistemas fundamentales de la Tierra hasta el día de hoy.",
+    "fr": "Le volume et la salinité des océans ont évolué au fil des ères, en interaction avec la croissance des continents et le climat. Les océans sont devenus le lieu où la vie est apparue, et l'activité des êtres vivants a à son tour modifié la chimie des océans. Le cycle de l'eau reste l'un des systèmes fondamentaux de la Terre à ce jour."
    },
    "view": {
     "en": "Comparing hydrogen isotope ratios in seawater and meteorites tests where Earth's water came from. Water may look ordinary, but its hydrogen was made in the Big Bang and its oxygen inside stars, so a glass of water connects two eras of cosmic history.",
     "ja": "海水と隕石の水素同位体比を比べることで、地球の水がどこから来たのかが検証されている。水はありふれた存在に見えるが、その水素はビッグバンで、酸素は星の中で作られたものであり、一杯の水は宇宙史の二つの時代を結びつけている。",
     "ko": "해수와 운석의 수소 동위원소 비율을 비교함으로써 지구의 물이 어디에서 왔는지를 검증할 수 있습니다. 물은 평범해 보일 수 있지만, 그 수소는 빅뱅 때 생성되었고 산소는 별 내부에서 생성되었으므로, 물 한 잔은 우주사의 두 시대를 연결해 줍니다.",
-    "es": "Comparar las proporciones de isótopos de hidrógeno en el agua de mar y en los meteoritos permite poner a prueba el origen del agua de la Tierra. El agua puede parecer ordinaria, pero su hidrógeno se formó en el Big Bang y su oxígeno dentro de las estrellas, por lo que un vaso de agua conecta dos eras de la historia cósmica."
+    "es": "Comparar las proporciones de isótopos de hidrógeno en el agua de mar y en los meteoritos permite poner a prueba el origen del agua de la Tierra. El agua puede parecer ordinaria, pero su hidrógeno se formó en el Big Bang y su oxígeno dentro de las estrellas, por lo que un vaso de agua conecta dos eras de la historia cósmica.",
+    "fr": "La comparaison des rapports d'isotopes de l'hydrogène dans l'eau de mer et dans les météorites permet de tester l'origine de l'eau terrestre. L'eau peut sembler ordinaire, mais son hydrogène a été formé lors du Big Bang et son oxygène à l'intérieur des étoiles, si bien qu'un verre d'eau relie deux époques de l'histoire cosmique."
    },
    "rel": [
     "m06",
@@ -1604,37 +1626,43 @@ window.EARTH_DATA = {
     "en": "Organic Molecules",
     "ja": "有機分子",
     "ko": "유기 분자",
-    "es": "Moléculas orgánicas"
+    "es": "Moléculas orgánicas",
+    "fr": "Molécules organiques"
    },
    "def": {
     "en": "Molecules built on a carbon skeleton that serve as the materials of life, such as amino acids. They are known to form through chemical reactions alone, without any life present.",
     "ja": "炭素を骨格とする分子のうち、アミノ酸など生命の材料になるもの。生命がいなくても、化学反応だけで生まれることが分かっている。",
     "ko": "아미노산과 같이 생명의 재료가 되는 탄소 골격을 기반으로 한 분자입니다. 생명체가 존재하지 않는 상태에서도 화학 반응만으로 형성될 수 있음이 알려져 있습니다.",
-    "es": "Moléculas construidas sobre un esqueleto de carbono que sirven como los materiales de la vida, como los aminoácidos. Se sabe que se forman mediante reacciones químicas puras, sin la presencia de vida."
+    "es": "Moléculas construidas sobre un esqueleto de carbono que sirven como los materiales de la vida, como los aminoácidos. Se sabe que se forman mediante reacciones químicas puras, sin la presencia de vida.",
+    "fr": "Molécules construites sur un squelette de carbone qui servent de matériaux de la vie, comme les acides aminés. On sait qu'elles peuvent se former par de simples réactions chimiques, sans présence de vie."
    },
    "birth": {
     "en": "On the early Earth around 4.1 billion years ago, venues for chemistry were in place: an atmosphere of volcanic gases and water vapour, the oceans, and the seafloor where hot water vented. With energy from lightning, ultraviolet light and heat, simple molecules are thought to have formed organic molecules such as amino acids. Amino acids have also been found in space and in meteorites, so organic molecules were being made beyond Earth as well.",
     "ja": "約41億年前頃の原始地球では、火山ガスや水蒸気を含む大気、海、そして熱水の噴き出す海底など、化学反応の場がそろっていた。雷や紫外線、熱などのエネルギーが加わることで、単純な分子からアミノ酸などの有機分子が生まれたと考えられている。宇宙空間や隕石の中からもアミノ酸が見つかっており、有機分子は地球以外でも作られていた。",
     "ko": "약 41억 년 전 초기 지구에는 화학 반응이 일어날 무대가 마련되었습니다. 화산 가스与水蒸気で 이루어진 대기, 바다, 그리고 뜨거운 물이 분출하는 해저였습니다. 번개, 자외선, 열 등의 에너지로 인해 단순한 분자에서 아미노산 같은 유기 분자가 형성된 것으로 추정됩니다. 아미노산은 우주와 운석에서도 발견되었기 때문에 지구 밖에서도 유기 분자가 만들어지고 있었을 것입니다.",
-    "es": "En la Tierra primitiva, hace unos 4.100 millones de años, existían los escenarios para la química: una atmósfera de gases volcánicos y vapor de agua, los océanos y el fondo marino, donde surgían aguas calientes. Con la energía de los rayos, la luz ultravioleta y el calor, se cree que las moléculas simples formaron moléculas orgánicas como los aminoácidos. También se han encontrado aminoácidos en el espacio y en meteoritos, por lo que las moléculas orgánicas se estaban formando también fuera de la Tierra."
+    "es": "En la Tierra primitiva, hace unos 4.100 millones de años, existían los escenarios para la química: una atmósfera de gases volcánicos y vapor de agua, los océanos y el fondo marino, donde surgían aguas calientes. Con la energía de los rayos, la luz ultravioleta y el calor, se cree que las moléculas simples formaron moléculas orgánicas como los aminoácidos. También se han encontrado aminoácidos en el espacio y en meteoritos, por lo que las moléculas orgánicas se estaban formando también fuera de la Tierra.",
+    "fr": "Sur la Terre primitive, il y a environ 4,1 milliards d'années, les lieux propices à la chimie étaient en place : une atmosphère de gaz volcaniques et de vapeur d'eau, les océans et le plancher océanique où de l'eau chaude jaillissait. Grâce à l'énergie des éclairs, de la lumière ultraviolette et de la chaleur, de simples molécules ont probablement formé des molécules organiques telles que les acides aminés. Des acides aminés ont également été découverts dans l'espace et dans des météorites, ce qui indique que des molécules organiques se formaient aussi en dehors de la Terre."
    },
    "mech": {
     "en": "Carbon has four bonding arms and can link into chains and rings, creating a great variety of molecules. This versatility underlies complex molecules such as proteins and nucleic acids. In the 1953 Miller-Urey experiment, electric discharge through a mixture of water, methane, ammonia and hydrogen produced amino acids, demonstrating that life's materials can arise without life. Current research considers several venues and routes, including hydrothermal vents and delivery by meteorites.",
     "ja": "炭素は4本の結合の手を持ち、鎖状にも環状にもつながって多様な分子を作れる。この多様性が、タンパク質や核酸のような複雑な分子の土台になる。1953年のミラーとユーリーの実験では、水・メタン・アンモニア・水素の混合ガスに放電することでアミノ酸が生成し、生命の材料が非生物的に生まれうることが実証された。現在の研究では、熱水噴出孔や隕石由来の供給など、複数の場と経路が検討されている。",
     "ko": "탄소는 결합 팔이 4개 있어 사슬이나 고리를 형성할 수 있으며, 이를 통해 다양한 분자를 만들 수 있습니다. 이러한 다재다능성은 단백질과 핵산 같은 복잡한 분자의 기반이 됩니다. 1953년 밀러-유리 실험에서는 물, 메탄, 암모니아, 수소의 혼합물에 전기 방전을 가해 아미노산을 생성함으로써, 생명체가 없어도 생명의 재료가 만들어질 수 있음을 보여주었습니다. 현재 연구에서는 수열 분출구와 운석에 의한 운반 등 여러 장소와 경로를 고려하고 있습니다.",
-    "es": "El carbono tiene cuatro brazos de enlace y puede unirse en cadenas y anillos, creando una gran variedad de moléculas. Esta versatilidad es la base de moléculas complejas como las proteínas y los ácidos nucleicos. En el experimento de Miller-Urey de 1953, una descarga eléctrica a través de una mezcla de agua, metano, amoníaco e hidrógeno produjo aminoácidos, demostrando que los materiales de la vida pueden surgir sin vida. La investigación actual considera varios escenarios y rutas, incluyendo las fuentes hidrotermales y la entrega por meteoritos."
+    "es": "El carbono tiene cuatro brazos de enlace y puede unirse en cadenas y anillos, creando una gran variedad de moléculas. Esta versatilidad es la base de moléculas complejas como las proteínas y los ácidos nucleicos. En el experimento de Miller-Urey de 1953, una descarga eléctrica a través de una mezcla de agua, metano, amoníaco e hidrógeno produjo aminoácidos, demostrando que los materiales de la vida pueden surgir sin vida. La investigación actual considera varios escenarios y rutas, incluyendo las fuentes hidrotermales y la entrega por meteoritos.",
+    "fr": "Le carbone possède quatre bras de liaison et peut former des chaînes et des cycles, créant ainsi une grande variété de molécules. Cette polyvalence est à la base de molécules complexes comme les protéines et les acides nucléiques. Dans l'expérience de Miller-Urey de 1953, une décharge électrique traversant un mélange d'eau, de méthane, d'ammoniac et d'hydrogène a produit des acides aminés, démontrant que les matériaux de la vie peuvent apparaître sans vie. Les recherches actuelles envisagent plusieurs lieux et voies, notamment les sources hydrothermales et l'apport par les météorites."
    },
    "hist": {
     "en": "In the early oceans and shallow waters where organic molecules accumulated, reactions among molecules are thought to have advanced further. Eventually, self-replicating molecules combined with membranes enclosing them, taking the step toward life itself. The age of organic molecules sits on the boundary between chemistry and life.",
     "ja": "有機分子が蓄積した原始の海や浅い水域では、分子どうしの反応がさらに進んだとされる。やがて自己複製する分子と、それを包む膜が結びつくことで、生命そのものへの一歩が踏み出される。有機分子の段階は、化学と生命の境界に位置する時代だった。",
     "ko": "유기 분자가 축적되었던 초기 바다와 얕은 물속에서 분자 간 반응이 더 진전된 것으로 추정됩니다. 마침내 자기 복제 분자를 막이 감싸는 구조가 형성되면서 생명으로 나아가는 한 걸음을 내디뎠습니다. 유기 분자의 나이는 화학과 생명의 경계에 위치합니다.",
-    "es": "En los océanos primitivos y aguas someras donde se acumularon moléculas orgánicas, se cree que las reacciones entre moléculas avanzaron más. Eventualmente, las moléculas autorreplicativas se combinaron con membranas que las encerraban, dando el paso hacia la vida misma. La edad de las moléculas orgánicas se sitúa en la frontera entre la química y la vida."
+    "es": "En los océanos primitivos y aguas someras donde se acumularon moléculas orgánicas, se cree que las reacciones entre moléculas avanzaron más. Eventualmente, las moléculas autorreplicativas se combinaron con membranas que las encerraban, dando el paso hacia la vida misma. La edad de las moléculas orgánicas se sitúa en la frontera entre la química y la vida.",
+    "fr": "Dans les océans primitifs et les eaux peu profondes où s'accumulaient les molécules organiques, les réactions entre ces molécules sont censées avoir progressé davantage. Finalement, des molécules auto-réplicatives se sont associées à des membranes qui les entouraient, franchissant ainsi l'étape vers la vie elle-même. L'âge des molécules organiques se situe à la frontière entre la chimie et la vie."
    },
    "view": {
     "en": "Because organic molecules are found in meteorites, comets and even interstellar space, the making of life's materials is not thought to be unique to Earth. The question has shifted from whether the materials formed to how they assembled into life.",
     "ja": "隕石や彗星、さらには星間空間でも有機分子が見つかることから、生命の材料作りは地球だけの特殊な現象ではないと考えられている。問いは「材料ができたか」から「材料がどう組み上がって生命になったか」へと移っている。",
     "ko": "유기 분자가 운석, 혜성, 심지어 성간 공간에서도 발견되므로 생명의 재료가 만들어지는 과정은 지구에 국한된 것이 아니라고 여겨집니다. 질문의 초점은 재료가 형성되었는지가 아니라, 어떻게 조립되어 생명이 되었는가로 이동했습니다.",
-    "es": "Dado que las moléculas orgánicas se encuentran en meteoritos, cometas e incluso en el espacio interestelar, no se cree que la formación de los materiales de la vida sea exclusiva de la Tierra. La pregunta ha cambiado de si los materiales se formaron a cómo se ensamblaron para dar lugar a la vida."
+    "es": "Dado que las moléculas orgánicas se encuentran en meteoritos, cometas e incluso en el espacio interestelar, no se cree que la formación de los materiales de la vida sea exclusiva de la Tierra. La pregunta ha cambiado de si los materiales se formaron a cómo se ensamblaron para dar lugar a la vida.",
+    "fr": "Comme les molécules organiques sont présentes dans les météorites, les comètes et même l'espace interstellaire, la formation des matériaux de la vie n'est pas considérée comme propre à la Terre. La question a évolué : il ne s'agit plus de savoir si ces matériaux se sont formés, mais comment ils se sont assemblés pour donner naissance à la vie."
    },
    "rel": [
     "m07",
@@ -2014,37 +2042,43 @@ window.EARTH_DATA = {
     "en": "The Cell",
     "ja": "細胞",
     "ko": "세포",
-    "es": "La célula"
+    "es": "La célula",
+    "fr": "La cellule"
    },
    "def": {
     "en": "The smallest unit of life, enclosed in a lipid membrane, carrying out chemical reactions inside and capable of self-replication. All living things today are made of cells.",
     "ja": "脂質の膜に包まれ、内部で化学反応を営み、自己複製する最小の生命単位。現存する全ての生物は細胞からできている。",
     "ko": "지질 막으로 둘러싸여 내부에서 화학 반응을 수행하고 자기 복제가 가능한 생명의 최소 단위입니다. 오늘날 모든 생물은 세포로 이루어져 있습니다.",
-    "es": "La unidad más pequeña de la vida, encerrada en una membrana lipídica, que realiza reacciones químicas en su interior y es capaz de autorreplicarse. Todos los seres vivos actuales están formados por células."
+    "es": "La unidad más pequeña de la vida, encerrada en una membrana lipídica, que realiza reacciones químicas en su interior y es capaz de autorreplicarse. Todos los seres vivos actuales están formados por células.",
+    "fr": "L'unité la plus petite de la vie, enfermée dans une membrane lipidique, réalisant des réactions chimiques à l'intérieur et capable de s'auto-réplicar. Tous les êtres vivants actuels sont constitués de cellules."
    },
    "birth": {
     "en": "By around 3.8 billion years ago, a membrane-enclosed self-replicating system is thought to have been established in the oceans. Lipid molecules readily form bag-like membranes in water, and the leading idea is that self-replicating molecules such as RNA became enclosed within them, beginning the cell. The common ancestor of all living things, called LUCA, is estimated to have already possessed systems using DNA, RNA and proteins. Rocks about 3.8 billion years old have yielded carbon isotope signatures reported as traces of living activity.",
     "ja": "約38億年前頃までに、海の中で膜に包まれた自己複製の仕組みが成立したと考えられている。脂質分子は水中で自然に袋状の膜を作りやすく、その内部に RNA などの自己複製分子が取り込まれたことが、細胞の始まりとする説が有力である。現存する全生物の共通祖先は LUCA と呼ばれ、すでに DNA・RNA・タンパク質を使う仕組みを備えていたと推定されている。約38億年前の岩石には、生命活動の痕跡とされる炭素の同位体の偏りが報告されている。",
     "ko": "약 38억 년 전, 막으로 둘러싸인 자기 복제 시스템이 바다에서 형성되었을 것으로 추정됩니다. 지질 분자는 물 속에서 쉽게 주머니 모양의 막을 형성하며, RNA와 같은 자기 복제 분자가 그 안에 갇히면서 세포가 시작되었다는 것이 주류 이론입니다. 모든 생물의 공통 조상인 LUCA(최초의 보편적 공통 조상)는 DNA, RNA, 단백질을 활용하는 시스템을 이미 갖추고 있었을 것으로 추정됩니다. 약 38억 년 된 암석에서는 생명 활동의 흔적으로 보고된 탄소 동위원소 신호가 발견되었습니다.",
-    "es": "Hace unos 3.800 millones de años, se cree que se estableció en los océanos un sistema autorreplicante rodeado por una membrana. Las moléculas lipídicas forman con facilidad membranas en forma de bolsas en el agua, y la teoría predominante es que moléculas autorreplicantes, como el ARN, quedaron encerradas dentro de ellas, dando inicio a la célula. El ancestro común de todos los seres vivos, conocido como LUCA, se estima que ya poseía sistemas que utilizaban ADN, ARN y proteínas. Las rocas de unos 3.800 millones de años han proporcionado firmas de isótopos de carbono que se han reportado como rastros de actividad biológica."
+    "es": "Hace unos 3.800 millones de años, se cree que se estableció en los océanos un sistema autorreplicante rodeado por una membrana. Las moléculas lipídicas forman con facilidad membranas en forma de bolsas en el agua, y la teoría predominante es que moléculas autorreplicantes, como el ARN, quedaron encerradas dentro de ellas, dando inicio a la célula. El ancestro común de todos los seres vivos, conocido como LUCA, se estima que ya poseía sistemas que utilizaban ADN, ARN y proteínas. Las rocas de unos 3.800 millones de años han proporcionado firmas de isótopos de carbono que se han reportado como rastros de actividad biológica.",
+    "fr": "Vers 3,8 milliards d'années, un système auto-réplicatif enfermé dans une membrane est censé s'être établi dans les océans. Les molécules lipidiques forment facilement des membranes en forme de sacs dans l'eau, et l'hypothèse dominante est que des molécules auto-réplicatives telles que l'ARN se sont retrouvées enfermées à l'intérieur, marquant le début de la cellule. L'ancêtre commun de tous les êtres vivants, appelé LUCA, est estimé avoir déjà possédé des systèmes utilisant l'ADN, l'ARN et les protéines. Des roches d'environ 3,8 milliards d'années ont révélé des signatures d'isotopes de carbone rapportées comme des traces d'activité vivante."
    },
    "mech": {
     "en": "A cell uses its membrane to separate inside from outside, keeping internal concentrations and chemistry distinct from the outer world. It drives reactions with ATP, its energy currency, builds proteins according to genetic information, and eventually replicates and divides itself. Once membrane, metabolism and heredity came together, changes in matter changed in kind, becoming changes that could evolve.",
     "ja": "細胞は膜によって内外を区切り、内部の濃度や化学組成を外の世界とは別に保つ。エネルギー通貨である ATP を使って反応を駆動し、遺伝情報に基づいてタンパク質を作り、やがて自分自身を複製して分裂する。膜・代謝・遺伝という三つの仕組みがそろったことで、物質の変化は「進化する変化」へと質を変えた。",
     "ko": "세포는 막을 이용해 내부를 외부와 분리하여 내부의 농도와 화학 환경을 외부 세계와 구별합니다. 에너지 화폐인 ATP를 이용해 반응을 촉진하고, 유전 정보에 따라 단백질을 합성하며, 결국 자기 자신을 복제하고 분열합니다. 막, 대사, 유전이 하나로 결합되면서 물질의 변화는 질적으로 달라져 진화할 수 있는 변화가 되었습니다.",
-    "es": "Una célula utiliza su membrana para separar el interior del exterior, manteniendo sus concentraciones internas y su química distintas de las del mundo exterior. Impulsa reacciones mediante el ATP, su moneda energética, construye proteínas según la información genética y, finalmente, se replica y divide. Una vez que la membrana, el metabolismo y la herencia se unieron, los cambios en la materia cambiaron de naturaleza, convirtiéndose en cambios que podían evolucionar."
+    "es": "Una célula utiliza su membrana para separar el interior del exterior, manteniendo sus concentraciones internas y su química distintas de las del mundo exterior. Impulsa reacciones mediante el ATP, su moneda energética, construye proteínas según la información genética y, finalmente, se replica y divide. Una vez que la membrana, el metabolismo y la herencia se unieron, los cambios en la materia cambiaron de naturaleza, convirtiéndose en cambios que podían evolucionar.",
+    "fr": "Une cellule utilise sa membrane pour séparer l'intérieur de l'extérieur, maintenant des concentrations et une chimie internes distinctes de celles du monde extérieur. Elle alimente les réactions grâce à l'ATP, sa monnaie énergétique, fabrique des protéines selon l'information génétique, et finit par se répliquer et se diviser. Une fois que la membrane, le métabolisme et l'hérédité se sont réunis, les changements de matière ont changé de nature, devenant des changements capables d'évoluer."
    },
    "hist": {
     "en": "Cells continued to diversify for a long time while remaining single-celled. Among them appeared cyanobacteria, which photosynthesised and caused the oxygenation of the atmosphere (m08). By taking in other cells as symbionts, eukaryotic cells with mitochondria and chloroplasts also arose. The invention of the cell became the foundation of all later life.",
     "ja": "細胞は長い間、単細胞のまま多様化を続けた。その中から光合成を行うシアノバクテリアが現れ、大気の酸素化を引き起こした（m08）。別の細胞を取り込んで共生させることで、ミトコンドリアや葉緑体を持つ真核細胞も生まれた。細胞の発明は、その後の全ての生命の土台となった。",
     "ko": "세포는 단세포 상태로 남아 있으면서도 오랫동안 다양하게 진화했습니다. 그중 광합성을 하는 남세균이 등장하여 대기의 산소화를 일으켰습니다(m08). 또한 다른 세포를 공생체로 받아들여 미토콘드리아와 엽록체를 가진 진핵세포도 출현했습니다. 세포의 발명은 이후 모든 생명의 기초가 되었습니다.",
-    "es": "Las células continuaron diversificándose durante mucho tiempo mientras seguían siendo unicelulares. Entre ellas aparecieron las cianobacterias, que realizaban la fotosíntesis y provocaron la oxigenación de la atmósfera (m08). Al incorporar otras células como simbiontes, también surgieron células eucariotas con mitocondrias y cloroplastos. La invención de la célula se convirtió en la base de toda la vida posterior."
+    "es": "Las células continuaron diversificándose durante mucho tiempo mientras seguían siendo unicelulares. Entre ellas aparecieron las cianobacterias, que realizaban la fotosíntesis y provocaron la oxigenación de la atmósfera (m08). Al incorporar otras células como simbiontes, también surgieron células eucariotas con mitocondrias y cloroplastos. La invención de la célula se convirtió en la base de toda la vida posterior.",
+    "fr": "Les cellules ont continué à se diversifier pendant longtemps tout en restant unicellulaires. Parmi elles sont apparues les cyanobactéries, qui ont effectué la photosynthèse et provoqué l'oxygénation de l'atmosphère (m08). En intégrant d'autres cellules comme symbiotes, des cellules eucaryotes possédant des mitochondries et des chloroplastes sont également apparues. L'invention de la cellule est devenue la fondation de toute la vie ultérieure."
    },
    "view": {
     "en": "LUCA is not a fossil but an ancestor reconstructed by comparing the genes of all living things. Evidence for the date of about 3.8 billion years involves debated interpretations of isotopes and microfossils, and the exact timing of life's origin remains under study. What is certain is that all present life shares a single origin.",
     "ja": "LUCA は化石として残る存在ではなく、全生物の遺伝子を比較することで復元される祖先である。約38億年前という年代の証拠は同位体や微化石の解釈に議論もあり、生命誕生の正確な時期は今も研究が続いている。確かなのは、現在の全生命が一つの起源を共有するという点である。",
     "ko": "LUCA는 화석이 아니라 모든 생물의 유전자를 비교하여 재구성한 조상입니다. 약 38억 년 전이라는 시기는 동위원소와 미세화석에 대한 해석이 논쟁을 불러일으키고 있어, 생명의 기원 시점은 여전히 연구 중입니다. 확실한 것은 현재의 모든 생명이 하나의 기원을 공유한다는 것입니다.",
-    "es": "LUCA no es un fósil, sino un ancestro reconstruido mediante la comparación de los genes de todos los seres vivos. Las pruebas de la fecha de unos 3.800 millones de años implican interpretaciones debatidas de isótopos y microfósiles, y el momento exacto del origen de la vida sigue siendo objeto de estudio. Lo que es cierto es que toda la vida actual comparte un único origen."
+    "es": "LUCA no es un fósil, sino un ancestro reconstruido mediante la comparación de los genes de todos los seres vivos. Las pruebas de la fecha de unos 3.800 millones de años implican interpretaciones debatidas de isótopos y microfósiles, y el momento exacto del origen de la vida sigue siendo objeto de estudio. Lo que es cierto es que toda la vida actual comparte un único origen.",
+    "fr": "LUCA n'est pas un fossile, mais un ancêtre reconstruit en comparant les gènes de tous les êtres vivants. Les preuves datant d'environ 3,8 milliards d'années impliquent des interprétations débattues d'isotopes et de microfossiles, et le moment exact de l'origine de la vie reste à l'étude. Ce qui est certain, c'est que toute la vie actuelle partage une origine unique."
    },
    "rel": [
     "m09",
@@ -2210,37 +2244,43 @@ window.EARTH_DATA = {
     "en": "The Atmosphere and Oxygen",
     "ja": "大気と酸素",
     "ko": "대기와 산소",
-    "es": "La atmósfera y el oxígeno"
+    "es": "La atmósfera y el oxígeno",
+    "fr": "L'atmosphère et l'oxygène"
    },
    "def": {
     "en": "The layer of gas surrounding Earth, and the appearance of oxygen, which transformed its composition. The oxygen that now makes up about one fifth of the atmosphere was produced by life.",
     "ja": "地球を包むガスの層と、その組成を大きく変えた酸素の登場。現在の大気の約5分の1を占める酸素は、生命が作り出したものである。",
     "ko": "지구를 둘러싼 기체층과, 그 조성을 변화시킨 산소의 출현. 현재 대기의 약 5분의 1을 차지하는 산소는 생명에 의해 생성되었습니다.",
-    "es": "La capa de gas que rodea la Tierra y la aparición del oxígeno, que transformó su composición. El oxígeno que hoy constituye aproximadamente una quinta parte de la atmósfera fue producido por la vida."
+    "es": "La capa de gas que rodea la Tierra y la aparición del oxígeno, que transformó su composición. El oxígeno que hoy constituye aproximadamente una quinta parte de la atmósfera fue producido por la vida.",
+    "fr": "La couche de gaz entourant la Terre et l'apparition de l'oxygène, qui a transformé sa composition. L'oxygène, qui représente aujourd'hui environ un cinquième de l'atmosphère, a été produit par la vie."
    },
    "birth": {
     "en": "Earth's early atmosphere contained almost no oxygen. Then, in the oceans, cyanobacteria began photosynthesis, releasing oxygen from water and carbon dioxide. The released oxygen first combined with iron dissolved in the sea, forming iron oxides that settled on the seafloor as banded iron formations. Around 2.4 billion years ago, once the sea's iron had rusted out, oxygen began to spill into the atmosphere. This is called the Great Oxidation Event.",
     "ja": "初期の地球の大気には、酸素はほとんど含まれていなかった。やがて海の中でシアノバクテリアが光合成を始め、水と二酸化炭素から酸素を放出するようになった。放出された酸素はまず海に溶けた鉄と結びついて酸化鉄となり、海底に縞状鉄鉱層として堆積した。約24億年前頃、海の鉄が錆び尽くされると、酸素は大気中へ溢れ出し始めた。これを大酸化イベントと呼ぶ。",
     "ko": "초기 지구의 대기에는 산소가 거의 없었습니다. 그러다 바다에서 남세균이 광합성을 시작하여 물과 이산화탄소에서 산소를 방출하기 시작했습니다. 방출된 산소는 먼저 바다에 녹아 있는 철과 결합하여 산화철을 형성했고, 이는 철대수층(BIF)이라는 형태로 해저에 퇴적되었습니다. 약 24억 년 전, 바다의 철이 모두 산화되어 소진된 후 산소가 대기로 유입되기 시작했습니다. 이를 대산소화 사건(Great Oxidation Event)이라고 합니다.",
-    "es": "La atmósfera primitiva de la Tierra contenía casi ningún oxígeno. Luego, en los océanos, las cianobacterias comenzaron la fotosíntesis, liberando oxígeno a partir del agua y el dióxido de carbono. El oxígeno liberado se combinó primero con el hierro disuelto en el mar, formando óxidos de hierro que se depositaron en el fondo marino como formaciones de hierro bandeadas. Hace unos 2.400 millones de años, una vez que el hierro del mar se había oxidado por completo, el oxígeno comenzó a filtrarse a la atmósfera. A esto se le conoce como el Gran Evento de Oxidación."
+    "es": "La atmósfera primitiva de la Tierra contenía casi ningún oxígeno. Luego, en los océanos, las cianobacterias comenzaron la fotosíntesis, liberando oxígeno a partir del agua y el dióxido de carbono. El oxígeno liberado se combinó primero con el hierro disuelto en el mar, formando óxidos de hierro que se depositaron en el fondo marino como formaciones de hierro bandeadas. Hace unos 2.400 millones de años, una vez que el hierro del mar se había oxidado por completo, el oxígeno comenzó a filtrarse a la atmósfera. A esto se le conoce como el Gran Evento de Oxidación.",
+    "fr": "L'atmosphère primitive de la Terre contenait très peu d'oxygène. Puis, dans les océans, les cyanobactéries ont commencé la photosynthèse, libérant de l'oxygène à partir de l'eau et du dioxyde de carbone. L'oxygène libéré s'est d'abord combiné au fer dissous dans la mer, formant des oxydes de fer qui se sont déposés au fond de l'océan sous forme de formations de fer en bandes. Il y a environ 2,4 milliards d'années, une fois que le fer de la mer s'était oxydé, l'oxygène a commencé à se répandre dans l'atmosphère. C'est ce qu'on appelle le Grand Événement d'Oxydation."
    },
    "mech": {
     "en": "Photosynthesis uses the energy of light to split water, releasing oxygen as a by-product. Oxygen is highly reactive and was a deadly poison to many organisms of the time. Yet respiration using oxygen extracts energy far more efficiently than fermentation. In the upper atmosphere, oxygen also formed the ozone layer, which blocked ultraviolet radiation and helped life move onto land.",
     "ja": "光合成は、光のエネルギーを使って水を分解し、酸素を副産物として放出する反応である。酸素は反応性が高く、当時の多くの生物にとっては猛毒だった。一方で酸素を使う呼吸は、発酵よりもはるかに効率よくエネルギーを取り出せる。さらに大気上層では酸素からオゾン層ができ、紫外線を遮って生物の陸上進出を助けた。",
     "ko": "광합성은 빛의 에너지를 이용해 물을 분해하고 부산물로 산소를 방출합니다. 산소는 반응성이 매우 높아 당시 많은 생물에게 치명적인 독이었습니다. 그러나 산소를 이용한 호흡은 발효보다 훨씬 효율적으로 에너지를 추출합니다. 또한 대기의 상층부에서 산소는 오존층을 형성하여 자외선을 차단했고, 이는 생물이 육지로 진출하는 데 도움을 주었습니다.",
-    "es": "La fotosíntesis utiliza la energía de la luz para romper el agua, liberando oxígeno como subproducto. El oxígeno es altamente reactivo y fue un veneno mortal para muchos organismos de la época. Sin embargo, la respiración que utiliza oxígeno extrae energía mucho más eficientemente que la fermentación. En la atmósfera superior, el oxígeno también formó la capa de ozono, que bloqueó la radiación ultravioleta y ayudó a que la vida se trasladara a la tierra firme."
+    "es": "La fotosíntesis utiliza la energía de la luz para romper el agua, liberando oxígeno como subproducto. El oxígeno es altamente reactivo y fue un veneno mortal para muchos organismos de la época. Sin embargo, la respiración que utiliza oxígeno extrae energía mucho más eficientemente que la fermentación. En la atmósfera superior, el oxígeno también formó la capa de ozono, que bloqueó la radiación ultravioleta y ayudó a que la vida se trasladara a la tierra firme.",
+    "fr": "La photosynthèse utilise l'énergie de la lumière pour décomposer l'eau, libérant de l'oxygène comme sous-produit. L'oxygène est très réactif et était un poison mortel pour de nombreux organismes de l'époque. Pourtant, la respiration utilisant l'oxygène extrait l'énergie bien plus efficacement que la fermentation. Dans la haute atmosphère, l'oxygène a également formé la couche d'ozone, qui bloquait les rayonnements ultraviolets et a aidé la vie à se déplacer sur la terre ferme."
    },
    "hist": {
     "en": "The Great Oxidation Event may also have reduced the greenhouse gas methane, possibly triggering cooling severe enough to freeze the whole Earth. Oxygen levels rose and fell afterwards, approaching present levels in the era when animals and plants grew large. The history of oxygen is the history of life and Earth's environment remaking each other.",
     "ja": "大酸化イベントは、温室効果ガスであるメタンを減らし、地球全体が凍るほどの寒冷化を引き起こした可能性も指摘されている。その後も酸素濃度は上下を繰り返し、動植物が大型化する時代には現在の水準に近づいた。酸素の歴史は、生命と地球環境が互いを作り変えてきた歴史そのものである。",
     "ko": "대산화 사건은 온실 가스인 메탄의 양을 줄여 지구 전체가 얼 정도로 심각한 냉각을 유발했을 수도 있습니다. 이후 산소 농도는 오르내리다가 동식물이 거대해지던 시기에 현재의 수준에 가까워졌습니다. 산소의 역사는 곧 생명과 지구의 환경이 서로를 재창조해 온 역사입니다.",
-    "es": "El Gran Evento de Oxidación también pudo haber reducido el metano, un gas de efecto invernadero, lo que posiblemente desencadenó un enfriamiento tan severo que congeló toda la Tierra. Los niveles de oxígeno subieron y bajaron después, acercándose a los niveles actuales en la era en que los animales y las plantas se hicieron grandes. La historia del oxígeno es la historia de la vida y el entorno de la Tierra transformándose mutuamente."
+    "es": "El Gran Evento de Oxidación también pudo haber reducido el metano, un gas de efecto invernadero, lo que posiblemente desencadenó un enfriamiento tan severo que congeló toda la Tierra. Los niveles de oxígeno subieron y bajaron después, acercándose a los niveles actuales en la era en que los animales y las plantas se hicieron grandes. La historia del oxígeno es la historia de la vida y el entorno de la Tierra transformándose mutuamente.",
+    "fr": "Le Grand Événement d'Oxydation a peut-être également réduit le méthane, un gaz à effet de serre, déclenchant possiblement un refroidissement suffisamment sévère pour geler toute la Terre. Les niveaux d'oxygène ont ensuite augmenté et diminué, approchant des niveaux actuels à l'époque où les animaux et les plantes sont devenus grands. L'histoire de l'oxygène est l'histoire de la vie et de l'environnement terrestre se remodelant mutuellement."
    },
    "view": {
     "en": "Banded iron formations are the stratigraphic record of the age when oxygen rusted the oceans, and they are still mined as iron ore today. Atmospheric oxygen is the product not of geological forces but of living activity, and the perspective that life creates a planet's environment itself became indispensable after this event.",
     "ja": "縞状鉄鉱層は、酸素が海を錆びさせた時代の地層としての記録であり、今も鉄鉱石として採掘されている。大気の酸素は地質学的な力ではなく生物の営みの産物であり、「生命が惑星の環境そのものを作る」という視点は、この事件を境に欠かせないものになった。",
     "ko": "층상 철광석은 산소가 바다를 부식시켰던 시대의 지질학적 기록으로, 오늘날에도 철광석으로 채굴되고 있습니다. 대기 중 산소는 지질학적 힘의 산물이 아니라 생명 활동의 결과이며, 이 사건 이후 생명체가 행성의 환경을 스스로 만든다는 관점은 필수불가결한 것이 되었습니다.",
-    "es": "Las formaciones de hierro bandeadas son el registro estratigráfico de la época en que el oxígeno oxidó los océanos, y aún se extraen hoy como mineral de hierro. El oxígeno atmosférico es el producto no de fuerzas geológicas, sino de la actividad viva, y la perspectiva de que la vida crea el entorno de un planeta se volvió indispensable después de este evento."
+    "es": "Las formaciones de hierro bandeadas son el registro estratigráfico de la época en que el oxígeno oxidó los océanos, y aún se extraen hoy como mineral de hierro. El oxígeno atmosférico es el producto no de fuerzas geológicas, sino de la actividad viva, y la perspectiva de que la vida crea el entorno de un planeta se volvió indispensable después de este evento.",
+    "fr": "Les formations de fer en bandes sont l'enregistrement stratigraphique de l'ère où l'oxygène a oxydé les océans, et elles sont encore exploitées aujourd'hui comme minerai de fer. L'oxygène atmosphérique est le produit non pas de forces géologiques, mais d'activité vivante, et la perspective selon laquelle la vie crée elle-même l'environnement d'une planète est devenue indispensable après cet événement."
    },
    "rel": [
     "m10",
@@ -2598,37 +2638,43 @@ window.EARTH_DATA = {
     "en": "Multicellular Life",
     "ja": "多細胞",
     "ko": "다세포 생명",
-    "es": "Vida multicelular"
+    "es": "Vida multicelular",
+    "fr": "Vie multicellulaire"
    },
    "def": {
     "en": "A way of living in which many cells gather, divide labour and function as one body. It rests on cells adhering to one another, communicating and differentiating.",
     "ja": "多数の細胞が集まり、役割分担をしながら一つの体として生きる仕組み。細胞どうしが接着し、連絡し合い、分化することが土台になる。",
     "ko": "많은 세포가 모여 역할을 분담하고 하나의 몸으로 기능하는 생활 방식입니다. 이는 세포가 서로 달라붙고, 소통하며, 분화하는 데 기반을 둡니다.",
-    "es": "Una forma de vida en la que muchas células se reúnen, dividen el trabajo y funcionan como un solo cuerpo. Se basa en que las células se adhieran entre sí, se comuniquen y se diferencien."
+    "es": "Una forma de vida en la que muchas células se reúnen, dividen el trabajo y funcionan como un solo cuerpo. Se basa en que las células se adhieran entre sí, se comuniquen y se diferencien.",
+    "fr": "Une forme de vie dans laquelle de nombreuses cellules se regroupent, se partagent les tâches et fonctionnent comme un seul organisme. Elle repose sur l'adhésion des cellules les unes aux autres, leur communication et leur différenciation."
    },
    "birth": {
     "en": "Multicellularity is thought to have begun when single-celled organisms stayed together after dividing instead of separating. Reliable fossils regarded as multicellular organisms have been found in strata from around 1.6 billion years ago. As molecules for cell adhesion and systems for exchanging signals developed, colonies changed from mere gatherings into bodies.",
     "ja": "単細胞生物が分裂した後も離れずに集団を作ることが、多細胞化の出発点だったと考えられている。約16億年前頃の地層からは、多細胞生物とされる確実な化石が見つかっている。細胞どうしを接着させる分子や、信号をやり取りする仕組みが発達し、集団は単なる集まりから「体」へと変わっていった。",
     "ko": "다세포화는 단세포 생물이 분열 후 흩어지지 않고 함께 머무르기 시작하면서 시작되었을 것으로 추정됩니다. 다세포 생물로 인정되는 신뢰할 수 있는 화석은 약 16억 년 전 지층에서 발견되었습니다. 세포 부착 분자와 신호 교환 체계가 발달하면서 집단은 단순한 모임에서 벗어나 하나의 몸체로 변해갔습니다.",
-    "es": "Se cree que la multicelularidad comenzó cuando los organismos unicelulares permanecieron unidos después de dividirse, en lugar de separarse. Se han encontrado fósiles fiables considerados organismos multicelulares en estratos de hace aproximadamente 1.600 millones de años. A medida que se desarrollaron las moléculas para la adhesión celular y los sistemas para el intercambio de señales, las colonias pasaron de ser simples agrupaciones a convertirse en cuerpos."
+    "es": "Se cree que la multicelularidad comenzó cuando los organismos unicelulares permanecieron unidos después de dividirse, en lugar de separarse. Se han encontrado fósiles fiables considerados organismos multicelulares en estratos de hace aproximadamente 1.600 millones de años. A medida que se desarrollaron las moléculas para la adhesión celular y los sistemas para el intercambio de señales, las colonias pasaron de ser simples agrupaciones a convertirse en cuerpos.",
+    "fr": "On pense que la multicellularité a commencé lorsque des organismes unicellulaires sont restés ensemble après la division, au lieu de se séparer. Des fossiles fiables considérés comme des organismes multicellulaires ont été trouvés dans des couches géologiques datant d'environ 1,6 milliard d'années. À mesure que les molécules d'adhésion cellulaire et les systèmes d'échange de signaux se sont développés, les colonies sont passées de simples regroupements à de véritables organismes."
    },
    "mech": {
     "en": "In a multicellular body, cells take on different roles by using their genes differently, a process called differentiation. Division of labour, with outer cells protecting the body and inner cells handling digestion, made sizes and complexity impossible for single cells. At the same time, maintaining a body required systems to control cell proliferation.",
     "ja": "多細胞の体では、細胞ごとに遺伝子の使い方を変えることで、異なる役割を持つ細胞が生まれる。これを分化と呼ぶ。外側の細胞が体を守り、内側の細胞が消化を担うといった分担により、単細胞では不可能な大きさと複雑さが可能になった。一方で、体を維持するには細胞の増殖を制御する仕組みも必要になった。",
     "ko": "다세포 생물체에서 세포는 유전자를 다르게 활용하는 분화 과정을 통해 서로 다른 역할을 맡게 됩니다. 외부 세포가 몸을 보호하고 내부 세포가 소화 기능을 담당하는 분업은 단세포 생물로는 불가능했던 크기와 복잡성을 가능하게 했습니다. 동시에 몸을 유지하기 위해서는 세포 증식을 조절하는 체계가 필요했습니다.",
-    "es": "En un cuerpo multicelular, las células asumen diferentes roles al utilizar sus genes de manera distinta, un proceso llamado diferenciación. La división del trabajo, con células externas protegiendo el cuerpo y células internas encargándose de la digestión, permitió tamaños y complejidades imposibles para las células individuales. Al mismo tiempo, mantener un cuerpo requirió sistemas para controlar la proliferación celular."
+    "es": "En un cuerpo multicelular, las células asumen diferentes roles al utilizar sus genes de manera distinta, un proceso llamado diferenciación. La división del trabajo, con células externas protegiendo el cuerpo y células internas encargándose de la digestión, permitió tamaños y complejidades imposibles para las células individuales. Al mismo tiempo, mantener un cuerpo requirió sistemas para controlar la proliferación celular.",
+    "fr": "Dans un organisme multicellulaire, les cellules assument des rôles différents en utilisant leurs gènes de manière distincte, un processus appelé différenciation. La division du travail, avec des cellules externes protégeant l'organisme et des cellules internes assurant la digestion, a permis des tailles et une complexité impossibles pour les cellules uniques. En même temps, le maintien de l'organisme a nécessité des systèmes pour contrôler la prolifération cellulaire."
    },
    "hist": {
     "en": "Multicellularity arose independently many times, in algae, fungi, animals and other lineages. In later ages bodies grew larger, giving rise to animals such as sponges and jellyfish, and to large seaweeds. Only with multicellular bodies could organisms bearing hard parts such as bones and shells appear.",
     "ja": "多細胞化は、藻類・菌類・動物など、異なる系統で何度も独立に起きた。その後の時代に体は大型化し、海綿やクラゲのような動物、大きな海藻などが現れた。多細胞の体があって初めて、骨や殻のような硬い部分を持つ生物も登場できるようになる。",
     "ko": "다세포화는 조류, 균류, 동물 등 여러 계통에서 독립적으로 여러 번 발생했습니다. 이후 시대에 몸집이 커지면서 해면동물과 해파리 같은 동물과 대형 해조류가 등장했습니다. 뼈와 껍데기 같은 단단한 구조물을 가진 생물은 다세포 생물체에서만 나타날 수 있었습니다.",
-    "es": "La multicelularidad surgió de forma independiente muchas veces, en algas, hongos, animales y otros linajes. En eras posteriores, los cuerpos se hicieron más grandes, dando lugar a animales como esponjas y medusas, y a grandes algas marinas. Solo con cuerpos multicelulares pudieron aparecer organismos con partes duras, como huesos y conchas."
+    "es": "La multicelularidad surgió de forma independiente muchas veces, en algas, hongos, animales y otros linajes. En eras posteriores, los cuerpos se hicieron más grandes, dando lugar a animales como esponjas y medusas, y a grandes algas marinas. Solo con cuerpos multicelulares pudieron aparecer organismos con partes duras, como huesos y conchas.",
+    "fr": "La multicellularité est apparue de manière indépendante à de nombreuses reprises, chez les algues, les champignons, les animaux et d'autres lignées. À des époques ultérieures, les corps ont pris de l'ampleur, donnant naissance à des animaux tels que les éponges et les méduses, ainsi qu'à de grandes algues marines. Ce n'est qu'avec des corps multicellulaires que des organismes dotés de parties dures, comme des os et des coquilles, ont pu apparaître."
    },
    "view": {
     "en": "Multicellularity is regarded as one of evolution's major transitions, raising the level of individuality by one tier. The nested structure, in which individual cells combine to form a larger individual, became the prototype leading to organs and sociality. Understanding how descendants of single cells cooperate also offers clues to breakdowns of cooperation such as cancer.",
     "ja": "多細胞化は、進化における「個体の階層が一段上がる」大きな転換の一つとされる。細胞という個体が集まって、より大きな個体を作るという入れ子構造は、その後の器官や社会性へとつながる原型になった。単細胞の子孫どうしが協力する仕組みの解明は、がんのような協力の破綻を理解する手がかりにもなっている。",
     "ko": "다세포화는 진화의 주요 전환점 중 하나로, 개체성의 수준을 한 단계 높였습니다. 개별 세포가 결합하여 더 큰 개체를 형성하는 중첩 구조는 장기와 사회성으로 이어지는 원형이 되었습니다. 단세포의 후손들이 어떻게 협력하는지를 이해하는 것은 암과 같은 협력 붕괴 현상에 대한 단서도 제공합니다.",
-    "es": "La multicelularidad se considera una de las grandes transiciones de la evolución, elevando el nivel de individualidad un peldaño más. La estructura anidada, en la que células individuales se combinan para formar un individuo mayor, se convirtió en el prototipo que condujo a los órganos y a la socialidad. Comprender cómo cooperan los descendientes de células individuales también ofrece pistas sobre los fallos de la cooperación, como el cáncer."
+    "es": "La multicelularidad se considera una de las grandes transiciones de la evolución, elevando el nivel de individualidad un peldaño más. La estructura anidada, en la que células individuales se combinan para formar un individuo mayor, se convirtió en el prototipo que condujo a los órganos y a la socialidad. Comprender cómo cooperan los descendientes de células individuales también ofrece pistas sobre los fallos de la cooperación, como el cáncer.",
+    "fr": "La multicellularité est considérée comme l'une des grandes transitions de l'évolution, élevant le niveau d'individualité d'un cran. Cette structure imbriquée, dans laquelle des cellules individuelles se combinent pour former un individu plus grand, est devenue le prototype menant aux organes et à la vie sociale. Comprendre comment les descendants d'une cellule unique coopèrent offre également des indices sur les ruptures de cette coopération, telles que le cancer."
    },
    "rel": [
     "m10",
@@ -3190,37 +3236,43 @@ window.EARTH_DATA = {
     "en": "Bones and Shells",
     "ja": "骨と殻",
     "ko": "뼈와 껍질",
-    "es": "Huesos y conchas"
+    "es": "Huesos y conchas",
+    "fr": "Os et coquilles"
    },
    "def": {
     "en": "The process by which organisms build minerals such as calcium carbonate and calcium phosphate in their bodies and use them as shells and bones. It is called biomineralisation.",
     "ja": "生物が炭酸カルシウムやリン酸カルシウムなどの鉱物を体内に作り、殻や骨として使う仕組み。生体鉱化作用（バイオミネラリゼーション）と呼ばれる。",
     "ko": "생물이 탄산칼슘과 인산칼슘 같은 광물을 체내에 만들어 껍질과 뼈로 사용하는 과정입니다. 이를 생체 광물화라고 합니다.",
-    "es": "El proceso por el cual los organismos construyen minerales, como el carbonato de calcio y el fosfato de calcio, en sus cuerpos y los utilizan como conchas y huesos. Se denomina biomineralización."
+    "es": "El proceso por el cual los organismos construyen minerales, como el carbonato de calcio y el fosfato de calcio, en sus cuerpos y los utilizan como conchas y huesos. Se denomina biomineralización.",
+    "fr": "Le processus par lequel les organismes construisent des minéraux tels que le carbonate de calcium et le phosphate de calcium dans leur corps et les utilisent comme coquilles et os. On l'appelle la biominéralisation."
    },
    "birth": {
     "en": "Just before the Cambrian Period began about 541 million years ago, from around 537 million years ago, fossils of animals bearing small shells and spines appear in strata around the world. These are called the small shelly fossils. They are the earliest record of multicellular animals taking up components such as calcium from seawater to build hard parts.",
     "ja": "カンブリア紀が始まる約5億4100万年前の直前、約5億3700万年前頃から、小さな殻や棘を持つ動物の化石が世界各地の地層に現れる。これらは「小さな殻の化石群（スモール・シェリー化石）」と呼ばれる。多細胞の体を持つ動物たちが、海水中のカルシウムなどの成分を取り込んで硬い部分を作るようになった最初期の記録である。",
     "ko": "약 5억 4,100만 년 전 캄브리아기 직전인 약 5억 3,700만 년 전부터, 작은 껍질과 가시를 가진 동물 화석들이 전 세계의 지층에서 발견됩니다. 이를 작은 껍질 화석이라고 합니다. 이는 다세포 생물이 바닷물에서 칼슘 같은 성분을 섭취해 단단한 부분을 만들기 시작한 가장 초기의 기록입니다.",
-    "es": "Poco antes de que comenzara el período Cámbrico, hace unos 541 millones de años, a partir de aproximadamente 537 millones de años, aparecen en estratos de todo el mundo fósiles de animales con pequeñas conchas y espinas. A estos se les conoce como fósiles pequeños con conchas. Constituyen el registro más antiguo de animales multicelulares que tomaban componentes como el calcio del agua de mar para construir partes duras."
+    "es": "Poco antes de que comenzara el período Cámbrico, hace unos 541 millones de años, a partir de aproximadamente 537 millones de años, aparecen en estratos de todo el mundo fósiles de animales con pequeñas conchas y espinas. A estos se les conoce como fósiles pequeños con conchas. Constituyen el registro más antiguo de animales multicelulares que tomaban componentes como el calcio del agua de mar para construir partes duras.",
+    "fr": "Juste avant le début du Cambrien, il y a environ 541 millions d'années, à partir d'environ 537 millions d'années, des fossiles d'animaux portant de petites coquilles et des épines apparaissent dans les couches géologiques du monde entier. On les appelle les petits fossiles coquilliers. Ils constituent le plus ancien enregistrement d'animaux multicellulaires utilisant des composants tels que le calcium prélevés dans l'eau de mer pour construire des parties dures."
    },
    "mech": {
     "en": "In biomineralisation, organisms use cellular activity to regulate ion concentrations and acidity, growing crystals of set shapes in set places. Calcium carbonate is used in shells and coral skeletons, while calcium phosphate is used in vertebrate bones and teeth. Hard parts support the body, protect against predators and provide anchorage for muscles. The use of minerals is an example of life incorporating the inorganic world into body design.",
     "ja": "生体鉱化作用では、生物が細胞の働きでイオンの濃度や酸性度を調整し、決まった場所に決まった形の結晶を成長させる。炭酸カルシウムは貝殻やサンゴの骨格に、リン酸カルシウムは脊椎動物の骨や歯に使われる。硬い部分は体を支え、捕食者から身を守り、筋肉が付着する足場にもなる。鉱物の使い方は、生物が無機物の世界を体の設計に取り込んだ例である。",
     "ko": "생체 광물화 과정에서 생물은 세포 활동을 통해 이온 농도와 산도를 조절하여, 정해진 위치에 정해진 형태의 결정이 자라도록 합니다. 탄산칼슘은 껍질과 산호 골격에, 인산칼슘은 척추동물의 뼈와 이빨에 사용됩니다. 단단한 부분은 몸을 지탱하고 포식자로부터 보호하며 근육이 붙는 지점을 제공합니다. 광물의 이용은 생물이 무기 세계를 신체 구조에 통합한 사례입니다.",
-    "es": "En la biomineralización, los organismos utilizan la actividad celular para regular las concentraciones de iones y la acidez, creciendo cristales de formas fijas en lugares fijos. El carbonato de calcio se utiliza en conchas y esqueletos de coral, mientras que el fosfato de calcio se utiliza en huesos y dientes de vertebrados. Las partes duras dan soporte al cuerpo, protegen contra los depredadores y proporcionan anclaje para los músculos. El uso de minerales es un ejemplo de la vida incorporando el mundo inorgánico en el diseño corporal."
+    "es": "En la biomineralización, los organismos utilizan la actividad celular para regular las concentraciones de iones y la acidez, creciendo cristales de formas fijas en lugares fijos. El carbonato de calcio se utiliza en conchas y esqueletos de coral, mientras que el fosfato de calcio se utiliza en huesos y dientes de vertebrados. Las partes duras dan soporte al cuerpo, protegen contra los depredadores y proporcionan anclaje para los músculos. El uso de minerales es un ejemplo de la vida incorporando el mundo inorgánico en el diseño corporal.",
+    "fr": "Dans la biominéralisation, les organismes utilisent l'activité cellulaire pour réguler les concentrations d'ions et l'acidité, faisant croître des cristaux de formes définies à des endroits précis. Le carbonate de calcium est utilisé dans les coquilles et les squelettes de coraux, tandis que le phosphate de calcium est utilisé dans les os et les dents des vertébrés. Les parties dures soutiennent le corps, protègent contre les prédateurs et servent d'ancrage pour les muscles. L'utilisation de minéraux est un exemple de la vie intégrant le monde inorganique dans la conception du corps."
    },
    "hist": {
     "en": "Animals with shells and bones diversified rapidly in the Cambrian, and because hard parts fossilise readily, the fossil record from this time on becomes far richer. Accumulations of coral and shells formed limestone, becoming part of Earth's carbon cycle. Vertebrate bone later developed into the skeletons that supported large bodies on land.",
     "ja": "殻や骨を持つ動物はカンブリア紀に急速に多様化し、硬い部分は化石として残りやすくなったため、この時代以降の化石記録は格段に豊かになる。サンゴや貝の殻の集積は石灰岩を作り、地球の炭素循環の一部にもなった。脊椎動物の骨は、やがて陸上での大型化を支える骨格へと発達した。",
     "ko": "캄브리아기에는 껍질과 뼈를 가진 동물들이 빠르게 다양해졌고, 단단한 부위는 쉽게 화석이 되므로 이 시점부터 화석 기록이 훨씬 풍부해졌습니다. 산호와 껍질의 퇴적은 석회암을 형성하여 지구의 탄소 순환의 일부가 되었습니다. 척추동물의 뼈는 나중에 육지에서 큰 몸을 지탱하는 골격으로 발전했습니다.",
-    "es": "Los animales con conchas y huesos se diversificaron rápidamente en el Cámbrico, y como las partes duras se fosilizan con facilidad, el registro fósil desde ese momento se vuelve mucho más rico. Las acumulaciones de coral y conchas formaron piedra caliza, convirtiéndose en parte del ciclo del carbono de la Tierra. El hueso de los vertebrados se desarrolló posteriormente en los esqueletos que soportaron grandes cuerpos en tierra firme."
+    "es": "Los animales con conchas y huesos se diversificaron rápidamente en el Cámbrico, y como las partes duras se fosilizan con facilidad, el registro fósil desde ese momento se vuelve mucho más rico. Las acumulaciones de coral y conchas formaron piedra caliza, convirtiéndose en parte del ciclo del carbono de la Tierra. El hueso de los vertebrados se desarrolló posteriormente en los esqueletos que soportaron grandes cuerpos en tierra firme.",
+    "fr": "Les animaux à coquilles et à os se sont rapidement diversifiés au Cambrien, et comme les parties dures se fossilisent facilement, le registre fossile à partir de cette époque devient beaucoup plus riche. Les accumulations de coraux et de coquilles ont formé la calcaire, devenant une partie du cycle du carbone de la Terre. L'os des vertébrés s'est ensuite développé en squelettes qui soutenaient de grands corps sur terre."
    },
    "view": {
     "en": "The appearance of bones and shells changed the very visibility of the fossil record. Soft-bodied organisms of earlier ages rarely survived as fossils, and only with the invention of hard parts could evolutionary history be read continuously. Why so many lineages began mineralising at this time is still debated, in connection with predation pressure and changes in seawater chemistry.",
     "ja": "骨と殻の登場は、化石記録の見え方そのものを変えた事件である。柔らかい体だけの時代の生物は残りにくく、硬い部分の発明によって初めて、進化の歴史を連続して読めるようになった。なぜこの時期に多くの系統が一斉に鉱物化を始めたのかは、捕食の圧力や海水の化学組成の変化と結びつけて今も議論されている。",
     "ko": "뼈와 껍질의 출현은 화석 기록의 가시성 자체를 변화시켰습니다. 이전 시대의 연체 생물들은 화석으로 잘 보존되지 않았으며, 단단한 부위가 발명된 후에야 진화사가 연속적으로 읽힐 수 있었습니다. 왜 이 시기에 수많은 계통이 광물화를 시작했는지는 아직 논쟁의 대상이며, 포식 압력과 해수 화학의 변화와 관련하여 논의되고 있습니다.",
-    "es": "La aparición de huesos y conchas cambió la misma visibilidad del registro fósil. Los organismos de cuerpo blando de épocas anteriores rara vez sobrevivieron como fósiles, y solo con la invención de partes duras pudo leerse la historia evolutiva de manera continua. Por qué tantas linajes comenzaron a mineralizarse en este momento sigue siendo objeto de debate, en relación con la presión de depredación y los cambios en la química del agua de mar."
+    "es": "La aparición de huesos y conchas cambió la misma visibilidad del registro fósil. Los organismos de cuerpo blando de épocas anteriores rara vez sobrevivieron como fósiles, y solo con la invención de partes duras pudo leerse la historia evolutiva de manera continua. Por qué tantas linajes comenzaron a mineralizarse en este momento sigue siendo objeto de debate, en relación con la presión de depredación y los cambios en la química del agua de mar.",
+    "fr": "L'apparition des os et des coquilles a modifié la visibilité même du registre fossile. Les organismes à corps mou des âges antérieurs ont rarement survécu sous forme de fossiles, et ce n'est qu'avec l'invention des parties dures que l'histoire évolutive a pu être lue de manière continue. La raison pour laquelle tant de lignées ont commencé à minéraliser à cette époque fait encore débat, en lien avec la pression de prédation et les changements de la chimie de l'eau de mer."
    },
    "rel": [
     "m11",
@@ -3399,25 +3451,29 @@ window.EARTH_DATA = {
     "en": "Land Plants and Soil",
     "ja": "陸の植物と土",
     "ko": "육상 식물과 토양",
-    "es": "Plantas terrestres y suelo"
+    "es": "Plantas terrestres y suelo",
+    "fr": "Plantes terrestres et sol"
    },
    "def": {
     "en": "The event in which plants moved from the sea onto land, and their roots and symbiotic fungi broke down rock to create soil. Soil is a layer formed by the mixing of rock and life.",
     "ja": "植物が海から陸へ進出し、その根や共生する菌類が岩石を砕いて土を作り出したできごと。土は岩石と生命が混ざり合ってできた層である。",
     "ko": "식물이 바다에서 육지로 이동하고, 그 뿌리와 공생 균류가 암석을 분해하여 토양을 만든 사건입니다. 토양은 암석과 생명의 혼합으로 형성된 층입니다.",
-    "es": "El evento en el que las plantas pasaron del mar a la tierra firme, y sus raíces y hongos simbióticos descompusieron la roca para crear suelo. El suelo es una capa formada por la mezcla de roca y vida."
+    "es": "El evento en el que las plantas pasaron del mar a la tierra firme, y sus raíces y hongos simbióticos descompusieron la roca para crear suelo. El suelo es una capa formada por la mezcla de roca y vida.",
+    "fr": "L'événement au cours duquel les plantes sont passées de la mer à la terre ferme, et dont leurs racines et les champignons symbiotiques ont décomposé la roche pour créer le sol. Le sol est une couche formée par le mélange de la roche et de la vie."
    },
    "birth": {
     "en": "Around 470 million years ago, fossils thought to be plant spores appear in strata, marking the beginning of plants' move onto land. Early land plants were small and could not stray far from water. Plants then developed roots and symbiosis with fungi to extract nutrients from rock, spreading into the interior of the land.",
     "ja": "約4億7000万年前頃、植物の胞子とされる化石が地層に現れ、植物の陸上進出が始まったとされる。初期の陸上植物は小さく、水辺から離れられなかった。やがて根を持ち、菌類と共生して岩から養分を取り出す仕組みを発達させた植物が、陸の奥へと広がっていった。",
     "ko": "약 4억 7천만 년 전, 식물 포자로 추정되는 화석이 지층에 나타나 육지로의 식물 진출의 시작을 알렸다. 초기 육상 식물은 작았고 물에서 멀리 떨어질 수 없었다. 이후 식물은 뿌리를 발달시키고 균류와 공생하여 암석에서 영양분을 추출해 육지 내륙으로 퍼져 나갔다.",
-    "es": "Hace unos 470 millones de años, aparecen en los estratos fósiles que se creen esporas de plantas, marcando el inicio de la llegada de las plantas a la tierra firme. Las primeras plantas terrestres eran pequeñas y no podían alejarse mucho del agua. Luego, las plantas desarrollaron raíces y una simbiosis con hongos para extraer nutrientes de la roca, extendiéndose hacia el interior del continente."
+    "es": "Hace unos 470 millones de años, aparecen en los estratos fósiles que se creen esporas de plantas, marcando el inicio de la llegada de las plantas a la tierra firme. Las primeras plantas terrestres eran pequeñas y no podían alejarse mucho del agua. Luego, las plantas desarrollaron raíces y una simbiosis con hongos para extraer nutrientes de la roca, extendiéndose hacia el interior del continente.",
+    "fr": "Il y a environ 470 millions d'années, des fossiles considérés comme des spores de plantes apparaissent dans les strates, marquant le début de la conquête de la terre ferme par les plantes. Les premières plantes terrestres étaient petites et ne pouvaient pas s'éloigner de l'eau. Les plantes ont ensuite développé des racines et une symbiose avec les champignons pour extraire les nutriments de la roche, s'étendant ainsi vers l'intérieur des terres."
    },
    "mech": {
     "en": "Plant roots enter cracks in rock, and acids released from roots together with fungal activity dissolve minerals and accelerate weathering. When dead plant matter mixes in, soil is born. Soil stores water and nutrients and grows still more plants, which in turn deepen the soil. Plants and soil are in a relationship of making each other.",
     "ja": "植物の根は岩の割れ目に入り込み、根から出る酸や菌類の働きが鉱物を溶かして風化を早める。枯れた植物の有機物がそこに混ざることで、土が生まれる。土は水と養分を蓄え、さらに多くの植物を育て、その植物がまた土を深くする。植物と土は、互いを作り合う関係にある。",
     "ko": "식물의 뿌리는 암석의 틈으로 들어가고, 뿌리에서 나오는 산과 균류의 활동이 광물을 용해시켜 풍화를 촉진한다. 죽은 식물 잔해가 섞이면 토양이 탄생한다. 토양은 물과 영양분을 저장하고 더 많은 식물을 자라나게 하며, 이는 다시 토양을 깊게 만든다. 식물과 토양은 서로를 만들어 내는 관계에 있다.",
-    "es": "Las raíces de las plantas penetran en las grietas de la roca, y los ácidos liberados por las raíces, junto con la actividad fúngica, disuelven minerales y aceleran la meteorización. Cuando la materia vegetal muerta se mezcla, nace el suelo. El suelo almacena agua y nutrientes y hace crecer aún más plantas, que a su vez profundizan el suelo. Las plantas y el suelo están en una relación de creación mutua."
+    "es": "Las raíces de las plantas penetran en las grietas de la roca, y los ácidos liberados por las raíces, junto con la actividad fúngica, disuelven minerales y aceleran la meteorización. Cuando la materia vegetal muerta se mezcla, nace el suelo. El suelo almacena agua y nutrientes y hace crecer aún más plantas, que a su vez profundizan el suelo. Las plantas y el suelo están en una relación de creación mutua.",
+    "fr": "Les racines des plantes pénètrent dans les fissures de la roche, et les acides libérés par les racines, associés à l'activité des champignons, dissolvent les minéraux et accélèrent l'altération. Lorsque la matière végétale morte s'y mélange, le sol naît. Le sol stocke l'eau et les nutriments et fait pousser encore plus de plantes, qui à leur tour approfondissent le sol. Les plantes et le sol sont dans une relation de co-création."
    },
    "hist": {
     "en": "As forests spread over the land, rock weathering accelerated and more nutrients were carried by rivers to the sea. It has also been proposed that carbon dioxide in the atmosphere fell through weathering and plant photosynthesis, contributing to climatic cooling. The formation of soil prepared the stage for land animals such as insects and amphibians.",
