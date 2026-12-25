@@ -1830,14 +1830,22 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
 .pr-guide .k{display:block;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.22em;color:var(--rec,#FF3B30);font-weight:700}
 .pr-guide .t{display:block;margin-top:4px;font-size:15px;font-weight:800}
 .pr-guide .s{display:block;margin-top:2px;font-size:12px;color:var(--dim,#A79F8E);line-height:1.5}
-.pr-shelf-today{margin-top:16px;background:var(--coal,#17181C);border:2px solid var(--edge,#2A2B31);border-radius:14px;padding:4px 16px 10px}
+/* 2026-12-25 (Ryuichi): the today's-shelf bar closes the today's-
+   viewpoints section, so it takes the section's own grammar — the
+   cards' radius and side padding, the grid's gap as its space above,
+   and the .lp-lab / .lp-count text scale for its label and count —
+   instead of the smaller standalone-bar scale it had. The fold
+   itself (summary row, arrow, chips) is unchanged. */
+.pr-shelf-today{margin-top:clamp(14px,2.4vw,24px);background:var(--coal,#17181C);border:2px solid var(--edge,#2A2B31);border-radius:var(--r-md);padding:7px 18px 11px}
+body.sq .pr-shelf-today{margin-top:clamp(20px,3vw,36px)}
+@media (max-width:899px){body.sq .pr-shelf-today{margin-top:11px}}
 .pr-shelf-today summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 0 5px;-webkit-tap-highlight-color:transparent}
 .pr-shelf-today summary::-webkit-details-marker{display:none}
-.pr-shelf-today .pr-lab{font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--dim,#A79F8E)}
-.pr-shelf-n{font-family:var(--mono,monospace);font-size:10px;color:var(--dim,#A79F8E)}
+.pr-shelf-today .pr-lab{font-family:var(--mono,monospace);font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--rec,#FF3B30)}
+.pr-shelf-n{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.14em;color:var(--dim,#A79F8E)}
 .pr-shelf-arw{margin-left:auto;width:8px;height:8px;border-right:2px solid var(--dim,#A79F8E);border-bottom:2px solid var(--dim,#A79F8E);transform:rotate(45deg);transition:transform .25s;flex:0 0 auto}
 .pr-shelf-today[open ] .pr-shelf-arw{transform:rotate(225deg)}
-.pr-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 5px}
 .pr-chip{display:block;max-width:100%;background:var(--rack,#1E1F24);border:1.5px solid var(--edge,#2A2B31);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--bone,#EDE8DC);font-size:12.5px;line-height:1.45;overflow-wrap:break-word}
 .pr-chip:hover{border-color:var(--rec,#FF3B30)}
 .pr-chip .k{font-family:var(--mono,monospace);font-size:9px;letter-spacing:.18em;color:var(--rec,#FF3B30);font-weight:700;margin-right:7px}
