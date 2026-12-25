@@ -863,7 +863,7 @@ function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/i
    identifies the country under the finger (nearest-dot reverse lookup). */
 const DOT_LANGS=['ja','en','ko','es','fr','zh','zht','pt','de','it'];
 function CLANG(){ if(DOT_LANGS.includes(REQ_LANG))return REQ_LANG; return DOT_LANGS.includes(LANG)?LANG:'en'; }
-let dotMode=false, dotData=null, dotLoading=false, dotPts=null, dotFill=null, dotDark=null, dotSel=-1, dotPos=null, dotCty=null, spinTarget=null;
+let dotMode=false, dotData=null, dotLoading=false, dotPts=null, dotFill=null, dotDark=null, dotSel=-1, dotPos=null, dotCty=null, spinTarget=null, cpOpenCont=null;
 const DOT_HI=new THREE.Color('#ff9e2c'), DOT_BASE=new THREE.Color('#cfe0f4'), DOT_DIM=new THREE.Color('#252e47');
 function fibPoint(i,n){ const y=1-(i/(n-1))*2; const r=Math.sqrt(Math.max(0,1-y*y)); const th=i*2.399963229728653; return [Math.cos(th)*r,y,Math.sin(th)*r]; }
 function b64ToU8(s){ const bin=atob(s); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return a; }
@@ -922,6 +922,7 @@ function selectCountry(ci,fromTap){ dotSel=ci;
     colA.needsUpdate=true; sizA.needsUpdate=true; }
   drawCountryFill();
   document.querySelectorAll('.cp-row').forEach(r=>r.classList.toggle('sel',+r.dataset.ci===ci));
+  if(ci>=0&&dotData&&dotData.countries[ci]){ cpOpenCont=dotData.countries[ci].cont; applyCpOpen(); }
   if(ci>=0&&dotData){ $('#country-label').textContent=dotData.countries[ci].names[CLANG()];
     if(!fromTap) glideToCountry(ci); }
   if(ci<0){ $('#country-label').style.display='none'; $('#leader-svg').style.display='none'; } }
@@ -946,23 +947,40 @@ function pickCountry(cx,cy){ if(!dotPts||!dotCty)return;
   if(best>=0) selectCountry(dotCty[best],true); else selectCountry(-1); }
 function buildCountryPanel(){ const list=$('#cp-list'); if(!list||!dotData)return; list.innerHTML='';
   const cl=CLANG();
+  if(dotSel>=0&&dotData.countries[dotSel]) cpOpenCont=dotData.countries[dotSel].cont;
   dotData.contOrder.forEach(cc=>{ const cs=dotData.countries.map((c,i)=>[c,i]).filter(([c])=>c.cont===cc);
     if(!cs.length)return;
     cs.sort((a,b)=>a[0].names[cl].localeCompare(b[0].names[cl],cl));
-    const gEl=document.createElement('div'); gEl.className='cp-group';
-    const h=document.createElement('h4'); h.textContent=dotData.contNames[cc][cl]; gEl.appendChild(h);
+    const gEl=document.createElement('div'); gEl.className='cp-group'; gEl.dataset.cont=cc;
+    const h=document.createElement('h4'); h.className='cp-gh'; h.setAttribute('role','button'); h.tabIndex=0;
+    const hn=document.createElement('span'); hn.textContent=dotData.contNames[cc][cl]; h.appendChild(hn);
+    const ch=document.createElement('span'); ch.className='cp-chev'; ch.textContent='\u25B8'; h.appendChild(ch);
+    const toggle=()=>{ cpOpenCont=(cpOpenCont===cc)?null:cc; applyCpOpen(); };
+    h.onclick=toggle;
+    h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } };
+    gEl.appendChild(h);
+    const rows=document.createElement('div'); rows.className='cp-rows';
     cs.forEach(([c,i])=>{ const b=document.createElement('button'); b.className='cp-row'; b.dataset.ci=i;
       const nm=document.createElement('span'); nm.textContent=c.names[cl]; b.appendChild(nm);
       if(c.dots){ const cnt=document.createElement('span'); cnt.className='cnt'; cnt.textContent=c.dots; b.appendChild(cnt); }
-      b.onclick=()=>selectCountry(i); gEl.appendChild(b); });
+      b.onclick=()=>selectCountry(i); rows.appendChild(b); });
+    gEl.appendChild(rows);
     list.appendChild(gEl); });
+  applyCpOpen();
   if(dotSel>=0)document.querySelectorAll('.cp-row').forEach(r=>r.classList.toggle('sel',+r.dataset.ci===dotSel)); }
+function applyCpOpen(){ const se=$('#cp-search'); if(se&&(se.value||'').trim())return; /* while searching, filterCountries owns visibility */
+  document.querySelectorAll('.cp-group').forEach(gEl=>{ const open=gEl.dataset.cont===cpOpenCont;
+    gEl.classList.toggle('open',open);
+    const rows=gEl.querySelector('.cp-rows'); if(rows)rows.style.display=open?'':'none'; }); }
 function filterCountries(q){ if(!dotData)return; q=(q||'').trim().toLowerCase();
   document.querySelectorAll('.cp-group').forEach(gEl=>{ let any=false;
     gEl.querySelectorAll('.cp-row').forEach(r=>{ const c=dotData.countries[+r.dataset.ci];
       const hit=!q||Object.values(c.names).some(nm=>nm&&nm.toLowerCase().includes(q))||c.a3.toLowerCase()===q;
       r.style.display=hit?'':'none'; if(hit)any=true; });
-    gEl.style.display=any?'':'none'; }); }
+    gEl.style.display=any?'':'none';
+    const open=q?any:(gEl.dataset.cont===cpOpenCont);
+    gEl.classList.toggle('open',open);
+    const rows=gEl.querySelector('.cp-rows'); if(rows)rows.style.display=open?'':'none'; }); }
 function applyDotLang(){ const t=T[LANG]||T.ja; $('#btn-dots').textContent=t.dots; $('#cp-title').textContent=t.cpTitle; $('#cp-search').placeholder=t.cpSearch;
   if(dotData){ buildCountryPanel(); if(dotSel>=0)$('#country-label').textContent=dotData.countries[dotSel].names[CLANG()]; } }
 function updateCountryLabel(){ const lbl=$('#country-label'), svg=$('#leader-svg');

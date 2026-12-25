@@ -42,7 +42,10 @@ canvas{display:block;touch-action:none}
 #cp-search{background:#0d1120;border:1px solid #2a3050;border-radius:8px;color:#e8e6df;padding:7px 9px;font-size:13px;width:100%;margin-bottom:4px;outline:none}
 #cp-search:focus{border-color:#ff9e2c}
 #cp-list{overflow:auto;-webkit-overflow-scrolling:touch}
-.cp-group h4{font-size:11px;color:#8f96b8;margin:8px 2px 4px;letter-spacing:.06em}
+.cp-group h4{font-size:11px;color:#8f96b8;margin:8px 2px 4px;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:3px 2px;user-select:none;-webkit-user-select:none}
+.cp-chev{font-size:9px;color:#6d74a0;transition:transform .18s ease;flex:none;margin-left:8px}
+.cp-group.open .cp-chev{transform:rotate(90deg)}
+#cp-list .cnt{font-size:10.5px;color:#767c99}
 .cp-row{display:flex;width:100%;text-align:left;background:none;border:none;color:#e8e6df;font-size:12.5px;padding:5px 6px;cursor:pointer;border-radius:6px;align-items:center;gap:6px}
 .cp-row:hover{background:#1a2038}
 .cp-row.sel{background:rgba(255,158,44,.18);color:#ffb84d}
