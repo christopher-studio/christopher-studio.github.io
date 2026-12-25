@@ -77,7 +77,7 @@
       ? list.length + "件が見つかりました" : "";
     $("mow-list").innerHTML = list.map(function (e) {
       return '<button type="button" class="mow-card" data-mow-open="' + esc(e.slug) + '">' +
-        (e.img ? '<span class="mow-plate"><img src="img/mow/' + esc(e.slug) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' : "") +
+        (e.img ? '<span class="mow-plate afit"><img src="img/mow/' + esc(e.slug) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' : "") +
         '<p class="lead">' + jaRich(e.oneLine) + "</p>" +
         "<h3>" + esc(titleOf(e)) + "</h3>" +
         (e.jaTitle ? '<p class="orig">' + esc(e.name) + "</p>" : "") +
