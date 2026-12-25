@@ -635,6 +635,46 @@
     draw();
   }
 
+  /* ---------- canonical Earth helpers (3D library
+     materials/earth-canonical.js — verbatim from the Universe globe) --- */
+  function glowTexture() {
+    var cv = document.createElement("canvas"); cv.width = cv.height = 128;
+    var g = cv.getContext("2d");
+    var gr = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+    gr.addColorStop(0, "rgba(255,255,255,0.9)"); gr.addColorStop(0.35, "rgba(255,255,255,0.28)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(cv);
+  }
+  /* U-2: relief + ocean sheen derived from the SAME Blue Marble pixels:
+     deep-blue sea pixels form the ocean mask — oceans take the specular
+     map (sun glint on water), land and ice take the bump map (relief). */
+  function deriveEarthMaps(img, mat) {
+    try {
+      var W = 2048, H = 1024;
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var g = cv.getContext("2d");
+      g.drawImage(img, 0, 0, W, H);
+      var src = g.getImageData(0, 0, W, H).data;
+      var sc = document.createElement("canvas"); sc.width = W; sc.height = H;
+      var sg = sc.getContext("2d"); var sOut = sg.createImageData(W, H);
+      var bc = document.createElement("canvas"); bc.width = W; bc.height = H;
+      var bg2 = bc.getContext("2d"); var bOut = bg2.createImageData(W, H);
+      for (var i = 0; i < src.length; i += 4) {
+        var r = src[i], gg = src[i + 1], b = src[i + 2];
+        var ocean = (b > r + 18 && b > gg + 4 && r < 115) ? 1 : 0;
+        var lum = r * 0.35 + gg * 0.45 + b * 0.20;
+        var sv = ocean ? 130 : 18;
+        sOut.data[i] = sOut.data[i + 1] = sOut.data[i + 2] = sv; sOut.data[i + 3] = 255;
+        var bv = ocean ? 92 : 118 + lum * 0.5;
+        bOut.data[i] = bOut.data[i + 1] = bOut.data[i + 2] = Math.min(255, bv); bOut.data[i + 3] = 255;
+      }
+      sg.putImageData(sOut, 0, 0); bg2.putImageData(bOut, 0, 0);
+      mat.specularMap = new THREE.CanvasTexture(sc);
+      mat.bumpMap = new THREE.CanvasTexture(bc);
+      mat.bumpScale = 0.55;
+    } catch (e) { /* derived maps are an enhancement only */ }
+  }
+
   function boot() {
     if (booted || bootFailed) return;
     loadThree(function () {
@@ -652,25 +692,38 @@
       spinG.quaternion.copy(homeQuat);
       scene.add(spinG);
 
-      var tex = new THREE.TextureLoader().load("img/earth-blue-marble.jpg", function () { draw(); });
+      /* Earth = the canonical model (3D library
+         materials/earth-canonical.js, extracted verbatim from the
+         Universe globe): Phong material + derived ocean-specular /
+         relief-bump maps, canonical lights, glow sprite and the
+         sun-weighted fresnel atmosphere. Sun direction is the Universe
+         value mirrored to this viewer's +Z camera. */
+      var SUN_DIR = new THREE.Vector3(-0.38, 0.52, 0.76).normalize();
+      var earthMat = new THREE.MeshPhongMaterial({ color: 0x8fb6e8, shininess: 30, specular: new THREE.Color(0x54708f) });
+      var tex = new THREE.TextureLoader().load("img/earth-blue-marble.jpg", function () {
+        earthMat.map = tex; earthMat.color.set(0xffffff);
+        deriveEarthMaps(tex.image, earthMat);
+        earthMat.needsUpdate = true;
+        draw();
+      });
       tex.encoding = THREE.sRGBEncoding;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // sharper geography at grazing angles and deep zoom
-      globeMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(1, 64, 48),
-        new THREE.MeshLambertMaterial({ map: tex })
-      );
+      globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), earthMat);
       spinG.add(globeMesh);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-      var dl = new THREE.DirectionalLight(0xffffff, 0.55);
-      dl.position.set(-2.5, 1.2, 3.5);
-      scene.add(dl);
-      // atmosphere halo
+      scene.add(new THREE.AmbientLight(0x8fb0e8, 0.32));
+      var dl = new THREE.DirectionalLight(0xfff2dd, 1.18);
+      dl.position.copy(SUN_DIR).multiplyScalar(5);
+      scene.add(dl); scene.add(dl.target);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: 0x4d8dff, transparent: true, opacity: 0.5, depthWrite: false }));
+      glow.scale.set(2.9, 2.9, 1);
+      scene.add(glow);
       var halo = new THREE.Mesh(
-        new THREE.SphereGeometry(1.14, 48, 32),
+        new THREE.SphereGeometry(1.07, 64, 48),
         new THREE.ShaderMaterial({
-          vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-          fragmentShader: "varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0.0,0.0,1.0)), 3.2); gl_FragColor = vec4(0.35,0.55,0.95,1.0) * i; }",
-          blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+          uniforms: { uSun: { value: SUN_DIR } },
+          vertexShader: "varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }",
+          fragmentShader: "uniform vec3 uSun; varying vec3 vN; varying vec3 vW; void main(){ vec3 n=normalize(vN); vec3 v=normalize(cameraPosition-vW); float fr=pow(1.0-abs(dot(n,v)),4.0); float day=clamp(dot(n,uSun)*0.5+0.5,0.0,1.0); gl_FragColor=vec4(vec3(0.32,0.52,1.0)*fr*(0.22+0.78*day)*0.55,1.0); }"
         })
       );
       scene.add(halo);
