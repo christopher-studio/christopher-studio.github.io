@@ -2166,9 +2166,38 @@ render();
    and with prefers-reduced-motion nothing moves at all.
    The travel-phrase diagrams in the world view are these same
    diagrams, and this same animator drives them too (2026-12-22).
+   Grammar extension (Ryuichi's order, 2026-12-25): the finish hand
+   reads as a semi-transparent ghost, each trajectory is a dashed
+   line the hand draws as it travels (mask reveal tied to the
+   mover's progress), and numbered step badges 1-2-3 sit at the
+   movement's nodes — start, midway / contact, finish — lighting
+   in step with the HANDSHAPE / LOCATION / MOVEMENT rows under
+   the card. Tapping a diagram restarts its cycle; the travel
+   cards carry the same motion controls as the dictionary cards.
+   All of it is runtime DOM work by this animator: figureSVG's
+   output bytes are untouched, so static uses of the diagrams
+   (the morning paper, the relay page) keep the canonical figure.
    ================================================================ */
 (function(){
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* Styles for the 2026-12-25 grammar (ghost translucency, step
+     badges, explanation-row sync, tap-to-replay affordance).
+     Injected by the animator only, so a page that merely hosts
+     the static diagrams keeps the canonical look. */
+  var FXCSS = document.createElement("style");
+  FXCSS.textContent =
+    ".sg-fig .sg-ghost{opacity:.5}" +
+    ".sg-fig .sg-step{opacity:.55;transition:opacity .25s}" +
+    ".sg-fig .sg-step circle{fill:#0B0C0E;stroke:#E8A33D;stroke-width:1.6}" +
+    ".sg-fig .sg-step text{fill:#E8A33D;font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;text-anchor:middle}" +
+    ".sg-fig .sg-step.on{opacity:1}" +
+    ".sg-fig .sg-step.on circle{fill:#E8A33D}" +
+    ".sg-fig .sg-step.on text{fill:#171207}" +
+    ".sign .rows .row,.tp-card .tp-brk>div{transition:background .3s}" +
+    ".sign .rows .row.sg-on,.tp-card .tp-brk>div.sg-on{background:rgba(232,163,61,.14);border-radius:8px}" +
+    ".sign .diagram,.tp-card .tp-fig{cursor:pointer}";
+  document.head.appendChild(FXCSS);
 
   /* Per-sign reading of the recipe, only where the generic rules
      would misread the move text. Everything not listed here is
@@ -2272,7 +2301,8 @@ render();
     var tapTarget = ov.dir ? null : (supPos || {x:150, y:54});
     return {
       svg: svg, en: en, ov: ov, type: type, movers: movers,
-      arrows: arrows, tick: tick,
+      arrows: arrows, tick: tick, supPos: supPos,
+      fx: null, _step: -1, _row: -2, _p: null, rows: undefined,
       arc: (type==="orbit" && arrows.length) ? arcInfo(arrows[0]) : null,
       tapTarget: tapTarget,
       reps: parseInt(svg.getAttribute("data-reps") || "1", 10),
@@ -2351,6 +2381,170 @@ render();
     }
   }
 
+  /* ---- 2026-12-25 grammar: dashed trajectories, step badges, row sync ----
+     Built lazily on a state's first active frame (path geometry APIs
+     need the figure rendered). Everything is runtime DOM added around
+     the canonical figure; figureSVG's bytes never change. */
+  var fxSeq = 0;
+  function fxInit(st){
+    if (st.fx) return;
+    var svg = st.svg, NS = "http://www.w3.org/2000/svg";
+    /* trajectories: the recipe's arrow becomes a dashed line, revealed
+       by a mask whose window follows the hand's progress */
+    var trajs = [];
+    var defs = svg.querySelector("defs");
+    st.arrows.forEach(function(a){
+      var L = 0;
+      try { L = a.getTotalLength(); } catch(e) { L = 0; }
+      if (!defs || !(L > 0)) { trajs.push(null); return; }
+      var id = "sgtm-" + (++fxSeq);
+      var mask = document.createElementNS(NS, "mask");
+      mask.setAttribute("id", id);
+      mask.setAttribute("maskUnits", "userSpaceOnUse");
+      mask.setAttribute("x", "0"); mask.setAttribute("y", "0");
+      mask.setAttribute("width", "300"); mask.setAttribute("height", "252");
+      var mp = document.createElementNS(NS, "path");
+      mp.setAttribute("d", a.getAttribute("d") || "");
+      mp.setAttribute("fill", "none");
+      mp.setAttribute("stroke", "#fff");
+      mp.setAttribute("stroke-width", "11");
+      mp.setAttribute("stroke-linecap", "round");
+      mp.setAttribute("stroke-dasharray", String(L));
+      mp.setAttribute("stroke-dashoffset", String(L));
+      mask.appendChild(mp);
+      defs.appendChild(mask);
+      a.setAttribute("stroke-dasharray", "6 5");
+      a.removeAttribute("marker-end");
+      a.setAttribute("mask", "url(#" + id + ")");
+      trajs.push({mp: mp, L: L});
+    });
+    /* step badges at the movement's nodes: 1 start, 2 midway / the
+       contact partner, 3 finish (back at the start for in-place signs) */
+    var badges = [];
+    var m0 = st.movers[0];
+    if (m0){
+      var from = m0.from, to = m0.to;
+      var n1 = {x: from.x, y: from.y}, n2 = null, n3 = {x: to.x, y: to.y};
+      if ((st.type === "travel" || st.type === "facecircle" || st.type === "arrow") && st.arrows.length){
+        try {
+          var LL = st.arrows[0].getTotalLength();
+          if (LL > 0){ var pm = st.arrows[0].getPointAtLength(LL / 2); n2 = {x: pm.x, y: pm.y}; }
+        } catch(e) {}
+      }
+      if (!n2 && st.type === "orbit" && st.arc){
+        n2 = {x: from.x + (st.arc.cx + st.arc.r * Math.cos(st.arc.a0 + Math.PI)) - st.arc.x1,
+              y: from.y + (st.arc.cy + st.arc.r * Math.sin(st.arc.a0 + Math.PI)) - st.arc.y1};
+        n3 = {x: n1.x, y: n1.y};
+      }
+      if (!n2 && st.type === "swap" && st.movers.length === 2){
+        n2 = {x: (st.movers[0].from.x + st.movers[1].from.x) / 2,
+              y: (st.movers[0].from.y + st.movers[1].from.y) / 2};
+        n3 = {x: st.movers[1].from.x, y: st.movers[1].from.y};
+      }
+      if (!n2){
+        if (st.supPos) n2 = {x: st.supPos.x, y: st.supPos.y};
+        else if (st.tapTarget) n2 = {x: st.tapTarget.x, y: st.tapTarget.y};
+        else n2 = {x: from.x + 16, y: from.y + 12};
+      }
+      var nodes = [n1, n2, n3];
+      var offs = [[-25, -23], [0, -19], [25, -23]];
+      if (Math.hypot(n3.x - n1.x, n3.y - n1.y) < 4) offs[2] = [-25, 19];
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "sg-steps");
+      g.setAttribute("aria-hidden", "true");
+      nodes.forEach(function(nd, i){
+        var bx = clamp(nd.x + offs[i][0], 11, 289);
+        var by = clamp(nd.y + offs[i][1], 11, 241);
+        var bg = document.createElementNS(NS, "g");
+        bg.setAttribute("class", "sg-step");
+        bg.setAttribute("transform", "translate(" + bx.toFixed(1) + " " + by.toFixed(1) + ")");
+        var c = document.createElementNS(NS, "circle");
+        c.setAttribute("r", "8.5");
+        var t = document.createElementNS(NS, "text");
+        t.setAttribute("y", "3.5");
+        t.textContent = String(i + 1);
+        bg.appendChild(c); bg.appendChild(t);
+        g.appendChild(bg);
+        badges.push(bg);
+      });
+      svg.appendChild(g);
+    }
+    st.fx = {trajs: trajs, badges: badges};
+  }
+
+  function findRows(st){
+    var dictCard = st.svg.closest ? st.svg.closest(".sign") : null;
+    if (dictCard){
+      var q = dictCard.querySelectorAll(".rows .row");
+      return q.length >= 3 ? [q[0], q[1], q[2]] : null;
+    }
+    var wrap = st.svg.closest ? st.svg.closest(".tp-figwrap") : null;
+    if (wrap){
+      var q2 = wrap.querySelectorAll(".tp-brk > div");
+      return q2.length >= 3 ? [q2[0], q2[1], q2[2]] : null;
+    }
+    return null;
+  }
+
+  function clearSync(st){
+    if (!st.fx) return;
+    st.fx.badges.forEach(function(b){ b.classList.remove("on"); });
+    if (st.rows) st.rows.forEach(function(r){ if (r) r.classList.remove("sg-on"); });
+    st._step = 0; st._row = -1;
+  }
+
+  function updateFx(st, lt){
+    var fx = st.fx; if (!fx) return;
+    /* trajectory reveal follows the hand */
+    fx.trajs.forEach(function(tr, k){
+      if (!tr) return;
+      var r = 1;
+      if (st.type === "travel" || st.type === "facecircle"){
+        var mv = st.movers[Math.min(k, st.movers.length - 1)];
+        r = mv ? clamp(mv.p, 0, 1) : 1;
+      } else if (st.type === "arrow" || st.type === "orbit" || st.type === "swap"){
+        r = (st._p == null) ? 1 : clamp(st._p, 0, 1);
+      }
+      var off = (tr.L * (1 - r)).toFixed(1);
+      if (tr.mp.getAttribute("stroke-dashoffset") !== off)
+        tr.mp.setAttribute("stroke-dashoffset", off);
+    });
+    /* step badge + explanation row, in step with the cycle:
+       shape (hold, first beat) -> location (hold, second beat)
+       -> movement (the travel itself, badges 1-2-3 by progress) */
+    var lt01 = lt / st.T;
+    var step = 0, row = -1;
+    var travelFamily = (st.type === "travel" || st.type === "facecircle" || st.type === "arrow" || st.type === "orbit" || st.type === "swap");
+    function mainP(){
+      if (st.type === "travel" || st.type === "facecircle")
+        return st.movers[0] ? clamp(st.movers[0].p, 0, 1) : 1;
+      return (st._p == null) ? 1 : clamp(st._p, 0, 1);
+    }
+    if (lt01 < 0.07){ step = 1; row = 0; }
+    else if (lt01 < 0.14){ step = 1; row = 1; }
+    else if (lt01 < 0.86){
+      row = 2;
+      if (travelFamily){
+        var pm = mainP();
+        step = pm < 0.5 ? 1 : (pm < 0.92 ? 2 : 3);
+      } else {
+        step = ((lt01 - 0.14) / 0.72) < 0.7 ? 2 : 3;
+      }
+    } else if (travelFamily){
+      var pmr = mainP();
+      if (pmr > 0.05){ row = 2; step = pmr < 0.5 ? 1 : (pmr < 0.92 ? 2 : 3); }
+    }
+    if (st._step !== step){
+      st._step = step;
+      fx.badges.forEach(function(b, i){ b.classList.toggle("on", i === step - 1); });
+    }
+    if (st._row !== row){
+      st._row = row;
+      if (st.rows === undefined) st.rows = findRows(st);
+      if (st.rows) st.rows.forEach(function(rw, i){ if (rw) rw.classList.toggle("sg-on", i === row); });
+    }
+  }
+
   function frame(now){
     requestAnimationFrame(frame);
     if (document.hidden) { lastT = now; return; }
@@ -2359,7 +2553,8 @@ render();
     states.forEach(function(st){
       if (!st.active || !st.svg.getClientRects().length) return;
       if (st.acc === undefined) st.acc = st.off;
-      var hcard = st.svg.closest ? st.svg.closest('.sign, .hx-figcell, .hx-simfig') : null;
+      if (!st.fx) fxInit(st);
+      var hcard = st.svg.closest ? st.svg.closest('.sign, .tp-card, .hx-figcell, .hx-simfig') : null;
       var hspd = hcard ? parseFloat(hcard.getAttribute('data-speed') || '1') : 1;
       var hhold = hcard ? hcard.getAttribute('data-hold') : null;
       var hstp = hcard ? hcard.getAttribute('data-step') : null;
@@ -2388,6 +2583,7 @@ render();
       }
       else if (type === "orbit"){
         var ph = clamp((lt / st.T - 0.14) / 0.72, 0, 1);
+        st._p = clamp(ph * 1.6, 0, 1);
         st.movers.forEach(function(mv){
           if (!st.arc){ setPose(mv, 0, 0, 0, 1); return; }
           var dirn = st.arc.sweep ? 1 : -1;
@@ -2398,6 +2594,7 @@ render();
       }
       else if (type === "arrow"){
         var u2 = targetU(lt, st.T, st.reps);
+        st._p = u2;
         st.movers.forEach(function(mv, j){
           var arrow = st.arrows[Math.min(j, st.arrows.length - 1)];
           if (!arrow){ setPose(mv, 0, 0, 0, 1); return; }
@@ -2420,6 +2617,7 @@ render();
       }
       else if (type === "swap"){
         var u3 = targetU(lt, st.T, 1);
+        st._p = u3;
         if (st.movers.length === 2){
           var A = st.movers[0], B = st.movers[1];
           var arcY = -Math.sin(Math.PI * u3) * 8;
@@ -2473,6 +2671,7 @@ render();
         });
         if (st.tick) st.tick.style.opacity = (0.35 + 0.65 * ta).toFixed(2);
       }
+      updateFx(st, lt);
     });
   }
 
@@ -2481,7 +2680,7 @@ render();
   var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       var st = stateBySvg.get(e.target);
-      if (st) st.active = e.isIntersecting;
+      if (st){ st.active = e.isIntersecting; if (!st.active) clearSync(st); }
     });
   }, {threshold: 0.2}) : null;
   var stateBySvg = new Map();
@@ -2495,7 +2694,7 @@ render();
         states.splice(i, 1);
       }
     }
-    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig, #travelPanel svg.sg-fig, #view-dict .hx-addon svg.sg-fig").forEach(function(svg){
+    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig, #travelPanel svg.sg-fig, #facePanel svg.sg-fig, #view-dict .hx-addon svg.sg-fig").forEach(function(svg){
       if (seen.has(svg)) return;
       seen.add(svg);
       var st = buildState(svg);
@@ -2505,6 +2704,9 @@ render();
     });
   }
   scan();
+  /* Panels built later by other sections (the face-zoom panel)
+     ask for a rescan once their figures exist. */
+  window.__sgRescan = scan;
   var grid = document.getElementById("grid");
   if (grid && "MutationObserver" in window){
     new MutationObserver(function(){ scan(); }).observe(grid, {childList: true});
@@ -6003,6 +6205,7 @@ function buildFace(){
   var howto = dictView.querySelector('.howto');
   if (howto && howto.parentNode) howto.parentNode.insertBefore(faceSec, howto.nextSibling);
   refreshLabels(faceSec);
+  if (window.__sgRescan) window.__sgRescan();
 }
 
 /* ---------- H-02 / H-03: per-sign motion controls + mirror ---------- */
@@ -6023,19 +6226,14 @@ function ctlHTML(){
     '<button type="button" class="hr-btn hr-mirror" data-hr="mirror" aria-pressed="false"></button>' +
   '</div>';
 }
-function wireCard(card){
-  if (!card.querySelector('.diagram') || card.querySelector('.hr-ctl')) return;
-  var holder = document.createElement('div');
-  holder.innerHTML = ctlHTML();
-  var ctl = holder.firstChild;
-  var diagram = card.querySelector('.diagram');
-  diagram.parentNode.insertBefore(ctl, diagram.nextSibling);
-  refreshLabels(ctl);
-  if (mirrorOn()) card.classList.add('mirrored');
+/* Shared motion-control wiring (slow / pause / start pose / end pose /
+   step) for any card the SIGN MOTION animator drives through card-level
+   data attributes. Returns a replay() that restarts the cycle — the
+   2026-12-25 grammar's tap-the-diagram-to-replay. */
+function wireMotionCtl(card, ctl){
   var bSlow = ctl.querySelector('.hr-slow'), bPause = ctl.querySelector('.hr-pause'),
       bStart = ctl.querySelector('.hr-start'), bEnd = ctl.querySelector('.hr-end'),
-      bStep = ctl.querySelector('.hr-step'), bMir = ctl.querySelector('.hr-mirror');
-  if (mirrorOn()){ bMir.classList.add('on'); bMir.setAttribute('aria-pressed','true'); }
+      bStep = ctl.querySelector('.hr-step');
   bSlow.addEventListener('click', function(){
     var slow = card.getAttribute('data-speed') === '0.5';
     card.setAttribute('data-speed', slow ? '1' : '0.5');
@@ -6063,7 +6261,44 @@ function wireCard(card){
     card.setAttribute('data-pause', '1'); bPause.classList.add('on'); bPause.textContent = T('resume');
     card.setAttribute('data-step', '0.09');
   });
+  return { replay: function(){
+    card.removeAttribute('data-hold'); bStart.classList.remove('on'); bEnd.classList.remove('on');
+    if (card.getAttribute('data-pause') === '1'){ card.setAttribute('data-pause', '0'); bPause.classList.remove('on'); bPause.textContent = T('pause'); }
+    card.setAttribute('data-restart', '1');
+  }};
+}
+function wireCard(card){
+  if (!card.querySelector('.diagram') || card.querySelector('.hr-ctl')) return;
+  var holder = document.createElement('div');
+  holder.innerHTML = ctlHTML();
+  var ctl = holder.firstChild;
+  var diagram = card.querySelector('.diagram');
+  diagram.parentNode.insertBefore(ctl, diagram.nextSibling);
+  refreshLabels(ctl);
+  if (mirrorOn()) card.classList.add('mirrored');
+  var bMir = ctl.querySelector('.hr-mirror');
+  if (mirrorOn()){ bMir.classList.add('on'); bMir.setAttribute('aria-pressed','true'); }
+  var mc = wireMotionCtl(card, ctl);
+  diagram.addEventListener('click', function(){ mc.replay(); });
   bMir.addEventListener('click', function(){ setMirror(!mirrorOn()); });
+}
+/* Travel-phrase cards get the same controls as dictionary cards
+   (2026-12-25): one control row per phrase card drives every figure
+   in it through the same card-level attributes; tapping a figure
+   restarts its cycle. No mirror button — mirroring is a dictionary
+   grid-wide learning aid. */
+function wireTravelCard(card){
+  if (!card.querySelector('.tp-fig') || card.querySelector('.hr-ctl')) return;
+  var figs = card.querySelector('.tp-figs');
+  if (!figs) return;
+  var holder = document.createElement('div');
+  holder.innerHTML = ctlHTML();
+  var ctl = holder.firstChild;
+  var mir = ctl.querySelector('.hr-mirror'); if (mir) mir.remove();
+  figs.parentNode.insertBefore(ctl, figs.nextSibling);
+  refreshLabels(ctl);
+  var mc = wireMotionCtl(card, ctl);
+  card.querySelectorAll('.tp-fig').forEach(function(fig){ fig.addEventListener('click', function(){ mc.replay(); }); });
 }
 function wireAllCards(){
   document.querySelectorAll('#grid .sign, #tsCard .sign').forEach(wireCard);
@@ -6214,6 +6449,7 @@ function openTravel(code, keep){
   panel.querySelectorAll('.tp-dict').forEach(function(b){
     b.addEventListener('click', function(){ window.__hrJump(b.getAttribute('data-en')); });
   });
+  panel.querySelectorAll('.tp-card').forEach(wireTravelCard);
   var sel = byId('tpCountry');
   if (sel) sel.addEventListener('change', function(){ openTravel(sel.value, true); });
   var pc = byId('tpPrevC'), nc = byId('tpNextC');
