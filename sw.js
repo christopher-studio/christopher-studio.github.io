@@ -648,6 +648,7 @@ var PRECACHE_URLS = [
  "/comics/elements-data.js",
  "/comics/elements-links.js",
  "/comics/extras-data.js",
+ "/shared/relations-data.js",
  "/comics/manifest.webmanifest",
  "/fillers/",
  "/film/",
