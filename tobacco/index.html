@@ -4521,5 +4521,7 @@ else init();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js"></script>
+<script src="../shared/app-install.js"></script>
+<script>LayerAppInstall.mount({});</script>
 </body>
 </html>
