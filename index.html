@@ -1245,8 +1245,12 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .leftpass{width:min(1240px,100%);margin:0 auto;padding:clamp(14px,3vh,26px) clamp(20px,4.5vw,54px) 76px}
 .lp-card{margin-top:14px}
 .lp-lab{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--rec)}
-.lp-line{display:block;margin-top:9px;font-size:clamp(17px,2.4vw,20px);font-weight:800;color:var(--bone);line-height:1.55}
-.lp-src{display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+/* 2026-12-25 (Ryuichi, real-device shot): the passage cell closes the
+   today's-viewpoints grid, so it takes the cards' own text scale —
+   the line itself at .td-t size, its source line at .td-s size and
+   offset — instead of the larger standalone-widget scale it had. */
+.lp-line{display:block;margin-top:8px;font-size:16.5px;font-weight:800;color:var(--bone);line-height:1.5}
+.lp-src{display:block;margin-top:5px;font-size:13px;line-height:1.6;color:var(--dim)}
 .lp-src .lp-from{color:var(--bone)}
 .lp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .lp-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;line-height:1.3;letter-spacing:.02em;padding:7px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--coal);color:var(--bone);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s var(--ease-ui,cubic-bezier(.25,1,.5,1)),background .2s var(--ease-ui,cubic-bezier(.25,1,.5,1))}
@@ -1257,7 +1261,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .lp-item{background:var(--rack);border:1.5px solid var(--edge);border-radius:var(--r-md);padding:12px 15px}
 .lp-item .lp-line{font-size:15.5px;margin-top:5px}
 .lp-item .lp-title{display:block;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.04em}
-.lp-note{margin-top:10px;font-size:12px;line-height:1.6;color:var(--dim)}
+.lp-note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.lp-list{transition:none}.lp-btn{transition:none}}
 .td-wide{grid-column:1/-1}
 .td-card[hidden]{display:none}
