@@ -9,7 +9,38 @@
 "use strict";
 var CE = window.CE_DATA, LINKS = window.CE_LINKS || {}, EX = window.COMICS_EXTRAS || { works:{}, authors:{} };
 var D = window.COMICS;
-if (!CE || !D) return;
+if (!D) return;
+if (!CE) {
+  /* perf split (2026-12-25): elements data is lazy — load it on first detail
+     open, then re-run this addon and re-fire the open event. */
+  var __ceFiles = ["elements-data.js", "elements-links.js", "extras-data.js"];
+  document.addEventListener("comics:open", function __ceBoot(ev) {
+    document.removeEventListener("comics:open", __ceBoot);
+    var done = 0;
+    __ceFiles.forEach(function(src) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = s.onerror = function() {
+        if (++done !== __ceFiles.length) return;
+        /* relations-data.js carries the chart-injection shim for COMICS_EXTRAS;
+           it ran at page load before extras existed, so run it again now. */
+        var s3 = document.createElement("script");
+        s3.src = "../shared/relations-data.js";
+        s3.onload = s3.onerror = function() {
+          var s2 = document.createElement("script");
+          s2.src = "elements-addon.js";
+          s2.onload = function() {
+            document.dispatchEvent(new CustomEvent("comics:open", { detail: { i: ev.detail.i } }));
+          };
+          document.head.appendChild(s2);
+        };
+        document.head.appendChild(s3);
+      };
+      document.head.appendChild(s);
+    });
+  });
+  return;
+}
 var LANGS = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 function lang(){
   var h = document.documentElement.lang || "";

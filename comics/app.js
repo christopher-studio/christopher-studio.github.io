@@ -109,6 +109,7 @@ function renderStage(flip){
   $("stageTitle").textContent = T(w);
   $("stageMeta").textContent = metaLine(w) + (catsLine(w) ? " / " + catsLine(w) : "");
   $("stageSyn").textContent = syn(w);
+  if (!w.__det) ensureDetail(w.i);
   $("stageFig").textContent = salesText(w);
   document.querySelectorAll(".book").forEach(s=>s.classList.toggle("sel", +s.dataset.i===w.i));
 }
@@ -217,6 +218,7 @@ function syncSide(){
     $("sTitle").textContent = T(w);
     $("sMeta").textContent = metaLine(w) + (catsLine(w) ? " / " + catsLine(w) : "");
     $("sSyn").textContent = syn(w);
+    if (w && !w.__det) ensureDetail(w.i);
     $("sFig").style.display = "";
     $("sFig").textContent = salesText(w);
     $("sOpen").style.display = "";
@@ -267,6 +269,7 @@ function openModal(w){
   $("modalBg").classList.add("show");
   window.__COMICS_CUR__ = w.i;
   document.dispatchEvent(new CustomEvent("comics:open", { detail: { i: w.i } }));
+  if (!w.__det) ensureDetail(w.i);
 }
 function closeModal(){ $("modalBg").classList.remove("show"); }
 window.__COMICS_OPEN__ = function(i){ const w = byIdx.get(i); if(w) openModal(w); };
@@ -391,6 +394,48 @@ stackEl.addEventListener("wheel", e=>{
 $("modalClose").addEventListener("click", closeModal);
 $("modalBg").addEventListener("click", e=>{ if(e.target.id==="modalBg") closeModal(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ---------- perf split: detail data (syn/viewpoints) on demand (2026-12-25) ---------- */
+const DETAIL_PER = 160, DETAIL_CHUNKS = 5;
+const _detPos = new Map(W.map((w, p) => [w.i, p]));
+const _detLoading = {};
+function _loadScript(src) {
+  return new Promise(res => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = s.onerror = () => res();
+    document.head.appendChild(s);
+  });
+}
+function _detMerge(ci) {
+  const D = window.COMICS_DETAIL || {};
+  W.forEach((w, p) => {
+    if (Math.floor(p / DETAIL_PER) !== ci) return;
+    const d = D[w.i];
+    if (d) Object.assign(w, d);
+    w.__det = 1;
+  });
+}
+function _detRefresh() {
+  if (selected) renderStage(false);
+  sideIdx = -1; syncSide();
+  if (modalWork && $("modalBg").classList.contains("show")) openModal(modalWork);
+}
+function ensureDetail(i) {
+  const ci = Math.floor((_detPos.get(i) || 0) / DETAIL_PER);
+  if (W[_detPos.get(i)] && W[_detPos.get(i)].__det) return;
+  if (_detLoading[ci]) return;
+  _detLoading[ci] = _loadScript("data-detail-" + (ci + 1) + ".js").then(() => { _detMerge(ci); _detRefresh(); });
+}
+window.addEventListener("load", () => {
+  let ci = 0;
+  const warm = () => {
+    if (ci >= DETAIL_CHUNKS) return;
+    const c = ci++;
+    if (_detLoading[c]) { warm(); return; }
+    _detLoading[c] = _loadScript("data-detail-" + (c + 1) + ".js").then(() => { _detMerge(c); _detRefresh(); warm(); });
+  };
+  setTimeout(warm, 2500);
+});
 
 renderAll();
 })();

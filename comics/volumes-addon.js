@@ -8,6 +8,18 @@ var V = window.COMICS_VOLUMES || {};
 var WORKS = (window.COMICS && window.COMICS.works) || [];
 var byIdx = new Map();
 WORKS.forEach(function(w){ byIdx.set(w.i, w); });
+/* perf split (2026-12-25): volumes data lazy-loads on first detail open. */
+var __vPromise = null;
+function vEnsure(){
+  if (window.COMICS_VOLUMES) { V = window.COMICS_VOLUMES; return Promise.resolve(); }
+  if (!__vPromise) __vPromise = new Promise(function(res){
+    var s = document.createElement("script");
+    s.src = "volumes-data.js";
+    s.onload = s.onerror = function(){ V = window.COMICS_VOLUMES || {}; res(); };
+    document.head.appendChild(s);
+  });
+  return __vPromise;
+}
 
 function lang(){
   var h = document.documentElement.lang || "";
@@ -329,13 +341,16 @@ function render(i){
   syncBack(modal);
 }
 document.addEventListener("comics:open", function(ev){
-  if (!navFlag) myStack = [];
-  navFlag = false;
-  openDet = null;
-  render(ev.detail.i);
+  var i = ev.detail.i;
+  vEnsure().then(function(){
+    if (!navFlag) myStack = [];
+    navFlag = false;
+    openDet = null;
+    render(i);
+  });
 });
 new MutationObserver(function(){
   var bg = document.getElementById("modalBg");
-  if (bg && bg.classList.contains("show") && cur != null) render(cur);
+  if (bg && bg.classList.contains("show") && cur != null && window.COMICS_VOLUMES) render(cur);
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
