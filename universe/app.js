@@ -231,8 +231,10 @@ window.LayerFSGuard = (function () {
      + UNESCO World Heritage) stands at its real latitude/longitude with
      the reason shown on its card.
    Controls: drag = look around (grab the sky) / rotate globe in earth
-   mode; pinch = smooth focal zoom (sky: fov, earth: dolly); wheel = zoom
-   at cursor; tap = select; double-tap / home button = back to full sky.
+   mode; pinch = smooth focal zoom (sky: fov, earth: dolly); two-finger
+   twist = roll the view in the screen plane (a half-turn shows the
+   globe upside down); wheel = zoom at cursor; tap = select; double-tap
+   / home button = back to full sky (position, zoom AND roll reset).
    No auto-rotation. */
 window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWrap';
 const $=s=>document.querySelector(s);
@@ -245,6 +247,18 @@ let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
 const DOME=400, ER=30;
 let yaw=0, pitch=0.46, fov=58, tYaw=0, tPitch=0.46, tFov=58;
+let roll=0, tRoll=0; /* two-finger twist (2026-12-25, Ryuichi): a screen-
+   plane roll of the CAMERA, one state shared by both views — tilting
+   your head in the sky, spinning the globe on screen at the Earth. It
+   is applied in animate() on top of the composed orientation, never
+   baked into yaw/pitch or earthSpin, so every existing computation
+   that reads those (pin labels, country picking, the glide anchor
+   math, earthDragQuat's camera axes) stays correct untouched. Drags
+   and twists write roll and tRoll together (no chase lag while the
+   fingers are down — the established drag grammar); flights, country
+   glides and goHome set tRoll=0 only, so every landing is upright and
+   the reset returns roll to 0 together with position and zoom. */
+const _ZAX=new THREE.Vector3(0,0,1), _rollQ=new THREE.Quaternion();
 const HOME={yaw:0,pitch:0.46,fov:58};
 let sunMesh, sunGlow, earthMesh, earthGroup, earthSpin, earthGlow, pinPts=null, pinData=[];
 /* Earth pin genres (2026-12-24, Ryuichi): while the Earth is open, the side
@@ -310,6 +324,16 @@ function applySkyDelta(dq){ /* dq = a rotation expressed in CAMERA space.
   degrees, vanishing toward the poles.) Target and live orientation take
   the same delta, so while dragging there is no chase lag at all; the
   chase only ever runs for flights and inertia. */
+  if(roll){ /* the camera the user actually sees is rolled by `roll`
+    about its own view axis, and dq is expressed in THAT camera's axes;
+    conjugate it into the un-rolled yaw/pitch frame (Q' = Q * (Z dq
+    Z^-1) makes the composite Q' * Z equal (Q * Z) * dq), so the
+    grabbed point tracks the finger at any roll exactly as it does
+    un-rolled. Inertia replays through this same function, so the
+    captured velocity needs no separate conversion. */
+    const zq=new THREE.Quaternion().setFromAxisAngle(_ZAX,roll);
+    const zqi=new THREE.Quaternion().setFromAxisAngle(_ZAX,-roll);
+    dq=zq.multiply(dq).multiply(zqi); }
   const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(tPitch,tYaw,0,'YXZ'));
   q.multiply(dq); const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
   const rep=nearestRep(e.x,e.y,tPitch,tYaw); tPitch=rep[0]; tYaw=rep[1];
@@ -593,13 +617,14 @@ function build(){
   applyFigOpacity(); if(!figOn) figGroup.visible=false;
   window.__FIGGROUP__=figGroup;
   bindInput();
-  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0,selStar:selStar?String(selStar.id):null,genreFilter,pinGenres:(()=>{ const c={}; pinData.forEach(p=>c[p.genre]=(c[p.genre]||0)+1); return c; })()}),
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),roll:+roll.toFixed(4),tRoll:+tRoll.toFixed(4),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0,selStar:selStar?String(selStar.id):null,genreFilter,pinGenres:(()=>{ const c={}; pinData.forEach(p=>c[p.genre]=(c[p.genre]||0)+1); return c; })()}),
     centers, roomObjs, earthGroup, earthSpin,
     screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
     pins:()=>pinData.map(p=>({kind:p.kind,genre:p.genre,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
     setGenre:(g)=>setGenreFilter(g), enterEarth:()=>{ focusBodyOn('earth'); enterEarth(); },
     setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} },
+    setRoll:(r)=>{ tRoll=roll=r; },
     starStats:()=>{ const rr=[],ss=[]; Object.values(roomObjs).forEach(o=>{ const a=o.pts.instanceMatrix.array;
       for(let i=0;i<o.pts.count;i++){ rr.push(Math.hypot(a[i*16+12],a[i*16+13],a[i*16+14])); ss.push(Math.hypot(a[i*16],a[i*16+1],a[i*16+2])*2); } });
       rr.sort((a,b)=>a-b); ss.sort((a,b)=>a-b); const q=(a,f)=>a[Math.min(a.length-1,Math.floor(a.length*f))];
@@ -844,11 +869,11 @@ function buildPins(){ if(pinPts)return; pinData=[];
 /* ---------- focus / cards ---------- */
 function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
 function syncLines(){ Object.entries(roomObjs).forEach(([id,o])=>{ o.lines.visible=figOn&&focusRoom===id; }); }
-function focusOn(room){ skyInertia=null; focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
+function focusOn(room){ skyInertia=null; tRoll=0; focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
   const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1];
   const R=roomObjs[room]?roomObjs[room].R:60; tFov=clamp(2*Math.atan(R*1.18/DOME)*180/Math.PI*1.2,16,72);
   syncLines(); }
-function focusBodyOn(body){ skyInertia=null; focusBody=body; focusRoom=null; syncLines();
+function focusBodyOn(body){ skyInertia=null; tRoll=0; focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
   const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=body==='earth'?36:30; }
 /* Star selection — the MEDICINE 3D-map grammar (user, 2026-12-24): one tap
@@ -862,10 +887,10 @@ function focusBodyOn(body){ skyInertia=null; focusBody=body; focusRoom=null; syn
    the card and clears the selection WITHOUT moving the camera — the
    exact clearSelection behaviour of the MEDICINE map. */
 function selectStar(c,room){ if(selStar===c){ showCard(c); return; }
-  skyInertia=null; selStar=c; focusRoom=room; focusBody=null; syncLines();
+  skyInertia=null; tRoll=0; selStar=c; focusRoom=room; focusBody=null; syncLines();
   const vt=viewTargetFor(c._v); const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=16;
   showCard(c); }
-function goHome(){ skyInertia=null; earthInertia=null; selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
+function goHome(){ skyInertia=null; earthInertia=null; tRoll=0; selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; const rep=nearestRep(HOME.pitch,HOME.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=HOME.fov;
   syncLines(); hideCard(); syncSide(); }
 function enterEarth(){ if(mode==='earth')return; earthInertia=null; mode='earth'; loadHeritage(); loadGenreData(); hideCard(); hidePinPreview(); syncSide(); }
@@ -966,6 +991,14 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
   function pinchFocal(cx,cy,oldFov,newFov){ /* keep the world point under the pinch centre fixed:
     capture its direction under the old fov, then iterate yaw/pitch until the
     same screen point under the new fov points along the same direction */
+    if(roll){ /* the solver below works in the un-rolled frame; the ray
+      through a screen point under the rolled camera equals the
+      un-rolled ray through that point rotated by +roll about the
+      screen centre. The rotation is rigid in PIXEL space (the tangent
+      plane is isotropic in pixels), not in NDC — the aspect ratio
+      would distort it — so rotate the focal point in pixels */
+      const px0=cx-innerWidth/2, py0=cy-innerHeight/2, csr=Math.cos(roll), snr=Math.sin(roll);
+      cx=innerWidth/2+px0*csr+py0*snr; cy=innerHeight/2-px0*snr+py0*csr; }
     const nx=(cx/innerWidth)*2-1, ny=1-(cy/innerHeight)*2;
     /* solve in the canonical representation (the asin solver assumes
        |pitch| <= PI/2), then hand the result back in whichever
@@ -996,7 +1029,18 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
         globe's centroid orbit): moving both fingers together drags the
         world, instead of only their spread counting as zoom */
       const other=[...pointers.entries()].find(([id])=>id!==e.pointerId);
-      if(other){ const pcx=(prev.x+other[1].x)/2, pcy=(prev.y+other[1].y)/2, cdx=c.x-pcx, cdy=c.y-pcy;
+      if(other){ const da=angDiff(Math.atan2(-(other[1].y-e.clientY),other[1].x-e.clientX),
+          Math.atan2(-(other[1].y-prev.y),other[1].x-prev.x));
+        if(d>10&&da)tRoll=roll=roll-da; /* twist: the angle the finger pair
+          just turned by (screen-plane, CCW positive). The camera rolls
+          by -da about its view axis, which makes the WORLD appear to
+          turn by +da on screen — the grabbed sky / globe follows the
+          fingers, up to a full half-turn and beyond (verified by
+          projection in the measurement harness). Translation (centroid
+          pan), spread (pinch zoom) and angle (twist) are the three
+          orthogonal parts of the same two-finger motion, so they never
+          fight. No inertia on twist: stop the fingers, stop the roll. */
+        const pcx=(prev.x+other[1].x)/2, pcy=(prev.y+other[1].y)/2, cdx=c.x-pcx, cdy=c.y-pcy;
         if(transT>0.5){ earthSpin.quaternion.premultiply(earthDragQuat(cdx,cdy)).normalize(); }
         else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight;
           applySkyDelta(new THREE.Quaternion().setFromEuler(new THREE.Euler(cdy*k,cdx*k,0,'YXZ'))); } }
@@ -1010,6 +1054,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       between them are unchanged) */
       const sp=Math.round(tPitch/(2*Math.PI))*2*Math.PI; pitch-=sp; tPitch-=sp;
       const sy=Math.round(tYaw/(2*Math.PI))*2*Math.PI; yaw-=sy; tYaw-=sy;
+      const sr=Math.round(tRoll/(2*Math.PI))*2*Math.PI; roll-=sr; tRoll-=sr;
       if(!pinched){ /* a tap is a displacement test — how far the finger
         strayed from where it landed — not an accumulation of jitter, and
         has no time cap. A drag instead hands its smoothed velocity to
@@ -1103,6 +1148,7 @@ function drawCountryFill(){ if(!dotFill||!dotData)return; const cv=dotFill.userD
     for(const off of [-W,0,W]){ g.save(); g.translate(off,0); build(); g.stroke(); g.restore(); } }
   dotFill.userData.tex.needsUpdate=true; }
 function glideToCountry(ci){ const c=dotData.countries[ci]; if(!c)return;
+  tRoll=0; /* land upright: the twist eases back to 0 while the globe spins */
   const a=latLon(c.ly,c.lx,1).normalize().applyQuaternion(earthSpin.quaternion); /* anchor dir as currently rotated */
   const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
   const q=new THREE.Quaternion().setFromUnitVectors(a,vd);
@@ -1210,6 +1256,7 @@ function animate(){ requestAnimationFrame(animate); const now=performance.now();
   if(Math.abs(tYaw-yaw)<0.0004&&Math.abs(tPitch-pitch)<0.0004){ yaw=tYaw; pitch=tPitch; } /* snap: no asymptotic micro-tail */
   if(Math.abs(tFov-fov)<0.02)fov=tFov;
   if(Math.abs(tEarthDist-earthDist)<0.005)earthDist=tEarthDist;
+  roll+=(tRoll-roll)*dampF(0.16,dt); if(Math.abs(tRoll-roll)<0.0004)roll=tRoll;
   if(spinTarget&&transT>0.5){ earthSpin.quaternion.slerp(spinTarget,dampF(0.14,dt)); if(earthSpin.quaternion.angleTo(spinTarget)<0.002){ earthSpin.quaternion.copy(spinTarget); spinTarget=null; } }
   const skyQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
   const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
@@ -1217,6 +1264,7 @@ function animate(){ requestAnimationFrame(animate); const now=performance.now();
   const eQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(ePos,ec,new THREE.Vector3(0,1,0)));
   camera.position.lerpVectors(new THREE.Vector3(0,0,0),ePos,e);
   camera.quaternion.slerpQuaternions(skyQ,eQ,e);
+  if(roll)camera.quaternion.multiply(_rollQ.setFromAxisAngle(_ZAX,roll)); /* the twist roll, on top of either view and of the flight between them */
   camera.fov=fov*(1-e)+50*e; camera.updateProjectionMatrix();
   const uPx=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)); pointMats.forEach(m=>m.uniforms.uPx.value=uPx);
   if(pinPts)pinPts.visible=transT>0.05&&!dotMode;
