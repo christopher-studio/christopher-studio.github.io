@@ -70,7 +70,8 @@ function renderChips(){
   chipsBox.innerHTML = "";
   var mk = function(val, label){
     var b = document.createElement("button");
-    b.innerHTML = (val !== "all" ? sdot(val) : "") + esc(label); if (curStage === val) b.className = "on";
+    var cnt = val === "all" ? NODES.length : NODES.filter(function(n){ return n.stage === val; }).length;
+    b.innerHTML = (val !== "all" ? sdot(val) : "") + esc(label) + " (" + cnt + ")"; if (curStage === val) b.className = "on";
     b.addEventListener("click", function(){ curStage = val; renderChips(); renderWall(); renderTree(); });
     chipsBox.appendChild(b);
   };
