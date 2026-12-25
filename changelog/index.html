@@ -40,8 +40,6 @@ details{border:1px solid var(--edge);border-radius:12px;background:var(--panel);
 summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:16px;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary .n{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px;font-family:"IBM Plex Mono",ui-monospace,monospace}
-.dayh{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--gold);margin:14px 0 2px}
-.dayh .n{color:var(--dim);margin-left:8px;letter-spacing:.04em}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:15px}
 .kv:last-child{border-bottom:0}
 .kv .k{color:var(--dim)} .kv .v{font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:right}
@@ -59,11 +57,11 @@ td,th{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left;vertic
 <body>
 <div class="wrap">
 <header class="top"><a class="pill" href="../"><span class="dot" aria-hidden="true"></span>STUDIO</a><span class="wm">CHRISTOPHER STUDIO</span></header>
-<h1 data-t="changelog.title"></h1><p class="lede" data-t="changelog.lede"></p><p class="small" id="note"></p><div id="out"></div>
+<h1 data-t="changelog.title"></h1><p class="lede" data-t="changelog.lede"></p><p class="small"><a data-t="changelog.journalLink" href="../journal/"></a></p><p class="small" id="note"></p><div id="out"></div>
 <p class="found" data-t="common.foundNote"></p>
 </div>
 <script src="changelog-data.js"></script><script>
-var DICT={"common":{"back":{"ja":"STUDIO へ戻る","en":"Back to STUDIO","ko":"STUDIO로 돌아가기","es":"Volver a STUDIO","fr":"Retour à STUDIO","zh":"返回 STUDIO","zht":"返回 STUDIO","pt":"Voltar ao STUDIO","de":"Zurück zu STUDIO","it":"Torna a STUDIO"},"foundNote":{"ja":"このページは、ポータルの機材に隠れた入口から見つけたページです。","en":"You found this page through a hidden entrance in the portal’s studio gear.","ko":"이 페이지는 포털의 스튜디오 장비에 숨은 입구로 찾은 페이지입니다.","es":"Encontraste esta página por una entrada oculta en el equipo del estudio del portal.","fr":"Vous avez trouvé cette page par une entrée cachée dans le matériel du studio du portail.","zh":"你是通过门户录音棚设备中的隐藏入口找到这个页面的。","zht":"你是透過入口錄音棚設備中的隱藏入口找到這個頁面的。","pt":"Você encontrou esta página por uma entrada oculta no equipamento do estúdio do portal.","de":"Du hast diese Seite über einen versteckten Eingang in der Studioausrüstung des Portals gefunden.","it":"Hai trovato questa pagina da un ingresso nascosto nell’attrezzatura dello studio del portale."}},"__titleEn":"Session log — update history","changelog":{"title":{"ja":"更新履歴（セッションログ）","en":"Session log — update history","ko":"업데이트 기록(세션 로그)","es":"Registro de sesión: historial de actualizaciones","fr":"Journal de session — historique des mises à jour","zh":"更新历史（会话日志）","zht":"更新歷史（工作階段日誌）","pt":"Registro de sessão — histórico de atualizações","de":"Session-Log — Aktualisierungsverlauf","it":"Registro di sessione — cronologia aggiornamenti"},"lede":{"ja":"いつ何が追加・更新されたか。リポジトリの記録（git履歴）から作っています。","en":"What was added and updated, and when — built from the repository’s own record (git history).","ko":"언제 무엇이 추가·업데이트되었는지. 리포지토리의 기록(git 히스토리)으로 만들었습니다.","es":"Qué se agregó y actualizó, y cuándo: construido desde el propio registro del repositorio (historial git).","fr":"Ce qui a été ajouté et mis à jour, et quand — construit depuis l’historique propre du dépôt (historique git).","zh":"何时添加、更新了什么——据仓库自身的记录（git 历史）生成。","zht":"何時新增、更新了什麼——據倉庫自身的記錄（git 歷史）生成。","pt":"O que foi adicionado e atualizado, e quando — construído a partir do próprio registro do repositório (histórico git).","de":"Was wann hinzugefügt und aktualisiert wurde — aus dem eigenen Verlauf des Repos (Git-Historie) gebaut.","it":"Cosa è stato aggiunto e aggiornato, e quando — costruito dalla cronologia stessa del repository (git)."},"note":{"ja":"直近 {n} 件の記録を表示しています（{date} 時点）。","en":"Showing the latest {n} entries (as of {date}).","ko":"최근 {n}건의 기록을 표시합니다({date} 기준).","es":"Se muestran las últimas {n} entradas (al {date}).","fr":"Affichage des {n} dernières entrées (au {date}).","zh":"显示最近 {n} 条记录（截至 {date}）。","zht":"顯示最近 {n} 條記錄（截至 {date}）。","pt":"Mostrando as últimas {n} entradas (em {date}).","de":"Anzeige der neuesten {n} Einträge (Stand {date}).","it":"Visualizzate le ultime {n} voci (al {date})."},"updatesWord":{"ja":"件の更新","en":"updates","ko":"건의 업데이트","es":"actualizaciones","fr":"mises à jour","zh":"次更新","zht":"次更新","pt":"atualizações","de":"Aktualisierungen","it":"aggiornamenti"}}};
+var DICT={"common":{"back":{"ja":"STUDIO へ戻る","en":"Back to STUDIO","ko":"STUDIO로 돌아가기","es":"Volver a STUDIO","fr":"Retour à STUDIO","zh":"返回 STUDIO","zht":"返回 STUDIO","pt":"Voltar ao STUDIO","de":"Zurück zu STUDIO","it":"Torna a STUDIO"},"foundNote":{"ja":"このページは、ポータルの機材に隠れた入口から見つけたページです。","en":"You found this page through a hidden entrance in the portal’s studio gear.","ko":"이 페이지는 포털의 스튜디오 장비에 숨은 입구로 찾은 페이지입니다.","es":"Encontraste esta página por una entrada oculta en el equipo del estudio del portal.","fr":"Vous avez trouvé cette page par une entrée cachée dans le matériel du studio du portail.","zh":"你是通过门户录音棚设备中的隐藏入口找到这个页面的。","zht":"你是透過入口錄音棚設備中的隱藏入口找到這個頁面的。","pt":"Você encontrou esta página por uma entrada oculta no equipamento do estúdio do portal.","de":"Du hast diese Seite über einen versteckten Eingang in der Studioausrüstung des Portals gefunden.","it":"Hai trovato questa pagina da un ingresso nascosto nell’attrezzatura dello studio del portale."}},"__titleEn":"Session log — update history","changelog":{"title":{"ja":"更新履歴（セッションログ）","en":"Session log — update history","ko":"업데이트 기록(세션 로그)","es":"Registro de sesión: historial de actualizaciones","fr":"Journal de session — historique des mises à jour","zh":"更新历史（会话日志）","zht":"更新歷史（工作階段日誌）","pt":"Registro de sessão — histórico de atualizações","de":"Session-Log — Aktualisierungsverlauf","it":"Registro di sessione — cronologia aggiornamenti"},"lede":{"ja":"いつ何が追加・更新されたか。リポジトリの記録（git履歴）から作っています。","en":"What was added and updated, and when — built from the repository’s own record (git history).","ko":"언제 무엇이 추가·업데이트되었는지. 리포지토리의 기록(git 히스토리)으로 만들었습니다.","es":"Qué se agregó y actualizó, y cuándo: construido desde el propio registro del repositorio (historial git).","fr":"Ce qui a été ajouté et mis à jour, et quand — construit depuis l’historique propre du dépôt (historique git).","zh":"何时添加、更新了什么——据仓库自身的记录（git 历史）生成。","zht":"何時新增、更新了什麼——據倉庫自身的記錄（git 歷史）生成。","pt":"O que foi adicionado e atualizado, e quando — construído a partir do próprio registro do repositório (histórico git).","de":"Was wann hinzugefügt und aktualisiert wurde — aus dem eigenen Verlauf des Repos (Git-Historie) gebaut.","it":"Cosa è stato aggiunto e aggiornato, e quando — costruito dalla cronologia stessa del repository (git)."},"journalLink":{"ja":"姉妹ページ：STUDIO の日誌 — 日々の変更を1行ずつ","en":"Sister page: the Studio Journal — one line per change","ko":"자매 페이지: STUDIO 일지 — 변경을 한 줄씩","es":"Página hermana: el Diario de STUDIO — un cambio por línea","fr":"Page sœur : le Journal de STUDIO — un changement par ligne","zh":"姊妹页：STUDIO 日志——每次变更一行","zht":"姊妹頁：STUDIO 日誌——每次變更一行","pt":"Página irmã: o Diário do STUDIO — uma mudança por linha","de":"Schwesterseite: das STUDIO-Tagebuch — eine Zeile pro Änderung","it":"Pagina gemella: il Diario di STUDIO — una modifica per riga"},"note":{"ja":"直近 {n} 件の記録を表示しています（{date} 時点）。","en":"Showing the latest {n} entries (as of {date}).","ko":"최근 {n}건의 기록을 표시합니다({date} 기준).","es":"Se muestran las últimas {n} entradas (al {date}).","fr":"Affichage des {n} dernières entrées (au {date}).","zh":"显示最近 {n} 条记录（截至 {date}）。","zht":"顯示最近 {n} 條記錄（截至 {date}）。","pt":"Mostrando as últimas {n} entradas (em {date}).","de":"Anzeige der neuesten {n} Einträge (Stand {date}).","it":"Visualizzate le ultime {n} voci (al {date})."},"updatesWord":{"ja":"件の更新","en":"updates","ko":"건의 업데이트","es":"actualizaciones","fr":"mises à jour","zh":"次更新","zht":"次更新","pt":"atualizações","de":"Aktualisierungen","it":"aggiornamenti"}}};
 
 var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 function curLang(){try{var l=localStorage.getItem("studio-lang");if(LANGS.indexOf(l)>=0)return l;}catch(e){}return "ja";}
@@ -74,32 +72,12 @@ document.addEventListener("studio-lang-change",function(){applyStatic();if(windo
 
 
 var CL=window.__STUDIO_CHANGELOG__||{days:[],total:0,generated:""};
-var MONTHS={en:["January","February","March","April","May","June","July","August","September","October","November","December"],ko:["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"],es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],de:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],it:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]};
-function monthLabel(ym){
-  var y=ym.slice(0,4),m=parseInt(ym.slice(5,7),10),L=curLang();
-  if(L==="ja"||L==="zh"||L==="zht")return y+"年"+m+"月";
-  if(L==="ko")return y+"년 "+MONTHS.ko[m-1];
-  if(L==="es")return MONTHS.es[m-1]+" de "+y;
-  if(L==="pt")return MONTHS.pt[m-1]+" de "+y;
-  return (MONTHS[L]||MONTHS.en)[m-1]+" "+y;
-}
 function render(){
   document.getElementById("note").textContent=T(DICT.changelog.note).replace("{n}",CL.total.toLocaleString()).replace("{date}",CL.generated);
-  /* folded-index 2026-12-25: one folded row per month; expanding a month
-     shows every entry of that month, day by day, in order. */
-  var months=[],byKey={};
-  CL.days.forEach(function(day){
-    var k=day.d.slice(0,7);
-    if(!byKey[k]){byKey[k]={key:k,days:[],n:0};months.push(byKey[k]);}
-    byKey[k].days.push(day);byKey[k].n+=day.items.length;
-  });
   var h="";
-  months.forEach(function(mo){
-    h+='<details class="month"><summary>'+esc(monthLabel(mo.key))+'<span class="n">'+mo.n+" "+esc(T(DICT.changelog.updatesWord))+'</span></summary>';
-    mo.days.forEach(function(day){
-      h+='<div class="dayh">'+esc(day.d)+'<span class="n">'+day.items.length+" "+esc(T(DICT.changelog.updatesWord))+'</span></div>';
-      day.items.forEach(function(it){h+='<div class="row" style="cursor:default"><span class="s">'+esc(it.t)+'</span> <span style="font-size:14.5px">'+esc(it.m)+'</span> <a class="small" href="'+esc(it.u)+'" rel="noopener">commit</a></div>';});
-    });
+  CL.days.forEach(function(day,i){
+    h+='<details'+(i===0?" open":"")+'><summary>'+esc(day.d)+'<span class="n">'+day.items.length+" "+esc(T(DICT.changelog.updatesWord))+'</span></summary>';
+    day.items.forEach(function(it){h+='<div class="row" style="cursor:default"><span class="s">'+esc(it.t)+'</span> <span style="font-size:14.5px">'+esc(it.m)+'</span> <a class="small" href="'+esc(it.u)+'" rel="noopener">commit</a></div>';});
     h+='</details>';
   });
   document.getElementById("out").innerHTML=h;
