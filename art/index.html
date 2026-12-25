@@ -58,6 +58,8 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 48px}
   box-shadow:0 10px 26px rgba(0,0,0,.4);font-family:var(--sans)}
 .museum-go:hover{background:#000}
 .museum-line{margin:10px auto 0;color:var(--cream-dim);font-size:13px;max-width:560px;line-height:1.7}
+.entry-pair{display:flex;flex-wrap:wrap;gap:22px 30px;justify-content:center}
+.entry-unit{flex:1 1 280px;max-width:440px}
 /* ---------- controls ---------- */
 .controls{z-index:40;background:var(--wall);
   border-bottom:1px solid var(--line);padding:14px 2px 10px}
@@ -205,9 +207,15 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
     </div>
   </section>
 
-  <section class="museum-entry">
-    <button class="museum-go" id="museumGo" type="button" data-i18n="museumGo"></button>
-    <p class="museum-line" data-i18n="museumLine"></p>
+  <section class="museum-entry entry-pair">
+    <div class="entry-unit">
+      <button class="museum-go" id="museumGo" type="button" data-i18n="museumGo"></button>
+      <p class="museum-line" data-i18n="museumLine"></p>
+    </div>
+    <div class="entry-unit">
+      <button class="museum-go" id="globeGo" type="button"></button>
+      <p class="museum-line" id="globeLine"></p>
+    </div>
   </section>
 
   <div class="art-study-tabs" role="tablist"><button id="artTabMain" class="on" type="button"></button><button id="artTabStudy" type="button"></button></div>
@@ -279,11 +287,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 
 
   <section id="studyView" hidden></section>
-
-  <section class="museum-entry globe-entry">
-    <button class="museum-go" id="globeGo" type="button"></button>
-    <p class="museum-line" id="globeLine"></p>
-  </section>
 
   <div class="globe-layer" id="globeLayer" hidden role="dialog" aria-modal="true" aria-labelledby="globeTitle">
     <div class="sec-head globe-head">
