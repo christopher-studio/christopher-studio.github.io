@@ -46,7 +46,7 @@ var T = {
   present:{ja:'現在',en:'the present',ko:'현재',es:'el presente',fr:'le présent',zh:'现在',zht:'現在',pt:'o presente',de:'die Gegenwart',it:'il presente'},
   spanSep:{ja:'〜',en:' – ',ko:' ~ ',es:' – ',fr:' – ',zh:' ~ ',zht:' ~ ',pt:' – ',de:' – ',it:' – '},
   durPre:{ja:'約',en:'about ',ko:'약 ',es:'unos ',fr:'environ ',zh:'约',zht:'約',pt:'cerca de ',de:'etwa ',it:'circa '},
-  gapTo:{ja:'ここまで ',en:'',ko:'여기까지 ',es:'Hasta aquí, ',fr:'Jusqu\u2019ici : ',zh:'到这里，',zht:'到這裡，',pt:'Até aqui, ',de:'Bis hierher: ',it:'Fin qui: '},
+  gapTo:{ja:'間隔 ',en:'Gap: ',ko:'간격 ',es:'Intervalo: ',fr:'Écart : ',zh:'间隔 ',zht:'間隔 ',pt:'Intervalo: ',de:'Abstand: ',it:'Intervallo: '},
   tabCards:{ja:'カード',en:'Cards',ko:'카드',es:'Fichas',fr:'Fiches',zh:'卡片',zht:'卡片',pt:'Cartões',de:'Karten',it:'Schede'},
   tabLearn:{ja:'学ぶ',en:'Learn',ko:'학습',es:'Aprender',fr:'Apprendre',zh:'学习',zht:'學習',pt:'Aprender',de:'Lernen',it:'Impara'},
   qScore:{ja:'問 ・ 正解 ',en:' questions · ',ko:'문항 · 정답 ',es:' preguntas · ',fr:' questions · ',zh:' 题 · 答对 ',zht:' 題 · 答對 ',pt:' perguntas · ',de:' Fragen · ',it:' domande · '},
