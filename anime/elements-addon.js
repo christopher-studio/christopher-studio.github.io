@@ -264,3 +264,35 @@
     if (n > 70) clearInterval(t);
   }, 400);
 })();
+
+/* ============================================================
+ * LayerLanding named-return (DC-E9 rollout, 2026-12-25 lane-g)
+ * On a deep-link landing (a record address in the URL), mount the
+ * named return button from the shared helper: with an origin
+ * token it reads "← <origin>に戻る" and restores the origin
+ * page's state; on a direct open it falls back to this room's
+ * top. Normal visits (no address in the URL) get no button.
+ * ============================================================ */
+(function () {
+  var ROOM = 'ANIME';
+  function mount() {
+    if (!window.LayerLanding) return;
+    if (document.querySelector('.ll-back')) return;
+    try {
+      var a = window.LayerLanding.parse();
+      if (a.card || a.sec || a.ret || a.from) {
+        window.LayerLanding.mountReturn({ roomName: ROOM, roomTopUrl: './', fallback: 'room' });
+      }
+    } catch (e) {}
+  }
+  function go() {
+    if (window.LayerLanding) { mount(); return; }
+    var s = document.createElement('script');
+    s.src = '../shared/landing.js';
+    s.onload = mount;
+    s.onerror = function () {};
+    (document.head || document.documentElement).appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();

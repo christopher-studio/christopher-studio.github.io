@@ -1299,3 +1299,79 @@ load();
 function fsgResetUniverse(){ goHome(); tEarthDist=ER*3.6; spinTarget=null; if(earthSpin) earthSpin.quaternion.identity(); }
 if (window.LayerFSGuard) LayerFSGuard.lock(document.getElementById('app'), { onReset: fsgResetUniverse });
 load();
+
+/* ============================================================
+ * LayerLanding named-return origin wiring (DC-E9 rollout,
+ * 2026-12-25 lane-g). UNIVERSE is an origin: the popup's record
+ * link (#card-link2) saves this page's state (the shown card,
+ * identified by the id in the popup's room line) and carries
+ * ret/from to the destination room, whose named return button
+ * then brings the visitor back here. On return, restore
+ * re-opens the same card's popup via the page's own showCard.
+ * The room-top link (#card-link) keeps its existing behaviour.
+ * ============================================================ */
+(function () {
+  var NAME = '宇宙';
+  function withHelper(fn) {
+    if (window.LayerLanding) { fn(); return; }
+    var s = document.createElement('script');
+    s.src = '../shared/landing.js';
+    s.onload = fn;
+    s.onerror = function () {};
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('#card-link2') : null;
+    if (!a || !window.LayerLanding) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href === '#') return;
+    var roomEl = document.getElementById('card-room');
+    var titleEl = document.getElementById('card-title');
+    var cid = null;
+    if (roomEl) {
+      var m = /—\s*(.+)$/.exec(roomEl.textContent || '');
+      if (m) cid = m[1].trim();
+    }
+    var token = window.LayerLanding.saveOrigin({
+      name: NAME,
+      card: cid,
+      extra: { cid: cid, title: titleEl ? titleEl.textContent : '' },
+      containers: []
+    });
+    try {
+      var u = new URL(href, location.href);
+      u.searchParams.set('ret', token);
+      u.searchParams.set('from', NAME);
+      a.setAttribute('href', u.toString());
+    } catch (err) {}
+    a.removeAttribute('target');
+  }, true);
+
+  function doRestore() {
+    if (!window.LayerLanding) return;
+    window.LayerLanding.restore({
+      /* The card index loads asynchronously; wait for it before
+       * trying to re-open the popup (restore would otherwise
+       * consume the token before the data exists). */
+      ready: function () {
+        return typeof IDX !== 'undefined' && !!IDX && !!IDX.cards && typeof showCard === 'function';
+      },
+      timeoutMs: 180000,
+      open: function (card, state) {
+        var cid = (state && state.extra && state.extra.cid) || card;
+        if (!cid || typeof IDX === 'undefined' || typeof showCard !== 'function') return false;
+        var cards = IDX.cards || [];
+        for (var i = 0; i < cards.length; i++) {
+          if (String(cards[i].id) === String(cid)) { showCard(cards[i]); return true; }
+        }
+        return false;
+      }
+    });
+  }
+
+  function go() { withHelper(doRestore); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();

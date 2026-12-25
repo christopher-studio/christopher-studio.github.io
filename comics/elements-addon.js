@@ -538,3 +538,98 @@ new MutationObserver(function(){
     if (n > 30) clearInterval(t);
   }, 400);
 })();
+
+/* ============================================================
+ * LayerLanding named-return (DC-E9 rollout, 2026-12-25 lane-g)
+ * COMICS is both a landing destination and an origin:
+ *  - Destination: on a deep-link landing (?card= in the URL),
+ *    mount the named return button (origin restore, or this
+ *    room's top on a direct open). Normal visits get no button.
+ *  - Origin: clicks on cross-room record chips (a.ce-chip with a
+ *    ?card= href, rendered inside the detail modal) save this
+ *    page's state — the currently open work, tracked through the
+ *    page's own "comics:open" events — and carry ret/from along.
+ *  - Return: LayerLanding.restore re-opens the saved work via
+ *    the page's public __COMICS_OPEN__ and restores the scroll.
+ * NOTE: this addon file is re-loaded at runtime after its lazy
+ * data arrives (see the perf-split boot above), so everything
+ * here is idempotent: a window flag guards the wiring and the
+ * mount refuses to create a second button.
+ * ============================================================ */
+(function () {
+  var ROOM = 'COMICS';
+
+  function mount() {
+    if (!window.LayerLanding) return;
+    if (document.querySelector('.ll-back')) return;
+    try {
+      var a = window.LayerLanding.parse();
+      if (a.card || a.sec || a.ret || a.from) {
+        window.LayerLanding.mountReturn({ roomName: ROOM, roomTopUrl: './', fallback: 'room' });
+      }
+    } catch (e) {}
+  }
+
+  function doRestore() {
+    if (!window.LayerLanding) return;
+    window.LayerLanding.restore({
+      open: function (card, state) {
+        var i = state && state.extra ? state.extra.i : null;
+        if (i == null && card) { var m = /^i(\d+)$/.exec(card); if (m) i = parseInt(m[1], 10); }
+        if (i == null) return false;
+        return new Promise(function (resolve) {
+          var n = 0;
+          var t = setInterval(function () {
+            n++;
+            if (typeof window.__COMICS_OPEN__ === 'function') {
+              clearInterval(t);
+              try { window.__COMICS_OPEN__(i); } catch (e) {}
+              resolve(true);
+              return;
+            }
+            if (n > 30) { clearInterval(t); resolve(false); }
+          }, 400);
+        });
+      }
+    });
+  }
+
+  var firstRun = !window.__LL_COMICS_WIRED__;
+  if (firstRun) {
+    window.__LL_COMICS_WIRED__ = true;
+    var curI = null;
+    document.addEventListener('comics:open', function (ev) {
+      if (ev && ev.detail && ev.detail.i != null) curI = ev.detail.i;
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a.ce-chip') : null;
+      if (!a || !window.LayerLanding) return;
+      var href = a.getAttribute('href') || '';
+      if (!/\?card=/.test(href)) return;
+      var token = window.LayerLanding.saveOrigin({
+        name: ROOM,
+        card: curI != null ? 'i' + curI : null,
+        extra: { i: curI },
+        containers: []
+      });
+      try {
+        var u = new URL(href, location.href);
+        u.searchParams.set('ret', token);
+        u.searchParams.set('from', ROOM);
+        a.setAttribute('href', u.toString());
+      } catch (err) {}
+    }, true);
+  }
+
+  function go() {
+    if (window.LayerLanding) { mount(); if (firstRun) doRestore(); return; }
+    var s = document.createElement('script');
+    s.src = '../shared/landing.js';
+    s.onload = function () { mount(); if (firstRun) doRestore(); };
+    s.onerror = function () {};
+    (document.head || document.documentElement).appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();

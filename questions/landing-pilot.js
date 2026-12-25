@@ -2,14 +2,14 @@
  *
  * Named return for the questions -> film route, wired with the shared
  * LayerLanding helper (../shared/landing.js):
- *  - Outbound (film links only): a delegated click handler saves the
+ *  - Outbound (record links to any room): a delegated click handler saves the
  *    origin state (this page's URL, the clicked question card, the
  *    window scroll position and the current search term) via
  *    LayerLanding.saveOrigin, then appends ret/from to the link href
  *    and lets the navigation proceed in this tab (the card link's
- *    target="_blank" is dropped for film links only, so the return
- *    button can restore this exact page state; other rooms keep the
- *    existing _blank behaviour).
+ *    target="_blank" is dropped for wired record links, so the return
+ *    button can restore this exact page state; room-top links keep
+ *    the existing _blank behaviour).
  *  - Return: LayerLanding.restore re-opens the origin state. This page
  *    has no "open card" state — question cards are static articles —
  *    so the saved card is identified by its question text: restore's
@@ -24,10 +24,11 @@
   if (!window.LayerLanding) return;
   var NAME = '問いの入り口';
 
-  function isFilmLink(a) {
+  function isRecordLink(a) {
     try {
       var u = new URL(a.getAttribute('href'), location.href);
-      return /\/film\/?$/.test(u.pathname);
+      if (/\/questions\/?$/.test(u.pathname)) return false;
+      return u.searchParams.has('card') || u.searchParams.has('film');
     } catch (e) { return false; }
   }
   function cardOf(a) {
@@ -47,7 +48,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     var a = t && t.closest ? t.closest('a.go') : null;
-    if (!a || !isFilmLink(a)) return;
+    if (!a || !isRecordLink(a)) return;
     var qtext = cardText(cardOf(a));
     var searchEl = document.getElementById('search');
     var token = window.LayerLanding.saveOrigin({
