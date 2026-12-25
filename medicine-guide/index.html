@@ -2849,6 +2849,21 @@ function renderEmerg45(){
   box.innerHTML = '<div class="emerg45"><b>' + esc(m45("emergLine")) + '</b>'
     + '<span class="emerg45-num">' + esc(L(EMERG[COUNTRY] || EMERG.OTHER)) + '</span>'
     + '<a class="chip small" href="emergency.html?cc=' + encodeURIComponent(COUNTRY) + '" target="_blank" rel="noopener">' + esc(m45("emergCardBtn")) + '</a></div>';
+  renderTravelHealth45();
+}
+
+/* TRAVEL-MERGE: travel health lines (water / vaccine) for the selected country, from TRAVEL_HEALTH in core-data.js */
+function renderTravelHealth45(){
+  var box = $("emergBar45"); if(!box) return;
+  if(typeof TRAVEL_HEALTH === "undefined" || !TRAVEL_HEALTH[COUNTRY]) return;
+  var th = TRAVEL_HEALTH[COUNTRY];
+  var div = document.createElement("div");
+  div.className = "emerg45";
+  div.style.marginTop = "8px";
+  div.innerHTML = '<b>' + esc(L({ja:"旅の健康",en:"Travel health",ko:"여행 건강",es:"Salud en viaje",fr:"Santé en voyage",zh:"旅行健康",zht:"旅行健康",pt:"Saúde em viagem",de:"Reisegesundheit",it:"Salute in viaggio"})) + '</b>'
+    + '<span class="emerg45-num">' + esc(L({ja:"飲み水：",en:"Water: ",ko:"식수: ",es:"Agua: ",fr:"Eau : ",zh:"饮用水：",zht:"飲用水：",pt:"Água: ",de:"Wasser: ",it:"Acqua: "})) + esc(L(th.water)) + '</span>'
+    + '<span class="emerg45-num">' + esc(L({ja:"予防接種：",en:"Vaccines: ",ko:"예방접종: ",es:"Vacunas: ",fr:"Vaccins : ",zh:"疫苗：",zht:"疫苗：",pt:"Vacinas: ",de:"Impfungen: ",it:"Vaccini: "})) + esc(L(th.vaccine)) + '</span>';
+  box.appendChild(div);
 }
 
 /* ---------- M-08 situation-first entrance ---------- */
