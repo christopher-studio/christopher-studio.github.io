@@ -196,6 +196,7 @@ function render() {
   renderHome(); renderToday(); renderRiver(); renderShelf(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
+  if (wallSort) wallSort.refresh();
 }
 
 /* Walls show one representative per series (2026-12-23, at Ryuichi's word):
@@ -219,6 +220,35 @@ function wallReps(list) {
   return reps;
 }
 
+/* Poster wall user sort — shared PosterSort component (2026-12-25).
+   Display-side only: the default order below stays the stored rule;
+   PosterSort.sort() re-orders a copy for display when the user picks
+   another option, and returns the list unchanged for "pop". */
+let wallSort = null;
+function ensureWallSort() {
+  if (wallSort || !window.PosterSort) return wallSort;
+  const wall = $("#pwall");
+  if (!wall || !wall.parentNode) return null;
+  const bar = document.createElement("div");
+  bar.className = "psort-bar";
+  wall.parentNode.insertBefore(bar, wall);
+  wallSort = PosterSort.mount({
+    room: "anime",
+    lang: () => LANG,
+    options: [
+      { id: "pop" },
+      { id: "year-desc", key: r => r.year, type: "num", dir: -1 },
+      { id: "year-asc", key: r => r.year, type: "num", dir: 1 },
+      { id: "title", key: r => workTitle(r), type: "str" },
+      { id: "rating", key: r => r.rating, type: "num", dir: -1 }
+    ],
+    onChange: () => renderHome()
+  });
+  bar.appendChild(wallSort.el);
+  return wallSort;
+}
+document.addEventListener("DOMContentLoaded", () => { if (ensureWallSort()) renderHome(); });
+
 /* Poster wall under today's cards (today tab): FILM-style — posters only,
    no text blocks. Order = "trending now": popularity (refreshed daily)
    descending. Works without a popularity value go last, newest first; id
@@ -232,7 +262,8 @@ function renderHome() {
     if (b.year !== a.year) return b.year - a.year;
     return num(a.id) - num(b.id);
   });
-  $("#pwall").innerHTML = items.map(w => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img loading="lazy" src="${esc(w.img)}" alt=""></button>`).join("");
+  const shown = ensureWallSort() ? wallSort.sort(items) : items;
+  $("#pwall").innerHTML = shown.map(w => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img loading="lazy" src="${esc(w.img)}" alt=""></button>`).join("");
   bindCards($("#pwall"));
 }
 
