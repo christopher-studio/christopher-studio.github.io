@@ -1435,9 +1435,7 @@ else init();
      only the presentation changed. The per-card chips
      (REPORT-SNIPPET.html) are unchanged.
 
-     Usage: paste this block before <script src="../shared/fullscreen-guard.js"></script>
-<script src="../shared/poster-viewer.js" data-lpv-bind=".rule .fig img,.ccard img.cimg"></script>
-</body>, AFTER the REPORT-SNIPPET
+     Usage: paste this block before </body>, AFTER the REPORT-SNIPPET
      block, and replace __SURFACE__ / __TITLE__ with the page's surface
      name and title (the same values the old pill used). The chip is
      rendered by window.__STUDIO_REPORT_BTN__(surface, 'page', title),
@@ -2256,5 +2254,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="elements-addon.js"></script>
 <script src="../shared/app-install.js"></script>
 <script>LayerAppInstall.mount({});</script>
+<script src="../shared/fullscreen-guard.js"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind=".rule .fig img,.ccard img.cimg"></script>
 </body>
 </html>
