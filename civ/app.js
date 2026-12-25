@@ -37,7 +37,7 @@ function fmt(t, a, b){ return t.replace("{a}", a).replace("{b}", b); }
 
 // header / chrome text
 document.getElementById("langSel").value = lang;
-document.getElementById("langSel").addEventListener("change", function(e){ lang = e.target.value; localStorage.setItem("studio-lang", lang); location.reload(); });
+document.getElementById("langSel").addEventListener("change", function(e){ lang = e.target.value; localStorage.setItem("studio-lang", lang); if (wallSort) wallSort.refresh(); location.reload(); });
 document.documentElement.lang = lang === "zht" ? "zh-Hant" : lang;
 if (lang !== "ja") {
   document.getElementById("hTitle").textContent = "Civilization Roadmap";
@@ -64,6 +64,7 @@ function renderProgress(){
 
 // filters
 var curStage = "all", curQ = "";
+var wallSort = null;
 var chipsBox = document.getElementById("stageChips");
 function renderChips(){
   chipsBox.innerHTML = "";
@@ -104,7 +105,7 @@ function renderWall(){
     if (!list.length) return;
     var done = list.filter(function(n){ return has(n.id); }).length;
     html += '<div class="stageHead"><h2>' + sdot(s[0]) + esc(lang==="ja"? s[1] : s[2]) + '</h2><span class="cnt">' + done + ' / ' + list.length + '</span></div><div class="wall">' +
-      list.map(tileHTML).join("") + '</div>';
+      (wallSort ? wallSort.sort(list) : list).map(tileHTML).join("") + '</div>';
   });
   box.innerHTML = html || '<p style="color:var(--mut)">—</p>';
   box.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(el.getAttribute("data-open"), false); }); });
@@ -299,6 +300,34 @@ function renderStudy(){
   var nx = document.getElementById("qNext");
   if (nx) nx.addEventListener("click", function(){ quiz.i++; quiz.answered = false; renderStudy(); });
 }
+
+/* Poster wall user sort — shared PosterSort component (2026-12-25).
+   Display-side only: the wall's default order (stage sections, data
+   order inside each stage) stays the stored rule; PosterSort.sort()
+   re-orders a copy inside each stage section when the user picks
+   another option, and returns the list unchanged for "default". */
+function ensureWallSort() {
+  if (wallSort || !window.PosterSort) return wallSort;
+  var filters = document.getElementById("filters");
+  if (!filters) return null;
+  var bar = document.createElement("div");
+  bar.className = "psort-bar";
+  wallSort = PosterSort.mount({
+    room: "civ",
+    lang: function(){ return lang; },
+    options: [
+      { id: "default" },
+      { id: "name", key: function(r){ return nm(r); }, type: "str" },
+      { id: "depth", label: { ja: "深さ順（階層）", en: "Depth (layer)", ko: "깊이순 (단계)", es: "Profundidad (nivel)", fr: "Profondeur (niveau)", zh: "深度（层级）", zht: "深度（層級）", pt: "Profundidade (nível)", de: "Tiefe (Ebene)", it: "Profondità (livello)" }, key: function(r){ return r.depth; }, type: "num", dir: 1 },
+      { id: "diff", label: { ja: "難易度順", en: "Difficulty", ko: "난이도순", es: "Dificultad", fr: "Difficulté", zh: "难度", zht: "難度", pt: "Dificuldade", de: "Schwierigkeit", it: "Difficoltà" }, key: function(r){ return r.diff; }, type: "num", dir: 1 }
+    ],
+    onChange: function(){ renderWall(); }
+  });
+  bar.appendChild(wallSort.el);
+  filters.appendChild(bar);
+  return wallSort;
+}
+document.addEventListener("DOMContentLoaded", function(){ if (ensureWallSort()) renderWall(); });
 
 renderChips(); renderProgress(); renderWall(); renderTree();
 
