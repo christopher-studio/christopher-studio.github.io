@@ -155,27 +155,36 @@
 
 /* universe-deeplink receiver (2026-12-24): ?card=brain-<index> selects that
    topic in the knowledge map. Retried until the selection sticks (the view
-   finishes its async init first). */
+   finishes its async init first).
+   Landing completion fix (2026-12-25, lane-h): selectNode alone leaves the
+   panel minimised behind a "詳細をひらく" tab, so the article itself is not
+   visible without another tap — the landing is not complete. Once the
+   selection sticks, open the full article via openFull(), the same pairing
+   BRAIN itself uses for its #t= address route and in brain-review's
+   openTopic (selectNode + openFull). Also, tries are only counted once the
+   view reports dataReady: with a 22k-topic library the async init can take
+   longer than the old flat ~150s cap on a slow device, and burning the cap
+   before the data exists made the deeplink silently open nothing. */
 (function () {
   var id = new URLSearchParams(location.search).get('card');
   if (!id) return;
   var m = /^brain-(\d+)$/.exec(id);
   if (!m) return;
   var idx = parseInt(m[1], 10), n = 0, t = setInterval(function () {
-    n++;
     try {
       var V = window.__BRAIN_VIEW__;
-      if (V && typeof V.selectNode === 'function' && window.__LIBRARY__ && (window.__LIBRARY__.topics || [])[idx]) {
-        V.selectNode(idx);
-        var st = (typeof V.getState === 'function') ? V.getState() : null;
-        if (st && st.selected === idx) { clearInterval(t); return; }
+      if (!V || typeof V.selectNode !== 'function') return;
+      if (!window.__LIBRARY__ || !(window.__LIBRARY__.topics || [])[idx]) return;
+      var st0 = (typeof V.getState === 'function') ? V.getState() : null;
+      if (st0 && st0.dataReady === false) return; /* view still initialising: wait, don't burn tries */
+      n++;
+      V.selectNode(idx);
+      var st = (typeof V.getState === 'function') ? V.getState() : null;
+      if (st && st.selected === idx) {
+        if (typeof V.openFull === 'function') { try { V.openFull(); } catch (e) {} }
+        clearInterval(t); return;
       }
     } catch (e) {}
-    /* deeplink-verify fix (2026-12-24): the library data is several MB;
-       on a slow device/connection 40 tries (20s) could expire before the
-       data arrived and the deeplink silently opened nothing. Keep trying
-       for up to ~150s; the interval still stops the moment the selection
-       sticks, and it never touches user scrolling. */
     if (n > 300) clearInterval(t);
   }, 500);
 })();
