@@ -716,8 +716,18 @@ function drawSky(){
     lines.forEach(function(seg){
       ctx.beginPath(); var started=false, prevAlt=99, prevAz=0, prevPr=null;
       function crossPt(alt1, az1, alt2, az2){
-        /* point where the segment crosses alt=-0.5 (the skyline cut) */
-        var f=(alt1+0.5)/Math.max(0.0001, alt1-alt2);
+        /* point where the segment crosses alt=-0.5 (the skyline cut).
+           The interpolation factor of a true crossing always lies in
+           [0,1]; guard the denominator WITHOUT flipping its sign.
+           (The old Math.max(0.0001, alt1-alt2) replaced the negative
+           denominator of every rising crossing — prev below, current
+           above — with +0.0001, extrapolating the "crossing" thousands
+           of degrees away; when that phantom point happened to project
+           in front of the camera it was drawn as a long streak through
+           the ground / across the sky. 2026-12-25 defect.) */
+        var dAlt=alt1-alt2;
+        var f=Math.abs(dAlt)<0.0001? 0 : (alt1+0.5)/dAlt;
+        if(f<0) f=0; else if(f>1) f=1;
         var dAz=((az2-az1+540)%360)-180;
         return project(alt1+(alt2-alt1)*f, az1+dAz*f, basis);
       }
