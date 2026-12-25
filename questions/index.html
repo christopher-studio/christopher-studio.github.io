@@ -57,6 +57,26 @@ h1{font-family:var(--display); font-size:clamp(22px,3.6vw,34px); letter-spacing:
 .chip:hover .n{color:var(--amber);}
 main{max-width:1240px; margin:0 auto; padding:6px 18px 30px;}
 section.shelf{margin-top:30px;}
+/* folded-index 2026-12-25: shelves are folded rows (単語帳文法). The row is
+   chip + shelf name + count + chevron; the cards live inside the body. */
+section.srow{margin-top:12px;}
+.srowHead{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  background:var(--rack); border:1px solid var(--edge); border-radius:14px;
+  padding:15px 16px; cursor:pointer; font-family:inherit; color:var(--bone);
+}
+.srowHead:hover{border-color:var(--amber);}
+.srowHead .cdot{width:11px; height:11px; border-radius:3px; flex:0 0 auto;}
+.srowHead .sname{font-family:var(--display); font-size:clamp(17px,2.3vw,21px); letter-spacing:.03em; font-weight:700;}
+.srowHead .sc{font-family:var(--mono); color:var(--dim); font-size:12px;}
+.srowHead .soon{
+  font-size:11px; font-family:var(--mono); border:1px solid var(--edge);
+  border-radius:999px; padding:2px 9px; color:var(--dim);
+}
+.srowHead .chev{margin-left:auto; color:var(--dim); font-size:15px; transition:transform .18s ease; flex:0 0 auto;}
+.srowHead[aria-expanded="true"] .chev{transform:rotate(180deg); color:var(--amber);}
+.srowBody{padding:2px 2px 6px;}
+.srowBody .grid{margin-top:12px;}
 .shelfHead{display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--edge); padding-bottom:8px;}
 .shelfHead h2{font-family:var(--display); font-size:clamp(19px,2.6vw,25px); letter-spacing:.03em;}
 .shelfHead .sc{font-family:var(--mono); color:var(--dim); font-size:12px;}
@@ -134,11 +154,17 @@ footer{
   <div id="shelves"></div>
   <div id="results" style="display:none"></div>
   <div id="noRes"></div>
-  <section class="shelf" id="paradoxSec">
-    <div class="shelfHead"><h2 id="t-paradox">矛盾の棚</h2></div>
-    <div class="paradoxCard">
-      <div class="pt"><span id="t-paradoxT"></span><span class="soon" id="t-soon"></span></div>
-      <div id="t-paradoxD"></div>
+  <section class="shelf srow" id="paradoxSec">
+    <button type="button" class="srowHead" id="paradoxHead" aria-expanded="false">
+      <span class="cdot" style="background:#6E6E73"></span>
+      <span class="sname" id="t-paradox"></span>
+      <span class="soon" id="t-soon"></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="srowBody" id="paradoxBody" hidden>
+      <div class="paradoxCard">
+        <div id="t-paradoxD"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -208,6 +234,37 @@ var shown = {}; // shelf -> rendered count
 var BATCH = 48, STEP = 96;
 var searching = false;
 
+/* folded-index 2026-12-25: each shelf is a folded row. openShelves keeps the
+   open state across language re-renders; landing (deep links, nav chips,
+   the landing pilot's restore) opens rows before looking for a card. */
+var openShelves = {};
+var SHELF_COLORS = { matter:'#7E93B8', life:'#7FA87C', earth:'#B08968', mech:'#9A8FBF', society:'#C2A15C', body:'#B87E8A' };
+function setShelfOpen(sh, open){
+  openShelves[sh] = !!open;
+  var sec = document.getElementById('shelf-' + sh);
+  if (!sec) return;
+  var head = sec.querySelector('.srowHead');
+  var body = sec.querySelector('.srowBody');
+  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (body) body.hidden = !open;
+}
+function openShelf(sh, scroll){
+  setShelfOpen(sh, true);
+  if (scroll){
+    var sec = document.getElementById('shelf-' + sh);
+    if (sec) sec.scrollIntoView({ block:'start' });
+  }
+}
+window.__openShelf = openShelf;
+var paradoxOpen = false;
+function setParadoxOpen(open){
+  paradoxOpen = !!open;
+  var head = document.getElementById('paradoxHead');
+  var body = document.getElementById('paradoxBody');
+  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (body) body.hidden = !open;
+}
+
 function cardHTML(it){
   var room = ROOMS[it.room] || {ja:it.room,en:it.room,top:'../'};
   var href = it.link || room.top;
@@ -226,11 +283,14 @@ function renderShelves(){
     if (!list.length) return;
     shown[sh] = Math.min(BATCH, list.length);
     var sec = document.createElement('section');
-    sec.className = 'shelf'; sec.id = 'shelf-' + sh;
-    sec.innerHTML = '<div class="shelfHead"><h2>' + esc(T(SHELVES[sh])) + '</h2><span class="sc">' +
-      esc(T(UI.count).replace('{n}', list.length)) + '</span></div>' +
-      '<div class="grid"></div>' +
-      (list.length > shown[sh] ? '<button class="more">' + esc(T(UI.more)) + '</button>' : '');
+    sec.className = 'shelf srow'; sec.id = 'shelf-' + sh;
+    sec.innerHTML = '<button type="button" class="srowHead" aria-expanded="false">' +
+      '<span class="cdot" style="background:' + (SHELF_COLORS[sh] || '#6E6E73') + '"></span>' +
+      '<span class="sname">' + esc(T(SHELVES[sh])) + '</span>' +
+      '<span class="sc">' + esc(T(UI.count).replace('{n}', list.length)) + '</span>' +
+      '<span class="chev" aria-hidden="true">▾</span></button>' +
+      '<div class="srowBody" hidden><div class="grid"></div>' +
+      (list.length > shown[sh] ? '<button class="more">' + esc(T(UI.more)) + '</button>' : '') + '</div>';
     var grid = sec.querySelector('.grid');
     grid.innerHTML = list.slice(0, shown[sh]).map(cardHTML).join('');
     var btn = sec.querySelector('.more');
@@ -239,7 +299,12 @@ function renderShelves(){
       grid.innerHTML = list.slice(0, shown[sh]).map(cardHTML).join('');
       if (shown[sh] >= list.length) btn.remove();
     });
+    var head = sec.querySelector('.srowHead');
+    head.addEventListener('click', function(){
+      setShelfOpen(sh, !openShelves[sh]);
+    });
     host.appendChild(sec);
+    if (openShelves[sh]) setShelfOpen(sh, true);
   });
 }
 function renderNav(){
@@ -251,6 +316,22 @@ function renderNav(){
   });
   html += '<a class="chip" href="#paradoxSec">' + esc(T(UI.paradox)) + '</a>';
   nav.innerHTML = html;
+  Array.prototype.forEach.call(nav.querySelectorAll('a.chip'), function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href') || '';
+      if (href === '#paradoxSec'){
+        e.preventDefault();
+        setParadoxOpen(true);
+        document.getElementById('paradoxSec').scrollIntoView({ block:'start' });
+        return;
+      }
+      var m = href.match(/^#shelf-(\w+)$/);
+      if (m){
+        e.preventDefault();
+        openShelf(m[1], true);
+      }
+    });
+  });
 }
 function applyStatic(){
   document.documentElement.lang = lang;
@@ -259,7 +340,6 @@ function applyStatic(){
   document.getElementById('t-basis').textContent = T(UI.basis);
   document.getElementById('search').placeholder = T(UI.searchPh);
   document.getElementById('t-paradox').textContent = T(UI.paradox);
-  document.getElementById('t-paradoxT').textContent = T(UI.paradox);
   document.getElementById('t-soon').textContent = T(UI.soon);
   document.getElementById('t-paradoxD').textContent = T(UI.paradoxD);
   document.getElementById('t-foot').textContent = T(UI.foot);
@@ -318,7 +398,18 @@ document.getElementById('search').addEventListener('input', function(e){
   var v = e.target.value;
   searchTimer = setTimeout(function(){ doSearch(v); }, 120);
 });
+document.getElementById('paradoxHead').addEventListener('click', function(){
+  setParadoxOpen(!paradoxOpen);
+});
 renderAll();
+/* landing: a #shelf-<key> (or #paradoxSec) hash opens that row, so a jump
+   always lands with the shelf's questions visible. */
+(function(){
+  var h = location.hash || '';
+  var m = h.match(/^#shelf-(\w+)$/);
+  if (m && document.getElementById('shelf-' + m[1])) openShelf(m[1], true);
+  else if (h === '#paradoxSec'){ setParadoxOpen(true); document.getElementById('paradoxSec').scrollIntoView({ block:'start' }); }
+})();
 </script>
 <script src="../shared/landing.js"></script>
 <script src="landing-pilot.js"></script>

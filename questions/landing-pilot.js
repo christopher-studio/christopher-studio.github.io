@@ -14,9 +14,10 @@
  *    has no "open card" state — question cards are static articles —
  *    so the saved card is identified by its question text: restore's
  *    open callback re-applies the search term (if any), expands the
- *    "more" batches until the card is rendered again, and restore
- *    then re-asserts the saved scroll position. (Pilot alternative to
- *    a card-open state, per lane-f brief.)
+ *    folded shelf rows (2026-12-25 folded-index: shelves start closed)
+ *    and the "more" batches until the card is rendered again, and
+ *    restore then re-asserts the saved scroll position. (Pilot
+ *    alternative to a card-open state, per lane-f brief.)
  */
 (function () {
   'use strict';
@@ -73,6 +74,11 @@
     return null;
   }
 
+  function expandShelves() {
+    var heads = document.querySelectorAll('#shelves .srowHead[aria-expanded="false"]');
+    for (var i = 0; i < heads.length; i++) heads[i].click();
+  }
+
   window.LayerLanding.restore({
     open: function (card, state) {
       var qtext = (state && state.extra && state.extra.qtext) || card;
@@ -84,6 +90,7 @@
           if (typeof window.doSearch === 'function') window.doSearch(search);
         }
       }
+      expandShelves();
       if (findCard(qtext)) return true;
       for (var i = 0; i < 40; i++) {
         var btns = document.querySelectorAll('button.more');
