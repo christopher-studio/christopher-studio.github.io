@@ -193,6 +193,7 @@
   var HOME = { yaw: -3.98, pitch: 0.55 };
   var homeQuat = null; // HOME as a quaternion (Euler YXZ = Ry(yaw) * Rx(pitch), the old group nesting)
   var vel = { yaw: 0, pitch: 0 }; // rad per ms, cube-style smoothed flick velocity
+  var twistNet = 0; // net two-finger twist (rad) currently baked into spinG on top of the orbit state
   var anim = null, animMode = null, animFrom = null, animT0 = 0, animLast = 0;
   var workSprites = [];      // {sprite, kind:'work', key, type, lat, lon, place}
   var ichSprites = [];       // {sprite, kind:'ich', pin, lat, lon}
@@ -562,12 +563,27 @@
     pts.forEach(function (_, i) { roots[find(i)] = true; });
     return Object.keys(roots).length >= 2;
   }
+  /* The orbit state with the net twist factored back out. applyRoll
+     premultiplies Rz(-dAng) onto spinG, so premultiplying Rz(+twistNet)
+     undoes the accumulated twist — exact when the twist was the last
+     gesture, which is where every glide starts. Glides are computed
+     from this untwisted state (the Universe viewer's separation of
+     camera roll from earthSpin, mirrored here), so a glide lands
+     upright: the slerp still starts from the current twisted
+     orientation, and the twist eases out along the flight. */
+  function untwistedQuat() {
+    if (!twistNet || !spinG) return spinG ? spinG.quaternion.clone() : null;
+    var q = new THREE.Quaternion().setFromAxisAngle(AXIS_Z, twistNet);
+    return q.multiply(spinG.quaternion.clone());
+  }
   function glideToPoint(lat, lon, d1) {
     stopAnim();
-    var anchor = latLon(lat, lon, 1).normalize().applyQuaternion(spinG.quaternion);
+    var base = untwistedQuat();
+    var anchor = latLon(lat, lon, 1).normalize().applyQuaternion(base);
     var qAlign = new THREE.Quaternion().setFromUnitVectors(anchor, new THREE.Vector3(0, 0, 1));
-    var q1 = qAlign.multiply(spinG.quaternion.clone());
+    var q1 = qAlign.multiply(base);
     glideFrom = { q0: spinG.quaternion.clone(), q1: q1, d0: dist, d1: d1 };
+    twistNet = 0;
     var ang = glideFrom.q0.angleTo(q1);
     glideDur = Math.max(500, Math.min(1700, 550 + ang * 380));
     animT0 = performance.now();
@@ -816,6 +832,7 @@
     if (!spinG || !dAng) return;
     // inverse of the cube's camera roll (axisAngle(fwd,-dAng), fwd=-Z):
     // rotate the globe about +Z by -dAng so the surface rolls WITH the fingers.
+    twistNet += dAng;
     var q = new THREE.Quaternion().setFromAxisAngle(AXIS_Z, -dAng);
     spinG.quaternion.premultiply(q).normalize();
   }
@@ -868,6 +885,7 @@
     if (animMode === "reset" && animFrom) {
       var p = Math.min(1, (ts - animT0) / 600), e = p * p * (3 - 2 * p);
       spinG.quaternion.copy(animFrom.q0).slerp(homeQuat, e);
+      if (animFrom.d0 != null) { dist = animFrom.d0 + (2.95 - animFrom.d0) * e; camera.position.z = dist; }
       draw();
       if (p < 1) { anim = requestAnimationFrame(animStep); return; }
       animMode = null; animFrom = null; scheduleClusterRebuild(); return;
@@ -876,7 +894,8 @@
   function startReset() {
     if (!spinG || !homeQuat) return;
     clearCountry();
-    animFrom = { q0: spinG.quaternion.clone() };
+    twistNet = 0;
+    animFrom = { q0: spinG.quaternion.clone(), d0: dist };
     animT0 = performance.now();
     startAnim("reset");
   }
@@ -1302,10 +1321,12 @@
   function glideToCountry(ci) {
     var c = CDATA.countries[ci];
     stopAnim();
-    var anchor = latLon(c.lat, c.lon, 1).normalize().applyQuaternion(spinG.quaternion);
+    var base = untwistedQuat();
+    var anchor = latLon(c.lat, c.lon, 1).normalize().applyQuaternion(base);
     var qAlign = new THREE.Quaternion().setFromUnitVectors(anchor, new THREE.Vector3(0, 0, 1));
-    var q1 = qAlign.multiply(spinG.quaternion.clone());
+    var q1 = qAlign.multiply(base);
     glideFrom = { q0: spinG.quaternion.clone(), q1: q1, d0: dist, d1: c.dist };
+    twistNet = 0;
     var ang = glideFrom.q0.angleTo(q1);
     glideDur = Math.max(700, Math.min(1900, 600 + ang * 380));
     animT0 = performance.now();
