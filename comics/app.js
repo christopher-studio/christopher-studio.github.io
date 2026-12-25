@@ -42,9 +42,33 @@ function matchesQuery(w, q){
 function tileHTML(w){
   return `<button class="wtile" data-i="${w.i}" aria-label="${T(w)}"><img src="${w.img}" alt="${T(w)}" loading="lazy"></button>`;
 }
+/* ---------- poster sort (shared PosterSort, display-side only) ---------- */
+let wallSort = null;
+const startYear = w => { const m = /^(\d{4})/.exec(w.yrs || ""); return m ? +m[1] : null; };
+function initWallSort(){
+  if(wallSort || !window.PosterSort) return;
+  wallSort = PosterSort.mount({
+    room: "comics",
+    lang: () => LANG,
+    options: [
+      { id: "default" },
+      { id: "year-desc", key: startYear, type: "num", dir: -1 },
+      { id: "year-asc", key: startYear, type: "num", dir: 1 },
+      { id: "title", key: w => T(w), type: "str" },
+      { id: "sales", key: w => (w.sales == null ? null : w.sales), type: "num", dir: -1 }
+    ],
+    onChange: () => renderWall()
+  });
+  document.querySelector(".modebar").appendChild(wallSort.el);
+  renderWall();
+}
+if(window.PosterSort) initWallSort();
+else document.addEventListener("DOMContentLoaded", initWallSort);
+
 function renderWall(){
   const q = query.trim().toLowerCase();
-  const list = q ? W.filter(w=>matchesQuery(w, q)) : W;
+  const base = q ? W.filter(w=>matchesQuery(w, q)) : W;
+  const list = wallSort ? wallSort.sort(base) : base;
   $("wall").innerHTML = list.map(tileHTML).join("");
   $("wallNo").style.display = list.length ? "none" : "block";
   $("wallNo").textContent = ui().noResults;
@@ -306,6 +330,7 @@ function renderAll(){ applyStatic(); renderWall(); renderShelves(); sideIdx = -1
 function setLang(l){
   if(!LANGS.includes(l)) return;
   LANG = l;
+  if(wallSort) wallSort.refresh();
   renderAll();
 }
 window.__STUDIO_APPLY_LANG__ = setLang;
