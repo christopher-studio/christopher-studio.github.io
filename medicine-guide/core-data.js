@@ -1537,9 +1537,12 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
           if((ra2 === "infant" || ra2 === "young") && !XING_YOUNG_ALLOW[x.id]) return false;
           return true;
         });
-        var NEW34 = {irritability:1,anxiety:1,dizziness:1,legcramps:1,quitsmoking:1,tinnitus:1,indigestion:1,bloating:1,insectbites:1,minorburn:1,cutsscrapes:1,sunburn:1,acne:1,heatrash:1,dryskin:1,dandruff:1,corns:1,coldsores:1,chilblains:1,dryeye:1,stye:1,earache:1,drymouth:1,badbreath:1,gumproblems:1,hoarseness:1,hemorrhoids:1,cystitis:1,vaginalcandida:1,pms:1,menopause:1,edema:1,hairloss:1,sweatodor:1};
-        var full = [], thin = [];
-        lib.forEach(function(x){ var m = XSYM[x.id] || []; var hit = false; for (var q = 0; q < selArr.length; q++) if (NEW34[selArr[q]] && m.indexOf(selArr[q]) >= 0) { hit = true; break; } (hit ? full : thin).push(x); });
+        var full = [];
+        /* D-2 fix 2026-12-26: extended results always render at full depth
+           (dose / products / sources). The former NEW34 gate split results
+           into full and thin tiers, which is what the 2026-12-21 correction
+           ordered removed. */
+        lib.forEach(function(x){ full.push(x); });
         if (full.length) {
           html += '<h2 class="sec" style="margin-top:14px">' + esc(t("resFullT")) + '</h2><p class="hint">' + esc(t("resFullNote")) + '</p>';
           full.forEach(function(x){
@@ -1551,14 +1554,6 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
               + ((xav && xav.p) || []).slice(0, 2).map(function(p){ return '<div class="prodline"><span class="pn">' + esc(XS(p)) + '</span></div>'; }).join("")
               + ((xav && xav.p && xav.p.length > 2) ? '<p class="hint" style="margin:4px 0 0">+ ' + (xav.p.length - 2) + ' ' + esc(t("moreProd")) + '</p>' : '')
               + ((x.srcs && x.srcs.length) ? '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + esc(XSA(x.srcs).join(JSEP())) + '</p>' : '') + confBadge45("x", x)
-              + '<button class="detail-link" type="button" data-detail="' + x.id + '">' + esc(t("detailBtn")) + '</button></div>';
-          });
-        }
-        if (thin.length) {
-          html += '<h2 class="sec" style="margin-top:14px">' + esc(t("resLibT")) + '</h2><p class="hint">' + esc(t("resLibNote")) + '</p>';
-          thin.forEach(function(x){
-            html += '<div class="rescard"><div class="reshead"><div><div class="nm">' + esc(xName(x)) + '</div><div class="en">' + esc(x.en || "") + '</div></div></div>'
-              + '<p class="why">' + esc(XSA(x.eff || []).join(JSEP())) + '</p>'
               + '<button class="detail-link" type="button" data-detail="' + x.id + '">' + esc(t("detailBtn")) + '</button></div>';
           });
         }
