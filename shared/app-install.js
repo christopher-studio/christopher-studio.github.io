@@ -331,3 +331,18 @@
     version: '1.0.0'
   };
 })();
+
+/* LayerSpeedBoost ローダ（STUDIO 表示速度プログラム 段階1、2026-12-26）：
+   先読み共通部品 shared/speed-boost.js を、本ファイル自身の URL を基点に
+   async で読み込む。インライン展開された面では currentScript が取れない
+   ため、その場合は何もしない（安全側）。 */
+(function () {
+  try {
+    var s = document.currentScript;
+    if (!s || !s.src) return;
+    var t = document.createElement('script');
+    t.src = new URL('speed-boost.js', s.src).href;
+    t.async = true;
+    document.head.appendChild(t);
+  } catch (e) {}
+})();
