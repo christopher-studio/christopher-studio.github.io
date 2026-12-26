@@ -39,6 +39,8 @@ var T = {
   now:{ja:'今も起きている',en:'Still happening now',ko:'지금도 일어나고 있다',es:'Sigue ocurriendo hoy',fr:'Cela se produit encore aujourd\u2019hui',zh:'现在仍在发生',zht:'現在仍在發生',pt:'Ainda acontece hoje',de:'Geschieht noch heute',it:'Accade ancora oggi'},
   terms:{ja:'用語',en:'Terms',ko:'용어',es:'Términos',fr:'Termes',zh:'术语',zht:'術語',pt:'Termos',de:'Begriffe',it:'Termini'},
   map:{ja:'その頃の大陸',en:'The continents then',ko:'그 무렵의 대륙',es:'Los continentes entonces',fr:'Les continents à cette époque',zh:'那时的大陆',zht:'那時的大陸',pt:'Os continentes na época',de:'Die Kontinente damals',it:'I continenti allora'},
+  pass:{ja:'次のカードへの受け渡し',en:'What it hands on',ko:'다음 카드로 넘기는 것',es:'Lo que entrega a la siguiente',fr:'Ce qu\u2019elle transmet à la suivante',zh:'它交给下一张的东西',zht:'它交給下一張的東西',pt:'O que entrega ao próximo',de:'Was es an die nächste weitergibt',it:'Cosa consegna alla successiva'},
+  xrel:{ja:'他の部屋で',en:'In other rooms',ko:'다른 방에서',es:'En otras salas',fr:'Dans d\u2019autres salles',zh:'在其他房间',zht:'在其他房間',pt:'Em outras salas',de:'In anderen Räumen',it:'In altre sale'},
   fromRel:{ja:'材料になったもの',en:'What it was made from',ko:'재료가 된 것',es:'De qué se formó',fr:'Ce dont c\u2019est issu',zh:'成为它的材料',zht:'成為它的材料',pt:'Do que se formou',de:'Woraus es entstand',it:'Da cosa si è formato'},
   toRel:{ja:'これが生んだもの',en:'What it gave rise to',ko:'이것이 낳은 것',es:'Lo que dio origen',fr:'Ce que cela a engendré',zh:'它催生的事物',zht:'它催生的事物',pt:'O que ele originou',de:'Was daraus entstand',it:'Cosa ha dato origine'},
   prev:{ja:'前のカード',en:'Previous card',ko:'이전 카드',es:'Ficha anterior',fr:'Fiche précédente',zh:'上一张',zht:'上一張',pt:'Cartão anterior',de:'Vorige Karte',it:'Scheda precedente'},
@@ -337,6 +339,8 @@ function openCard(id, push){
     }
     mf.appendChild(mh); mf.appendChild(mi); mf.appendChild(mc); blocks.appendChild(mf);
   }
+  // 連鎖の受け渡し（このカードが次のカードへ何を渡すか）
+  el = blk(tx(T.pass), r.pass ? bt(r.pass) : null); if (el) blocks.appendChild(el);
   // B8：関係（方向ラベルつき）
   if (r.rel && r.rel.length){
     var s = document.createElement('section'); s.className = 'blk';
@@ -366,6 +370,20 @@ function openCard(id, push){
     var rvw = document.createElement('div'); rvw.className = 'relchips'; rvw.style.marginTop = '10px';
     rvw.appendChild(rv); s.appendChild(rvw);
     blocks.appendChild(s);
+  }
+  // 他の部屋で（外部関係：BRAIN／Universe／MEDICINE／COSMOS への着地つきリンク）
+  if (r.xrel && r.xrel.length){
+    var xs = document.createElement('section'); xs.className = 'blk';
+    var xh = document.createElement('h3'); xh.textContent = tx(T.xrel);
+    xs.appendChild(xh);
+    var xc = document.createElement('div'); xc.className = 'relchips';
+    r.xrel.forEach(function(x){
+      var a = document.createElement('a'); a.className = 'relchip xchip';
+      a.href = x.href; a.textContent = bt(x.label);
+      xc.appendChild(a);
+    });
+    xs.appendChild(xc);
+    blocks.appendChild(xs);
   }
   // B8：前後ナビ（同連鎖）
   (function(){

@@ -1,5 +1,5 @@
 // 地球と生命データ — build-data.js により執筆JSONから生成（手編集は執筆JSON側で）
-// generated: 2026-12-25T12:16:36.877Z / records: 26
+// generated: 2026-12-26T12:33:23.204Z / records: 26
 window.EARTH_DATA = {
  "records": [
   {
@@ -199,6 +199,26 @@ window.EARTH_DATA = {
      "note": {
       "ja": "NASAの元素解説による",
       "en": "Per NASA's elements booklet"
+     }
+    }
+   ],
+   "pass": {
+    "ja": "この水素とヘリウムのガスが、重力で集まって最初の星の材料になる。",
+    "en": "This hydrogen-and-helium gas is what gravity gathers into the first stars."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22021",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22021",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
      }
     }
    ],
@@ -403,6 +423,33 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "星の中心で進む核融合が、ヘリウムの先の元素——炭素・酸素・鉄——を生んでいく。",
+    "en": "Fusion in stellar cores goes on to forge the elements beyond helium — carbon, oxygen and iron."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22022",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22022",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    },
+    {
+     "href": "../stars/",
+     "label": {
+      "ja": "COSMOS｜星と星座の部屋へ",
+      "en": "COSMOS | the room of stars and constellations"
+     }
+    }
+   ],
    "img": "m02.jpg",
    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA) / Public domain",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg"
@@ -604,6 +651,33 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "ただし金やウランのような最も重い元素は、星の通常の燃焼では作れない。星の死に際の爆発が要る。",
+    "en": "But the heaviest elements, like gold and uranium, cannot be made by ordinary stellar burning — they need the violence of a star’s death."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22023",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22023",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    },
+    {
+     "href": "../medicine-guide/?card=iron",
+     "label": {
+      "ja": "MEDICINE｜鉄のカード",
+      "en": "MEDICINE | the iron card"
+     }
+    }
+   ],
    "img": "m03.jpg",
    "credit": "X-ray: NASA/CXC/SAO, NASA/JPL/Caltech/NuStar; Optical: NASA/STScI/HST; IR: NASA/STScI/JWST, NASA/JPL/CalTech/SST; Image Processing: NASA/CXC/SAO/J. Schmidt, N. Wolk, and K. Arcand / Public domain",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Cassiopeia_A_(Cas_A)_is_a_supernova_remnant_located_about_11,000_light-years_from_Earth_in_the_constellation_Cassiopeia_(adding-dimension-to-cassiopeia-a).jpg"
@@ -801,9 +875,29 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "爆発で宇宙にまき散らされた元素の灰が、次の星と惑星の材料になる。",
+    "en": "The ash of elements scattered by these explosions becomes the raw material of new stars and planets."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22024",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22024",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m04.jpg",
-   "credit": "Jules Verne Times Two / CC BY-SA 4.0",
-   "creditUrl": "https://commons.wikimedia.org/wiki/File:Gold_nugget_from_Brazil,_Royal_Treasure_Museum,_Lisbon,_Portugal_julesvernex2.jpg"
+   "credit": "NASA, ESA, J. Hester and A. Loll (Arizona State University) / Public domain",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg"
   },
   {
    "id": "m05",
@@ -1012,6 +1106,26 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "太陽系の材料が集まってできた若い地球は、まず溶けたマグマの惑星だった。",
+    "en": "The young Earth, assembled from this material, begins as a planet of molten magma."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22025",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22025",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m05.jpg",
    "credit": "ALMA (ESO/NAOJ/NRAO) / CC BY 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:HL_Tau_protoplanetary_disk.jpg"
@@ -1211,6 +1325,26 @@ window.EARTH_DATA = {
     "ja": "ICSチャートで冥王代は4,567〜4,031 Maとされ、終わりは最古の岩石アカスタ片麻岩の年代4,031 Maに基づく。",
     "en": "In the ICS chart the Hadean runs 4,567–4,031 Ma, its end based on the age of the oldest Acasta rocks."
    },
+   "pass": {
+    "ja": "溶けた惑星が冷え、海と大陸の原型ができて、次の時代の舞台が整う。",
+    "en": "As the molten planet cools, oceans and the first crust set the stage for the next era."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22026",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22026",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e01.jpg",
    "credit": "Neil A. Armstrong / Public domain",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg"
@@ -1412,6 +1546,26 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "冷えて固まった地表に、やがて水が液体で存在できる条件が整う。",
+    "en": "On the cooled, solidified surface, conditions ripen for water to exist as a liquid."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22027",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22027",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m06.jpg",
    "credit": "Brocken Inaglory / CC BY-SA 3.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:P%C4%81hoehoe_Lava_flow.JPG"
@@ -1610,6 +1764,26 @@ window.EARTH_DATA = {
      "note": {
       "ja": "USGSによる値",
       "en": "Value given by USGS"
+     }
+    }
+   ],
+   "pass": {
+    "ja": "海という水の環境が、分子どうしが出会い、組み合わさる化学の舞台になる。",
+    "en": "The oceans become the chemical stage where molecules meet and combine."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22028",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22028",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
      }
     }
    ],
@@ -1815,6 +1989,26 @@ window.EARTH_DATA = {
      "note": {
       "ja": "NASAのレビューによる測定値",
       "en": "Measured value in a NASA review"
+     }
+    }
+   ],
+   "pass": {
+    "ja": "有機分子が膜に包まれて自己複製を始めたとき、それは最初の細胞になる。",
+    "en": "When organic molecules are wrapped in membranes and begin to copy themselves, they become the first cells."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22029",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22029",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
      }
     }
    ],
@@ -2029,6 +2223,26 @@ window.EARTH_DATA = {
      "en": "Map shows 3.0 billion years ago — the oldest reconstructable continental arrangement"
     }
    },
+   "pass": {
+    "ja": "太古代に生まれた光合成細菌の活動が、次の大酸化イベントの引き金になる。",
+    "en": "Photosynthetic bacteria born in this era pull the trigger of the Great Oxidation Event to come."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22030",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22030",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e02.jpg",
    "credit": "Gypsy Denise / CC BY-SA 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Karijini_National_Park,_Pilbara_Region,_Western_Australia,_Kalmina_Gorge_02.jpg"
@@ -2231,6 +2445,26 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "細胞の中でも光合成を行うものが現れ、その老廃物である酸素が世界を変えていく。",
+    "en": "Among cells, photosynthesizers appear — and their waste product, oxygen, begins to remake the world."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22031",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22031",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m10.jpg",
    "credit": "James St. John / CC BY 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Lacustrine_stromatolite_(Green_River_Formation,_Eocene;_White_Hill,_near_Ephraim,_Utah,_USA)_4_(45309295295).jpg"
@@ -2425,6 +2659,26 @@ window.EARTH_DATA = {
      "note": {
       "ja": "酸素はほとんどなかった（カード本文と整合）",
       "en": "Mainly nitrogen and carbon dioxide, with almost no oxygen"
+     }
+    }
+   ],
+   "pass": {
+    "ja": "酸素のある世界では、エネルギーを大量に使う大きな体——多細胞生物への道が開ける。",
+    "en": "In an oxygenated world, the way opens to energy-hungry, larger bodies — to multicellular life."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22032",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22032",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
      }
     }
    ],
@@ -2625,6 +2879,26 @@ window.EARTH_DATA = {
      "en": "Map shows 2.65 billion years ago"
     }
    },
+   "pass": {
+    "ja": "酸素で満たされた大気と気候の不安定さが、やがて地球全体を凍らせる雪玉地球へつながる。",
+    "en": "An oxygen-filled air and a destabilised climate lead on to the Snowball Earth."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22033",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22033",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e03.jpg",
    "credit": "James St. John / CC BY 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Jaspilite_banded_iron_formation_(Soudan_Iron-Formation,_Neoarchean,_~2.69_Ga;_Stuntz_Bay_Road_outcrop,_Soudan_Underground_State_Park,_Soudan,_Minnesota,_USA)_26_(18603353294).jpg"
@@ -2826,6 +3100,26 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "多細胞の体が硬い支えを持とうとすると、骨と殻の材料——カルシウムの鉱物——が必要になる。",
+    "en": "When multicellular bodies need hard supports, they turn to calcium minerals — the stuff of bone and shell."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22034",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22034",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m11.jpg",
    "credit": "James St. John / CC BY 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Dickinsonia_costata_(Ediacaran_fossil)_(Ediacara_Member,_Rawnsley_Quartzite,_near-uppermost_Neoproterozoic;_Flinders_Ranges,_South_Australia)_2_(15204763675).jpg"
@@ -3019,6 +3313,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_690_Ma_(Cryogenian_Period).png"
    },
+   "pass": {
+    "ja": "氷が解けたあとの海で、生き物は一気に姿を多様化させる——カンブリア爆発である。",
+    "en": "In the seas after the thaw, life diversifies explosively — the Cambrian explosion."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22035",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22035",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e04.jpg",
    "credit": "European Union, Copernicus Sentinel-2 imagery / Attribution",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Union_Glacier,_Antarctica_(Copernicus_2025-04-30).png"
@@ -3223,6 +3537,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_530_Ma_(Fortunian_Age).png"
    },
+   "pass": {
+    "ja": "海で生まれた多様な体の仕組みが、次は陸へ進出する足がかりになる。",
+    "en": "The body plans born in the sea become the foothold for the move onto land."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22036",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22036",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e05.jpg",
    "credit": "Chris Woodrich / CC BY-SA 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Anomalocaris_canadensis_(TMP_2023.003.0003),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg"
@@ -3438,6 +3772,33 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "硬い体を持つ生き物たちが海で繁栄したあと、次に変わるのは陸の側である。",
+    "en": "After hard-bodied creatures flourish in the sea, it is the land that changes next."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22037",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22037",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    },
+    {
+     "href": "../medicine-guide/?card=x_calcium",
+     "label": {
+      "ja": "MEDICINE｜カルシウムのカード",
+      "en": "MEDICINE | the calcium card"
+     }
+    }
+   ],
    "img": "m12.jpg",
    "credit": "Mike Beauregard from Nunavut, Canada / CC BY 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Worlds_largest_trilobite.jpg"
@@ -3639,6 +4000,26 @@ window.EARTH_DATA = {
      }
     }
    ],
+   "pass": {
+    "ja": "植物が作った土と酸素の上に動物の体が成り立ち、その体の元素配分はこの連鎖の到達点になる。",
+    "en": "Animal bodies stand on the soil and oxygen that plants made — and the element mix of those bodies is where this chain arrives."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22038",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22038",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "m13.jpg",
    "credit": "Derek Harper / CC BY-SA 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Fern,_Ashclyst_Forest_-_geograph.org.uk_-_5775617.jpg"
@@ -3828,6 +4209,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_465_Ma_(Darriwilian_Age).png"
    },
+   "pass": {
+    "ja": "陸を覆った植物の森が酸素を増やし、石炭紀の巨大な昆虫の世界を支える。",
+    "en": "Forests covering the land raise oxygen further and sustain the giant insects of the Carboniferous."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22039",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22039",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e06.jpg",
    "credit": "Len Worthington / CC BY-SA 2.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Interrupted_Clubmoss_Lycopodium_annotinum_(6176860447).jpg"
@@ -4036,6 +4437,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:320Ma_Mollweide.png"
    },
+   "pass": {
+    "ja": "繁栄した陸の生態系は、ペルム紀末の大絶滅で一度ほぼ壊滅する。",
+    "en": "This flourishing land ecosystem is almost wiped out by the end-Permian mass extinction."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22040",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22040",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e07.jpg",
    "credit": "SRob092 / CC0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Alethopteris_Serlii,_PMG.jpg"
@@ -4242,6 +4663,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_250_Ma_(Olenekian_Age).png"
    },
+   "pass": {
+    "ja": "絶滅で空いた場所に、恐竜が次の時代の主役として広がっていく。",
+    "en": "Into the emptied world, dinosaurs spread as the next era’s protagonists."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22041",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22041",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e08.jpg",
    "credit": "OSU Special Collections & Archives : Commons / No restrictions",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Columnar_basalt_formation_(6478860133).jpg"
@@ -4430,6 +4871,26 @@ window.EARTH_DATA = {
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_240_Ma_(Ladinian_Age).png"
    },
+   "pass": {
+    "ja": "恐竜の時代は、宇宙から来た一つの隕石で終わりを迎える。",
+    "en": "The age of dinosaurs is ended by a single rock from space."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22042",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22042",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e09.jpg",
    "credit": "Robosorne / CC BY-SA 3.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_skeleton_(cast_of_specimen_MOR_555)_at_Cleveland_Museum_of_Natural_History.jpg"
@@ -4640,6 +5101,26 @@ window.EARTH_DATA = {
      "en": "Map shows 60 million years ago, just after the impact; the arrangement is nearly the same"
     }
    },
+   "pass": {
+    "ja": "恐竜がいなくなった世界で、哺乳類が表舞台に立つ。",
+    "en": "In a world without dinosaurs, mammals take centre stage."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22043",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22043",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e10.jpg",
    "credit": "BasaltWeaver / CC BY 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Stevns_Klint,_Cretaceous-Paleogene_boundary.jpg"
@@ -4832,6 +5313,26 @@ window.EARTH_DATA = {
      "en": "Map shows 5 million years ago; the continents are nearly in their present positions"
     }
    },
+   "pass": {
+    "ja": "この連鎖の先は現在である。次のカードは、私たちがこれから作る時代だ。",
+    "en": "The chain reaches the present. The next card is the era we are now making."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22044",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22044",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e12.jpg",
    "credit": "Photo by Brett Eloff. Courtesy Profberger and Wits University who release it under the terms below. / CC BY-SA 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Australopithecus_sediba.JPG"
@@ -5042,6 +5543,26 @@ window.EARTH_DATA = {
      "en": "Map shows 21,000 years ago, the Last Glacial Maximum"
     }
    },
+   "pass": {
+    "ja": "氷期の厳しい環境の中で、二足で歩く人類が登場する。",
+    "en": "Amid the hardships of the ice ages, bipedal humans appear."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22045",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22045",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    }
+   ],
    "img": "e11.jpg",
    "credit": "Nattnewl / CC BY-SA 4.0",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Woolly_Mammoth_and_Native_American_Gallery_at_Discovery_Park_of_America.jpg"
@@ -5254,6 +5775,47 @@ window.EARTH_DATA = {
      "note": {
       "ja": "酸素・炭素・水素・窒素の合計",
       "en": "Oxygen, carbon, hydrogen and nitrogen together"
+     }
+    }
+   ],
+   "pass": {
+    "ja": "この連鎖の先は、今のあなた自身である。体の元素は、ここまでの全カードの産物だ。",
+    "en": "The chain arrives at you: the elements of your body are the product of every card before this one."
+   },
+   "xrel": [
+    {
+     "href": "../brain/?card=brain-22046",
+     "label": {
+      "ja": "BRAIN｜このカードのトピック",
+      "en": "BRAIN | this card’s topic"
+     }
+    },
+    {
+     "href": "../universe/?card=brain:22046",
+     "label": {
+      "ja": "Universe｜宇宙の地図でこのカードの星",
+      "en": "Universe | this card’s star"
+     }
+    },
+    {
+     "href": "../medicine-guide/?card=iron",
+     "label": {
+      "ja": "MEDICINE｜鉄のカード",
+      "en": "MEDICINE | the iron card"
+     }
+    },
+    {
+     "href": "../medicine-guide/?card=x_calcium",
+     "label": {
+      "ja": "MEDICINE｜カルシウムのカード",
+      "en": "MEDICINE | the calcium card"
+     }
+    },
+    {
+     "href": "../medicine-guide/?card=x_zinc",
+     "label": {
+      "ja": "MEDICINE｜亜鉛のカード",
+      "en": "MEDICINE | the zinc card"
      }
     }
    ],
