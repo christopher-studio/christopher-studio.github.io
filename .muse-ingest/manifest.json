@@ -1,0 +1,10 @@
+{
+ "target": "portal-views.de.js",
+ "sha256": "9db1ccf011f4b6e312a54d83bc66bbce90408bfd2465ccbf857a45f6a2a97504",
+ "parts": [
+  ".muse-ingest/chunks/portal-views.de.js.part000.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part001.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part002.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part003.b64"
+ ]
+}
