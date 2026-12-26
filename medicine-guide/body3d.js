@@ -26,6 +26,7 @@ window.Body3DViewer = (function () {
     langLbl: { ja: '言語', en: 'Language', ko: '언어', es: 'Idioma', fr: 'Langue', zh: '语言', zht: '語言', pt: 'Idioma', de: 'Sprache', it: 'Lingua' },
     viewSlices: { ja: '断層', en: 'Slices', ko: '단층', es: 'Cortes', fr: 'Coupes', zh: '断层', zht: '斷層', pt: 'Cortes', de: 'Schnitte', it: 'Sezioni' },
     view3d: { ja: '3D', en: '3D', ko: '3D', es: '3D', fr: '3D', zh: '3D', zht: '3D', pt: '3D', de: '3D', it: '3D' },
+    viewAtlas: { ja: '全身アトラス', en: 'Full-body atlas', ko: '전신 아틀라스', es: 'Atlas corporal', fr: 'Atlas du corps', zh: '全身图谱', zht: '全身圖譜', pt: 'Atlas corporal', de: 'Körperatlas', it: 'Atlante del corpo' },
     systems: { ja: '系統', en: 'Systems', ko: '계통', es: 'Sistemas', fr: 'Systèmes', zh: '系统', zht: '系統', pt: 'Sistemas', de: 'Systeme', it: 'Sistemi' },
     shell: { ja: '体の外形', en: 'Body outline', ko: '몸의 외형', es: 'Contorno del cuerpo', fr: 'Contour du corps', zh: '身体外形', zht: '身體外形', pt: 'Contorno do corpo', de: 'Körperumriss', it: 'Contorno del corpo' },
     fullscreen: { ja: '全画面', en: 'Fullscreen', ko: '전체 화면', es: 'Pantalla completa', fr: 'Plein écran', zh: '全屏', zht: '全螢幕', pt: 'Tela cheia', de: 'Vollbild', it: 'Schermo intero' },
@@ -197,7 +198,8 @@ window.Body3DViewer = (function () {
     app.innerHTML =
       '<div class="b3-switch" role="navigation">' +
       '<a href="atlas.html">' + pick(UI.viewSlices) + '</a>' +
-      '<a href="body3d.html" class="on" aria-current="page">' + pick(UI.view3d) + '</a></div>' +
+      '<a href="body3d.html" class="on" aria-current="page">' + pick(UI.view3d) + '</a>' +
+      '<a href="body3d-atlas.html">' + pick(UI.viewAtlas) + '</a></div>' +
       '<div id="b3stage" class="b3-stage">' +
       '<div id="b3load" class="b3-load">' + pick(UI.loading) + '</div>' +
       '<div class="b3-tools">' +
@@ -643,6 +645,7 @@ window.Body3DViewer = (function () {
     window.__body3dSetLang = function (lg) {
       LANG = lg;
       document.querySelectorAll('#app .b3-switch a')[0].textContent = pick(UI.viewSlices);
+      document.querySelectorAll('#app .b3-switch a')[2].textContent = pick(UI.viewAtlas);
       document.getElementById('b3reset').textContent = pick(UI.reset);
       document.getElementById('b3fs').textContent = pick(UI.fullscreen);
       document.getElementById('b3fsclose').textContent = pick(UI.close);
