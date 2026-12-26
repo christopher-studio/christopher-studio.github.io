@@ -1,0 +1,7 @@
+{
+ "sha256": "50346b3ca331edb8bb365e0a78301f1b66db6c89e3b0cf8ce63a6ddc38171c65",
+ "parts": [
+  ".muse-ingest/chunks/math_img_m06.webp.part000.b64"
+ ],
+ "target": "math/img/m06.webp"
+}
