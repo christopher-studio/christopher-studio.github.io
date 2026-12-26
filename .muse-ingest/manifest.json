@@ -1,0 +1,7 @@
+{
+ "target": "travel/img/hong-kong.webp",
+ "sha256": "51a04cd8cb9d0674658f2ef1dd01ba493e6407ba05c78945ec7679b177e69577",
+ "parts": [
+  ".muse-ingest/chunks/travel_img_hong-kong.webp.part000.b64"
+ ]
+}
