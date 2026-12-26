@@ -2318,12 +2318,31 @@
     });
   }
 
-  /* ----- texture manager: current room + neighbours, xs -> sm -> lg */
-  var texQueue = [], texBusy = 0, texTimer = 0;
+  /* ----- texture manager: every print always carries a real photo.
+     (2026-12-26 fix — owner directive: photos always displayed.)
+     Baseline: refreshTextures() runs at open, and wantLevel() now
+     floors at 1 (xs), so ALL prints are queued the moment the
+     museum opens, nearest first; proximity upgrades xs -> sm -> lg
+     continue as before. The pump runs 8 loads at once and always
+     picks the nearest queued print, so fast flight can no longer
+     outrun it the way the old FIFO x 3 pump could. A failed load
+     is NEVER marked as loaded: the old onerror set rec.level =
+     job.level, which bricked a frame for the whole session after
+     a single truncated fetch (the one permanent grey frame in the
+     2026-12-25 tour recording). Now a failure falls back
+     lg -> sm -> xs -> the original file, and a print that
+     exhausts the chain waits 20 s and is re-queued by the periodic
+     refresh until it lands; exhausted prints are recorded on
+     window.__PX_TEXERRS__. */
+  var texQueue = [], texBusy = 0, texTimer = 0, texErrs = [];
+  window.__PX_TEXERRS__ = texErrs;
+  function recRoomOf(rec) {
+    for (var i = 0; i < PLAN.length; i++) if (ROOMS[PLAN[i].ch].prints.indexOf(rec) >= 0) return PLAN[i].ch;
+    return null;
+  }
   function wantLevel(rec) {
     var room = roomAt(M.x, M.z);
-    var recRoom = null;
-    for (var i = 0; i < PLAN.length; i++) if (ROOMS[PLAN[i].ch].prints.indexOf(rec) >= 0) { recRoom = PLAN[i].ch; break; }
+    var recRoom = recRoomOf(rec);
     if (M.sel === rec) return 3;
     if (recRoom === room) {
       var dx = rec.x - M.x, dz = rec.z - M.z;
@@ -2337,22 +2356,37 @@
       if (md === 1) return 2;
       if (md <= 2) return 1;
     }
-    return 0;
+    return 1;   /* baseline floor: a real photo at xs, never the bare placeholder */
   }
   function queueTex(rec, level) {
     for (var i = 0; i < texQueue.length; i++) if (texQueue[i].rec === rec) { texQueue[i].level = Math.max(texQueue[i].level, level); return; }
     texQueue.push({ rec: rec, level: level });
   }
+  function texURL(rec, level) {
+    return level >= 3 ? lgURL(rec.p) : (level === 2 ? smURL(rec.p) : (level === 1 ? xsURL(rec.p) : rec.p.file));
+  }
   function pumpTex() {
-    while (texBusy < 3 && texQueue.length) {
-      var job = texQueue.shift();
+    while (texBusy < 8 && texQueue.length) {
+      /* priority: nearest queued print first; ties -> higher level */
+      var bi = 0, bd = Infinity, bl = -1;
+      for (var i = 0; i < texQueue.length; i++) {
+        var q = texQueue[i], qdx = q.rec.x - M.x, qdz = q.rec.z - M.z, qd = qdx * qdx + qdz * qdz;
+        if (qd < bd || (qd === bd && q.level > bl)) { bi = i; bd = qd; bl = q.level; }
+      }
+      var job = texQueue.splice(bi, 1)[0];
       if (job.level <= job.rec.level) continue;
-      (function (job) {
+      /* session cap: a level that already failed in the last minute
+         is not retried while a fallback texture is on the frame */
+      var startLevel = job.level;
+      if (job.rec.badAbove && startLevel >= job.rec.badAbove && Date.now() - (job.rec.badStamp || 0) < 60000) startLevel = job.rec.badAbove - 1;
+      if (startLevel <= job.rec.level && job.rec.tex) continue;
+      if (startLevel < 0) continue;
+      (function (job, tryLevel) {
         texBusy++;
         var img = new Image();
         img.onload = function () {
           texBusy--;
-          if (!renderer) return;
+          if (!renderer) { pumpTex(); return; }
           var tx = new THREE.Texture(img);
           tx.encoding = THREE.sRGBEncoding;
           tx.anisotropy = 4;
@@ -2360,24 +2394,37 @@
           if (job.rec.tex) job.rec.tex.dispose();
           job.rec.tex = tx;
           job.rec.level = job.level;
+          job.rec.retryAt = 0;
           job.rec.mesh.material.map = tx;
           job.rec.mesh.material.color.setHex(0xffffff);
           job.rec.mesh.material.needsUpdate = true;
           pumpTex();
         };
-        img.onerror = function () { texBusy--; job.rec.level = job.level; pumpTex(); };
-        img.src = job.level >= 3 ? lgURL(job.rec.p) : (job.level === 2 ? smURL(job.rec.p) : xsURL(job.rec.p));
-      })(job);
+        img.onerror = function () {
+          job.rec.badAbove = (job.rec.badAbove == null ? tryLevel : Math.min(job.rec.badAbove, tryLevel));
+          job.rec.badStamp = Date.now();
+          if (tryLevel > 0) { tryLevel--; img.src = texURL(job.rec, tryLevel); return; }
+          texBusy--;
+          job.rec.retryAt = Date.now() + 20000;
+          var seen = false;
+          for (var i = 0; i < texErrs.length; i++) if (texErrs[i] === job.rec.p.file) seen = true;
+          if (!seen) texErrs.push(job.rec.p.file);
+          pumpTex();
+        };
+        img.src = texURL(job.rec, tryLevel);
+      })(job, startLevel);
     }
   }
   function refreshTextures() {
+    var now = Date.now();
     PLAN.forEach(function (pl) {
       ROOMS[pl.ch].prints.forEach(function (rec) {
         var want = wantLevel(rec);
-        if (want > rec.level) queueTex(rec, want);
-        else if (want === 0 && rec.level > 1) { /* far away: drop back to xs to free memory */
-          queueTex(rec, 1);
-        }
+        if (want <= rec.level) return;
+        if (rec.retryAt && now < rec.retryAt) return;
+        /* already showing the best level that has not failed */
+        if (rec.tex && rec.badAbove && now - (rec.badStamp || 0) < 60000 && want >= rec.badAbove) return;
+        queueTex(rec, want);
       });
     });
     pumpTex();
@@ -2534,6 +2581,14 @@
     if (miniMapEl) miniMapEl.style.display = "none";
     M.focus = M.sel.p.file;
     window.__PX_WALK__.focus = M.focus;
+    /* fallback chain, same grammar as the texture manager:
+       lg -> sm -> the original file, never a broken image */
+    fImg.dataset.fb = "";
+    fImg.onerror = function () {
+      if (fImg.dataset.fb === "sm") { fImg.dataset.fb = "orig"; fImg.src = M.sel.p.file; }
+      else if (!fImg.dataset.fb) { fImg.dataset.fb = "sm"; fImg.src = smURL(M.sel.p); }
+      else fImg.onerror = null;
+    };
     fImg.src = lgURL(M.sel.p);
     fImg.alt = prettyTag(M.sel.p);
     fCap.textContent = prettyTag(M.sel.p);
