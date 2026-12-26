@@ -552,6 +552,7 @@ body{padding-top:0}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>
       </button>
       <iframe id="mFrame" title="Video player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div id="mOffNote" style="display:none;position:absolute;inset:0;z-index:3;pointer-events:none;align-items:center;justify-content:center;text-align:center;padding:28px;color:#f2f2f2;background:#000;font-size:14px;line-height:1.8"></div>
     </div>
     <div class="pbody">
       <h3 id="mTitle"></h3>
@@ -2942,7 +2943,23 @@ function openVideo(id){
   document.getElementById("mDesc").innerHTML = esc(v.d[0])+'<span class="ja" lang="ja">'+esc(v.d[1])+'</span>';
   document.getElementById("mWatch").href = "https://www.youtube.com/watch?v="+v.id;
   syncModalListBtn();
-  mFrame.src = "https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0";
+  var offNote = document.getElementById("mOffNote");
+  if (navigator.onLine === false) {
+    /* Offline (2026-12-25, full-offline lane): the embed cannot
+       load, so say so in the frame instead of leaving a silent
+       black box. Thumbnails are precached; playback is not. */
+    mFrame.removeAttribute("src");
+    if (offNote) {
+      var od = (window.__STUDIO_DICT__ && window.__STUDIO_DICT__.offlineVideo) || {"en":"This video plays from YouTube, so it needs an internet connection.","ja":"この動画は YouTube から再生されるため、インターネット接続が必要です。","ko":"이 동영상은 YouTube에서 재생되므로 인터넷 연결이 필요합니다.","es":"Este video se reproduce desde YouTube, por lo que necesita conexión a internet.","fr":"Cette vidéo est lue depuis YouTube : une connexion internet est nécessaire.","zh":"此视频通过 YouTube 播放，需要互联网连接。","zht":"此影片透過 YouTube 播放，需要網際網路連線。","pt":"Este vídeo é reproduzido do YouTube, por isso precisa de ligação à internet.","de":"Dieses Video wird von YouTube abgespielt und braucht eine Internetverbindung.","it":"Questo video viene riprodotto da YouTube, quindi serve una connessione a internet."};
+      var ol = "en";
+      try { ol = localStorage.getItem("studio-lang") || document.documentElement.lang || "en"; } catch (e) {}
+      offNote.textContent = od[ol] || od.en || "";
+      offNote.style.display = "flex";
+    }
+  } else {
+    if (offNote) offNote.style.display = "none";
+    mFrame.src = "https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0";
+  }
   modal.classList.remove("closing");
   modal.classList.add("on");
   document.getElementById("mClose").focus();
