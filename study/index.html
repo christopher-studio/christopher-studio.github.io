@@ -512,6 +512,13 @@ function gamesLoader(){
       rawItems: arr.map(function(it){ return { id: 'games-study:' + it.id, f: it.title, b: it.body }; }) };
   });
 }
+function mathLoader(){
+  return loadOnce('../math/data-study.js').then(function(){
+    var arr = window.MATH_STUDY || [];
+    return { nameRaw: { ja: '数学の基礎', en: 'Foundations of Mathematics' },
+      rawItems: arr.map(function(it){ return { id: 'math-basics:' + it.id, f: it.title, b: it.body }; }) };
+  });
+}
 function netcultLoader(){
   return loadOnce('../netcult/data.js').then(function(){
     var nc = window.NETCULT;
@@ -615,6 +622,11 @@ function initBands(){
       nameRaw: r.nameRaw, rawItems: r.rawItems,
       convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
   }).catch(function(e){ console.warn('games study load failed', e); }));
+  jobs.push(mathLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'math-basics', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
+  }).catch(function(e){ console.warn('math study load failed', e); }));
   jobs.push(netcultLoader().then(function(r){
     bandSets.push(makeSet({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
       nameRaw: r.nameRaw, rawItems: r.rawItems,
@@ -629,7 +641,7 @@ function initBands(){
     sets.forEach(function(s){ bandSets.push(s); });
   }).catch(function(e){ console.warn('netcult country sets failed', e); }));
   return Promise.all(jobs).then(function(){
-    var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6 };
+    var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6, 'math-basics': 7 };
     bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
     bandSets.forEach(function(s){ s.materialize(); });
   });
