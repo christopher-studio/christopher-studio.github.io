@@ -18799,6 +18799,47 @@ function precacheProgressRaw() {
          instance was storing moments ago). */
       p.running = !!st.started && (precacheRunning ||
         !!(st.live && st.live.now && (Date.now() - (st.live.at || 0)) < 20000));
+      if (p.saved === 0 && p.started) {
+        /* Ledger-zero reality check ("0% again" fix, 2026-12-26):
+           the reply used to trust the ledger alone. When the
+           ledger's counts are lost — both copies unreadable, or
+           never flushed because the worker was killed before the
+           first flush landed — while the downloaded files
+           themselves survive in the library caches, the portal
+           reported "0 of N saved" with a round running, which is
+           indistinguishable from total loss; and the number only
+           recovered when a round's baseline flush landed, which
+           on iOS (worker parked aggressively) could take a whole
+           visit, every visit. So when the ledger says "started
+           but nothing saved", count the caches directly for THIS
+           reply and write the rebuilt counts back into the
+           ledger: the display is the real state at once, and
+           stays honest afterwards. If the enumeration also finds
+           nothing, the library really is gone and 0 is the
+           truth. The enumeration runs only on this path, so the
+           normal reply stays one small cache read. */
+        return storedSets(true).then(function (sets) {
+          var lh = getListHrefs();
+          var cc = 0, cf = 0, i;
+          for (i = 0; i < lh.core.length; i++) { if (sets.same[lh.core[i]]) cc++; }
+          for (i = 0; i < lh.full.length; i++) { if (sets.same[lh.full[i]]) cf++; }
+          for (i = 0; i < lh.xdom.length; i++) { if (sets.xdom[lh.xdom[i]]) cf++; }
+          if (cc + cf === 0) return reconcile(p, st.givenUp || []);
+          p.coreSaved = cc; p.fullSaved = cf; p.saved = cc + cf;
+          p.rooms = roomCounts(sets);
+          st.counts = { coreSaved: cc, fullSaved: cf, rooms: p.rooms };
+          st.savedAt = Date.now();
+          var body = JSON.stringify(st);
+          var headers = { "Content-Type": "application/json" };
+          return c.put(PRECACHE_STATE, new Response(body, { headers: headers }))
+            .catch(function () {})
+            .then(function () {
+              return c.put(PRECACHE_STATE_BACKUP, new Response(body, { headers: headers }));
+            })
+            .catch(function () {})
+            .then(function () { return reconcile(p, st.givenUp || []); });
+        }).catch(function () { return reconcile(p, st.givenUp || []); });
+      }
       return reconcile(p, st.givenUp || []);
     }).catch(function () { return base(); });
   }
