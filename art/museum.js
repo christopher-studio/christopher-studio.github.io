@@ -1119,14 +1119,20 @@ function drawPlate(pl) {
 }
 function buildScene() {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  prMax = Math.min(2, window.devicePixelRatio || 1);
+  renderer.setPixelRatio(prMax);
   renderer.outputEncoding = THREE.sRGBEncoding;
   /* interior upgrade (2026-12-25): cinematic tone mapping and soft
      shadows — the render base for the dream-standard gallery */
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  /* light+perf fix (2026-12-25): the key light is static per room,
+     so its shadow map is baked once per room change (the interval
+     below sets needsUpdate) instead of re-rendering every frame */
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   glHost.appendChild(renderer.domElement);
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x14100d);
@@ -1135,8 +1141,8 @@ function buildScene() {
   camera.rotation.order = "YXZ";
   rayc = new THREE.Raycaster();
   texLoader = new THREE.TextureLoader();
-  scene.add(new THREE.HemisphereLight(0xfff3e0, 0x33291d, 0.85));
-  scene.add(new THREE.AmbientLight(0xffe9c4, 0.22));
+  scene.add(new THREE.HemisphereLight(0xfff3e0, 0x33291d, 0.78));
+  scene.add(new THREE.AmbientLight(0xffe9c4, 0.18));
 
   /* --- 3D quality standard (2026-12-24): code-generated textures,
      per-material roughness/metalness, generated bump and a generated
@@ -1382,7 +1388,10 @@ function buildScene() {
   var matToplight = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffdf9e, emissiveIntensity: 1.25, roughness: 1.0, metalness: 0.0 });
   var matPlate = new THREE.MeshStandardMaterial({ color: 0x77603a, roughness: 0.42, metalness: 1.0, envMapIntensity: 1.1 });
   var matLiner = new THREE.MeshStandardMaterial({ map: linerTex, roughness: 0.96, metalness: 0.0 });
-  var matGlass = new THREE.MeshStandardMaterial({ color: 0xdfe9ea, transparent: true, opacity: 0.05, roughness: 0.06, metalness: 0.0, envMapIntensity: 1.5, depthWrite: false });
+  /* light fix (2026-12-25): renamed from matGlass — a second
+     `var matGlass` below (the display-case glass, opacity 0.20)
+     overwrote this one before ikBuild ran, veiling every work. */
+  var matGlassArt = new THREE.MeshStandardMaterial({ color: 0xdfe9ea, transparent: true, opacity: 0.025, roughness: 0.06, metalness: 0.0, envMapIntensity: 0.7, depthWrite: false });
   var matPoolW = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false });
   var matPoolF = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false });
   var matShaft = new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
@@ -1427,7 +1436,7 @@ function buildScene() {
     }
     mk(IK.plate, boxGeo, matPlate);
     mk(IK.liner, planeGeo, matLiner);
-    mk(IK.glass, planeGeo, matGlass);
+    mk(IK.glass, planeGeo, matGlassArt);
     mk(IK.poolW, planeGeo, matPoolW);
     mk(IK.poolF, planeGeo, matPoolF);
     mk(IK.track, boxGeo, matTrack);
@@ -1660,7 +1669,11 @@ function buildScene() {
     frame.rotation.y = p.rotY;
     g.add(frame);
     p.frameMesh = frame;
-    p.mat = new THREE.MeshStandardMaterial({ color: 0x4a4238, roughness: 0.92, metalness: 0.0, emissive: 0x4d4d4d, emissiveIntensity: 1.0 });
+    /* light fix (2026-12-25): the work itself is shown exactly as
+       its texture — unlit and untone-mapped — so the gallery light
+       can never wash it out or shift its colours. The lit frame,
+       liner, glass and pools around it keep the gallery feel. */
+    p.mat = new THREE.MeshBasicMaterial({ color: 0x4a4238, toneMapped: false });
     var art = new THREE.Mesh(planeGeo, p.mat);
     art.scale.set(p.dw, p.dh, 1);
     art.position.set(p.x, p.y, p.z);
@@ -1825,7 +1838,16 @@ function buildScene() {
     o.castShadow = true; o.receiveShadow = true;
   });
   ikBuild();
-  var rigLights = [];
+  /* light+perf fix (2026-12-25): the wall-run rig is a fixed pool
+     of spotlights, reassigned to the nearest wall runs by the 350ms
+     interval below. The old rig built one SpotLight per run (43 in
+     the scene) and toggled .visible by distance — every toggle
+     changed the scene's spotlight count and forced every material's
+     shader to recompile, which is what made walking hitch and
+     occasionally freeze. A constant light count never recompiles,
+     and the pool bounds the fragment cost; runs beyond the pool
+     keep their fake pools of light, as they already did. */
+  var rigRuns = [];
   (function () {
     var groups = {};
     placements.forEach(function (p) {
@@ -1836,14 +1858,20 @@ function buildScene() {
       var ps = groups[k], cx = 0, cz = 0;
       ps.forEach(function (p) { cx += p.x; cz += p.z; });
       cx /= ps.length; cz /= ps.length;
-      var sp = new THREE.SpotLight(0xffb16e, 1.5, 0, 0.62, 1.0, 1.2);
-      sp.position.set(cx + ps[0].nx * 1.5, WALLH - 0.25, cz + ps[0].nz * 1.5);
-      sp.target.position.set(cx, 1.5, cz);
-      scene.add(sp); scene.add(sp.target);
-      rigLights.push({ sp: sp, x: cx, z: cz });
+      rigRuns.push({ x: cx, z: cz, px: cx + ps[0].nx * 1.5, pz: cz + ps[0].nz * 1.5, pts: ps.map(function (p) { return [p.x, p.z]; }) });
     });
   })();
-  var keySpot = new THREE.SpotLight(0xffe2b0, 0.9, 0, 0.95, 1.0, 1.0);
+  var RIG_N = 6, RIG_I = 1.1;
+  var rigPool = [];
+  for (var rpi = 0; rpi < RIG_N; rpi++) {
+    var rsp = new THREE.SpotLight(0xffb16e, 0, 0, 0.62, 1.0, 1.2);
+    rsp.position.set(0, -10, 0);
+    rsp.target.position.set(0, 0, 0);
+    scene.add(rsp); scene.add(rsp.target);
+    rigPool.push(rsp);
+  }
+  var keySpot = new THREE.SpotLight(0xffe2b0, 0.8, 0, 0.95, 1.0, 1.0);
+  var keyRoom = null;
   keySpot.castShadow = true;
   keySpot.shadow.mapSize.set(1024, 1024);
   keySpot.shadow.camera.near = 0.5;
@@ -1877,21 +1905,42 @@ function buildScene() {
   setInterval(function () {
     if (!M.open || !camera || !scene) return;
     var cp = camera.position;
-    for (var i = 0; i < rigLights.length; i++) {
-      var rl = rigLights[i];
-      var on = Math.hypot(rl.x - cp.x, rl.z - cp.z) < 14;
-      if (rl.sp.visible !== on) rl.sp.visible = on;
+    /* assign the fixed spotlight pool to the nearest wall runs.
+       Distance is to the run's nearest work, not its centre: a long
+       run's centre can sit 14m+ from a visitor standing at one of
+       its works, which left whole runs unlit under the old metric. */
+    var near = rigRuns.map(function (r) {
+      var d = Infinity;
+      for (var pi2 = 0; pi2 < r.pts.length; pi2++) d = Math.min(d, Math.hypot(r.pts[pi2][0] - cp.x, r.pts[pi2][1] - cp.z));
+      return { r: r, d: d };
+    }).sort(function (a, b) { return a.d - b.d; });
+    for (var i = 0; i < rigPool.length; i++) {
+      var sp2 = rigPool[i], slot = near[i];
+      if (slot && slot.d < 16) {
+        sp2.position.set(slot.r.px, WALLH - 0.25, slot.r.pz);
+        sp2.target.position.set(slot.r.x, 1.5, slot.r.z);
+        sp2.intensity = RIG_I;
+      } else sp2.intensity = 0;
+      sp2.target.updateMatrixWorld();
     }
     var room = null;
     for (var j = 0; j < rooms.length; j++) {
       var r = rooms[j];
       if (cp.x >= r.x0 && cp.x <= r.x1 && cp.z >= r.zN && cp.z <= r.zS) { room = r; break; }
     }
-    if (room) {
-      keySpot.visible = true;
-      keySpot.position.set((room.x0 + room.x1) / 2, WALLH - 0.15, (room.zN + room.zS) / 2);
-      keySpot.target.position.set(cp.x, 0, cp.z);
-    } else keySpot.visible = false;
+    /* the key light is static per room: it aims at the room centre
+       rather than following the visitor, and its shadow map is
+       refreshed only when the room changes */
+    if (room !== keyRoom) {
+      keyRoom = room;
+      if (room) {
+        keySpot.intensity = 0.8;
+        keySpot.position.set((room.x0 + room.x1) / 2, WALLH - 0.15, (room.zN + room.zS) / 2);
+        keySpot.target.position.set((room.x0 + room.x1) / 2, 0, (room.zN + room.zS) / 2);
+        keySpot.target.updateMatrixWorld();
+      } else keySpot.intensity = 0;
+      renderer.shadowMap.needsUpdate = true;
+    }
     if (dustPts) dustPts.position.y = Math.sin(Date.now() * 0.00016) * 0.12;
   }, 350);
   bindInput(renderer.domElement);
@@ -1905,7 +1954,7 @@ function setWorkTexture(p, level) {
   p.texLevel = level;
   if (p.tex) { p.tex.dispose(); p.tex = null; }
   if (!level) {
-    p.mat.map = null; p.mat.emissiveMap = null; p.mat.color.set(0x4a4238); p.mat.needsUpdate = true;
+    p.mat.map = null; p.mat.color.set(0x4a4238); p.mat.needsUpdate = true;
     return;
   }
   var url = level === "lg" ? (p.w.imgLg || p.w.img) : p.w.img;
@@ -1914,7 +1963,7 @@ function setWorkTexture(p, level) {
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
     p.tex = tex;
-    p.mat.map = tex; p.mat.emissiveMap = tex; p.mat.color.set(0xffffff); p.mat.needsUpdate = true;
+    p.mat.map = tex; p.mat.color.set(0xffffff); p.mat.needsUpdate = true;
   }, undefined, function () { p.texLevel = "err"; });
 }
 /* ---------------- real 3D models ----------------
@@ -2000,15 +2049,26 @@ function loadModel(p) {
 function texTick(force) {
   if (!renderer) return;
   var cp = camera.position;
+  /* perf fix (2026-12-25): texture upgrades are budgeted — at
+     most 3 loads start per tick, nearest first, the rest wait for
+     the next tick — so entering a room no longer fires a burst of
+     image decodes and GPU uploads into the same moment. Downgrades
+     (which free GPU memory) and error retries stay immediate, and
+     the forced build-time pass still loads everything at once. */
+  var upgrades = [];
   placements.forEach(function (p) {
     var d = Math.hypot(p.x - cp.x, p.z - cp.z);
     if (p.group) p.group.visible = d < 46;
-    setWorkTexture(p, d < 7.5 ? "lg" : d < 30 ? "sm" : null);
+    var want = d < 7.5 ? "lg" : d < 30 ? "sm" : null;
+    if (!want || p.texLevel === "err" || force) setWorkTexture(p, want);
+    else if (want !== p.texLevel) upgrades.push({ p: p, want: want, d: d });
     if (p.model && p.modelState === "idle") {
       var dm = Math.hypot(p.modelPos.x - cp.x, p.modelPos.z - cp.z);
       if (dm < 34) loadModel(p);
     }
   });
+  upgrades.sort(function (a, b) { return a.d - b.d; });
+  for (var ui = 0; ui < Math.min(3, upgrades.length); ui++) setWorkTexture(upgrades[ui].p, upgrades[ui].want);
   for (var fi = 0; fi < furnGroups.length; fi++) {
     var fg = furnGroups[fi];
     fg.g.visible = Math.hypot(fg.x - cp.x, fg.z - cp.z) < 46;
@@ -3266,6 +3326,7 @@ document.addEventListener("webkitfullscreenchange", onFsChange);
 
 /* ---------------- loop / resize / open / close ---------------- */
 var rafId = null, lastTs = 0, lastEra = "", texAcc = 0;
+var prMax = 2, prEma = 16, prNext = 0;
 function onResize() {
   if (!renderer || !camera) return;
   var w = view.clientWidth, h = view.clientHeight;
@@ -3342,6 +3403,17 @@ function animate(ts) {
   if (s && s.era !== lastEra) { lastEra = s.era; refreshHud(); }
   texAcc += dt;
   if (texAcc > 0.35) { texAcc = 0; texTick(); }
+  /* adaptive resolution (2026-12-25): when frames run long, step
+     the pixel ratio down toward 1.0; when headroom returns, step
+     back up toward prMax. The CSS size never changes, so layout
+     and framing are untouched — only render resolution breathes. */
+  prEma = prEma * 0.96 + (dt * 1000) * 0.04;
+  if (ts > prNext) {
+    prNext = ts + 2000;
+    var curPr = renderer.getPixelRatio();
+    if (prEma > 26 && curPr > 1.01) { renderer.setPixelRatio(Math.max(1, Math.round((curPr - 0.25) * 100) / 100)); onResize(); }
+    else if (prEma < 12.5 && curPr < prMax) { renderer.setPixelRatio(Math.min(prMax, Math.round((curPr + 0.25) * 100) / 100)); onResize(); }
+  }
   renderer.render(scene, camera);
   M.frames++;
   if (!M.fpsT) M.fpsT = ts;
