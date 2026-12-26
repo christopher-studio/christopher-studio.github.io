@@ -1,9 +1,7 @@
 {
- "version": 1,
- "target": "comics/img/cover-020.jpg",
- "sha256": "d4c7fa637ed70c1831651e8adb9d58c9abe8a0a84daa41229e641d303cbb7743",
- "size": 112516,
+ "target": "games/img/g52939.webp",
+ "sha256": "4326177012e7dc8b3524870cd1cd85e8bae4746aa8762b3036b157e31c3aaf4f",
  "parts": [
-  ".muse-ingest/chunks/cover-020.jpg.part000"
+  ".muse-ingest/chunks/games_img_g52939.webp.part000.b64"
  ]
 }
