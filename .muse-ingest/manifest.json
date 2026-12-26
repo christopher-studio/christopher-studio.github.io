@@ -1,11 +1,10 @@
 {
  "parts": [
-  ".muse-ingest/chunks/portal-views.ko.js.part000.b64",
-  ".muse-ingest/chunks/portal-views.ko.js.part001.b64",
-  ".muse-ingest/chunks/portal-views.ko.js.part002.b64",
-  ".muse-ingest/chunks/portal-views.ko.js.part003.b64",
-  ".muse-ingest/chunks/portal-views.ko.js.part004.b64"
+  ".muse-ingest/chunks/portal-views.de.js.part000.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part001.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part002.b64",
+  ".muse-ingest/chunks/portal-views.de.js.part003.b64"
  ],
- "sha256": "94e9b5c349ec6521e785d3b92165470a367695ce5dda2a742233d3af6f65c2d6",
- "target": "portal-views.ko.js"
+ "sha256": "9db1ccf011f4b6e312a54d83bc66bbce90408bfd2465ccbf857a45f6a2a97504",
+ "target": "portal-views.de.js"
 }
