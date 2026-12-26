@@ -523,6 +523,45 @@ function netcultLoader(){
       langLocked: true };
   });
 }
+/* ネット文化の国別・文化圏別セット：レコードの属性（originCulture.code /
+   country）から生成する。後からレコードが増えても同じ規則でセットに入る。
+   素材は front=名称（日英辞書）→ back=意味の変化（日英辞書）の word モード。
+   4件未満のグループは4択が成立しないためセット化しない。 */
+function netcultCountrySets(){
+  return loadOnce('../netcult/data.js').then(function(){
+    var nc = window.NETCULT;
+    if (!nc || !nc.records) throw new Error('missing NETCULT.records');
+    var conv = function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; };
+    var byCul = {}, culLabel = {}, bySlangCtry = {};
+    nc.records.forEach(function(r){
+      var it = { id: 'nc:' + r.slug, f: r.name, b: r.meaningShift };
+      (byCul[r.originCulture.code] = byCul[r.originCulture.code] || []).push(it);
+      culLabel[r.originCulture.code] = r.originCulture.label;
+      if (r.category === 'slang' && r.country) (bySlangCtry[r.country] = bySlangCtry[r.country] || []).push(it);
+    });
+    var sets = [];
+    Object.keys(byCul).forEach(function(code){
+      var items = byCul[code];
+      if (items.length < 4) return;
+      var lab = culLabel[code] || { ja: code, en: code };
+      sets.push(makeSet({ id: 'netcult-cul:' + code, kind: 'band', mode: 'word', store: studyStore,
+        nameRaw: { ja: 'ネット文化：' + lab.ja, en: 'Internet Culture: ' + lab.en },
+        rawItems: items, unitMode: 'chunks', convert: conv }));
+    });
+    Object.keys(bySlangCtry).forEach(function(cc){
+      var items = bySlangCtry[cc];
+      if (items.length < 4) return;
+      var lab = (nc.countryLabel && nc.countryLabel[cc]) || { ja: cc, en: cc };
+      sets.push(makeSet({ id: 'netcult-slang:' + cc, kind: 'band', mode: 'word', store: studyStore,
+        nameRaw: { ja: 'ネット文化のスラング：' + lab.ja, en: 'Internet slang: ' + lab.en },
+        rawItems: items, unitMode: 'chunks', convert: conv }));
+    });
+    return sets;
+  });
+}
+var COUNTRY_NAMES = { US: { ja: 'アメリカ', en: 'United States' }, UK: { ja: 'イギリス', en: 'United Kingdom' },
+  AU: { ja: 'オーストラリア', en: 'Australia' }, CA: { ja: 'カナダ', en: 'Canada' },
+  NZ: { ja: 'ニュージーランド', en: 'New Zealand' }, JP: { ja: '日本', en: 'Japan' } };
 function extractObject(s, start){
   var depth = 0, inStr = false, escC = false;
   for (var i = start; i < s.length; i++){
@@ -586,6 +625,9 @@ function initBands(){
       nameRaw: r.nameRaw, rawItems: r.rawItems,
       convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
   }).catch(function(e){ console.warn('free-econ load failed', e); }));
+  jobs.push(netcultCountrySets().then(function(sets){
+    sets.forEach(function(s){ bandSets.push(s); });
+  }).catch(function(e){ console.warn('netcult country sets failed', e); }));
   return Promise.all(jobs).then(function(){
     var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6 };
     bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
@@ -611,6 +653,16 @@ function initVocab(){
       if (!list.length) return;
       vocabSets.push(makeSet({ id: 'vocab:' + g.k, kind: 'vocab', mode: 'word', store: vocabStore,
         nameRaw: g.n, unitMode: 'chunks',
+        rawItems: list.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert }));
+    });
+    var slangByCtry = {};
+    data.forEach(function(e){ if (e.g === 'slang' && e.ct) (slangByCtry[e.ct] = slangByCtry[e.ct] || []).push(e); });
+    Object.keys(slangByCtry).forEach(function(cc){
+      var list = slangByCtry[cc].slice().sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
+      if (list.length < 4) return;
+      var nm = COUNTRY_NAMES[cc] || { ja: cc, en: cc };
+      vocabSets.push(makeSet({ id: 'vocab-slang:' + cc, kind: 'vocab', mode: 'word', store: vocabStore,
+        nameRaw: { ja: 'スラング（' + nm.ja + '）', en: 'Slang (' + nm.en + ')' }, unitMode: 'chunks',
         rawItems: list.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert }));
     });
     var groupNames = {};
