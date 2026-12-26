@@ -124,6 +124,8 @@
   <div class="frow" id="eraRow"><span class="flabel" data-i18n="eraLabel"></span></div>
   <div class="frow" id="catRow"><span class="flabel" data-i18n="catLabel"></span></div>
   <div class="frow" id="culRow"><span class="flabel" data-i18n="culLabel"></span></div>
+  <div class="frow" id="countryRow"><span class="flabel" data-i18n="countryLabel"></span></div>
+  <div class="frow" id="langRow"><span class="flabel" data-i18n="langLabel"></span></div>
 </div>
 <main>
   <div class="count" id="count"></div>
@@ -147,7 +149,7 @@ var D = window.NETCULT; if(!D) return;
 var LANGS = D.langs;               // 10言語の構造（試作は ja/en 充足）
 var UI = D.ui;                     // UI文言（ja/en）
 var RECORDS = D.records;
-var state = { lang:'ja', era:'all', cat:'all', cul:'all', q:'' };
+var state = { lang:'ja', era:'all', cat:'all', cul:'all', country:'all', langS:'all', q:'' };
 try{ var saved = localStorage.getItem('netcult-lang'); if(saved && UI[saved]) state.lang = saved; }catch(e){}
 
 function t(key){ var d = UI[state.lang] || UI.en; return d[key] || UI.en[key] || key; }
@@ -201,6 +203,8 @@ function filtered(){
     if(state.era!=='all' && r.era!==state.era) return false;
     if(state.cat!=='all' && r.category!==state.cat) return false;
     if(state.cul!=='all' && r.originCulture.code!==state.cul) return false;
+    if(state.country!=='all' && r.country!==state.country) return false;
+    if(state.langS!=='all' && D.langSphere[r.originCulture.code]!==state.langS) return false;
     if(q){
       var hay = [r.name.ja,r.name.en,r.name.original, r.origin.platform, r.originCulture.labelEn].join(' ').toLowerCase();
       if(hay.indexOf(q)<0) return false;
@@ -300,7 +304,8 @@ function openDetail(slug){
     + '<h3>'+esc(t('hOrigin'))+'</h3>' + originHtml
     + (workHtml? '<h3>'+esc(t('hWork'))+'</h3>'+workHtml : '')
     + '<h3>'+esc(t('hSpread'))+'</h3><p>'+esc(L(r.spread))+'</p>'
-    + '<h3>'+esc(t('hPeak'))+'</h3><p>'+esc(r.peak.evidence)+'</p>'
+    + (r.peak && r.peak.evidence? '<h3>'+esc(t('hPeak'))+'</h3><p>'+esc(r.peak.evidence)+'</p>' : '')
+    + (r.vocabVid? '<h3>'+esc(t('hVocab'))+'</h3><p><a class="worklink" href="../vocab/?vid='+esc(r.vocabVid)+'">'+esc(t('vocabLink'))+'</a></p>' : '')
     + '<h3>'+esc(t('hMeaning'))+'</h3><p>'+esc(L(r.meaningShift))+'</p>'
     + relHtml
     + '<h3>'+esc(t('hExplain'))+'</h3>'
@@ -334,6 +339,16 @@ function renderFilters(){
   chipRow('eraRow','era', Object.keys(D.eraLabel).map(function(k){return {id:k,label:D.eraLabel[k]};}), eraCounts);
   chipRow('catRow','cat', Object.keys(D.catLabel).map(function(k){return {id:k,label:D.catLabel[k]};}), catCounts);
   chipRow('culRow','cul', culOrder.map(function(k){return {id:k,label:culs[k].label};}), culCounts);
+  var ctryCounts={}, sphCounts={};
+  RECORDS.forEach(function(r){
+    if(r.country) ctryCounts[r.country]=(ctryCounts[r.country]||0)+1;
+    var sp = D.langSphere[r.originCulture.code];
+    if(sp) sphCounts[sp]=(sphCounts[sp]||0)+1;
+  });
+  var ctryOrder = Object.keys(ctryCounts).sort(function(a,b){ return ctryCounts[b]-ctryCounts[a] || (a<b?-1:1); });
+  chipRow('countryRow','country', ctryOrder.map(function(k){return {id:k,label:(D.countryLabel[k]||{ja:k,en:k})};}), ctryCounts);
+  var sphOrder = Object.keys(sphCounts).sort(function(a,b){ return sphCounts[b]-sphCounts[a] || (a<b?-1:1); });
+  chipRow('langRow','langS', sphOrder.map(function(k){return {id:k,label:(D.sphereLabel[k]||{ja:k,en:k})};}), sphCounts);
 }
 function renderAll(){ renderChrome(); renderStudy(); renderFilters(); renderWall(); renderWorks(); }
 var studyOpen=false;

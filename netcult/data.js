@@ -49,7 +49,11 @@ window.NETCULT = {
    "eraLabel": "時代",
    "catLabel": "種類",
    "culLabel": "発祥",
+   "countryLabel": "国・地域",
+   "langLabel": "言語圏",
    "all": "全部",
+   "hVocab": "VOCAB（単語帳）にも載っている",
+   "vocabLink": "単語帳でこの語を見る",
    "showing": "表示",
    "noHit": "まだ無い — この条件のレコードはまだありません。",
    "worksTitle": "作品から辿る（この作品から生まれたミーム）",
@@ -91,7 +95,11 @@ window.NETCULT = {
    "eraLabel": "Era",
    "catLabel": "Type",
    "culLabel": "Origin",
+   "countryLabel": "Country / region",
+   "langLabel": "Language sphere",
    "all": "All",
+   "hVocab": "Also in VOCAB (the word book)",
+   "vocabLink": "See this word in the word book",
    "showing": "Showing",
    "noHit": "Not yet — there is no record for this filter yet.",
    "worksTitle": "Start from the work (memes born from this work)",
@@ -130,7 +138,7 @@ window.NETCULT = {
  "study": {
   "ja": {
    "title": "ミーム学の基礎 — この部屋の読み方",
-   "intro": "ミーム学（meme studies／memetics）は、ミームを「人から人へコピーされながら広がる文化の単位」として捉え、その広がり方と変わり方を研究する学問です。1976年にリチャード・ドーキンスが『利己的な遺伝子』で「ミーム」という言葉を作り、インターネット時代にメディア研究として組み直されました。この部屋の214件は、起源を裏取りするだけでなく、この学問の物差しで読めるように並べています。各カードの「ミーム学の視点」が、その読みを1件ずつ書いたものです。",
+   "intro": "ミーム学（meme studies／memetics）は、ミームを「人から人へコピーされながら広がる文化の単位」として捉え、その広がり方と変わり方を研究する学問です。1976年にリチャード・ドーキンスが『利己的な遺伝子』で「ミーム」という言葉を作り、インターネット時代にメディア研究として組み直されました。この部屋の243件は、起源を裏取りするだけでなく、この学問の物差しで読めるように並べています。各カードの「ミーム学の視点」が、その読みを1件ずつ書いたものです。",
    "concepts": [
     {
      "title": "複製子としてのミーム（ドーキンス）",
@@ -169,13 +177,23 @@ window.NETCULT = {
      "examples": [
       "pepe-the-frog"
      ]
+    },
+    {
+     "title": "言葉も複製子である",
+     "body": "複製子は画像や動画だけではありません。lol、noob、pwnのような言葉そのものも、コピーされ、変異し、選択されて生き残ります。pwnはownのタイプミスという「突然変異」が正しい綴りに勝った例、basedは侮蔑語から肯定へと意味が2回反転した例です。ネット発祥のスラングは、この部屋では発祥（いつ・どこで・何から）と広がり方と意味の変化を追える形で収載しています。ネット以前からある一般の英語スラングはVOCAB（単語帳）の「スラング」ジャンルにあり、重なる語は互いにリンクしています。",
+     "examples": [
+      "lol",
+      "pwn",
+      "based",
+      "ok-boomer"
+     ]
     }
    ],
    "sources": "原典：Richard Dawkins『The Selfish Gene』（1976、第11章「Memes: the new replicators」）／Susan Blackmore『The Meme Machine』（1999）／Limor Shifman『Memes in Digital Culture』（MIT Press、2013）／Henry Jenkins, Sam Ford, Joshua Green『Spreadable Media』（2013）"
   },
   "en": {
    "title": "Meme studies basics — how to read this room",
-   "intro": "Meme studies (memetics) treats memes as units of culture that spread by being copied from person to person, and studies how they travel and how they change. Richard Dawkins coined the word \"meme\" in The Selfish Gene (1976); in the internet era the idea was rebuilt as a branch of media research. The 214 records in this room are arranged to be read with that discipline's measures, not only to have their origins checked — the \"Meme-studies viewpoint\" on each card is that reading, one record at a time.",
+   "intro": "Meme studies (memetics) treats memes as units of culture that spread by being copied from person to person, and studies how they travel and how they change. Richard Dawkins coined the word \"meme\" in The Selfish Gene (1976); in the internet era the idea was rebuilt as a branch of media research. The 243 records in this room are arranged to be read with that discipline's measures, not only to have their origins checked — the \"Meme-studies viewpoint\" on each card is that reading, one record at a time.",
    "concepts": [
     {
      "title": "The meme as replicator (Dawkins)",
@@ -213,6 +231,16 @@ window.NETCULT = {
      "body": "Once a meme spreads, it leaves its makers' hands and gets dressed in new meanings. A harmless character recast as a political symbol — \"meaning capture\" — is one of meme studies' major research themes. The \"How the meaning shifted\" section of each record exists to trace that history of capture.",
      "examples": [
       "pepe-the-frog"
+     ]
+    },
+    {
+     "title": "Words are replicators too",
+     "body": "Replicators are not only images and videos. Words themselves — lol, noob, pwn — are copied, mutated and selected for survival. Pwn is a mutation (a typo of \"own\") that beat the correct spelling; based flipped meaning twice, from slur to affirmation to political badge. Internet-born slang in this room is recorded so that its origin (when, where, from what), its spread and its meaning shifts can all be traced. General English slang that predates the internet lives in VOCAB (the word book) under its \"Slang\" genre, and words that belong to both are linked both ways.",
+     "examples": [
+      "lol",
+      "pwn",
+      "based",
+      "ok-boomer"
      ]
     }
    ],
@@ -277,6 +305,207 @@ window.NETCULT = {
    "en": "Dead / past its peak"
   }
  },
+ "countryLabel": {
+  "JP": {
+   "ja": "日本",
+   "en": "Japan"
+  },
+  "US": {
+   "ja": "アメリカ",
+   "en": "United States"
+  },
+  "UK": {
+   "ja": "イギリス",
+   "en": "United Kingdom"
+  },
+  "AU": {
+   "ja": "オーストラリア",
+   "en": "Australia"
+  },
+  "CA": {
+   "ja": "カナダ",
+   "en": "Canada"
+  },
+  "ID": {
+   "ja": "インドネシア",
+   "en": "Indonesia"
+  },
+  "PL": {
+   "ja": "ポーランド",
+   "en": "Poland"
+  },
+  "TR": {
+   "ja": "トルコ",
+   "en": "Türkiye"
+  },
+  "DE": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "IN": {
+   "ja": "インド",
+   "en": "India"
+  },
+  "MX": {
+   "ja": "メキシコ",
+   "en": "Mexico"
+  },
+  "ES": {
+   "ja": "スペイン",
+   "en": "Spain"
+  },
+  "KR": {
+   "ja": "韓国",
+   "en": "South Korea"
+  },
+  "BR": {
+   "ja": "ブラジル",
+   "en": "Brazil"
+  },
+  "PT": {
+   "ja": "ポルトガル",
+   "en": "Portugal"
+  },
+  "GE": {
+   "ja": "ジョージア",
+   "en": "Georgia"
+  },
+  "PK": {
+   "ja": "パキスタン",
+   "en": "Pakistan"
+  },
+  "TH": {
+   "ja": "タイ",
+   "en": "Thailand"
+  },
+  "VN": {
+   "ja": "ベトナム",
+   "en": "Vietnam"
+  },
+  "AR": {
+   "ja": "アルゼンチン",
+   "en": "Argentina"
+  },
+  "CL": {
+   "ja": "チリ",
+   "en": "Chile"
+  },
+  "CO": {
+   "ja": "コロンビア",
+   "en": "Colombia"
+  },
+  "CN": {
+   "ja": "中国",
+   "en": "China"
+  },
+  "NZ": {
+   "ja": "ニュージーランド",
+   "en": "New Zealand"
+  }
+ },
+ "langSphere": {
+  "ja": "ja",
+  "en": "en",
+  "zh": "zh",
+  "ko": "ko",
+  "fr": "fr",
+  "es": "es",
+  "de": "de",
+  "ar": "ar",
+  "ru": "ru",
+  "pt": "pt",
+  "id": "id",
+  "pl": "pl",
+  "tr": "tr",
+  "th": "th",
+  "vi": "vi",
+  "fa": "fa",
+  "mx": "es",
+  "cl": "es",
+  "co": "es",
+  "in": "hi",
+  "pk": "ur",
+  "ge": "ka",
+  "jp-us": null
+ },
+ "sphereLabel": {
+  "ja": {
+   "ja": "日本語圏",
+   "en": "Japanese sphere"
+  },
+  "en": {
+   "ja": "英語圏",
+   "en": "English sphere"
+  },
+  "zh": {
+   "ja": "中国語圏",
+   "en": "Chinese sphere"
+  },
+  "ko": {
+   "ja": "韓国語圏",
+   "en": "Korean sphere"
+  },
+  "fr": {
+   "ja": "フランス語圏",
+   "en": "French sphere"
+  },
+  "es": {
+   "ja": "スペイン語圏",
+   "en": "Spanish sphere"
+  },
+  "de": {
+   "ja": "ドイツ語圏",
+   "en": "German sphere"
+  },
+  "ar": {
+   "ja": "アラビア語圏",
+   "en": "Arabic sphere"
+  },
+  "ru": {
+   "ja": "ロシア語圏",
+   "en": "Russian sphere"
+  },
+  "pt": {
+   "ja": "ポルトガル語圏",
+   "en": "Portuguese sphere"
+  },
+  "id": {
+   "ja": "インドネシア語圏",
+   "en": "Indonesian sphere"
+  },
+  "pl": {
+   "ja": "ポーランド語圏",
+   "en": "Polish sphere"
+  },
+  "tr": {
+   "ja": "トルコ語圏",
+   "en": "Turkish sphere"
+  },
+  "th": {
+   "ja": "タイ語圏",
+   "en": "Thai sphere"
+  },
+  "vi": {
+   "ja": "ベトナム語圏",
+   "en": "Vietnamese sphere"
+  },
+  "fa": {
+   "ja": "ペルシア語圏",
+   "en": "Persian sphere"
+  },
+  "hi": {
+   "ja": "ヒンディー語圏",
+   "en": "Hindi sphere"
+  },
+  "ur": {
+   "ja": "ウルドゥー語圏",
+   "en": "Urdu sphere"
+  },
+  "ka": {
+   "ja": "ジョージア語圏",
+   "en": "Georgian sphere"
+  }
+ },
  "records": [
   {
    "slug": "mona-giko-neko",
@@ -316,6 +545,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "kusa",
@@ -402,6 +633,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "mona-giko-neko",
@@ -483,6 +716,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "insta-bae",
@@ -575,6 +810,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "omae-wa-mou-shindeiru",
@@ -676,6 +913,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "its-over-9000",
@@ -783,6 +1022,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "omae-wa-mou-shindeiru",
@@ -865,6 +1106,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "gangnam-style",
@@ -954,6 +1197,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "riajuu",
@@ -1037,6 +1282,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "insta-bae",
@@ -1119,6 +1366,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [
     {
      "slug": "pepe-the-frog",
@@ -1211,6 +1460,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "doge",
@@ -1293,6 +1544,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "ES",
+   "vocabVid": null,
    "related": [
     {
      "slug": "woman-yelling-at-a-cat",
@@ -1375,6 +1628,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "success-kid",
@@ -1457,6 +1712,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "grumpy-cat",
@@ -1539,6 +1796,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "harlem-shake",
@@ -1621,6 +1880,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "ppap",
@@ -1703,6 +1964,8 @@ window.NETCULT = {
    },
    "status": "dead",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "gangnam-style",
@@ -1792,6 +2055,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "distracted-boyfriend",
@@ -1893,6 +2158,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "omae-wa-mou-shindeiru",
@@ -1992,6 +2259,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "shut-up-and-take-my-money",
@@ -2084,6 +2353,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "surprised-pikachu",
@@ -2176,6 +2447,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "hitler-rant-parodies",
@@ -2269,6 +2542,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -2351,6 +2626,8 @@ window.NETCULT = {
      "en": "Downfall (Der Untergang)"
     }
    },
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "el-risitas",
@@ -2443,6 +2720,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "its-over-9000",
@@ -2526,6 +2805,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -2600,6 +2881,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "emotional-damage",
@@ -2682,6 +2965,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [
     {
      "slug": "ok-boomer",
@@ -2771,6 +3056,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "preved-medved",
@@ -2853,6 +3140,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "gapbunssa",
@@ -2936,6 +3225,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "gapbunssa",
@@ -3020,6 +3311,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "muyaho",
@@ -3103,6 +3396,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "KR",
+   "vocabVid": null,
    "related": [
     {
      "slug": "harlem-shake",
@@ -3193,6 +3488,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "ES",
+   "vocabVid": null,
    "related": [
     {
      "slug": "hitler-rant-parodies",
@@ -3275,6 +3572,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "BR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3349,6 +3648,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "preved-medved",
@@ -3432,6 +3733,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [
     {
      "slug": "cao-ni-ma-grass-mud-horse",
@@ -3522,6 +3825,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "GE",
+   "vocabVid": null,
    "related": [
     {
      "slug": "emotional-damage",
@@ -3604,6 +3909,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3678,6 +3985,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3752,6 +4061,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3826,6 +4137,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3900,6 +4213,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -3974,6 +4289,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4048,6 +4365,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4122,6 +4441,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4196,6 +4517,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4271,6 +4594,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4346,6 +4671,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "IN",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4420,6 +4747,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "PK",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4503,6 +4832,8 @@ window.NETCULT = {
      "en": "Saath Nibhaana Saathiya"
     }
    },
+   "country": "IN",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4578,6 +4909,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "ID",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4652,6 +4985,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "TH",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4727,6 +5062,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "VN",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4802,6 +5139,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "ID",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4877,6 +5216,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "ID",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -4951,6 +5292,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "ID",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5025,6 +5368,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "ID",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5100,6 +5445,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5174,6 +5521,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "ES",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5249,6 +5598,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "MX",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5324,6 +5675,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "MX",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5400,6 +5753,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "AR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5475,6 +5830,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "CL",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5551,6 +5908,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5626,6 +5985,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5701,6 +6062,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "CO",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5776,6 +6139,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5851,6 +6216,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "PL",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -5925,6 +6292,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "PL",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6000,6 +6369,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "PL",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6075,6 +6446,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "DE",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6150,6 +6523,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "DE",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6226,6 +6601,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "DE",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6301,6 +6678,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6376,6 +6755,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "PL",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6452,6 +6833,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "PT",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6527,6 +6910,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6603,6 +6988,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6678,6 +7065,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6753,6 +7142,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6828,6 +7219,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6902,6 +7295,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -6977,6 +7372,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7059,6 +7456,8 @@ window.NETCULT = {
      "en": "Kemono Friends"
     }
    },
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7142,6 +7541,8 @@ window.NETCULT = {
      "en": "Pop Team Epic"
     }
    },
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7217,6 +7618,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7291,6 +7694,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7365,6 +7770,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7439,6 +7846,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "UK",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7513,6 +7922,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7587,6 +7998,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7661,6 +8074,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7735,6 +8150,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7809,6 +8226,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7883,6 +8302,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -7965,6 +8386,8 @@ window.NETCULT = {
      "en": "Star Wars: Episode I – The Phantom Menace"
     }
    },
+   "country": "CA",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8039,6 +8462,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8113,6 +8538,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "UK",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8187,6 +8614,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8261,6 +8690,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8335,6 +8766,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8410,6 +8843,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8492,6 +8927,8 @@ window.NETCULT = {
      "en": "Black Beatles (Rae Sremmurd)"
     }
    },
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8567,6 +9004,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8641,6 +9080,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8715,6 +9156,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8789,6 +9232,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8863,6 +9308,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -8938,6 +9385,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9012,6 +9461,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9086,6 +9537,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9160,6 +9613,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9234,6 +9689,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9309,6 +9766,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9383,6 +9842,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9458,6 +9919,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9532,6 +9995,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9608,6 +10073,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9684,6 +10151,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9759,6 +10228,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9835,6 +10306,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9910,6 +10383,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -9986,6 +10461,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10062,6 +10539,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10138,6 +10617,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10214,6 +10695,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10289,6 +10772,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "TR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10364,6 +10849,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10439,6 +10926,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10514,6 +11003,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10590,6 +11081,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "TR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10665,6 +11158,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "TR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10740,6 +11235,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "TR",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10815,6 +11312,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10850,6 +11349,692 @@ window.NETCULT = {
     "https://en.wiktionary.org/wiki/inshallah",
     "https://languagelog.ldc.upenn.edu/nll/?p=48607",
     "https://www.utoronto.ca/news/u-t-course-explores-urban-youth-languages-toronto-and-around-world"
+   ]
+  },
+  {
+   "slug": "lol",
+   "name": {
+    "ja": "lol（エルオーエル）",
+    "en": "lol",
+    "original": "lol",
+    "romaji": "eruooeru"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1989年",
+    "detail": {
+     "en": "Acronym of 'laughing out loud'. Wayne Pearson of Canada claims he coined it on the Calgary BBS Viewline in the 1980s, but he admits the original logs are gone, so the claim is unconfirmed. The earliest verifiable use is the online-abbreviation glossary in the FidoNews newsletter of 8 May 1989, which the OED and linguist Ben Zimmer treat as the first record",
+     "ja": "「laughing out loud（声を出して笑う）」の頭字語。カナダ人Wayne Pearsonが1980年代にCalgaryのBBS「Viewline」で作ったという自称があるが、本人も元のログが残っていないと認めており未確認。確認できる最古の使用は1989年5月8日の電子ニュースレターFidoNewsのオンライン略語一覧で、OEDとBen Zimmerはこれを最古記録とする"
+    },
+    "firstInstance": {
+     "en": "The abbreviation glossary in FidoNews, 8 May 1989 (earliest verifiable record)",
+     "ja": "FidoNews 1989年5月8日号の略語一覧（最古の確認可能な記録）"
+    },
+    "platform": "BBS／FidoNet／Usenet・IRC"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "ViewlineからGEnie、Usenet、IRCへ広がり、1990年代のネット文化の基礎語彙になった。2011年3月、OMGやFYIと同時にOxford English Dictionaryへ収録された",
+    "en": "Spread from Viewline to GEnie, Usenet and IRC, becoming foundational internet vocabulary in the 1990s. Entered the Oxford English Dictionary in March 2011 alongside OMG and FYI"
+   },
+   "peak": {
+    "evidence": "2011年3月にOxford English Dictionaryへ収録（OMG、FYIと同時）",
+    "source": "https://knowyourmeme.com/memes/lol"
+   },
+   "meaningShift": {
+    "ja": "「本当に声を出して笑っている」から、笑いの相槌・文のトーンを和らげる潤滑油へ。実際には笑っていない場面でも置かれ、真面目な文に付けると皮肉にもなる",
+    "en": "From literally laughing aloud to a phatic softener that marks a light tone; it is often typed without any actual laughter, and on a serious sentence it can read as irony"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "leet",
+    "noob"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A compression symbol born to carry emotion in text-only communication: three letters standing in for a facial expression — one of text culture's earliest replicators",
+    "ja": "文字だけの通信で感情を運ぶために生まれた圧縮記号。3文字が「笑い」という表情の代わりをする、テキスト文化の最初期の複製子である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Appended to chat messages and posts to signal amusement or a light tone, similar to a written chuckle",
+     "equivalents": "Roughly the Japanese 'w' or '（笑）'; unlike them it can also sit mid-sentence",
+     "usage": [
+      "that test was brutal lol",
+      "lol no"
+     ],
+     "whyFunny": "It transmits the atmosphere of laughter without any actual laughing, which is exactly what makes it usable as irony"
+    },
+    "ja": {
+     "context": "チャットや投稿の文末に付けて「笑ってるよ」「軽いノリだよ」と伝える。日本の「w」「笑」に近い役割",
+     "equivalents": "「w」「（笑）」に近い。ただしlolは文の途中にも文末にも置ける",
+     "usage": [
+      "that test was brutal lol（あのテストひどかったわw）",
+      "lol no（いやそれはないw）"
+     ],
+     "whyFunny": "真顔で打たれていても笑いの空気だけが伝わる、その割り切りが面白さでもあり皮肉の道具にもなる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — LOL",
+     "url": "https://knowyourmeme.com/memes/lol"
+    },
+    {
+     "label": "Nerdist — history of LOL",
+     "url": "https://nerdist.com/article/lol-history-internet-origins-social-media-cultural-impact-and-relevance/"
+    }
+   ]
+  },
+  {
+   "slug": "leet",
+   "name": {
+    "ja": "leet（リート／1337）",
+    "en": "leet (1337)",
+    "original": "leet / 1337",
+    "romaji": "riito"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1980年代",
+    "detail": {
+     "en": "Shortened from 'elite': on BBSes it meant privileged users with access to files, games and special chats. The hacker group Cult of the Dead Cow is credited with spreading it through its text files. One theory holds that the obfuscated spellings developed to slip banned topics past word filters",
+     "ja": "elite（エリート）の短縮。BBSでファイルや特別チャットへのアクセス権を持つ特権ユーザーを指した。ハッカー集団Cult of the Dead Cowが当時のテキストファイル群で広めたとクレジットされる。一説では、禁止話題を単語フィルターに引っかけずに書くための回避表記として発達した"
+    },
+    "firstInstance": {
+     "en": "1980s BBS culture and Cult of the Dead Cow text files (no single first use can be pinned down)",
+     "ja": "1980年代のBBS文化とCult of the Dead Cowのテキストファイル群（単一の初出は特定できない）"
+    },
+    "platform": "BBS／IRC"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "ハッカー／クラッカー文化からオンラインゲームへ広がり、文字を数字や記号に置き換える表記法（1337speak）自体がミームになった",
+    "en": "Spread from hacker/cracker culture into online gaming; the substitution writing system itself (1337speak) became the meme"
+   },
+   "meaningShift": {
+    "ja": "「特権ユーザー」の身分表示から、「読める者だけが仲間」という暗号ごっこ、そして2000年代には古き良きネット文化へのノスタルジーや自虐の記号へ",
+    "en": "From a badge of privileged status, to an in-group cipher ('if you can read this, you belong'), to a nostalgic, half-ironic emblem of old internet culture"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "pwn",
+    "noob"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A word from an era when spelling itself was an ID card: being able to read it was the membership test — a sorting device unique to text culture",
+    "ja": "表記そのものが身分証だった時代の言葉。読解できることが参加資格になるという、文字文化ならではの選別装置である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Writing that substitutes look-alike digits and symbols for letters, or a person fluent in that culture; written 1337",
+     "equivalents": "No direct Japanese equivalent; roughly 'insider net-speak'",
+     "usage": [
+      "1337 h4x0r",
+      "write it in leet"
+     ],
+     "whyFunny": "The deliberate unreadability is the point — a shibboleth for insiders and a decoding game for everyone else"
+    },
+    "ja": {
+     "context": "文字を似た数字・記号に置換する書き方、またはその文化に通じた人を指す。1337と書く",
+     "equivalents": "日本語に直接の対応はない。「玄人っぽいネット表記」ほどの意味",
+     "usage": [
+      "1337 h4x0r（すごいハッカー、の自虐・冗談）",
+      "write it in leet（リート表記で書く）"
+     ],
+     "whyFunny": "わざわざ読みにくく書く手間そのものが内輪の合言葉で、外の人には解読ゲームになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Leet",
+     "url": "https://en.wikipedia.org/wiki/Leet"
+    }
+   ]
+  },
+  {
+   "slug": "troll",
+   "name": {
+    "ja": "troll（トロール／荒らし）",
+    "en": "troll (trolling)",
+    "original": "trolling",
+    "romaji": "torooru"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1992年",
+    "detail": {
+     "en": "Born on the Usenet group alt.folklore.urban (AFU), where veterans posted worn-out urban legends to see whether newcomers took them seriously — 'trolling for newbies'. The OED's earliest citation is 1992. The word's root is the fishing term (dragging a baited line); the Norse-monster connection is later folk etymology",
+     "ja": "Usenetのalt.folklore.urban（AFU）で生まれた用法。古参が使い古された都市伝説ネタを投稿し、新参が真に受けるかどうかで内輪を見分ける遊びを「trolling for newbies（新参釣り）」と呼んだ。OEDの最古の用例は1992年。語源の本線は釣りのtroll（餌付きの糸を曳く）で、北欧神話の怪物説は後付けの民間語源"
+    },
+    "firstInstance": {
+     "en": "'Trolling for newbies' on alt.folklore.urban (OED's earliest citation: 1992)",
+     "ja": "Usenet alt.folklore.urbanの「trolling for newbies」（OED最古用例は1992年）"
+    },
+    "platform": "Usenet"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "1990年代後半に意味が「悪意ある挑発者」全般へ拡大し、2010年代にはメディアでネットハラスメントとほぼ同義に使われるようになった",
+    "en": "In the late 1990s the meaning widened to any malicious provocateur; by the 2010s mainstream media used it almost as a synonym for online harassment"
+   },
+   "meaningShift": {
+    "ja": "内輪の見分け遊び（釣り）→挑発行為そのもの→嫌がらせ全般。元は「引っかかる側を見る」遊びだったのが、行為者への非難の語に反転した",
+    "en": "From an in-group recognition game, to the act of provoking, to harassment in general — a word that flipped from describing the watchers to condemning the actor"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": "v15412",
+   "related": [
+    "flame-war",
+    "lurker"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A word packed with a community's self-defence logic ('the one who bites is at fault'). Its widening meaning is the history of the in-group's manners failing as the internet filled with newcomers",
+    "ja": "「釣られる側が悪い」という共同体の自己防衛の論理が詰まった語。意味の拡大は、ネットの参加者が増えて内輪の作法が通じなくなった歴史そのものである"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A person who posts provocatively to bait reactions, or the act itself; now used for harassment in general",
+     "equivalents": "Close to the Japanese 'arashi', though the original was a fishing metaphor and a game that included the bitten",
+     "usage": [
+      "don't feed the troll",
+      "he's just trolling"
+     ],
+     "whyFunny": "The inverted etiquette — reacting means losing — is the core of the joke; earnest anger is the fish taking the bait"
+    },
+    "ja": {
+     "context": "わざと挑発的な投稿をして反応を楽しむ人、またはその行為。今は嫌がらせ全般に使う",
+     "equivalents": "「荒らし」が近い。ただし元のtrollは釣りの隠語で、引っかかる側も含めた遊びだった",
+     "usage": [
+      "don't feed the troll（荒らしに餌をやるな＝反応するな）",
+      "he's just trolling（あいつは釣ってるだけだよ）"
+     ],
+     "whyFunny": "「反応した方が負け」という逆転の作法が面白さの核。真面目に怒るほど釣り師の思うつぼになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Internet troll",
+     "url": "https://en.wikipedia.org/wiki/Trolling"
+    },
+    {
+     "label": "Vocabulary.com — trolled",
+     "url": "https://www.vocabulary.com/articles/dictionary/youve-been-trolled/"
+    }
+   ]
+  },
+  {
+   "slug": "lurker",
+   "name": {
+    "ja": "lurker（ラーカー／ROM専）",
+    "en": "lurker",
+    "original": "lurker",
+    "romaji": "raakaa"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1980年代",
+    "detail": {
+     "en": "The verb 'lurk' dates to c.1300. For the online sense — someone who reads but never posts — records disagree: a Usenet glossary definition is dated 1984 (net.movies.sw, via Wordorigins), while the Online Etymology Dictionary gives 1990",
+     "ja": "動詞lurk（潜む）自体は約1300年からある語。オンライン用法では、Usenetの用語集が「読むだけで投稿しない人」と定義した記録が1984年（net.movies.sw、Wordoriginsの引用）と1990年（Online Etymology Dictionary）で食い違う"
+    },
+    "firstInstance": {
+     "en": "Usenet glossary definitions of the reading-only participant (1984 and 1990 datings coexist)",
+     "ja": "Usenetの用語集による定義（1984年説と1990年説が併存）"
+    },
+    "platform": "Usenet／BBS"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "「まずlurkして空気を学べ」というネチケットとセットでフォーラム文化に定着し、RedditやTwitchの視聴者文化まで受け継がれた。初投稿を「delurk（潜伏から出る）」と呼ぶ作法も生まれた",
+    "en": "Settled into forum culture together with the netiquette 'lurk first and learn the room', surviving into Reddit and Twitch viewer culture; a first post could be announced as 'delurking'"
+   },
+   "meaningShift": {
+    "ja": "「潜む者」という少し後ろ暗い響きから、観察して学ぶ正当な参加の形へ。多くのコミュニティで多数派は常にlurkerであることが知られるようになった",
+    "en": "From the slightly shady 'one who lurks' to a legitimate mode of participation — observing and learning; most communities now know lurkers are always the silent majority"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "troll"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Naming the silent participant advanced how online communities understand themselves; Japan's 'ROM-sen' (read-only member) is the same idea invented independently",
+    "ja": "発言しない参加者を名指しできたことが、ネット共同体の自己理解を進めた。ROM専という日本の語とまったく同じ発想が、別々に生まれている"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Someone who reads a community without posting — almost exactly Japan's 'ROM-sen'",
+     "equivalents": "Japanese 'ROM専' is a near-perfect match",
+     "usage": [
+      "I've been lurking here for years",
+      "time to delurk"
+     ],
+     "whyFunny": "Announcing your lurking is a small coming-out: the invisible majority briefly becomes visible"
+    },
+    "ja": {
+     "context": "読むだけで書き込まない人。日本の「ROM専」とほぼ同じ",
+     "equivalents": "「ROM専」がほぼ完全な対応語",
+     "usage": [
+      "I've been lurking here for years（ここ何年もROM専やってます）",
+      "time to delurk（そろそろ初投稿します）"
+     ],
+     "whyFunny": "潜伏を名乗ること自体が小さなカミングアウトで、共同体の「見てるだけ」の多数派が可視化される"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "GenZDecoded — lurker (Wordorigins引用)",
+     "url": "https://genzdecoded.com/blog/lurker/"
+    }
+   ]
+  },
+  {
+   "slug": "flame-war",
+   "name": {
+    "ja": "flame war（フレーム戦争／炎上合戦）",
+    "en": "flame war",
+    "original": "flame war",
+    "romaji": "fureemu woo"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1980年代",
+    "detail": {
+     "en": " 'Flame' is hacker slang older than Usenet, traced by the Jargon File to 1970s ARPANET mailing lists and East-Coast engineering-school slang. It settled on Usenet in the 1980s with the 'FLAME ON / FLAME OFF' ritual, and a thread of exchanged flames became a flame war. There is no single first post or coiner",
+     "ja": "flameはハッカー俗語でUsenet以前からあり、1970年代のARPANETメーリングリストや東海岸の工科大学の俗語に遡るとJargon Fileが記録する。Usenetでは1980年代に「FLAME ON／FLAME OFF」の定型とともに定着し、その応酬がスレッド化したものがflame warと呼ばれた。単一の初出投稿や造語者は存在しない"
+    },
+    "firstInstance": {
+     "en": "1980s Usenet flame culture (no identifiable first use)",
+     "ja": "1980年代Usenetのflame文化（初出は特定できない）"
+    },
+    "platform": "Usenet／ARPANETメーリングリスト"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "alt.flameのような専用グループまで生まれ、フォーラム全般、そしてTwitterやRedditの論争文化へ受け継がれた",
+    "en": "It spawned dedicated groups such as alt.flame and passed into general forum culture, then into Twitter and Reddit argument culture"
+   },
+   "meaningShift": {
+    "ja": "感情的な罵り合い一般を指す語から、様式化された「競技としての口喧嘩」を含む語へ。日本の「炎上」とは違い、燃えるのは話題ではなく参加者同士の応酬である",
+    "en": "From any heated exchange of insults to including a stylised sport of verbal combat. Unlike the Japanese 'enjou', what burns is not the topic but the participants' exchanges"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "troll"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A name for the oldest problem of text-only spaces — what to do with emotional firepower; even the quarantine of dedicated flame groups is part of the community wisdom packed into it",
+    "ja": "テキストだけの場で感情の火力をどう扱うかという、ネット最古の問題に名前を与えた語。専用グループに隔離する作法まで含めて、共同体の知恵が詰まっている"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A thread degenerating into exchanged insults; closer to a duel of replies than to a topic 'going viral in outrage'",
+     "equivalents": "Japanese 'resu-ba' (reply battle) is close",
+     "usage": [
+      "the thread turned into a flame war",
+      "FLAME ON"
+     ],
+     "whyFunny": "Calling an argument a 'war' is deliberate overstatement, and treating it as a spectator sport adds the wink"
+    },
+    "ja": {
+     "context": "スレッドで罵り合いが応酬になること。「炎上」と似るが、こちらは参加者同士の口喧嘩が本体",
+     "equivalents": "「レスバ（レスバトル）」が近い",
+     "usage": [
+      "the thread turned into a flame war（スレッドがレスバ会場になった）",
+      "FLAME ON（煽り開始の宣言、冗談で）"
+     ],
+     "whyFunny": "喧嘩を「戦争」と大げさに呼ぶ誇張と、様式美として楽しむ余裕が同居している"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Flaming (internet)",
+     "url": "https://en.wikipedia.org/wiki/Flaming_(internet)"
+    }
+   ]
+  },
+  {
+   "slug": "spam-net",
+   "name": {
+    "ja": "spam（スパム）",
+    "en": "spam (internet sense)",
+    "original": "spam",
+    "romaji": "supamu"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1980年代〜1993年",
+    "detail": {
+     "en": "From the 1970 Monty Python sketch (BBC) in which every menu item contains SPAM and Vikings chant it. In the 1980s, BBS and MUD users used it for flooding a screen with repeated 'Spam'; on Usenet it came to mean excessive multiposting. The turning point was the ARMM accident of 31 March 1993, when buggy software posted some 200 duplicates and Joel Furr called it spam",
+     "ja": "語源は1970年放送のMonty Pythonのスケッチ（BBC）——全メニューに缶詰SPAMが出てきてバイキングが連呼するコント。1980年代にBBSやMUDで画面をSpam連呼で流す行為を指すようになり、Usenetでは「過剰なマルチポスト」の意へ。転機は1993年3月31日のARMM事故（ソフトの誤作動で約200件の重複投稿が発生し、Joel Furrがこれをspamと呼んだ）"
+    },
+    "firstInstance": {
+     "en": "The Monty Python sketch (1970, BBC); the internet sense fixed by the 1993 ARMM incident",
+     "ja": "Monty Pythonのスケッチ（1970年、BBC）→1993年のARMM事故でネット用法が確定"
+    },
+    "platform": "BBS／MUD／Usenet"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "1994年のCanter & Siegelによる「Green Card spam」が商業スパムの嚆矢となり、メールスパムへ拡大。1998年にNew Oxford Dictionaryがネット用法を収録した",
+    "en": "Canter & Siegel's 1994 'Green Card spam' opened the commercial era and the sense expanded to email; the New Oxford Dictionary recorded the internet sense in 1998"
+   },
+   "peak": {
+    "evidence": "1998年、New Oxford Dictionaryがネット用法を収録",
+    "source": "https://en.wikipedia.org/wiki/Spam_(electronic)"
+   },
+   "meaningShift": {
+    "ja": "コントの連呼ギャグ→画面を流す悪戯→迷惑な大量送信全般。食べ物の名前が「望まれていない大量の繰り返し」の普遍的な比喩になった",
+    "en": "From a sketch's chant gag, to screen-flooding mischief, to all unwanted bulk messaging — a food brand became the universal metaphor for unwanted repetition at scale"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "clickbait"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A textbook case of a meme hijacking a word: the sound-memory of a TV sketch became the name of an internet nuisance — a replicator surviving across media",
+    "ja": "ミームが言葉を乗っ取る典型例。テレビのコントの音の記憶が、そのままネットの迷惑行為の名前になった——複製子が媒体を越えて生き延びた証拠である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Any unwanted bulk posting or messaging; originally the chant from a Monty Python sketch",
+     "equivalents": "Used as-is in Japanese ('supamu')",
+     "usage": [
+      "stop spamming the chat",
+      "spam folder"
+     ],
+     "whyFunny": "Knowing the origin makes the 'spam folder' in your mail app a permanent in-joke"
+    },
+    "ja": {
+     "context": "迷惑な大量送信・連投全般。元はモンティ・パイソンのコントの連呼ギャグ",
+     "equivalents": "「スパム」でそのまま通じる。「連投」「荒らし連投」も近い場面がある",
+     "usage": [
+      "stop spamming the chat（チャットで連投やめて）",
+      "spam folder（迷惑メールフォルダ）"
+     ],
+     "whyFunny": "由来を知ると、迷惑メールフォルダの名前がコントの叫び声だという落差が面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Spam (electronic)",
+     "url": "https://en.wikipedia.org/wiki/Spam_(electronic)"
+    },
+    {
+     "label": "Etymonline — Spam",
+     "url": "https://www.etymonline.com/word/Spam"
+    }
+   ]
+  },
+  {
+   "slug": "noob",
+   "name": {
+    "ja": "noob（ヌーブ／初心者）",
+    "en": "noob",
+    "original": "noob / n00b",
+    "romaji": "nuubu"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "country": null,
+    "date": "1988年",
+    "detail": {
+     "en": "From 'newbie'. Often traced to US military slang for new recruits in the 1960s–70s, though newbie itself has competing etymologies (1850s 'newie' vs British public-school 'new boy'). The earliest archived online use is a Usenet comp.sys.mac post of 31 May 1988; the n00b/noob spellings arose in 1990s leetspeak",
+     "ja": "元はnewbie（初心者）。米軍が1960〜70年代に新兵を指した俗語とされるが、newbie自体の語源には1850年代のnewie説と英国パブリックスクールのnew boy説が併存する。オンライン最古の保管記録は1988年5月31日のUsenet comp.sys.macの投稿。1990年代のleetspeakでn00b／noobの綴りが生まれた"
+    },
+    "firstInstance": {
+     "en": "A comp.sys.mac Usenet post, 31 May 1988 (earliest archived online use)",
+     "ja": "Usenet comp.sys.macの投稿（1988年5月31日、オンライン最古の保管記録）"
+    },
+    "platform": "Usenet／オンラインゲーム"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "Counter-Strike等のオンラインゲームで侮蔑語として定着。2007年にはUrban Dictionaryで「学ぶ気のある新人newb」と「学ぶ気のないnoob」の区別が定式化された。2011年にConcise Oxfordへ収録",
+    "en": "Settled as a taunt in online games such as Counter-Strike. By 2007 Urban Dictionary had codified the distinction between 'newb' (a newcomer willing to learn) and 'noob' (one who will not). Entered the Concise Oxford in 2011"
+   },
+   "peak": {
+    "evidence": "2011年にConcise Oxford Dictionaryへ収録。2007年にUrban Dictionaryでnewb／noobの区別が定式化された",
+    "source": "https://knowyourmeme.com/memes/noob"
+   },
+   "meaningShift": {
+    "ja": "単なる「新人」から、「初心者のままで学ぼうとしない人」への非難へ。経験の浅さではなく態度を指す語に変わった",
+    "en": "From simply 'newcomer' to a rebuke aimed at attitude — not inexperience itself but the refusal to learn"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "leet",
+    "pwn"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A whole community ethic compressed into one word: the newb/noob distinction declares that being bad is no sin, but refusing to learn is",
+    "ja": "共同体が新規参入者をどう扱うかの価値観が1語に圧縮されている。newbとnoobの区別は、「下手なのは罪ではない、学ばないのが罪」という作法の宣言である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A taunt for beginners, especially those unwilling to learn; also used affectionately or self-deprecatingly",
+     "equivalents": "Near the Japanese 'shoshinsha' but carrying a judgement about attitude",
+     "usage": [
+      "I'm such a noob at this game",
+      "noob move"
+     ],
+     "whyFunny": "As self-deprecation it warms the room; meant seriously it stings — the game is in the boundary"
+    },
+    "ja": {
+     "context": "ゲーム等で初心者、特に学ぶ姿勢のない人をからかう語。愛称的に使うこともある",
+     "equivalents": "「初心者」「雑魚」に近いが、noobは態度への指摘を含む",
+     "usage": [
+      "I'm such a noob at this game（このゲームまじで初心者です）",
+      "noob move（初心者みたいなミス）"
+     ],
+     "whyFunny": "自虐で使うと場が和む一方、本気で言うと刺さる、その境目が駆け引きになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Noob",
+     "url": "https://knowyourmeme.com/memes/noob"
+    }
+   ]
+  },
+  {
+   "slug": "pwn",
+   "name": {
+    "ja": "pwn（ポーン／完勝する）",
+    "en": "pwn",
+    "original": "pwn",
+    "romaji": "poon"
+   },
+   "category": "slang",
+   "era": "bbs",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1999年",
+    "detail": {
+     "en": "Most likely a typo of 'own' (to defeat utterly): o and p sit adjacent on QWERTY, and the error was adopted as deliberate leetspeak. Merriam-Webster dates it to 1999 and notes 'probably originally from a typing error'. The famous story about a Warcraft map author's typo has no evidence behind it and is treated as folklore even by fan wikis",
+     "ja": "own（完勝する）の誤字が最有力説。QWERTYキーボードでoとpが隣接するために生じ、意図的なleetspeakとして定着した。Merriam-Websterは初出を1999年とし「probably originally from a typing error」と明記する。有名な「Warcraftのマップ制作者の打ち間違い」説は証拠が一切なく、辞書やファンWikiも民間伝承として距離を置いている"
+    },
+    "firstInstance": {
+     "en": "A typo of 'own' (Merriam-Webster's first-known-use date: 1999)",
+     "ja": "ownの誤字（Merriam-Websterの初出記録は1999年）"
+    },
+    "platform": "オンラインゲーム／ハッカー文化"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "1990年代のハッカー文化（rootを取る＝own）から2000年代のFPSやWorld of Warcraftへ広がり、やがてセキュリティ用語として公式化した（Have I Been Pwned、Pwn2Own）",
+    "en": "From 1990s hacker culture (to 'own' a machine was to root it) into 2000s FPS games and World of Warcraft, eventually becoming official security vocabulary (Have I Been Pwned, Pwn2Own)"
+   },
+   "meaningShift": {
+    "ja": "誤字→内輪の合言葉→セキュリティ業界の正式用語。間違いが複製の過程で「正しい形」に勝った、進化の実例である",
+    "en": "Typo → in-group shibboleth → formal security terminology: a mistake that out-replicated the 'correct' form — evolution in action"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "leet",
+    "noob"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A replicator's mutation in the flesh: the variant survived not by correctness but by fun and in-group feeling — meme evolution explained in one word",
+    "ja": "複製子の突然変異そのもの。正確さではなく「面白さと仲間意識」で選ばれて生き残った変異であり、ミームの進化を1語で説明できる"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'To defeat utterly' or 'to compromise (an account/system)' — a typo of 'own' that stuck",
+     "equivalents": "Japanese renders it as a crushing defeat or a hijacked account",
+     "usage": [
+      "you got pwned",
+      "pwned password"
+     ],
+     "whyFunny": "The joke is the typo itself becoming the official spelling — now enshrined in security-site names"
+    },
+    "ja": {
+     "context": "「完勝する・乗っ取る」。ownの誤字が定着したもの",
+     "equivalents": "「フルボッコにする」「乗っ取られた（アカウントがpwned）」",
+     "usage": [
+      "you got pwned（完敗したな／やられたな）",
+      "pwned password（漏洩済みパスワード）"
+     ],
+     "whyFunny": "タイプミスが正式な綴りになったこと自体がジョークで、今ではセキュリティサイトの名前にもなっている"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wowpedia — Own (Merriam-Webster記述を含む)",
+     "url": "https://wowpedia.fandom.com/wiki/Own"
+    }
    ]
   },
   {
@@ -10890,6 +12075,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -10965,6 +12152,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11039,6 +12228,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11114,6 +12305,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11189,6 +12382,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11264,6 +12459,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11339,6 +12536,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11414,6 +12613,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11489,6 +12690,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11564,6 +12767,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11598,6 +12803,1844 @@ window.NETCULT = {
    "sources": [
     "https://otanew.jp/kaiwai-meaning-usage-guide/",
     "https://imadokihonyaku.com/kaiwai-meaning/"
+   ]
+  },
+  {
+   "slug": "selfie",
+   "name": {
+    "ja": "selfie（セルフィー／自撮り）",
+    "en": "selfie",
+    "original": "selfie",
+    "romaji": "serufii"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2002年9月13日",
+    "detail": {
+     "en": "The earliest use in any medium is Nathan Hope's post of 13 September 2002 on Australia's 'Dr Karl Self-Serve Science Forum' (ABC Online): 'sorry about the focus, it was a selfie'. Hope himself denies coining it, saying it was common slang at the time; the Australian -ie diminutive (barbie, firie) supports the attribution",
+     "ja": "オーストラリアの科学フォーラム「Dr Karl Self-Serve Science Forum」（ABC Online）へのNathan Hopeの投稿が、紙・電子媒体を通じた最古の使用。「drunk at a mates 21st... sorry about the focus, it was a selfie」。Hope本人は「当時の普通の俗語だった」と造語を否定している。オーストラリア英語特有の-ie短縮形（barbie、firie等）が傍証とされる"
+    },
+    "firstInstance": {
+     "en": "Nathan Hope's forum post, 13 September 2002 (ABC Online)",
+     "ja": "Nathan Hopeのフォーラム投稿（2002年9月13日、ABC Online）"
+    },
+    "platform": "オンラインフォーラム（ABC Online）"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "ハッシュタグ#selfieはFlickrで2004年に出現し、2012年頃から急拡大。Oxford Dictionariesが2013年のWord of the Yearに選定し「Australian origin」と明示、使用頻度は1年で17,000%増と発表された",
+    "en": "The hashtag #selfie appeared on Flickr in 2004 and exploded around 2012. Oxford Dictionaries named it Word of the Year 2013, explicitly calling it Australian in origin, with usage up 17,000% in a year"
+   },
+   "peak": {
+    "evidence": "Oxford Dictionariesの2013年Word of the Yearに選定",
+    "source": "https://phys.org/news/2013-11-selfie-tops-twerk-oxford-word.html"
+   },
+   "meaningShift": {
+    "ja": "フォーラムの内輪言葉から、スマートフォン時代の自己表現の標準形の名前へ。「自撮り」という行為自体の社会的な意味（自己顕示か、記録か、交流か）をめぐる議論の中心語になった",
+    "en": "From forum in-slang to the name of the smartphone era's default self-portrait; it became the central word in debates over what self-photography means — vanity, record, or socialising"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": "AU",
+   "vocabVid": null,
+   "related": [
+    "photobomb",
+    "hashtag"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A rare case where the origin can be pinned to a date and a named poster — and where an Australian diminutive habit can be watched becoming global standard vocabulary",
+    "ja": "発祥が日付と投稿者まで特定できる稀有な例。オーストラリアの短縮形の作法が、世界の標準語彙になった経路も追える"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A photograph you take of yourself, usually with a phone and usually bound for social media",
+     "equivalents": "Japanese 'jideri/jidori' — written 自撮り",
+     "usage": [
+      "let's take a selfie",
+      "selfie stick"
+     ],
+     "whyFunny": "In solemn settings the word's lightness creates a comic mismatch"
+    },
+    "ja": {
+     "context": "自分で自分を撮った写真。「自撮り」とほぼ同じだが、selfieはSNSに上げる前提の響きが強い",
+     "equivalents": "「自撮り」が対応語",
+     "usage": [
+      "let's take a selfie（一緒に自撮りしよう）",
+      "selfie stick（自撮り棒）"
+     ],
+     "whyFunny": "深刻な場面（政治家や式典）で使われると、軽さと場違いの落差が笑いになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Phys.org — Oxford Word of the Year 2013",
+     "url": "https://phys.org/news/2013-11-selfie-tops-twerk-oxford-word.html"
+    }
+   ]
+  },
+  {
+   "slug": "hashtag",
+   "name": {
+    "ja": "hashtag（ハッシュタグ）",
+    "en": "hashtag",
+    "original": "hashtag",
+    "romaji": "hasshutagu"
+   },
+   "category": "word",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2007年8月23日",
+    "detail": {
+     "en": "Proposed on Twitter on 23 August 2007 by US blogger and product consultant Chris Messina: 'how do you feel about using # (pound) for groups. As in #barcamp [msg]?' The model was IRC channel names (the # prefix). The first published use of the word 'hash tag' was Stowe Boyd's blog post of 26 August 2007 (per Ben Zimmer). Twitter initially dismissed the idea as too nerdy",
+     "ja": "米国のブロガー／プロダクトコンサルタントChris MessinaがTwitterで提案した：「how do you feel about using # (pound) for groups. As in #barcamp [msg]?」着想源はIRCのチャンネル名（#接頭辞）。「hash tag」という語の最初の公表使用は2007年8月26日のStowe Boydのブログ（Ben Zimmerの調査）。Twitter社は当初「nerds向け」と退けた"
+    },
+    "firstInstance": {
+     "en": "Chris Messina's proposal tweet, 23 August 2007",
+     "ja": "Chris Messinaの提案ツイート（2007年8月23日）"
+    },
+    "platform": "Twitter"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "2007年10月のSan Diego山火事（#sandiegofire）で実用性が証明され、2009年7月2日にTwitterがハイパーリンク化。以後全プラットフォームへ広がり、2014年6月にOEDへ収録された",
+    "en": "Proved itself during the October 2007 San Diego wildfires (#sandiegofire); Twitter made hashtags clickable on 2 July 2009. It then spread to every platform and entered the OED in June 2014"
+   },
+   "peak": {
+    "evidence": "2014年6月、Oxford English Dictionaryへ収録",
+    "source": "https://en.wikipedia.org/wiki/Hashtags"
+   },
+   "meaningShift": {
+    "ja": "グループ分けの技術的な印から、感情や態度を添える表現装置へ（#疲れた、#知らんけど のような「本音の脚注」用法）。記号が文法を獲得した例である",
+    "en": "From a technical grouping marker to an expressive device that appends feeling or stance — the '#tired' style of footnote-to-self. A symbol that acquired grammar"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "ratio",
+    "selfie"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A notation invented by users and later adopted officially by the platform — the most successful case of bottom-up grammar. Its replicative strength lay in spreading far beyond its proposer's intent",
+    "ja": "利用者が勝手に作った記法が、プラットフォーム側に正式採用されて世界の標準になった。「下からの文法」の最も成功した例であり、複製子としての強さは提案者の意図を超えて広がった点にある"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A # followed by a word, making posts classifiable and searchable; now also used to append a feeling",
+     "equivalents": "Used as-is in Japanese",
+     "usage": [
+      "#travel",
+      "#blessed"
+     ],
+     "whyFunny": "Saying it aloud ('hashtag blessed') turns the symbol into a meta-joke"
+    },
+    "ja": {
+     "context": "#の後に語を付けて投稿を分類・検索可能にする仕組み。今は気持ちを添える表現としても使う",
+     "equivalents": "「ハッシュタグ」でそのまま通じる",
+     "usage": [
+      "#travel（旅行の投稿に付けるタグ）",
+      "#blessed（ありがたい、の気持ち表明）"
+     ],
+     "whyFunny": "会話の中で口に出して言うと（hashtag blessed）メタな冗談になる。記号の口頭使用というズレが笑いになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Hashtag",
+     "url": "https://en.wikipedia.org/wiki/Hashtags"
+    },
+    {
+     "label": "Smithsonian Magazine — hashtag history",
+     "url": "https://www.smithsonianmag.com/smart-news/decade-ago-hashtag-reshaped-internet-180964605/"
+    }
+   ]
+  },
+  {
+   "slug": "catfish-word",
+   "name": {
+    "ja": "catfish（キャットフィッシュ／身分詐称）",
+    "en": "catfish (verb/noun)",
+    "original": "catfish",
+    "romaji": "kyattofisshu"
+   },
+   "category": "slang",
+   "era": "video",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2010年",
+    "detail": {
+     "en": "From the 2010 US documentary 'Catfish' (directed by Henry Joost and Ariel Schulman, about Nev Schulman's online romance deception). In the film, the woman's husband Vince tells the story of cod being shipped with catfish to keep them active (a tale traced to Henry Nevinson's 'Essays in Rebellion', 1913), and the metaphor names the deceiver. Urban Dictionary definitions followed in July–September 2010",
+     "ja": "米国のドキュメンタリー映画『Catfish』（2010年、Henry Joost／Ariel Schulman監督、Nev Schulmanのオンライン恋愛詐欺体験）。作中で相手女性の夫Vinceが、タラの輸送時にナマズを一緒に入れてタラを活発に保つという逸話（源はHenry Nevinson『Essays in Rebellion』1913年等）になぞらえて命名した。Urban Dictionaryの俗語定義は2010年7〜9月の投稿が残る"
+    },
+    "firstInstance": {
+     "en": "The naming scene in the film 'Catfish' (2010)",
+     "ja": "映画『Catfish』（2010年）作中の命名場面"
+    },
+    "platform": "映画／MTV"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "MTV『Catfish: The TV Show』（2012年〜）で一般化し、2013年のNotre Dameの選手Manti Te'o事件で急拡大。2014年にMerriam-Webster Collegiate第11版へ収録された",
+    "en": "Mainstreamed by MTV's 'Catfish: The TV Show' (2012–) and boosted by the 2013 Manti Te'o affair; entered the Merriam-Webster Collegiate, 11th edition, in 2014"
+   },
+   "peak": {
+    "evidence": "2014年にMerriam-Webster Collegiate Dictionary第11版へ収録。MTVの番組『Catfish: The TV Show』は2012年から続く人気シリーズになった",
+    "source": "https://en.wikipedia.org/wiki/Catfishing"
+   },
+   "meaningShift": {
+    "ja": "魚の名前→映画の比喩→ネットで身分を偽る人・行為の一般名詞。1本の映画の作中エピソードが、そのまま社会現象の名前になった",
+    "en": "Fish → film metaphor → the general noun for someone who fakes an identity online, and the act itself. An anecdote inside one film became the name of a social phenomenon"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "ghosting"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A case where the name came first and public understanding followed — a media work acting as the replicator that carried a word into the social vocabulary",
+    "ja": "名前が先にあり、現象の理解が後から付いてきた例。メディア作品が複製子として言葉を運び、社会の語彙に定着させる経路を示す"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A person who lures others online under a fake identity, or the act; centred on romance deception",
+     "equivalents": "Japanese 'narisumashi' (impersonation); 'nekama' overlaps in gaming contexts",
+     "usage": [
+      "I got catfished",
+      "he's a catfish"
+     ],
+     "whyFunny": "The cod-and-catfish anecdote behind it is so roundabout that the word carries its own tall tale with it"
+    },
+    "ja": {
+     "context": "ネットで別人の写真や経歴を騙って近づく人、またはその行為。「成りすまし」に近い",
+     "equivalents": "「身分詐称」「成りすまし」。日本の「ネカマ」も近いが、catfishは恋愛詐欺の文脈が中心",
+     "usage": [
+      "I got catfished（成りすましに騙された）",
+      "he's a catfish（あいつは成りすましだ）"
+     ],
+     "whyFunny": "由来のナマズの逸話が回りくどくて面白い。その遠回りな比喩ごと語が運ばれている"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Catfishing",
+     "url": "https://en.wikipedia.org/wiki/Catfishing"
+    },
+    {
+     "label": "Wordorigins — catfish",
+     "url": "https://www.wordorigins.org/big-list-entries/catfish"
+    }
+   ]
+  },
+  {
+   "slug": "fomo",
+   "name": {
+    "ja": "FOMO（フォーモ／取り残され不安）",
+    "en": "FOMO",
+    "original": "FOMO",
+    "romaji": "foomo"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2004年5月10日",
+    "detail": {
+     "en": "Coined by Patrick J. McGinnis while at Harvard Business School and published in the student paper The Harbus on 10 May 2004 ('Social Theory at HBS: McGinnis' Two FOs'), alongside FOBO (Fear of a Better Option). McGinnis says living through 9/11 in New York — the resolve to live each day fully — was the motivation",
+     "ja": "Patrick J. McGinnisがHarvard Business School在学中に造語し、学内誌The Harbusのop-ed「Social Theory at HBS: McGinnis' Two FOs」（2004年5月10日）で発表した。同時にFOBO（Fear of a Better Option、より良い選択肢への恐れ）も提示された。9.11をニューヨークで経験し「毎日を最後の日のように」という思いが動機だったと本人が語る"
+    },
+    "firstInstance": {
+     "en": "The Harbus op-ed, 10 May 2004",
+     "ja": "The Harbusのop-ed（2004年5月10日）"
+    },
+    "platform": "大学学内誌／SNS"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "HBS卒業生の口コミから広がり、SNS時代にハッシュタグ化して主要紙へ。Oxford English Dictionaryに収録された",
+    "en": "Spread by word of mouth among HBS graduates, then hashtagged its way through the social-media era into major newspapers; entered the Oxford English Dictionary"
+   },
+   "peak": {
+    "evidence": "Oxford English Dictionaryに収録",
+    "source": "https://en.wikipedia.org/wiki/Patrick_James_McGinnis"
+   },
+   "meaningShift": {
+    "ja": "ビジネススクールの内輪用語から、SNS時代の不安そのものの名前へ。後に反対概念JOMO（Joy of Missing Out、取り残される喜び）も生まれた",
+    "en": "From business-school in-slang to the name of social-media-era anxiety itself; it later spawned its antonym JOMO (Joy of Missing Out)"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "doomscrolling"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Giving an anxiety a four-letter name made it discussable — a clean example of naming turning a feeling into a replicable unit",
+    "ja": "不安に4文字の名前を与えたことで、不安が会話可能な対象になった。名づけが感情を複製可能にする好例である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "The anxiety that others are having rewarding experiences you're absent from: Fear Of Missing Out",
+     "equivalents": "Japanese renders it as the fear of being left behind",
+     "usage": [
+      "I bought it out of pure FOMO",
+      "FOMO is real"
+     ],
+     "whyFunny": "Abbreviating an anxiety makes it slightly comic — saying it aloud is self-aware self-mockery"
+    },
+    "ja": {
+     "context": "「自分だけ誘われていない／乗り遅れている」という不安。Fear Of Missing Outの略",
+     "equivalents": "「取り残され不安」「置いてけぼり感」",
+     "usage": [
+      "I bought it out of pure FOMO（完全に乗り遅れ不安で買った）",
+      "FOMO is real（乗り遅れ不安、まじである）"
+     ],
+     "whyFunny": "不安を略語にすると少し滑稽で、自覚して口にすると自虐の笑いになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Patrick J. McGinnis",
+     "url": "https://en.wikipedia.org/wiki/Patrick_James_McGinnis"
+    },
+    {
+     "label": "The Harbus — FOMO Sapiens",
+     "url": "https://archive.harbus.org/2019/help-im-a-fomo-sapiens/"
+    }
+   ]
+  },
+  {
+   "slug": "yolo",
+   "name": {
+    "ja": "YOLO（ヨーロー／人生一度きり）",
+    "en": "YOLO",
+    "original": "YOLO",
+    "romaji": "yooroo"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2004年頃（頭字語として）",
+    "detail": {
+     "en": "The phrase 'you only live once' is centuries old. The acronym has several early users and no single inventor: a 1993 trademark filing, Adam Mesh's YOLO clothing line (launched 20 March 2004), and an Urban Dictionary definition of 6 April 2004, among others. The explosion came with Drake's 'The Motto' (29 November 2011) — 'Drake coined it' is incorrect",
+     "ja": "フレーズ「you only live once」自体は19世紀以前からある。頭字語としての初期使用は複数あり単一の発明者はいない：1993年の商標出願、Adam MeshのYOLO衣料ライン（2004年3月20日発売）、Urban Dictionaryの初定義（2004年4月6日）など。爆発的普及の起点はDrakeの「The Motto」（2011年11月29日）で、「Drakeが作った」は誤り"
+    },
+    "firstInstance": {
+     "en": "Several early acronym uses (a 2004 clothing line, a 2004 Urban Dictionary entry); popularised by Drake's 'The Motto' (2011)",
+     "ja": "頭字語の初期使用は複数（2004年の衣料ラインとUrban Dictionary定義など）。普及はDrake「The Motto」（2011年）"
+    },
+    "platform": "音楽／Twitter"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "Drakeの2011年10月23日のツイート翌日に「yolo」のツイートが急増した記録がある。2012年にはOxford American DictionariesのWord of the Year候補になった",
+    "en": "Tweets containing 'yolo' spiked the day after Drake's tweet of 23 October 2011. It was shortlisted for Oxford American Dictionaries' Word of the Year 2012"
+   },
+   "peak": {
+    "evidence": "2012年、Oxford American DictionariesのWord of the Year候補に選出。Drakeのツイート翌日に「yolo」を含むツイートが急増した記録がある",
+    "source": "https://knowyourmeme.com/memes/yolo"
+   },
+   "meaningShift": {
+    "ja": "「一度きりの人生を悔いなく」という励ましから、無謀な行動の免罪符（#YOLO）へ、そして2010年代後半には少し古いミームとして自虐的に使われる段階へ",
+    "en": "From an exhortation to live without regret, to an all-purpose excuse for recklessness (#YOLO), to a slightly dated meme used self-deprecatingly"
+   },
+   "status": "faded",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "stan-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A fad with no coiner: replicators spread not by who made them but by who carries them — here the carrier was a Canadian rapper",
+    "ja": "造語者なき流行の典型。複製子は「誰が作ったか」ではなく「誰が運んだか」で広がる——運び手はカナダ出身のラッパーだった"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Short for 'you only live once'; a preface or excuse for bold (or reckless) acts",
+     "equivalents": "Japanese renders the sentiment directly: 'jinsei ichidokiri'",
+     "usage": [
+      "YOLO, just book the flight",
+      "#YOLO"
+     ],
+     "whyFunny": "A grand philosophy compressed into a four-letter cheer that can be pasted onto trivial decisions"
+    },
+    "ja": {
+     "context": "「人生一度きり」の略。思い切った行動の前置きや言い訳に使う",
+     "equivalents": "「人生一度きり」「どうせ死ぬし」に近いノリ",
+     "usage": [
+      "YOLO, just book the flight（人生一度きり、飛行機予約しちゃえ）",
+      "#YOLO"
+     ],
+     "whyFunny": "大げさな哲学を4文字の掛け声にして、くだらない決断にも貼れる落差が面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — YOLO",
+     "url": "https://knowyourmeme.com/memes/yolo"
+    },
+    {
+     "label": "Wikipedia — YOLO (aphorism)",
+     "url": "https://en.wikipedia.org/wiki/YOLO_(aphorism)"
+    }
+   ]
+  },
+  {
+   "slug": "on-fleek",
+   "name": {
+    "ja": "on fleek（オン・フリーク／完璧にキマってる）",
+    "en": "on fleek",
+    "original": "on fleek",
+    "romaji": "on furiiku"
+   },
+   "category": "slang",
+   "era": "video",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2014年6月21日",
+    "detail": {
+     "en": "Popularised by Chicago teenager Kayla Newman (Peaches Monroee) in her Vine video 'Eyebrows on fleek' of 21 June 2014. She says she made it up on the spot, and Dictionary.com credits her as coiner — but 'fleek' alone has earlier Urban Dictionary entries (2003, 2009) and its etymology is unknown (a fly+sleek blend is one guess; Lexico calls it 'apparently an arbitrary formation')",
+     "ja": "シカゴのティーンKayla Newman（Peaches Monroee）がVineに投稿した動画「Eyebrows on fleek」が普及の起点。本人は「ふと思いついた」と主張しDictionary.comは彼女をcoinerとクレジットする。ただしfleek単独ではUrban Dictionaryに2003年・2009年の先行エントリがあり、語源は不明（fly＋sleekの混成説、Lexicoは「apparently an arbitrary formation」）"
+    },
+    "firstInstance": {
+     "en": "Kayla Newman's Vine 'Eyebrows on fleek', 21 June 2014",
+     "ja": "Kayla NewmanのVine動画「Eyebrows on fleek」（2014年6月21日）"
+    },
+    "platform": "Vine"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "Ariana GrandeのVineカバー（2014年8月）で拡散し、企業アカウントが一斉に便乗。American Dialect Societyの2015年「Most Likely to Succeed」候補になった",
+    "en": "Spread via Ariana Grande's Vine cover (August 2014), then a wave of brand accounts; shortlisted for the American Dialect Society's 2015 'Most Likely to Succeed'"
+   },
+   "peak": {
+    "evidence": "American Dialect Societyの2015年「Most Likely to Succeed（今後定着しそうな語）」部門の候補に選出",
+    "source": "https://www.dictionary.com/culture/slang/on-fleek"
+   },
+   "meaningShift": {
+    "ja": "「眉が完璧にキマっている」から、あらゆるものの「完璧さ」の形容へ。そして企業が使い始めた時点で「もう古い」になる、ミームの寿命の見本になった",
+    "en": "From 'eyebrows perfectly done' to a general adjective of flawlessness — and, once brands adopted it, a byword for a meme past its peak"
+   },
+   "status": "faded",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "yeet"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Shows the vocabulary-generation speed of the six-second-video era — and honestly preserves how hard it is to separate populariser from coiner for internet-born words",
+    "ja": "6秒動画の時代の語彙生成速度を示す。普及者と造語者の区別がつきにくいことも、ネット発祥語の記録の難しさとして正直に残る例である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'Perfectly executed, flawless' — originally about eyebrows in a Vine video",
+     "equivalents": "Japanese: 'bacchiri' (perfectly done)",
+     "usage": [
+      "eyebrows on fleek",
+      "outfit on fleek"
+     ],
+     "whyFunny": "The nonsense sound was the hook — and the moment brands copied it, it became uncool, a complete meme lifecycle"
+    },
+    "ja": {
+     "context": "「完璧にキマってる」。元は眉毛についてのVine動画から",
+     "equivalents": "「バッチリ」「完璧に仕上がってる」",
+     "usage": [
+      "eyebrows on fleek（眉バッチリ）",
+      "outfit on fleek（コーデ完璧）"
+     ],
+     "whyFunny": "意味の分からない音の響き自体がキャッチーで、企業が真似した途端にダサくなる運命まで含めてミームらしい"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Dictionary.com — on fleek",
+     "url": "https://www.dictionary.com/culture/slang/on-fleek"
+    },
+    {
+     "label": "Wiktionary — on fleek",
+     "url": "https://en.wiktionary.org/wiki/on_fleek"
+    }
+   ]
+  },
+  {
+   "slug": "yeet",
+   "name": {
+    "ja": "yeet（イート／勢いよく投げる）",
+    "en": "yeet",
+    "original": "yeet",
+    "romaji": "iito"
+   },
+   "category": "slang",
+   "era": "video",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2014年2月",
+    "detail": {
+     "en": "Originates with the February 2014 'yeet dance' on Vine/YouTube. The earliest dance video is dated 12 February (Milik Fullilove, per Know Your Meme) or 3 February (per Wiktionary) — the sources disagree. As an exclamation it has a 2008 Urban Dictionary entry. The 'throw' sense traces to Vine user David Banna throwing a CD while shouting it, and the April 2014 Vine 'This bitch empty! YEET!'",
+     "ja": "2014年2月の「yeetダンス」（Vine／YouTube）が起点。最古のダンス動画はKnow Your Memeが2014年2月12日のMilik Fulliloveの動画とし、Wiktionaryは2月3日の動画とする（食い違いあり）。感嘆詞としてはUrban Dictionary 2008年の先行定義がある。「投げる」用法はVineユーザーのDavid BannaがCDを投げて叫ぶ動画と、「This bitch empty! YEET!」のVine（2014年4月）が源とされる"
+    },
+    "firstInstance": {
+     "en": "The yeet-dance videos, February 2014 (Vine/YouTube)",
+     "ja": "yeetダンスの動画群（2014年2月、Vine／YouTube）"
+    },
+    "platform": "Vine／YouTube"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "Lil MeatballのVine（2014年3月20日）で拡散。2018年にr/dankmemesで再燃し、American Dialect Societyの2018年Slang Word of the Yearに選ばれた",
+    "en": "Spread through Lil Meatball's Vine of 20 March 2014; resurged on r/dankmemes in 2018 and was named the American Dialect Society's Slang Word of the Year 2018"
+   },
+   "peak": {
+    "evidence": "American Dialect Societyの2018年Slang Word of the Yearに選出",
+    "source": "https://knowyourmeme.com/memes/yeet"
+   },
+   "meaningShift": {
+    "ja": "ダンスの掛け声→物を勢いよく投げる動詞→あらゆる勢いの感嘆詞。意味が「音の勢い」から逆算されて付いた珍しい例である",
+    "en": "Dance shout → verb for throwing something with force → all-purpose exclamation of energy. A rare word whose meaning was reverse-engineered from the sound's momentum"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "on-fleek",
+    "dank-meme"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A word where sound and body movement came before meaning: a dance — replication by bodies — generated the semantics afterwards",
+    "ja": "意味より先に音と身体の動きがあった語。ダンスという身体の複製が、言葉の意味を後から作った——複製子は文字より先に体で広がることがある"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A shout when throwing something with force — and the verb for the throw itself",
+     "equivalents": "Japanese has no single equivalent; the forceful toss itself",
+     "usage": [
+      "yeet the can into the bin",
+      "YEET!"
+     ],
+     "whyFunny": "Sound and gesture are one package; importing it into a serious moment guarantees comic incongruity"
+    },
+    "ja": {
+     "context": "物を思い切り投げるときの掛け声、そのまま動詞にもなる",
+     "equivalents": "「えいっ！と投げる」「ぶん投げる」の勢い",
+     "usage": [
+      "yeet the can into the bin（缶をゴミ箱へぶん投げる）",
+      "YEET!（勢いの感嘆）"
+     ],
+     "whyFunny": "投げる動作と音が一体で、真面目な場面に持ち込むと必ず浮く。その浮き方が笑いになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Yeet",
+     "url": "https://knowyourmeme.com/memes/yeet"
+    },
+    {
+     "label": "Wiktionary — yeet",
+     "url": "https://en.wiktionary.org/wiki/yeet"
+    }
+   ]
+  },
+  {
+   "slug": "stan-word",
+   "name": {
+    "ja": "stan（スタン／熱狂的ファン）",
+    "en": "stan",
+    "original": "stan",
+    "romaji": "sutan"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2000年5月23日",
+    "detail": {
+     "en": "From Eminem's song 'Stan' (on 'The Marshall Mathers LP', released 23 May 2000; single 20 November 2000), which samples Dido's 'Thank You' and is written as letters from an obsessive fan named Stan. Merriam-Webster also notes the stalker+fan portmanteau theory, but the character's name is the primary source",
+     "ja": "Eminemの楽曲「Stan」（アルバム『The Marshall Mathers LP』収録、2000年5月23日発売。シングルは同年11月20日）。Dido「Thank You」をサンプリングし、過剰なファンStanの手紙形式で綴られる曲。stalker＋fanのかばん語説もMerriam-Websterが触れるが、基本は登場人物名が語源"
+    },
+    "firstInstance": {
+     "en": "Eminem's 'Stan' (2000)",
+     "ja": "Eminem「Stan」（2000年）"
+    },
+    "platform": "音楽／Twitter"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "Nasが2001年のディストラックで早くも「a Stan」と使用。Urban Dictionaryに2006年2月5日の定義。2008年頃から動詞用法がTwitterへ広がり、2017年にOED、2019年4月にMerriam-Websterへ収録された",
+    "en": "Nas used 'a Stan' in a 2001 diss track; Urban Dictionary defined it on 5 February 2006; the verb use spread on Twitter from about 2008. Entered the OED in 2017 and Merriam-Webster in April 2019"
+   },
+   "peak": {
+    "evidence": "2017年Oxford English Dictionary収録、2019年Merriam-Webster収録",
+    "source": "https://en.wikipedia.org/wiki/Stan_(song)"
+   },
+   "meaningShift": {
+    "ja": "病的なストーカー的ファン（否定的）→熱狂的ファン一般→「推す」という動詞（肯定的・自己申告）。非難の語がファンのアイデンティティの旗になった",
+    "en": "Pathological stalker-fan (negative) → devoted fan in general → the verb 'to stan', a proud self-declaration. An insult became the fandom's own flag"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "yolo",
+    "fanum-tax"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A fictional character's name became a real community's self-definition — a replicator from a story organising real-world culture",
+    "ja": "物語の中の人物名が、現実の集団の自己定義になった。フィクションの複製子が現実の文化を組織する力を持つ例である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "A devoted fan, or the verb 'to stan' — to be an ardent supporter. From the character in Eminem's song",
+     "equivalents": "Japanese 'oshi' culture: a 'gachi' fan; as a verb, 'oshiteru'",
+     "usage": [
+      "we stan her",
+      "a BTS stan"
+     ],
+     "whyFunny": "The original Stan is a tragic figure, so the word was never a compliment — watching the poison dilute into a banner is the interesting part"
+    },
+    "ja": {
+     "context": "熱狂的なファン、または「推す」という動詞。元はEminemの曲の登場人物名",
+     "equivalents": "「推し活する」「ガチファン」。動詞では「推してる」",
+     "usage": [
+      "we stan her（彼女を推してる）",
+      "a BTS stan（BTSのガチファン）"
+     ],
+     "whyFunny": "元曲のStanは悲劇的な人物なので、本来は褒め言葉ではない。その毒が薄まって旗になる過程が面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Stan (song)",
+     "url": "https://en.wikipedia.org/wiki/Stan_(song)"
+    },
+    {
+     "label": "Know Your Meme — Stan",
+     "url": "https://knowyourmeme.com/memes/stan"
+    }
+   ]
+  },
+  {
+   "slug": "doomscrolling",
+   "name": {
+    "ja": "doomscrolling（ドゥームスクローリング）",
+    "en": "doomscrolling",
+    "original": "doomscrolling",
+    "romaji": "duumusukurooringu"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2018年",
+    "detail": {
+     "en": "Born on Twitter in 2018, with three competing coinage candidates: an 8 October 2018 tweet by @ahSHEEK (the earliest modern use tracked by Wordorigins; the OED's earliest evidence is also 2018), Ashik Siddique (whom Wikipedia calls 'commonly cited'), and an earlier noun-form 'doom scroll' tweet of 19 April 2018 by George Elsmere-Whitney. No single coiner is established",
+     "ja": "Twitterで生まれた語。造語者には3候補が競合する：2018年10月8日の@ahSHEEKのツイート（Wordoriginsの追跡する最古の現代的用法、OEDの最古証拠も2018年）、同じ頃のAshik Siddique（Wikipediaが「commonly cited」とする）、名詞形doom scrollの初出候補として2018年4月19日のGeorge Elsmere-Whitneyのツイート。単独の造語者は確定していない"
+    },
+    "firstInstance": {
+     "en": "The 2018 Twitter usages (coinage contested among several candidates)",
+     "ja": "Twitter上の2018年の用例群（造語者は複数候補が競合）"
+    },
+    "platform": "Twitter"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2020年3月、COVID-19パンデミックで爆発的に広がった。ミシガン大学教授Ellen Muehlbergerの2020年3月14日のツイートがブレイクの契機とされ、Quartz記者Karen K. Hoの毎夜の「doomscrolling reminder」が普及を牽引した（本人は造語を否定）。Merriam-Websterは2023年9月に収録",
+    "en": "Exploded in March 2020 during the COVID-19 pandemic: a 14 March 2020 tweet by University of Michigan professor Ellen Muehlberger is credited as a breakout moment, and Quartz reporter Karen K. Ho's nightly 'doomscrolling reminder' drove adoption (she denies coining it). Merriam-Webster added it in September 2023"
+   },
+   "meaningShift": {
+    "ja": "悪いニュースのフィードを延々とスクロールし続ける行為の名前。名前ができたことで、「やめられない」という自覚と自虐の会話が可能になった",
+    "en": "The name for endlessly scrolling a feed of bad news. Once named, the behaviour became something people could recognise in themselves and joke about ruefully"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "fomo",
+    "ratio"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A word that became global standard vocabulary with its coiner undecided — replicators need no author credit when the mood of the times does the carrying",
+    "ja": "造語者が決まらないまま世界標準語になった例。複製子は作者のクレジットを必要とせず、時代の空気が運び手になる"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Compulsively scrolling through a feed of bad news",
+     "equivalents": "Borrowed into Japanese as-is",
+     "usage": [
+      "I was doomscrolling until 3am",
+      "doomscrolling break"
+     ],
+     "whyFunny": "The grand word 'doom' against the tiny motion of one thumb — the gap is the self-deprecating joke"
+    },
+    "ja": {
+     "context": "悪いニュースばかりのSNSを延々とスクロールしてしまうこと",
+     "equivalents": "そのまま「ドゥームスクローリング」と外来語化している。「沼スクロール」のような言い方もある",
+     "usage": [
+      "I was doomscrolling until 3am（朝3時まで悪いニュースをスクロールしてた）",
+      "doomscrolling break（ドゥームスクロール休憩）"
+     ],
+     "whyFunny": "doom（破滅）という大げさな語と、指1本の小さな動作の落差が、自虐の笑いを生む"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Doomscrolling",
+     "url": "https://en.wikipedia.org/wiki/Doomscrolling"
+    },
+    {
+     "label": "Wordorigins — doomscroll",
+     "url": "https://www.wordorigins.org/big-list-entries/doomscroll-doomscrolling"
+    }
+   ]
+  },
+  {
+   "slug": "ratio",
+   "name": {
+    "ja": "ratio（レシオ／返信で圧倒）",
+    "en": "ratio (Twitter sense)",
+    "original": "ratio",
+    "romaji": "reshio"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2017年3月",
+    "detail": {
+     "en": "A Twitter usage. On 7 March 2017, @85mf pointed at Congressman Jason Chaffetz's tweet (701 replies vs 23 retweets) and called it a ratio; on 15 March @Brilligerent formalised it: a replies-to-retweets ratio over 2:1 means you're done. Who first articulated the concept is not established",
+     "ja": "Twitterの用法。2017年3月7日、@85mfがJason Chaffetz下院議員のツイート（返信701 vs RT 23）について「これがratio」と指摘したのが早期の記録。3月15日に@Brilligerentが「返信：RT比が2:1を超えたら終わり」と定式化した。誰が最初に概念を言い出したかは確定していない"
+    },
+    "firstInstance": {
+     "en": "Early documented Twitter examples of March 2017 (@85mf, @Brilligerent)",
+     "ja": "2017年3月のTwitter上の早期の記録群（@85mf、@Brilligerent）"
+    },
+    "platform": "Twitter"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "Luke O'NeilのEsquire記事（2017年4月11日）で「The Ratio」として広く知られ、6月には動詞ratioedが定着。後に「返信が元投稿より多くいいねを取る」能動的用法や「L + ratio」（2021年）へ派生した",
+    "en": "Luke O'Neil's Esquire piece of 11 April 2017 introduced 'The Ratio' widely; the verb 'ratioed' settled by June. It later branched into the active usage (a reply out-liking the original post) and 'L + ratio' (2021)"
+   },
+   "meaningShift": {
+    "ja": "数学の「比率」が、投稿への集団的拒否を測る物差しの名前になった。数字そのものが判決になる、プラットフォームの数値設計が生んだ語である",
+    "en": "The mathematical 'ratio' became the name of a metric of collective rejection — a word born from platform numerics, where the numbers themselves are the verdict"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "hashtag"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Winning and losing defined purely by the relation of two interface numbers — platform design manufacturing a cultural concept of defeat",
+    "ja": "いいねと返信という2つの数字の関係だけで「負け」が定義される。インターフェースの設計が、そのまま文化の勝敗概念を作った例である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "When a post's replies vastly outnumber its retweets/likes — a public dunking; as a verb, to overwhelm a post with replies",
+     "equivalents": "Japanese describes it as a collective cold shoulder or pile-on",
+     "usage": [
+      "he got ratioed",
+      "L + ratio"
+     ],
+     "whyFunny": "A cool mathematical term delivering a hot verdict — one word and the judgement is final"
+    },
+    "ja": {
+     "context": "投稿の返信数がRTやいいねを大きく上回る＝総スカン状態のこと。動詞では「返信で圧倒する」",
+     "equivalents": "「総スカン」「袋叩き状態」が近い",
+     "usage": [
+      "he got ratioed（彼は総スカンを食らった）",
+      "L + ratio（負け＋総スカン、の煽り定型）"
+     ],
+     "whyFunny": "数学用語の冷静さと、炎上の熱さの落差。「ratio」と一言置くだけで判決が下る手軽さが冗談になる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Merriam-Webster — ratio / ratioed",
+     "url": "https://www.merriam-webster.com/wordplay/words-were-watching-ratio-ratioed-ratioing"
+    },
+    {
+     "label": "Hashpedia — ratio (Twitter)",
+     "url": "https://www.hashpedia.org/hashtag/ratio-twitter"
+    }
+   ]
+  },
+  {
+   "slug": "ghosting",
+   "name": {
+    "ja": "ghosting（ゴースティング／突然の音信不通）",
+    "en": "ghosting",
+    "original": "ghosting",
+    "romaji": "goosutingu"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2006〜2007年（デーティング用法の早期記録）",
+    "detail": {
+     "en": "The verb 'ghost' in the sense of vanishing is old; Merriam-Webster dates the broad 'sudden disappearance' sense to 2004. Early dating-sense records disagree: an Urban Dictionary definition of 23 November 2007, and a 2006 instant-messaging sense ('ignoring while invisible'). Comedian Hannah VanderPoel claimed coinage in a 2014 parody video, but earlier uses rule that out",
+     "ja": "動詞ghostの「消える」用法は古く、Merriam-Websterは広義の「突然消える」用法を2004年とする。デーティング用法の早期記録は食い違う：Urban Dictionary 2007年11月23日の定義と、2006年のIM「invisible状態で無視」定義。コメディアンHannah VanderPoelが2014年のパロディ動画で造語したと主張するが、先行使用があるため造語は否定される"
+    },
+    "firstInstance": {
+     "en": "Urban Dictionary and related definitions of 2006–2007 (dating sense)",
+     "ja": "Urban Dictionary等の2006〜2007年の定義群（デーティング用法）"
+    },
+    "platform": "出会い系アプリ／SNS"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2015年6月のCharlize TheronとSean Pennの破局報道で主流化（Theron本人は語を知らなかったと否定）。Collinsが2015年に収録しWord of the Year候補に、Merriam-Websterが2017年2月に収録した",
+    "en": "Mainstreamed by June 2015 coverage of the Charlize Theron / Sean Penn split (Theron herself denied knowing the word). Collins added it in 2015 as a Word of the Year candidate; Merriam-Webster followed in February 2017"
+   },
+   "meaningShift": {
+    "ja": "「幽霊のように消える」という比喩が、アプリ時代の恋愛の作法違反の正式名称になった。行為自体は古いが、名前ができたことで非難と相談の対象になった",
+    "en": "The ghost metaphor became the official name of a dating-etiquette violation in the app era. The behaviour is ancient; the name made it something that could be condemned and discussed"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "catfish-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Behaviour without a name can't be judged. The word's spread was itself the spread of a new norm: vanishing without a word is rude",
+    "ja": "名前のない行為は裁けない。ghostingという語の普及は、そのまま「突然消えることは失礼である」という新しい規範の普及だった"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Ending a relationship or conversation by cutting all contact without explanation",
+     "equivalents": "Japanese has no single word; it is stronger than leaving a message unread",
+     "usage": [
+      "she ghosted me",
+      "ghosting is cowardly"
+     ],
+     "whyFunny": "The grand ghost metaphor indicting a small phone-screen snub — the gap fuels the victim's self-deprecating humour"
+    },
+    "ja": {
+     "context": "交際や連絡の途中で、説明もなく突然すべての連絡を絶つこと",
+     "equivalents": "「音信不通になる」「既読スルーどころか消える」。ぴったりの日本語はない",
+     "usage": [
+      "she ghosted me（彼女に突然音信不通にされた）",
+      "ghosting is cowardly（音信不通は卑怯だ）"
+     ],
+     "whyFunny": "幽霊という大げさな比喩で、スマホの小さな無視を断罪する落差が、被害者の自虐ネタになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Ghosting (behavior)",
+     "url": "https://en.wikipedia.org/wiki/Ghosting_(behavior)"
+    },
+    {
+     "label": "Parade — origin of ghosting",
+     "url": "https://parade.com/living/how-did-ghosting-become-a-dating-term"
+    }
+   ]
+  },
+  {
+   "slug": "clickbait",
+   "name": {
+    "ja": "clickbait（クリックベイト／釣り見出し）",
+    "en": "clickbait",
+    "original": "clickbait",
+    "romaji": "kurikkubeito"
+   },
+   "category": "slang",
+   "era": "video",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "1999年12月",
+    "detail": {
+     "en": "A compound of click + bait. The earliest confirmed use is a December 1999 article in the trade magazine Network Magazine, describing a malware-luring page as a 'clickbait Web page'. Wordorigins cautions that earlier uses may lurk in unindexed corners of the net; the coiner is unknown",
+     "ja": "click＋bait（餌）の合成語。確認できる最古の使用は1999年12月の業界誌Network Magazineの記事で、マルウェア誘導ページを「clickbait Web page」と記述した。Wordoriginsは「少なくとも1999年、未索引のネットの隅にもっと早い使用があると疑う」と留保し、造語者は不明"
+    },
+    "firstInstance": {
+     "en": "A Network Magazine article, December 1999",
+     "ja": "Network Magazineの記事（1999年12月）"
+    },
+    "platform": "Webメディア"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2009年6月にBusiness Insiderが現代的意味（PV稼ぎ見出し）で使用。Upworthy（2012年）やBuzzFeedの「気になる隙間（curiosity gap）」型見出しで2010年代前半に全盛期を迎え、Facebookが2014年8月に対策アルゴリズムを導入した",
+    "en": "Business Insider used it in the modern sense (pageview-bait headlines) in June 2009. Upworthy (2012) and BuzzFeed's curiosity-gap headlines brought the practice to its early-2010s peak, and Facebook introduced an anti-clickbait algorithm in August 2014"
+   },
+   "meaningShift": {
+    "ja": "マルウェア誘導の技術用語から、メディアの見出し技法への批判語へ。さらに今は「釣りっぽさ」全般の形容にも使う",
+    "en": "From a technical term for malware lures to the critical name of a headline technique, and now an adjective for anything that smells of the bait"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "spam-net"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "The word that named the attention economy's pathology; platforms built counter-algorithms because the term made the problem visible",
+    "ja": "注意経済の病理に名前を与えた語。プラットフォームが対策アルゴリズムを作るほどになったのは、この語が問題を「見える化」したからである"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Headlines or thumbnails designed only to make you click — exaggerated, vague, withholding",
+     "equivalents": "Japanese 'tsuri midashi' (bait headline)",
+     "usage": [
+      "that title is pure clickbait",
+      "clickbait thumbnail"
+     ],
+     "whyFunny": "You click even knowing it's bait — the small defeat is part of the joke"
+    },
+    "ja": {
+     "context": "クリックさせるためだけの大げさ・曖昧な見出しやサムネイル。「釣りタイトル」とほぼ同じ",
+     "equivalents": "「釣り見出し」「釣りサムネ」",
+     "usage": [
+      "that title is pure clickbait（そのタイトル完全に釣りだ）",
+      "clickbait thumbnail（釣りサムネ）"
+     ],
+     "whyFunny": "釣りだと分かっていてもクリックしてしまう、その敗北感まで含めて自虐ネタになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Dictionary.com — clickbait",
+     "url": "https://www.dictionary.com/culture/pop-culture/clickbait"
+    },
+    {
+     "label": "Wordorigins — clickbait",
+     "url": "https://www.wordorigins.org/big-list-entries/clickbait"
+    }
+   ]
+  },
+  {
+   "slug": "photobomb",
+   "name": {
+    "ja": "photobomb（フォトボム／写り込み）",
+    "en": "photobomb",
+    "original": "photobomb",
+    "romaji": "fotobomu"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2008年5月",
+    "detail": {
+     "en": "The act is as old as photography (an c.1853 Welsh photograph is a candidate for the earliest example). As a word, the earliest Urban Dictionary definition is dated 6 May 2008 (user U8IK's 'photobombing', Urban Word of the Day on 20 June). A Flickr group, Photobombers, opened on 23 June 2008",
+     "ja": "行為自体は写真史の初期からある（1853年頃のWalesの写真が最古例候補）。語としてはUrban Dictionaryの最古定義が2008年5月6日（ユーザーU8IKのphotobombing投稿、6月20日にUrban Word of the Day）。2008年6月23日にFlickrグループPhotobombersが開設された"
+    },
+    "firstInstance": {
+     "en": "The Urban Dictionary definition of 6 May 2008",
+     "ja": "Urban Dictionaryの定義（2008年5月6日）"
+    },
+    "platform": "Urban Dictionary／Flickr"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2009年のCrasher Squirrel（リスがカップルの写真に写り込んだ1枚）で大ブレイクし、Wikipediaも「2009年以降大きな注目」とする。Merriam-Websterは2017年に収録した",
+    "en": "Broke out in 2009 with the Crasher Squirrel photo; Wikipedia dates its major attention from 2009. Merriam-Webster added it in 2017"
+   },
+   "meaningShift": {
+    "ja": "悪戯の名前から、セレブや政治家の公式写真への写り込みまで含む、写真文化の正式なジャンル名へ",
+    "en": "From the name of a prank to the official genre label of photo culture, including celebrity and politician photobombs"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "selfie"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "The word marking the inversion of the 'failed photo': the shot with an intruder out-replicates the perfect one — what spreads is not the polished but the disrupted",
+    "ja": "「失敗写真」の価値が反転した転機の語。完璧な1枚より、乱入者のいる1枚の方が面白くて広がる——複製されるのは整ったものではなく、崩れたものである"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Deliberately inserting yourself into someone else's photo at the moment of capture — or the person who does it",
+     "equivalents": "Japanese has no single word; 'write-in' pranks are described periphrastically",
+     "usage": [
+      "the Queen photobombed their selfie",
+      "photobombed by a squirrel"
+     ],
+     "whyFunny": "A straight-faced main scene betrayed by a face-pulling intruder at the edge — the composition itself is the joke"
+    },
+    "ja": {
+     "context": "写真を撮る瞬間にわざと写り込むこと、または写り込んだ人",
+     "equivalents": "「写り込み」「乱入」。ぴったりの日本語はない",
+     "usage": [
+      "the Queen photobombed their selfie（女王が彼らの自撮りに写り込んだ）",
+      "photobombed by a squirrel（リスに写り込まれた）"
+     ],
+     "whyFunny": "主役の真面目な瞬間に、端で変顔をする第三者——構図の裏切りそのものが笑いになる"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Photobombing",
+     "url": "https://knowyourmeme.com/memes/photobombing"
+    },
+    {
+     "label": "Wikipedia — Photobombing",
+     "url": "https://en.wikipedia.org/wiki/Photobombing"
+    }
+   ]
+  },
+  {
+   "slug": "based",
+   "name": {
+    "ja": "based（ベースト／自分を貫く）",
+    "en": "based",
+    "original": "based",
+    "romaji": "beesuto"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2007年10月30日",
+    "detail": {
+     "en": "Pre-history: 1970s California freebase-cocaine slang, which by the 1980s had settled into the slur 'basehead' (addict). Rapper Lil B ('The Based God') flipped the slur into a positive term — the origin of the internet sense; the earliest confirmed use is his group The Pack's album 'Based Boys' (30 October 2007). His definition, in a Complex interview of 9 June 2010: 'Based means being yourself. Not being scared of what people think about you... Based is positive.'",
+     "ja": "前史は1970年代カリフォルニアのfreebase cocaine由来の俗語で、1980年代にはbasehead（中毒者）という侮蔑語として定着していた。ラッパーLil B（The Based God）がこの侮蔑を肯定的意味へ転用したのがネット用法の起源で、確認できる最古の使用は彼のグループThe Packのアルバム『Based Boys』（2007年10月30日）。定義は2010年6月9日のComplex誌インタビュー：「Based means being yourself.（自分らしくあること。他人の目を恐れないこと）」"
+    },
+    "firstInstance": {
+     "en": "The Pack's 'Based Boys' (30 October 2007) and Lil B's definition (Complex, 2010)",
+     "ja": "The Pack『Based Boys』（2007年10月30日）とLil Bの定義（2010年、Complex誌）"
+    },
+    "platform": "音楽／Tumblr"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "「Thank You Based God」ミーム（Tumblr、2010年7月28日〜）で拡散。2014年のGamergate期にChristina Hoff Sommersへの「Based Mom」で政治的文脈へ転用され、「反ポリコレ的な賛同」の意へ意味が変化した",
+    "en": "Spread via the 'Thank You Based God' meme (Tumblr, from 28 July 2010). During the 2014 Gamergate period, 'Based Mom' for Christina Hoff Sommers carried it into political usage, and the meaning shifted toward anti-political-correctness approval"
+   },
+   "meaningShift": {
+    "ja": "中毒者の侮蔑語→「自分らしくある」という肯定→政治的賛同の合言葉。1語の中で意味が2回反転した稀な例である",
+    "en": "Addict slur → affirmation of being yourself → a political badge of approval. A rare word whose meaning flipped twice"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "cringe-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Meaning-flips are not accidents; they happen each time the user community changes. The based genealogy records a word's ownership leaving its original community",
+    "ja": "意味の反転は事故ではなく、使い手の共同体が変わるたびに起きる。basedの系譜は、言葉の所有権が元の共同体から離れる過程の記録である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "Approval: 'true to yourself, admirably unbothered', 'well said' — a slur flipped positive by a rapper",
+     "equivalents": "Japanese approximations: 'burenai' (unwavering), 'yoku itta' (well said)",
+     "usage": [
+      "based opinion",
+      "that's based"
+     ],
+     "whyFunny": "Knowing the drug-slang origin makes the gap with today's casual thumbs-up enormous"
+    },
+    "ja": {
+     "context": "「自分を貫いていて格好いい」「よく言った」の賛同。元は侮蔑語をラッパーが反転させた",
+     "equivalents": "「ブレない」「よく言った」に近い。ぴったりの1語はない",
+     "usage": [
+      "based opinion（ブレない意見だ）",
+      "that's based（よく言った）"
+     ],
+     "whyFunny": "深刻な出自（薬物俗語）を知ると、今の軽い賛同の使われ方との落差が大きい"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Based (rap)",
+     "url": "https://en.wikipedia.org/wiki/Based_rap"
+    },
+    {
+     "label": "Know Your Meme — Based",
+     "url": "https://knowyourmeme.com/memes/based"
+    }
+   ]
+  },
+  {
+   "slug": "mid-word",
+   "name": {
+    "ja": "mid（ミッド／凡庸）",
+    "en": "mid",
+    "original": "mid",
+    "romaji": "middo"
+   },
+   "category": "slang",
+   "era": "shortvideo",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2004年（大麻俗語として）／2021年（一般化）",
+    "detail": {
+     "en": "Clipped from 'mid-grade' in cannabis culture (Merriam-Webster: 'most likely clipped mid-grade'); that sense has an Urban Dictionary entry of 15 January 2004. The general 'mediocre' sense widened from at least 2019 in music criticism and elsewhere, but the exact first use and coiner are unknown (Know Your Meme states this explicitly)",
+     "ja": "大麻文化のmid-grade（中級品）の短縮が語源（Merriam-Websterも「most likely clipped mid-grade」とする）。その用法のUrban Dictionaryエントリは2004年1月15日。一般的な「凡庸」の用法は少なくとも2019年から音楽評論等で拡大したが、正確な初出・造語者は不明（Know Your Meme明記）"
+    },
+    "firstInstance": {
+     "en": "The Urban Dictionary entry for the cannabis sense, 15 January 2004",
+     "ja": "Urban Dictionaryの大麻俗語としての定義（2004年1月15日）"
+    },
+    "platform": "Twitter／TikTok"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2021年9月3日、Drakeのアルバム『Certified Lover Boy』をmidと呼ぶツイートがバイラル化。AEWのレスラーMJFのプロモ（9月8日）のクリップが9月23日にTikTokで拡散し、「何でもmidと呼ぶ」リスト化トレンドになった",
+    "en": "On 3 September 2021 a tweet calling Drake's album 'Certified Lover Boy' mid went viral; a clip of AEW wrestler MJF's promo (8 September) spread on TikTok on 23 September and turned 'calling everything mid' into a listing trend"
+   },
+   "meaningShift": {
+    "ja": "大麻の等級→作品・物事全般の「期待外れに凡庸」。3文字の短さが、酷評の手軽さそのものになった",
+    "en": "Cannabis grade → 'disappointingly mediocre' for anything. Its three-letter brevity is itself the ease of the dismissal"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "brat-summer",
+    "cringe-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "The shorter and sharper the evaluative word, the more criticism becomes a one-word execution. Mid's spread marks an era where a three-letter verdict out-replicates a long review",
+    "ja": "評価の語彙が短く鋭くなるほど、批評は「一言で斬る」行為になる。midの流行は、長いレビューより3文字の判決が複製される時代を示す"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'Mediocre, underwhelming' — a dismissal applicable to anything",
+     "equivalents": "Japanese 'bimyou' (so-so) is softer; mid is colder and shorter",
+     "usage": [
+      "that movie was mid",
+      "mid take"
+     ],
+     "whyFunny": "Cutting down someone's passion in three letters — the asymmetry is the taunt"
+    },
+    "ja": {
+     "context": "「凡庸、期待外れ」。作品や食べ物など何にでも貼れる酷評",
+     "equivalents": "「微妙」「普通以下」。ただしmidはもっと短く冷たい",
+     "usage": [
+      "that movie was mid（あの映画は凡庸だった）",
+      "mid take（つまらない意見）"
+     ],
+     "whyFunny": "相手が熱く語るものを3文字で切り捨てる落差が、煽りとして完成している"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Mid (slang)",
+     "url": "https://knowyourmeme.com/memes/mid-slang"
+    }
+   ]
+  },
+  {
+   "slug": "demure",
+   "name": {
+    "ja": "demure（very demure／とても控えめ）",
+    "en": "demure (very demure)",
+    "original": "very demure, very mindful",
+    "romaji": "demyua"
+   },
+   "category": "slang",
+   "era": "shortvideo",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2024年8月",
+    "detail": {
+     "en": "The word itself is 14th-century English. As a meme it starts with TikToker Jools Lebron's (@joolieannie) workplace-makeup video of August 2024: 'See how I do my makeup for work? Very demure, very mindful.' The video's date is given as 5 August (TikTok) or 6 August (Know Your Meme) — the sources differ. All sources agree Lebron popularised it; that she invented the phrase is unproven, and she herself has credited earlier creators in ballroom culture",
+     "ja": "語自体は14世紀からの古い英語。ミームとしてはTikToker Jools Lebron（@joolieannie）が2024年8月に投稿した職場メイク動画が起点で、「See how I do my makeup for work? Very demure, very mindful.」のフレーズで広がった。動画の日付はTikTok表示で8月5日、Know Your Memeは8月6日とし食い違う。Lebronは普及者として全ソースが一致するが、フレーズの発明者である証明はなく、本人はボールルーム文化等の先行クリエイターに言及している"
+    },
+    "firstInstance": {
+     "en": "Jools Lebron's TikTok video (5 or 6 August 2024)",
+     "ja": "Jools LebronのTikTok動画（2024年8月5日または6日）"
+    },
+    "platform": "TikTok"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2週間でセレブ・ブランド・政界に拡散し、Jimmy Kimmel Live!にも出演（8月19日）。Dictionary.comがdemureを2024年のWord of the Yearに選定した（11月25日発表、使用が200%増）",
+    "en": "Within two weeks it had spread to celebrities, brands and politics; Lebron appeared on Jimmy Kimmel Live! (19 August). Dictionary.com named 'demure' its Word of the Year 2024 (announced 25 November, usage up 200%)"
+   },
+   "peak": {
+    "evidence": "Dictionary.comの2024年Word of the Yearに選定",
+    "source": "https://www.smithsonianmag.com/smart-news/demure-is-dictionarycoms-word-of-the-year-for-2024-180985538/"
+   },
+   "meaningShift": {
+    "ja": "「慎み深い」という古い形容詞が、アイロニーを込めた自己演出の合言葉になった。本気で控えめな人は自称しない、という二重構造が笑いの核である",
+    "en": "An old adjective meaning 'modest and reserved' became an ironic badge of self-presentation — the joke being that the truly demure would never announce it"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "US",
+   "vocabVid": null,
+   "related": [
+    "brat-summer"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A forgotten old word revived because a video's delivery was copied with it — the replicator was not just the word but the manner of saying it",
+    "ja": "忘れられていた古語が、動画の口調ごと複製されて復活した。言葉の意味だけでなく「言い方の型」が複製子だった例である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "The repeated phrase 'very demure, very mindful' — an ironic performance of modesty; the word properly means reserved and modest",
+     "equivalents": "Japanese: 'totemo tsutsumashii', played ironically",
+     "usage": [
+      "very demure, very mindful",
+      "that's not demure"
+     ],
+     "whyFunny": "Declaring your modesty loudly is the contradiction — and everyone playing along knows it"
+    },
+    "ja": {
+     "context": "「とても控えめ、とても配慮がある」というフレーズの反復ミーム。本来の意味は「慎み深い」",
+     "equivalents": "「とても慎ましい」。ただしミームとしては皮肉な自己アピール",
+     "usage": [
+      "very demure, very mindful（とても控えめ、とても配慮してます）",
+      "that's not demure（それは控えめじゃない）"
+     ],
+     "whyFunny": "控えめさを大声で宣言する矛盾そのものがジョーク。全員がその矛盾を分かった上で乗る"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Very Demure, Very Mindful",
+     "url": "https://knowyourmeme.com/memes/very-demure-very-mindful"
+    },
+    {
+     "label": "Smithsonian Magazine — Word of the Year 2024",
+     "url": "https://www.smithsonianmag.com/smart-news/demure-is-dictionarycoms-word-of-the-year-for-2024-180985538/"
+    }
+   ]
+  },
+  {
+   "slug": "brat-summer",
+   "name": {
+    "ja": "brat（brat summer／ブラット）",
+    "en": "brat (brat summer)",
+    "original": "brat",
+    "romaji": "buratto"
+   },
+   "category": "slang",
+   "era": "shortvideo",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2024年6月7日",
+    "detail": {
+     "en": "Originates with British singer Charli XCX's album 'brat' (7 June 2024, Atlantic Records). The earliest confirmed use of the phrase 'brat summer' is her own Instagram post of 1 June 2024, 'BRAT SUMMER BITCH GET READY'. The lime-green cover with blurred Arial type became the visual sign",
+     "ja": "英国人歌手Charli XCXのアルバム『brat』（2024年6月7日、Atlantic Records）が起源。フレーズ「brat summer」の確認できる最古の使用は2024年6月1日の本人のInstagram投稿「BRAT SUMMER BITCH GET READY」。ライムグリーン＋ぼやけたArial文字のジャケットが視覚記号になった"
+    },
+    "firstInstance": {
+     "en": "Charli XCX's Instagram post (1 June 2024) and the album 'brat' (7 June)",
+     "ja": "Charli XCXのInstagram投稿（2024年6月1日）とアルバム『brat』（6月7日）"
+    },
+    "platform": "音楽／TikTok"
+   },
+   "originStatus": "verified",
+   "spread": {
+    "ja": "TikTokで#bratsummerが約2週間で約100万投稿。2024年7月21日、Biden撤退当日に本人が「kamala IS brat」と投稿し、Harris陣営がバナーをbrat風に変更した。Collins Dictionaryがbratを2024年のWord of the Yearに選定し新定義を追加。本人は9月2日に「goodbye forever brat summer」と終了宣言した",
+    "en": "#bratsummer reached roughly a million TikTok posts in about two weeks. On 21 July 2024, the day Biden withdrew, Charli posted 'kamala IS brat' and the Harris campaign restyled its banner in brat green. Collins Dictionary named 'brat' its Word of the Year 2024 with a new definition; Charli declared 'goodbye forever brat summer' on 2 September"
+   },
+   "peak": {
+    "evidence": "Collins Dictionaryの2024年Word of the Yearに選定",
+    "source": "https://en.wikipedia.org/wiki/Brat_(Charli_XCX_album)"
+   },
+   "meaningShift": {
+    "ja": "「悪ガキ」という語が、「雑で正直で楽しむことを恐れない」美学の名前になった。アルバムの世界観ごと語が複製され、政治キャンペーンの色まで変えた",
+    "en": "'Brat' (a badly-behaved child) became the name of an aesthetic — messy, honest, unafraid to have fun. The word replicated together with the album's whole world, down to recolouring a political campaign"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": "UK",
+   "vocabVid": null,
+   "related": [
+    "demure",
+    "mid-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A package meme: colour, typeface and attitude replicate as one set — proof that visual signs, not just words, can be the carriers",
+    "ja": "色と書体と態度がセットで複製される「パッケージ型ミーム」。言葉だけでなく視覚記号が運び手になることを示す"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "The aesthetic from Charli XCX's album: a rallying word for messy, honest fun over being a 'good girl'",
+     "equivalents": "The base word means an ill-mannered child; the meme sense is an ethos, rendered descriptively in Japanese",
+     "usage": [
+      "brat summer",
+      "that's so brat"
+     ],
+     "whyFunny": "One lime-green colour came to say everything — and the joke scaled all the way into a presidential campaign"
+    },
+    "ja": {
+     "context": "Charli XCXのアルバム発の美学。「いい子」ではなく雑で本音の楽しみ方を肯定する合言葉",
+     "equivalents": "「悪ガキ」が原義。ミームとしては「bratな夏＝奔放に楽しむ夏」",
+     "usage": [
+      "brat summer（奔放に楽しむ夏）",
+      "that's so brat（それめっちゃbratだね）"
+     ],
+     "whyFunny": "ライムグリーンの1色で全部が伝わる記号化の速さと、大統領選まで巻き込んだ規模の落差が面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Brat (Charli XCX album)",
+     "url": "https://en.wikipedia.org/wiki/Brat_(Charli_XCX_album)"
+    }
+   ]
+  },
+  {
+   "slug": "main-character",
+   "name": {
+    "ja": "main character（主人公／メインキャラ）",
+    "en": "main character",
+    "original": "main character",
+    "romaji": "mein kyarakutaa"
+   },
+   "category": "slang",
+   "era": "shortvideo",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2019〜2020年",
+    "detail": {
+     "en": "Two lineages. (a) The critical Twitter sense: @maplecocaine's 2 January 2019 post, 'Each day on twitter there is one main character. The goal is to never be it' — the day's pile-on target. (b) The affirmative TikTok sense, trending in May 2020, catalysed by videos such as Ashley Ward's urging viewers to romanticise their lives (dated 26 or 27 May depending on source). A direct link between the lineages is unproven and the phrase's inventor is unknown",
+     "ja": "系統が2つある。(a) Twitterの批判的用法：2019年1月2日の@maplecocaineの「Each day on twitter there is one main character. The goal is to never be it」（その日ネットで袋叩きに遭う人の意）。(b) TikTokの肯定的用法：2020年5月にトレンド化し、Ashley Wardの「自分の人生をromanticizeせよ」動画等が触媒とされる（動画の日付はソースで5月26日／27日と食い違う）。2系統の直接の関係は未立証で、フレーズの発明者は不明"
+    },
+    "firstInstance": {
+     "en": "@maplecocaine's tweet of 2 January 2019 (critical sense) and the May 2020 TikTok trend (affirmative sense)",
+     "ja": "@maplecocaineのツイート（2019年1月2日、批判的用法）と2020年5月のTikTokトレンド（肯定的用法）"
+    },
+    "platform": "Twitter／TikTok"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "パンデミック下で「main character energy」として拡大し、The New Yorkerが2021年6月に特集した",
+    "en": "Expanded during the pandemic as 'main character energy'; The New Yorker profiled the phenomenon in June 2021"
+   },
+   "meaningShift": {
+    "ja": "「袋叩きの的」という警告と、「自分の人生の主人公として振る舞う」という肯定が同居する語。同じフレーズが正反対の評価を運ぶ珍しい例である",
+    "en": "A warning ('today's pile-on target') and an affirmation ('live as the protagonist of your life') sharing one phrase — a rare case of one replicator carrying opposite evaluations"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "stan-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Social-media-era self-consciousness in one phrase: both the earnest and the ironic answer to 'whose story is your life?' live inside it",
+    "ja": "SNS時代の自己意識——「自分の人生は誰の物語か」という問いへの、肯定と皮肉の両方の答えが1語に入っている"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'Protagonist' — ironically, today's pile-on target; earnestly, living as the lead of your own life",
+     "equivalents": "Japanese 'shujinkou' carries both, with context flipping the value",
+     "usage": [
+      "main character energy",
+      "he thinks he's the main character"
+     ],
+     "whyFunny": "Praise and mockery in the same words — the listener's reading decides, and that tightrope is the fun"
+    },
+    "ja": {
+     "context": "「主人公」。皮肉では「今日の炎上の主役」、肯定では「自分の人生の主役として生きる」の意",
+     "equivalents": "「主人公」「メインキャラ」。ニュアンスは文脈で反転する",
+     "usage": [
+      "main character energy（主人公オーラ）",
+      "he thinks he's the main character（彼は自分が主人公だと思ってる＝皮肉）"
+     ],
+     "whyFunny": "肯定と皮肉が同じ言葉で、聞き手がどちらで受け取るかで意味が決まる綱渡りが面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Merriam-Webster — main character energy",
+     "url": "https://www.merriam-webster.com/slang/main-character-energy"
+    }
+   ]
+  },
+  {
+   "slug": "cringe-word",
+   "name": {
+    "ja": "cringe（クリンジ／痛い・恥ずかしい）",
+    "en": "cringe (adjective)",
+    "original": "cringe",
+    "romaji": "kurinji"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2000年代〜2012年",
+    "detail": {
+     "en": "The verb 'cringe' descends from Old English 'cringan', recorded c.1200; the adjective 'cringeworthy' has an OED citation from 1977. The bare adjective ('that's cringe') is a clipping that emerged gradually in 2000s–2010s forum culture — no first post or coiner is identified. The turning point was the July 2012 revival of Reddit's r/cringe, whose monthly views jumped from 10,000 to 5 million, institutionalising the genre",
+     "ja": "動詞cringeは古英語cringan由来で約1200年に記録。形容詞cringeworthyのOED最古用例は1977年。裸形の形容詞「that's cringe」はその省略形で、2000年代〜2010年代にフォーラム文化の中で漸進的に生まれたもので、初出の投稿・造語者は特定されていない。転機はReddit r/cringeの2012年7月の再興で、月間PVが1万から500万へ急増しジャンルとして制度化された"
+    },
+    "firstInstance": {
+     "en": "The r/cringe revival of July 2012 institutionalised the genre (the adjective use itself has no identified first instance)",
+     "ja": "Reddit r/cringeの再興（2012年7月）がジャンル化の転機（形容詞用法自体の初出は特定されていない）"
+    },
+    "platform": "Reddit／フォーラム"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "YouTubeのcringeコンピレーション、4chanの「based and cringe」の二項対立へ広がり、2017〜18年にはTumblrで「cringe culture（痛いものを笑う文化）」自体への批判が起きた",
+    "en": "Spread through YouTube cringe compilations and 4chan's 'based and cringe' binary; by 2017–18 Tumblr hosted a backlash against 'cringe culture' itself"
+   },
+   "meaningShift": {
+    "ja": "「身をすくめる」という身体反応の動詞が、「見ていて恥ずかしくなるもの」への判決の形容詞になった。やがて判決する側の態度自体が批判対象になる、二重の反転が起きた",
+    "en": "A verb for a bodily flinch became an adjective delivering a verdict ('embarrassing to watch') — and then the verdict-givers themselves became the target, a double reversal"
+   },
+   "status": "active",
+   "workRef": null,
+   "country": null,
+   "vocabVid": "v15411",
+   "related": [
+    "based",
+    "mid-word"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "The name for a culture of consuming others' embarrassment — and once named, the culture itself could be criticised, which it promptly was",
+    "ja": "他人の恥を消費する文化への名前。名前ができたことで、その文化自体を批評する言葉（cringe culture批判）も生まれた"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'Embarrassing to watch; makes you flinch' — a one-word verdict on people or posts",
+     "equivalents": "Japanese 'itai' (painful to watch) is close",
+     "usage": [
+      "that's so cringe",
+      "cringe compilation"
+     ],
+     "whyFunny": "A bodily flinch became an evaluation; people say it while half-flinching themselves"
+    },
+    "ja": {
+     "context": "「見ていて痛い・恥ずかしい」。人や投稿への一言判決に使う",
+     "equivalents": "「痛い」「黒歴史級」「見てられない」が近い",
+     "usage": [
+      "that's so cringe（それは痛すぎる）",
+      "cringe compilation（痛い場面集）"
+     ],
+     "whyFunny": "身をすくめる身体反応がそのまま評価語になっていて、言う側も少し身をすくめながら使う"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia — Cringe culture",
+     "url": "https://en.wikipedia.org/wiki/Cringe_culture"
+    }
+   ]
+  },
+  {
+   "slug": "red-flag",
+   "name": {
+    "ja": "red flag（赤旗／警告サイン）",
+    "en": "red flag (emoji meme)",
+    "original": "red flag 🚩",
+    "romaji": "reddo furaggu"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2021年9〜10月",
+    "detail": {
+     "en": "The phrase 'red flag' (a warning sign) is old; the red-flag emoji was approved in Unicode 6.0 (2010). The meme format — a statement followed by a string of red-flag emojis — grew on Twitter in September 2021; an early viral example is @Jordan773's tweet of 23 September 2021. Know Your Meme raises TikTok's 'Red Flags In My Room' trend as a possible inspiration, unconfirmed. No individual creator of the format is identified",
+     "ja": "フレーズred flag（警告サインの比喩）自体は古い。赤旗絵文字はUnicode 6.0（2010年）で承認。ミーム形式（文＋赤旗絵文字の連打）は2021年9月にTwitterで成長し、確認できる早期のバイラル投稿は2021年9月23日の@Jordan773のツイート。TikTokの「Red Flags In My Room」トレンドが着想源の可能性はKnow Your Memeが挙げるが未確定。最初に形式を作った個人は特定されていない"
+    },
+    "firstInstance": {
+     "en": "The format's growth on Twitter in September 2021 (early viral example: 23 September)",
+     "ja": "2021年9月のTwitter上の形式の成長（早期のバイラル例は9月23日）"
+    },
+    "platform": "Twitter"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "2021年10月12日の公式@Twitterアカウントの投稿が起爆点となり、ブランドが一斉に便乗。Twitter社の発表では絵文字の使用が455%増え、1日150万ツイートに達した",
+    "en": "The official @Twitter account's post of 12 October 2021 was the detonation point and brands piled in; Twitter reported emoji use up 455%, reaching 1.5 million tweets in a day"
+   },
+   "peak": {
+    "evidence": "Twitter社発表：赤旗絵文字の使用が455%増、1日150万ツイート（2021年10月）",
+    "source": "https://knowyourmeme.com/memes/red-flag-emoji-%F0%9F%9A%A9"
+   },
+   "meaningShift": {
+    "ja": "恋愛の警告サインという真面目な用法から、「その人のダメな点の告白」全般へのジョーク形式へ。深刻な概念が大喜利の型になった",
+    "en": "From the earnest dating sense (warning signs in a partner) to a general joke format for confessing anyone's fatal flaw — a serious concept became a comedy template"
+   },
+   "status": "faded",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "hashtag"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "Emoji repetition as grammar: one flag is a symbol, a row of them is the weight of a verdict — the rhetoric of emoji",
+    "ja": "絵文字の「連打」という量の表現が文法になった例。1つでは記号、並べると「判決の重さ」になる——絵文字の修辞学である"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'That's a warning sign.' As a meme, a statement followed by a row of red-flag emojis play-confesses someone's fatal flaw",
+     "equivalents": "Japanese borrowed the format wholesale; the plain sense is 'danger sign'",
+     "usage": [
+      "\"I don't read books\" 🚩🚩🚩",
+      "that's a red flag"
+     ],
+     "whyFunny": "Everyone stamping the verdict with flags — the exaggeration of the pile-on is the joke"
+    },
+    "ja": {
+     "context": "「それは危険信号」という意味。ミームでは文の後に赤旗絵文字を連打して「この人ダメだ」の告白ネタにする",
+     "equivalents": "「赤信号」「地雷のサイン」。連打形式はそのまま輸入された",
+     "usage": [
+      "\"I don't read books\" 🚩🚩🚩（「本は読まない」＝赤旗連打）",
+      "that's a red flag（それは危険信号だ）"
+     ],
+     "whyFunny": "他人の欠点の告白を、全員が判子を押すように旗で可視化する大げささが面白い"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Know Your Meme — Red Flag Emoji",
+     "url": "https://knowyourmeme.com/memes/red-flag-emoji-%F0%9F%9A%A9"
+    },
+    {
+     "label": "Dictionary.com — red flag emoji",
+     "url": "https://www.dictionary.com/culture/emoji/red-flag-emoji"
+    }
+   ]
+  },
+  {
+   "slug": "dank-meme",
+   "name": {
+    "ja": "dank（ダンク／イケてる・濃い）",
+    "en": "dank (dank meme)",
+    "original": "dank meme",
+    "romaji": "danku"
+   },
+   "category": "slang",
+   "era": "sns",
+   "originCulture": {
+    "code": "en",
+    "label": {
+     "ja": "英語圏",
+     "en": "Anglophone"
+    }
+   },
+   "origin": {
+    "date": "2013年",
+    "detail": {
+     "en": "'Dank' is Middle English (1300s) for unpleasantly moist. In the 1980s Black, campus and drug slang flipped it to 'excellent' (per linguist Jonathon Green), and in the 1990s it settled as a term for high-quality cannabis. The phrase 'dank meme' appeared in 2013 in 4chan/Reddit meme-parody spaces; the originating board is disputed (/s4s/, r/2007scape, and YouTube montage-parody circles are all proposed). The earliest recorded video use is by YouTuber fennthulhu in May 2013",
+     "ja": "dankは中英語（1300年代）で「不快に湿った」。1980年代に黒人／キャンパス／薬物俗語で「優秀」の意に転用され（言語学者Jonathon Greenの指摘）、1990年代に高品質大麻の形容が定着した。フレーズ「dank meme」は2013年に4chan／Redditのミームパロディ系の場で出現。発祥の板には/s4s/説、r/2007scape説、YouTubeモンタージュパロディ圏説があり未確定。記録上の最古の動画使用はYouTuber fennthulhuの2013年5月とされる"
+    },
+    "firstInstance": {
+     "en": "2013 parody communities on 4chan/Reddit (originating board undetermined)",
+     "ja": "2013年の4chan／Redditのパロディ系コミュニティ（発祥地は未確定）"
+    },
+    "platform": "4chan／Reddit"
+   },
+   "originStatus": "partial",
+   "spread": {
+    "ja": "r/dankmemes開設（2014年1月3日）、RuneScapeのGnome Child画像「born just in time to browse dank memes」（2014年9月23日）で拡散し、2016年米大統領選のFacebookグループ「Bernie Sanders' Dank Meme Stash」で主流認知を得た",
+    "en": "r/dankmemes opened on 3 January 2014; the RuneScape Gnome Child image 'born just in time to browse dank memes' spread on 23 September 2014; mainstream recognition came with the 2016 US election Facebook group 'Bernie Sanders' Dank Meme Stash'"
+   },
+   "meaningShift": {
+    "ja": "「湿って不快」→「優秀（薬物俗語）」→「濃くて質の高い（ミーム）」。否定的な語が2回反転して褒め言葉になった",
+    "en": "'Unpleasantly moist' → 'excellent' (drug slang) → 'rich and high-quality' (of memes): a negative word flipped twice into praise"
+   },
+   "status": "classic",
+   "workRef": null,
+   "country": null,
+   "vocabVid": null,
+   "related": [
+    "yeet"
+   ],
+   "genealogyNote": null,
+   "lens": {
+    "en": "A meta-word naming the quality of memes themselves; an evaluative term born as parody became the genre's name — criticism and practice in the same place, as internet culture likes it",
+    "ja": "ミームの「質」を名指すメタな語。パロディとして始まった評価語が、そのままジャンル名になった——批評と実践が同じ場所で起きるネット文化らしい"
+   },
+   "img": null,
+   "explain": {
+    "en": {
+     "context": "'Rich, high-quality' — as in 'dank memes', memes with dense, insider flavour",
+     "equivalents": "Japanese approximations: 'koi' (dense/rich); the original sense is the opposite — damp and unpleasant",
+     "usage": [
+      "dank memes",
+      "that's dank"
+     ],
+     "whyFunny": "A word born meaning 'disgustingly damp' ending up as praise — the flip itself is peak meme culture"
+    },
+    "ja": {
+     "context": "「濃くて出来の良い（ミーム）」。dank memeで「ネタの濃いミーム」の意",
+     "equivalents": "「濃い」「キレてる」に近い。元は「湿っぽい」という真逆の語",
+     "usage": [
+      "dank memes（濃いミーム集）",
+      "that's dank（それイケてる）"
+     ],
+     "whyFunny": "「ジメジメして不快」という最悪の出自の語が褒め言葉になった反転自体が、ミーム文化のノリを表している"
+    }
+   },
+   "colors": [
+    "#3a3f4a",
+    "#14151a"
+   ],
+   "sources": [
+    {
+     "label": "Dictionary.com — dank meme",
+     "url": "https://www.dictionary.com/culture/slang/dank-meme"
+    },
+    {
+     "label": "Dictionary.com — dank",
+     "url": "https://www.dictionary.com/culture/slang/dank"
+    }
    ]
   },
   {
@@ -11638,6 +14681,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11712,6 +14757,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11787,6 +14834,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11861,6 +14910,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -11935,6 +14986,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12009,6 +15062,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12083,6 +15138,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12165,6 +15222,8 @@ window.NETCULT = {
      "en": "Bill & Ted's Excellent Adventure"
     }
    },
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12239,6 +15298,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12313,6 +15374,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12387,6 +15450,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12462,6 +15527,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12538,6 +15605,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12613,6 +15682,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12688,6 +15759,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12762,6 +15835,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12837,6 +15912,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12913,6 +15990,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -12987,6 +16066,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13062,6 +16143,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13137,6 +16220,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13211,6 +16296,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13285,6 +16372,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13359,6 +16448,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13433,6 +16524,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13507,6 +16600,8 @@ window.NETCULT = {
    },
    "status": "faded",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13581,6 +16676,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13655,6 +16752,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13738,6 +16837,8 @@ window.NETCULT = {
      "en": "Cheese in the Trap"
     }
    },
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13812,6 +16913,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13887,6 +16990,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -13962,6 +17067,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14038,6 +17145,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14113,6 +17222,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14189,6 +17300,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14264,6 +17377,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14339,6 +17454,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14415,6 +17532,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14490,6 +17609,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14574,6 +17695,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14660,6 +17783,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14745,6 +17870,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14829,6 +17956,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -14914,6 +18043,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15000,6 +18131,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15085,6 +18218,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15169,6 +18304,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": null,
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15253,6 +18390,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15338,6 +18477,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15422,6 +18563,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15507,6 +18650,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15592,6 +18737,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15677,6 +18824,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15761,6 +18910,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15845,6 +18996,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -15930,6 +19083,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16004,6 +19159,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16089,6 +19246,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16174,6 +19333,8 @@ window.NETCULT = {
      }
     }
    ],
+   "country": "JP",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16249,6 +19410,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16324,6 +19487,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16399,6 +19564,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16474,6 +19641,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16549,6 +19718,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16624,6 +19795,8 @@ window.NETCULT = {
    },
    "status": "classic",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16699,6 +19872,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16774,6 +19949,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16849,6 +20026,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
@@ -16924,6 +20103,8 @@ window.NETCULT = {
    },
    "status": "active",
    "workRef": null,
+   "country": "US",
+   "vocabVid": null,
    "related": [],
    "genealogyNote": null,
    "lens": {
