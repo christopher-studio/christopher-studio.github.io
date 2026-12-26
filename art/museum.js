@@ -184,7 +184,7 @@ function runSlots(list, walls, start, end) {
 }
 /* wall geometry for placement: (px,pz) start corner on the
    wall plane, (dx,dz) advance direction, (nx,nz) inward normal */
-function emit(rec, g, room, side) {
+function emit(rec, g, room, side, blocked) {
   var s = rec.s;
   var cx = g.px + g.dx * rec.center, cz = g.pz + g.dz * rec.center;
   /* panels stand 0.14 off the wall plane: the walls are
@@ -199,13 +199,46 @@ function emit(rec, g, room, side) {
   var p = { w: rec.w, era: room.era, room: room, side: side, kind: s.kind, src: s.src,
     dw: s.w, dh: s.h, x: x, y: y, z: z, rotY: rotY, nx: g.nx, nz: g.nz,
     plate: null, ped: null, view: null };
-  var plateAlong = rec.center + s.w / 2 + 0.30;
-  if (plateAlong + 0.23 <= g.len - 0.15) {
-    p.plate = { x: g.px + g.dx * plateAlong + g.nx * 0.115, y: 1.5,
-      z: g.pz + g.dz * plateAlong + g.nz * 0.115, rotY: rotY };
+  /* nameplate placement (overlap audit 2026-12-25, DC-K9): the
+     plate's metal backing is 0.5 wide and the frame reaches 0.12
+     past the panel edge, so the plate centre must sit at least
+     0.37 from the panel edge for the backing to clear the frame.
+     0.395 leaves a 0.025 gap. The fit test uses the backing's
+     half-width and also respects the wall's door-blocked
+     intervals; if the near side fails, try the far side, then
+     below the work (dropped so the backing clears the frame's
+     bottom edge). The previous 0.30 offset put the backing 0.07
+     and the printed face 0.05 inside the frame's span on every
+     work, hiding the first characters of every title. */
+  var pb = y - s.h / 2;
+  var plateFits = function (along) {
+    if (along - 0.25 < 0.15 || along + 0.27 > g.len - 0.15) return false;
+    var bl = blocked || [];
+    for (var bi = 0; bi < bl.length; bi++)
+      if (along - 0.25 < bl[bi][1] && along + 0.25 > bl[bi][0]) return false;
+    /* a far-side plate shares the inter-work gap with the previous
+       work's near-side plate: reject if the backings would touch
+       (0.5 = two half-widths, plus clearance) */
+    var cxp = g.px + g.dx * along + g.nx * 0.115, czp = g.pz + g.dz * along + g.nz * 0.115;
+    for (var qi = 0; qi < placements.length; qi++) {
+      var q = placements[qi];
+      if (!q.plate || q.room !== room) continue;
+      if (Math.abs(q.plate.y - 1.5) >= 0.17) continue;
+      var qdx = q.plate.x - cxp, qdz = q.plate.z - czp;
+      var qAlong = qdx * g.dx + qdz * g.dz, qPerp = qdx * g.nx + qdz * g.nz;
+      if (Math.abs(qPerp) < 0.01 && Math.abs(qAlong) < 0.52) return false;
+    }
+    return true;
+  };
+  var paNear = rec.center + s.w / 2 + 0.395, paFar = rec.center - s.w / 2 - 0.395;
+  if (plateFits(paNear)) {
+    p.plate = { x: g.px + g.dx * paNear + g.nx * 0.115, y: 1.5,
+      z: g.pz + g.dz * paNear + g.nz * 0.115, rotY: rotY };
+  } else if (plateFits(paFar)) {
+    p.plate = { x: g.px + g.dx * paFar + g.nx * 0.115, y: 1.5,
+      z: g.pz + g.dz * paFar + g.nz * 0.115, rotY: rotY };
   } else {
-    var pb = y - s.h / 2;
-    p.plate = { x: cx + g.nx * 0.12, y: pb - 0.19 >= 0.32 ? pb - 0.19 : pb + 0.10,
+    p.plate = { x: cx + g.nx * 0.12, y: Math.max(pb - 0.215, 0.45),
       z: cz + g.nz * 0.12, rotY: rotY };
   }
   if (s.kind === "pedestal") {
@@ -456,7 +489,7 @@ function sanitizeView(p) {
     rooms.push(room);
     var fit = tryFit(c.list, wallOrder(si3));
     if (!fit) { if (window.console && console.warn) console.warn("ART museum grid: chunk does not fit", room.id); return; }
-    fit.recs.forEach(function (rec) { emit(rec, fit.walls[rec.wall].geo, room, g.side); });
+    fit.recs.forEach(function (rec) { emit(rec, fit.walls[rec.wall].geo, room, g.side, fit.walls[rec.wall].blocked); });
   });
   /* door room indices (doors were built over space indices;
      spaces and rooms share the same order: lobby first, then
