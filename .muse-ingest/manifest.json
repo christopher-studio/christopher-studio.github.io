@@ -1,10 +1,10 @@
 {
- "target": "portal-views.es.js",
- "sha256": "ae47c59e181b11943480aec66acd033037fc98cbb9cbeb28fb2c125f52799ee7",
  "parts": [
   ".muse-ingest/chunks/portal-views.es.js.part000.b64",
   ".muse-ingest/chunks/portal-views.es.js.part001.b64",
   ".muse-ingest/chunks/portal-views.es.js.part002.b64",
   ".muse-ingest/chunks/portal-views.es.js.part003.b64"
- ]
+ ],
+ "sha256": "ae47c59e181b11943480aec66acd033037fc98cbb9cbeb28fb2c125f52799ee7",
+ "target": "portal-views.es.js"
 }
