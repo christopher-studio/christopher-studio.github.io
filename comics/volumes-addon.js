@@ -110,6 +110,7 @@ var CSS = [
   ".vw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}",
   ".vw-tile{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:inherit}",
   ".vw-tile .vw-cov{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:3px;box-shadow:0 4px 10px rgba(43,26,8,.35);display:block}",
+  ".vw-tile img.vw-cov{cursor:zoom-in}",
   ".vw-tile .vw-spine{width:100%;aspect-ratio:5/7;border-radius:3px;box-shadow:0 4px 10px rgba(43,26,8,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}",
   ".vw-tile .vw-cap{font-size:11px;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.35}",
   ".vw-tile .vw-sub{font-size:10.5px;color:var(--ink-soft);line-height:1.35}",
@@ -146,6 +147,7 @@ var cur = null;
 var myStack = [];
 var navFlag = false;
 var openDet = null; // {type:'vol', n} | {type:'book', k}
+var detScroll = null; // 巻・書籍詳細を開く直前のモーダルのスクロール位置（戻るで復元）
 
 function sameAuthor(w){
   var out = [];
@@ -240,8 +242,10 @@ function openVolDet(modal, i, n){
   rec.vols.forEach(function(x){ if (x.n === n) v = x; });
   if (!v) return;
   var w = byIdx.get(i);
+  var fresh = !openDet;
   closeDet(modal);
   openDet = { type: "vol", n: n };
+  if (fresh) detScroll = modal.scrollTop;
   var el = document.createElement("div");
   el.className = "vw-det";
   var h = '<div class="vw-det-head"><button type="button" class="vw-det-back">← ' + esc(t("back")) + '</button>' +
@@ -272,20 +276,23 @@ function openVolDet(modal, i, n){
     h += '</div>';
   }
   el.innerHTML = h;
-  el.querySelector(".vw-det-back").addEventListener("click", function(){ closeDet(modal); });
+  el.querySelector(".vw-det-back").addEventListener("click", function(){ closeDet(modal); restoreDetScroll(modal); });
   el.querySelector(".vw-det-x").addEventListener("click", function(){
     var c = document.getElementById("modalClose");
     if (c) c.click();
   });
   modal.appendChild(el);
   el.scrollTop = 0;
+  modal.scrollTop = 0;
 }
 function openBookDet(modal, i, k){
   var rec = V[String(i)];
   if (!rec || !rec.books || !rec.books[k]) return;
   var b = rec.books[k];
+  var fresh = !openDet;
   closeDet(modal);
   openDet = { type: "book", k: k };
+  if (fresh) detScroll = modal.scrollTop;
   var el = document.createElement("div");
   el.className = "vw-det";
   var h = '<div class="vw-det-head"><button type="button" class="vw-det-back">← ' + esc(t("back")) + '</button>' +
@@ -297,13 +304,17 @@ function openBookDet(modal, i, k){
   if (b.isbn) h += 'ISBN: ' + esc(b.isbn);
   h += '</div></div></div>';
   el.innerHTML = h;
-  el.querySelector(".vw-det-back").addEventListener("click", function(){ closeDet(modal); });
+  el.querySelector(".vw-det-back").addEventListener("click", function(){ closeDet(modal); restoreDetScroll(modal); });
   el.querySelector(".vw-det-x").addEventListener("click", function(){
     var c = document.getElementById("modalClose");
     if (c) c.click();
   });
   modal.appendChild(el);
   el.scrollTop = 0;
+  modal.scrollTop = 0;
+}
+function restoreDetScroll(modal){
+  if (detScroll != null) { modal.scrollTop = detScroll; detScroll = null; }
 }
 function render(i){
   cur = i;
@@ -340,6 +351,17 @@ function render(i){
   }
   syncBack(modal);
 }
+/* 壁の表紙そのもののタップは、全画面ビューアで大きく見る（共通部品 LayerPosterView、
+ * 他室の詳細画像と同じ作法）。キャプション側のタップは従来どおり巻・書籍の詳細を開く。
+ * ビューア部品が読めていない場合は何もせず、従来の詳細遷移にフォールバックする。 */
+document.addEventListener("click", function(e){
+  if (!window.LayerPosterView || !e.target || !e.target.closest) return;
+  var im = e.target.closest(".vw-tile img.vw-cov");
+  if (!im || !im.closest("[data-vw-vol],[data-vw-book]")) return;
+  e.preventDefault();
+  e.stopPropagation();
+  window.LayerPosterView.open(im);
+}, true);
 document.addEventListener("comics:open", function(ev){
   var i = ev.detail.i;
   vEnsure().then(function(){
