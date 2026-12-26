@@ -315,8 +315,9 @@
    LayerLanding helper and mount the named return button. Addition only —
    the deeplink receivers above are untouched. When the visitor arrived
    from another entrance (e.g. the questions entrance), the button reads
-   "← <origin name>に戻る" and restores that page's state; on a direct
-   open it falls back to a FILM top button. */
+   "← <origin name>に戻る" and restores that page's state. The room-top
+   fallback button ("← FILMのトップへ") was removed on 2026-12-25 at the
+   owner's word (fallback: 'none'), so a direct open shows no button. */
 (function () {
   if (window.__laneFReturn) return;
   window.__laneFReturn = true;
@@ -325,7 +326,7 @@
     if (mounted || !window.LayerLanding) return false;
     mounted = true;
     try {
-      window.LayerLanding.mountReturn({ roomName: 'FILM', roomTopUrl: './', fallback: 'room' });
+      window.LayerLanding.mountReturn({ fallback: 'none' });
     } catch (e) {}
     return true;
   }
