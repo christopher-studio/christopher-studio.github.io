@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集中学習 — STUDIO | Focus Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#131418;--panel:#1B1D22;--panel2:#212329;--bone:#EDE8DC;--dim:#A49E90;--edge:#2C2E36;--rec:#FF3B30;--gold:#E8C476;--green:#2E7D4F;--green2:#3FA065}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--coal);color:var(--bone);font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--bone)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 18px 64px}
+.top{display:flex;align-items:center;gap:14px;margin:6px 0 8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);color:var(--bone);text-decoration:none;border-radius:999px;padding:7px 16px 8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em}
+.pill:hover{border-color:var(--dim)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--rec);flex:none}
+.wm{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.3em;color:var(--dim)}
+h1{font-family:"Bricolage Grotesque","Avenir Next",sans-serif;font-weight:800;font-size:clamp(26px,5.4vw,40px);line-height:1.15;margin:14px 0 8px}
+.lede{color:var(--dim);font-size:15px;margin:0 0 20px;max-width:660px}
+.langbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.langbar button{background:var(--panel);border:1px solid var(--edge);color:var(--dim);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;min-height:37px}
+.langbar button.on{background:var(--bone);color:#161616;font-weight:700;border-color:var(--bone)}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px;margin:0 0 14px}
+.btn{display:inline-block;background:var(--bone);color:#161616;border:0;border-radius:999px;padding:11px 22px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid var(--edge)}
+.btn.gold{background:var(--gold)}
+.btn.small{padding:8px 16px;font-size:13.5px}
+.btn:disabled{opacity:.4;cursor:default}
+.rlabel{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.bar.g i{background:var(--green2)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14.5px}
+.kv .k{color:var(--dim)} .kv .v{font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:right}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.setcard{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.setcard h3{margin:0;font-size:16.5px;line-height:1.35}
+.setcard .cnt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--dim)}
+.setcard .prog{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.setcard .stage{font-size:12.5px;color:var(--gold)}
+.setcard .acts{margin-top:auto;padding-top:8px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:11.5px;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em}
+.badge.done{border-color:var(--green2);color:var(--green2)}
+h2.sec{font-size:19px;margin:28px 0 12px}
+.stagecard{border:1px solid var(--edge);border-radius:14px;padding:18px;margin:0 0 12px;background:var(--panel)}
+.stagecard h3{margin:0 0 4px;font-size:17px}
+.stagecard p{margin:4px 0 10px;color:var(--dim);font-size:14px}
+.unitrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:14.5px}
+.unitrow:last-child{border-bottom:0}
+.unitrow .u-prog{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--dim)}
+.sess-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.sess-head .lab{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.sess-head .timer{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px}
+.missed-strip{display:none;border:1px solid var(--rec);color:#FFB3AE;border-radius:10px;padding:8px 14px;font-size:14px;margin:10px 0;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.missed-strip.show{display:block}
+.qprompt{font-size:clamp(19px,4.4vw,26px);font-weight:700;line-height:1.5;margin:16px 0 6px;white-space:pre-wrap}
+.qprompt.body{font-size:16.5px;font-weight:400;line-height:1.75}
+.qsub{color:var(--dim);font-size:13px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.choices{display:grid;gap:10px;margin:16px 0}
+.qchoice{background:var(--panel2);border:1px solid var(--edge);color:var(--bone);border-radius:12px;padding:14px 16px;font-size:16px;text-align:left;cursor:pointer;width:100%}
+.qchoice:hover{border-color:var(--dim)}
+.qchoice.good{border-color:var(--green2);background:rgba(46,125,79,.25)}
+.qchoice.bad{border-color:var(--rec);background:rgba(255,59,48,.16)}
+.qchoice:disabled{cursor:default;opacity:.92}
+.feedback{font-size:15.5px;margin:10px 0;min-height:26px}
+.feedback .ok{color:var(--green2);font-weight:700}
+.feedback .ng{color:#FF8A80;font-weight:700}
+.fcard{perspective:1200px;margin:18px auto;max-width:560px;cursor:pointer}
+.fcard-in{position:relative;transform-style:preserve-3d;transition:transform .45s;min-height:230px}
+.fcard.flipped .fcard-in{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+.fface.back{transform:rotateY(180deg)}
+.fface .fw{font-size:clamp(21px,5vw,30px);font-weight:800;line-height:1.4}
+.fface .fb{font-size:15.5px;line-height:1.75;text-align:left;width:100%}
+.fface .fh{color:var(--dim);font-size:12px;margin-top:12px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.judge{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.misslist{columns:2;column-gap:28px;font-size:14.5px;margin:8px 0 4px;padding-left:20px}
+.misslist li{margin:0 0 5px;break-inside:avoid}
+.ach{background:linear-gradient(160deg,#2A2416,#1B1D22);border:1px solid var(--gold);border-radius:16px;padding:24px 20px;text-align:center;margin:0 0 14px}
+.ach .a-kick{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.22em;color:var(--gold);font-size:12px}
+.ach .a-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(21px,5vw,30px);margin:10px 0 6px;line-height:1.3}
+.ach .a-stats{color:var(--dim);font-size:14px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+select{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;color:var(--bone);font-size:15px;padding:9px 12px;outline:none}
+select:focus{border-color:var(--gold)}
+.learnrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.note{color:var(--dim);font-size:13.5px}
+.center{text-align:center}
+.mt{margin-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="pill" href="../"><span class="dot"></span>STUDIO</a>
+    <span class="wm">CHRISTOPHER STUDIO</span>
+  </div>
+  <div class="langbar" id="langbar">
+    <button type="button" data-lang="ja">日本語</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="ko">한국어</button>
+    <button type="button" data-lang="es">Español</button>
+    <button type="button" data-lang="fr">Français</button>
+    <button type="button" data-lang="zh">中文（简体）</button>
+    <button type="button" data-lang="zht">中文（繁體）</button>
+    <button type="button" data-lang="pt">Português</button>
+    <button type="button" data-lang="de">Deutsch</button>
+    <button type="button" data-lang="it">Italiano</button>
+  </div>
+  <h1 id="hTitle"></h1>
+  <p class="lede" id="hTagline"></p>
+  <div class="learnrow" id="learnRow">
+    <span id="learnLab"></span>
+    <select id="learnSel"></select>
+    <span class="note" id="learnNote"></span>
+  </div>
+
+  <!-- HOME -->
+  <main id="viewHome">
+    <p><button class="btn gold" id="randomBtn"></button></p>
+    <div id="achHome"></div>
+    <h2 class="sec" id="bandHead"></h2>
+    <div class="setgrid" id="bandSets"></div>
+    <h2 class="sec" id="vocabHead"></h2>
+    <p class="note" id="vocabLoading"></p>
+    <div class="setgrid" id="vocabSets"></div>
+  </main>
+
+  <!-- SET PROGRAM -->
+  <main id="viewSet" hidden>
+    <p><button class="btn ghost small" id="backHome1"></button></p>
+    <div class="card">
+      <span class="rlabel" id="setKind"></span>
+      <h1 id="setName" style="margin-top:6px"></h1>
+      <div class="kv"><span class="k" id="setTotalLab"></span><span class="v" id="setTotal"></span></div>
+      <div class="bar" id="setBarWrap"><i id="setBar" style="width:0%"></i></div>
+      <div class="kv"><span class="k" id="setProgLab"></span><span class="v" id="setProg"></span></div>
+      <div class="kv"><span class="k" id="setTimeLab"></span><span class="v" id="setTime"></span></div>
+      <div id="setAch"></div>
+    </div>
+    <div class="stagecard" id="diagCard">
+      <h3 id="diagTitle"></h3>
+      <p id="diagDesc"></p>
+      <div class="kv"><span class="k" id="diagStatLab"></span><span class="v" id="diagStat"></span></div>
+      <p class="mt"><button class="btn" id="diagBtn"></button></p>
+    </div>
+    <div class="stagecard" id="unitCard">
+      <h3 id="unitTitle"></h3>
+      <p id="unitDesc"></p>
+      <div id="unitList"></div>
+    </div>
+    <div class="stagecard" id="weakCard" hidden>
+      <h3 id="weakTitle"></h3>
+      <p id="weakDesc"></p>
+      <ul class="misslist" id="weakList"></ul>
+      <p class="mt"><button class="btn" id="weakBtn"></button></p>
+    </div>
+    <div class="stagecard" id="finalCard">
+      <h3 id="finalTitle"></h3>
+      <p id="finalDesc"></p>
+      <div class="kv"><span class="k" id="finalStatLab"></span><span class="v" id="finalStat"></span></div>
+      <p class="mt"><button class="btn gold" id="finalBtn"></button></p>
+    </div>
+  </main>
+
+  <!-- SESSION -->
+  <main id="viewSession" hidden>
+    <div class="sess-head">
+      <span class="lab" id="sessLab"></span>
+      <span class="timer" id="sessTimer">00:00</span>
+      <button class="btn ghost small" id="quitBtn"></button>
+    </div>
+    <div class="bar"><i id="sessBar" style="width:0%"></i></div>
+    <div class="kv"><span class="k" id="sessProgLab"></span><span class="v" id="sessProg"></span></div>
+    <div class="missed-strip" id="missStrip"></div>
+    <div id="quizArea" hidden>
+      <div class="qsub" id="qSub"></div>
+      <div class="qprompt" id="qPrompt"></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <p><button class="btn" id="qNext" hidden></button></p>
+    </div>
+    <div id="flashArea" hidden>
+      <div class="fcard" id="fcard"><div class="fcard-in">
+        <div class="fface front"><div class="fw" id="ffFront"></div><div class="fh" id="ffHint"></div></div>
+        <div class="fface back"><div class="fb" id="ffBack"></div></div>
+      </div></div>
+      <div class="judge" id="judgeRow" hidden>
+        <button class="btn ghost" id="judgeNg"></button>
+        <button class="btn" id="judgeOk"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULT -->
+  <main id="viewResult" hidden>
+    <div id="resultBody"></div>
+    <p class="mt"><button class="btn ghost" id="backSetBtn"></button>
+    <button class="btn ghost" id="backHome2"></button></p>
+  </main>
+</div>
+
+<script src="engine.js"></script>
+<script>/* LANGTAB v1 (2026-12-26) — 言語選択タブ共通部品（window.LayerLangTab）
+ *
+ * 本人決定（2026-12-26）：言語選択は10言語ピルの横並びではなく「言語選択タブ」
+ * 形式にする（全ページ適用）。閉じた状態では現在の言語名だけが見える単一の
+ * コントロールで、タップで10言語の一覧が開く。
+ *
+ * 仕組み：ページが従来どおり生成するピルボタン群（.langbar の子ボタン）を、
+ * そのままドロップダウンメニューへ「移動」する。ボタン要素そのものを移すので、
+ * ページ側のクリックハンドラ・無効化状態（disabled）・保存キー（studio-lang /
+ * netcult-lang 等）・再描画フローは一切変わらない。ページが renderAll() 等で
+ * langbar を作り直したら MutationObserver が検知して自動で再ラップする。
+ * JS が動かない環境では従来のピル行がそのまま見える（フォールバック）。
+ *
+ * 使い方（単一ファイルページ）：このファイルの中身を script 要素として
+ *   body 終了タグの直前にインライン展開する
+ *   （LANG-SNIPPET と同じ運用。正本はこのファイル、コピーは同一性で照合する）。
+ *   注意：このコメントを含め、ファイル内に script タグの文字列そのものを
+ *   書かないこと（インライン展開時にパーサがそこで要素を閉じて壊れる）。
+ *   .langbar を持つページでは自動で attach する。手動 attach は
+ *   LayerLangTab.attach(el) でも可。
+ * 絵文字は使わない（地球儀とシェブロンはライン SVG）。
+ */
+(function () {
+  'use strict';
+  var CSS = [
+    '.langbar.langtab-on{display:block;position:relative}',
+    '.langtab-btn{display:inline-flex;align-items:center;gap:7px;background:var(--chip,#1d1d24);color:var(--text,#EDE8DC);border:1px solid var(--line,#4a4a55);border-radius:999px;padding:6px 13px;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;cursor:pointer;min-height:37px;letter-spacing:.02em}',
+    '.langtab-btn:active{transform:scale(.97)}',
+    '.langtab-btn svg{flex:none}',
+    '.langtab-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:130;flex-direction:column;min-width:184px;max-height:62vh;overflow-y:auto;padding:6px;border-radius:14px;border:1px solid var(--line,#4a4a55);background:var(--panel,#141419);box-shadow:0 14px 34px rgba(0,0,0,.5)}',
+    '.langtab-menu.open{display:flex}',
+    '.langtab-menu button{display:flex;align-items:center;width:100%;text-align:left;border-radius:9px;padding:9px 12px;min-height:40px}',
+    '.langtab-menu button:disabled{opacity:.45;cursor:default}'
+  ].join('\n');
+  var GLOBE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>';
+  var CARET = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+
+  function ensureStyle() {
+    if (document.querySelector('style[data-langtab]')) return;
+    var s = document.createElement('style');
+    s.setAttribute('data-langtab', '1');
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function chrome(bar) {
+    var btn = null, menu = null;
+    for (var i = 0; i < bar.children.length; i++) {
+      if (bar.children[i].classList.contains('langtab-btn')) btn = bar.children[i];
+      if (bar.children[i].classList.contains('langtab-menu')) menu = bar.children[i];
+    }
+    return { btn: btn, menu: menu };
+  }
+
+  function buildChrome(bar) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'langtab-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Language / 言語');
+    btn.innerHTML = GLOBE + '<span class="langtab-cur"></span>' + CARET;
+    var menu = document.createElement('div');
+    menu.className = 'langtab-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('aria-label', 'Language / 言語');
+    bar.insertBefore(btn, bar.firstChild);
+    bar.insertBefore(menu, btn.nextSibling);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function () {
+      /* the page's own button handler runs first (target phase);
+         close + relabel after it settles */
+      setTimeout(function () { close(bar); refresh(bar); }, 0);
+    });
+    return { btn: btn, menu: menu };
+  }
+
+  function close(bar) {
+    var c = chrome(bar);
+    if (c.menu) c.menu.classList.remove('open');
+    if (c.btn) c.btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function refresh(bar) {
+    var c = chrome(bar);
+    if (!c.btn || !c.menu) return;
+    var cur = c.menu.querySelector('button.on') || c.menu.querySelector('button');
+    var label = c.btn.querySelector('.langtab-cur');
+    if (cur && label) label.textContent = cur.textContent;
+  }
+
+  function sync(bar) {
+    if (bar.__ltBusy) return;
+    bar.__ltBusy = true;
+    try {
+      var c = chrome(bar);
+      if (!c.btn || !c.menu) c = buildChrome(bar);
+      /* move loose page buttons (direct children) into the menu */
+      var loose = [];
+      for (var i = 0; i < bar.children.length; i++) {
+        var el = bar.children[i];
+        if (el.tagName === 'BUTTON' && !el.classList.contains('langtab-btn')) loose.push(el);
+      }
+      for (var j = 0; j < loose.length; j++) c.menu.appendChild(loose[j]);
+      refresh(bar);
+    } finally {
+      bar.__ltBusy = false;
+    }
+  }
+
+  function attach(bar) {
+    if (!bar || bar.__langtab) return;
+    bar.__langtab = true;
+    ensureStyle();
+    bar.classList.add('langtab-on');
+    sync(bar);
+    new MutationObserver(function () { sync(bar); }).observe(bar, { childList: true });
+  }
+
+  var docWired = false;
+  function wireDoc() {
+    if (docWired) return;
+    docWired = true;
+    document.addEventListener('click', function (e) {
+      var bars = document.querySelectorAll('.langbar.langtab-on');
+      for (var i = 0; i < bars.length; i++) if (!bars[i].contains(e.target)) close(bars[i]);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var bars = document.querySelectorAll('.langbar.langtab-on');
+      for (var i = 0; i < bars.length; i++) close(bars[i]);
+    });
+  }
+
+  function init() {
+    wireDoc();
+    var bars = document.querySelectorAll('.langbar');
+    for (var i = 0; i < bars.length; i++) attach(bars[i]);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.LayerLangTab = { attach: attach, version: 1 };
+})();
+</script>
+<script>
+'use strict';
+var FS = window.LayerFocusStudy;
+var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+var LANG_NAMES = {ja:'日本語',en:'English',ko:'한국어',es:'Español',fr:'Français',zh:'中文（简体）',zht:'中文（繁體）',pt:'Português',de:'Deutsch',it:'Italiano'};
+function storedLang(){
+  var l = null;
+  try { l = localStorage.getItem('studio-lang') || localStorage.getItem('vocab-lang'); } catch(e) {}
+  return LANGS.indexOf(l) >= 0 ? l : 'ja';
+}
+var lang = storedLang();
+var learn = 'en';
+try { learn = localStorage.getItem('vocab-learn') || (lang === 'en' ? 'ja' : 'en'); } catch(e) {}
+if (LANGS.indexOf(learn) < 0) learn = 'en';
+if (learn === lang) learn = (lang === 'en' ? 'ja' : 'en');
+
+var UI = {
+ja:{title:'集中学習',tagline:'STUDIOの「まとまった情報」を、診断→分割学習→全範囲試験の3段で。全部覚えるまで、終わらない。',learnLang:'学習する言語（VOCAB）',learnNote:'VOCABの単語帳と記録を共有します',randomSet:'ランダムで1セット引く',bandsHead:'基礎バンド — 学問の土台',vocabHead:'VOCAB — ことば',loading:'読み込み中…',total:'全{n}件',mastered:'習得',start:'はじめる',resume:'つづきから',view:'開く',diag:'① 診断テスト',diagDesc:'まず全範囲をそのまま測る。今の現在地が、ミスの名前つきで出る。',split:'② 分割学習',splitDesc:'ユニットに分けて集中的に。間違えたものはデッキに戻り、全てパスするまで終わらない。',final:'③ 全範囲試験 — Final Test',finalDesc:'偏りなく全範囲から出題。100%（全件正解）のときだけ完走になる。',weak:'弱点復習',weakDesc:'落とした項目だけを集めた復習セット。',weakBtn:'弱点だけ復習する',attempt:'Attempt {n}',nextAttempt:'Attempt {n} を受ける',best:'ベスト',notYet:'未実施',diagBtn:'診断を受ける',diagResume:'診断のつづき',retake:'受け直す',unit:'ユニット {i}',unitRange:'{a}–{b}件目',done:'完了',inProg:'進行中',quit:'中断して保存',correct:'正解',incorrect:'不正解',missed:'MISSED',know:'覚えた',still:'まだ',flipHint:'タップで裏返す',next:'次へ',backSets:'セット一覧へ',backSet:'セットへ戻る',studyTime:'学習時間',totalTime:'累計',questions:'出題数',accuracy:'正答率',achUnlocked:'Achievement Unlocked!',achName:'「{set}」全{n}件制覇',resultDiag:'診断結果 — 現在地',resultFinal:'Final Test 結果',resultUnit:'ユニット完了',resultWeak:'弱点復習クリア',finalPass:'全件正解 — 完走',finalMore:'あと{x}件',toStudy:'分割学習へ',toFinal:'Final Test へ',noItems:'この言語ペアで使える項目がありません',session:'出題',passed:'パス',achList:'実績',date:'達成日',genreAll:'全ジャンル',flashMode:'フラッシュカード（自己判定）',quizMode:'4択',weakCleared:'弱点は解消されました',startFinal:'Final Test を受ける',ofTotal:'{x} / {n}',pct:'{p}%'},
+en:{title:'Focus Study',tagline:'Whole sets from across the Studio, in three stages — diagnostic, focused study, final test. It does not end until you know every item.',learnLang:'Learn language (VOCAB)',learnNote:'Shares its records with the VOCAB word book',randomSet:'Pick a random set',bandsHead:'Foundation bands — the ground of each discipline',vocabHead:'VOCAB — words',loading:'Loading…',total:'{n} items',mastered:'Mastered',start:'Start',resume:'Resume',view:'Open',diag:'1. Diagnostic test',diagDesc:'Measure the whole range as it stands. Your starting point, with every miss named.',split:'2. Focused study',splitDesc:'Work through the set in units. A missed item goes back into the deck — a unit ends only when everything has passed.',final:'3. Final Test — the whole range',finalDesc:'Questions drawn evenly from the whole set. Only 100% — every item correct — completes the set.',weak:'Weak-point review',weakDesc:'A review set built only from the items you missed.',weakBtn:'Review weak points only',attempt:'Attempt {n}',nextAttempt:'Take Attempt {n}',best:'Best',notYet:'Not taken yet',diagBtn:'Take the diagnostic',diagResume:'Resume diagnostic',retake:'Retake',unit:'Unit {i}',unitRange:'items {a}–{b}',done:'Done',inProg:'In progress',quit:'Save & quit',correct:'Correct',incorrect:'Not yet',missed:'MISSED',know:'Got it',still:'Still learning',flipHint:'Tap to flip',next:'Next',backSets:'All sets',backSet:'Back to set',studyTime:'Study time',totalTime:'Total',questions:'Questions',accuracy:'Accuracy',achUnlocked:'Achievement Unlocked!',achName:'Master of {set} — all {n}',resultDiag:'Diagnostic result — where you stand',resultFinal:'Final Test result',resultUnit:'Unit complete',resultWeak:'Weak points cleared',finalPass:'Every item correct — complete',finalMore:'{x} to go',toStudy:'To focused study',toFinal:'To the Final Test',noItems:'No usable items for this language pair',session:'Question',passed:'Passed',achList:'Achievements',date:'Date',genreAll:'All genres',flashMode:'Flashcards (self-check)',quizMode:'4-choice',weakCleared:'No weak points left',startFinal:'Take the Final Test',ofTotal:'{x} / {n}',pct:'{p}%'},
+ko:{title:'집중 학습',tagline:'STUDIO의 묶음 정보를 진단 → 분할 학습 → 전 범위 시험의 3단계로. 전부를 외울 때까지 끝나지 않습니다.',learnLang:'학습 언어 (VOCAB)',learnNote:'VOCAB 단어장과 기록을 공유합니다',randomSet:'랜덤으로 1세트 뽑기',bandsHead:'기초 밴드 — 학문의 토대',vocabHead:'VOCAB — 단어',loading:'불러오는 중…',total:'전 {n}개',mastered:'습득',start:'시작',resume:'이어서',view:'열기',diag:'1. 진단 테스트',diagDesc:'먼저 전 범위를 그대로 측정합니다. 틀린 항목의 이름과 함께 현재 위치가 나옵니다.',split:'2. 분할 학습',splitDesc:'유닛으로 나눠 집중적으로. 틀린 항목은 덱으로 돌아가며, 전부 통과할 때까지 끝나지 않습니다.',final:'3. 전 범위 시험 — Final Test',finalDesc:'전 범위에서 고르게 출제. 100%(전 항목 정답)일 때만 완주입니다.',weak:'약점 복습',weakDesc:'틀린 항목만 모은 복습 세트.',weakBtn:'약점만 복습',attempt:'Attempt {n}',nextAttempt:'Attempt {n} 응시',best:'베스트',notYet:'미실시',diagBtn:'진단 받기',diagResume:'진단 이어서',retake:'다시 받기',unit:'유닛 {i}',unitRange:'{a}–{b}번째',done:'완료',inProg:'진행 중',quit:'중단하고 저장',correct:'정답',incorrect:'아직',missed:'MISSED',know:'외웠다',still:'아직',flipHint:'탭하면 뒤집기',next:'다음',backSets:'세트 목록으로',backSet:'세트로 돌아가기',studyTime:'학습 시간',totalTime:'누적',questions:'출제 수',accuracy:'정답률',achUnlocked:'Achievement Unlocked!',achName:'「{set}」전 {n}개 제패',resultDiag:'진단 결과 — 현재 위치',resultFinal:'Final Test 결과',resultUnit:'유닛 완료',resultWeak:'약점 복습 클리어',finalPass:'전 항목 정답 — 완주',finalMore:'{x}개 남음',toStudy:'분할 학습으로',toFinal:'Final Test로',noItems:'이 언어 쌍으로 쓸 수 있는 항목이 없습니다',session:'출제',passed:'통과',achList:'실적',date:'달성일',genreAll:'전 장르',flashMode:'플래시카드(자기 판정)',quizMode:'4지선다',weakCleared:'약점이 해소되었습니다',startFinal:'Final Test 응시',ofTotal:'{x} / {n}',pct:'{p}%'},
+es:{title:'Estudio intensivo',tagline:'Conjuntos completos del Studio en tres etapas: diagnóstico, estudio por partes y examen final. No termina hasta que sabes cada elemento.',learnLang:'Idioma a aprender (VOCAB)',learnNote:'Comparte sus registros con el libro VOCAB',randomSet:'Elegir un conjunto al azar',bandsHead:'Bandas de fundamentos — la base de cada disciplina',vocabHead:'VOCAB — palabras',loading:'Cargando…',total:'{n} elementos',mastered:'Dominados',start:'Empezar',resume:'Continuar',view:'Abrir',diag:'1. Prueba diagnóstica',diagDesc:'Mide todo el rango tal cual. Tu punto de partida, con cada fallo nombrado.',split:'2. Estudio por partes',splitDesc:'Trabaja el conjunto por unidades. Lo que fallas vuelve a la baraja: la unidad solo termina cuando todo ha pasado.',final:'3. Examen final — todo el rango',finalDesc:'Preguntas de todo el conjunto, sin sesgo. Solo el 100% completa el conjunto.',weak:'Repaso de puntos débiles',weakDesc:'Un conjunto solo con los elementos que fallaste.',weakBtn:'Repasar solo los débiles',attempt:'Attempt {n}',nextAttempt:'Hacer el Attempt {n}',best:'Mejor',notYet:'Aún no',diagBtn:'Hacer el diagnóstico',diagResume:'Continuar diagnóstico',retake:'Repetir',unit:'Unidad {i}',unitRange:'elementos {a}–{b}',done:'Hecho',inProg:'En curso',quit:'Guardar y salir',correct:'Correcto',incorrect:'Todavía no',missed:'MISSED',know:'Lo sé',still:'Aún no',flipHint:'Toca para girar',next:'Siguiente',backSets:'Todos los conjuntos',backSet:'Volver al conjunto',studyTime:'Tiempo de estudio',totalTime:'Total',questions:'Preguntas',accuracy:'Aciertos',achUnlocked:'Achievement Unlocked!',achName:'Dominio de {set} — los {n}',resultDiag:'Resultado del diagnóstico',resultFinal:'Resultado del Final Test',resultUnit:'Unidad completa',resultWeak:'Puntos débiles superados',finalPass:'Todo correcto — completado',finalMore:'quedan {x}',toStudy:'Al estudio por partes',toFinal:'Al Final Test',noItems:'Sin elementos utilizables para este par de idiomas',session:'Pregunta',passed:'Superados',achList:'Logros',date:'Fecha',genreAll:'Todos los géneros',flashMode:'Tarjetas (autoevaluación)',quizMode:'4 opciones',weakCleared:'Sin puntos débiles',startFinal:'Hacer el Final Test',ofTotal:'{x} / {n}',pct:'{p}%'},
+fr:{title:'Étude intensive',tagline:'Des ensembles entiers du Studio, en trois étapes : diagnostic, étude par parties, examen final. Cela ne se termine que lorsque chaque élément est su.',learnLang:'Langue à apprendre (VOCAB)',learnNote:'Partage ses données avec le livre VOCAB',randomSet:'Tirer un ensemble au hasard',bandsHead:'Bandes de fondements — la base de chaque discipline',vocabHead:'VOCAB — les mots',loading:'Chargement…',total:'{n} éléments',mastered:'Maîtrisés',start:'Commencer',resume:'Reprendre',view:'Ouvrir',diag:'1. Test diagnostique',diagDesc:'Mesure tout le champ tel quel. Votre point de départ, avec chaque erreur nommée.',split:'2. Étude par parties',splitDesc:'Par unités. Un élément raté retourne dans le paquet : l’unité ne finit que lorsque tout est passé.',final:'3. Examen final — tout le champ',finalDesc:'Questions tirées de tout l’ensemble, sans biais. Seul 100 % achève l’ensemble.',weak:'Révision des points faibles',weakDesc:'Un ensemble fait uniquement des éléments ratés.',weakBtn:'Réviser les points faibles',attempt:'Attempt {n}',nextAttempt:'Passer l’Attempt {n}',best:'Meilleur',notYet:'Pas encore fait',diagBtn:'Faire le diagnostic',diagResume:'Reprendre le diagnostic',retake:'Refaire',unit:'Unité {i}',unitRange:'éléments {a}–{b}',done:'Fait',inProg:'En cours',quit:'Enregistrer et quitter',correct:'Correct',incorrect:'Pas encore',missed:'MISSED',know:'Je sais',still:'Pas encore',flipHint:'Touchez pour retourner',next:'Suivant',backSets:'Tous les ensembles',backSet:'Retour à l’ensemble',studyTime:'Temps d’étude',totalTime:'Total',questions:'Questions',accuracy:'Réussite',achUnlocked:'Achievement Unlocked!',achName:'Maître de {set} — les {n}',resultDiag:'Résultat du diagnostic',resultFinal:'Résultat du Final Test',resultUnit:'Unité terminée',resultWeak:'Points faibles résolus',finalPass:'Tout est correct — terminé',finalMore:'encore {x}',toStudy:'À l’étude par parties',toFinal:'À l’examen final',noItems:'Aucun élément utilisable pour cette paire de langues',session:'Question',passed:'Réussis',achList:'Réalisations',date:'Date',genreAll:'Tous les genres',flashMode:'Cartes (auto-évaluation)',quizMode:'4 choix',weakCleared:'Plus de points faibles',startFinal:'Passer l’examen final',ofTotal:'{x} / {n}',pct:'{p}%'},
+zh:{title:'集中学习',tagline:'把 STUDIO 的整套信息分三步学完：诊断 → 分段学习 → 全范围考试。全部学会之前，不会结束。',learnLang:'学习语言（VOCAB）',learnNote:'与 VOCAB 单词本共享记录',randomSet:'随机抽一个套题',bandsHead:'基础带 — 各学科的地基',vocabHead:'VOCAB — 词语',loading:'加载中…',total:'共 {n} 项',mastered:'已掌握',start:'开始',resume:'继续',view:'打开',diag:'1. 诊断测试',diagDesc:'先原样测一遍全范围。你的起点会连同每个错项的名字一起给出。',split:'2. 分段学习',splitDesc:'按单元集中攻。答错的会回到牌组，全部通过才算结束。',final:'3. 全范围考试 — Final Test',finalDesc:'从全范围均匀出题。只有 100%（全部答对）才算完成。',weak:'弱点复习',weakDesc:'只由答错项组成的复习套题。',weakBtn:'只复习弱点',attempt:'Attempt {n}',nextAttempt:'进行 Attempt {n}',best:'最佳',notYet:'尚未进行',diagBtn:'做诊断',diagResume:'继续诊断',retake:'重做',unit:'单元 {i}',unitRange:'第 {a}–{b} 项',done:'完成',inProg:'进行中',quit:'保存并退出',correct:'正确',incorrect:'还不对',missed:'MISSED',know:'会了',still:'还没会',flipHint:'点按翻面',next:'下一题',backSets:'返回套题列表',backSet:'返回套题',studyTime:'学习时间',totalTime:'累计',questions:'出题数',accuracy:'正确率',achUnlocked:'Achievement Unlocked!',achName:'「{set}」全 {n} 项制霸',resultDiag:'诊断结果 — 你的起点',resultFinal:'Final Test 结果',resultUnit:'单元完成',resultWeak:'弱点已攻克',finalPass:'全部答对 — 完成',finalMore:'还剩 {x} 项',toStudy:'去分段学习',toFinal:'去 Final Test',noItems:'该语言组合没有可用项',session:'出题',passed:'已通过',achList:'成就',date:'达成日期',genreAll:'全部类别',flashMode:'闪卡（自评）',quizMode:'四选一',weakCleared:'弱点已清空',startFinal:'进行 Final Test',ofTotal:'{x} / {n}',pct:'{p}%'},
+zht:{title:'集中學習',tagline:'把 STUDIO 的整套資訊分三步學完：診斷 → 分段學習 → 全範圍考試。全部學會之前，不會結束。',learnLang:'學習語言（VOCAB）',learnNote:'與 VOCAB 單詞本共享記錄',randomSet:'隨機抽一套題',bandsHead:'基礎帶 — 各學科的地基',vocabHead:'VOCAB — 詞語',loading:'載入中…',total:'共 {n} 項',mastered:'已掌握',start:'開始',resume:'繼續',view:'打開',diag:'1. 診斷測試',diagDesc:'先原樣測一遍全範圍。你的起點會連同每個錯項的名字一起給出。',split:'2. 分段學習',splitDesc:'按單元集中攻。答錯的會回到牌組，全部通過才算結束。',final:'3. 全範圍考試 — Final Test',finalDesc:'從全範圍均勻出題。只有 100%（全部答對）才算完成。',weak:'弱點複習',weakDesc:'只由答錯項組成的複習套題。',weakBtn:'只複習弱點',attempt:'Attempt {n}',nextAttempt:'進行 Attempt {n}',best:'最佳',notYet:'尚未進行',diagBtn:'做診斷',diagResume:'繼續診斷',retake:'重做',unit:'單元 {i}',unitRange:'第 {a}–{b} 項',done:'完成',inProg:'進行中',quit:'保存並退出',correct:'正確',incorrect:'還不對',missed:'MISSED',know:'會了',still:'還沒會',flipHint:'點按翻面',next:'下一題',backSets:'返回套題列表',backSet:'返回套題',studyTime:'學習時間',totalTime:'累計',questions:'出題數',accuracy:'正確率',achUnlocked:'Achievement Unlocked!',achName:'「{set}」全 {n} 項制霸',resultDiag:'診斷結果 — 你的起點',resultFinal:'Final Test 結果',resultUnit:'單元完成',resultWeak:'弱點已攻克',finalPass:'全部答對 — 完成',finalMore:'還剩 {x} 項',toStudy:'去分段學習',toFinal:'去 Final Test',noItems:'該語言組合沒有可用項',session:'出題',passed:'已通過',achList:'成就',date:'達成日期',genreAll:'全部類別',flashMode:'閃卡（自評）',quizMode:'四選一',weakCleared:'弱點已清空',startFinal:'進行 Final Test',ofTotal:'{x} / {n}',pct:'{p}%'},
+pt:{title:'Estudo intensivo',tagline:'Conjuntos inteiros do Studio em três etapas: diagnóstico, estudo por partes e exame final. Só termina quando você sabe cada item.',learnLang:'Idioma a aprender (VOCAB)',learnNote:'Compartilha os registros com o livro VOCAB',randomSet:'Sortear um conjunto',bandsHead:'Faixas de fundamentos — a base de cada disciplina',vocabHead:'VOCAB — palavras',loading:'Carregando…',total:'{n} itens',mastered:'Dominados',start:'Começar',resume:'Continuar',view:'Abrir',diag:'1. Teste diagnóstico',diagDesc:'Mede todo o alcance como está. Seu ponto de partida, com cada erro nomeado.',split:'2. Estudo por partes',splitDesc:'Por unidades. O que você erra volta ao baralho: a unidade só termina quando tudo passa.',final:'3. Exame final — todo o alcance',finalDesc:'Perguntas de todo o conjunto, sem viés. Só 100% conclui o conjunto.',weak:'Revisão de pontos fracos',weakDesc:'Um conjunto só com os itens que você errou.',weakBtn:'Revisar só os fracos',attempt:'Attempt {n}',nextAttempt:'Fazer o Attempt {n}',best:'Melhor',notYet:'Ainda não',diagBtn:'Fazer o diagnóstico',diagResume:'Continuar diagnóstico',retake:'Refazer',unit:'Unidade {i}',unitRange:'itens {a}–{b}',done:'Feito',inProg:'Em curso',quit:'Salvar e sair',correct:'Correto',incorrect:'Ainda não',missed:'MISSED',know:'Já sei',still:'Ainda não',flipHint:'Toque para virar',next:'Seguinte',backSets:'Todos os conjuntos',backSet:'Voltar ao conjunto',studyTime:'Tempo de estudo',totalTime:'Total',questions:'Perguntas',accuracy:'Acertos',achUnlocked:'Achievement Unlocked!',achName:'Mestre de {set} — todos os {n}',resultDiag:'Resultado do diagnóstico',resultFinal:'Resultado do Final Test',resultUnit:'Unidade completa',resultWeak:'Pontos fracos vencidos',finalPass:'Tudo correto — concluído',finalMore:'faltam {x}',toStudy:'Ao estudo por partes',toFinal:'Ao exame final',noItems:'Sem itens utilizáveis para este par de idiomas',session:'Pergunta',passed:'Aprovados',achList:'Conquistas',date:'Data',genreAll:'Todos os gêneros',flashMode:'Cartões (autoavaliação)',quizMode:'4 opções',weakCleared:'Sem pontos fracos',startFinal:'Fazer o exame final',ofTotal:'{x} / {n}',pct:'{p}%'},
+de:{title:'Intensiv lernen',tagline:'Ganze Sets aus dem Studio in drei Stufen: Diagnose, Lernen in Teilen, Abschlusstest. Es endet erst, wenn jedes Element sitzt.',learnLang:'Lernsprache (VOCAB)',learnNote:'Teilt seine Daten mit dem VOCAB-Wortbuch',randomSet:'Zufälliges Set ziehen',bandsHead:'Fundament-Bänder — die Basis jeder Disziplin',vocabHead:'VOCAB — Wörter',loading:'Lädt…',total:'{n} Elemente',mastered:'Beherrscht',start:'Starten',resume:'Weiter',view:'Öffnen',diag:'1. Diagnosetest',diagDesc:'Misst zuerst den ganzen Bereich, wie er steht. Dein Ausgangspunkt — mit jedem Fehler beim Namen.',split:'2. Lernen in Teilen',splitDesc:'In Einheiten. Was falsch war, geht zurück ins Deck — die Einheit endet erst, wenn alles bestanden ist.',final:'3. Abschlusstest — der ganze Bereich',finalDesc:'Fragen gleichmäßig aus dem ganzen Set. Nur 100 % schließt das Set ab.',weak:'Schwachstellen wiederholen',weakDesc:'Ein Set nur aus den verfehlten Elementen.',weakBtn:'Nur Schwachstellen üben',attempt:'Attempt {n}',nextAttempt:'Attempt {n} starten',best:'Bestwert',notYet:'Noch nicht gemacht',diagBtn:'Diagnose starten',diagResume:'Diagnose fortsetzen',retake:'Wiederholen',unit:'Einheit {i}',unitRange:'Elemente {a}–{b}',done:'Fertig',inProg:'Läuft',quit:'Speichern & beenden',correct:'Richtig',incorrect:'Noch nicht',missed:'MISSED',know:'Kann ich',still:'Noch nicht',flipHint:'Tippen zum Wenden',next:'Weiter',backSets:'Alle Sets',backSet:'Zurück zum Set',studyTime:'Lernzeit',totalTime:'Gesamt',questions:'Fragen',accuracy:'Trefferquote',achUnlocked:'Achievement Unlocked!',achName:'Meister von {set} — alle {n}',resultDiag:'Diagnoseergebnis — wo du stehst',resultFinal:'Ergebnis des Abschlusstests',resultUnit:'Einheit geschafft',resultWeak:'Schwachstellen beseitigt',finalPass:'Alles richtig — abgeschlossen',finalMore:'noch {x}',toStudy:'Zum Lernen in Teilen',toFinal:'Zum Abschlusstest',noItems:'Keine nutzbaren Elemente für dieses Sprachpaar',session:'Frage',passed:'Bestanden',achList:'Erfolge',date:'Datum',genreAll:'Alle Genres',flashMode:'Karteikarten (Selbstcheck)',quizMode:'4 Auswahl',weakCleared:'Keine Schwachstellen mehr',startFinal:'Abschlusstest starten',ofTotal:'{x} / {n}',pct:'{p}%'},
+it:{title:'Studio intensivo',tagline:'Interi insiemi dello Studio in tre fasi: diagnosi, studio a parti, esame finale. Non finisce finché non sai ogni elemento.',learnLang:'Lingua da imparare (VOCAB)',learnNote:'Condivide i dati con il libro VOCAB',randomSet:'Pesca un insieme a caso',bandsHead:'Fasce di fondamenti — la base di ogni disciplina',vocabHead:'VOCAB — parole',loading:'Caricamento…',total:'{n} elementi',mastered:'Padroneggiati',start:'Inizia',resume:'Riprendi',view:'Apri',diag:'1. Test diagnostico',diagDesc:'Misura prima tutto il campo così com’è. Il tuo punto di partenza, con ogni errore chiamato per nome.',split:'2. Studio a parti',splitDesc:'Per unità. Ciò che sbagli torna nel mazzo: l’unità finisce solo quando tutto è passato.',final:'3. Esame finale — tutto il campo',finalDesc:'Domande da tutto l’insieme, senza squilibri. Solo il 100% completa l’insieme.',weak:'Ripasso dei punti deboli',weakDesc:'Un insieme fatto solo degli elementi sbagliati.',weakBtn:'Ripassa solo i deboli',attempt:'Attempt {n}',nextAttempt:'Fai l’Attempt {n}',best:'Migliore',notYet:'Non ancora fatto',diagBtn:'Fai la diagnosi',diagResume:'Riprendi la diagnosi',retake:'Rifai',unit:'Unità {i}',unitRange:'elementi {a}–{b}',done:'Fatto',inProg:'In corso',quit:'Salva ed esci',correct:'Corretto',incorrect:'Non ancora',missed:'MISSED',know:'Lo so',still:'Non ancora',flipHint:'Tocca per girare',next:'Avanti',backSets:'Tutti gli insiemi',backSet:'Torna all’insieme',studyTime:'Tempo di studio',totalTime:'Totale',questions:'Domande',accuracy:'Precisione',achUnlocked:'Achievement Unlocked!',achName:'Maestro di {set} — tutti i {n}',resultDiag:'Risultato della diagnosi',resultFinal:'Risultato dell’esame finale',resultUnit:'Unità completata',resultWeak:'Punti deboli risolti',finalPass:'Tutto corretto — completato',finalMore:'ne mancano {x}',toStudy:'Allo studio a parti',toFinal:'All’esame finale',noItems:'Nessun elemento utilizzabile per questa coppia di lingue',session:'Domanda',passed:'Superati',achList:'Risultati',date:'Data',genreAll:'Tutti i generi',flashMode:'Flashcard (autovalutazione)',quizMode:'4 scelte',weakCleared:'Nessun punto debole',startFinal:'Fai l’esame finale',ofTotal:'{x} / {n}',pct:'{p}%'}
+};
+function T(k){ var d = UI[lang] || UI.en; var v = d[k]; if (v == null) v = UI.en[k]; if (v == null) v = UI.ja[k]; return v == null ? k : v; }
+function F(k, map){ var s = T(k); Object.keys(map||{}).forEach(function(key){ s = s.replace('{'+key+'}', map[key]); }); return s; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pick(obj){ if (!obj) return ''; return obj[lang] || obj.en || obj.ja || ''; }
+</script>
+<script>
+/* ================= adapters =================
+ * 素材アダプタ仕様（共通）：各セットは正本データから rawItems を作る。
+ * rawItem = {id, f, b, p?} — f/b/p は文字列か {lang:文字列} の辞書。
+ * materialize() が現在の表示言語（VOCAB は学習言語も）で item
+ * {id, front, back, prompt} に変換する。front/back が空、または
+ * front===back の項目は出題に使わない。
+ * モード：word（VOCAB）= 出題は front（表示言語の語）、答えは back
+ * （学習言語の語）。concept（基礎バンド）= 出題は back（本文）または
+ * prompt（一文要約）、答えは front（用語）。
+ * 習得ストア：VOCAB 素材は VOCAB 本体と同一の vocab-known/vocab-quiz、
+ * それ以外は study-known/study-quiz（いずれも ID 単位）。 */
+var vocabStore = FS.makeStore('vocab-known', 'vocab-quiz');
+var studyStore = FS.makeStore('study-known', 'study-quiz');
+
+function loadScript(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement('script');
+    s.src = src; s.onload = function(){ res(); };
+    s.onerror = function(){ rej(new Error('load failed: ' + src)); };
+    document.head.appendChild(s);
+  });
+}
+var scriptCache = {};
+function loadOnce(src){ if (!scriptCache[src]) scriptCache[src] = loadScript(src); return scriptCache[src]; }
+function str(x){ if (x == null) return ''; return typeof x === 'string' ? x : pick(x); }
+function firstSentence(s){ if (!s) return ''; var m = String(s).match(/^[^。．.!?！？]+[。．.!?！？]?/); return (m ? m[0] : String(s)).trim(); }
+
+function makeSet(cfg){
+  var set = {
+    id: cfg.id, kind: cfg.kind, mode: cfg.mode, store: cfg.store,
+    nameRaw: cfg.nameRaw, rawItems: cfg.rawItems, unitMode: cfg.unitMode || 'single',
+    items: [], units: [], quizOk: false,
+    name: function(){ return str(this.nameRaw) || this.id; },
+    materialize: function(){
+      var self = this;
+      var items = [];
+      this.rawItems.forEach(function(r){
+        var it = self.convert(r);
+        if (it && it.front && it.back && it.front !== it.back) items.push(it);
+      });
+      this.items = items;
+      this.units = buildUnits(this);
+      var answers = {};
+      items.forEach(function(it){ answers[quizAnswer(self, it)] = 1; });
+      this.quizOk = Object.keys(answers).length >= 4;
+      return items;
+    },
+    convert: cfg.convert
+  };
+  return set;
+}
+function quizPrompt(set, it){ return set.mode === 'word' ? it.front : (it.prompt || it.back); }
+function quizAnswer(set, it){ return set.mode === 'word' ? it.back : it.front; }
+function buildUnits(set){
+  var items = set.items;
+  if (set.unitMode === 'chunks'){
+    var units = [];
+    for (var i = 0; i < items.length; i += 25){
+      units.push({ id: 'u' + (i / 25), items: items.slice(i, i + 25),
+        label: F('unit', {i: (i / 25) + 1}) + ' · ' + F('unitRange', {a: i + 1, b: Math.min(items.length, i + 25)}) });
+    }
+    return units;
+  }
+  if (set.unitMode === 'groups'){
+    var by = {}, order = [];
+    items.forEach(function(it){ if (!by[it.gk]) { by[it.gk] = []; order.push(it.gk); } by[it.gk].push(it); });
+    return order.map(function(gk){ return { id: 'g:' + gk, items: by[gk], label: (set.groupNames && set.groupNames[gk]) || gk }; });
+  }
+  return [{ id: 'all', items: items, label: '' }];
+}
+
+/* ---- foundation bands ---- */
+var BAND_DEFS = [
+  { id: 'papers-academy', src: '../papers/academy-data.js', global: 'PAPERS_ACADEMY', prefix: 'papers-academy' },
+  { id: 'vocab-ling', src: '../vocab/ling-data.js', global: 'VOCAB_LING', prefix: 'vocab-ling' },
+  { id: 'law-basics', src: '../law/law-data.js', global: 'LAW_BASICS', prefix: 'law-basics' },
+  { id: 'comics-studies', src: '../comics/studies-data.js', global: 'COMICS_STUDIES', prefix: 'comics-studies' }
+];
+function bandLoader(def){
+  return loadOnce(def.src).then(function(){
+    var g = window[def.global];
+    if (!g || !g.items) throw new Error('missing ' + def.global);
+    return { nameRaw: g.title, rawItems: g.items.map(function(it){
+      return { id: def.prefix + ':' + it.id, f: it.term, b: it.body };
+    }) };
+  });
+}
+function gamesLoader(){
+  return loadOnce('../games/data-study.js').then(function(){
+    var arr = window.GAMES_STUDY || [];
+    return { nameRaw: { ja: 'ゲーム学の基礎', en: 'Foundations of Game Studies' },
+      rawItems: arr.map(function(it){ return { id: 'games-study:' + it.id, f: it.title, b: it.body }; }) };
+  });
+}
+function netcultLoader(){
+  return loadOnce('../netcult/data.js').then(function(){
+    var nc = window.NETCULT;
+    if (!nc || !nc.study) throw new Error('missing NETCULT.study');
+    var st = nc.study[lang] || nc.study.en || nc.study.ja;
+    var stJa = nc.study.ja, stEn = nc.study.en;
+    return { nameRaw: { ja: stJa ? stJa.title : 'ミーム学の基礎', en: stEn ? stEn.title : 'Foundations of Meme Studies' },
+      rawItems: st.concepts.map(function(c, i){ return { id: 'netcult-meme:' + i, f: c.title, b: c.body }; }),
+      langLocked: true };
+  });
+}
+function extractObject(s, start){
+  var depth = 0, inStr = false, escC = false;
+  for (var i = start; i < s.length; i++){
+    var c = s[i];
+    if (inStr){ if (escC) escC = false; else if (c === '\\') escC = true; else if (c === '"') inStr = false; }
+    else if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}'){ depth--; if (depth === 0) return s.slice(start, i + 1); }
+  }
+  return null;
+}
+function econItems(ds){
+  if (!ds || !ds.econ) return null;
+  return ds.econ.map(function(it){
+    return { id: 'free-econ:' + it.id, f: it.name, b: it.body, p: it.line || firstSentence(it.body) };
+  });
+}
+function freeEconLoader(){
+  var nameRaw = { ja: '経済学の基礎', en: 'Foundations of Economics' };
+  function viaAtlasData(){
+    return fetch('../free-atlas/index.html').then(function(r){ return r.text(); }).then(function(html){
+      var marker = 'window.__ATLAS_DATA__ = ';
+      var i = html.indexOf(marker);
+      if (i < 0) throw new Error('ATLAS_DATA not found');
+      var objText = extractObject(html, html.indexOf('{', i));
+      var data = (new Function('return (' + objText + ')'))();
+      var items = econItems(data[lang]) || econItems(data.en) || econItems(data.ja);
+      if (!items) throw new Error('econ missing');
+      return { nameRaw: nameRaw, rawItems: items };
+    });
+  }
+  if (lang === 'ja' || lang === 'en') return viaAtlasData();
+  return loadOnce('../free-atlas/atlas-data-' + lang + '.js').then(function(){
+    var ds = (window.__ATLAS_I18N__ || {})[lang];
+    var items = econItems(ds);
+    if (!items) throw new Error('econ missing for ' + lang);
+    return { nameRaw: nameRaw, rawItems: items };
+  }).catch(function(){ return viaAtlasData(); });
+}
+var bandSets = [];
+function initBands(){
+  var jobs = BAND_DEFS.map(function(def){
+    return bandLoader(def).then(function(r){
+      bandSets.push(makeSet({ id: def.id, kind: 'band', mode: 'concept', store: studyStore,
+        nameRaw: r.nameRaw, rawItems: r.rawItems,
+        convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
+    }).catch(function(e){ console.warn('band load failed', def.id, e); });
+  });
+  jobs.push(gamesLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'games-study', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
+  }).catch(function(e){ console.warn('games study load failed', e); }));
+  jobs.push(netcultLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
+  }).catch(function(e){ console.warn('netcult load failed', e); }));
+  jobs.push(freeEconLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'free-econ', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
+  }).catch(function(e){ console.warn('free-econ load failed', e); }));
+  return Promise.all(jobs).then(function(){
+    var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6 };
+    bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
+    bandSets.forEach(function(s){ s.materialize(); });
+  });
+}
+
+/* ---- VOCAB ---- */
+var vocabSets = [];
+var vocabReady = false;
+function initVocab(){
+  return Promise.all([loadOnce('../vocab/i18n.js'), loadOnce('../vocab/data.js')]).then(function(){
+    var data = window.VOCAB_DATA || [];
+    var genres = (window.VOCAB_GENRES || []).slice().sort(function(a, b){ return (b.gf || 0) - (a.gf || 0); });
+    var byGenre = {};
+    data.forEach(function(e){ (byGenre[e.g] = byGenre[e.g] || []).push(e); });
+    function vocabConvert(raw){
+      var e = raw.e;
+      return { id: e.vid, front: e.n[lang] || '', back: e.n[learn] || '', gk: e.g, f: e.f || 0 };
+    }
+    genres.forEach(function(g){
+      var list = (byGenre[g.k] || []).slice().sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
+      if (!list.length) return;
+      vocabSets.push(makeSet({ id: 'vocab:' + g.k, kind: 'vocab', mode: 'word', store: vocabStore,
+        nameRaw: g.n, unitMode: 'chunks',
+        rawItems: list.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert }));
+    });
+    var groupNames = {};
+    genres.forEach(function(g){ groupNames[g.k] = str(g.n); });
+    var allSet = makeSet({ id: 'vocab:all', kind: 'vocab', mode: 'word', store: vocabStore,
+      nameRaw: null, unitMode: 'groups',
+      rawItems: data.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert });
+    allSet.groupNames = groupNames;
+    allSet.name = function(){ return T('genreAll'); };
+    vocabSets.unshift(allSet);
+    vocabSets.forEach(function(s){ s.materialize(); });
+    vocabReady = true;
+  });
+}
+function allSets(){ return bandSets.concat(vocabSets); }
+function findSet(id){ var a = allSets(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function itemById(set, id){ for (var i = 0; i < set.items.length; i++) if (set.items[i].id === id) return set.items[i]; return null; }
+</script>
+<script>
+/* ================= views ================= */
+function show(id){
+  ['viewHome', 'viewSet', 'viewSession', 'viewResult'].forEach(function(v){ $(v).hidden = v !== id; });
+  window.scrollTo(0, 0);
+}
+function pctOf(x, n){ return n ? Math.round(x / n * 100) : 0; }
+function progLine(set){
+  var ids = set.items.map(function(it){ return it.id; });
+  var known = set.store.countKnown(ids);
+  return { known: known, total: set.items.length, pct: pctOf(known, set.items.length) };
+}
+function stageHint(set, prog){
+  if (prog.done) return '<span class="badge done">' + esc(T('done')) + '</span>';
+  if (!prog.diag && !prog.diagRun) return esc(T('diag'));
+  var unitsDone = set.units.filter(function(u){ return prog.units[u.id] && prog.units[u.id].done; }).length;
+  if (unitsDone < set.units.length) return esc(T('split')) + ' · ' + unitsDone + '/' + set.units.length;
+  return esc(T('final')) + (prog.final.attempts ? ' · ' + F('attempt', {n: prog.final.attempts + (prog.finalRun ? 0 : 1)}) : '');
+}
+function setCard(set){
+  var pl = progLine(set);
+  var prog = FS.getProg(set.id);
+  return '<div class="setcard"><h3>' + esc(set.name()) + '</h3>' +
+    '<div class="cnt">' + esc(F('total', {n: pl.total})) + '</div>' +
+    '<div class="bar' + (prog.done ? ' g' : '') + '"><i style="width:' + pl.pct + '%"></i></div>' +
+    '<div class="prog">' + esc(T('mastered')) + ' ' + pl.known + ' / ' + pl.total + ' · ' + pl.pct + '%</div>' +
+    '<div class="stage">' + stageHint(set, prog) + '</div>' +
+    '<div class="acts"><button class="btn small" data-open-set="' + esc(set.id) + '"' + (pl.total ? '' : ' disabled') + '>' +
+    esc(prog.done || prog.diag || Object.keys(prog.units).length || prog.final.attempts ? T('view') : T('start')) + '</button></div></div>';
+}
+function renderHome(){
+  $('hTitle').textContent = T('title');
+  $('hTagline').textContent = T('tagline');
+  $('learnLab').textContent = T('learnLang');
+  $('learnNote').textContent = T('learnNote');
+  $('randomBtn').textContent = T('randomSet');
+  $('bandHead').textContent = T('bandsHead');
+  $('vocabHead').textContent = T('vocabHead');
+  $('vocabLoading').textContent = vocabReady ? '' : T('loading');
+  $('bandSets').innerHTML = bandSets.map(setCard).join('');
+  $('vocabSets').innerHTML = vocabSets.map(setCard).join('');
+  var ach = [];
+  allSets().forEach(function(set){
+    var p = FS.getProg(set.id);
+    if (p.done) ach.push({ set: set, done: p.done });
+  });
+  $('achHome').innerHTML = ach.length ?
+    '<h2 class="sec">' + esc(T('achList')) + '</h2>' + ach.map(function(a){
+      return '<div class="ach"><div class="a-kick">' + esc(T('achUnlocked')) + '</div>' +
+        '<div class="a-name">' + esc(a.done.ach) + '</div>' +
+        '<div class="a-stats">' + esc(T('date')) + ' ' + esc(new Date(a.done.at).toLocaleDateString()) +
+        ' · ' + esc(F('attempt', {n: a.done.attempts})) + ' · ' + esc(T('studyTime')) + ' ' + esc(FS.fmtMs(a.done.ms)) + '</div></div>';
+    }).join('') : '';
+  show('viewHome');
+}
+
+/* ================= set program view ================= */
+var currentSet = null;
+function openSet(id){
+  var set = findSet(id);
+  if (!set) return;
+  currentSet = set;
+  var prog = FS.getProg(set.id);
+  var pl = progLine(set);
+  $('setKind').textContent = set.kind === 'vocab' ? 'VOCAB' : 'FOUNDATION';
+  $('setName').textContent = set.name();
+  $('setTotalLab').textContent = T('total', {n: ''}).replace('{n}', '').trim() || 'TOTAL';
+  $('setTotal').textContent = F('total', {n: pl.total});
+  $('setBar').style.width = pl.pct + '%';
+  $('setBarWrap').className = 'bar' + (prog.done ? ' g' : '');
+  $('setProgLab').textContent = T('mastered');
+  $('setProg').textContent = pl.known + ' / ' + pl.total + ' · ' + pl.pct + '%';
+  $('setTimeLab').textContent = T('studyTime') + ' (' + T('totalTime') + ')';
+  $('setTime').textContent = FS.fmtMs(prog.totalMs);
+  $('setAch').innerHTML = prog.done ?
+    '<div class="ach" style="margin-top:14px"><div class="a-kick">' + esc(T('achUnlocked')) + '</div>' +
+    '<div class="a-name">' + esc(prog.done.ach) + '</div>' +
+    '<div class="a-stats">' + esc(new Date(prog.done.at).toLocaleDateString()) + ' · ' +
+    esc(F('attempt', {n: prog.done.attempts})) + ' · ' + esc(T('studyTime')) + ' ' + esc(FS.fmtMs(prog.done.ms)) + '</div></div>' : '';
+  // diagnostic
+  $('diagTitle').textContent = T('diag');
+  $('diagDesc').textContent = T('diagDesc');
+  $('diagStatLab').textContent = T('diag');
+  $('diagStat').textContent = prog.diag ? (prog.diag.score + ' / ' + prog.diag.total + ' · ' + pctOf(prog.diag.score, prog.diag.total) + '% · ' + new Date(prog.diag.at).toLocaleDateString()) : T('notYet');
+  $('diagBtn').textContent = prog.diagRun ? T('diagResume') : (prog.diag ? T('retake') : T('diagBtn'));
+  // units
+  $('unitTitle').textContent = T('split');
+  $('unitDesc').textContent = T('splitDesc');
+  $('unitList').innerHTML = set.units.map(function(u, i){
+    var up = prog.units[u.id] || { passed: [], done: false };
+    var passedN = (up.passed || []).filter(function(pid){ return itemById(set, pid); }).length;
+    return '<div class="unitrow"><span>' + esc(u.label || (F('unit', {i: i + 1}))) +
+      ' <span class="u-prog">' + passedN + ' / ' + u.items.length + '</span></span>' +
+      (up.done ? '<span class="badge done">' + esc(T('done')) + '</span>' :
+        '<button class="btn small ghost" data-unit="' + esc(u.id) + '">' + esc(passedN ? T('resume') : T('start')) + '</button>') +
+      '</div>';
+  }).join('');
+  // weak points
+  var misses = (prog.misses || []).filter(function(mid){ return itemById(set, mid); });
+  $('weakCard').hidden = !misses.length;
+  if (misses.length){
+    $('weakTitle').textContent = T('weak') + ' (' + misses.length + ')';
+    $('weakDesc').textContent = T('weakDesc');
+    $('weakList').innerHTML = misses.map(function(mid){
+      var it = itemById(set, mid);
+      return '<li>' + esc(it.front) + '</li>';
+    }).join('');
+    $('weakBtn').textContent = T('weakBtn');
+  }
+  // final
+  $('finalTitle').textContent = T('final');
+  $('finalDesc').textContent = T('finalDesc');
+  $('finalStatLab').textContent = T('final');
+  $('finalStat').textContent = prog.final.attempts ?
+    (F('attempt', {n: prog.final.attempts}) + ' · ' + T('best') + ' ' + prog.final.best + ' / ' + pl.total) : T('notYet');
+  $('finalBtn').textContent = prog.finalRun ? F('attempt', {n: prog.finalRun.attempt}) + ' · ' + T('resume') :
+    (prog.final.attempts ? F('nextAttempt', {n: prog.final.attempts + 1}) : T('startFinal'));
+  $('backHome1').textContent = T('backSets');
+  show('viewSet');
+}
+
+/* ================= session ================= */
+var sess = null;
+function flushTime(){
+  if (!sess) return;
+  var now = Date.now();
+  var add = now - sess.lastTick;
+  sess.lastTick = now;
+  if (add > 0){
+    var base = sess.baseMs + (now - sess.t0);
+    FS.updateProg(sess.set.id, function(p){ p.totalMs = base; });
+  }
+}
+function sessElapsed(){
+  var p = FS.getProg(sess.set.id);
+  return p.totalMs + (Date.now() - sess.lastTick > 1500 ? 0 : 0); // display uses base + live delta below
+}
+function startTimer(){
+  sess.t0 = Date.now();
+  sess.lastTick = sess.t0;
+  sess.baseMs = FS.getProg(sess.set.id).totalMs;
+  sess.timerInt = setInterval(function(){
+    $('sessTimer').textContent = FS.fmtMs(sess.baseMs + (Date.now() - sess.t0));
+  }, 500);
+  $('sessTimer').textContent = FS.fmtMs(sess.baseMs);
+}
+function stopTimer(){
+  if (sess && sess.timerInt) clearInterval(sess.timerInt);
+  flushTime();
+}
+function beginSession(cfg){
+  sess = {
+    set: cfg.set, stage: cfg.stage, unit: cfg.unit || null,
+    runner: cfg.runner, format: null, cur: null, locked: false,
+    presentCount: 0, t0: 0, lastTick: 0, baseMs: 0, timerInt: null
+  };
+  $('sessLab').textContent = cfg.label;
+  $('quitBtn').textContent = T('quit');
+  $('missStrip').className = 'missed-strip';
+  show('viewSession');
+  startTimer();
+  renderQuestion();
+}
+function endSessionToSet(){
+  stopTimer();
+  var set = sess.set;
+  sess = null;
+  openSet(set.id);
+}
+function recordAnswer(item, ok){
+  sess.set.store.quiz(item.id, ok);
+  sess.set.store.setKnown(item.id, ok);
+  flushTime();
+}
+function persistRun(){
+  var set = sess.set, st = sess.runner.state ? sess.runner.state() : null;
+  FS.updateProg(set.id, function(p){
+    if (sess.stage === 'diag') p.diagRun = st;
+    else if (sess.stage === 'final') {
+      var prev = p.finalRun || {};
+      p.finalRun = { attempt: prev.attempt || sess.attemptNo, left: st.left, ok: st.ok, asked: st.asked, misses: st.misses, startedAt: prev.startedAt || Date.now() };
+    } else if (sess.stage === 'unit') {
+      var u = p.units[sess.unit.id] || { passed: [], done: false };
+      u.passed = sess.runner.passedIds(); p.units[sess.unit.id] = u;
+    } else if (sess.stage === 'weak') {
+      p.weakRun = { passed: sess.runner.passedIds() };
+    }
+  });
+}
+function showMiss(item){
+  var strip = $('missStrip');
+  strip.textContent = T('missed') + ' — ' + (sess.set.mode === 'word' ? item.front + ' = ' + item.back : item.front);
+  strip.className = 'missed-strip show';
+}
+function renderQuestion(){
+  var set = sess.set;
+  var item = sess.runner.current();
+  if (!item){ finishSession(); return; }
+  sess.cur = item;
+  sess.locked = false;
+  sess.presentCount++;
+  // progress line
+  var progText, barPct;
+  if (sess.runner.passedCount){
+    var pc = sess.runner.passedCount();
+    progText = T('passed') + ' ' + pc + ' / ' + sess.runner.total;
+    barPct = pctOf(pc, sess.runner.total);
+  } else {
+    var asked = sess.runner.askedCount();
+    progText = T('session') + ' ' + asked + ' / ' + sess.runner.total;
+    barPct = pctOf(asked, sess.runner.total);
+  }
+  $('sessProgLab').textContent = sess.stage === 'final' ? F('attempt', {n: sess.attemptNo}) : sess.lab2 || '';
+  $('sessProg').textContent = progText + ' · ' + barPct + '%';
+  $('sessBar').style.width = barPct + '%';
+  // format: diag/final are quiz-first; unit/weak alternate quiz & flash
+  var useQuiz;
+  if (sess.stage === 'diag' || sess.stage === 'final') useQuiz = set.quizOk;
+  else useQuiz = set.quizOk && (sess.presentCount % 2 === 1);
+  sess.format = useQuiz ? 'quiz' : 'flash';
+  if (useQuiz) renderQuiz(item); else renderFlash(item);
+}
+function renderQuiz(item){
+  var set = sess.set;
+  $('flashArea').hidden = true;
+  $('quizArea').hidden = false;
+  $('qSub').textContent = set.name() + ' · ' + T('quizMode');
+  var prompt = quizPrompt(set, item);
+  var pq = $('qPrompt');
+  pq.textContent = prompt;
+  pq.className = 'qprompt' + (set.mode === 'concept' ? ' body' : '');
+  var choices = FS.choicesFor(item, set.items, 4, function(x){ return quizAnswer(set, x); });
+  $('qChoices').innerHTML = choices.map(function(c, i){
+    return '<button class="qchoice" data-ci="' + i + '">' + esc(c.text) + '</button>';
+  }).join('');
+  $('qFeedback').innerHTML = '';
+  $('qNext').hidden = true;
+  Array.prototype.forEach.call($('qChoices').querySelectorAll('.qchoice'), function(btn){
+    btn.addEventListener('click', function(){
+      if (sess.locked) return;
+      sess.locked = true;
+      var ok = choices[Number(btn.getAttribute('data-ci'))].correct;
+      Array.prototype.forEach.call($('qChoices').querySelectorAll('.qchoice'), function(b, bi){
+        if (choices[bi].correct) b.classList.add('good');
+        else if (b === btn) b.classList.add('bad');
+        b.disabled = true;
+      });
+      $('qFeedback').innerHTML = ok ?
+        '<span class="ok">✓ ' + esc(T('correct')) + '</span>' :
+        '<span class="ng">' + esc(T('incorrect')) + ' — ' + esc(quizAnswer(sess.set, sess.cur)) + '</span>';
+      if (!ok) showMiss(sess.cur);
+      recordAnswer(sess.cur, ok);
+      var r = sess.runner.answer(ok);
+      if (sess.stage === 'final') FS.updateProg(sess.set.id, function(p){ p.finalQuestions = (p.finalQuestions || 0) + 1; });
+      persistRun();
+      sess.lastDone = r.done;
+      $('qNext').textContent = T('next');
+      $('qNext').hidden = false;
+    });
+  });
+}
+function renderFlash(item){
+  $('quizArea').hidden = true;
+  $('flashArea').hidden = false;
+  $('fcard').classList.remove('flipped');
+  $('ffFront').textContent = item.front;
+  $('ffBack').textContent = item.back;
+  $('ffHint').textContent = T('flipHint');
+  $('judgeRow').hidden = true;
+  $('judgeOk').textContent = T('know');
+  $('judgeNg').textContent = T('still');
+}
+function judgeAnswer(ok){
+  if (sess.locked || !sess.cur) return;
+  sess.locked = true;
+  if (!ok) showMiss(sess.cur);
+  recordAnswer(sess.cur, ok);
+  var r = sess.runner.answer(ok);
+  if (sess.stage === 'final') FS.updateProg(sess.set.id, function(p){ p.finalQuestions = (p.finalQuestions || 0) + 1; });
+  persistRun();
+  if (r.done) finishSession(); else renderQuestion();
+}
+function finishSession(){
+  stopTimer();
+  var set = sess.set, stage = sess.stage, runner = sess.runner;
+  var resultHtml = '';
+  if (stage === 'diag'){
+    var ok = runner.okCount(), total = runner.total, misses = runner.missIds();
+    FS.updateProg(set.id, function(p){
+      p.diag = { score: ok, total: total, at: Date.now() };
+      p.diagRun = null;
+      p.misses = misses;
+    });
+    resultHtml = resultCard(T('resultDiag'),
+      bigScore(ok, total) +
+      missBlock(set, misses) +
+      '<p class="mt"><button class="btn" data-act="toSet">' + esc(T('toStudy')) + '</button></p>');
+  } else if (stage === 'unit'){
+    var unit = sess.unit;
+    FS.updateProg(set.id, function(p){
+      var u = p.units[unit.id] || { passed: [], done: false };
+      u.done = true; u.at = Date.now(); u.passed = runner.passedIds();
+      p.units[unit.id] = u;
+    });
+    var prog2 = FS.getProg(set.id);
+    var allDone = set.units.every(function(u){ return prog2.units[u.id] && prog2.units[u.id].done; });
+    resultHtml = resultCard(T('resultUnit'),
+      '<p class="big">' + esc(unit.label || '') + ' — ' + esc(T('done')) + '</p>' +
+      (allDone ? '<p>' + esc(T('split')) + ' · ' + esc(T('done')) + '</p>' : '') +
+      '<p class="mt"><button class="btn" data-act="toSet">' + esc(T('backSet')) + '</button></p>');
+  } else if (stage === 'weak'){
+    FS.updateProg(set.id, function(p){ p.misses = []; p.weakRun = null; });
+    resultHtml = resultCard(T('resultWeak'),
+      '<p class="big">' + esc(T('weakCleared')) + '</p>' +
+      '<p class="mt"><button class="btn gold" data-act="toFinal">' + esc(T('toFinal')) + '</button></p>');
+  } else if (stage === 'final'){
+    var okF = runner.okCount(), totalF = runner.total, missF = runner.missIds();
+    var attemptNo = sess.attemptNo;
+    if (!missF.length){
+      var ach = F('achName', { set: set.name(), n: totalF });
+      FS.updateProg(set.id, function(p){
+        p.final.best = totalF;
+        p.finalRun = null;
+        p.misses = [];
+        p.done = { at: Date.now(), attempts: p.final.attempts, questions: p.finalQuestions || okF, ms: p.totalMs, ach: ach };
+      });
+      var pd = FS.getProg(set.id);
+      resultHtml = '<div class="ach"><div class="a-kick">' + esc(T('achUnlocked')) + '</div>' +
+        '<div class="a-name">' + esc(ach) + '</div>' +
+        '<div class="a-stats">' + esc(T('finalPass')) + '<br>' +
+        esc(F('attempt', {n: attemptNo})) + ' · ' + esc(T('questions')) + ' ' + pd.done.questions +
+        ' · ' + esc(T('studyTime')) + ' ' + esc(FS.fmtMs(pd.totalMs)) + '</div></div>';
+    } else {
+      FS.updateProg(set.id, function(p){
+        if (okF > (p.final.best || 0)) p.final.best = okF;
+        p.finalRun = null;
+        p.misses = missF;
+      });
+      resultHtml = resultCard(T('resultFinal'),
+        bigScore(okF, totalF) +
+        '<p>' + esc(F('finalMore', {x: missF.length})) + '</p>' +
+        missBlock(set, missF) +
+        '<p class="mt"><button class="btn" data-act="toWeak">' + esc(T('weakBtn')) + '</button> ' +
+        '<button class="btn gold" data-act="toFinal">' + esc(F('nextAttempt', {n: attemptNo + 1})) + '</button></p>');
+    }
+  }
+  sess = null;
+  $('resultBody').innerHTML = resultHtml;
+  $('backSetBtn').textContent = T('backSet');
+  $('backHome2').textContent = T('backSets');
+  show('viewResult');
+}
+function bigScore(ok, total){
+  return '<p class="big">' + ok + ' / ' + total + ' · ' + pctOf(ok, total) + '%</p>';
+}
+function missBlock(set, missIds){
+  if (!missIds.length) return '';
+  return '<div class="rlabel" style="margin-top:14px">' + esc(T('weak')) + ' — ' + esc(T('missed')) + '</div>' +
+    '<ul class="misslist">' + missIds.map(function(mid){
+      var it = itemById(set, mid);
+      return '<li>' + esc(it ? (set.mode === 'word' ? it.front + ' = ' + it.back : it.front) : mid) + '</li>';
+    }).join('') + '</ul>';
+}
+function resultCard(title, body){
+  return '<div class="card"><span class="rlabel">' + esc(title) + '</span>' + body + '</div>';
+}
+
+/* ---- session starters ---- */
+function startDiag(set){
+  var prog = FS.getProg(set.id);
+  var state = prog.diagRun || null;
+  var runner = FS.newPass(set.items, state);
+  beginSession({ set: set, stage: 'diag', runner: runner, label: set.name() + ' · ' + T('diag'), lab2: T('diag') });
+}
+function startUnit(set, unit){
+  var prog = FS.getProg(set.id);
+  var up = prog.units[unit.id] || { passed: [] };
+  var runner = FS.newLoop(unit.items, up.passed || []);
+  beginSession({ set: set, stage: 'unit', unit: unit, runner: runner, label: set.name() + ' · ' + T('split'), lab2: unit.label || '' });
+}
+function startWeak(set){
+  var prog = FS.getProg(set.id);
+  var items = (prog.misses || []).map(function(mid){ return itemById(set, mid); }).filter(Boolean);
+  if (!items.length) return;
+  var wr = prog.weakRun || { passed: [] };
+  var runner = FS.newLoop(items, wr.passed || []);
+  beginSession({ set: set, stage: 'weak', runner: runner, label: set.name() + ' · ' + T('weak'), lab2: T('weak') });
+}
+function startFinal(set){
+  var prog = FS.getProg(set.id);
+  var runner, attemptNo;
+  if (prog.finalRun){
+    attemptNo = prog.finalRun.attempt;
+    runner = FS.newPass(set.items, prog.finalRun);
+  } else {
+    FS.updateProg(set.id, function(p){ p.final.attempts = (p.final.attempts || 0) + 1; });
+    attemptNo = FS.getProg(set.id).final.attempts;
+    runner = FS.newPass(set.items, null);
+    FS.updateProg(set.id, function(p){
+      var st = runner.state();
+      p.finalRun = { attempt: attemptNo, left: st.left, ok: 0, asked: 0, misses: [], startedAt: Date.now() };
+    });
+  }
+  beginSession({ set: set, stage: 'final', runner: runner, label: set.name() + ' · ' + T('final'), lab2: '' });
+  sess.attemptNo = attemptNo;
+  $('sessLab').textContent = set.name() + ' · ' + F('attempt', {n: attemptNo});
+}
+
+/* ================= wiring ================= */
+document.addEventListener('click', function(ev){
+  var open = ev.target.closest('[data-open-set]');
+  if (open){ openSet(open.getAttribute('data-open-set')); return; }
+  var unitBtn = ev.target.closest('[data-unit]');
+  if (unitBtn && currentSet){
+    var u = currentSet.units.filter(function(x){ return x.id === unitBtn.getAttribute('data-unit'); })[0];
+    if (u) startUnit(currentSet, u);
+    return;
+  }
+  var act = ev.target.closest('[data-act]');
+  if (act && currentSet){
+    var a = act.getAttribute('data-act');
+    if (a === 'toSet') openSet(currentSet.id);
+    else if (a === 'toFinal') startFinal(currentSet);
+    else if (a === 'toWeak') startWeak(currentSet);
+  }
+});
+$('backHome1').addEventListener('click', renderHome);
+$('backHome2').addEventListener('click', renderHome);
+$('backSetBtn').addEventListener('click', function(){ if (currentSet) openSet(currentSet.id); });
+$('diagBtn').addEventListener('click', function(){ if (currentSet) startDiag(currentSet); });
+$('weakBtn').addEventListener('click', function(){ if (currentSet) startWeak(currentSet); });
+$('finalBtn').addEventListener('click', function(){ if (currentSet) startFinal(currentSet); });
+$('quitBtn').addEventListener('click', function(){ if (sess) endSessionToSet(); });
+$('qNext').addEventListener('click', function(){
+  if (!sess) return;
+  if (sess.lastDone) finishSession(); else renderQuestion();
+});
+$('fcard').addEventListener('click', function(){
+  if (!sess || sess.format !== 'flash') return;
+  $('fcard').classList.add('flipped');
+  $('judgeRow').hidden = false;
+});
+$('judgeOk').addEventListener('click', function(){ judgeAnswer(true); });
+$('judgeNg').addEventListener('click', function(){ judgeAnswer(false); });
+$('randomBtn').addEventListener('click', function(){
+  var sets = allSets().filter(function(s){ return s.items.length; });
+  if (!sets.length) return;
+  var open = sets.filter(function(s){ return !FS.getProg(s.id).done; });
+  var pool = open.length ? open : sets;
+  var set = pool[Math.floor(Math.random() * pool.length)];
+  openSet(set.id);
+});
+function buildLangbar(){
+  var bar = $('langbar');
+  Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
+    if (b.getAttribute('data-lang') === lang) b.classList.add('on');
+    b.addEventListener('click', function(){
+      var code = b.getAttribute('data-lang');
+      if (code === lang) return;
+      lang = code;
+      try { localStorage.setItem('studio-lang', lang); } catch(e) {}
+      if (learn === lang){ learn = (lang === 'en' ? 'ja' : 'en'); try { localStorage.setItem('vocab-learn', learn); } catch(e) {} $('learnSel').value = learn; }
+      Array.prototype.forEach.call(bar.querySelectorAll('button'), function(x){ x.classList.toggle('on', x.getAttribute('data-lang') === lang); });
+      rematerializeAll();
+      renderHome();
+    });
+  });
+}
+function buildLearnSel(){
+  var sel = $('learnSel');
+  sel.innerHTML = LANGS.map(function(c){ return '<option value="' + c + '">' + esc(LANG_NAMES[c]) + '</option>'; }).join('');
+  sel.value = learn;
+  sel.addEventListener('change', function(){
+    learn = sel.value;
+    try { localStorage.setItem('vocab-learn', learn); } catch(e) {}
+    if (learn === lang){
+      lang = (learn === 'en' ? 'ja' : 'en');
+      try { localStorage.setItem('studio-lang', lang); } catch(e) {}
+      Array.prototype.forEach.call($('langbar').querySelectorAll('button'), function(x){ x.classList.toggle('on', x.getAttribute('data-lang') === lang); });
+    }
+    rematerializeAll();
+    renderHome();
+  });
+}
+function rematerializeAll(){
+  bandSets.forEach(function(s){ s.materialize(); });
+  vocabSets.forEach(function(s){ s.materialize(); });
+  // band sets whose raw data is language-specific (netcult / free-econ) reload:
+  initLangLockedBands();
+}
+function initLangLockedBands(){
+  // netcult concepts and free-econ datasets are stored per-language in
+  // their canonical sources; rebuild those two sets for the new language.
+  netcultLoader().then(function(r){
+    var s = findSet('netcult-meme');
+    if (s){ s.nameRaw = r.nameRaw; s.rawItems = r.rawItems; s.materialize(); if ($('viewHome').hidden === false) renderHome(); }
+  }).catch(function(){});
+  freeEconLoader().then(function(r){
+    var s = findSet('free-econ');
+    if (s){ s.nameRaw = r.nameRaw; s.rawItems = r.rawItems; s.materialize(); if ($('viewHome').hidden === false) renderHome(); }
+  }).catch(function(){});
+}
+document.addEventListener('visibilitychange', function(){ if (document.hidden) flushTime(); });
+
+buildLangbar();
+buildLearnSel();
+renderHome();
+initBands().then(renderHome);
+initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed', e); $('vocabLoading').textContent = T('noItems'); });
+</script>
+</body>
+</html>
