@@ -1,5 +1,3 @@
-/* LayerLanding (DC-E9): capture arrival params before app code rewrites the URL. */
-window.__LL_EARTH_QS__ = location.search;
 'use strict';
 /* ===== 地球と生命 — Earth & Life =====
    深時間の知識カード。壁（タイル）→詳細。詳細の節順序は共通骨格どおり：
@@ -549,34 +547,3 @@ try {
   var cid = new URLSearchParams(location.search).get('card');
   if (cid && byId[cid]) openCard(cid, true);
 } catch(e){}
-
-/* ===== LayerLanding: named-return mount (lane G, DC-E9) =====
- * EARTH custom: the room rewrites the URL to '?card=<id>' when a
- * card opens (app.js replaceState), which would erase the ret/from
- * params before this block reads them. build.cjs prepends a
- * one-line capture of the original query string at the very top
- * of app.js (window.__LL_EARTH_QS__); restore it here before
- * mounting so the shared helper sees the arrival params. */
-(function () {
-  'use strict';
-  function go() {
-    if (!window.LayerLanding) return;
-    try {
-      var qs = window.__LL_EARTH_QS__ || '';
-      if (/[?&](ret|from)=/.test(qs) && !/[?&](ret|from)=/.test(location.search)) {
-        history.replaceState(null, '', location.pathname + qs + location.hash);
-      }
-    } catch (e) {}
-    window.LayerLanding.mountReturn({ roomName: 'EARTH', roomTopUrl: './', fallback: 'room', onlyWhenParams: true });
-  }
-  function withHelper(fn) {
-    if (window.LayerLanding) { fn(); return; }
-    var s = document.createElement('script');
-    s.src = '../shared/landing.js';
-    s.onload = fn;
-    s.onerror = function () {};
-    (document.head || document.documentElement).appendChild(s);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { withHelper(go); });
-  else withHelper(go);
-})();
