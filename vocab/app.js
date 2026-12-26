@@ -287,6 +287,7 @@ function openDetail(vid, push){
     '<div class="d-sec">' + T('source') + '</div>' +
     '<div class="srcbox"><span class="sb-t"><b>' + esc(window.VOCAB_ROOM_NAMES[e.r] || e.r) + '</b> · ' + T('sourceId') + ': ' + esc(e.sid) + '</span>' +
       '<a class="srclink" href="' + esc(window.VOCAB_ROOM_URLS[e.r] || '../') + '">' + T('openRoom') + '</a></div>' +
+    (e.nc ? '<div class="d-sec">' + T('ncHead') + '</div><div><a class="srclink" href="../netcult/#' + esc(e.nc) + '">' + T('ncLink') + '</a></div>' : '') +
     (rel.length ? '<div class="d-sec">' + T('related') + '</div><div>' +
       rel.map(function(r){ var rg = GN[r.g]; return '<button class="relchip" data-vid="' + r.vid + '" style="--gc:' + rg.c + '"><small>' + esc((rg.n[lang] || rg.n.en)) + '</small>' + esc(nameFor(r, dispLang()).t) + '</button>'; }).join('') + '</div>' : '');
   $('backBtn').hidden = hist.length < 2;
@@ -547,4 +548,7 @@ $('quizSpeak').addEventListener('click', function(){
 applyStatic();
 buildSections();
 buildDeck();
+var startVid = null;
+try { startVid = new URLSearchParams(location.search).get('vid'); } catch (e) {}
+if (startVid && byVid[startVid]) openDetail(startVid);
 })();
