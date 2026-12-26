@@ -1704,6 +1704,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
 
     /* ---------- symptom check ---------- */
     function runCheck(){
+      if (!extraMerged.guide || !extraMerged.detail) { Promise.all([ensureExtra("guide"), ensureExtra("detail")]).then(function(){ runCheck(); }); return; }
       var box = $("results"); box.innerHTML = "";
       if(state.danger.size > 0){
         box.innerHTML = '<div class="alert ng"><b>'+esc(t("dangerT"))+'</b>'+esc(t("dangerB"))+'<p style="margin:8px 0 0"><b>'+esc(L(EMERG[COUNTRY]))+'</b></p></div>';
@@ -2181,6 +2182,7 @@ return out;
       return '<div class="d-sec"><h3>' + esc(t("clsT")) + '</h3><div class="clsbox">' + rows + '</div><p class="src" style="margin-top:6px">' + esc(t("clsNote")) + '</p></div>';
     }
  function openDetail(id){
+      if (!extraMerged.detail) { ensureExtra("detail").then(function(){ openDetail(id); }); return; }
       var g = ingById(id);
       if(!g){ var x = xById(id); if(x) openXDetail(x); return; }
       var h = "";
@@ -2382,6 +2384,7 @@ return out;
     }
     var XSITE = {"頭部":[100,30],"脳":[100,30],"頭皮":[100,22],"毛髪":[100,22],"鼻":[100,44],"副鼻腔":[100,44],"目":[93,37],"耳":[108,37],"口腔粘膜":[100,48],"口":[100,48],"歯":[100,48],"歯茎":[100,48],"のど":[100,54],"喉":[100,54],"気道":[100,100],"胸":[100,100],"肺":[100,100],"胃":[104,138],"食道":[102,118],"腸":[100,158],"大腸":[100,158],"小腸":[100,158],"肝臓":[112,124],"胆道":[112,124],"皮膚":[52,120],"全身":[100,100],"関節":[87,254],"筋肉":[60,196],"足":[87,335],"爪":[87,340],"体部":[52,120],"股部":[100,196],"膀胱":[100,178],"腎臓":[112,150],"前立腺":[100,178],"肛門":[100,190],"直腸":[100,180],"膣":[100,190],"外陰部":[100,190],"血液":[100,110]};
     function openXDetail(x){
+      if (!extraMerged.detail) { ensureExtra("detail").then(function(){ openXDetail(x); }); return; }
       var h = "";
       var xav = xAv(x, COUNTRY);
       var xcode = xav ? xAvailCode(xav.s) : "unknown";
@@ -2870,11 +2873,15 @@ return out;
       document.documentElement.lang = LANG;
     }
     function refresh(){
-      applyI18n(); buildChips(); renderLib(); renderBodyAll(); renderMixGraph();
+      applyI18n();
       document.querySelectorAll(".trustslot").forEach(function(el){ el.innerHTML = trustHtml(); });
       renderReg();
-      if(typeof renderStudy === "function") renderStudy();
-      if(typeof renderSupp === "function") renderSupp();
+      /* perf lane stage 3: only the visible view is (re)built; every
+         other view is invalidated and rebuilds on first activation. */
+      var act = document.querySelector(".view.active");
+      var aid = act ? act.id : "view-check";
+      for (var k in VIEWFN) delete viewLang[k];
+      ensureView(aid);
     }
 
     /* ---------- §47 サプリメント ---------- */
@@ -2941,12 +2948,94 @@ return out;
       if(qi && !qi.__suppWired){ qi.__suppWired = true; qi.addEventListener("input", function(){ suppState.q = qi.value; renderSupp(); }); }
     }
 
+    /* ---------- perf lane stage 3 (2026-12-25): lazy data + lazy views ----------
+       ANIME pattern. Data files only details / sub-views need (lens,
+       lawlens, flipside-data, pkgimg, guide, supp, suppimg, qbank-i18n;
+       ~5.5MB) left the startup path: they load in the background after
+       first render and merge in place. Consumers that need them first
+       (openDetail, openXDetail, runCheck, the supp/study views, a
+       non-Japanese quiz start) wait for the merge, so what the reader
+       sees is always complete. Views likewise build only when visible;
+       the rest build on first activation and are invalidated on
+       language change (viewLang), so a language switch never leaves a
+       stale-language view behind. */
+    var extraMerged = { detail: false, guide: false, supp: false, qbank: false };
+    var extraPromise = {};
+    var EXTRA_FILES = {
+      detail: ["lens.js", "lawlens.js", "flipside-data.js", "pkgimg.js"],
+      guide: ["guide.js"],
+      supp: ["supp.js", "suppimg.js"],
+      qbank: ["qbank-i18n.js"]
+    };
+    function mergeExtra(name){
+      if (name === "guide"){ GUIDE = window.__GUIDE__ || {}; }
+      if (name === "supp"){
+        SUPP47 = window.__SUPP__ || [];
+        SUPPIMG47 = window.__SUPPIMG__ || {};
+        if (viewLang["view-supp"] === LANG && typeof renderSupp === "function") renderSupp();
+        if (window.MedicineAdoption && MedicineAdoption.fillCounts){
+          try {
+            MedicineAdoption.fillCounts();
+            var sn = document.querySelector('[data-ad-count="supp"]');
+            if (sn && sn.getAttribute("data-cu")) MedicineAdoption.countUp(sn, parseFloat(sn.getAttribute("data-cu")) || 0);
+          } catch(e){}
+        }
+      }
+      if (name === "qbank" && window.__QB18__){
+        try { QBANK.forEach(function(q){ var a = window.__QB18__[q.id]; if(!a) return; Object.assign(q.stem, a.stem); Object.assign(q.explain, a.explain); q.choices.forEach(function(cc, i){ if(a.choices && a.choices[i]) Object.assign(cc, a.choices[i]); }); }); } catch(e){}
+      }
+      /* Tell the page (e.g. the §45 package-photo finder in index.html,
+         whose index is built from __PKGIMG__) that a group has merged. */
+      try { window.dispatchEvent(new CustomEvent("med-extra-merged", { detail: { name: name } })); } catch(e){}
+      extraMerged[name] = true;
+    }
+    function ensureExtra(name){
+      if (extraMerged[name]) return Promise.resolve();
+      if (!extraPromise[name]){
+        extraPromise[name] = new Promise(function(res){
+          var files = EXTRA_FILES[name], left = files.length;
+          if (!left){ mergeExtra(name); res(); return; }
+          files.forEach(function(src){
+            var sc = document.createElement("script");
+            sc.src = src;
+            sc.onload = sc.onerror = function(){ if (--left === 0){ mergeExtra(name); res(); } };
+            document.head.appendChild(sc);
+          });
+        });
+      }
+      return extraPromise[name];
+    }
+    var VIEWFN = {
+      "view-check": function(){ buildChips(); renderBodyAll(); },
+      "view-lib": function(){ renderLib(); renderMine(); },
+      "view-mix": function(){ buildChips(); },
+      "view-study": function(){
+        if (!extraMerged.detail) { ensureExtra("detail").then(function(){ delete viewLang["view-study"]; ensureView("view-study"); }); return; }
+        if (typeof renderStudy === "function") renderStudy();
+      },
+      "view-supp": function(){
+        if (!extraMerged.supp) { ensureExtra("supp").then(function(){ delete viewLang["view-supp"]; ensureView("view-supp"); }); return; }
+        if (typeof renderSupp === "function") renderSupp();
+      },
+      "view-map3d": function(){},
+      "view-famous": function(){}
+    };
+    var viewLang = {};
+    function ensureView(id){
+      if (!id || !VIEWFN[id] || viewLang[id] === LANG) return;
+      VIEWFN[id]();
+      viewLang[id] = LANG;
+    }
+    if ("requestIdleCallback" in window) requestIdleCallback(function(){ ensureExtra("detail"); ensureExtra("guide"); ensureExtra("supp"); ensureExtra("qbank"); }, { timeout: 2500 });
+    else setTimeout(function(){ ensureExtra("detail"); ensureExtra("guide"); ensureExtra("supp"); ensureExtra("qbank"); }, 1200);
+
     /* ---------- tabs ---------- */
     document.querySelectorAll(".tab").forEach(function(tab){
       tab.addEventListener("click", function(){
         document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected","false"); });
         tab.setAttribute("aria-selected","true");
         document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+        ensureView(tab.getAttribute("data-view"));
         $(tab.getAttribute("data-view")).classList.add("active");
         window.scrollTo({top:0});
       });
@@ -3402,6 +3491,7 @@ return out;
       }
     }
     function startQuiz(){
+      if (LANG !== "ja" && !extraMerged.qbank) { ensureExtra("qbank").then(function(){ startQuiz(); }); return; }
       if(quizState.review){
         var rvl = reviewLoad().slice();
         for(var rvi = rvl.length - 1; rvi > 0; rvi--){ var rvj = Math.floor(Math.random() * (rvi + 1)); var rvt = rvl[rvi]; rvl[rvi] = rvl[rvj]; rvl[rvj] = rvt; }

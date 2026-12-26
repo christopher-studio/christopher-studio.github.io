@@ -967,7 +967,7 @@
        (a sessionStorage flag prevents loops) and cleans the query back
        off once current. Offline / local runs simply skip the check. */
     (function(){
-      var BUILD = "20261221-48";
+      var BUILD = "20261225-49";
       try {
         var u = new URL(window.location.href);
         if (u.searchParams.get("v") === BUILD) {
@@ -1026,11 +1026,23 @@
       function load(){
         if(state === 1 || state === 2) return;
         state = 1;
-        var sc = document.createElement("script");
-        sc.src = "xtr.js";
-        sc.onload = function(){ state = 2; poke(); };
-        sc.onerror = function(){ state = 3; };
-        document.head.appendChild(sc);
+        /* perf lane stage 3 (2026-12-25): xstr.js (the second translation
+           store, consulted by XS() only for non-Japanese languages) rides
+           this same on-demand path; the poke fires when both files are in,
+           so a non-Japanese reader gets one complete re-render. Japanese
+           never downloads either file beyond this loader's own rules. */
+        var left = 2, failed = false;
+        function done(ok){
+          if(!ok) failed = true;
+          if(--left === 0){ if(failed){ state = 3; } else { state = 2; poke(); } }
+        }
+        ["xtr.js", "xstr.js"].forEach(function(src){
+          var sc = document.createElement("script");
+          sc.src = src;
+          sc.onload = function(){ done(true); };
+          sc.onerror = function(){ done(false); };
+          document.head.appendChild(sc);
+        });
       }
       window.__XTR_ENSURE__ = load;
       if(resolvedLang() !== "ja") load();
@@ -1044,18 +1056,10 @@
     })();
     </script>
     <script src="ing.js"></script>
-<script src="guide.js"></script>
-<script src="xstr.js"></script>
-<script src="lens.js"></script>
-<script src="lawlens.js"></script>
-<script src="flipside-data.js"></script>
 <script src="flipside.js"></script>
 <script src="map3d-ids.js"></script>
-<script src="supp.js"></script>
-<script src="suppimg.js"></script>
 <script src="core-data.js"></script>
-<script src="qbank-i18n.js"></script>
-<script src="pkgimg.js"></script><script>if(window.__QB18__){try{QBANK.forEach(function(q){var a=window.__QB18__[q.id];if(!a)return;Object.assign(q.stem,a.stem);Object.assign(q.explain,a.explain);q.choices.forEach(function(c,i){if(a.choices&&a.choices[i])Object.assign(c,a.choices[i]);});});}catch(e){}}</script>
+
   
 <!-- STUDIO-BACK-BTN v1 (2026-12-19, Ryuichi directive — standing rule in
      STUDIO-CHROME.md: "全ページに STUDIO ボタン必須"): the universal
@@ -3090,6 +3094,11 @@ if(typeof refresh === "function" && !window.__refreshWrap45){
   var _refresh45 = refresh;
   refresh = function(){ _refresh45(); render45(); };
 }
+/* perf lane stage 3: pkgimg.js now merges in the background (core-data
+   lazy-data manager); rebuild the package-photo index when it lands. */
+window.addEventListener("med-extra-merged", function(ev){
+  if(ev.detail && ev.detail.name === "detail"){ pkgIdx45 = null; renderPkgHunt45(); }
+});
 var mb = $("memoBack45"); if(mb) mb.addEventListener("click", closeMemo45);
 var mc = $("memoClose45"); if(mc) mc.addEventListener("click", closeMemo45);
 var mp = $("memoPrint45"); if(mp) mp.addEventListener("click", function(){ document.body.classList.add("pm45"); window.print(); setTimeout(function(){ document.body.classList.remove("pm45"); }, 500); });
