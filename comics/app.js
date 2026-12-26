@@ -39,8 +39,9 @@ function matchesQuery(w, q){
   const names = Object.values(w.t||{}).join(" ").toLowerCase();
   return names.includes(q) || (w.au||"").toLowerCase().includes(q) || (w.auJa||"").includes(query.trim());
 }
-function tileHTML(w){
-  return `<button class="wtile" data-i="${w.i}" aria-label="${T(w)}"><img src="${w.img}" alt="${T(w)}" loading="lazy"></button>`;
+function tileHTML(w, idx){
+  const pri = (idx != null && idx < 12) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  return `<button class="wtile" data-i="${w.i}" aria-label="${T(w)}"><img src="${w.img}" alt="${T(w)}" ${pri} decoding="async"></button>`;
 }
 /* ---------- poster sort (shared PosterSort, display-side only) ---------- */
 let wallSort = null;
@@ -80,7 +81,7 @@ let selected = W[0];
 let query = "";
 function bookHTML(w){
   return `<button class="book ${selected===w?'sel':''}" data-i="${w.i}" aria-label="${T(w)}">
-    <img src="${w.img}" alt="${T(w)}" loading="lazy">
+    <img src="${w.img}" alt="${T(w)}" loading="lazy" decoding="async">
     <span class="cap">${LANG==="ja"?Tja(w):T(w)}<small>${author(w)}</small></span>
   </button>`;
 }
@@ -91,7 +92,7 @@ function renderFeatured(){
   for(let k=0;k<4;k++) picks.push(F[(day*4+k)%F.length]);
   $("featRow").innerHTML = picks.map(f=>{
     const w = byIdx.get(f.i);
-    return `<button class="feat" data-i="${w.i}"><img src="${w.img}" alt="${T(w)}" loading="lazy">
+    return `<button class="feat" data-i="${w.i}"><img src="${w.img}" alt="${T(w)}" loading="eager" decoding="async">
       <span class="pop" style="display:block"><b>${ui().pick}</b> — ${f.pop[LANG]||f.pop.en}<br>${T(w)}</span></button>`;
   }).join("");
   $("featRow").querySelectorAll(".feat").forEach(el=>el.addEventListener("click",()=>{ const w = byIdx.get(+el.dataset.i); select(w, true); openModal(w); }));
@@ -194,7 +195,7 @@ function stackItemHTML(idx){
     return `<div class="divider-card" data-di="${idx}"><span class="tag">${sh.name[LANG]||sh.name.en}</span><p>${sh.sub[LANG]||sh.sub.en}</p></div>`;
   }
   const w = byIdx.get(item.i);
-  return `<div class="card3d" data-di="${idx}"><img src="${w.img}" alt="${T(w)}"></div>`;
+  return `<div class="card3d" data-di="${idx}"><img src="${w.img}" alt="${T(w)}" decoding="async"></div>`;
 }
 let winLo = -1, winHi = -1;
 function renderDig(){
