@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人体の内側 3D | お薬ガイド MEDICINE</title>
-<meta name="description" content="人体の内側の3Dビューア。実CTデータ（TotalSegmentator dataset）から再構成した頭頂から骨盤までの臓器・骨・血管を、回転・拡大・系統切替・タップ選択で見られます。">
+<meta name="description" content="人体の内側の統合3Dビューア。全身アトラス（BodyParts3D）・実CT（TotalSegmentator）・Z-Anatomyを1つの体に統合した3,730構造を、回転・拡大・分解・系統切替・タップ選択で見られます。">
 <style>
   :root{
     --bg:#eef3f2; --surface:#ffffff; --surface2:#e3ecea; --ink:#122b28; --ink2:#47635e;
@@ -57,6 +57,19 @@
   .infs #b3fs{display:none}
   .b3-hint{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;font-size:.72rem;color:#9fb6bc;
     background:linear-gradient(transparent,rgba(4,8,10,.65));pointer-events:none;text-align:center}
+  .b3-count{font-size:.8rem;color:var(--ink2);font-weight:700;margin-left:6px}
+  .b3-cnt{font-size:.75rem;color:var(--ink2);font-weight:700}
+  .b3-ctlrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:8px 0 2px}
+  .b3-ctl{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:var(--ink2)}
+  .b3-ctl input[type="range"]{width:160px;accent-color:var(--accent)}
+  .b3-modes{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .b3-mode{appearance:none;border:0;background:transparent;color:var(--accent);font-size:.8rem;font-weight:700;padding:6px 13px;cursor:pointer;font-family:inherit}
+  .b3-mode.on{background:var(--accent);color:var(--accent-ink)}
+  .b3-onlysys[aria-pressed="false"]{opacity:.55}
+  .b3-results{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:240px;overflow-y:auto}
+  .b3-res{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);
+    color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.83rem;cursor:pointer;font-family:inherit}
+  .b3-psrc{font-size:.78rem;color:var(--ink2);margin:0 0 10px}
   .b3-sysrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 4px}
   .b3-syslbl{font-size:.8rem;font-weight:700;color:var(--ink2);margin-right:2px}
   .b3-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
@@ -92,23 +105,40 @@
   .b3-sel{flex:1;min-width:200px;font-size:.92rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit}
   .b3-err{color:#b3261e;font-size:.92rem}
   #fsLayer{display:none}
-  #fsLayer.open{display:flex;position:fixed;inset:0;z-index:100020;background:#0b1114;padding:10px;
-    padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-  #viewerCard.infs{flex:1;display:flex;flex-direction:column;margin:0;max-width:none;background:#131c20;border-color:#2a3a41;color:#e8f0f2}
-  #viewerCard.infs #app{flex:1;display:flex;flex-direction:column;min-height:0}
-  #viewerCard.infs .b3-stage{flex:1;height:auto;min-height:0}
-  #viewerCard.infs .b3-pname{color:#f2f7f8}
-  #viewerCard.infs .b3-prompt,#viewerCard.infs .b3-player{color:#c3d2d7}
-  #viewerCard.infs .b3-chip{background:#1d2b31;color:#e8f0f2;border-color:#2a3a41}
-  #viewerCard.infs .b3-sel{background:#1d2b31;color:#e8f0f2;border-color:#2a3a41}
-  #viewerCard.infs .b3-syslbl,#viewerCard.infs .b3-sellbl,#viewerCard.infs .b3-psys{color:#9fb6bc}
-  #viewerCard.infs .b3-btn{background:#1d2b31;color:#bfe6ea}
-  #viewerCard.infs .b3-primary{background:var(--accent);color:var(--accent-ink)}
-  #viewerCard.infs .b3-pclose{background:#1d2b31;color:#c3d2d7;border-color:#2a3a41}
-  #viewerCard.infs .b3-pone,#viewerCard.infs .b3-pdeep p{color:#c3d2d7}
-  #viewerCard.infs .b3-pstats,#viewerCard.infs .b3-platin{color:#9fb6bc}
-  #viewerCard.infs .b3-pstats b{color:#f2f7f8}
-  #viewerCard.infs .b3-pchip{background:#1d2b31;color:#c3d2d7;border-color:#2a3a41}
+  #fsLayer.open{display:block;position:fixed;inset:0;z-index:100020;background:#070b0d}
+  /* fullscreen: the 3D stage itself covers the whole viewport; every
+     control becomes a collapsible overlay on top of the canvas */
+  .b3-stage.infs{position:absolute;inset:0;width:100dvw;height:100dvh;min-height:0;border-radius:0}
+  .b3-stage.infs .b3-fsonly{display:inline-block}
+  .b3-stage.infs #b3fs{display:none}
+  .b3-stage.infs #b3dock{position:absolute;left:0;right:0;bottom:0;z-index:6;
+    background:linear-gradient(transparent,rgba(4,8,10,.9) 34%);
+    padding:30px 12px calc(10px + env(safe-area-inset-bottom));color:#e8f0f2}
+  .b3-stage.infs.dockhide #b3dock{display:none}
+  .b3-stage.infs #b3picked{position:absolute;top:54px;right:8px;z-index:7;width:min(400px,92vw);
+    max-height:min(66%,560px);overflow-y:auto;background:rgba(10,18,22,.93);
+    border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;color:#e8f0f2;
+    border-top:1px solid rgba(255,255,255,.16);margin-top:0}
+  .b3-stage.infs #b3searchwrap{position:absolute;top:54px;left:8px;z-index:7;width:min(340px,86vw);
+    background:rgba(10,18,22,.93);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+  .b3-stage.infs .b3-results{max-height:38vh}
+  .b3-stage.infs .b3-pname{color:#f2f7f8}
+  .b3-stage.infs .b3-prompt,.b3-stage.infs .b3-player{color:#c3d2d7}
+  .b3-stage.infs .b3-chip{background:#1d2b31;color:#e8f0f2;border-color:#2a3a41}
+  .b3-stage.infs .b3-sel{background:#1d2b31;color:#e8f0f2;border-color:#2a3a41}
+  .b3-stage.infs .b3-syslbl,.b3-stage.infs .b3-sellbl,.b3-stage.infs .b3-psys,
+  .b3-stage.infs .b3-ctl,.b3-stage.infs .b3-count,.b3-stage.infs .b3-cnt{color:#9fb6bc}
+  .b3-stage.infs .b3-btn{background:#1d2b31;color:#bfe6ea}
+  .b3-stage.infs .b3-primary{background:var(--accent);color:var(--accent-ink)}
+  .b3-stage.infs .b3-pclose{background:#1d2b31;color:#c3d2d7;border-color:#2a3a41}
+  .b3-stage.infs .b3-pone,.b3-stage.infs .b3-pdeep p{color:#c3d2d7}
+  .b3-stage.infs .b3-pstats,.b3-stage.infs .b3-platin,.b3-stage.infs .b3-psrc{color:#9fb6bc}
+  .b3-stage.infs .b3-pstats b{color:#f2f7f8}
+  .b3-stage.infs .b3-pchip{background:#1d2b31;color:#c3d2d7;border-color:#2a3a41}
+  .b3-stage.infs .b3-res{background:#1d2b31;color:#e8f0f2;border-color:#2a3a41}
+  .b3-stage.infs .b3-modes{background:#1d2b31;border-color:#2a3a41}
+  .b3-stage.infs .b3-mode{color:#bfe6ea}
+  .b3-stage.infs .b3-mode.on{background:var(--accent);color:var(--accent-ink)}
   @media (max-width:560px){
     .b3-stage{height:62vh;min-height:300px}
   }
@@ -163,7 +193,6 @@
 
 <script src="three-r128.min.js"></script>
 <script src="body3d-assets/fullscreen-guard.js"></script>
-<script src="body3d-assets/body3d-meta.js"></script>
 <script src="body3d-assets/body3d-panel-data.js"></script>
 <script src="body3d.js"></script>
 <script>
@@ -182,16 +211,18 @@
     var src = document.getElementById('srcLine');
     src.innerHTML = '';
     src.appendChild(document.createTextNode(pick(UI.srcPre)));
-    var a1 = document.createElement('a');
-    a1.href = 'https://doi.org/10.5281/zenodo.10047263'; a1.target = '_blank'; a1.rel = 'noopener';
-    a1.textContent = 'TotalSegmentator dataset';
-    src.appendChild(a1);
-    src.appendChild(document.createTextNode(pick(UI.srcMid)));
-    var a2 = document.createElement('a');
-    a2.href = 'https://creativecommons.org/licenses/by/4.0/'; a2.target = '_blank'; a2.rel = 'noopener';
-    a2.textContent = 'CC BY 4.0';
-    src.appendChild(a2);
-    src.appendChild(document.createTextNode(pick(UI.srcPost)));
+    var sources = [
+      ['BodyParts3D, © The Database Center for Life Science (CC BY 4.0)', 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/'],
+      ['TotalSegmentator dataset (real CT)', 'https://doi.org/10.5281/zenodo.10047263'],
+      ['Z-Anatomy (CC BY-SA 4.0)', 'https://www.z-anatomy.com/']
+    ];
+    sources.forEach(function (s2, i) {
+      if (i) src.appendChild(document.createTextNode(' / '));
+      var a = document.createElement('a');
+      a.href = s2[1]; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = s2[0];
+      src.appendChild(a);
+    });
     document.getElementById('langSel').value = LANG;
   }
   renderStatics();
