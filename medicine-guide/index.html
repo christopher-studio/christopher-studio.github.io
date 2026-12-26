@@ -1040,6 +1040,7 @@
         }
         ["xtr.js", "xstr.js"].forEach(function(src){
           var sc = document.createElement("script");
+          sc.async = false; /* D-3 fix 2026-12-26: execute in insertion order (xtr.js assigns the translation store, xstr.js merges into it) */
           sc.src = src;
           sc.onload = function(){ done(true); };
           sc.onerror = function(){ done(false); };
