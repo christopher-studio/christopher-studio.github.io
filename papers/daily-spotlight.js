@@ -62,7 +62,7 @@
       sec = document.createElement("section");
       sec.id = "daily-spot";
       sec.setAttribute("aria-label", STR.lab[lg]);
-      var anchor = home.querySelector(".fields") || document.getElementById("r2-weekly-sec");
+      var anchor = home.querySelector(".colswitch") || home.querySelector(".fields") || document.getElementById("r2-weekly-sec");
       if (anchor && anchor.parentNode === home) home.insertBefore(sec, anchor);
       else home.appendChild(sec);
     }
