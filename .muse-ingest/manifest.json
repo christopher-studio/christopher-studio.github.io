@@ -1,0 +1,14 @@
+{
+ "target": "brain/assets/library-data.js",
+ "sha256": "ce8b8499a66c0c758242a3ac7e11a2f5f2f47c3d6d79e7da03ad25607269807f",
+ "parts": [
+  ".muse-ingest/chunks/brain_assets_library-data.js.part000.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part001.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part002.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part003.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part004.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part005.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part006.b64",
+  ".muse-ingest/chunks/brain_assets_library-data.js.part007.b64"
+ ]
+}
