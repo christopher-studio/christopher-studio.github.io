@@ -2235,8 +2235,43 @@ function willPlay(){
   return false;
 }
 if(!willPlay()){kill();return;}
+/* LDG-EARLY-PRELOAD (2026-12-26, real-device speed fix): the gate will play,
+   so start fetching three.min.js (608KB) NOW, in parallel with the remaining
+   ~700KB of document download/parse, instead of only once door-gate runs.
+   The URL matches the first candidate loadThree() derives from the gate
+   script URL, so the gate reuses this preload response. */
+try{var _pl=document.createElement("link");_pl.rel="preload";_pl.as="script";_pl.href="shared/three.min.js";document.head.appendChild(_pl);}catch(e){}
 b.addEventListener("pointerdown",function(){if(!window.__LDG_TAKEN__)kill();});
 setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
+</script>
+<!-- LDG-MOVE (2026-12-26, real-device speed fix): door-gate.js + LDG-INIT
+     used to sit at the very end of the body (byte ~838K), so on a cold or
+     gate-playing visit the golden door could not even START until the whole
+     840KB document had downloaded and parsed - long after LDG-EARLY's 3.5s
+     failsafe had already dropped the cover onto a half-built page. The gate
+     is designed to cover the loading period (progress = real milestones),
+     so it now starts here, immediately after the cover. Nothing else moves:
+     artfit/app-install stay at the end of the body. -->
+<script src="shared/door-gate.js"></script>
+<script>
+/* LDG-INIT v1 (2026-12-25): play the golden-door opening when
+   LayerDoorGate.maybePlay says so (standalone launch / first visit /
+   return from a room / ?gate preview). Otherwise drop the boot cover
+   at once — repeat visits are never held behind it. */
+(function(){
+  function killBoot(){var b=document.getElementById("ldg-boot");if(b&&!window.__LDG_TAKEN__&&b.parentNode)b.parentNode.removeChild(b);}
+  try{
+    var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
+      iconSrc:"icon-512.png",
+      readyFn:function(){
+        return document.readyState!=="loading"
+          && !!document.querySelector("main.stage #deck")
+          && !!document.querySelector("main.stage #heroLogo");
+      }
+    });
+    if(!played)killBoot();
+  }catch(e){killBoot();}
+})();
 </script>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
 
@@ -9830,27 +9865,7 @@ footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
 <script src="shared/artfit.js"></script>
 <script>(function(){function tag(){document.querySelectorAll('.td-photo,.mv-img:not(.fig)').forEach(function(e){e.classList.add('afit')})}tag();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){tag();return}}}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 <script src="shared/app-install.js"></script>
-<script src="shared/door-gate.js"></script>
-<script>
-/* LDG-INIT v1 (2026-12-25): play the golden-door opening when
-   LayerDoorGate.maybePlay says so (standalone launch / first visit /
-   return from a room / ?gate preview). Otherwise drop the boot cover
-   at once — repeat visits are never held behind it. */
-(function(){
-  function killBoot(){var b=document.getElementById("ldg-boot");if(b&&!window.__LDG_TAKEN__&&b.parentNode)b.parentNode.removeChild(b);}
-  try{
-    var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
-      iconSrc:"icon-512.png",
-      readyFn:function(){
-        return document.readyState!=="loading"
-          && !!document.querySelector("main.stage #deck")
-          && !!document.querySelector("main.stage #heroLogo");
-      }
-    });
-    if(!played)killBoot();
-  }catch(e){killBoot();}
-})();
-</script>
+
 <script>/* perf stage3 (2026-12-25): signature motions load after first paint.
    Triggers are redundant on purpose (DCL+0.8s / idle<=4s / load+0.4s,
    first one wins): the load event alone can lag far behind DCL on a
