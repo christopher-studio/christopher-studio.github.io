@@ -279,12 +279,18 @@ const GENRES=[
  {id:'hands', ja:'手話の使用地域', en:'Sign Language Regions', color:'#7fe8d8'},
  {id:'cocktail', ja:'カクテルの発祥地', en:'Cocktail Birthplaces', color:'#f2a65a'},
  {id:'vocab', ja:'言語の使用地域', en:'Language Home Regions', color:'#a2b8f2'},
- {id:'photo', ja:'写真の撮影地（有名な公共の場所のみ）', en:'Photo Places (famous public places only)', color:'#ffffff'}];
+ {id:'photo', ja:'写真の撮影地（有名な公共の場所のみ）', en:'Photo Places (famous public places only)', color:'#ffffff'},
+ {id:'travel', ja:'旅の場所（旅カード）', en:'Travel Places (Travel Cards)', color:'#e0a458'}];
 const GENRE_BY_ID=Object.fromEntries(GENRES.map(g=>[g.id,g]));
 let genreFilter=null, genreReady=false, genreLoading=false;
 function loadGenreData(){ if(genreReady||genreLoading)return; genreLoading=true;
+  const finish=()=>{ genreReady=true; genreLoading=false; if(pinPts){ earthSpin.remove(pinPts); pinPts.geometry.dispose(); pinPts=null; buildPins(); } };
   const s=document.createElement('script'); s.src='earth-genres-data.js';
-  s.onload=()=>{ genreReady=true; genreLoading=false; if(pinPts){ earthSpin.remove(pinPts); pinPts.geometry.dispose(); pinPts=null; buildPins(); } };
+  s.onload=()=>{ /* TRAVEL places layer (2026-12-26): append the travel pins, then rebuild once. */
+    const s2=document.createElement('script'); s2.src='travel-earth-data.js';
+    s2.onload=()=>{ if(window.UNI_TRAVEL_EARTH){ window.UNI_EARTH_GENRES=(window.UNI_EARTH_GENRES||[]).concat(window.UNI_TRAVEL_EARTH); } finish(); };
+    s2.onerror=()=>{ finish(); };
+    document.head.appendChild(s2); };
   s.onerror=()=>{ genreLoading=false; genreReady=true; };
   document.head.appendChild(s); }
 function applyGenreFilter(){ if(!pinPts)return; const colA=pinPts.geometry.attributes.color, sizA=pinPts.geometry.attributes.psize;

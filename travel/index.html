@@ -128,7 +128,7 @@ table.ctab td.lb{text-align:left;font-weight:700;color:var(--ink2)}
     <div class="badges">
       <span class="badge" id="savedBadge"></span>
       <button type="button" class="herebtn" id="hereBtn"></button>
-      <a class="badge" id="globeLink" href="../art/" style="text-decoration:none"></a>
+      <button type="button" class="badge" id="globeLink"></button>
     </div>
   </section>
   <div id="hereSlot"></div>
@@ -661,5 +661,10 @@ if (navigator.permissions && navigator.permissions.query) {
 }
 if ("serviceWorker" in navigator) { try { var swp = navigator.serviceWorker.register("../sw.js"); if (swp && swp.catch) swp.catch(function () {}); } catch (e) {} }
 </script>
+<script src="spring.js"></script>
+<script src="fs-guard.js"></script>
+<script src="earth-canonical.js"></script>
+<script src="globe-places.js"></script>
+<script src="globe.js"></script>
 </body>
 </html>
