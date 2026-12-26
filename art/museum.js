@@ -486,9 +486,21 @@ function sanitizeView(p) {
      rope barrier, planters, bins, an information desk — each
      a true 3D build with a collider, kept clear of doorways,
      room hubs and the wall works' view points */
+  /* real top heights of the furniture as built below (metres):
+     the walk-platform grammar (jump onto / over low objects,
+     2026-12-25) reads them for landings and step-over. Only the
+     bench seat is a standable surface; every other piece keeps
+     blocking at any height. */
+  var FURN_TOPS = {
+    bench: { top: 0.51, stand: true },
+    planter: { top: 1.30 }, bin: { top: 0.65 }, desk: { top: 1.10 },
+    signboard: { top: 1.72 }, rope: { top: 0.99 }, "case": { top: 1.58 },
+    column: { top: 4.40 }
+  };
   function addFurn(kind, x, z, rotY, hx, hz) {
     furniture.push({ kind: kind, x: x, z: z, rotY: rotY || 0 });
-    furnColliders.push({ x: x, z: z, hx: hx, hz: hz });
+    var ft = FURN_TOPS[kind] || { top: 1.0 };
+    furnColliders.push({ x: x, z: z, hx: hx, hz: hz, top: ft.top, stand: !!ft.stand });
   }
   /* the lobby (a 32 x 16 m double cell): desk and rope on the
      west side, the sign board by the north doors, benches
@@ -905,7 +917,7 @@ window.__ART_MUSEUM__ = {
   }),
   furniture: furniture.map(function (f, i) {
     var c = furnColliders[i];
-    return { kind: f.kind, x: f.x, z: f.z, rotY: f.rotY || 0, hx: c.hx, hz: c.hz };
+    return { kind: f.kind, x: f.x, z: f.z, rotY: f.rotY || 0, hx: c.hx, hz: c.hz, top: c.top, stand: !!c.stand };
   }),
   dumpPlacements: function () {
     return placements.map(function (p) {
@@ -925,7 +937,7 @@ window.__ART_MUSEUM__ = {
       seen: Object.keys(M.seen).length,
       mapOpen: !!M.mapOpen, detailOpen: detailIsOpen(),
       cam: camera ? { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } : null,
-      speed: +Math.hypot(M.vx, M.vz).toFixed(2), yOff: +M.yOff.toFixed(3), dashTier: M.dashTier,
+      speed: +Math.hypot(M.vx, M.vz).toFixed(2), yOff: +M.yOff.toFixed(3), support: +supportAt(M.x, M.z).toFixed(3), dashTier: M.dashTier,
       pos: { x: +M.x.toFixed(2), z: +M.z.toFixed(2), yaw: +M.yaw.toFixed(3), pitch: +(M.pitch || 0).toFixed(3) } };
   },
   segments: segments.map(function (s) { return { era: s.era, z0: +s.z0.toFixed(1), z1: +s.z1.toFixed(1), count: s.count }; }),
@@ -938,6 +950,16 @@ window.__ART_MUSEUM__ = {
     return { total: t, loaded: l, failed: f };
   },
   visit: function (key) { return visitWork(key); },
+  /* probe parity with the Photo Museum's PXW.setPos: teleport
+     the visitor (verification only; lands on the support under
+     the target — a bench seat when the target is on one) */
+  setPos: function (x, z, yaw) {
+    M.glide = null; M.pathGlide = null; M.glideLock = false; M.orb = null;
+    clearFocus();
+    M.x = x; M.z = z; if (yaw != null) M.yaw = yaw;
+    M.vx = 0; M.vz = 0; M.vy = 0; M.yOff = supportAt(M.x, M.z);
+  },
+  jump: function () { doJump(); },
   openMuseum: function () { openMuseum(); },
   closeMuseum: function () { closeMuseum(); }
 };
@@ -1689,7 +1711,7 @@ function setupModel(p) {
   var cx = p.x + p.nx * (halfN + 0.14), cz = p.z + p.nz * (halfN + 0.14);
   p.modelPos = { x: cx, y: y, z: cz };
   p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
-  modelColliders.push({ x: cx, z: cz, hx: ex + 0.22, hz: ez + 0.22 });
+  modelColliders.push({ x: cx, z: cz, hx: ex + 0.22, hz: ez + 0.22, top: y + (spec.h || 0) });
   var reach = Math.max(1.7, spec.h * 0.85);
   p.view = { x: cx + p.nx * (halfN + reach), z: cz + p.nz * (halfN + reach), yaw: Math.atan2(p.nx, p.nz) };
 }
@@ -1777,6 +1799,28 @@ function detailIsOpen() {
 
 /* ---------------- movement & collision ---------------- */
 function fwdVec() { return { x: -Math.sin(M.yaw), z: -Math.cos(M.yaw) }; }
+/* ---------------- walk-platform grammar (2026-12-25, owner:
+   jump onto / over low objects) ----------------
+   Colliders carry their real top height. A standable surface
+   (a bench seat) stops blocking x/z once the visitor's feet
+   reach its top, and supportAt() reports the surface under the
+   visitor, so a jump can land on the seat and walking off its
+   edge falls back to the floor. Low lips up to STEP_MAX are
+   stepped over while walking; anything taller — pedestals,
+   plinths, cases, ropes — keeps blocking exactly as before.
+   The same grammar, values and wording live in the Photo
+   Museum (photo-exhibit.js): the two museums share one walk
+   system. Standard: layer-library viewer/walk-platform-
+   STANDARD.md */
+var STEP_MAX = 0.30;   /* step-over cap: a high stair riser / doorstep */
+function supportAt(x, z) {
+  var s = 0;
+  for (var i = 0; i < furnColliders.length; i++) {
+    var c = furnColliders[i];
+    if (c.stand && Math.abs(x - c.x) <= c.hx && Math.abs(z - c.z) <= c.hz && c.top > s) s = c.top;
+  }
+  return s;
+}
 function resolveColliders(x, z) {
   for (var pass = 0; pass < 2; pass++) {
     var i, c, dx, dz;
@@ -1798,6 +1842,7 @@ function resolveColliders(x, z) {
     }
     for (i = 0; i < furnColliders.length; i++) {
       c = furnColliders[i];
+      if (c.stand && M.yOff >= c.top - 1e-4) continue;   /* on / above a seat: it is ground, not a wall */
       dx = x - c.x; dz = z - c.z;
       if (Math.abs(dx) < c.hx + PRAD && Math.abs(dz) < c.hz + PRAD) {
         if (c.hx + PRAD - Math.abs(dx) < c.hz + PRAD - Math.abs(dz)) x = c.x + (dx >= 0 ? c.hx + PRAD : -(c.hx + PRAD));
@@ -2532,7 +2577,7 @@ function orbitActive() { return !!(M.focus && M.orb && !M.glide && !detailIsOpen
    handler lives outside bindInput and must reach it too */
 function doJump() {
   if (!M.open || M.focus || M.orb || M.glide || M.glideLock || detailIsOpen() || !panel.hidden || M.mapOpen) return;
-  if (M.yOff <= 0 && M.vy === 0) M.vy = 3.7;
+  if (M.yOff <= supportAt(M.x, M.z) + 0.001 && M.vy === 0) M.vy = 4.1; /* walk-platform grammar: discrete-step apex ~= 0.59 m, clears the 0.51 m bench seat (measured — 3.7 peaked at 0.462 m, below the seat) */
 }
 function bindInput(cv) {
   var lookId = null, lookLast = null, downAt = 0, downPos = null, moved = 0;
@@ -3024,12 +3069,18 @@ function animate(ts) {
     M.vz += (tz - M.vz) * k;
     if (Math.abs(M.vx) > 0.001 || Math.abs(M.vz) > 0.001) moveBy(M.vx * dt, M.vz * dt);
   }
-  /* jump physics (PHOTOS values): a gravity arc advanced
-     every frame; landing is always the floor */
-  if (M.vy !== 0 || M.yOff > 0) {
+  /* jump physics (PHOTOS values): a gravity arc advanced every
+     frame. The landing is the support under the visitor — a
+     bench seat when the arc ends over one, the floor otherwise —
+     and walking off a seat's edge falls back to the floor. */
+  var supY = supportAt(M.x, M.z);
+  if (M.vy === 0 && M.yOff <= supY + 0.001 && supY - M.yOff <= STEP_MAX) {
+    M.yOff = supY;   /* grounded: follow the support, stepping up low lips */
+  } else if (M.vy !== 0 || M.yOff > supY) {
     M.vy -= 12.5 * dt;
     M.yOff += M.vy * dt;
-    if (M.yOff <= 0) { M.yOff = 0; M.vy = 0; }
+    if (M.vy <= 0 && M.yOff <= supY) { M.yOff = supY; M.vy = 0; }
+    if (M.yOff < 0) { M.yOff = 0; M.vy = 0; }
     if (M.yOff > M.peakY) M.peakY = M.yOff;
   }
   if (M.orb && !M.glide) orbitStep(dt);

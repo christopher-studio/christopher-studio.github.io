@@ -56,9 +56,11 @@
    button, or hold Shift, and walking speed doubles (5.2 m/s)
    with a slight FOV widening (68 -> 74) as the only feedback;
    (2) jump: the on-screen jump button or Space gives a gravity
-   arc of about 0.55 m — the floor is always the landing, walls
-   and benches collide exactly as before, and the eye stays far
-   below the 3.6 m ceilings; (3) a fullscreen button in the top
+   arc of about 0.55 m — walls collide exactly as before, and
+   the eye stays far below the 3.6 m ceilings; since 2026-12-25
+   the arc can also land on a bench seat (the walk-platform
+   grammar below), and walking off the seat falls back down;
+   (3) a fullscreen button in the top
    bar takes the whole walk overlay (canvas, HUD, caption card,
    focus view, every button — one subtree) into fullscreen, so
    nothing can hide behind it; leaving is the button again, the
@@ -1535,19 +1537,19 @@
         B.box(cx, 0.43, cz, 1.8, 0.07, 0.45, COL.oak);
         B.box(cx - 0.7, 0.2, cz, 0.08, 0.4, 0.38, COL.steel);
         B.box(cx + 0.7, 0.2, cz, 0.08, 0.4, 0.38, COL.steel);
-        BOXES.push({ x0: cx - 0.95, x1: cx + 0.95, z0: cz - 0.28, z1: cz + 0.28 });
+        BOXES.push({ x0: cx - 0.95, x1: cx + 0.95, z0: cz - 0.28, z1: cz + 0.28, top: 0.465, stand: true });
       } else {
         B.box(cx, 0.43, cz, 0.45, 0.07, 1.8, COL.oak);
         B.box(cx, 0.2, cz - 0.7, 0.38, 0.4, 0.08, COL.steel);
         B.box(cx, 0.2, cz + 0.7, 0.38, 0.4, 0.08, COL.steel);
-        BOXES.push({ x0: cx - 0.28, x1: cx + 0.28, z0: cz - 0.95, z1: cz + 0.95 });
+        BOXES.push({ x0: cx - 0.28, x1: cx + 0.28, z0: cz - 0.95, z1: cz + 0.95, top: 0.465, stand: true });
       }
     }
     bench(HALL.cx - 6, HALL.cz, true); bench(HALL.cx + 6, HALL.cz, true);
     PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; bench(R.cx, R.cz, true); });
     /* directory panel near the entrance */
     B.box(0.5, 1.35, 17.6, 2.2, 2.7, 0.12, COL.dark);
-    BOXES.push({ x0: -0.65, x1: 1.65, z0: 17.45, z1: 17.75 });
+    BOXES.push({ x0: -0.65, x1: 1.65, z0: 17.45, z1: 17.75, top: 2.7 });
 
     /* v13: the furniture of a real photography museum — every
        piece a solid 3D object with a collider in BOXES. */
@@ -1555,13 +1557,13 @@
     B.box(6.4, 0.55, 17.05, 3.4, 1.1, 0.55, COL.dark);
     B.box(6.4, 1.13, 17.05, 3.6, 0.06, 0.75, COL.oak);
     B.box(6.4, 0.06, 17.05, 3.5, 0.12, 0.65, COL.steel);
-    BOXES.push({ x0: 4.6, x1: 8.2, z0: 16.7, z1: 17.4 });
+    BOXES.push({ x0: 4.6, x1: 8.2, z0: 16.7, z1: 17.4, top: 1.16 });
     /* two square columns carrying the hall's 6 m ceiling */
     [1.6, 11.2].forEach(function (px) {
       B.box(px, 3.0, 12.6, 0.55, 6.0, 0.55, [0.560, 0.550, 0.535]);
       B.box(px, 0.09, 12.6, 0.8, 0.18, 0.8, COL.dark);
       B.box(px, 5.91, 12.6, 0.8, 0.18, 0.8, COL.dark);
-      BOXES.push({ x0: px - 0.42, x1: px + 0.42, z0: 12.18, z1: 13.02 });
+      BOXES.push({ x0: px - 0.42, x1: px + 0.42, z0: 12.18, z1: 13.02, top: 6.0 });
     });
     /* rope partition keeping visitors a step off the title wall */
     (function () {
@@ -1587,7 +1589,7 @@
         rope.matrixAutoUpdate = false; rope.updateMatrix();
         extraMeshes.push(rope);
       });
-      BOXES.push({ x0: rx - 0.2, x1: rx + 0.2, z0: zA, z1: zB });
+      BOXES.push({ x0: rx - 0.2, x1: rx + 0.2, z0: zA, z1: zB, top: 1.02 });
     })();
     /* a display case with a vintage camera, west end of the hall:
        plinth, corner posts and a top frame — the camera itself is
@@ -1627,7 +1629,7 @@
       B.box(cx - 0.65, 1.72, cz, 0.05, 0.05, 0.65, COL.steel);
       B.box(cx + 0.65, 1.72, cz, 0.05, 0.05, 0.65, COL.steel);
       B.box(cx, 1.35, cz - 0.33, 1.35, 0.72, 0.02, COL.glass);
-      BOXES.push({ x0: cx - 0.8, x1: cx + 0.8, z0: cz - 0.45, z1: cz + 0.45 });
+      BOXES.push({ x0: cx - 0.8, x1: cx + 0.8, z0: cz - 0.45, z1: cz + 0.45, top: 1.75 });
     })();
 
     /* ---- prints: frames + mats merged; photo planes individual ---- */
@@ -1997,6 +1999,29 @@
     pumpTex();
   }
 
+  /* ----- walk-platform grammar (2026-12-25, owner: jump onto /
+     over low objects) -----
+     Every BOX carries its real top height. A standable surface
+     (a bench seat) stops blocking x/z once the visitor's feet
+     reach its top, and supportAt() reports the surface under
+     the visitor, so a jump can land on the seat and walking off
+     its edge falls back to the floor. Low lips up to STEP_MAX
+     are stepped over while walking; anything taller — the desk,
+     the columns, the rope partition, the display case — keeps
+     blocking exactly as before. The same grammar, values and
+     wording live in the Art Museum (museum.js): the two museums
+     share one walk system. Standard: layer-library
+     viewer/walk-platform-STANDARD.md */
+  var STEP_MAX = 0.30;   /* step-over cap: a high stair riser / doorstep */
+  function supportAt(x, z) {
+    var s = 0;
+    for (var i = 0; i < BOXES.length; i++) {
+      var b = BOXES[i];
+      if (b.stand && x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && b.top > s) s = b.top;
+    }
+    return s;
+  }
+
   /* ----- collision: circle vs wall segments + boxes ----- */
   function collide() {
     var R = 0.32, i, s, dx, dz, t, px, pz, d2;
@@ -2017,6 +2042,7 @@
     }
     for (i = 0; i < BOXES.length; i++) {
       var b = BOXES[i];
+      if (b.stand && M.yOff >= b.top - 1e-4) continue;   /* on / above a seat: it is ground, not a wall */
       px = Math.max(b.x0, Math.min(b.x1, M.x));
       pz = Math.max(b.z0, Math.min(b.z1, M.z));
       dx = M.x - px; dz = M.z - pz;
@@ -2152,10 +2178,10 @@
   wClose.addEventListener("click", function () { closeWalk(); });
 
   /* ----- v9: jump ----- */
-  var GRAV = 12.5, JVY = 3.7;   /* apex = JVY^2 / (2*GRAV) ~= 0.55 m */
+  var GRAV = 12.5, JVY = 4.1;   /* continuous apex = JVY^2 / (2*GRAV) ~= 0.67 m; discrete-step apex ~= 0.59 m — clears the 0.465 m bench seat (walk-platform grammar, shared with ART; JVY 3.7 peaked at ~= 0.46 m, below the seat) */
   function doJump() {
     if (!M.open || M.focus || M.orb || M.travel) return;
-    if (M.yOff <= 0 && M.vy === 0) M.vy = JVY;
+    if (M.yOff <= supportAt(M.x, M.z) + 0.001 && M.vy === 0) M.vy = JVY;
   }
 
   /* ----- v9: fullscreen — the walk overlay itself is the fullscreen
@@ -2647,14 +2673,20 @@
     renderer.render(scene, camera);
   }
   function stepWorld(dt) {
-    /* v9: jump physics — a gravity arc in every substep, whatever
-       else is happening. Landing is always the floor (yOff = 0);
-       collide() below only ever speaks x/z, so walls and benches
-       hold exactly as before while airborne. */
-    if (M.vy !== 0 || M.yOff > 0) {
+    /* jump physics — a gravity arc in every substep, whatever
+       else is happening. The landing is the support under the
+       visitor (supportAt): a bench seat when the arc ends over
+       one, the floor otherwise; walking off a seat's edge falls
+       back to the floor. collide() below only ever speaks x/z,
+       and a seat stops blocking once the feet reach its top. */
+    var supY = supportAt(M.x, M.z);
+    if (M.vy === 0 && M.yOff <= supY + 0.001 && supY - M.yOff <= STEP_MAX) {
+      M.yOff = supY;   /* grounded: follow the support, stepping up low lips */
+    } else if (M.vy !== 0 || M.yOff > supY) {
       M.vy -= GRAV * dt;
       M.yOff += M.vy * dt;
-      if (M.yOff <= 0) { M.yOff = 0; M.vy = 0; }
+      if (M.vy <= 0 && M.yOff <= supY) { M.yOff = supY; M.vy = 0; }
+      if (M.yOff < 0) { M.yOff = 0; M.vy = 0; }
       if (M.yOff > (M.peakY || 0)) M.peakY = M.yOff;   /* probe: true apex, even between frames */
     }
     var f = 0, s = 0;
@@ -2975,6 +3007,7 @@
   PXW.state = function () {
     return {
       yOff: Math.round(M.yOff * 1000) / 1000,
+      support: Math.round(supportAt(M.x, M.z) * 1000) / 1000,
       peakY: Math.round((M.peakY || 0) * 1000) / 1000,
       vy: Math.round(M.vy * 1000) / 1000,
       dash: !!M.dash,
