@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "target": "comics/img/cover-021.jpg",
+ "sha256": "e49c6d37ecd99e0f88cab13ea4ae189bb163a6acf9e19b024b5c6fae28a2fa61",
+ "size": 130912,
+ "parts": [
+  ".muse-ingest/chunks/cover-021.jpg.part000"
+ ]
+}
