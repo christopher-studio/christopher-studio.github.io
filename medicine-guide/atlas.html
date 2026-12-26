@@ -85,7 +85,6 @@
   <div class="b3-switch" role="navigation">
     <a href="atlas.html" class="on" aria-current="page" id="vsSlices">断層</a>
     <a href="body3d.html" id="vs3d">3D</a>
-    <a href="body3d-atlas.html" id="vsAtlas">全身アトラス</a>
   </div>
 
   <div class="card">
@@ -120,7 +119,6 @@ var UI = {
   docTitle: {ja:'人体の内側 | お薬ガイド', en:'Inside the Human Body | Medicine Guide', ko:'인체 내부 | 의약품 가이드', es:'El interior del cuerpo humano | Guía de medicamentos', fr:'L’intérieur du corps humain | Guide des médicaments', zh:'人体内部 | 药品指南', zht:'人體內部 | 藥品指南', pt:'O interior do corpo humano | Guia de medicamentos', de:'Das Innere des menschlichen Körpers | Medikamentenratgeber', it:'L’interno del corpo umano | Guida ai farmaci'},
   viewSlices: {ja:'断層', en:'Slices', ko:'단층', es:'Cortes', fr:'Coupes', zh:'断层', zht:'斷層', pt:'Cortes', de:'Schnitte', it:'Sezioni'},
   view3d: {ja:'3D', en:'3D', ko:'3D', es:'3D', fr:'3D', zh:'3D', zht:'3D', pt:'3D', de:'3D', it:'3D'},
-  viewAtlas: {ja:'全身アトラス', en:'Full-body atlas', ko:'전신 아틀라스', es:'Atlas corporal', fr:'Atlas du corps', zh:'全身图谱', zht:'全身圖譜', pt:'Atlas corporal', de:'Körperatlas', it:'Atlante del corpo'},
   in3d: {ja:'3Dで見る', en:'View in 3D', ko:'3D로 보기', es:'Ver en 3D', fr:'Voir en 3D', zh:'在3D中查看', zht:'在3D中查看', pt:'Ver em 3D', de:'In 3D ansehen', it:'Vedi in 3D'},
   lead: {
     ja:'実際のCTスキャン（1名の被験者）から作った、頭頂から骨盤までの体の断面です。スクロール・ドラッグ・スライダーで層をめくると、臓器や骨、血管の位置と名前が分かります。名前をタップすると詳しく表示します。',
@@ -301,7 +299,6 @@ function applyLang() {
   document.getElementById('langLbl').textContent = pick(UI.langLbl);
   document.getElementById('vsSlices').textContent = pick(UI.viewSlices);
   document.getElementById('vs3d').textContent = pick(UI.view3d);
-  document.getElementById('vsAtlas').textContent = pick(UI.viewAtlas);
   document.getElementById('rangeNote').textContent = pick(UI.rangeNote);
   var src = document.getElementById('srcLine');
   src.innerHTML = '';

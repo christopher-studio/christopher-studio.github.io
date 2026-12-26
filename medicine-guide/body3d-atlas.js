@@ -29,6 +29,7 @@ window.Body3DAtlas = (function () {
     langLbl: L10('言語', 'Language', '언어', 'Idioma', 'Langue', '语言', '語言', 'Idioma', 'Sprache', 'Lingua'),
     viewSlices: L10('断層', 'Slices', '단층', 'Cortes', 'Coupes', '断层', '斷層', 'Cortes', 'Schnitte', 'Sezioni'),
     view3d: L10('3D', '3D', '3D', '3D', '3D', '3D', '3D', '3D', '3D', '3D'),
+    viewCT: L10('実CT', 'Real CT', '실제 CT', 'TC real', 'Scanner réel', '真实CT', '真實CT', 'TC real', 'Echtes CT', 'TC reale'),
     viewAtlas: L10('全身アトラス', 'Full-body atlas', '전신 아틀라스', 'Atlas corporal', 'Atlas du corps', '全身图谱', '全身圖譜', 'Atlas corporal', 'Körperatlas', 'Atlante del corpo'),
     systems: L10('系統', 'Systems', '계통', 'Sistemas', 'Systèmes', '系统', '系統', 'Sistemas', 'Systeme', 'Sistemi'),
     dataset: L10('データ', 'Dataset', '데이터', 'Datos', 'Données', '数据', '資料', 'Dados', 'Datensatz', 'Dati'),
@@ -47,6 +48,20 @@ window.Body3DAtlas = (function () {
     solo: L10('これだけ表示', 'Show only this', '이것만 보기', 'Mostrar solo esto', 'Afficher uniquement ceci', '仅显示此项', '僅顯示此項', 'Mostrar só isto', 'Nur dieses anzeigen', 'Mostra solo questo'),
     ghost: L10('周りを薄く', 'Fade the rest', '주변을 옅게', 'Atenuar el resto', 'Rendre le reste translucide', '其余变淡', '其餘變淡', 'Esbater o resto', 'Den Rest ausblenden', 'Rendi il resto tenue'),
     clearSel: L10('選択を解除', 'Clear selection', '선택 해제', 'Quitar selección', 'Effacer la sélection', '取消选择', '取消選擇', 'Limpar seleção', 'Auswahl aufheben', 'Annulla selezione'),
+    more: L10('詳しく見る', 'More details', '자세히 보기', 'Más detalles', 'Plus de détails', '详细', '詳細', 'Mais detalhes', 'Mehr Details', 'Più dettagli'),
+    less: L10('たたむ', 'Show less', '접기', 'Mostrar menos', 'Réduire', '收起', '收起', 'Mostrar menos', 'Weniger anzeigen', 'Mostra meno'),
+    secMech: L10('はたらきの仕組み', 'How it works', '작동 원리', 'Cómo funciona', 'Comment ça fonctionne', '工作原理', '工作原理', 'Como funciona', 'So funktioniert es', 'Come funziona'),
+    secSlice: L10('断層での見え方', 'In the slice atlas', '단층에서의 모습', 'En el atlas de cortes', 'Dans l’atlas des coupes', '在断层图谱中', '在斷層圖譜中', 'No atlas de cortes', 'Im Schnittatlas', 'Nell’atlante delle sezioni'),
+    secAround: L10('周りの部位', 'Neighbouring structures', '주변 부위', 'Estructuras vecinas', 'Structures voisines', '周围部位', '周圍部位', 'Estruturas vizinhas', 'Benachbarte Strukturen', 'Strutture vicine'),
+    secView: L10('視点', 'Perspective', '시점', 'Perspectiva', 'Perspective', '视角', '視角', 'Perspetiva', 'Perspektive', 'Prospettiva'),
+    secCond: L10('関連する不調', 'Related conditions', '관련 증상', 'Problemas relacionados', 'Troubles associés', '相关不适', '相關不適', 'Problemas relacionados', 'Verwandte Beschwerden', 'Disturbi correlati'),
+    lblSize: L10('大きさ', 'Size', '크기', 'Tamaño', 'Taille', '大小', '大小', 'Tamanho', 'Größe', 'Dimensione'),
+    lblWeight: L10('重さ', 'Weight', '무게', 'Peso', 'Poids', '重量', '重量', 'Peso', 'Gewicht', 'Peso'),
+    lblPlace: L10('場所', 'Location', '위치', 'Ubicación', 'Emplacement', '位置', '位置', 'Localização', 'Lage', 'Posizione'),
+    inCT: L10('実CTで見る', 'View in the real CT', '실제 CT에서 보기', 'Ver en la TC real', 'Voir dans le scanner réel', '在真实CT中查看', '在真實CT中查看', 'Ver na TC real', 'Im echten CT ansehen', 'Vedi nella TC reale'),
+    descSys: L10('{s}に属する構造です。', 'A structure of the {s}.', '{s}에 속하는 구조입니다.', 'Una estructura del {s}.', 'Une structure du {s}.', '属于{s}的结构。', '屬於{s}的結構。', 'Uma estrutura do {s}.', 'Eine Struktur des {s}.', 'Una struttura del {s}.'),
+    placeLayers: L10('断層の層 {a}〜{b}', 'Slice layers {a}–{b}', '단층 {a}~{b}층', 'Capas {a}–{b}', 'Couches {a} à {b}', '断层第{a}～{b}层', '斷層第{a}～{b}層', 'Camadas {a}–{b}', 'Schnitte {a}–{b}', 'Strati {a}–{b}'),
+    sliceLineAtlas: L10('実CTの断層アトラスでは、頭頂から深さ {d1}〜{d2} cm（層 {a}〜{b}／全28層）に現れます。', 'In the real-CT slice atlas it appears at a depth of {d1}–{d2} cm from the top of the head (layers {a}–{b} of 28).', '실제 CT 단층 아틀라스에서는 정수리에서 깊이 {d1}~{d2}cm({a}~{b}층/총 28층)에 나타납니다.', 'En el atlas de cortes de la TC real aparece a una profundidad de {d1}–{d2} cm desde la parte superior de la cabeza (capas {a}–{b} de 28).', 'Dans l’atlas des coupes du scanner réel, il apparaît à une profondeur de {d1} à {d2} cm depuis le sommet de la tête (couches {a} à {b} sur 28).', '在真实CT断层图谱中，它出现在距头顶深度{d1}～{d2}厘米处（第{a}～{b}层／共28层）。', '在真實CT斷層圖譜中，它出現在距頭頂深度{d1}～{d2}厘米處（第{a}～{b}層／共28層）。', 'No atlas de cortes da TC real aparece a uma profundidade de {d1}–{d2} cm do topo da cabeça (camadas {a}–{b} de 28).', 'Im Schnittatlas des echten CT erscheint es in einer Tiefe von {d1}–{d2} cm ab dem Scheitel (Schichten {a}–{b} von 28).', 'Nell’atlante delle sezioni della TC reale compare a una profondità di {d1}–{d2} cm dalla sommità della testa (strati {a}–{b} su 28).'),
     partOf: L10('{p}の一部です。', 'Part of the {p}.', '{p}의 일부입니다.', 'Forma parte de: {p}.', 'Fait partie de : {p}.', '是{p}的一部分。', '是{p}的一部分。', 'Faz parte de: {p}.', 'Teil von: {p}.', 'Fa parte di: {p}.'),
     descSys: L10('{s}に属する構造です。', 'A structure of the {s}.', '{s}에 속하는 구조입니다.', 'Una estructura del {s}.', 'Une structure du {s}.', '属于{s}的结构。', '屬於{s}的結構。', 'Uma estrutura do {s}.', 'Eine Struktur des {s}.', 'Una struttura del {s}.'),
     srcPre: L10('出典：', 'Source: ', '출처: ', 'Fuente: ', 'Source : ', '来源：', '來源：', 'Fonte: ', 'Quelle: ', 'Fonte: '),
@@ -158,7 +173,9 @@ window.Body3DAtlas = (function () {
     app.innerHTML =
       '<div class="b3-switch" role="navigation">' +
       '<a href="atlas.html">' + pick(UI.viewSlices) + '</a>' +
-      '<a href="body3d.html">' + pick(UI.view3d) + '</a>' +
+      '<a href="body3d.html" class="on" aria-current="page">' + pick(UI.view3d) + '</a></div>' +
+      '<div class="b3-subswitch" role="navigation">' +
+      '<a href="body3d.html">' + pick(UI.viewCT) + '</a>' +
       '<a href="body3d-atlas.html" class="on" aria-current="page">' + pick(UI.viewAtlas) + '</a></div>' +
       '<div class="b3-dsrow" id="b3dsrow" style="display:none"><span class="b3-syslbl" id="b3dslbl">' + pick(UI.dataset) + '</span><span id="b3ds"></span></div>' +
       '<div id="b3stage" class="b3-stage">' +
@@ -518,6 +535,7 @@ window.Body3DAtlas = (function () {
     /* ---------- selection ---------- */
     function select(k, frame) {
       selected = k;
+      panelOpen = false;
       if (!k) { soloKey = null; ghost = false; }
       if (k && frame) ghost = true;
       if (k && !sysVisible[meta.structures[k].sys]) {
@@ -527,6 +545,39 @@ window.Body3DAtlas = (function () {
       applySelectionFx();
       renderPicked();
       if (k && frame) frameStructure(k);
+    }
+    var PANEL = window.BODY3D_PANEL || { deep: {}, ct: {}, atlas: {}, slice: {} };
+    var panelOpen = false;
+    function fmtCm(v) { return String(Math.round(v * 10) / 10); }
+    function sizeStrA(bb) {
+      if (!bb) return '';
+      return fmtCm((bb[1][0] - bb[0][0]) / 10) + ' × ' + fmtCm((bb[1][1] - bb[0][1]) / 10) +
+        ' × ' + fmtCm((bb[1][2] - bb[0][2]) / 10) + ' cm';
+    }
+    function aroundAtlas(k) {
+      var e = meta.structures[k];
+      var out = [];
+      var ck = PANEL.atlas[k];
+      if (ck) {
+        Object.keys(PANEL.atlas).forEach(function (f) {
+          if (f !== k && PANEL.atlas[f] === ck && meta.structures[f]) out.push(f);
+        });
+      }
+      if (e.parentFma) {
+        Object.keys(meta.structures).forEach(function (f) {
+          var s2 = meta.structures[f];
+          if (f !== k && s2.parentFma === e.parentFma && out.indexOf(f) < 0) out.push(f);
+        });
+        Object.keys(meta.structures).forEach(function (f) {
+          if (meta.structures[f].fma === e.parentFma && out.indexOf(f) < 0) out.unshift(f);
+        });
+      }
+      return out.slice(0, 6);
+    }
+    function ctIdFor(ck) {
+      var found = null;
+      Object.keys(PANEL.ct).forEach(function (id) { if (!found && PANEL.ct[id] === ck) found = id; });
+      return found;
     }
     function renderPicked() {
       if (!selected || !meta.structures[selected]) {
@@ -541,19 +592,54 @@ window.Body3DAtlas = (function () {
       else if (e.parent) desc = pick(UI.partOf).replace('{p}', parentName(e));
       else desc = pick(UI.descSys).replace('{s}', pickName(sys.names));
       var srcName = UI.srcNames[e.src] || e.src || '';
+      var ck = PANEL.atlas[selected];
+      var deep = ck ? PANEL.deep[ck] : null;
+      var one = deep ? pick(deep.one) : desc;
+      var stats = '';
+      var sz = sizeStrA(e.bb);
+      if (sz) stats += '<span><b>' + pick(UI.lblSize) + '</b> ' + sz + '</span>';
+      if (deep && deep.weight) stats += '<span><b>' + pick(UI.lblWeight) + '</b> ' + deep.weight + '</span>';
+      var place = parentName(e) || pickName(sys.names);
+      if (place) stats += '<span><b>' + pick(UI.lblPlace) + '</b> ' + escapeHtml(place) + '</span>';
+      var deepHtml = '';
+      if (deep) {
+        var sl = PANEL.slice[ck];
+        var ctid = sl ? ctIdFor(ck) : null;
+        var around = aroundAtlas(selected);
+        deepHtml =
+          '<div class="b3-psec">' + pick(UI.secMech) + '</div><p>' + pick(deep.mech) + '</p>' +
+          (sl ? '<div class="b3-psec">' + pick(UI.secSlice) + '</div><p>' + pick(UI.sliceLineAtlas)
+            .replace('{d1}', sl.depthMin.toFixed(1)).replace('{d2}', sl.depthMax.toFixed(1))
+            .replace('{a}', sl.layerMin).replace('{b}', sl.layerMax) + '</p>' +
+            (ctid ? '<div class="b3-pbtns"><a class="b3-btn" href="body3d.html?s=' + encodeURIComponent(ctid) + '">' + pick(UI.inCT) + '</a></div>' : '') : '') +
+          (around.length ? '<div class="b3-psec">' + pick(UI.secAround) + '</div><div class="b3-pchips">' +
+            around.map(function (f) {
+              return '<button type="button" class="b3-pchip" data-k="' + f + '">' + escapeHtml(structName(meta.structures[f])) + '</button>';
+            }).join('') + '</div>' : '') +
+          '<div class="b3-psec">' + pick(UI.secView) + '</div><p>' + pick(deep.view) + '</p>' +
+          ((deep.cond && deep.cond.length) ? '<div class="b3-psec">' + pick(UI.secCond) + '</div><div class="b3-pcond">' +
+            deep.cond.map(function (cd) {
+              return '<a href="index.html?region=' + deep.region + '">' + pick(cd) + '</a>';
+            }).join('') + '</div>' : '');
+      }
       pickedEl.innerHTML =
         '<button type="button" class="b3-pclose" id="b3clear">' + pick(UI.close) + '</button>' +
         '<div class="b3-pname">' + escapeHtml(structName(e)) + '</div>' +
         (sub ? '<div class="b3-psub">' + escapeHtml(sub) + '</div>' : '') +
+        (deep ? '<div class="b3-platin">' + escapeHtml(deep.latin) + '</div>' : '') +
         '<div class="b3-psys"><span class="b3-dot" style="background:' + sys.color + '"></span>' +
         escapeHtml(pickName(sys.names)) + ' ・ ' + escapeHtml(e.fma || '') + ' ・ ' + escapeHtml(selected) + '</div>' +
-        '<p class="b3-player">' + escapeHtml(desc) + '</p>' +
+        '<p class="b3-pone">' + escapeHtml(one) + '</p>' +
+        (stats ? '<div class="b3-pstats">' + stats + '</div>' : '') +
         '<p class="b3-psrc">' + pick(UI.srcPre) + escapeHtml(srcName) + '</p>' +
         '<div class="b3-pbtns">' +
         '<button type="button" class="b3-btn" id="b3solo">' + pick(UI.solo) + '</button>' +
         '<button type="button" class="b3-btn" id="b3ghost">' + pick(UI.ghost) + '</button>' +
         '<button type="button" class="b3-btn" id="b3clear2">' + pick(UI.clearSel) + '</button>' +
-        '</div>';
+        '</div>' +
+        (deep ? '<div class="b3-pbtns" style="margin-top:8px"><button type="button" class="b3-btn" id="b3more">' +
+          (panelOpen ? pick(UI.less) : pick(UI.more)) + '</button></div>' +
+          '<div class="b3-pdeep" id="b3deep"' + (panelOpen ? '' : ' hidden') + '>' + deepHtml + '</div>' : '');
       document.getElementById('b3clear').addEventListener('click', function () { select(null, false); });
       document.getElementById('b3clear2').addEventListener('click', function () { select(null, false); });
       document.getElementById('b3solo').addEventListener('click', function () {
@@ -562,6 +648,14 @@ window.Body3DAtlas = (function () {
       document.getElementById('b3ghost').addEventListener('click', function () {
         ghost = !ghost; applySelectionFx();
       });
+      if (deep) {
+        document.getElementById('b3more').addEventListener('click', function () {
+          panelOpen = !panelOpen; renderPicked();
+        });
+        pickedEl.querySelectorAll('.b3-pchip').forEach(function (b) {
+          b.addEventListener('click', function () { select(b.getAttribute('data-k'), true); });
+        });
+      }
     }
     function escapeHtml(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -904,7 +998,8 @@ window.Body3DAtlas = (function () {
       LANG = lg;
       document.querySelectorAll('#app .b3-switch a')[0].textContent = pick(UI.viewSlices);
       document.querySelectorAll('#app .b3-switch a')[1].textContent = pick(UI.view3d);
-      document.querySelectorAll('#app .b3-switch a')[2].textContent = pick(UI.viewAtlas);
+      document.querySelectorAll('#app .b3-subswitch a')[0].textContent = pick(UI.viewCT);
+      document.querySelectorAll('#app .b3-subswitch a')[1].textContent = pick(UI.viewAtlas);
       document.getElementById('b3reset').textContent = pick(UI.reset);
       document.getElementById('b3fs').textContent = pick(UI.fullscreen);
       document.getElementById('b3fsclose').textContent = pick(UI.close);
