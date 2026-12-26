@@ -1,0 +1,7 @@
+{
+ "target": "travel/img/guam.webp",
+ "sha256": "275f1727750f70fe712964900b89f786456e01dacf829fb67aa114583231d247",
+ "parts": [
+  ".muse-ingest/chunks/travel_img_guam.webp.part000.b64"
+ ]
+}
