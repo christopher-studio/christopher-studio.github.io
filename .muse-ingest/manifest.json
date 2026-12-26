@@ -1,1 +1,7 @@
-{"target":"anime/img/w881.jpg","sha256":"15b4a8ae30f5140a557088ea2a7e644cd77d04864e69986623dd862aee6e818b","parts":[".muse-ingest/chunks/w881.jpg.part000.b64"]}
+{
+ "target": "games/img/g24881.webp",
+ "sha256": "ba918bada0cfff84bee36bca10e678d86963403ed9a6e9bfa7681b591a26e927",
+ "parts": [
+  ".muse-ingest/chunks/games_img_g24881.webp.part000.b64"
+ ]
+}
