@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#131418">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>集中学習 — STUDIO | Focus Study</title>
@@ -1592,5 +1596,7 @@ initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load f
   }
 })();
 </script>
+<script src="../shared/app-install.js"></script>
+<script>if(window.LayerAppInstall) LayerAppInstall.mount({});</script>
 </body>
 </html>
