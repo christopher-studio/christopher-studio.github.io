@@ -222,6 +222,21 @@ function makeTree(pink) {
   const t = makeTree(p === 1); t.position.set(x, 0, z); t.rotation.y = rand(0, TAU); world.add(t);
 });
 
+/* 障害物コライダ（鳥居の柱・石灯籠・木の幹）。プレイヤーは接線成分を残して
+   押し出される（＝引っかからず滑って抜ける）。柱は台座半径、灯籠は台座半幅、
+   幹は幹半径で登録する（2026-12-25 実機動画「柱に引っかかって動けない」対策）。 */
+const OBSTACLES = [];
+[toriiMain, toriiL, toriiR, toriiBack].forEach(g => {
+  g.updateMatrixWorld(true);
+  [-2.6, 2.6].forEach(lx => {
+    const v = new THREE.Vector3(lx, 0, 0).applyMatrix4(g.matrixWorld);
+    OBSTACLES.push({ x: v.x, z: v.z, r: 0.9 * g.scale.x });
+  });
+});
+lanterns.forEach(l => OBSTACLES.push({ x: l.position.x, z: l.position.z, r: 0.62 }));
+[[-20, -18], [21, -16], [-24, 8], [24, 10], [-14, 24], [16, 25]].forEach(([x, z]) =>
+  OBSTACLES.push({ x, z, r: 0.5 }));
+
 /* 遠景の山並み */
 const mtnMat = new THREE.MeshBasicMaterial({ color: 0x6b4a63, fog: true });
 for (let i = 0; i < 9; i++) {
@@ -542,18 +557,27 @@ addEventListener('keyup', e => { keys[e.code] = false; });
 renderer.domElement.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' && G.mode === 'battle' && e.button === 0 && !dragging.moved) tryAttack();
 });
-/* カメラドラッグ */
-const dragging = { on: false, moved: false, lx: 0, ly: 0 };
-renderer.domElement.addEventListener('pointerdown', e => { dragging.on = true; dragging.moved = false; dragging.lx = e.clientX; dragging.ly = e.clientY; });
+/* カメラドラッグ（ドラッグを開始したポインタ本人だけが回す）
+   pointerId で持ち主を固定する。以前はポインタを区別せず、ドラッグ中に
+   ジョイスティック側の指の pointermove まで拾ってカメラが回り続け、
+   lx/ly の共有で指を持ち替えるたびに視点が跳んでいた
+   （2026-12-25 実機動画で指摘・実測 dYaw 約 3.0 rad）。 */
+const dragging = { on: false, moved: false, lx: 0, ly: 0, id: null };
+renderer.domElement.addEventListener('pointerdown', e => {
+  dragging.on = true; dragging.id = e.pointerId;
+  dragging.moved = false; dragging.lx = e.clientX; dragging.ly = e.clientY;
+});
 addEventListener('pointermove', e => {
-  if (!dragging.on) return;
+  if (!dragging.on || e.pointerId !== dragging.id) return;
   const dx = e.clientX - dragging.lx, dy = e.clientY - dragging.ly;
   if (Math.abs(dx) + Math.abs(dy) > 3) dragging.moved = true;
   dragging.lx = e.clientX; dragging.ly = e.clientY;
   cam.yaw -= dx * 0.005 * G.camSens;
   cam.pitch = clamp(cam.pitch + dy * 0.003 * G.camSens, 0.08, 1.0);
 });
-addEventListener('pointerup', () => { dragging.on = false; });
+const endDrag = e => { if (e.pointerId === dragging.id) { dragging.on = false; dragging.id = null; } };
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
 
 /* ================= プレイヤー行動 ================= */
 function moveInput() {
@@ -1239,15 +1263,19 @@ function updateCamera(dt) {
   tz = P.z + Math.cos(cam.yaw) * cam.dist;
   ty = 1.6 + cam.pitch * cam.dist * 0.72;
   camera.position.lerp(new THREE.Vector3(tx, ty, tz), 1 - Math.pow(0.0001, dt));
-  // カメラがボスにめり込まない
+  // カメラがボスにめり込まない（胴の最大半径約2.8＋頭の張り出し約4.3に対し
+  // 旧 4.4 では体表すれすれで大写しになったため、余裕を持たせて押し出す。
+  // 近づくほど少しだけ見下ろして、体の向こうのプレイヤーを見失わない）
   {
     const dx = camera.position.x - B.x, dz = camera.position.z - B.z;
     const d = Math.hypot(dx, dz);
-    if (d < 4.4 && d > 0.001) {
-      camera.position.x = B.x + dx / d * 4.4;
-      camera.position.z = B.z + dz / d * 4.4;
-      camera.position.y = Math.max(camera.position.y, 2.2);
+    const CLEAR = 5.6;
+    if (d < CLEAR && d > 0.001) {
+      camera.position.x = B.x + dx / d * CLEAR;
+      camera.position.z = B.z + dz / d * CLEAR;
+      camera.position.y = Math.max(camera.position.y, 2.2 + (CLEAR - d) * 0.45);
     }
+    if (camera.position.y < 1.5) camera.position.y = 1.5; // 水面に沈まない
   }
   cam.shake = Math.max(0, cam.shake - dt * 1.6);
   const sh = cam.shake * cam.shake * 0.5;
@@ -1313,6 +1341,17 @@ function stepSim(dt) {
     if (!B.dead) {
       const dx = P.x - B.x, dz = P.z - B.z, d = Math.hypot(dx, dz);
       if (d < 3.3 && d > 0.001) { P.x = B.x + dx / d * 3.3; P.z = B.z + dz / d * 3.3; }
+    }
+    // 障害物（柱・灯籠・幹）へのめり込み防止：中心から放射方向へ押し出すだけなので
+    // 接線方向の移動は残り、引っかからずに滑って抜ける。ノックバックで
+    // めり込んだ場合もこのステップ末尾で解消される
+    for (const o of OBSTACLES) {
+      const dx = P.x - o.x, dz = P.z - o.z, rr = o.r + 0.42, d = Math.hypot(dx, dz);
+      if (d < rr && d > 0.001) { P.x = o.x + dx / d * rr; P.z = o.z + dz / d * rr; }
+    }
+    { // 押し出しで境界を越えた場合の再クランプ
+      const dc = Math.hypot(P.x, P.z);
+      if (dc > ARENA_R) { P.x *= ARENA_R / dc; P.z *= ARENA_R / dc; }
     }
   } else if (G.mode === 'intro') {
     updateIntro(dt);
