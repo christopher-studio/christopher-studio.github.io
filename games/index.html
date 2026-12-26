@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ゲーム図鑑 | STUDIO</title>
+<meta name="description" content="世界的に有名なゲームを、発売年・開発元・評価と「視点」で読む図鑑。データ出典：RAWG。">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{
+  --bg:#0c0d10; --panel:#15171c; --panel2:#1b1e25; --line:#2a2e37;
+  --text:#e8e6df; --muted:#9a97a3; --gold:#c9a86a; --gold2:#e8cf9a;
+  --chip:#20232b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2)}
+header.top{padding:14px 16px 6px;max-width:1200px;margin:0 auto}
+.pillrow{display:flex;align-items:center;gap:10px}
+.studio-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.14em;text-decoration:none}
+h1{font-size:30px;margin:12px 0 2px;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 4px}
+.count{color:var(--gold);font-size:13px;letter-spacing:.08em}
+.langbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.langbar button{background:var(--chip);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.langbar button.on{color:#141310;background:var(--gold);border-color:var(--gold);font-weight:700}
+.controls{max-width:1200px;margin:0 auto;padding:10px 16px 4px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.searchrow input[type=search]{flex:1 1 220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 14px;font-size:15px}
+.searchrow select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--gold);color:#141310;border-color:var(--gold);font-weight:700}
+.chips .n{opacity:.65;font-size:11.5px;margin-left:4px}
+main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+@media (max-width:520px){.wall{grid-template-columns:repeat(2,1fr);gap:10px}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--text);font:inherit;display:flex;flex-direction:column}
+.tile:hover{border-color:var(--gold)}
+.tile .art{aspect-ratio:3/2;background:#000}
+.tile .art img{width:100%;height:100%;display:block}
+.tile .meta{padding:9px 11px 11px}
+.tile .t{font-size:14.5px;font-weight:700;line-height:1.35}
+.tile .o{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.tile .y{font-size:12px;color:var(--gold);margin-top:5px;letter-spacing:.05em}
+.tile .g{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.nohit{color:var(--muted);padding:34px 0;text-align:center;font-size:14.5px;line-height:1.8}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 46px;color:var(--muted);font-size:12.5px;line-height:1.8}
+/* detail */
+.overlay{position:fixed;inset:0;background:rgba(5,6,8,.72);z-index:60;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay.open{display:block}
+.sheet{max-width:860px;margin:0 auto;background:var(--bg);min-height:100%;padding:0 0 60px}
+.sheet .hero{aspect-ratio:3/2;max-height:52vh;background:#000}
+.sheet .hero img{width:100%;height:100%;display:block}
+.sheet .body{padding:16px 18px 0}
+.backrow{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.backbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.sheet h2{font-size:25px;margin:8px 0 2px;line-height:1.3}
+.sheet .orig{color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 18px;margin:16px 0 4px}
+.facts div{font-size:13.5px;line-height:1.55}
+.facts b{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.1em;font-weight:600;margin-bottom:1px}
+section.blk{margin-top:22px}
+section.blk h3{font-size:15px;letter-spacing:.12em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 9px}
+section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wrap}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.relgrid .tile .t{font-size:13px}
+.memelink{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;margin:0 8px 8px 0;font-size:14px;text-decoration:none;color:var(--text)}
+.memelink:hover{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="pillrow"><a class="studio-pill" href="../">STUDIO</a></div>
+  <h1 id="roomTitle">ゲーム図鑑</h1>
+  <p class="sub" id="roomSub"></p>
+  <div class="count" id="countLine"></div>
+  <div class="langbar" id="langbar"></div>
+</header>
+
+<div class="controls">
+  <div class="searchrow">
+    <input type="search" id="search" autocomplete="off">
+    <select id="sortSel" aria-label="sort">
+      <option value="default"></option>
+      <option value="year-desc"></option>
+      <option value="year-asc"></option>
+      <option value="title"></option>
+      <option value="rating"></option>
+    </select>
+  </div>
+  <div class="chips" id="genreChips"></div>
+</div>
+
+<main>
+  <div class="wall" id="wall"></div>
+  <div class="nohit" id="nohit" style="display:none"></div>
+</main>
+
+<footer>
+  <p id="footNote"></p>
+  <p>Game data and cover art: <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a> — the record of each game is anchored to its RAWG id.</p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="data-core.js"></script>
+<script src="data-detail.js"></script>
+<script src="../shared/landing.js"></script>
+<script src="../shared/artfit.js"></script>
+<script src="../shared/app-install.js"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind="#sheet .hero img"></script>
+<script>
+(function(){
+'use strict';
+var LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['es','Español'],['fr','Français'],['zh','中文（简体）'],['zht','中文（繁體）'],['pt','Português'],['de','Deutsch'],['it','Italiano']];
+var UI={
+ ja:{title:'ゲーム図鑑',sub:'世界的に有名なゲームを、発売年・作り手・評価と「視点」で読む図鑑。ポスターをタップすると詳細が開きます。',searchPh:'ゲームを探す（タイトル・開発元・ジャンル）',sortDefault:'既定（時代順）',sortYearDesc:'年 新しい順',sortYearAsc:'年 古い順',sortTitle:'タイトル順',sortRating:'評価順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は「世界的に有名／その国で超有名」な作品だけに絞っています。各レコードは RAWG の ID で裏取りしています。',released:'発売',developer:'開発',publisher:'発売元',platforms:'対応機種',genres:'ジャンル',metacritic:'Metacritic',rawgRating:'RAWG 評価',playtime:'平均プレイ時間',playtimeUnit:'時間',esrb:'ESRB',website:'公式サイト',hSummary:'概要',hLens:'視点',hFame:'有名さの証拠',hMemes:'生まれたミーム',hRelated:'関係するゲーム',backRoom:'← ゲーム図鑑のトップへ',backFromNetcult:'← ネット文化に戻る',countSuffix:'件'},
+ en:{title:'Games Atlas',sub:'A field guide to the world\u2019s famous games — release years, makers, scores, and a viewpoint essay for each. Tap a poster to open its card.',searchPh:'Search games (title, developer, genre)',sortDefault:'Default (by era)',sortYearDesc:'Year, newest',sortYearAsc:'Year, oldest',sortTitle:'Title',sortRating:'Top rated',all:'All',nohit:'Nothing found. Try another word.',foot:'Only games that are world-famous, or hugely famous in their home country, are included. Every record is anchored to its RAWG id.',released:'Released',developer:'Developer',publisher:'Publisher',platforms:'Platforms',genres:'Genres',metacritic:'Metacritic',rawgRating:'RAWG rating',playtime:'Average playtime',playtimeUnit:'h',esrb:'ESRB',website:'Official site',hSummary:'Summary',hLens:'Viewpoint',hFame:'Evidence of fame',hMemes:'Memes born from this game',hRelated:'Related games',backRoom:'← Back to Games Atlas',backFromNetcult:'← Back to Net Culture',countSuffix:' games'}
+};
+var GENRE_JA={'Action':'アクション','RPG':'ロールプレイング','Adventure':'アドベンチャー','Shooter':'シューティング','Platformer':'プラットフォーム','Puzzle':'パズル','Racing':'レース','Sports':'スポーツ','Fighting':'格闘','Strategy':'ストラテジー','Simulation':'シミュレーション','Arcade':'アーケード','Indie':'インディー','Casual':'カジュアル','Massively Multiplayer':'MMO','Horror':'ホラー','Family':'ファミリー','Board Games':'ボードゲーム','Educational':'教育','Card':'カード','Point-and-click':'ポイント＆クリック'};
+var CORE=window.GAMES_CORE||[];
+var DETAIL=window.GAMES_DETAIL||{};
+var byId={}; CORE.forEach(function(g){byId[g.id]=g;});
+var state={lang:'ja',q:'',genre:'',sort:'default'};
+try{state.lang=localStorage.getItem('studio-lang')||'ja';}catch(e){}
+if(!UI[state.lang]) state.lang = (state.lang==='ja'?'ja':'en');
+try{var st=JSON.parse(localStorage.getItem('studio-custom-v1')||'{}'); if(st.rooms&&st.rooms.games&&st.rooms.games.sort) state.sort=st.rooms.games.sort;}catch(e){}
+
+function lang(){return state.lang;}
+function t(k){var d=UI[lang()]||UI.en; return d[k]||UI.en[k]||k;}
+function L(obj){ if(!obj) return ''; return obj[lang()]||obj.en||obj.ja||obj.original||''; }
+function titleOf(g){ var tt=g.title||{}; if(lang()==='ja') return tt.ja||tt.en||tt.original; return tt.en||tt.original; }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function genreLabel(gname){ return lang()==='ja' ? (GENRE_JA[gname]||gname) : gname; }
+
+function renderChrome(){
+  document.documentElement.lang=lang();
+  document.getElementById('roomTitle').textContent=t('title');
+  document.getElementById('roomSub').textContent=t('sub');
+  document.getElementById('search').placeholder=t('searchPh');
+  document.getElementById('countLine').textContent=CORE.length+t('countSuffix');
+  document.getElementById('footNote').textContent=t('foot');
+  document.getElementById('nohit').textContent=t('nohit');
+  var sel=document.getElementById('sortSel');
+  sel.options[0].textContent=t('sortDefault'); sel.options[1].textContent=t('sortYearDesc');
+  sel.options[2].textContent=t('sortYearAsc'); sel.options[3].textContent=t('sortTitle'); sel.options[4].textContent=t('sortRating');
+  sel.value=state.sort;
+  var lb=document.getElementById('langbar'); lb.innerHTML='';
+  LANGS.forEach(function(pair){
+    var b=document.createElement('button'); b.textContent=pair[1];
+    if(pair[0]===lang()) b.className='on';
+    b.addEventListener('click',function(){ state.lang=pair[0]; try{localStorage.setItem('studio-lang',pair[0]);}catch(e){} renderAll(); });
+    lb.appendChild(b);
+  });
+  // genre chips
+  var counts={}; CORE.forEach(function(g){(g.genres||[]).forEach(function(x){counts[x]=(counts[x]||0)+1;});});
+  var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];});
+  var gc=document.getElementById('genreChips'); gc.innerHTML='';
+  var mk=function(val,label){
+    var b=document.createElement('button'); b.innerHTML=esc(label)+(val? '<span class="n">'+counts[val]+'</span>':'');
+    if(state.genre===val) b.className='on';
+    b.addEventListener('click',function(){state.genre=val; renderAll();});
+    gc.appendChild(b);
+  };
+  mk('',t('all'));
+  names.forEach(function(n){ mk(n, genreLabel(n)); });
+}
+
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var list=CORE.filter(function(g){
+    if(state.genre && (g.genres||[]).indexOf(state.genre)<0) return false;
+    if(!q) return true;
+    var hay=[g.title.original,g.title.ja,g.title.en,(g.developers||[]).join(' '),(g.publishers||[]).join(' '),(g.genres||[]).join(' '),(g.genres||[]).map(genreLabel).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(state.sort==='year-desc') list.sort(function(a,b){return b.year-a.year;});
+  else if(state.sort==='year-asc') list.sort(function(a,b){return a.year-b.year;});
+  else if(state.sort==='title') list.sort(function(a,b){return titleOf(a).localeCompare(titleOf(b));});
+  else if(state.sort==='rating') list.sort(function(a,b){return (b.rating||0)-(a.rating||0);});
+  else list.sort(function(a,b){return a.year-b.year || (a.title.original||'').localeCompare(b.title.original||'');});
+  return list;
+}
+
+function tileHtml(g){
+  return '<button class="tile" data-open="'+esc(g.id)+'">'
+    +'<span class="art afit"><img loading="lazy" src="'+esc(g.img)+'" alt="'+esc(titleOf(g))+'"></span>'
+    +'<span class="meta"><span class="t">'+esc(titleOf(g))+'</span>'
+    +(titleOf(g)!==g.title.original? '<span class="o">'+esc(g.title.original)+'</span>':'')
+    +'<span class="y">'+g.year+'</span>'
+    +'<span class="g">'+esc((g.genres||[]).map(genreLabel).join(' / '))+'</span></span></button>';
+}
+
+function renderWall(){
+  var list=filtered();
+  var wall=document.getElementById('wall');
+  wall.innerHTML=list.map(tileHtml).join('');
+  document.getElementById('nohit').style.display=list.length? 'none':'block';
+  if(window.LayerArtFit) LayerArtFit.scan(wall);
+}
+
+function fact(label,val){ if(val==null||val===''|| (Array.isArray(val)&&!val.length)) return ''; return '<div><b>'+esc(label)+'</b>'+esc(Array.isArray(val)? val.join(' / ') : val)+'</div>'; }
+
+function openDetail(id, push){
+  var g=byId[id]; if(!g) return false;
+  var d=DETAIL[id]||{};
+  var sheet=document.getElementById('sheet');
+  var fromNetcult=false;
+  try{ fromNetcult = new URLSearchParams(location.search).get('from')==='netcult'; }catch(e){}
+  var h='';
+  h+='<div class="backrow"><button class="backbtn" id="backBtn">'+esc(t('backRoom'))+'</button>'
+    +(fromNetcult? '<button class="backbtn" id="backFromBtn">'+esc(t('backFromNetcult'))+'</button>':'')
+    +'</div>';
+  h+='<div class="hero afit"><img src="'+esc(g.img)+'" alt="'+esc(titleOf(g))+'"></div>';
+  h+='<div class="body">';
+  h+='<h2>'+esc(titleOf(g))+'</h2><div class="orig">'+esc(g.title.original)+(g.title.ja&&lang()!=='ja'? ' ／ '+esc(g.title.ja):'')+'</div>';
+  h+='<div class="facts">'
+    +fact(t('released'), g.released)
+    +fact(t('developer'), g.developers)
+    +fact(t('publisher'), g.publishers)
+    +fact(t('platforms'), g.platforms)
+    +fact(t('genres'), (g.genres||[]).map(genreLabel))
+    +fact(t('metacritic'), g.metacritic)
+    +fact(t('rawgRating'), (g.rating? g.rating+' / 5（'+(g.ratingsCount||0)+'）':''))
+    +fact(t('playtime'), (g.playtime? g.playtime+t('playtimeUnit'):''))
+    +fact(t('esrb'), g.esrb)
+    +(g.website? '<div><b>'+esc(t('website'))+'</b><a href="'+esc(g.website)+'" target="_blank" rel="noopener">'+esc(g.website.replace(/^https?:\/\//,''))+'</a></div>':'')
+    +'</div>';
+  if(d.summary) h+='<section class="blk"><h3>'+esc(t('hSummary'))+'</h3><p>'+esc(L(d.summary))+'</p></section>';
+  if(d.lens) h+='<section class="blk"><h3>'+esc(t('hLens'))+'</h3><p>'+esc(L(d.lens))+'</p></section>';
+  if(d.fame) h+='<section class="blk"><h3>'+esc(t('hFame'))+'</h3><p>'+esc(L(d.fame))+'</p></section>';
+  if(d.memes && d.memes.length){
+    h+='<section class="blk"><h3>'+esc(t('hMemes'))+'</h3><div>'
+      + d.memes.map(function(m){ return '<a class="memelink" href="../netcult/#'+esc(m.slug)+'">'+esc(L(m.name))+'</a>'; }).join('')
+      +'</div></section>';
+  }
+  if(d.related && d.related.length){
+    var rel=d.related.map(function(rid){return byId[rid];}).filter(Boolean);
+    if(rel.length) h+='<section class="blk"><h3>'+esc(t('hRelated'))+'</h3><div class="relgrid">'+rel.map(tileHtml).join('')+'</div></section>';
+  }
+  h+='</div>';
+  sheet.innerHTML=h;
+  var ov=document.getElementById('overlay');
+  ov.classList.add('open'); ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+  document.getElementById('backBtn').addEventListener('click',closeDetail);
+  var bf=document.getElementById('backFromBtn');
+  if(bf) bf.addEventListener('click',function(){ location.href='../netcult/'; });
+  sheet.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(){ openDetail(el.getAttribute('data-open'), true); });
+  });
+  if(window.LayerArtFit) LayerArtFit.scan(sheet);
+  if(push!==false){
+    try{ var u=new URL(location.href); u.searchParams.set('card',id); history.replaceState(null,'',u.toString()); }catch(e){}
+  }
+  return true;
+}
+function closeDetail(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  try{ var u=new URL(location.href); u.searchParams.delete('card'); history.replaceState(null,'',u.toString()); }catch(e){}
+}
+function isOpen(id){ var ov=document.getElementById('overlay'); return ov.classList.contains('open') && !!document.querySelector('#sheet h2'); }
+
+function renderAll(){ renderChrome(); renderWall(); }
+
+document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); });
+document.getElementById('sortSel').addEventListener('change',function(e){
+  state.sort=e.target.value;
+  try{ var st=JSON.parse(localStorage.getItem('studio-custom-v1')||'{}'); st.rooms=st.rooms||{}; st.rooms.games=st.rooms.games||{}; st.rooms.games.sort=state.sort; localStorage.setItem('studio-custom-v1',JSON.stringify(st)); }catch(err){}
+  renderWall();
+});
+document.getElementById('wall').addEventListener('click',function(e){
+  var el=e.target.closest('[data-open]'); if(el) openDetail(el.getAttribute('data-open'), true);
+});
+document.getElementById('overlay').addEventListener('click',function(e){ if(e.target===this) closeDetail(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDetail(); });
+
+renderAll();
+
+if(window.LayerLanding){
+  LayerLanding.land({
+    ready:function(){ return CORE.length>0; },
+    open:function(cardId){ return openDetail(cardId, false); },
+    isOpen:function(){ return isOpen(); }
+  });
+  LayerLanding.mountReturn({ fallback:'none' });
+}
+if(window.LayerAppInstall) LayerAppInstall.mount();
+})();
+</script>
+</body>
+</html>
