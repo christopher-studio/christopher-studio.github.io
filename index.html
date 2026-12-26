@@ -2264,8 +2264,19 @@ setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
     var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
       iconSrc:"icon-512.png",
       readyFn:function(){
-        return document.readyState!=="loading"
-          && !!document.querySelector("main.stage #deck")
+        /* LDG-INIT v1.1 (2026-12-26, back-nav speed fix): the ready
+           milestone is "the portal's main content exists" -- #deck
+           (byte ~47%) and #heroLogo (byte ~18%) in the DOM. v1 also
+           required readyState!=="loading", which held the golden
+           door shut until the WHOLE 850KB document had parsed
+           (domInteractive) on every gate-playing arrival -- cold
+           visits and returns from a room in a fresh session alike --
+           or until the gate's 6s cap slipped past under load. The
+           door's design ties progress and release to real
+           milestones; the deck existing IS the milestone. If the
+           elements are ever absent, this still returns false and
+           the gate falls back to its cap exactly as before. */
+        return !!document.querySelector("main.stage #deck")
           && !!document.querySelector("main.stage #heroLogo");
       }
     });
