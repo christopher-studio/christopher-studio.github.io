@@ -376,7 +376,16 @@ window.Body3DAtlas = (function () {
           }
           var sysid = queue[idx++];
           loadEl.textContent = pick(UI.loading) + ' ' + pickName(sysById[sysid].names);
-          loadScript(ds.base + '-data-' + sysid + '.js').then(function () {
+          var nparts = (meta.parts && meta.parts[sysid]) || 1;
+          var chain = Promise.resolve();
+          for (var pi = 0; pi < nparts; pi++) {
+            (function (p) {
+              chain = chain.then(function () {
+                return loadScript(ds.base + '-data-' + sysid + '-p' + p + '.js');
+              });
+            })(pi);
+          }
+          chain.then(function () {
             var data = window[ds.geoGlobal] && window[ds.geoGlobal][sysid];
             if (data) {
               var mesh = new THREE.Mesh(buildGeometry(sysid, data), materialFor(sysid));
