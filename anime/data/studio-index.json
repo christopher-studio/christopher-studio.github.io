@@ -5737,9 +5737,11 @@
     "w32",
     "w534",
     "w535",
-    "w536"
+    "w536",
+    "w880",
+    "w881"
    ],
-   "count": 4,
+   "count": 6,
    "studioId": "gallop",
    "kind": "studio",
    "founded": 1978,

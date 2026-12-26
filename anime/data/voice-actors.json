@@ -1229,7 +1229,8 @@
    "w673",
    "w750",
    "w802",
-   "w820"
+   "w820",
+   "w880"
   ],
   "Inuko Inuyama": [
    "w287",
@@ -1966,7 +1967,8 @@
    "w533",
    "w666",
    "w679",
-   "w696"
+   "w696",
+   "w880"
   ],
   "Kristen Schaal": [
    "w130",
@@ -2264,7 +2266,8 @@
    "w603",
    "w613",
    "w664",
-   "w665"
+   "w665",
+   "w881"
   ],
   "Masami Kikuchi": [
    "w446",
@@ -2529,7 +2532,9 @@
    "w353",
    "w481",
    "w706",
-   "w825"
+   "w825",
+   "w880",
+   "w881"
   ],
   "Minori Chihara": [
    "w46",
@@ -3146,7 +3151,8 @@
    "w51",
    "w131",
    "w189",
-   "w584"
+   "w584",
+   "w880"
   ],
   "Ryunosuke Kamiki": [
    "w100",
@@ -3369,7 +3375,8 @@
    "w522",
    "w525",
    "w528",
-   "w529"
+   "w529",
+   "w881"
   ],
   "Shiina Natsukawa": [
    "w486",
@@ -3584,7 +3591,8 @@
    "w714",
    "w720",
    "w765",
-   "w793"
+   "w793",
+   "w881"
   ],
   "Suzuko Mimori": [
    "w63",
@@ -4441,6 +4449,10 @@
    "w297",
    "w777",
    "w842"
+  ],
+  "Shun Matsuo": [
+   "w880",
+   "w881"
   ]
  },
  "perWork": {
@@ -10134,6 +10146,20 @@
   ],
   "w879": [
    "Hudson Thames"
+  ],
+  "w880": [
+   "Inori Minase",
+   "Shun Matsuo",
+   "Minami Tsuda",
+   "Kotono Mitsuishi",
+   "Ryotaro Okiayu"
+  ],
+  "w881": [
+   "Shun Matsuo",
+   "Minami Tsuda",
+   "Shigeru Chiba",
+   "Sumire Uesaka",
+   "Masako Nozawa"
   ]
  },
  "source": "ANIME canonical data.js (anime-atlas/site) cast field — TMDB-sourced voice cast, mechanically indexed; only actors with >=2 works are in 'index'"

@@ -1651,7 +1651,9 @@ window.ANIME_STUDIOS = [
    "it": "Studio storico fondato nel 1978. Oltre ad aver curato l’adattamento televisivo di opere popolari come “Rurouni Kenshin”, ha continuato per molti anni a produrre serie con costanza. In questo catalogo il suo nome compare tra le opere dell’epoca di “Dragon Ball”. Con una gestione che privilegia la continuità piuttosto che lo spettacolo, è una delle aziende che costituiscono le fondamenta del settore."
   },
   "works": [
-   "w32"
+   "w32",
+   "w880",
+   "w881"
   ]
  },
  {

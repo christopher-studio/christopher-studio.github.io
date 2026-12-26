@@ -2,7 +2,7 @@
  "_meta": {
   "caveat": "Kitsu の media-relationships role=adaptation はアニメ⇄漫画/小説の『翻案関係』を表し、方向（どちらが原作か）は Kitsu 側で保証されない。漫画化・ノベライズが原作側として登録されている作品も含み得るため、表示時は『原作・関連原典』として扱い、厳密な原作判定が必要な作品は個別に一次資料で確認すること。",
   "generated": "2026-12-23",
-  "worksWithSources": 546
+  "worksWithSources": 548
  },
  "w1": {
   "workTitle": "鉄腕アトム",
@@ -11743,6 +11743,44 @@
     "medium": "manga",
     "mediumJa": "漫画",
     "kitsuMangaId": "59944"
+   }
+  ],
+  "source": "Kitsu API media-relationships (role=adaptation, destination type=manga); work->Kitsu ID via Fribb anime-lists, verified against Kitsu canonicalTitle + startDate year"
+ },
+ "w880": {
+  "workTitle": "僕とロボコ",
+  "kitsuAnimeId": 46144,
+  "kitsuTitle": "Boku to Roboco",
+  "sources": [
+   {
+    "sourceTitle": "Boku to Roboco",
+    "sourceTitleAlt": {
+     "en": "Me & Roboco",
+     "en_jp": "Boku to Roboco",
+     "ja_jp": "僕とロボコ"
+    },
+    "medium": "manga",
+    "mediumJa": "漫画",
+    "kitsuMangaId": "57065"
+   }
+  ],
+  "source": "Kitsu API media-relationships (role=adaptation, destination type=manga); work->Kitsu ID via Fribb anime-lists, verified against Kitsu canonicalTitle + startDate year"
+ },
+ "w881": {
+  "workTitle": "劇場版 僕とロボコ",
+  "kitsuAnimeId": 47637,
+  "kitsuTitle": "Boku to Roboco Movie",
+  "sources": [
+   {
+    "sourceTitle": "Boku to Roboco",
+    "sourceTitleAlt": {
+     "en": "Me & Roboco",
+     "en_jp": "Boku to Roboco",
+     "ja_jp": "僕とロボコ"
+    },
+    "medium": "manga",
+    "mediumJa": "漫画",
+    "kitsuMangaId": "57065"
    }
   ],
   "source": "Kitsu API media-relationships (role=adaptation, destination type=manga); work->Kitsu ID via Fribb anime-lists, verified against Kitsu canonicalTitle + startDate year"
