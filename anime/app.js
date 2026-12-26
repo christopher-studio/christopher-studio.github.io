@@ -1,10 +1,11 @@
 "use strict";
 const W = window.ANIME_WORKS || [];
-const S = window.ANIME_SONGS || [];
+let S = window.ANIME_SONGS || [];
 const ST = window.ANIME_STUDY || { eras: [], lenses: [], lineage: { nodes: [], edges: [] } };
-const SD = window.ANIME_STUDIOS || [];
-const SDBID = {}; SD.forEach(s => { SDBID[s.id] = s; });
-const SDKEY = {}; SD.forEach(s => { SDKEY[s.key] = s; });
+let SD = window.ANIME_STUDIOS || [];
+let SDBID = {}, SDKEY = {};
+function rebuildStudioMaps() { SDBID = {}; SDKEY = {}; SD.forEach(s => { SDBID[s.id] = s; }); SD.forEach(s => { SDKEY[s.key] = s; }); }
+rebuildStudioMaps();
 const $ = s => document.querySelector(s);
 /* perf lane 2 (2026-12-25): overview / view / providers moved out of the
    initial data file into data-detail-*.js chunks. They are fetched in the
@@ -40,7 +41,37 @@ function ensureDetail() {
   }
   return detailPromise;
 }
-function refreshViewTexts() { try { renderToday(); } catch (e) {} try { renderShelf(); } catch (e) {} }
+/* perf lane stage 3 (2026-12-25): songs/studios data (2.3MB) left the
+   startup path. Loaded in the background after first render (same
+   pattern as the detail chunks); anything that needs it waits for
+   the merge, so views and counts always show complete data. */
+let extraPromise = null, extraMerged = false;
+function mergeExtraParts() {
+  S = window.ANIME_SONGS || [];
+  SD = window.ANIME_STUDIOS || [];
+  rebuildStudioMaps();
+  extraMerged = true;
+  const c = $("#counts"); if (c) c.textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
+  if (curTab === "songs") renderSongs();
+  if (curTab === "studios") renderStudios();
+}
+function ensureExtra() {
+  if (extraMerged) return Promise.resolve();
+  if (!extraPromise) {
+    extraPromise = new Promise(res => {
+      let left = 2;
+      for (const src of ["songs-data.js", "studios-data.js"]) {
+        const sc = document.createElement("script");
+        sc.src = src;
+        sc.onload = sc.onerror = () => { if (--left === 0) { mergeExtraParts(); res(); } };
+        document.head.appendChild(sc);
+      }
+    });
+  }
+  return extraPromise;
+}
+
+function refreshViewTexts() { if (viewLang.today) { try { renderToday(); } catch (e) {} } if (viewLang.shelf) { try { renderShelf(); } catch (e) {} } }
 
 const WBID = {}; W.forEach(w => { WBID[w.id] = w; });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -178,6 +209,11 @@ const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 let curTab = "today", workFilter = "all", workSort = "trend", songFilter = "all", studioFilter = "all", litNode = null;
+/* perf lane stage 3: per-view lazy DOM build (type B). viewLang[v] is
+   the language view v was last built in; render() builds only the
+   visible view and invalidates the rest for their next activation. */
+const VIEWFN = { today: () => { renderHome(); renderToday(); }, river: () => renderRiver(), shelf: () => renderShelf(), works: () => renderWorks(), songs: () => renderSongs(), lineage: () => renderLineage(), studios: () => renderStudios(), lenses: () => renderLenses() };
+const viewLang = {};
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
@@ -193,7 +229,8 @@ function render() {
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
   document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
-  renderHome(); renderToday(); renderRiver(); renderShelf(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
+  for (const k in VIEWFN) if (k !== curTab) delete viewLang[k];
+  if (VIEWFN[curTab] && viewLang[curTab] !== LANG) { VIEWFN[curTab](); viewLang[curTab] = LANG; }
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
   if (wallSort) wallSort.refresh();
@@ -484,6 +521,7 @@ function renderStudios() {
   document.querySelectorAll("#studio-list .scard").forEach(b => b.onclick = () => openStudio(b.dataset.sid));
 }
 function openStudio(id) {
+  if (!extraMerged) { ensureExtra().then(() => openStudio(id)); return; }
   const s = SDBID[id]; if (!s) return;
   mhistNote("studio", id);
   const title = LT(s.name);
@@ -585,6 +623,7 @@ function openWorkFull(id) {
   document.querySelectorAll("#modal .studio-link").forEach(a => a.onclick = () => openStudio(a.dataset.studio));
 }
 function openSong(id) {
+  if (!extraMerged) { ensureExtra().then(() => openSong(id)); return; }
   const s = S.find(x => x.id === id); if (!s) return;
   mhistNote("song", id);
   $("#modal-body").innerHTML = `
@@ -617,5 +656,5 @@ menu.querySelectorAll("button").forEach(b => b.onclick = () => { LANG = b.datase
 render();
 
 /* perf lane 2: warm the detail data in the background once the wall is up. */
-if ("requestIdleCallback" in window) requestIdleCallback(() => ensureDetail().then(refreshViewTexts), { timeout: 2500 });
-else setTimeout(() => ensureDetail().then(refreshViewTexts), 1200);
+if ("requestIdleCallback" in window) requestIdleCallback(() => { ensureDetail().then(refreshViewTexts); ensureExtra(); }, { timeout: 2500 });
+else setTimeout(() => { ensureDetail().then(refreshViewTexts); ensureExtra(); }, 1200);
