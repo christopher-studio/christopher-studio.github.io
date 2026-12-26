@@ -1,5 +1,16 @@
 /* LayerDoorGate — 金の扉の入場ゲート（window.LayerDoorGate）v2
  *
+ * v2.1（2026-12-26）：boot／2.5D フェーズの余白ゼロ化。本人の実機スクショで
+ * 「中央に四角い絵＋周囲に平らな黒余白」と見えたのはこの2フェーズで、3D
+ * フェーズ（canvas 全画面＋壁・床が frame を埋める）には余白が無い。そこで
+ * 全フェーズ共通に、アイコン自体を cover＋blur＋減光した環境拡張レイヤー
+ * （.ldg-bg）をビューポート全面へ敷き、鋭い絵は従来どおり contain で
+ * 切り取らず中央に置く（STUDIO の「全体表示＋ぼかし背景」の文法）。
+ * stage／bootimg は overlay 内で min(90vmin,680px) へ拡大。レイヤー寸法は
+ * inset:0 に加えて width:100dvw／height:100dvh を明示し、クラシック
+ * スクロールバーぶんの細帯も残さない。開く挙動・解放条件は不変。
+ * ポータル側 #ldg-boot カバーも同じパラメータで揃えた。
+ *
  * v2（2026-12-26）：扉を実3D化＋全画面化。
  * - 扉は Three.js の実3D（アーチ枠・扉葉とも押し出し成形＋実ジオメトリの
  *   装飾）。金の金属感は色ではなく環境マップの映り込みで作る：手続き生成の
@@ -31,7 +42,7 @@
   "use strict";
   if (window.LayerDoorGate) return;
 
-  var VERSION = "2.0.0";
+  var VERSION = "2.1.0";
   var SCRIPT_URL = "";
   try { if (document.currentScript && document.currentScript.src) SCRIPT_URL = document.currentScript.src; } catch (e) {}
 
@@ -101,14 +112,22 @@
   }
 
   var CSS = [
-    ".ldg-overlay{position:fixed;inset:0;z-index:99000;background:#101013;color:#e8e2d4;",
+    ".ldg-overlay{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99000;background:#101013;color:#e8e2d4;",
     "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;",
     "font-family:inherit;overflow:hidden;-webkit-tap-highlight-color:transparent}",
-    ".ldg-stage{position:relative;width:min(86vmin,500px);aspect-ratio:1/1;",
+    ".ldg-stage{position:relative;z-index:1;width:min(86vmin,500px);aspect-ratio:1/1;",
     "perspective:1150px;will-change:transform;transition:opacity .38s ease}",
     ".ldg-layer{position:absolute;inset:0;width:100%;height:100%}",
     "canvas.ldg-layer{display:block}",
-    ".ldg-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .38s ease}",
+    /* v2.1：環境拡張レイヤー。アイコン自身を cover で全面に敷き、blur＋減光で
+       「絵の周りの環境（闇と光の筋）」を画面端まで伸ばす。鋭い絵はその上に
+       contain で載るので、扉は切り取られず余白だけが消える。scale は
+       blur の端にじみを画面外へ逃がすため。 */
+    ".ldg-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;",
+    "filter:blur(26px) brightness(.5) saturate(1.06);transform:scale(1.18);pointer-events:none}",
+    ".ldg-overlay .ldg-stage{width:min(90vmin,680px)}",
+    ".ldg-overlay .ldg-bootimg{width:min(90vmin,680px)}",
+    ".ldg-gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;opacity:0;transition:opacity .38s ease}",
     ".ldg-gl.on{opacity:1}",
     ".ldg-interior{position:absolute;overflow:hidden;border-radius:2px;",
     "background:radial-gradient(ellipse 90% 62% at 50% 64%,#fff3cf 0%,#f6c66e 34%,#c07f33 63%,#4a2c10 88%,#2a1a0a 100%);",
@@ -125,9 +144,9 @@
     "animation:ldgSpill 2.2s ease-in-out infinite alternate}",
     "@keyframes ldgSpill{from{opacity:.22;transform:translateX(-50%) scaleX(.92)}",
     "to{opacity:.5;transform:translateX(-50%) scaleX(1.05)}}",
-    ".ldg-cap{font-size:.72rem;letter-spacing:.42em;opacity:.55;text-indent:.42em}",
+    ".ldg-cap{position:relative;z-index:2;font-size:.72rem;letter-spacing:.42em;opacity:.55;text-indent:.42em}",
     ".ldg-overlay.ldg-3d .ldg-cap{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);z-index:3}",
-    ".ldg-bootimg{width:min(86vmin,500px);aspect-ratio:1/1;object-fit:contain;display:block}",
+    ".ldg-bootimg{position:relative;z-index:1;width:min(86vmin,500px);aspect-ratio:1/1;object-fit:contain;display:block}",
     "@media (prefers-reduced-motion: reduce){.ldg-interior::after,.ldg-spill{animation:none}}"
   ].join("");
   var styleDone = false;
@@ -772,6 +791,14 @@ function buildGoldenDoor(THREE, opts) {
     overlay.className = "ldg-overlay";
     overlay.setAttribute("role", "presentation");
     document.documentElement.style.overflow = "hidden";
+
+    /* v2.1：環境拡張レイヤーを最背面に敷く（boot／2.5D の余白ゼロ化）。
+       3D canvas（z-index:1、不透明）が着けばその下に隠れる。 */
+    var bg = document.createElement("div");
+    bg.className = "ldg-bg";
+    bg.setAttribute("aria-hidden", "true");
+    bg.style.backgroundImage = "url(\"" + String(iconSrc).replace(/"/g, "%22") + "\")";
+    overlay.appendChild(bg);
 
     var cap = document.createElement("div");
     cap.className = "ldg-cap"; cap.textContent = "STUDIO";

@@ -2205,9 +2205,18 @@ footer.hg-host{content-visibility:auto;contain-intrinsic-size:auto 320px}
      LayerDoorGate (shared/door-gate.js, loaded at the end of body)
      takes this element over as its overlay when it plays. If nothing
      takes over, the inline bootstrap below removes it (3.5 s bound, or
-     on tap) — it can never trap the page. -->
-<div id="ldg-boot" style="position:fixed;inset:0;z-index:99000;background:#101013;display:flex;align-items:center;justify-content:center">
-<img src="icon-512.png" alt="" style="width:min(86vmin,500px);aspect-ratio:1/1;object-fit:contain;display:block">
+     on tap) — it can never trap the page.
+     LDG-BOOT v1.1 (2026-12-26, fullscreen/no-margin fix): the flat
+     #101013 surround read on a real device as a black margin around a
+     centred square. A backdrop copy of the same icon (cover, blurred,
+     darkened — the same parameters as door-gate.js v2.1's .ldg-bg)
+     now extends the art's own environment to every edge, and the sharp
+     icon sits on top of it, contained and uncropped, at the same size
+     the gate itself uses (min(90vmin,680px)) so the takeover is
+     seamless. -->
+<div id="ldg-boot" style="position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99000;background:#101013;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;inset:0;background:url(icon-512.png) center/cover;filter:blur(26px) brightness(.5) saturate(1.06);transform:scale(1.18)"></div>
+<img src="icon-512.png" alt="" style="position:relative;width:min(90vmin,680px);aspect-ratio:1/1;object-fit:contain;display:block">
 </div>
 <script>
 (function(){var b=document.getElementById("ldg-boot");if(!b)return;
