@@ -1727,6 +1727,7 @@ var PRECACHE_URLS = [
  "/shared/landing.js",
  "/shared/poster-sort.js",
  "/shared/poster-viewer.js",
+ "/shared/three.min.js",
  "/signs/gesture-media.js",
  "/sound/culture-addon.css",
  "/sound/culture-addon.js",
