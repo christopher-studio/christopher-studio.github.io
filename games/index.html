@@ -80,6 +80,8 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 .scard p{margin:0 0 12px;line-height:1.8;font-size:15px}
 .scard .src{color:var(--muted);font-size:13px;margin-bottom:12px}
 .scard .exlabel{font-size:13px;color:var(--muted);margin:10px 0 8px}
+.credit{color:var(--muted);font-size:12px;margin-top:28px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+.hwtext{font-size:14.5px;line-height:1.8;color:var(--text)}
 </style>
 </head>
 <body>
@@ -109,6 +111,7 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 <div class="viewtabs" role="tablist">
   <button class="vtab on" id="tabAtlasBtn" role="tab"></button>
   <button class="vtab" id="tabStudyBtn" role="tab"></button>
+  <button class="vtab" id="tabHwBtn" role="tab"></button>
 </div>
 
 <main id="atlasMain">
@@ -121,8 +124,16 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
   <div id="studyList"></div>
 </section>
 
+<section id="hwMain" style="display:none">
+  <p class="studyintro" id="hwIntro"></p>
+  <div class="chips" id="hwGenChips" style="justify-content:center;margin:0 auto 14px;max-width:860px"></div>
+  <div class="wall" id="hwWall"></div>
+  <div class="nohit" id="hwNohit" style="display:none"></div>
+</section>
+
 <footer>
   <p id="footNote"></p>
+  <p>Hardware photos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> — each hardware card credits its photo file, author and license.</p>
   <p>Game data and cover art: <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a> — the record of each game is anchored to its RAWG id.</p>
 </footer>
 
@@ -133,6 +144,7 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 <script src="data-core.js"></script>
 <script src="data-detail.js"></script>
 <script src="data-study.js"></script>
+<script src="data-hw.js"></script>
 <script src="../shared/landing.js"></script>
 <script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
@@ -142,14 +154,14 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 'use strict';
 var LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['es','Español'],['fr','Français'],['zh','中文（简体）'],['zht','中文（繁體）'],['pt','Português'],['de','Deutsch'],['it','Italiano']];
 var UI={
- ja:{title:'ゲーム図鑑',sub:'世界的に有名なゲームを、発売年・作り手・評価と「視点」で読む図鑑。ポスターをタップすると詳細が開きます。',searchPh:'ゲームを探す（タイトル・開発元・ジャンル）',sortDefault:'既定（時代順）',sortYearDesc:'年 新しい順',sortYearAsc:'年 古い順',sortTitle:'タイトル順',sortRating:'評価順',sortPopularity:'人気順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は「世界的に有名／その国で超有名」な作品だけに絞っています。各レコードは RAWG の ID で裏取りしています。',released:'発売',developer:'開発',publisher:'発売元',platforms:'対応機種',genres:'ジャンル',metacritic:'Metacritic',rawgRating:'RAWG 評価',playtime:'平均プレイ時間',playtimeUnit:'時間',esrb:'ESRB',website:'公式サイト',stores:'今遊べる場所',hSummary:'概要',hLens:'視点',hFame:'有名さの証拠',hMusic:'音楽',composer:'作曲',track:'代表曲',hMemes:'生まれたミーム',hRelated:'関係するゲーム',hAdapt:'映像化',kindFilm:'映画',kindSeries:'シリーズ',tabAtlas:'図鑑',tabStudy:'ゲーム学',hStudyLink:'ゲーム学で見る',studyIntro:'ゲームを学問として読むための基礎概念と研究の切り口。各概念の好例として収録タイトルへリンクしています。',kindFoundation:'基礎概念',kindResearch:'研究の切り口',studyExamples:'好例のゲーム',studySource:'出典',backRoom:'← ゲーム図鑑のトップへ',backFromNetcult:'← ネット文化に戻る',countSuffix:'件'},
- en:{title:'Games Atlas',sub:'A field guide to the world\u2019s famous games — release years, makers, scores, and a viewpoint essay for each. Tap a poster to open its card.',searchPh:'Search games (title, developer, genre)',sortDefault:'Default (by era)',sortYearDesc:'Year, newest',sortYearAsc:'Year, oldest',sortTitle:'Title',sortRating:'Top rated',sortPopularity:'Most popular',all:'All',nohit:'Nothing found. Try another word.',foot:'Only games that are world-famous, or hugely famous in their home country, are included. Every record is anchored to its RAWG id.',released:'Released',developer:'Developer',publisher:'Publisher',platforms:'Platforms',genres:'Genres',metacritic:'Metacritic',rawgRating:'RAWG rating',playtime:'Average playtime',playtimeUnit:'h',esrb:'ESRB',website:'Official site',stores:'Where to play now',hSummary:'Summary',hLens:'Viewpoint',hFame:'Evidence of fame',hMusic:'Music',composer:'Composer',track:'Signature track',hMemes:'Memes born from this game',hRelated:'Related games',hAdapt:'Screen adaptations',kindFilm:'Film',kindSeries:'Series',tabAtlas:'Atlas',tabStudy:'Game Studies',hStudyLink:'In Game Studies',studyIntro:'Foundational concepts and research lenses for studying games as a discipline, each linked to example titles in this atlas.',kindFoundation:'Foundations',kindResearch:'Research lenses',studyExamples:'Example games',studySource:'Source',backRoom:'← Back to Games Atlas',backFromNetcult:'← Back to Net Culture',countSuffix:' games'}
+ ja:{title:'ゲーム図鑑',sub:'世界的に有名なゲームを、発売年・作り手・評価と「視点」で読む図鑑。ポスターをタップすると詳細が開きます。',searchPh:'ゲームを探す（タイトル・開発元・ジャンル）',sortDefault:'既定（時代順）',sortYearDesc:'年 新しい順',sortYearAsc:'年 古い順',sortTitle:'タイトル順',sortRating:'評価順',sortPopularity:'人気順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は「世界的に有名／その国で超有名」な作品だけに絞っています。各レコードは RAWG の ID で裏取りしています。',released:'発売',developer:'開発',publisher:'発売元',platforms:'対応機種',genres:'ジャンル',metacritic:'Metacritic',rawgRating:'RAWG 評価',playtime:'平均プレイ時間',playtimeUnit:'時間',esrb:'ESRB',website:'公式サイト',stores:'今遊べる場所',hSummary:'概要',hLens:'視点',hFame:'有名さの証拠',hMusic:'音楽',composer:'作曲',track:'代表曲',hMemes:'生まれたミーム',hRelated:'関係するゲーム',hAdapt:'映像化',kindFilm:'映画',kindSeries:'シリーズ',tabAtlas:'図鑑',tabStudy:'ゲーム学',tabHw:'機器',hwIntro:'ゲーム機そのものの図鑑。第1世代から第9世代まで、主要機を世代ごとに並べた。写真はすべて実機の実写真（Wikimedia Commons）で、各カードに出典とライセンスを明記している。',maker:'メーカー',generation:'世代',typeLabel:'種別',typeHome:'据置型',typeHandheld:'携帯型',typeHybrid:'据置・携帯',media:'メディア',units:'販売台数',hHwGames:'代表作',hGameHw:'出た機器',hwCountSuffix:'機',photoLabel:'写真',hStudyLink:'ゲーム学で見る',studyIntro:'ゲームを学問として読むための基礎概念と研究の切り口。各概念の好例として収録タイトルへリンクしています。',kindFoundation:'基礎概念',kindResearch:'研究の切り口',studyExamples:'好例のゲーム',studySource:'出典',backRoom:'← ゲーム図鑑のトップへ',backFromNetcult:'← ネット文化に戻る',countSuffix:'件'},
+ en:{title:'Games Atlas',sub:'A field guide to the world\u2019s famous games — release years, makers, scores, and a viewpoint essay for each. Tap a poster to open its card.',searchPh:'Search games (title, developer, genre)',sortDefault:'Default (by era)',sortYearDesc:'Year, newest',sortYearAsc:'Year, oldest',sortTitle:'Title',sortRating:'Top rated',sortPopularity:'Most popular',all:'All',nohit:'Nothing found. Try another word.',foot:'Only games that are world-famous, or hugely famous in their home country, are included. Every record is anchored to its RAWG id.',released:'Released',developer:'Developer',publisher:'Publisher',platforms:'Platforms',genres:'Genres',metacritic:'Metacritic',rawgRating:'RAWG rating',playtime:'Average playtime',playtimeUnit:'h',esrb:'ESRB',website:'Official site',stores:'Where to play now',hSummary:'Summary',hLens:'Viewpoint',hFame:'Evidence of fame',hMusic:'Music',composer:'Composer',track:'Signature track',hMemes:'Memes born from this game',hRelated:'Related games',hAdapt:'Screen adaptations',kindFilm:'Film',kindSeries:'Series',tabAtlas:'Atlas',tabStudy:'Game Studies',tabHw:'Hardware',hwIntro:'The machines themselves: major consoles and handhelds from the first generation to the ninth, in generation order. Every photo is a real photograph of the hardware (Wikimedia Commons), credited with its license on each card.',maker:'Maker',generation:'Generation',typeLabel:'Type',typeHome:'Home console',typeHandheld:'Handheld',typeHybrid:'Home / handheld hybrid',media:'Media',units:'Units sold',hHwGames:'Signature titles',hGameHw:'Hardware it appeared on',hwCountSuffix:' machines',photoLabel:'Photo',hStudyLink:'In Game Studies',studyIntro:'Foundational concepts and research lenses for studying games as a discipline, each linked to example titles in this atlas.',kindFoundation:'Foundations',kindResearch:'Research lenses',studyExamples:'Example games',studySource:'Source',backRoom:'← Back to Games Atlas',backFromNetcult:'← Back to Net Culture',countSuffix:' games'}
 };
 var GENRE_JA={'Action':'アクション','RPG':'ロールプレイング','Adventure':'アドベンチャー','Shooter':'シューティング','Platformer':'プラットフォーム','Puzzle':'パズル','Racing':'レース','Sports':'スポーツ','Fighting':'格闘','Strategy':'ストラテジー','Simulation':'シミュレーション','Arcade':'アーケード','Indie':'インディー','Casual':'カジュアル','Massively Multiplayer':'MMO','Horror':'ホラー','Family':'ファミリー','Board Games':'ボードゲーム','Educational':'教育','Card':'カード','Point-and-click':'ポイント＆クリック'};
 var CORE=window.GAMES_CORE||[];
 var DETAIL=window.GAMES_DETAIL||{};
 var byId={}; CORE.forEach(function(g){byId[g.id]=g;});
-var state={lang:'ja',q:'',genre:'',sort:'default'};
+var state={lang:'ja',q:'',genre:'',sort:'default',view:'atlas',hwGen:0};
 try{state.lang=localStorage.getItem('studio-lang')||'ja';}catch(e){}
 if(!UI[state.lang]) state.lang = (state.lang==='ja'?'ja':'en');
 try{var st=JSON.parse(localStorage.getItem('studio-custom-v1')||'{}'); if(st.rooms&&st.rooms.games&&st.rooms.games.sort) state.sort=st.rooms.games.sort;}catch(e){}
@@ -166,7 +178,7 @@ function renderChrome(){
   document.getElementById('roomTitle').textContent=t('title');
   document.getElementById('roomSub').textContent=t('sub');
   document.getElementById('search').placeholder=t('searchPh');
-  document.getElementById('countLine').textContent=CORE.length+t('countSuffix');
+  updateCount();
   document.getElementById('footNote').textContent=t('foot');
   document.getElementById('nohit').textContent=t('nohit');
   var sel=document.getElementById('sortSel');
@@ -228,6 +240,135 @@ function renderWall(){
   if(window.LayerArtFit) LayerArtFit.scan(wall);
 }
 
+
+/* ---- Hardware view ---- */
+var HW=window.GAMES_HW||[];
+var hwById={}; HW.forEach(function(h){hwById[h.id]=h;});
+var gameHw={}; HW.forEach(function(h){(h.games||[]).forEach(function(gid){(gameHw[gid]=gameHw[gid]||[]).push(h.id);});});
+var retHw=null;
+function updateCount(){
+  var el=document.getElementById('countLine'); if(!el) return;
+  el.textContent = state.view==='hw' ? HW.length+t('hwCountSuffix') : CORE.length+t('countSuffix');
+}
+function hwName(h){ return lang()==='ja'? (h.name.ja||h.name.en) : (h.name.en||h.name.ja); }
+function hwSubName(h){ var n=hwName(h); var o=(lang()==='ja'? h.name.en : h.name.ja); return (o&&o!==n)? o : ''; }
+function genName(n){ return lang()==='ja'? ('第'+n+'世代') : ('Generation '+n); }
+function typeName(ty){ return t(ty==='home'?'typeHome':ty==='handheld'?'typeHandheld':'typeHybrid'); }
+function hwFiltered(){
+  var q=state.q.trim().toLowerCase();
+  var list=HW.filter(function(h){
+    if(state.hwGen && h.gen!==state.hwGen) return false;
+    if(!q) return true;
+    var hay=[h.name.ja,h.name.en,h.maker.ja,h.maker.en].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(state.sort==='year-desc') list.sort(function(a,b){return b.year-a.year;});
+  else if(state.sort==='year-asc') list.sort(function(a,b){return a.year-b.year;});
+  else if(state.sort==='title') list.sort(function(a,b){return hwName(a).localeCompare(hwName(b));});
+  return list;
+}
+function hwTileHtml(h){
+  return '<button class="tile" data-hw="'+esc(h.id)+'">'
+    +'<span class="art afit"><img loading="lazy" src="'+esc(h.img)+'" alt="'+esc(hwName(h))+'"></span>'
+    +'<span class="meta"><span class="t">'+esc(hwName(h))+'</span>'
+    +(hwSubName(h)? '<span class="o">'+esc(hwSubName(h))+'</span>':'')
+    +'<span class="y">'+h.year+'</span>'
+    +'<span class="g">'+esc(L(h.maker))+' · '+esc(genName(h.gen))+'</span></span></button>';
+}
+function renderHw(){
+  document.getElementById('tabHwBtn').textContent=t('tabHw');
+  document.getElementById('hwIntro').textContent=t('hwIntro');
+  document.getElementById('hwNohit').textContent=t('nohit');
+  var counts={}; HW.forEach(function(h){counts[h.gen]=(counts[h.gen]||0)+1;});
+  var gens=Object.keys(counts).map(Number).sort(function(a,b){return a-b;});
+  var gc=document.getElementById('hwGenChips'); gc.innerHTML='';
+  var mk=function(val,label,n){
+    var b=document.createElement('button'); b.innerHTML=esc(label)+(n!=null? '<span class="n">'+n+'</span>':'');
+    if(state.hwGen===val) b.className='on';
+    b.addEventListener('click',function(){state.hwGen=val; renderHw();});
+    gc.appendChild(b);
+  };
+  mk(0,t('all'),HW.length);
+  gens.forEach(function(g){ mk(g, genName(g), counts[g]); });
+  renderHwWall();
+}
+function renderHwWall(){
+  var list=hwFiltered();
+  var wall=document.getElementById('hwWall');
+  wall.innerHTML=list.map(hwTileHtml).join('');
+  document.getElementById('hwNohit').style.display=list.length? 'none':'block';
+  if(window.LayerArtFit) LayerArtFit.scan(wall);
+}
+function openHwDetail(id, push, fromGame){
+  var h=hwById[id]; if(!h) return false;
+  var sheet=document.getElementById('sheet');
+  var backLabel = fromGame? (lang()==='ja'? '← 「'+titleOf(byId[fromGame])+'」に戻る' : '← Back to '+titleOf(byId[fromGame])) : t('backRoom');
+  var x='';
+  x+='<div class="backrow"><button class="backbtn" id="backBtn">'+esc(backLabel)+'</button></div>';
+  x+='<div class="hero afit"><img src="'+esc(h.img)+'" alt="'+esc(hwName(h))+'"></div>';
+  x+='<div class="body">';
+  x+='<h2>'+esc(hwName(h))+'</h2>'+(hwSubName(h)? '<div class="orig">'+esc(hwSubName(h))+'</div>':'');
+  x+='<div class="facts">'
+    +fact(t('maker'), L(h.maker))
+    +fact(t('released'), L(h.release))
+    +fact(t('generation'), genName(h.gen))
+    +fact(t('typeLabel'), typeName(h.type))
+    +fact('CPU', h.cpu)
+    +fact(t('media'), L(h.media))
+    +fact(t('units'), L(h.units))
+    +'</div>';
+  if(h.summary) x+='<section class="blk"><h3>'+esc(t('hSummary'))+'</h3><p>'+esc(L(h.summary))+'</p></section>';
+  if(h.lens) x+='<section class="blk"><h3>'+esc(t('hLens'))+'</h3><p>'+esc(L(h.lens))+'</p></section>';
+  if(h.fame) x+='<section class="blk"><h3>'+esc(t('hFame'))+'</h3><p>'+esc(L(h.fame))+'</p></section>';
+  var linked=(h.games||[]).map(function(gid){return byId[gid];}).filter(Boolean);
+  var gt=L(h.gamesText);
+  if(linked.length||gt){
+    x+='<section class="blk"><h3>'+esc(t('hHwGames'))+'</h3>';
+    if(linked.length) x+='<div class="relgrid">'+linked.map(tileHtml).join('')+'</div>';
+    if(gt) x+='<p class="hwtext"'+(linked.length?' style="margin-top:10px"':'')+'>'+esc(gt)+'</p>';
+    x+='</section>';
+  }
+  if(h.credit){
+    x+='<p class="credit">'+esc(t('photoLabel'))+': <a href="'+esc(h.credit.page)+'" target="_blank" rel="noopener">'+esc(h.credit.file)+'</a>'
+      +(h.credit.artist? ' · '+esc(h.credit.artist):'')
+      +' · '+esc(h.credit.license)+' (Wikimedia Commons)</p>';
+  }
+  x+='</div>';
+  sheet.innerHTML=x;
+  var ov=document.getElementById('overlay');
+  ov.classList.add('open'); ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+  document.getElementById('backBtn').addEventListener('click',function(){
+    if(fromGame){ openDetail(fromGame,false); } else { closeDetail(); }
+  });
+  sheet.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(){ retHw=id; openDetail(el.getAttribute('data-open'), true); });
+  });
+  if(window.LayerArtFit) LayerArtFit.scan(sheet);
+  var heroEl=sheet.querySelector('.hero'),heroImg=heroEl?heroEl.querySelector('img'):null;
+  if(heroEl&&heroImg){var fitHero=function(){if(!heroImg.naturalWidth)return;heroEl.style.aspectRatio=heroImg.naturalWidth+'/'+heroImg.naturalHeight;var maxH=Math.round(innerHeight*0.52),w=sheet.clientWidth||heroEl.clientWidth;if(w/(heroImg.naturalWidth/heroImg.naturalHeight)>maxH)heroEl.style.width=Math.round(maxH*heroImg.naturalWidth/heroImg.naturalHeight)+'px';};heroImg.addEventListener('load',fitHero);if(heroImg.complete)fitHero();}
+  if(push!==false){
+    try{ var u=new URL(location.href); u.searchParams.set('hw',id); u.searchParams.delete('card'); history.replaceState(null,'',u.toString()); }catch(e){}
+  }
+  return true;
+}
+function showHw(){
+  state.view='hw';
+  document.getElementById('atlasMain').style.display='none';
+  document.getElementById('studyMain').style.display='none';
+  document.getElementById('hwMain').style.display='';
+  document.getElementById('tabAtlasBtn').classList.remove('on');
+  document.getElementById('tabStudyBtn').classList.remove('on');
+  document.getElementById('tabHwBtn').classList.add('on');
+  document.getElementById('genreChips').style.display='none';
+  updateCount();
+  window.scrollTo(0,0);
+}
+document.getElementById('tabHwBtn').addEventListener('click',showHw);
+document.getElementById('hwWall').addEventListener('click',function(e){
+  var el=e.target.closest('[data-hw]'); if(el) openHwDetail(el.getAttribute('data-hw'), true);
+});
+
 function fact(label,val){ if(val==null||val===''|| (Array.isArray(val)&&!val.length)) return ''; return '<div><b>'+esc(label)+'</b>'+esc(Array.isArray(val)? val.join(' / ') : val)+'</div>'; }
 
 function openDetail(id, push){
@@ -285,6 +426,10 @@ function openDetail(id, push){
       + d.study.map(function(cid){ var c=sby[cid]; return c? '<button class="memelink" data-study="'+esc(cid)+'">'+esc(L(c.title))+'</button>' : ''; }).join('')
       +'</div></section>';
   }
+  var hwList=(gameHw[id]||[]).map(function(hid){return hwById[hid];}).filter(Boolean);
+  if(hwList.length) h+='<section class="blk"><h3>'+esc(t('hGameHw'))+'</h3><div>'
+    + hwList.map(function(hw){ return '<button class="memelink" data-hw="' +esc(hw.id)+ '">' +esc(hwName(hw))+ ' (' +hw.year+ ')</button>'; }).join('')
+    +'</div></section>';
   if(d.related && d.related.length){
     var rel=d.related.map(function(rid){return byId[rid];}).filter(Boolean);
     if(rel.length) h+='<section class="blk"><h3>'+esc(t('hRelated'))+'</h3><div class="relgrid">'+rel.map(tileHtml).join('')+'</div></section>';
@@ -294,11 +439,16 @@ function openDetail(id, push){
   var ov=document.getElementById('overlay');
   ov.classList.add('open'); ov.scrollTop=0;
   document.body.style.overflow='hidden';
-  document.getElementById('backBtn').addEventListener('click',closeDetail);
+  var bb=document.getElementById('backBtn');
+  if(retHw&&hwById[retHw]){ bb.textContent = lang()==='ja'? '← 「'+hwName(hwById[retHw])+'」に戻る' : '← Back to '+hwName(hwById[retHw]); }
+  bb.addEventListener('click',function(){ if(retHw&&hwById[retHw]){ var hid=retHw; retHw=null; openHwDetail(hid,false); } else closeDetail(); });
   var bf=document.getElementById('backFromBtn');
   if(bf) bf.addEventListener('click',function(){ location.href='../netcult/'; });
   sheet.querySelectorAll('[data-open]').forEach(function(el){
     el.addEventListener('click',function(){ openDetail(el.getAttribute('data-open'), true); });
+  });
+  sheet.querySelectorAll('[data-hw]').forEach(function(el){
+    el.addEventListener('click',function(){ openHwDetail(el.getAttribute('data-hw'), true, id); });
   });
   sheet.querySelectorAll('[data-study]').forEach(function(el){
     el.addEventListener('click',function(){ var cid=el.getAttribute('data-study'); closeDetail(); showStudy(cid); });
@@ -314,7 +464,7 @@ function openDetail(id, push){
 function closeDetail(){
   document.getElementById('overlay').classList.remove('open');
   document.body.style.overflow='';
-  try{ var u=new URL(location.href); u.searchParams.delete('card'); history.replaceState(null,'',u.toString()); }catch(e){}
+  try{ var u=new URL(location.href); u.searchParams.delete('card'); u.searchParams.delete('hw'); history.replaceState(null,'',u.toString()); }catch(e){}
 }
 function isOpen(id){ var ov=document.getElementById('overlay'); return ov.classList.contains('open') && !!document.querySelector('#sheet h2'); }
 
@@ -338,14 +488,24 @@ function renderStudy(){
   if(window.LayerArtFit) LayerArtFit.scan(list);
 }
 function showAtlas(){
+  state.view='atlas';
   document.getElementById('atlasMain').style.display='';
   document.getElementById('studyMain').style.display='none';
+  document.getElementById('hwMain').style.display='none';
+  document.getElementById('tabHwBtn').classList.remove('on');
+  document.getElementById('genreChips').style.display='';
+  updateCount();
   document.getElementById('tabAtlasBtn').classList.add('on');
   document.getElementById('tabStudyBtn').classList.remove('on');
 }
 function showStudy(cid){
+  state.view='study';
   document.getElementById('atlasMain').style.display='none';
   document.getElementById('studyMain').style.display='';
+  document.getElementById('hwMain').style.display='none';
+  document.getElementById('tabHwBtn').classList.remove('on');
+  document.getElementById('genreChips').style.display='';
+  updateCount();
   document.getElementById('tabAtlasBtn').classList.remove('on');
   document.getElementById('tabStudyBtn').classList.add('on');
   if(cid){
@@ -359,13 +519,13 @@ document.getElementById('studyMain').addEventListener('click',function(e){
   var el=e.target.closest('[data-open]'); if(el){ showAtlas(); openDetail(el.getAttribute('data-open'), true); }
 });
 
-function renderAll(){ renderChrome(); renderWall(); renderStudy(); }
+function renderAll(){ renderChrome(); renderWall(); renderStudy(); renderHw(); }
 
-document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); });
+document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); if(state.view==='hw') renderHwWall(); });
 document.getElementById('sortSel').addEventListener('change',function(e){
   state.sort=e.target.value;
   try{ var st=JSON.parse(localStorage.getItem('studio-custom-v1')||'{}'); st.rooms=st.rooms||{}; st.rooms.games=st.rooms.games||{}; st.rooms.games.sort=state.sort; localStorage.setItem('studio-custom-v1',JSON.stringify(st)); }catch(err){}
-  renderWall();
+  renderWall(); if(state.view==='hw') renderHwWall();
 });
 document.getElementById('wall').addEventListener('click',function(e){
   var el=e.target.closest('[data-open]'); if(el) openDetail(el.getAttribute('data-open'), true);
@@ -384,6 +544,9 @@ if(window.LayerLanding){
   LayerLanding.mountReturn({ fallback:'none' });
 }
 if(window.LayerAppInstall) LayerAppInstall.mount();
+var hwParam=null;
+try{ hwParam=new URLSearchParams(location.search).get('hw'); }catch(e){}
+if(hwParam&&hwById[hwParam]){ showHw(); openHwDetail(hwParam,false); }
 var studyHash=/^#study-([a-z0-9-]+)$/.exec(location.hash||'');
 if(studyHash) showStudy(studyHash[1]);
 })();
