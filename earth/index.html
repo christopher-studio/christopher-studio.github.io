@@ -199,6 +199,19 @@ a.relchip{text-decoration:none; display:inline-block;}
   .gaplink{width:38px; font-size:9px; padding:4px 1px;}
   #detail .dwrap{padding:12px 12px 40px;}
 }
+
+/* ===== 今日のカード（日次スポットライト・追加のみ） ===== */
+.dspot{display:flex;gap:14px;align-items:stretch;background:var(--rack);border:1px solid var(--amber);border-radius:16px;padding:12px;margin:14px 0 4px;cursor:pointer;text-align:left;color:var(--bone);font-family:inherit;width:100%;}
+.dspot[hidden]{display:none;}
+.dspot:hover{border-color:var(--moss);}
+.dspot .dph{flex:0 0 32%;max-width:210px;border-radius:10px;overflow:hidden;background:var(--rack2);}
+.dspot .dph img{width:100%;height:100%;object-fit:cover;display:block;}
+.dspot .dtx{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0;}
+.dspot .dlab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--amber);}
+.dspot .dtt{font-size:clamp(17px,2.6vw,22px);font-weight:700;line-height:1.35;}
+.dspot .dage{font-family:var(--mono);font-size:12px;color:var(--amber);}
+.dspot .dhook{font-size:12.5px;color:var(--dim);line-height:1.6;}
+
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -226,6 +239,11 @@ a.relchip{text-decoration:none; display:inline-block;}
 </header>
 <main id="wallMain">
   <p class="intro" id="t-intro"></p>
+  <button class="dspot" id="dailySpot" hidden>
+    <span class="dph"></span>
+    <span class="dtx"><span class="dlab"></span><span class="dtt"></span><span class="dage"></span><span class="dhook"></span></span>
+  </button>
+
   <div class="tabs" role="tablist">
     <button class="tabbtn on" id="tabCards"></button>
     <button class="tabbtn" id="tabLearn"></button>
@@ -278,5 +296,29 @@ a.relchip{text-decoration:none; display:inline-block;}
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>
 <script src="../shared/poster-viewer.js" data-lpv-bind="#d-img"></script>
+<script>
+/* 今日のカード — 日付シードで正本カード（DATA）から1件を決定的に選ぶ日次スポットライト。タップでそのカードの詳細（openCard）へ着地する。 */
+(function(){
+  var LBL={ja:'今日のカード',en:"Today's Card",ko:'오늘의 카드',es:'La tarjeta de hoy',fr:'La carte du jour',zh:'今日卡片',zht:'今日卡片',pt:'O cartão de hoje',de:'Die Karte des Tages',it:'La scheda di oggi'};
+  var box=document.getElementById('dailySpot');
+  if(!box||typeof DATA==='undefined'||!DATA.length) return;
+  var POOL=DATA;
+  var d=new Date();var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();var pick=(Math.imul(seed,2654435761)>>>0)%POOL.length;
+  var rec=POOL[pick];
+  function render(){
+    box.querySelector('.dlab').textContent=LBL[lang]||LBL.en;
+    box.querySelector('.dtt').textContent=bt(rec.title);
+    box.querySelector('.dage').textContent=ageLabel(rec);
+    box.querySelector('.dhook').textContent=rec.hook?bt(rec.hook):'';
+    var ph=box.querySelector('.dph'); ph.innerHTML='';
+    if(rec.img){ var im=document.createElement('img'); im.src='img/'+rec.img; im.alt=bt(rec.title); im.onerror=function(){ ph.style.display='none'; }; ph.appendChild(im); ph.style.display=''; }
+    else ph.style.display='none';
+    box.hidden=false;
+  }
+  box.addEventListener('click',function(){ openCard(rec.id,true); });
+  render();
+  document.getElementById('langSel').addEventListener('change',function(){ setTimeout(render,0); });
+})();
+</script>
 </body>
 </html>
