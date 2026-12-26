@@ -41,7 +41,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Everyone",
   "website": "",
-  "img": "img/g53138.webp",
+  "img": "img/g53138.jpg",
   "franchise": ""
  },
  {
@@ -106,7 +106,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "https://spaceinvaders.square-enix-games.com/",
-  "img": "img/g52444.webp",
+  "img": "img/g52444.jpg",
   "franchise": ""
  },
  {
@@ -188,7 +188,7 @@ window.GAMES_CORE = [
   "playtime": 4,
   "esrb": "Everyone",
   "website": "https://pacman.com/en/",
-  "img": "img/g24881.webp",
+  "img": "img/g24881.jpg",
   "franchise": ""
  },
  {
@@ -240,7 +240,7 @@ window.GAMES_CORE = [
   "playtime": 10,
   "esrb": null,
   "website": "",
-  "img": "img/g52512.webp",
+  "img": "img/g52512.jpg",
   "franchise": "Donkey Kong"
  },
  {
@@ -304,7 +304,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "https://tetris.com",
-  "img": "img/g52623.webp",
+  "img": "img/g52623.jpg",
   "franchise": ""
  },
  {
@@ -353,7 +353,7 @@ window.GAMES_CORE = [
   "playtime": 30,
   "esrb": null,
   "website": "",
-  "img": "img/g25080.webp",
+  "img": "img/g25080.jpg",
   "franchise": "Super Mario"
  },
  {
@@ -400,7 +400,7 @@ window.GAMES_CORE = [
   "playtime": 6,
   "esrb": "Everyone",
   "website": "",
-  "img": "img/g24072.webp",
+  "img": "img/g24072.jpg",
   "franchise": "The Legend of Zelda"
  },
  {
@@ -447,7 +447,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g52936.webp",
+  "img": "img/g52936.jpg",
   "franchise": "Final Fantasy"
  },
  {
@@ -494,7 +494,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g53938.webp",
+  "img": "img/g53938.jpg",
   "franchise": "Mega Man"
  },
  {
@@ -539,7 +539,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g54821.webp",
+  "img": "img/g54821.jpg",
   "franchise": "Dragon Quest"
  },
  {
@@ -599,7 +599,7 @@ window.GAMES_CORE = [
   "playtime": 64,
   "esrb": "Everyone 10+",
   "website": "",
-  "img": "img/g54172.webp",
+  "img": "img/g54172.jpg",
   "franchise": ""
  },
  {
@@ -647,7 +647,7 @@ window.GAMES_CORE = [
   "playtime": 4,
   "esrb": null,
   "website": "",
-  "img": "img/g53551.webp",
+  "img": "img/g53551.jpg",
   "franchise": "Sonic the Hedgehog"
  },
  {
@@ -698,7 +698,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Teen",
   "website": "",
-  "img": "img/g55132.webp",
+  "img": "img/g55132.jpg",
   "franchise": "Street Fighter"
  },
  {
@@ -741,7 +741,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g57277.webp",
+  "img": "img/g57277.jpg",
   "franchise": ""
  },
  {
@@ -794,7 +794,7 @@ window.GAMES_CORE = [
   "playtime": 24,
   "esrb": null,
   "website": "",
-  "img": "img/g54285.webp",
+  "img": "img/g54285.jpg",
   "franchise": "Mortal Kombat"
  },
  {
@@ -860,7 +860,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Mature",
   "website": "https://slayersclub.bethesda.net/en",
-  "img": "img/g52884.webp",
+  "img": "img/g52884.jpg",
   "franchise": "DOOM"
  },
  {
@@ -907,7 +907,7 @@ window.GAMES_CORE = [
   "playtime": 6,
   "esrb": "Everyone",
   "website": "https://www.nintendo.com/games/detail/AFZxlJ-lH5fU_h4Q79V3dOpdT9k4EU1N",
-  "img": "img/g27022.webp",
+  "img": "img/g27022.jpg",
   "franchise": "Metroid"
  },
  {
@@ -955,7 +955,7 @@ window.GAMES_CORE = [
   "playtime": 6,
   "esrb": null,
   "website": "",
-  "img": "img/g52800.webp",
+  "img": "img/g52800.jpg",
   "franchise": ""
  },
  {
@@ -999,7 +999,7 @@ window.GAMES_CORE = [
   "playtime": 33,
   "esrb": null,
   "website": "http://www.pokemon.com/us/pokemon-video-games/pokemon-red-version-and-pokemon-blue-version/",
-  "img": "img/g23762.webp",
+  "img": "img/g23762.jpg",
   "franchise": "Pokémon"
  },
  {
@@ -1043,7 +1043,7 @@ window.GAMES_CORE = [
   "playtime": 4,
   "esrb": "Mature",
   "website": "",
-  "img": "img/g3449.webp",
+  "img": "img/g3449.jpg",
   "franchise": "Resident Evil"
  },
  {
@@ -1083,7 +1083,7 @@ window.GAMES_CORE = [
   "playtime": 12,
   "esrb": "Everyone",
   "website": "",
-  "img": "img/g54528.webp",
+  "img": "img/g54528.jpg",
   "franchise": "Super Mario"
  },
  {
@@ -1137,7 +1137,7 @@ window.GAMES_CORE = [
   "playtime": 3,
   "esrb": "Teen",
   "website": "",
-  "img": "img/g52939.webp",
+  "img": "img/g52939.jpg",
   "franchise": "Final Fantasy"
  },
  {
@@ -1177,7 +1177,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g54403.webp",
+  "img": "img/g54403.jpg",
   "franchise": ""
  },
  {
@@ -1220,7 +1220,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "",
-  "img": "img/g52995.webp",
+  "img": "img/g52995.jpg",
   "franchise": "Gran Turismo"
  },
  {
@@ -1261,7 +1261,7 @@ window.GAMES_CORE = [
   "playtime": 6,
   "esrb": "Everyone 10+",
   "website": "",
-  "img": "img/g54520.webp",
+  "img": "img/g54520.jpg",
   "franchise": "Star Fox"
  },
  {
@@ -1308,7 +1308,7 @@ window.GAMES_CORE = [
   "playtime": 3,
   "esrb": "Mature",
   "website": "https://www.half-life.com/en/halflife",
-  "img": "img/g18080.webp",
+  "img": "img/g18080.jpg",
   "franchise": "Half-Life"
  },
  {
@@ -1352,7 +1352,7 @@ window.GAMES_CORE = [
   "playtime": 1,
   "esrb": "Mature",
   "website": "",
-  "img": "img/g57607.webp",
+  "img": "img/g57607.jpg",
   "franchise": "Metal Gear"
  },
  {
@@ -1395,7 +1395,7 @@ window.GAMES_CORE = [
   "playtime": 1,
   "esrb": null,
   "website": "http://www.blizzard.com/starcraft",
-  "img": "img/g32716.webp",
+  "img": "img/g32716.jpg",
   "franchise": "StarCraft"
  },
  {
@@ -1438,7 +1438,7 @@ window.GAMES_CORE = [
   "playtime": 7,
   "esrb": "Everyone",
   "website": "",
-  "img": "img/g25097.webp",
+  "img": "img/g25097.jpg",
   "franchise": "The Legend of Zelda"
  },
  {
@@ -1480,7 +1480,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": null,
   "website": "http://us.blizzard.com/games/d2/",
-  "img": "img/g22512.webp",
+  "img": "img/g22512.jpg",
   "franchise": "Diablo"
  },
  {
@@ -1527,7 +1527,7 @@ window.GAMES_CORE = [
   "playtime": 12,
   "esrb": "Teen",
   "website": "http://www.thesims.com",
-  "img": "img/g31080.webp",
+  "img": "img/g31080.jpg",
   "franchise": "The Sims"
  },
  {
@@ -1577,7 +1577,7 @@ window.GAMES_CORE = [
   "playtime": 1,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/grandtheftauto3",
-  "img": "img/g432.webp",
+  "img": "img/g432.jpg",
   "franchise": "Grand Theft Auto"
  },
  {
@@ -1620,7 +1620,7 @@ window.GAMES_CORE = [
   "playtime": 1,
   "esrb": "Mature",
   "website": "http://www.microsoft.com/games/halo/",
-  "img": "img/g28448.webp",
+  "img": "img/g28448.jpg",
   "franchise": "Halo"
  },
  {
@@ -1662,7 +1662,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Everyone 10+",
   "website": "",
-  "img": "img/g59184.webp",
+  "img": "img/g59184.jpg",
   "franchise": "Kingdom Hearts"
  },
  {
@@ -1709,7 +1709,7 @@ window.GAMES_CORE = [
   "playtime": 7,
   "esrb": "Mature",
   "website": "http://www.half-life2.com",
-  "img": "img/g13537.webp",
+  "img": "img/g13537.jpg",
   "franchise": "Half-Life"
  },
  {
@@ -1749,7 +1749,7 @@ window.GAMES_CORE = [
   "playtime": 129,
   "esrb": "Teen",
   "website": "http://www.blizzard.com/wow/",
-  "img": "img/g23599.webp",
+  "img": "img/g23599.jpg",
   "franchise": "Warcraft"
  },
  {
@@ -1801,7 +1801,7 @@ window.GAMES_CORE = [
   "playtime": 5,
   "esrb": "Mature",
   "website": "https://www.residentevil.com/4/",
-  "img": "img/g56184.webp",
+  "img": "img/g56184.jpg",
   "franchise": "Resident Evil"
  },
  {
@@ -1839,7 +1839,7 @@ window.GAMES_CORE = [
   "playtime": 55,
   "esrb": null,
   "website": "",
-  "img": "img/g25057.webp",
+  "img": "img/g25057.jpg",
   "franchise": ""
  },
  {
@@ -1888,7 +1888,7 @@ window.GAMES_CORE = [
   "playtime": 3,
   "esrb": "Mature",
   "website": "https://2k.com/en-US/game/bioshock/",
-  "img": "img/g4286.webp",
+  "img": "img/g4286.jpg",
   "franchise": "BioShock"
  },
  {
@@ -1943,7 +1943,7 @@ window.GAMES_CORE = [
   "playtime": 6,
   "esrb": "Mature",
   "website": "https://www.activision.com/games/call-of-duty/call-of-duty-modern-warfare-remastered",
-  "img": "img/g4535.webp",
+  "img": "img/g4535.jpg",
   "franchise": "Call of Duty"
  },
  {
@@ -1994,7 +1994,7 @@ window.GAMES_CORE = [
   "playtime": 4,
   "esrb": "Teen",
   "website": "http://www.whatistheorangebox.com/",
-  "img": "img/g13536.webp",
+  "img": "img/g13536.jpg",
   "franchise": "Portal"
  },
  {
@@ -2035,7 +2035,7 @@ window.GAMES_CORE = [
   "playtime": 28,
   "esrb": "Everyone",
   "website": "http://www.nintendo.com/sites/supermariogalaxy/",
-  "img": "img/g27024.webp",
+  "img": "img/g27024.jpg",
   "franchise": "Super Mario"
  },
  {
@@ -2079,7 +2079,7 @@ window.GAMES_CORE = [
   "playtime": 4,
   "esrb": "Mature",
   "website": "http://fallout.bethsoft.com",
-  "img": "img/g5562.webp",
+  "img": "img/g5562.jpg",
   "franchise": "Fallout"
  },
  {
@@ -2132,7 +2132,7 @@ window.GAMES_CORE = [
   "playtime": 26,
   "esrb": "Everyone 10+",
   "website": "https://classic.minecraft.net/",
-  "img": "img/g22509.webp",
+  "img": "img/g22509.jpg",
   "franchise": ""
  },
  {
@@ -2177,7 +2177,7 @@ window.GAMES_CORE = [
   "playtime": 48,
   "esrb": "Mature",
   "website": "http://www.fromsoftware.jp/game/projectdark/",
-  "img": "img/g5538.webp",
+  "img": "img/g5538.jpg",
   "franchise": "Dark Souls"
  },
  {
@@ -2225,7 +2225,7 @@ window.GAMES_CORE = [
   "playtime": 46,
   "esrb": "Mature",
   "website": "http://elderscrolls.com/",
-  "img": "img/g5679.webp",
+  "img": "img/g5679.jpg",
   "franchise": "The Elder Scrolls"
  },
  {
@@ -2272,7 +2272,7 @@ window.GAMES_CORE = [
   "playtime": 74,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/V/",
-  "img": "img/g3498.webp",
+  "img": "img/g3498.jpg",
   "franchise": "Grand Theft Auto"
  },
  {
@@ -2314,7 +2314,7 @@ window.GAMES_CORE = [
   "playtime": 15,
   "esrb": "Mature",
   "website": "http://www.thelastofus.playstation.com/",
-  "img": "img/g3990.webp",
+  "img": "img/g3990.jpg",
   "franchise": "The Last of Us"
  },
  {
@@ -2361,7 +2361,7 @@ window.GAMES_CORE = [
   "playtime": 43,
   "esrb": "Mature",
   "website": "https://thewitcher.com/en/witcher3",
-  "img": "img/g3328.webp",
+  "img": "img/g3328.jpg",
   "franchise": "The Witcher"
  },
  {
@@ -2411,7 +2411,7 @@ window.GAMES_CORE = [
   "playtime": 5,
   "esrb": "Everyone 10+",
   "website": "http://undertale.com",
-  "img": "img/g13627.webp",
+  "img": "img/g13627.jpg",
   "franchise": ""
  },
  {
@@ -2456,7 +2456,7 @@ window.GAMES_CORE = [
   "playtime": 35,
   "esrb": "Teen",
   "website": "https://playoverwatch.com",
-  "img": "img/g22508.webp",
+  "img": "img/g22508.jpg",
   "franchise": "Overwatch"
  },
  {
@@ -2501,7 +2501,7 @@ window.GAMES_CORE = [
   "playtime": 105,
   "esrb": "Mature",
   "website": "http://persona5.jp/",
-  "img": "img/g49.webp",
+  "img": "img/g49.jpg",
   "franchise": "Persona"
  },
  {
@@ -2549,7 +2549,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Teen",
   "website": "https://www.epicgames.com/fortnite",
-  "img": "img/g47137.webp",
+  "img": "img/g47137.jpg",
   "franchise": "Fortnite"
  },
  {
@@ -2592,7 +2592,7 @@ window.GAMES_CORE = [
   "playtime": 121,
   "esrb": "Everyone 10+",
   "website": "https://www.nintendo.com/games/detail/the-legend-of-zelda-breath-of-the-wild-switch",
-  "img": "img/g22511.webp",
+  "img": "img/g22511.jpg",
   "franchise": "The Legend of Zelda"
  },
  {
@@ -2640,7 +2640,7 @@ window.GAMES_CORE = [
   "playtime": 5,
   "esrb": "Everyone 10+",
   "website": "http://innersloth.com/gameAmongUs.php",
-  "img": "img/g356714.webp",
+  "img": "img/g356714.jpg",
   "franchise": ""
  },
  {
@@ -2682,7 +2682,7 @@ window.GAMES_CORE = [
   "playtime": 21,
   "esrb": "Mature",
   "website": "https://www.rockstargames.com/reddeadredemption2/",
-  "img": "img/g28.webp",
+  "img": "img/g28.jpg",
   "franchise": "Red Dead Redemption"
  },
  {
@@ -2722,7 +2722,7 @@ window.GAMES_CORE = [
   "playtime": 0,
   "esrb": "Everyone",
   "website": "https://www.animal-crossing.com/new-horizons/",
-  "img": "img/g421698.webp",
+  "img": "img/g421698.jpg",
   "franchise": "Animal Crossing"
  },
  {
@@ -2770,7 +2770,7 @@ window.GAMES_CORE = [
   "playtime": 10,
   "esrb": "Teen",
   "website": "https://www.supergiantgames.com/games/hades/",
-  "img": "img/g274755.webp",
+  "img": "img/g274755.jpg",
   "franchise": ""
  },
  {
@@ -2816,7 +2816,7 @@ window.GAMES_CORE = [
   "playtime": 62,
   "esrb": "Mature",
   "website": "https://en.bandainamcoent.eu/elden-ring/elden-ring",
-  "img": "img/g326243.webp",
+  "img": "img/g326243.jpg",
   "franchise": ""
  },
  {
@@ -2861,7 +2861,7 @@ window.GAMES_CORE = [
   "playtime": 20,
   "esrb": "Mature",
   "website": "https://baldursgate3.game/",
-  "img": "img/g324997.webp",
+  "img": "img/g324997.jpg",
   "franchise": "Baldur's Gate"
  }
 ];
