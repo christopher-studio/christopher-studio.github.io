@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "target": "games/img/g13536.webp",
+ "sha256": "3e37e4ca9b097822320e9b6c5e7890492f9f7f9946e4d94f4c4a98ae2cedabf7",
+ "size": 10550,
+ "chunks": [
+  "g13536.webp.part000"
+ ]
+}
