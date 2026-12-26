@@ -16,10 +16,9 @@ var T = {
   noteA:{ja:'水素だけの宇宙から、あなたの体の元素まで。1枚が次の1枚の材料になる連鎖です。',en:'From a universe of hydrogen to the elements of your body — each card is the raw material of the next.',ko:'수소뿐인 우주에서 당신의 몸을 이루는 원소까지. 한 장이 다음 장의 재료가 되는 연쇄입니다.',es:'De un universo de hidrógeno a los elementos de tu cuerpo: cada ficha es la materia prima de la siguiente.',fr:'D\u2019un univers d\u2019hydrogène aux éléments de votre corps : chaque fiche est la matière première de la suivante.',zh:'从只有氢的宇宙，到你身体里的元素。每一张都是下一张的原材料。',zht:'從只有氫的宇宙，到你身體裡的元素。每一張都是下一張的原材料。',pt:'De um universo de hidrogênio aos elementos do seu corpo — cada cartão é a matéria-prima do próximo.',de:'Von einem Universum aus Wasserstoff bis zu den Elementen deines Körpers — jede Karte ist der Rohstoff der nächsten.',it:'Da un universo di idrogeno agli elementi del tuo corpo: ogni scheda è la materia prima della successiva.'},
   secB:{ja:'時代のカード',en:'Cards of the Eras',ko:'시대의 카드',es:'Fichas de las eras',fr:'Fiches des ères',zh:'时代卡片',zht:'時代卡片',pt:'Cartões das eras',de:'Karten der Ären',it:'Schede delle ere'},
   noteB:{ja:'時代ごとに、その頃の地球がどんな姿で、何が転換点だったか。',en:'For each era: what the Earth looked like then, and what the turning point was.',ko:'시대마다 그 무렵의 지구가 어떤 모습이었고, 무엇이 전환점이었는지.',es:'Para cada era: cómo era la Tierra entonces y cuál fue el punto de inflexión.',fr:'Pour chaque ère : à quoi ressemblait la Terre alors, et quel fut le tournant.',zh:'每个时代：那时的地球是什么样子，转折点是什么。',zht:'每個時代：那時的地球是什麼樣子，轉折點是什麼。',pt:'Para cada era: como era a Terra na época e qual foi o ponto de virada.',de:'Für jede Ära: Wie die Erde damals aussah und was der Wendepunkt war.',it:'Per ogni era: com\u2019era la Terra allora e quale fu il punto di svolta.'},
-  foot:{ja:'データ：各カードの出典に基づく。年代は天文年数（紀元前は負数）で保持し、時間の川と機械的に連動します。',en:'Data: based on the sources listed on each card. Years are stored as astronomical year numbers (negative for BCE) and link mechanically to the River of Time.',ko:'데이터: 각 카드에 기재된 출처를 기반으로 합니다. 연도는 천문 연도(기원전은 음수)로 보관되어 시간의 강과 기계적으로 연동됩니다.',es:'Datos: basados en las fuentes de cada ficha. Los años se guardan como años astronómicos (negativos antes de nuestra era) y se enlazan mecánicamente con el Río del tiempo.',fr:'Données : fondées sur les sources de chaque fiche. Les années sont stockées en numérotation astronomique (négatives avant notre ère) et reliées mécaniquement au Fleuve du temps.',zh:'数据：基于每张卡片所列的出处。年份以天文年数（公元前为负数）保存，与时间之河机械联动。',zht:'資料：基於每張卡片所列的出處。年份以天文年數（公元前為負數）保存，與時間之河機械連動。',pt:'Dados: baseados nas fontes de cada cartão. Os anos são guardados como anos astronômicos (negativos antes da era comum) e se ligam mecanicamente ao Rio do Tempo.',de:'Daten: auf Grundlage der auf jeder Karte genannten Quellen. Jahre werden als astronomische Jahreszahlen (negativ für v. Chr.) gespeichert und sind mechanisch mit dem Fluss der Zeit verknüpft.',it:'Dati: basati sulle fonti elencate su ogni scheda. Gli anni sono memorizzati come anni astronomici (negativi per il prima di Cristo) e collegati meccanicamente al Fiume del tempo.'},
+  foot:{ja:'データ：各カードの出典に基づく。年代は天文年数（紀元前は負数）で保持します。',en:'Data: based on the sources listed on each card. Years are stored as astronomical year numbers (negative for BCE).',ko:'데이터: 각 카드에 기재된 출처를 기반으로 합니다. 연도는 천문 연도(기원전은 음수)로 보관됩니다.',es:'Datos: basados en las fuentes de cada ficha. Los años se guardan como años astronómicos (negativos antes de nuestra era) .',fr:'Données : fondées sur les sources de chaque fiche. Les années sont stockées en numérotation astronomique (négatives avant notre ère) .',zh:'数据：基于每张卡片所列的出处。年份以天文年数（公元前为负数）保存，。',zht:'資料：基於每張卡片所列的出處。年份以天文年數（公元前為負數）保存，。',pt:'Dados: baseados nas fontes de cada cartão. Os anos são guardados como anos astronômicos (negativos antes da era comum) .',de:'Daten: auf Grundlage der auf jeder Karte genannten Quellen. Jahre werden als astronomische Jahreszahlen (negativ für v. Chr.) gespeichert.',it:'Dati: basati sulle fonti elencate su ogni scheda. Gli anni sono memorizzati come anni astronomici (negativi per il prima di Cristo) .'},
   back:{ja:'← 戻る',en:'← Back',ko:'← 뒤로',es:'← Atrás',fr:'← Retour',zh:'← 返回',zht:'← 返回',pt:'← Voltar',de:'← Zurück',it:'← Indietro'},
   close:{ja:'閉じる',en:'Close',ko:'닫기',es:'Cerrar',fr:'Fermer',zh:'关闭',zht:'關閉',pt:'Fechar',de:'Schließen',it:'Chiudi'},
-  river:{ja:'時間の川で見る',en:'See it in the River of Time',ko:'시간의 강에서 보기',es:'Verlo en el Río del tiempo',fr:'Le voir dans le Fleuve du temps',zh:'在时间之河中查看',zht:'在時間之河中查看',pt:'Ver no Rio do Tempo',de:'Im Fluss der Zeit ansehen',it:'Vederlo nel Fiume del tempo'},
   def:{ja:'これは何か',en:'What it is',ko:'이것은 무엇인가',es:'Qué es',fr:'Ce que c\u2019est',zh:'这是什么',zht:'這是什麼',pt:'O que é',de:'Was es ist',it:'Che cos\u2019è'},
   birth:{ja:'誕生',en:'Birth',ko:'탄생',es:'Nacimiento',fr:'Naissance',zh:'诞生',zht:'誕生',pt:'Nascimento',de:'Entstehung',it:'Nascita'},
   mech:{ja:'仕組み',en:'How it works',ko:'仕組み',es:'Cómo funciona',fr:'Comment ça marche',zh:'原理',zht:'原理',pt:'Como funciona',de:'Wie es funktioniert',it:'Come funziona'},
@@ -39,8 +38,6 @@ var T = {
   now:{ja:'今も起きている',en:'Still happening now',ko:'지금도 일어나고 있다',es:'Sigue ocurriendo hoy',fr:'Cela se produit encore aujourd\u2019hui',zh:'现在仍在发生',zht:'現在仍在發生',pt:'Ainda acontece hoje',de:'Geschieht noch heute',it:'Accade ancora oggi'},
   terms:{ja:'用語',en:'Terms',ko:'용어',es:'Términos',fr:'Termes',zh:'术语',zht:'術語',pt:'Termos',de:'Begriffe',it:'Termini'},
   map:{ja:'その頃の大陸',en:'The continents then',ko:'그 무렵의 대륙',es:'Los continentes entonces',fr:'Les continents à cette époque',zh:'那时的大陆',zht:'那時的大陸',pt:'Os continentes na época',de:'Die Kontinente damals',it:'I continenti allora'},
-  pass:{ja:'次のカードへの受け渡し',en:'What it hands on',ko:'다음 카드로 넘기는 것',es:'Lo que entrega a la siguiente',fr:'Ce qu\u2019elle transmet à la suivante',zh:'它交给下一张的东西',zht:'它交給下一張的東西',pt:'O que entrega ao próximo',de:'Was es an die nächste weitergibt',it:'Cosa consegna alla successiva'},
-  xrel:{ja:'他の部屋で',en:'In other rooms',ko:'다른 방에서',es:'En otras salas',fr:'Dans d\u2019autres salles',zh:'在其他房间',zht:'在其他房間',pt:'Em outras salas',de:'In anderen Räumen',it:'In altre sale'},
   fromRel:{ja:'材料になったもの',en:'What it was made from',ko:'재료가 된 것',es:'De qué se formó',fr:'Ce dont c\u2019est issu',zh:'成为它的材料',zht:'成為它的材料',pt:'Do que se formou',de:'Woraus es entstand',it:'Da cosa si è formato'},
   toRel:{ja:'これが生んだもの',en:'What it gave rise to',ko:'이것이 낳은 것',es:'Lo que dio origen',fr:'Ce que cela a engendré',zh:'它催生的事物',zht:'它催生的事物',pt:'O que ele originou',de:'Was daraus entstand',it:'Cosa ha dato origine'},
   prev:{ja:'前のカード',en:'Previous card',ko:'이전 카드',es:'Ficha anterior',fr:'Fiche précédente',zh:'上一张',zht:'上一張',pt:'Cartão anterior',de:'Vorige Karte',it:'Scheda precedente'},
@@ -339,8 +336,6 @@ function openCard(id, push){
     }
     mf.appendChild(mh); mf.appendChild(mi); mf.appendChild(mc); blocks.appendChild(mf);
   }
-  // 連鎖の受け渡し（このカードが次のカードへ何を渡すか）
-  el = blk(tx(T.pass), r.pass ? bt(r.pass) : null); if (el) blocks.appendChild(el);
   // B8：関係（方向ラベルつき）
   if (r.rel && r.rel.length){
     var s = document.createElement('section'); s.className = 'blk';
@@ -364,26 +359,7 @@ function openCard(id, push){
       mem.forEach(function(t){ chips.appendChild(relChip(t)); });
       s.appendChild(gl); s.appendChild(chips);
     });
-    var rv = document.createElement('button'); rv.className = 'relchip';
-    rv.textContent = tx(T.river);
-    rv.addEventListener('click', function(){ location.href = '../timeline/'; });
-    var rvw = document.createElement('div'); rvw.className = 'relchips'; rvw.style.marginTop = '10px';
-    rvw.appendChild(rv); s.appendChild(rvw);
     blocks.appendChild(s);
-  }
-  // 他の部屋で（外部関係：BRAIN／Universe／MEDICINE／COSMOS への着地つきリンク）
-  if (r.xrel && r.xrel.length){
-    var xs = document.createElement('section'); xs.className = 'blk';
-    var xh = document.createElement('h3'); xh.textContent = tx(T.xrel);
-    xs.appendChild(xh);
-    var xc = document.createElement('div'); xc.className = 'relchips';
-    r.xrel.forEach(function(x){
-      var a = document.createElement('a'); a.className = 'relchip xchip';
-      a.href = x.href; a.textContent = bt(x.label);
-      xc.appendChild(a);
-    });
-    xs.appendChild(xc);
-    blocks.appendChild(xs);
   }
   // B8：前後ナビ（同連鎖）
   (function(){
@@ -540,8 +516,6 @@ function applyLang(){
   document.getElementById('t-sub').textContent = tx(T.sub);
   document.getElementById('t-intro').innerHTML = '';
   document.getElementById('t-intro').appendChild(document.createTextNode(tx(T.intro) + ' '));
-  var a = document.createElement('a'); a.href = '../timeline/'; a.textContent = tx(T.river);
-  document.getElementById('t-intro').appendChild(a);
   document.getElementById('t-secA').textContent = tx(T.secA);
   document.getElementById('t-noteA').textContent = tx(T.noteA);
   document.getElementById('t-secB').textContent = tx(T.secB);
