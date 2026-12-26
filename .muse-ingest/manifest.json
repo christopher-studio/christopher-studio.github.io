@@ -1,7 +1,7 @@
 {
- "target": "math/img/m01.webp",
  "sha256": "347d81b9e60c7535de31aa10b0e1f1f3dfcbf6d01c48971e8c9ae1fdf6eb234a",
  "parts": [
   ".muse-ingest/chunks/math_img_m01.webp.part000.b64"
- ]
+ ],
+ "target": "math/img/m01.webp"
 }
