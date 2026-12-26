@@ -17897,7 +17897,19 @@ function storedSets(fresh) {
    adopts the bookkeeping entries of older core generations;
    storedSets unions all generations; a precache round copies
    the file entries of older generations into the current one
-   and deletes an old generation only once it is fully merged. */
+   and deletes an old generation only once it is fully merged.
+
+   Ghost-failure prune (2026-12-26): the c9afe17a revision
+   removed the dead entry /medicine-guide/index-patched.html
+   from the lists, but a device whose ledger already held it in
+   givenUp kept reporting it as a failure — reconcile() only
+   filtered givenUp against the stored set, never against the
+   current lists, so the ghost could neither arrive nor clear
+   (the owner saw exactly this on 2026-12-25: "1 item could not
+   be saved" for a file the site no longer contains). Failure
+   records are now pruned by intersection with the current
+   lists, in the progress reply and persistently at round
+   start. VERSION stays "v6": additive logic only. */
 function adoptBookkeeping() {
   return caches.keys().then(function (names) {
     var olds = names.filter(function (n) {
@@ -18042,6 +18054,31 @@ function getListHrefs() {
     xdom: PRECACHE_XDOM_URLS.map(hrefOf)
   };
   return listHrefs;
+}
+
+/* Current-list membership (2026-12-26, full-offline lane): the set
+   of URLs the CURRENT lists ask for, kept in both recorded forms
+   (the raw list strings the ledger stores, and absolute hrefs).
+   A failure record is only meaningful for a URL still in the
+   lists: an entry removed from the lists (a page deleted from the
+   repo, like /medicine-guide/index-patched.html) can never be
+   fetched again, so a stale givenUp record for it would be
+   reported as a failure forever. The progress reply prunes by
+   intersection with this set (P2 in the lane record), and rounds
+   prune the persisted ledger itself (P3). */
+var listMembers = null;
+function inCurrentLists(u) {
+  if (!listMembers) {
+    listMembers = { raw: {}, href: {} };
+    [PRECACHE_URLS, PRECACHE_FULL_URLS, PRECACHE_XDOM_URLS].forEach(function (list) {
+      list.forEach(function (x) {
+        listMembers.raw[x] = true;
+        listMembers.href[hrefOf(x)] = true;
+      });
+    });
+  }
+  return !!(listMembers.raw[u] || listMembers.href[u] ||
+            listMembers.href[hrefOf(u)]);
 }
 
 /* Per-room progress (2026-12-25, full-offline lane): the room key of
@@ -18214,6 +18251,17 @@ function precacheRound(navReq, startFull) {
     }).then(function (alreadyDone) {
       if (alreadyDone) return null;
       return loadState(c).then(function (state) {
+        /* Ledger prune (2026-12-26): failure records and attempt
+           counters for URLs the current lists no longer contain
+           can never resolve — drop them here so the ledger itself
+           is clean, not just the report; this round's saveState()
+           calls persist the pruned state. */
+        if (state.givenUp.length) {
+          state.givenUp = state.givenUp.filter(inCurrentLists);
+        }
+        Object.keys(state.attempts).forEach(function (k) {
+          if (!inCurrentLists(k)) delete state.attempts[k];
+        });
         /* state.started is set ONLY by the button paths below
            (startFull / fullStartPending). A navigation or query
            kick that finds it unset downloads nothing. */
@@ -18711,6 +18759,13 @@ function precacheProgressRaw() {
      next round's baseline corrects it. */
   function reconcile(p, givenUp) {
     var failed = (givenUp || []).slice();
+    /* Ghost failures (2026-12-26): a givenUp entry for a URL the
+       current lists no longer contain is not a failure of anything
+       the site still asks for — the URL is not in total, is never
+       fetched and can never arrive. Prune by intersection with
+       the current lists so an updated device stops reporting it
+       on the first reply, without waiting for a button press. */
+    if (failed.length) failed = failed.filter(inCurrentLists);
     if (storedMemo && failed.length) {
       failed = failed.filter(function (u) {
         if (u.indexOf("http") === 0) return !storedMemo.xdom[u];
