@@ -83,6 +83,29 @@
 </header>
 
 <main id="bookView">
+<style>
+  /* ===== Fillers exhibition band (2026-12-26): the permanent
+     exhibition gets an entrance at the top of the book view, in the
+     room's card grammar — motif tile like the genre heads, serif
+     line, red spine as the one accent. ===== */
+  .exhibit-band{display:flex;align-items:center;gap:14px;margin:14px 0 6px;
+    padding:14px 16px;background:var(--card);border:1px solid var(--line2);
+    border-left:5px solid var(--red);border-radius:14px;box-shadow:var(--shadow);
+    text-decoration:none;color:var(--ink)}
+  .exhibit-band:active{transform:scale(.995)}
+  .exhibit-band .exhibit-motif{width:40px;height:40px;flex:none;border-radius:11px;
+    display:grid;place-items:center;background:var(--ink);color:#F7F1E1}
+  .exhibit-band .exhibit-motif svg{width:24px;height:24px}
+  .exhibit-band .exhibit-txt{font-family:var(--serif);font-size:15.5px;line-height:1.55}
+  .exhibit-band .exhibit-arr{margin-left:auto;flex:none;font-size:19px;
+    font-weight:700;color:var(--red-dk)}
+</style>
+<a class="exhibit-band" href="../fillers/">
+  <span class="exhibit-motif" aria-hidden="true"><svg><use href="#m-frame"/></svg></span>
+  <span class="exhibit-txt" id="bandFillersText"></span>
+  <span class="exhibit-arr" aria-hidden="true">&#8594;</span>
+</a>
+
   <section id="resultsSec" hidden>
     <div class="sec-head"><h2 id="resultsTitle"></h2><span class="sec-count" id="resultsCount"></span></div>
     <div class="wall" id="resultsWall"></div>

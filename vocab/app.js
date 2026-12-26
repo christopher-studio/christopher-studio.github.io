@@ -102,6 +102,7 @@ function applyStatic(){
   $('holdHint').textContent = T('holdHint');
   $('aboutTitle').textContent = T('about');
   $('footFillers').textContent = T('fillersLink');
+  $('bandFillersText').textContent = T('fillersLink');
   $('aboutText').textContent = T('aboutText');
   $('footCount').textContent = DATA.length.toLocaleString() + ' ' + T('wordsUnit') + ' · 10 ' + (UI.langsWord ? '' : '') ;
   $('genreLab').textContent = T('genre');
