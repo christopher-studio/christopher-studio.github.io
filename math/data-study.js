@@ -123,5 +123,27 @@ window.MATH_STUDY = [
    "m19",
    "m37"
   ]
+ },
+ {
+  "id": "s7",
+  "kind": "genealogy",
+  "title": {
+   "ja": "ミレニアム懸賞問題",
+   "en": "The Millennium Prize Problems"
+  },
+  "body": {
+   "ja": "2000年、クレイ数学研究所は7つの未解決問題にそれぞれ100万ドルの懸賞をかけた。素数の分布を問うリーマン予想（1859年）、3次元球面の形を問うポアンカレ予想、計算の速さの限界を問うP対NP問題、流体の滑らかな流れを問うナビエ＝ストークス方程式、素粒子に質量がある理由を問うヤン＝ミルズ理論、楕円曲線の有理点を問うバーチ＝スウィンナートン・ダイアー予想、代数幾何のホッジ予想である。解けたのはポアンカレ予想だけで、ペレルマンは賞金を辞退した。残る6問は、数学の地図の端に残された「ここから先は未踏」の標識であり、この部屋の未解決カードはそのままこの系譜につながっている。",
+   "en": "In 2000 the Clay Mathematics Institute offered a million dollars for each of seven unsolved problems: the Riemann Hypothesis (1859) on the distribution of primes, the Poincaré Conjecture on the shape of the 3-sphere, P versus NP on the limits of computation, Navier–Stokes on the smoothness of fluid flow, Yang–Mills on why particles have mass, the Birch and Swinnerton-Dyer Conjecture on rational points of elliptic curves, and the Hodge Conjecture in algebraic geometry. Only the Poincaré Conjecture has fallen, and Perelman declined the prize. The remaining six stand at the edge of the map of mathematics as markers of the unexplored — and the unsolved cards of this room belong to exactly this lineage."
+  },
+  "source": {
+   "ja": "クレイ数学研究所「ミレニアム懸賞問題」（2000年）",
+   "en": "Clay Mathematics Institute, Millennium Prize Problems (2000)"
+  },
+  "cards": [
+   "m08",
+   "m31",
+   "m57",
+   "m61"
+  ]
  }
 ];

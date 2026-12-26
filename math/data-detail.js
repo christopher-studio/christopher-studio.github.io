@@ -506,8 +506,8 @@ window.MATH_DETAIL = {
    "en": "Galois's idea was that whether an equation can be solved by radicals is decided by the structure of the group formed by permutations of its roots. A formula exists only when the group can be dismantled step by step, a solvable group. For some quintics this fails, so no general formula exists."
   },
   "story": {
-   "ja": "五次方程式の公式探しは300年続いた。アーベルは1824年に一般解の不存在を示したが、ガロアは「なぜ解けないか」を群の考えで深く解明した。彼は1832年、決闘の前夜に、友人宛ての手紙と数学の原稿を一晩で書き残し、翌日20歳で命を落とした。原稿は長く理解されず、出版されたのは死後14年、1846年である。群論はここから現代数学の中心概念へ育った。手紙では、原稿を当時の数学者たちへ届けてほしいと友人に託している。",
-   "en": "The search for a quintic formula lasted three centuries. Abel showed in 1824 that no general solution exists, but Galois explained deeply why, through the idea of groups. In 1832, on the night before a duel, he wrote out a letter to a friend and his mathematical manuscripts in a single night, and died the next day at twenty. The papers long went ununderstood and were published only in 1846, fourteen years after his death. Group theory grew from here into a central concept of modern mathematics. In the letter he asked his friend to have the manuscripts passed to the mathematicians of the day."
+   "ja": "五次方程式の公式探しは300年続いた。アーベルは1824年に一般解の不存在を示したが、ガロアは「なぜ解けないか」を群の考えで深く解明した。数学の外では熱烈な共和主義者でもあり、1830年の七月革命に参加して退学処分を受け、政治活動で2度投獄された。彼は1832年、決闘の前夜に、友人宛ての手紙と数学の原稿を一晩で書き残し、翌日20歳で命を落とした。原稿は長く理解されず、出版されたのは死後14年、1846年である。群論はここから現代数学の中心概念へ育った。手紙では、原稿を当時の数学者たちへ届けてほしいと友人に託している。",
+   "en": "The search for a quintic formula lasted three centuries. Abel showed in 1824 that no general solution exists, but Galois explained deeply why, through the idea of groups. Outside mathematics he was a fervent republican: he joined the July Revolution of 1830, was expelled from his school, and was twice imprisoned for his political activity. In 1832, on the night before a duel, he wrote out a letter to a friend and his mathematical manuscripts in a single night, and died the next day at twenty. The papers long went ununderstood and were published only in 1846, fourteen years after his death. Group theory grew from here into a central concept of modern mathematics. In the letter he asked his friend to have the manuscripts passed to the mathematicians of the day."
   },
   "lens": {
    "ja": "「解けない」という否定的な答えが、対称性を扱う群という新しい言語を生んだ。できないことの証明は終わりではなく、問題の見方そのものを作り替える始まりになりうる。ガロアの夜はその象徴である。",
@@ -2227,6 +2227,820 @@ window.MATH_DETAIL = {
    "m46",
    "m31",
    "m29"
+  ],
+  "rooms": []
+ },
+ "m49": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1777–1855年"
+   },
+   {
+    "k": {
+     "ja": "正十七角形の証明",
+     "en": "17-gon construction proved"
+    },
+    "v": "1796年（18歳）"
+   },
+   {
+    "k": {
+     "ja": "主著",
+     "en": "Masterwork"
+    },
+    "v": "『算術研究』1801年"
+   }
+  ],
+  "mechanism": {
+   "ja": "ガウスの方法は、ばらばらの計算結果を一つの構造へ束ねることだった。合同式で剰余の世界を整え、正十七角形では作図可能性を方程式の解け方へ帰着させ、小惑星ケレスの軌道計算では観測誤差を最小二乗法で処理した。対象ごとに道具を作り替えるのではなく、共通の骨格で貫く姿勢が一貫している。",
+   "en": "Gauss's method was to bind scattered results into a single structure. Congruences ordered the world of remainders; the 17-gon reduced constructibility to how an equation can be solved; and for the orbit of Ceres he handled observational error by least squares. Rather than inventing a new tool for each problem, he ran one common skeleton through them all."
+  },
+  "story": {
+   "ja": "1777年、ブラウンシュヴァイクの労働者の家に生まれたガウスは、幼少期から異常な計算力で知られた。1796年、19歳の誕生日を前に正十七角形が定規とコンパスで作図できると証明し、数学者になる決意を固めたとされる。1801年には『算術研究』で数論を体系化し、同年発見直後に見失われた小惑星ケレスの軌道を計算して再発見に導き、一躍名声を得た。ゲッティンゲン天文台長として測地学や電磁気学にも手を広げ、非ユークリッド幾何の可能性にも早くから気づいていたが、論争を避けて公表しなかった。「数学の王子」と呼ばれ、完成したものだけを出す厳格さでも知られた。",
+   "en": "Born in 1777 in Brunswick to a working-class family, Gauss was known from childhood for extraordinary powers of calculation. In 1796, just before his nineteenth birthday, he proved that a regular 17-gon can be constructed with ruler and compass, a result said to have settled his choice of mathematics. In 1801 his Disquisitiones Arithmeticae systematised number theory, and the same year he computed the orbit of the newly found, then lost, asteroid Ceres, guiding its recovery and winning instant fame. As director of the Göttingen observatory he ranged into geodesy and electromagnetism, and he saw early that non-Euclidean geometry was possible, yet avoided controversy by not publishing. Called the Prince of Mathematics, he was known for releasing only finished work."
+  },
+  "lens": {
+   "ja": "ガウスは「数える・測る・予測する」を一つの数学に束ねた。誤差を前提に最良の推定を引き出す最小二乗法は、今も統計と測定の土台であり、観測データから真実を絞るという現代科学の基本姿勢は、彼の仕事の中にすでに形を持っていた。",
+   "en": "Gauss bound counting, measuring and predicting into a single mathematics. Least squares — drawing the best estimate while assuming error — remains a foundation of statistics and measurement, and the modern scientific stance of squeezing truth out of observational data already had its shape in his work."
+  },
+  "related": [
+   "m20",
+   "m35",
+   "m17"
+  ],
+  "rooms": [
+   {
+    "href": "../stars/",
+    "label": {
+     "ja": "宇宙",
+     "en": "COSMOS"
+    },
+    "note": {
+     "ja": "ケレスの軌道計算が示した、観測と数学で天体の行方を言い当てる天文学の姿を見るために。",
+     "en": "To see astronomy as Gauss's Ceres calculation showed it: locating a body in the sky by observation joined with mathematics."
+    }
+   }
+  ]
+ },
+ "m50": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1707–1783年"
+   },
+   {
+    "k": {
+     "ja": "著作の総数",
+     "en": "Total works"
+    },
+    "v": "866点（標準目録）"
+   },
+   {
+    "k": {
+     "ja": "全集の規模",
+     "en": "Collected works"
+    },
+    "v": "『オペラ・オムニア』80巻超"
+   }
+  ],
+  "mechanism": {
+   "ja": "オイラーの方法は、具体的な計算を徹底的に推し進め、その中から一般の公式と記号を取り出すことだった。級数を自在に操り、関数を中心に解析を組み立て直し、e、i、π、Σ、f(x)といった記号を定着させた。計算の職人芸を、誰もが使える共通の言語へ変えた点に彼の仕事の骨格がある。",
+   "en": "Euler's method was to push concrete calculation as far as it would go and extract general formulas and notation from it. Handling series freely, he rebuilt analysis around the function and fixed symbols such as e, i, pi, the summation sign and f(x) in place. The skeleton of his work is the conversion of calculational craft into a common language anyone could use."
+  },
+  "story": {
+   "ja": "1707年にバーゼルに生まれたオイラーは、サンクトペテルブルクとベルリンのアカデミーを往復しながら、史上最多産とされる866点の論文・著作を残した。1738年には片目の視力をほぼ失い、1766年頃には残る目にも白内障が進んでほぼ失明したが、口述と驚異的な記憶で生産はむしろ衰えなかった。グラフ理論、数論、力学、天文学まで、彼の手が届かなかった分野はほとんどない。1783年、サンクトペテルブルクで、孫と遊んだその日のうちに世を去った。全集『オペラ・オムニア』は今も刊行が続く規模である。",
+   "en": "Born in Basel in 1707, Euler moved between the academies of St Petersburg and Berlin and left 866 papers and books, the largest output in the history of mathematics. He nearly lost the sight of one eye in 1738, and around 1766 cataracts left him almost blind in the other as well, yet dictation and a prodigious memory meant his production never flagged. Graph theory, number theory, mechanics, astronomy — almost no field lay beyond his reach. He died in St Petersburg in 1783, on a day spent in part playing with a grandchild. His collected works, the Opera Omnia, run to more than eighty volumes."
+  },
+  "lens": {
+   "ja": "オイラーは、数学を「解ける人の技」から「書ける共通言語」に変えた。今日の教科書の記号の大半が彼の定式化を通っていることは、数学が個人の才能だけでなく、伝わる書き方の上に積み上がる学問だという証しである。失明しても止まらなかった生産は、その言語が頭の中に完全にあったことを示す。",
+   "en": "Euler turned mathematics from the private skill of those who could solve into a common written language. That most symbols in today's textbooks passed through his formulations shows mathematics accumulates not on individual talent alone but on ways of writing that travel. His output, unstopped even by blindness, shows how completely that language lived in his mind."
+  },
+  "related": [
+   "m26",
+   "m23",
+   "m28"
+  ],
+  "rooms": []
+ },
+ "m51": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1845–1918年"
+   },
+   {
+    "k": {
+     "ja": "対角線論法",
+     "en": "Diagonal argument"
+    },
+    "v": "1891年"
+   },
+   {
+    "k": {
+     "ja": "無限の段階",
+     "en": "Levels of infinity"
+    },
+    "v": "可算無限より実数の濃度が大きい"
+   }
+  ],
+  "mechanism": {
+   "ja": "カントールの方法は、無限集合の大きさを「一対一対応が作れるか」で比べることだった。自然数と対応すれば可算、できなければそれより大きい。1891年の対角線論法では、実数をどんな一覧にも並べ尽くせないことを、リストの対角をずらした数を作って示した。無限にも大小があるのが結論である。",
+   "en": "Cantor's method compared the sizes of infinite sets by whether a one-to-one correspondence could be built. Sets matching the natural numbers are countable; those that cannot are larger. In the diagonal argument of 1891 he showed the real numbers cannot be exhausted by any list, by constructing a number that differs along the list's diagonal. The conclusion: infinities come in different sizes."
+  },
+  "story": {
+   "ja": "1845年にサンクトペテルブルクで生まれ、ハレ大学で教えたカントールは、集合論を築いて無限の段階を切り開いた。だが「無限より大きな無限」は当時の数学界に衝撃を与え、かつての師クロネッカーは彼を激しく批判し、主要な雑誌への掲載も妨げたとされる。連続体仮説——可算無限と実数の濃度の間に中間がないという予想——は彼自身も解けず、晩年は精神の病に苦しみ、療養所で世を去った。後にヒルベルトは「カントールの作った楽園から我々を追い出すことは誰にもできない」と擁護した。",
+   "en": "Born in St Petersburg in 1845 and teaching at Halle, Cantor built set theory and opened up the hierarchy of infinities. But an 'infinity larger than infinity' shocked the mathematics of his day: his former teacher Kronecker attacked him fiercely and is said to have blocked his publication in leading journals. The continuum hypothesis — that no cardinality lies between the countable and the reals — resisted Cantor himself, and his last years were troubled by mental illness; he died in a sanatorium. Hilbert later defended him: no one, he said, shall expel us from the paradise Cantor created."
+  },
+  "lens": {
+   "ja": "カントール以前、無限は「数え切れないもの」という一枚岩だった。彼は無限の中に階段を作り、大きさを比べる操作を与えた。現代数学の土台である集合論はここから始まり、「無限を扱う」ことが禁じ手ではなく通常の手続きになった転換点である。",
+   "en": "Before Cantor, infinity was a monolith: simply 'what cannot be counted'. He built a staircase inside it and gave a procedure for comparing sizes. Set theory, the foundation of modern mathematics, begins here — the turning point at which handling infinity became not a forbidden move but an ordinary procedure."
+  },
+  "related": [
+   "m28",
+   "m30",
+   "m29"
+  ],
+  "rooms": []
+ },
+ "m52": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1862–1943年"
+   },
+   {
+    "k": {
+     "ja": "提示した問題",
+     "en": "Problems posed"
+    },
+    "v": "23問題（1900年パリ）"
+   },
+   {
+    "k": {
+     "ja": "引退講演",
+     "en": "Farewell lecture"
+    },
+    "v": "1930年「我々は知らねばならない」"
+   }
+  ],
+  "mechanism": {
+   "ja": "ヒルベルトの方法は、数学全体を公理から矛盾なく組み立てる「形式主義」だった。対象の中身ではなく、記号と規則の関係だけを見ることで、数学の正しさを土台から保証しようとした。不変式論では構成的でない存在証明を押し通し、関数解析ではヒルベルト空間という無限次元の舞台を用意した。",
+   "en": "Hilbert's programme was formalism: to build all of mathematics from axioms, guaranteed free of contradiction. By looking only at symbols, rules and their relations rather than at what objects 'mean', he sought to secure mathematics from its foundations. In invariant theory he pressed through non-constructive existence proofs, and in analysis he prepared the infinite-dimensional stage of Hilbert space."
+  },
+  "story": {
+   "ja": "1862年にケーニヒスベルクに生まれたヒルベルトは、ゲッティンゲンを世界の数学の中心に押し上げた。1900年のパリ国際数学者会議で提示した23の問題は、20世紀の数学の地図になった。1930年、引退講演の最後に彼は「我々は知らねばならない、我々は知るであろう」と宣言した。だが同じ1930年、ゲーデルが不完全性定理を発表し、無矛盾な公理系だけでは数学のすべてを証明できないことが示された。楽観の宣言とその限界の証明が、同じ年に重なったのである。",
+   "en": "Born in Königsberg in 1862, Hilbert raised Göttingen into the centre of the mathematical world. The 23 problems he presented at the Paris congress of 1900 became the map of twentieth-century mathematics. In 1930 his farewell lecture closed with the declaration: we must know, we shall know. But in that same 1930, Gödel announced the incompleteness theorems, showing that no consistent axiom system can prove everything in mathematics. The declaration of optimism and the proof of its limit fell in the same year."
+  },
+  "lens": {
+   "ja": "ヒルベルトは、個々の問題を解く人であると同時に、「次に何を解くべきか」を定める人だった。23問題という形で問いの在庫を公開したことで、数学は個人の発見の集まりから、共有された課題を持つ営みになった。問いの立て方そのものが業績になる、という転換である。",
+   "en": "Hilbert solved problems, but he also decided what should be solved next. By publishing an inventory of questions in the 23 problems, he turned mathematics from a collection of individual discoveries into an enterprise with shared tasks. It marks the turn at which posing the question itself counts as an achievement."
+  },
+  "related": [
+   "m29",
+   "m30",
+   "m28"
+  ],
+  "rooms": []
+ },
+ "m53": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1912–1954年（41歳で死去）"
+   },
+   {
+    "k": {
+     "ja": "基礎論文",
+     "en": "Foundational paper"
+    },
+    "v": "1936年「計算可能な数について」"
+   },
+   {
+    "k": {
+     "ja": "女王恩赦",
+     "en": "Royal pardon"
+    },
+    "v": "2013年"
+   }
+  ],
+  "mechanism": {
+   "ja": "チューリングの方法は、「計算する」という曖昧な働きを、テープと読み書きヘッドと規則表だけの単純な機械に落とし込むことだった。この機械で模倣できない計算は存在しない一方、機械自身にも解けない問題（停止性問題）があることを示した。計算可能性の定義と、その限界の証明が同じ道具から出た。",
+   "en": "Turing's method was to reduce the vague activity of 'computing' to a simple machine: a tape, a read-write head and a table of rules. He showed both that no computation escapes this machine's imitation and that the machine itself faces problems it cannot solve, the halting problem. The definition of computability and the proof of its limits came from the same device."
+  },
+  "story": {
+   "ja": "1912年にロンドンに生まれたチューリングは、1936年の論文で計算の概念を定式化した。第二次世界大戦ではブレッチリー・パークでドイツのエニグマ暗号の解読にあたり、解読機ボンブの設計を主導した。戦後はACEというコンピュータを設計し、1950年には機械の知能を問うチューリング・テストを提案した。しかし1952年、同性愛の罪で有罪となり、1954年に青酸中毒で死去した。検死は自殺と判定している。死から半世紀以上を経た2013年、異例の女王恩赦が与えられた。",
+   "en": "Born in London in 1912, Turing formalised the concept of computation in his paper of 1936. During the Second World War he worked at Bletchley Park on breaking Germany's Enigma cipher, leading the design of the Bombe decoding machine. After the war he designed the ACE computer and in 1950 proposed the Turing test for machine intelligence. In 1952, however, he was convicted of homosexuality, and in 1954 he died of cyanide poisoning; the inquest returned a verdict of suicide. In 2013, more than half a century later, he received an exceptional royal pardon."
+  },
+  "lens": {
+   "ja": "チューリングは、機械が何をできるかを、機械が存在する前に定義した。ソフトウェアという考え方——一つの機械が規則表の交換で何にでもなる——はここに始まる。同時に彼の生涯は、社会の規範が天才の仕事を受け止めきれないことがあるという、苦い実例でもある。",
+   "en": "Turing defined what a machine can do before such machines existed. The idea of software — one machine becoming anything by swapping its rule table — begins here. His life is also a bitter case: a reminder that the norms of a society can fail to make room for the work of a genius."
+  },
+  "related": [
+   "m39",
+   "m30",
+   "m41"
+  ],
+  "rooms": [
+   {
+    "href": "../arcade/",
+    "label": {
+     "ja": "アーケード",
+     "en": "ARCADE"
+    },
+    "note": {
+     "ja": "チューリング機械の子孫であるコンピュータの上で動くゲームの部屋。計算可能性の理論が、やがて全てのゲーム機の土台になった。",
+     "en": "Games running on computers — descendants of the Turing machine. The theory of computability became the foundation of every game machine."
+    }
+   }
+  ]
+ },
+ "m54": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1903–1957年"
+   },
+   {
+    "k": {
+     "ja": "ミニマックス定理",
+     "en": "Minimax theorem"
+    },
+    "v": "1928年"
+   },
+   {
+    "k": {
+     "ja": "ノイマン型の報告",
+     "en": "Stored-program report"
+    },
+    "v": "1945年 EDVAC報告書"
+   }
+  ],
+  "mechanism": {
+   "ja": "フォン・ノイマンの方法は、あらゆる分野を公理と形式の言葉に翻訳し直す速さにあった。集合論を公理化し、量子力学にヒルベルト空間の基礎を与え、ゲームでは「最悪の場合を最小にする」ミニマックスを定理にした。コンピュータでは、プログラムをデータとして記憶する方式を設計の中心に据えた。",
+   "en": "Von Neumann's method was the speed with which he translated every field into the language of axioms and form. He axiomatised set theory, gave quantum mechanics a rigorous basis in Hilbert space, and made minimax — minimising the worst case — into a theorem for games. For computers he placed the stored program, instructions held as data, at the centre of the design."
+  },
+  "story": {
+   "ja": "1903年にブダペストに生まれたフォン・ノイマンは、幼少期から桁外れの記憶と計算で知られた。1928年にミニマックス定理を証明し、1944年にはモルゲンシュテルンと『ゲームの理論と経済行動』を著してゲーム理論を創設した。1945年のEDVAC報告書は、プログラム内蔵方式——いわゆるノイマン型——の設計を示し、以後のコンピュータの標準になった。量子力学、流体力学、原爆開発への関与まで、その活動は数学の枠をはるかに超えて広がり、1957年に53歳で世を去った。",
+   "en": "Born in Budapest in 1903, von Neumann was known from childhood for a prodigious memory and speed of calculation. He proved the minimax theorem in 1928, and in 1944, with Oskar Morgenstern, published Theory of Games and Economic Behavior, founding game theory. His 1945 EDVAC report set out the stored-program design — the so-called von Neumann architecture — which became the standard for computers ever after. His activity ranged across quantum mechanics, fluid dynamics and the atomic bomb project, far beyond the bounds of mathematics, until his death in 1957 at 53."
+  },
+  "lens": {
+   "ja": "ノイマンは、20世紀の主要な知的道具——ゲーム理論、コンピュータ、量子力学の基礎——の設計図に繰り返し名前が現れる人物である。分野を問わず「まず形式で書き直す」という彼の姿勢は、複雑な問題を扱う現代の方法そのものであり、我々は今も彼の設計した機械の上で考えている。",
+   "en": "Von Neumann's name recurs in the blueprints of the twentieth century's main intellectual tools: game theory, the computer, the foundations of quantum mechanics. His stance — first rewrite it formally, whatever the field — is the modern method for handling complex problems, and we still think on machines of his design."
+  },
+  "related": [
+   "m37",
+   "m39",
+   "m40"
+  ],
+  "rooms": [
+   {
+    "href": "../games/",
+    "label": {
+     "ja": "ゲーム",
+     "en": "GAMES"
+    },
+    "note": {
+     "ja": "フォン・ノイマンが創始したゲーム理論が読み解く駆け引きを、実際のゲームの側から見る。",
+     "en": "See from the side of real games the strategic reasoning that von Neumann's game theory formalised."
+    }
+   },
+   {
+    "href": "../arcade/",
+    "label": {
+     "ja": "アーケード",
+     "en": "ARCADE"
+    },
+    "note": {
+     "ja": "EDVAC報告書の設計図（フォン・ノイマン型アーキテクチャ）で動くゲーム機の部屋。",
+     "en": "Game machines built on the EDVAC report's blueprint — the von Neumann architecture."
+    }
+   }
+  ]
+ },
+ "m55": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1928–2014年"
+   },
+   {
+    "k": {
+     "ja": "フィールズ賞",
+     "en": "Fields Medal"
+    },
+    "v": "1966年"
+   },
+   {
+    "k": {
+     "ja": "IHÉS辞職",
+     "en": "Resignation from IHÉS"
+    },
+    "v": "1970年"
+   }
+  ],
+  "mechanism": {
+   "ja": "グロタンディークの方法は、個々の問題を解く前に、その問題が住める世界そのものを作り替えることだった。図形を「点の集まり」ではなく関数の環から捉え直すスキームの理論により、数論と幾何を同じ土台で扱えるようにした。難問は、適切な一般化の前では自然にほどける、というのが彼の信念だった。",
+   "en": "Grothendieck's method was to rebuild the world a problem lives in before solving the problem itself. His theory of schemes recast geometric objects not as sets of points but through rings of functions, letting number theory and geometry stand on one foundation. His conviction was that hard problems unravel naturally once the right generalisation is found."
+  },
+  "story": {
+   "ja": "1928年にベルリンに生まれたグロタンディークの父はアウシュヴィッツで死に、自身は無国籍のままフランスで育った。戦後、独学に近い形で数学に入り、IHÉSを拠点にスキーム理論で代数幾何を全面的に書き換え、1966年にフィールズ賞を受けた。だが1970年、研究所が軍事研究の資金を受けていることを知ると抗議して辞職し、数学の中心から退いた。1991年以降はピレネー山中の村で隠遁し、ほとんど誰とも会わず、2014年に世を去った。主著EGAとSGAは今も代数幾何の土台であり続けている。",
+   "en": "Born in Berlin in 1928, Grothendieck lost his father at Auschwitz and grew up stateless in France. After the war he entered mathematics almost self-taught, and from IHÉS he comprehensively rewrote algebraic geometry with scheme theory, receiving the Fields Medal in 1966. But in 1970, on learning that the institute accepted military funding, he resigned in protest and withdrew from the centre of mathematics. From 1991 he lived in seclusion in a Pyrenean village, seeing almost no one, until his death in 2014. His EGA and SGA remain foundations of algebraic geometry."
+  },
+  "lens": {
+   "ja": "グロタンディークは「問題を力で解く」のではなく「問題が易しくなる場所まで登る」という解き方を極端まで推し進めた。一般化は逃避ではなく、最も深い理解の形だという彼の仕事は、抽象化の価値を測る物差しになった。権威からの離脱も含め、その生涯は数学者の生き方そのものへの問いになっている。",
+   "en": "Grothendieck pushed to the extreme a way of solving: do not force the problem, but climb until the problem becomes easy. His work made generality a measure of abstraction's worth — not evasion but the deepest form of understanding. Including his break with institutions, his life remains a question about how a mathematician should live."
+  },
+  "related": [
+   "m14",
+   "m12",
+   "m48"
+  ],
+  "rooms": []
+ },
+ "m56": {
+  "numbers": [
+   {
+    "k": {
+     "ja": "生涯",
+     "en": "Life"
+    },
+    "v": "1906–1978年"
+   },
+   {
+    "k": {
+     "ja": "不完全性定理",
+     "en": "Incompleteness theorems"
+    },
+    "v": "1931年（25歳）"
+   },
+   {
+    "k": {
+     "ja": "没時の体重",
+     "en": "Weight at death"
+    },
+    "v": "約29kg（衰弱死）"
+   }
+  ],
+  "mechanism": {
+   "ja": "ゲーデルの方法は、数学の文に番号を割り当て、数学自身について語る文を数学の中に作ることだった。「この文は証明できない」という文を構成すると、体系が無矛盾ならその文は真だが証明できないことになる。自己言及を厳密な道具に変えたこの手法が、不完全性定理の心臓である。",
+   "en": "Gödel's method assigned numbers to mathematical statements, building sentences inside mathematics that speak about mathematics itself. Constructing a sentence that says 'this statement is unprovable', he showed that if the system is consistent, the sentence is true yet unprovable. Turning self-reference into a rigorous instrument is the heart of the incompleteness theorems."
+  },
+  "story": {
+   "ja": "1906年にブルノに生まれたゲーデルは、ウィーン大学で学び、1931年、25歳で不完全性定理を発表した。1938年から40年にかけては連続体仮説が通常の公理系と矛盾しないことも示した。ナチスの台頭を逃れてプリンストン高等研究所に移り、アインシュタインと毎日散歩する親交で知られた。1949年には時間旅行を許す回転宇宙の解も発表している。晩年は毒を盛られるという被害妄想に苦しみ、食事を用意する妻の入院後は食べることを拒み、1978年、体重が約29kgまで落ちて衰弱死した。",
+   "en": "Born in Brno in 1906, Gödel studied at Vienna and published the incompleteness theorems in 1931, aged twenty-five. Between 1938 and 1940 he also showed that the continuum hypothesis is consistent with the usual axioms. Fleeing the rise of the Nazis, he settled at the Institute for Advanced Study in Princeton, famous for his daily walks with Einstein. In 1949 he published a rotating-universe solution permitting time travel. In later life he suffered a persecutory delusion that his food was being poisoned; when his wife, who prepared his meals, was hospitalised, he refused to eat, and in 1978 he died of malnutrition, his weight fallen to about 29 kilograms."
+  },
+  "lens": {
+   "ja": "ゲーデルは、理性そのものの限界を理性の内部から証明した。どんなに強い公理系にも、その内側では届かない真理がある。この結果は数学の敗北ではなく、真理が証明より広いことの発見であり、計算や知識の限界を考えるすべての議論の出発点であり続けている。",
+   "en": "Gödel proved the limits of reason from inside reason itself: however strong an axiom system, some truths lie beyond its internal reach. The result is not a defeat for mathematics but the discovery that truth is wider than proof, and it remains the starting point of every argument about the limits of computation and knowledge."
+  },
+  "related": [
+   "m30",
+   "m28",
+   "m29"
+  ],
+  "rooms": []
+ },
+ "m57": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Cook's paper",
+     "ja": "クックの論文"
+    },
+    "v": "1971年"
+   },
+   {
+    "k": {
+     "en": "NP-complete problems shown by Karp",
+     "ja": "カープが示したNP完全問題"
+    },
+    "v": "21個（1972年）"
+   },
+   {
+    "k": {
+     "en": "Prize",
+     "ja": "懸賞金"
+    },
+    "v": "100万ドル（2000年、クレイ数学研究所）"
+   }
+  ],
+  "mechanism": {
+   "en": "P is the class of problems that can be solved quickly; NP is the class whose answers, once given, can be checked quickly. The P versus NP problem asks whether these two classes coincide. If even one of the hardest problems, the NP-complete ones, could be solved quickly, every problem in NP could be. The problem is unsolved.",
+   "ja": "Pは速く解ける問題の集まり、NPは答えが与えられれば速く確かめられる問題の集まりである。P対NP問題は、この2つが一致するかどうかを問う。NP完全と呼ばれる最難関の問題が1つでも速く解ければ、NPの問題はすべて速く解けることになる。これは未解決の問題である。"
+  },
+  "story": {
+   "en": "In 1971 Stephen Cook of the University of Toronto presented the concept of NP-completeness in a paper, showing that the satisfiability problem was its representative case. Leonid Levin, in the Soviet Union, reached the same concept independently. In 1972 Richard Karp showed that 21 further problems, including the travelling salesperson problem, were also NP-complete, and the question moved to the centre of computer science. In 2000 the Clay Mathematics Institute made it a Millennium Prize Problem with one million dollars attached, but there is still neither a proof nor a disproof.",
+   "ja": "1971年、トロント大学のスティーブン・クックが論文でNP完全性の概念を提示し、充足可能性問題がその代表であることを示した。レオニード・レヴィンもソ連で独立に同じ概念へ到達した。1972年にはリチャード・カープが、巡回セールスマン問題など21の問題もNP完全であることを示し、この問いは計算機科学の中心に躍り出た。2000年、クレイ数学研究所がミレニアム懸賞問題の一つに選び100万ドルを懸けたが、今も証明も反証もない。"
+  },
+  "lens": {
+   "en": "The asymmetry between solving and checking underlies the security of cryptography, the limits of optimization, and the difficulty of searching for mathematical proofs themselves. If P = NP, even the discovery of proofs might be automated; if P ≠ NP, those limits would for the first time be guaranteed. It is a question about what computation is.",
+   "ja": "「解く」ことと「確かめる」ことの非対称は、暗号の安全性、最適化の限界、数学の証明探索そのものの難しさを支えている。もしP=NPなら証明の発見すら自動化されうるし、P≠NPならその限界が初めて保証される。計算とは何かという問いである。"
+  },
+  "related": [
+   "m39",
+   "m41",
+   "m42"
+  ],
+  "rooms": [
+   {
+    "href": "../arcade/",
+    "label": {
+     "ja": "アーケード",
+     "en": "ARCADE"
+    },
+    "note": {
+     "ja": "計算の速さの限界は、ゲームの探索やパズルの難しさにも直結する。P対NPの問いはここにも顔を出す。",
+     "en": "The limits of computation also govern game search and puzzle difficulty — the P versus NP question shows up here too."
+    }
+   }
+  ]
+ },
+ "m58": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Conjecture presented",
+     "ja": "予想の提示"
+    },
+    "v": "1950年"
+   },
+   {
+    "k": {
+     "en": "Range proved so far",
+     "ja": "証明済みの範囲"
+    },
+    "v": "余次元1の場合（1924年、レフシェッツ）"
+   },
+   {
+    "k": {
+     "en": "Prize",
+     "ja": "懸賞金"
+    },
+    "v": "100万ドル（クレイ数学研究所）"
+   }
+  ],
+  "mechanism": {
+   "en": "On an algebraic variety — a shape defined by polynomial equations — live cohomology classes carrying topological information about its 'holes'. Those satisfying a special balancing condition are the Hodge classes, and the Hodge conjecture claims that every Hodge class is a sum, with rational coefficients, of the classes of subvarieties (algebraic cycles). It is an unsolved conjecture.",
+   "ja": "代数多様体（多項式の方程式で定まる図形）の上には、位相的な「穴」の情報を担うコホモロジー類がある。そのうち特別な条件を満たす類がホッジ類で、ホッジ予想は、すべてのホッジ類が部分多様体（代数的サイクル）の類の有理数係数の和で表せるという主張である。未解決の予想である。"
+  },
+  "story": {
+   "en": "The Scottish mathematician William Hodge spent the 1930s and 1940s bringing his theory of harmonic integrals into algebraic geometry. As its culmination, he presented this conjecture in his address to the International Congress of Mathematicians held in Cambridge, Massachusetts, in 1950. The case of codimension one (divisors) had already been proved by Lefschetz in 1924, but the general case remains largely untouched. In 2000 it became one of the Clay Mathematics Institute's Millennium Prize Problems and is regarded as a central conjecture of algebraic geometry.",
+   "ja": "スコットランドの数学者ウィリアム・ホッジは1930年代から40年代にかけ、調和積分の理論を代数幾何へ持ち込む研究を進めた。その集大成として、1950年にアメリカのケンブリッジで開かれた国際数学者会議の講演でこの予想を提示した。余次元1の場合（因子の場合）は1924年のレフシェッツの定理で証明済みだが、一般の場合は今もほとんど手つかずである。2000年にクレイ数学研究所のミレニアム懸賞問題となり、代数幾何学の中心予想の一つとされる。"
+  },
+  "lens": {
+   "en": "How far do the 'holes' measurable by topology and the shapes drawable by equations coincide? The conjecture claims that a class meeting an analytic condition must always have an algebraic substance behind it, placing at the heart of algebraic geometry the dream of capturing a shape's invisible skeleton with equations.",
+   "ja": "位相で測れる「穴」の情報と、方程式で描ける図形は、どこまで一致するのか。予想は、解析的な条件を満たす類は必ず代数的な実体を持つと主張し、図形の「見えない骨格」を方程式で捕まえるという夢を、代数幾何学の中心に置いた。"
+  },
+  "related": [
+   "m55",
+   "m08",
+   "m31"
+  ],
+  "rooms": []
+ },
+ "m59": {
+  "numbers": [
+   {
+    "k": {
+     "en": "First paper",
+     "ja": "最初の論文"
+    },
+    "v": "1963年（続編は1965年）"
+   },
+   {
+    "k": {
+     "en": "Point where the L-function is examined",
+     "ja": "L関数を調べる点"
+    },
+    "v": "s=1"
+   },
+   {
+    "k": {
+     "en": "Prize",
+     "ja": "懸賞金"
+    },
+    "v": "100万ドル（クレイ数学研究所）"
+   }
+  ],
+  "mechanism": {
+   "en": "The rational points on an elliptic curve form a group, and its 'rank' counts the independent rational points of infinite order. The L-function, built from the numbers of points modulo each prime, concentrates information about the curve in its behaviour at s = 1. The conjecture claims that the rank equals the order of the zero of the L-function at s = 1. It is an unsolved conjecture.",
+   "ja": "楕円曲線の有理点全体は群を作り、その「階数」は無限に続く独立な有理点の個数を測る。一方、各素数での点の個数から組み立てられるL関数は、s=1での振る舞いに曲線の情報を集約する。予想は、階数がL関数のs=1における零点の位数と一致するという主張である。未解決の予想である。"
+  },
+  "story": {
+   "en": "In the early 1960s, Bryan Birch and Peter Swinnerton-Dyer at the University of Cambridge used the EDSAC computer of the day to count, prime by prime, the points on many elliptic curves. From that data they published, in papers of 1963 and 1965, the conjecture that the abundance of rational points is mirrored in the behaviour of the L-function. Classical questions such as the congruent number problem are known to be readable through this conjecture. It became a Millennium Prize Problem in 2000, but proof so far covers only special cases, such as rank zero and one.",
+   "ja": "1960年代前半、ケンブリッジ大学のブライアン・バーチとピーター・スウィンナートン・ダイアーは、当時の計算機EDSACを使って多数の楕円曲線について素数ごとの点の個数を数える数値実験を行った。そのデータから、有理点の多さがL関数の振る舞いに映るという予想を、1963年と1965年の論文で発表した。合同数問題のような古典的な問いも、この予想を通すと読み解けることが知られている。2000年にミレニアム懸賞問題の一つとなったが、証明されたのは階数0と1の場合など一部にとどまる。"
+  },
+  "lens": {
+   "en": "Local counting at finitely many primes deciding the global shape of a curve — the conjecture states, in its sharpest form, number theory's dream that the data of the parts mirrors the whole. That it was born from numerical experiments on a computer also changed how mathematics itself advances.",
+   "ja": "有限個の素数での「局所的」な数え上げが、曲線全体の「大域的」な姿を決める——予想は、部分のデータが全体を映すという数論の夢を、最も鋭い形で述べたものだ。計算機の数値実験から生まれた予想である点も、数学の進み方を変えた。"
+  },
+  "related": [
+   "m32",
+   "m08",
+   "m05"
+  ],
+  "rooms": []
+ },
+ "m60": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Yang and Mills's paper",
+     "ja": "ヤンとミルズの論文"
+    },
+    "v": "1954年"
+   },
+   {
+    "k": {
+     "en": "The mass gap",
+     "ja": "質量ギャップ"
+    },
+    "v": "Δ>0（最も軽い粒子にも正の質量）"
+   },
+   {
+    "k": {
+     "en": "Prize",
+     "ja": "懸賞金"
+    },
+    "v": "100万ドル（クレイ数学研究所）"
+   }
+  ],
+  "mechanism": {
+   "en": "Yang–Mills theory extends the gauge theory of electromagnetism to non-abelian symmetry and underlies the Standard Model of particle physics. What is asked is a mathematically rigorous construction of this theory as a quantum theory, together with a proof that even the lightest particle has a positive lower bound on its mass — the mass gap, Δ > 0. The problem is unsolved.",
+   "ja": "ヤン＝ミルズ理論は、電磁気学のゲージ理論を非可換な対称性へ広げた場の理論で、素粒子の標準模型の土台である。求められているのは、この理論を量子論として数学的に厳密に構成することと、最も軽い粒子でも質量に正の下限がある（質量ギャップΔ>0）ことの証明である。未解決である。"
+  },
+  "story": {
+   "en": "In 1954 Chen Ning Yang and Robert Mills published a paper generalising the gauge symmetry behind electromagnetism to non-abelian groups. At first the theory seemed to predict massless particles and to clash with experiment, but it later became the foundation for describing the weak and strong forces and the core of the Standard Model of particle physics. For all its physical success, a rigorous construction of the quantum theory still does not exist. In 2000, proving existence and explaining the mass gap were made a Millennium Prize Problem.",
+   "ja": "1954年、楊振寧（チェンニン・ヤン）とロバート・ミルズは、電磁気学を支えるゲージ対称性を非可換群へ一般化した論文を発表した。当初は質量ゼロの粒子を予言するように見え、実験と合わないとされたが、後に弱い力と強い力の記述の基礎となり、素粒子の標準模型の中核になった。物理学としては大成功を収めた一方、その量子論の厳密な構成は今も存在しない。2000年、存在の証明と質量ギャップの説明がミレニアム懸賞問題に選ばれた。"
+  },
+  "lens": {
+   "en": "A theory unshaken by experiment still cannot, mathematically, be said to 'exist'. The mass gap sits at the heart of a puzzle — the fields carrying the force may be light, yet the particles that actually appear have a floor to their mass — and the problem measures the distance between physical success and mathematical rigour.",
+   "ja": "実験では揺るがない理論が、数学の上ではまだ「存在する」と言えない。質量ギャップは、力を運ぶ場そのものは軽くても、実際に現れる粒子には重さの下限があるという不思議の核心であり、物理の成功と数学の厳密さの距離を測る物差しになっている。"
+  },
+  "related": [
+   "m14",
+   "m08",
+   "m29"
+  ],
+  "rooms": [
+   {
+    "href": "../stars/",
+    "label": {
+     "ja": "宇宙",
+     "en": "COSMOS"
+    },
+    "note": {
+     "ja": "素粒子に質量がある理由は、宇宙の始まりの姿にも関わる。宇宙の部屋で天体と素粒子の世界をたどる。",
+     "en": "Why particles have mass also concerns the early universe. Trace the world of celestial bodies and particles in the COSMOS room."
+    }
+   }
+  ]
+ },
+ "m61": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Navier's equations",
+     "ja": "ナビエの方程式"
+    },
+    "v": "1822年"
+   },
+   {
+    "k": {
+     "en": "Stokes's formulation",
+     "ja": "ストークスの整備"
+    },
+    "v": "1845年"
+   },
+   {
+    "k": {
+     "en": "Dimensions solved",
+     "ja": "解決済みの次元"
+    },
+    "v": "2次元まで（3次元は未解決）"
+   }
+  ],
+  "mechanism": {
+   "en": "The Navier–Stokes equations are partial differential equations describing how the velocity and pressure of a viscous fluid — water or air — change. The Clay problem asks, in three dimensions, whether a solution starting from smooth initial conditions remains smooth for all time, or whether the velocity can diverge to infinity in finite time (blow up). It is unsolved.",
+   "ja": "ナビエ＝ストークス方程式は、粘性を持つ流体（水や空気）の速度と圧力の変化を書く偏微分方程式である。クレイの問題は、3次元で、なめらかな初期条件から出発した解がいつまでもなめらかなまま存在するか、それとも有限時間で速度が無限大に発散する（爆発する）かを問う。未解決である。"
+  },
+  "story": {
+   "en": "Navier in France derived the equations in 1822, and in 1845 Stokes in England put the treatment of viscosity in order, giving them their modern form. Ever since, from weather forecasting to aircraft design, the equations have been solved numerically every day. Yet in three dimensions mathematics offers no guarantee that a solution never breaks down midway. In two dimensions, existence and smoothness were proved by Ladyzhenskaya and others; the difficulty is specific to three dimensions. In 2000 the problem became one of the Millennium Prize Problems.",
+   "ja": "1822年にフランスのナビエが方程式を導き、1845年にイギリスのストークスが粘性の扱いを整えて現在の形になった。以来、天気予報から航空機の設計まで、この方程式は数値計算で日常的に解かれている。しかし3次元では、解が途中で破綻しないという保証が数学的には得られていない。2次元の場合にはラディゼンスカヤらによって解の存在となめらかさが証明済みで、難しさは3次元に特有である。2000年にミレニアム懸賞問題の一つに選ばれた。"
+  },
+  "lens": {
+   "en": "Equations used every day, agreeing well with experiment, have not even been proved to 'always have a solution'. The key to understanding turbulence — the irregular swirling of fluids — lies here too, and the gap between engineering trust and mathematical guarantee survives inside the most familiar of physical phenomena.",
+   "ja": "毎日使われ、実験ともよく合う方程式が、「いつも解ける」ことすら証明されていない。乱流——流体の不規則な渦の振る舞い——を理解する鍵もここにあり、工学の信頼と数学の保証の間の溝が、最も身近な物理現象の中に残っている。"
+  },
+  "related": [
+   "m38",
+   "m25",
+   "m08"
+  ],
+  "rooms": [
+   {
+    "href": "../earth/",
+    "label": {
+     "ja": "地球と生命",
+     "en": "Earth & Life"
+    },
+    "note": {
+     "ja": "大気と海の流れはナビエ＝ストークス方程式の領分。天気と気候の限界もこの方程式から来る。",
+     "en": "Atmosphere and ocean flows are Navier–Stokes territory; the limits of weather and climate prediction come from these equations."
+    }
+   }
+  ]
+ },
+ "m62": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Verified up to",
+     "ja": "検証済みの範囲"
+    },
+    "v": "2^71 ≈ 2.36×10^21（2025年、バリナ）"
+   },
+   {
+    "k": {
+     "en": "Steps for 27",
+     "ja": "例：27の歩数"
+    },
+    "v": "111回の操作で1に到達（最大値9232）"
+   },
+   {
+    "k": {
+     "en": "Partial progress",
+     "ja": "部分的成果"
+    },
+    "v": "2019年 タオ「ほとんど全ての軌道」"
+   }
+  ],
+  "mechanism": {
+   "en": "Take a positive integer: if it is even, halve it; if it is odd, triple it and add 1, and repeat. Starting from 27, the values swell as high as 9,232 before falling, reaching 1 after 111 steps. The claim that every starting number eventually enters the loop 4 → 2 → 1 is the Collatz conjecture — and it remains unsolved.",
+   "ja": "正の整数に、偶数なら2で割り、奇数なら3倍して1を足す操作を繰り返す。27から始めると値は一度9232まで膨らみ、111回の操作の末に1へ届く。どんな数から始めても最後は4→2→1の輪に入る、というのがコラッツ予想であり、未解決である。"
+  },
+  "story": {
+   "en": "In 1937 the German mathematician Lothar Collatz is said to have proposed this process, though its origins are disputed and the exact source is uncertain. The rule is simple enough for a child to follow, yet no proof has been found in over 85 years; Erdős remarked that mathematics was not yet ready for such problems. Computer checks reached 2^68 in 2020, and in 2025 David Barina pushed the verified range to 2^71 (about 2.36×10^21). In 2019 Terence Tao showed that almost all orbits eventually fall to almost bounded values — the closest approach yet, but not a full solution. The conjecture remains unsolved.",
+   "ja": "1937年、ドイツのローター・コラッツがこの操作を提示したとされるが、起源には諸説があり、正確な出どころは定かでない。規則は小学生でも追えるのに証明は85年以上見つからず、エルデシュは「数学はまだこの問題の準備ができていない」と評した。計算機による検証は2020年に2の68乗まで進み、2025年にはバリナが2の71乗（約2.36×10の21乗）まで押し広げた。2019年にはテレンス・タオが「ほとんど全ての数」の軌道はほぼ有界な値まで下がると示し、全面解決ではないが予想に最も迫る結果となった。それでも一般の証明はなく、予想は未解決のままである。"
+  },
+  "lens": {
+   "en": "Few problems separate a simple rule from a hard proof so starkly. Values balloon upward, yet always come back down, and no one can explain why; computation alone keeps advancing. It is the most accessible example of unpredictable behaviour arising from a simple rule.",
+   "ja": "規則の単純さと証明の難しさがこれほど離れた問題は珍しい。途中で値が大きく膨らむのに必ず落ちてくる——その理由を誰も説明できないまま、計算だけが先へ進んでいく。単純な規則から予測できない振る舞いが生まれることの、最も手近な実例である。"
+  },
+  "related": [
+   "m06",
+   "m02",
+   "m39"
+  ],
+  "rooms": []
+ },
+ "m63": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Date of the letter",
+     "ja": "手紙の日付"
+    },
+    "v": "1742年6月7日（ゴールドバッハ→オイラー）"
+   },
+   {
+    "k": {
+     "en": "Verified up to",
+     "ja": "検証済みの範囲"
+    },
+    "v": "4×10^18 までの全ての偶数（2014年）"
+   },
+   {
+    "k": {
+     "en": "Weak form solved",
+     "ja": "弱い形の解決"
+    },
+    "v": "2013年 エルフゴット"
+   }
+  ],
+  "mechanism": {
+   "en": "Every even number greater than 2 can be written as a sum of two primes: 28 = 5 + 23, 100 = 3 + 97, and so on. No pattern is visible in the sequence of primes, yet whenever an even number is split in two, a pair of primes is always waiting. That is the claim — and it is unsolved.",
+   "ja": "2より大きい偶数は、必ず2つの素数の和として書ける、という予想である。たとえば28=5+23、100=3+97のように、実際に試すと常に成り立つ。素数の並びには規則が見えないのに、偶数を2つに割る先には必ず素数の組が待っている、という内容で、未解決である。"
+  },
+  "story": {
+   "en": "On 7 June 1742, Christian Goldbach, writing from Moscow, told Euler in Berlin that every integer greater than 2 seemed to be a sum of three primes. Euler replied that this was equivalent to saying every even number is a sum of two primes, and confessed he regarded it as a completely certain theorem, although he could not prove it. The weaker sibling — every odd number greater than 5 is a sum of three primes — was proved by Harald Helfgott in 2013. The strong form has been checked by computer for every even number up to 4×10^18, but no general proof exists: it remains unsolved.",
+   "ja": "1742年6月7日、モスクワのゴールドバッハはベルリンのオイラーへ手紙を書き、「2より大きい数は3つの素数の和で書ける」と述べた。オイラーは返信で、これが「偶数は2つの素数の和」と等しいことを示し、「全く確かな定理だと考えるが証明できない」と認めた。姉妹編の弱い形——5より大きい奇数は3つの素数の和——は、2013年にハラルド・エルフゴットが証明を完成させた。強い形は計算機で4×10の18乗までの全ての偶数で確かめられているが、一般の証明はなく未解決である。"
+  },
+  "lens": {
+   "en": "Primes are the atoms of the multiplicative world, yet in the additive world they behave with surprising evenness. This conjecture claims that beneath the apparent randomness of the primes lies an additive order. In more than 280 years, not one counterexample has appeared.",
+   "ja": "素数は掛け算の世界の原子だが、足し算の世界では驚くほど均等に振る舞う。この予想は、でたらめに見える素数の分布の底に、足し算についての秩序が隠れていると主張する。280年以上、反例は1つも見つかっていない。"
+  },
+  "related": [
+   "m02",
+   "m05",
+   "m64"
+  ],
+  "rooms": []
+ },
+ "m64": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Zhang's bound",
+     "ja": "張益唐の間隔"
+    },
+    "v": "70,000,000 以下（2013年）"
+   },
+   {
+    "k": {
+     "en": "Current bound",
+     "ja": "現在の間隔"
+    },
+    "v": "246（2014年、ポリマス8b）"
+   },
+   {
+    "k": {
+     "en": "The target gap",
+     "ja": "目標の間隔"
+    },
+    "v": "2（未解決）"
+   }
+  ],
+  "mechanism": {
+   "en": "Pairs of primes differing by 2 — (3, 5), (5, 7), (11, 13) — are called twin primes. Primes themselves grow sparser as numbers increase, yet twin pairs are conjectured to keep appearing forever. The conjecture pits that thinning-out, quantified by the prime number theorem, against the pairs' persistence — and it is unsolved.",
+   "ja": "（3,5）、（5,7）、（11,13）のように、差が2の素数の組を双子素数という。数が大きくなるにつれて素数自体がまばらになるのに、双子素数は尽きることなく現れ続けると予想されている。素数定理が示す疎らさと、ペアのしぶとさのせめぎ合いがこの予想であり、未解決である。"
+  },
+  "story": {
+   "en": "Whether twin primes are infinite had been wondered since antiquity, but it was Alphonse de Polignac in France who in 1849 conjectured the general form: prime pairs at every even gap 2k occur infinitely often. Little progress followed until 2013, when the little-known Yitang Zhang proved that infinitely many prime pairs are separated by less than 70 million. The gap was not 2, but a finite gap recurring infinitely often was itself a first. The online collaboration Polymath8b then combined his work with Maynard's method and, in 2014, shrank the gap to 246. The crucial gap of 2 is still unreached: the conjecture remains unsolved.",
+   "ja": "双子素数が無限にあるかは古代から問われてきたが、一般形——差が2kの素数ペアも無限にある——を1849年に予想したのがフランスのド・ポリニャックである。長く手がかりがなかったが、2013年、無名に近かった張益唐が「間隔が7000万以下の素数ペアが無限にある」と証明し、世界を驚かせた。間隔は2ではないが、「有限の間隔が無限に現れる」こと自体が初めて示されたのである。その後、オンライン共同研究ポリマス8bがメイナードの方法と合わせ、2014年に間隔を246まで縮めた。だが肝心の2には届いておらず、予想は未解決のままである。"
+  },
+  "lens": {
+   "en": "Even as primes scatter ever more thinly toward infinity, do infinitely many keep a partner right beside them? The question asks how thinning out on average can coexist with closeness locally. The bound has come down to 246 — yet the final 2 is the farthest of all.",
+   "ja": "素数が無限に遠くまで散らばっていく中でも、すぐ隣に相方がいる組が無限に残るかどうか。この問いは、素数の分布が「平均的には薄まる」ことと「局所的には寄り添う」ことの両立を問うている。246まで来ても、最後の2が最も遠い。"
+  },
+  "related": [
+   "m02",
+   "m05",
+   "m63"
+  ],
+  "rooms": []
+ },
+ "m65": {
+  "numbers": [
+   {
+    "k": {
+     "en": "Euler's formula",
+     "ja": "多面体公式"
+    },
+    "v": "V−E+F=2（1750年）"
+   },
+   {
+    "k": {
+     "en": "Genus of a doughnut",
+     "ja": "ドーナツの穴（種数）"
+    },
+    "v": "1（コーヒーカップと同じ）"
+   },
+   {
+    "k": {
+     "en": "Genus of a sphere",
+     "ja": "球の種数"
+    },
+    "v": "0"
+   }
+  ],
+  "mechanism": {
+   "en": "Topology looks only at properties unchanged when a shape is stretched or bent. Cutting and gluing are forbidden, so the number of holes cannot change. A doughnut, with one hole, and a coffee cup, whose handle has one hole, count as the same shape in this view. That hole count, the genus, fixes the shape's skeleton.",
+   "ja": "トポロジーでは、図形を伸ばしたり曲げたりしても変わらない性質だけを見る。切ったり貼ったりはしないので、穴の数は変わらない。穴が1つのドーナツと、取っ手の穴が1つのコーヒーカップは、この見方では「同じ形」になる。穴の数を種数といい、形の骨格を決める。"
+  },
+  "story": {
+   "en": "The starting point is Euler's polyhedron formula V − E + F = 2, stated in a 1750 letter from Berlin to Goldbach: for a cube, 8 − 12 + 6 = 2, and the value did not change with the shape. In the later 19th century Riemann and others began classifying surfaces by their number of holes, and this 'geometry without measurement' became a field of its own. It later spread to knot theory and, from the 2010s, to topological data analysis (TDA), forming the common ground beneath problems such as the Möbius strip and the Poincaré conjecture.",
+   "ja": "出発点は1750年、ベルリンのオイラーがゴールドバッハへの手紙で述べた多面体公式 V−E+F=2（頂点−辺＋面）である。立方体なら8−12+6=2と、形を変えてもこの量は変わらなかった。19世紀後半、リーマンらが穴の数で曲面を分類し始め、この「量らない幾何学」は独立した分野になった。やがて結び目の分類や、2010年代以降のデータ解析（TDA＝位相的データ解析）へも広がり、メビウスの帯やポアンカレ予想といった個々の問題の共通の土台になっている。"
+  },
+  "lens": {
+   "en": "Discard length and angle, and what remains — connectedness and holes — is the most stubborn part of a shape. The moment you stop measuring, a doughnut and a cup become the same: deciding identity by what survives change is a viewpoint that now informs classification and data analysis far beyond mathematics.",
+   "ja": "長さや角度を捨てると、残るのは「つながり方」と「穴」という、形の最も頑固な部分である。測ることをやめた途端、ドーナツとカップが同じに見える——ものの同一性を「何が変わっても残るか」で決める視点は、数学の外の分類やデータの見方にも効いている。"
+  },
+  "related": [
+   "m21",
+   "m23",
+   "m31"
   ],
   "rooms": []
  }

@@ -17,7 +17,7 @@ window.MATH_CORE = [
   },
   "img": "img/m01.webp",
   "credit": "Image: Bakhshali manuscript.jpg — Public domain, National Geographic, via Wikimedia Commons",
-  "brain": "ha0"
+  "brain": ""
  },
  {
   "id": "m02",
@@ -37,7 +37,7 @@ window.MATH_CORE = [
   },
   "img": "img/m02.webp",
   "credit": "Image: P. Oxy. I 29.jpg — Public domain, Euclid, via Wikimedia Commons",
-  "brain": "ha1"
+  "brain": ""
  },
  {
   "id": "m03",
@@ -57,7 +57,7 @@ window.MATH_CORE = [
   },
   "img": "img/m03.webp",
   "credit": "Image: Domenico-Fetti Archimedes 1620.jpg — Public domain, Domenico Fetti, via Wikimedia Commons",
-  "brain": "ha2"
+  "brain": ""
  },
  {
   "id": "m04",
@@ -77,7 +77,7 @@ window.MATH_CORE = [
   },
   "img": "img/m04.webp",
   "credit": "Image: Liber abbaci magliab f124r.jpg — Public domain, See Commons file page, via Wikimedia Commons",
-  "brain": "ha3"
+  "brain": ""
  },
  {
   "id": "m05",
@@ -97,7 +97,7 @@ window.MATH_CORE = [
   },
   "img": "img/m05.webp",
   "credit": "Image: Ulam Spiral from 1 to 3976036.png — CC BY-SA 4.0, Vukan J, via Wikimedia Commons",
-  "brain": "ha4"
+  "brain": ""
  },
  {
   "id": "m06",
@@ -117,7 +117,7 @@ window.MATH_CORE = [
   },
   "img": "img/m06.webp",
   "credit": "Image: MarinMersenneDuflos.jpg — Public domain, Claude Duflos, via Wikimedia Commons",
-  "brain": "ha5"
+  "brain": ""
  },
  {
   "id": "m07",
@@ -137,7 +137,7 @@ window.MATH_CORE = [
   },
   "img": "img/m07.webp",
   "credit": "Image: Srinivasa Ramanujan - OPC - 2 (cleaned).jpg — Public domain, Konrad Jacobs, via Wikimedia Commons",
-  "brain": "ha6"
+  "brain": ""
  },
  {
   "id": "m08",
@@ -157,7 +157,7 @@ window.MATH_CORE = [
   },
   "img": "img/m08.webp",
   "credit": "Image: Portrait of Bernhard Riemann (1826-1866), Mathematician (2551069295).jpg — No restrictions, Smithsonian Institution from United States, via Wikimedia Commons",
-  "brain": "ha7"
+  "brain": ""
  },
  {
   "id": "m09",
@@ -177,7 +177,7 @@ window.MATH_CORE = [
   },
   "img": "img/m09.webp",
   "credit": "Image: Bodleian MS. Huntington 214 roll332 frame36.jpg — Public domain, Muḥammad ibn Musa al-Khwarizmi, via Wikimedia Commons",
-  "brain": "ha8"
+  "brain": ""
  },
  {
   "id": "m10",
@@ -197,7 +197,7 @@ window.MATH_CORE = [
   },
   "img": "img/m10.webp",
   "credit": "Image: Girolamo Cardano.jpg — CC BY-SA 3.0, Yazhang, via Wikimedia Commons",
-  "brain": "ha9"
+  "brain": ""
  },
  {
   "id": "m11",
@@ -217,7 +217,7 @@ window.MATH_CORE = [
   },
   "img": "img/m11.webp",
   "credit": "Image: Argand.png — CC BY-SA 3.0, Ekul81, via Wikimedia Commons",
-  "brain": "haa"
+  "brain": ""
  },
  {
   "id": "m12",
@@ -237,7 +237,7 @@ window.MATH_CORE = [
   },
   "img": "img/m12.webp",
   "credit": "Image: Évariste Galois par son frère.jpg — Public domain, Alfred Galois, via Wikimedia Commons",
-  "brain": "hab"
+  "brain": ""
  },
  {
   "id": "m13",
@@ -257,7 +257,7 @@ window.MATH_CORE = [
   },
   "img": "img/m13.webp",
   "credit": "Image: Napier's Bones circa 1700, Computer History Museum.jpg — CC BY-SA 4.0, The wub, via Wikimedia Commons",
-  "brain": "hac"
+  "brain": ""
  },
  {
   "id": "m14",
@@ -277,7 +277,7 @@ window.MATH_CORE = [
   },
   "img": "img/m14.webp",
   "credit": "Image: Emmy Noether.jpg — Public domain, Unknown author Unknown author Publisher: Mathematical Association of America [3] , Brooklyn Museum [4] , Agnes Scott College [5] , [6], via Wikimedia Commons",
-  "brain": "had"
+  "brain": ""
  },
  {
   "id": "m15",
@@ -297,7 +297,7 @@ window.MATH_CORE = [
   },
   "img": "img/m15.webp",
   "credit": "Image: Bust of Pythagoras at the Capitoline Museum.jpg — CC BY-SA 4.0, Cmick25, via Wikimedia Commons",
-  "brain": "hae"
+  "brain": ""
  },
  {
   "id": "m16",
@@ -317,7 +317,7 @@ window.MATH_CORE = [
   },
   "img": "img/m16.webp",
   "credit": "Image: Euclidi Megaren (Euclide) - Studiolo di Federico da Montefeltro.jpg — Public domain, Justus van Gent / Pedro Berruguete, via Wikimedia Commons",
-  "brain": "haf"
+  "brain": ""
  },
  {
   "id": "m17",
@@ -337,7 +337,7 @@ window.MATH_CORE = [
   },
   "img": "img/m17.webp",
   "credit": "Image: Portrait of Eratosthenes.png — Public domain, See Commons file page, via Wikimedia Commons",
-  "brain": "hag"
+  "brain": ""
  },
  {
   "id": "m18",
@@ -357,7 +357,7 @@ window.MATH_CORE = [
   },
   "img": "img/m18.webp",
   "credit": "Image: Frans Hals - Portret van René Descartes.jpg — Public domain, After Frans Hals, via Wikimedia Commons",
-  "brain": "hah"
+  "brain": ""
  },
  {
   "id": "m19",
@@ -377,7 +377,7 @@ window.MATH_CORE = [
   },
   "img": "img/m19.webp",
   "credit": "Image: Nikolai Lobachevsky.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": "hai"
+  "brain": ""
  },
  {
   "id": "m20",
@@ -397,7 +397,7 @@ window.MATH_CORE = [
   },
   "img": "img/m20.webp",
   "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
-  "brain": "haj"
+  "brain": ""
  },
  {
   "id": "m21",
@@ -417,7 +417,7 @@ window.MATH_CORE = [
   },
   "img": "img/m21.webp",
   "credit": "Image: Möbius strip.jpg — CC BY-SA 3.0, David Benbennick, via Wikimedia Commons",
-  "brain": "hak"
+  "brain": ""
  },
  {
   "id": "m22",
@@ -437,7 +437,7 @@ window.MATH_CORE = [
   },
   "img": "img/m22.webp",
   "credit": "Image: Mandelbrot Set Image 03.png — CC0, Aokoroko, via Wikimedia Commons",
-  "brain": "hal"
+  "brain": ""
  },
  {
   "id": "m23",
@@ -457,7 +457,7 @@ window.MATH_CORE = [
   },
   "img": "img/m23.webp",
   "credit": "Image: Konigsberg bridges.png — CC BY-SA 3.0, Bogdan Giuşcă, via Wikimedia Commons",
-  "brain": "ham"
+  "brain": ""
  },
  {
   "id": "m24",
@@ -477,7 +477,7 @@ window.MATH_CORE = [
   },
   "img": "img/m24.webp",
   "credit": "Image: Parthenon from west.jpg — Public domain, User:Mountain, via Wikimedia Commons",
-  "brain": "han"
+  "brain": ""
  },
  {
   "id": "m25",
@@ -497,7 +497,7 @@ window.MATH_CORE = [
   },
   "img": "img/m25.webp",
   "credit": "Image: GodfreyKneller-IsaacNewton-1689.jpg — Public domain, Godfrey Kneller, via Wikimedia Commons",
-  "brain": "hao"
+  "brain": ""
  },
  {
   "id": "m26",
@@ -517,7 +517,7 @@ window.MATH_CORE = [
   },
   "img": "img/m26.webp",
   "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
-  "brain": "hap"
+  "brain": ""
  },
  {
   "id": "m27",
@@ -537,7 +537,7 @@ window.MATH_CORE = [
   },
   "img": "img/m27.webp",
   "credit": "Image: Joseph Fourier.jpg — Public domain, Amédée Félix Barthélemy Geille / After Julien-Léopold Boilly, via Wikimedia Commons",
-  "brain": "haq"
+  "brain": ""
  },
  {
   "id": "m28",
@@ -557,7 +557,7 @@ window.MATH_CORE = [
   },
   "img": "img/m28.webp",
   "credit": "Image: George Cantor (Kunstbibliothek Berlin) - crop.jpg — Public domain, Ferdinand Anders-Paltzow / Otto Zeth, via Wikimedia Commons",
-  "brain": "har"
+  "brain": ""
  },
  {
   "id": "m29",
@@ -577,7 +577,7 @@ window.MATH_CORE = [
   },
   "img": "img/m29.webp",
   "credit": "Image: Hilbert.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": "has"
+  "brain": ""
  },
  {
   "id": "m30",
@@ -597,7 +597,7 @@ window.MATH_CORE = [
   },
   "img": "img/m30.webp",
   "credit": "Image: Young Kurt Gödel as a student in 1925.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": "hat"
+  "brain": ""
  },
  {
   "id": "m31",
@@ -617,7 +617,7 @@ window.MATH_CORE = [
   },
   "img": "img/m31.webp",
   "credit": "Image: Grigori Perelman, 1993 (re-scanned) (cropped).jpg — CC BY-SA 4.0, George Bergman, via Wikimedia Commons",
-  "brain": "hau"
+  "brain": ""
  },
  {
   "id": "m32",
@@ -637,7 +637,7 @@ window.MATH_CORE = [
   },
   "img": "img/m32.webp",
   "credit": "Image: Andrew wiles1-3.jpg — Attribution, \"copyright C. J. Mozzochi, Princeton N.J\", via Wikimedia Commons",
-  "brain": "hav"
+  "brain": ""
  },
  {
   "id": "m33",
@@ -657,7 +657,7 @@ window.MATH_CORE = [
   },
   "img": "img/m33.webp",
   "credit": "Image: Blaise Pascal Versailles.JPG — Public domain, unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691 [réf. nécessaire] ., via Wikimedia Commons",
-  "brain": "haw"
+  "brain": ""
  },
  {
   "id": "m34",
@@ -677,7 +677,7 @@ window.MATH_CORE = [
   },
   "img": "img/m34.webp",
   "credit": "Image: ThomasBayes.png — CC BY-SA 4.0, Mark Riehl, via Wikimedia Commons",
-  "brain": "hax"
+  "brain": ""
  },
  {
   "id": "m35",
@@ -697,7 +697,7 @@ window.MATH_CORE = [
   },
   "img": "img/m35.webp",
   "credit": "Image: Carl Friedrich Gauß (10 DM).jpg — CC BY-SA 3.0, Deutsche Bundesbank, via Wikimedia Commons",
-  "brain": "hay"
+  "brain": ""
  },
  {
   "id": "m36",
@@ -717,7 +717,7 @@ window.MATH_CORE = [
   },
   "img": "img/m36.webp",
   "credit": "Image: Domestic goat portrait.jpg — CC BY-SA 3.0, Von.grzanka, via Wikimedia Commons",
-  "brain": "haz"
+  "brain": ""
  },
  {
   "id": "m37",
@@ -737,7 +737,7 @@ window.MATH_CORE = [
   },
   "img": "img/m37.webp",
   "credit": "Image: John Forbes Nash, Jr..jpg — CC BY-SA 3.0, Economicforum, via Wikimedia Commons",
-  "brain": "hb0"
+  "brain": ""
  },
  {
   "id": "m38",
@@ -757,7 +757,7 @@ window.MATH_CORE = [
   },
   "img": "img/m38.webp",
   "credit": "Image: Lorenz attractor.png — CC BY-SA 2.5, See Commons file page, via Wikimedia Commons",
-  "brain": "hb1"
+  "brain": ""
  },
  {
   "id": "m39",
@@ -777,7 +777,7 @@ window.MATH_CORE = [
   },
   "img": "img/m39.webp",
   "credit": "Image: Alan Turing (1951).jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
-  "brain": "hb2"
+  "brain": ""
  },
  {
   "id": "m40",
@@ -797,7 +797,7 @@ window.MATH_CORE = [
   },
   "img": "img/m40.webp",
   "credit": "Image: Claude Shannon 1958 MIT portrait cropped.jpg — Public domain, MIT Photo Service, digitized by the MIT Museum, via Wikimedia Commons",
-  "brain": "hb3"
+  "brain": ""
  },
  {
   "id": "m41",
@@ -817,7 +817,7 @@ window.MATH_CORE = [
   },
   "img": "img/m41.webp",
   "credit": "Image: EnigmaMachine.jpg — Public domain, Karsten Sperling , http://spiff.de/photo, via Wikimedia Commons",
-  "brain": "hb4"
+  "brain": ""
  },
  {
   "id": "m42",
@@ -837,7 +837,7 @@ window.MATH_CORE = [
   },
   "img": "img/m42.webp",
   "credit": "Image: Four color theorem map of Germany 1.png — CC0, Tomwsulcer, via Wikimedia Commons",
-  "brain": "hb5"
+  "brain": ""
  },
  {
   "id": "m43",
@@ -857,7 +857,7 @@ window.MATH_CORE = [
   },
   "img": "img/m43.webp",
   "credit": "Image: NEW YORK STOCK EXCHANGE 20240521.jpg — CC BY-SA 4.0, 颐园居, via Wikimedia Commons",
-  "brain": "hb6"
+  "brain": ""
  },
  {
   "id": "m44",
@@ -877,7 +877,7 @@ window.MATH_CORE = [
   },
   "img": "img/m44.webp",
   "credit": "Image: QR codes at Ding Darling Refuge.jpg — Public domain, U.S. Fish and Wildlife Service Headquarters, via Wikimedia Commons",
-  "brain": "hb7"
+  "brain": ""
  },
  {
   "id": "m45",
@@ -897,7 +897,7 @@ window.MATH_CORE = [
   },
   "img": "img/m45.webp",
   "credit": "Image: Hypatia (Charles William Mitchell).jpg — Public domain, Charles William Mitchell, via Wikimedia Commons",
-  "brain": "hb8"
+  "brain": ""
  },
  {
   "id": "m46",
@@ -917,7 +917,7 @@ window.MATH_CORE = [
   },
   "img": "img/m46.webp",
   "credit": "Image: Remise de la médaille Fields à Maryam Mirzakhani.jpg — CC BY-SA 3.0, Florian Caullery, via Wikimedia Commons",
-  "brain": "hb9"
+  "brain": ""
  },
  {
   "id": "m47",
@@ -937,7 +937,7 @@ window.MATH_CORE = [
   },
   "img": "img/m47.webp",
   "credit": "Image: Seki Kowa.jpg — Public domain, Ichinoseki City Museum, via Wikimedia Commons",
-  "brain": "hba"
+  "brain": ""
  },
  {
   "id": "m48",
@@ -957,6 +957,346 @@ window.MATH_CORE = [
   },
   "img": "img/m48.webp",
   "credit": "Image: FieldsMedalFront.jpg — Public domain, Stefan Zachow for the International Mathematical Union ; retouched by King of Hearts, via Wikimedia Commons",
-  "brain": "hbb"
+  "brain": ""
+ },
+ {
+  "id": "m49",
+  "title": {
+   "ja": "ガウス",
+   "en": "Carl Friedrich Gauss"
+  },
+  "branch": "people",
+  "year": 1777,
+  "era": {
+   "ja": "1777–1855年",
+   "en": "1777–1855"
+  },
+  "place": {
+   "ja": "ゲッティンゲン（ドイツ）",
+   "en": "Göttingen, Germany"
+  },
+  "img": "img/m49.webp",
+  "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m50",
+  "title": {
+   "ja": "オイラー",
+   "en": "Leonhard Euler"
+  },
+  "branch": "people",
+  "year": 1707,
+  "era": {
+   "ja": "1707–1783年",
+   "en": "1707–1783"
+  },
+  "place": {
+   "ja": "バーゼル→サンクトペテルブルク→ベルリン",
+   "en": "Basel → St Petersburg → Berlin"
+  },
+  "img": "img/m50.webp",
+  "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m51",
+  "title": {
+   "ja": "カントール",
+   "en": "Georg Cantor"
+  },
+  "branch": "people",
+  "year": 1845,
+  "era": {
+   "ja": "1845–1918年",
+   "en": "1845–1918"
+  },
+  "place": {
+   "ja": "ハレ（ドイツ）",
+   "en": "Halle, Germany"
+  },
+  "img": "img/m51.webp",
+  "credit": "Image: Georg Cantor (Porträt).jpg — Public domain, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m52",
+  "title": {
+   "ja": "ヒルベルト",
+   "en": "David Hilbert"
+  },
+  "branch": "people",
+  "year": 1862,
+  "era": {
+   "ja": "1862–1943年",
+   "en": "1862–1943"
+  },
+  "place": {
+   "ja": "ゲッティンゲン（ドイツ）",
+   "en": "Göttingen, Germany"
+  },
+  "img": "img/m52.webp",
+  "credit": "Image: Hilbert.jpg — Public domain, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m53",
+  "title": {
+   "ja": "チューリング",
+   "en": "Alan Turing"
+  },
+  "branch": "people",
+  "year": 1912,
+  "era": {
+   "ja": "1912–1954年",
+   "en": "1912–1954"
+  },
+  "place": {
+   "ja": "ケンブリッジ／ブレッチリー・パーク（イギリス）",
+   "en": "Cambridge / Bletchley Park, Britain"
+  },
+  "img": "img/m53.webp",
+  "credit": "Image: Alan turing header.jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m54",
+  "title": {
+   "ja": "フォン・ノイマン",
+   "en": "John von Neumann"
+  },
+  "branch": "people",
+  "year": 1903,
+  "era": {
+   "ja": "1903–1957年",
+   "en": "1903–1957"
+  },
+  "place": {
+   "ja": "ブダペスト→プリンストン（アメリカ）",
+   "en": "Budapest → Princeton, USA"
+  },
+  "img": "img/m54.webp",
+  "credit": "Image: JohnvonNeumann-LosAlamos.gif — Attribution, LANL, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m55",
+  "title": {
+   "ja": "グロタンディーク",
+   "en": "Alexander Grothendieck"
+  },
+  "branch": "people",
+  "year": 1928,
+  "era": {
+   "ja": "1928–2014年",
+   "en": "1928–2014"
+  },
+  "place": {
+   "ja": "パリ／IHÉS（フランス）",
+   "en": "Paris / IHÉS, France"
+  },
+  "img": "img/m55.webp",
+  "credit": "Image: Alexander Grothendieck.jpg — CC BY-SA 2.0 de, Konrad Jacobs, Erlangen, Copyright by MFO, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m56",
+  "title": {
+   "ja": "ゲーデル",
+   "en": "Kurt Gödel"
+  },
+  "branch": "people",
+  "year": 1906,
+  "era": {
+   "ja": "1906–1978年",
+   "en": "1906–1978"
+  },
+  "place": {
+   "ja": "ウィーン→プリンストン（アメリカ）",
+   "en": "Vienna → Princeton, USA"
+  },
+  "img": "img/m56.webp",
+  "credit": "Image: Kurt gödel.jpg — Public domain, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m57",
+  "title": {
+   "en": "P versus NP Problem",
+   "ja": "P対NP問題"
+  },
+  "branch": "discrete",
+  "year": 1971,
+  "era": {
+   "en": "1971",
+   "ja": "1971年"
+  },
+  "place": {
+   "en": "Toronto, Canada (Cook's university)",
+   "ja": "カナダ・トロント（クックの所属先）"
+  },
+  "img": "img/m57.webp",
+  "credit": "Image: P np np-complete np-hard.svg — CC BY-SA 3.0, Behnam Esfahbod, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m58",
+  "title": {
+   "en": "The Hodge Conjecture",
+   "ja": "ホッジ予想"
+  },
+  "branch": "geometry",
+  "year": 1950,
+  "era": {
+   "en": "1950",
+   "ja": "1950年"
+  },
+  "place": {
+   "en": "Cambridge, Massachusetts, USA (International Congress of Mathematicians)",
+   "ja": "アメリカ・ケンブリッジ（国際数学者会議）"
+  },
+  "img": "img/m58.webp",
+  "credit": "Image: Hodge conjecture.png — CC BY-SA 4.0, Tazerenix, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m59",
+  "title": {
+   "en": "The Birch and Swinnerton-Dyer Conjecture",
+   "ja": "バーチ＝スウィンナートン・ダイアー予想"
+  },
+  "branch": "number",
+  "year": 1960,
+  "era": {
+   "en": "Early 1960s",
+   "ja": "1960年代前半"
+  },
+  "place": {
+   "en": "University of Cambridge, England",
+   "ja": "イギリス・ケンブリッジ大学"
+  },
+  "img": "img/m59.webp",
+  "credit": "Image: BSD data plot for elliptic curve 800h1.svg — CC BY-SA 3.0, RobHar, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m60",
+  "title": {
+   "en": "Yang–Mills Theory and the Mass Gap",
+   "ja": "ヤン＝ミルズ理論と質量ギャップ"
+  },
+  "branch": "geometry",
+  "year": 1954,
+  "era": {
+   "en": "1954",
+   "ja": "1954年"
+  },
+  "place": {
+   "en": "Brookhaven National Laboratory, USA (Yang)",
+   "ja": "アメリカ・ブルックヘブン国立研究所（ヤン）"
+  },
+  "img": "img/m60.webp",
+  "credit": "Image: CMS Higgs-event.jpg — CC BY-SA 3.0, Lucas Taylor / CERN, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m61",
+  "title": {
+   "en": "Navier–Stokes Existence and Smoothness",
+   "ja": "ナビエ＝ストークス方程式"
+  },
+  "branch": "analysis",
+  "year": 1822,
+  "era": {
+   "en": "1822",
+   "ja": "1822年"
+  },
+  "place": {
+   "en": "France (Navier) / England (Stokes)",
+   "ja": "フランス（ナビエ）／イギリス（ストークス）"
+  },
+  "img": "img/m61.webp",
+  "credit": "Image: Turbulent flow.jpg — CC BY 2.0, Mr. Lunastorta, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m62",
+  "title": {
+   "en": "The Collatz Conjecture",
+   "ja": "コラッツ予想"
+  },
+  "branch": "number",
+  "year": 1937,
+  "era": {
+   "en": "1937",
+   "ja": "1937年"
+  },
+  "place": {
+   "en": "Germany",
+   "ja": "ドイツ"
+  },
+  "img": "img/m62.webp",
+  "credit": "Image: Collatz-10Million.png — CC BY-SA 4.0, Kunashmilovich, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m63",
+  "title": {
+   "en": "Goldbach's Conjecture",
+   "ja": "ゴールドバッハ予想"
+  },
+  "branch": "number",
+  "year": 1742,
+  "era": {
+   "en": "1742",
+   "ja": "1742年"
+  },
+  "place": {
+   "en": "Moscow (letter to Euler)",
+   "ja": "モスクワ（オイラーへの手紙）"
+  },
+  "img": "img/m63.webp",
+  "credit": "Image: Letter Goldbach-Euler.jpg — Public domain, Christian Goldbach, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m64",
+  "title": {
+   "en": "The Twin Prime Conjecture",
+   "ja": "双子素数予想"
+  },
+  "branch": "number",
+  "year": 1849,
+  "era": {
+   "en": "1849",
+   "ja": "1849年"
+  },
+  "place": {
+   "en": "France",
+   "ja": "フランス"
+  },
+  "img": "img/m64.webp",
+  "credit": "Image: Ulam 2.png — Public domain, Will Orrick, via Wikimedia Commons",
+  "brain": ""
+ },
+ {
+  "id": "m65",
+  "title": {
+   "en": "Topology: Seeing by Holes",
+   "ja": "トポロジーという見方"
+  },
+  "branch": "geometry",
+  "year": 1750,
+  "era": {
+   "en": "1750",
+   "ja": "1750年"
+  },
+  "place": {
+   "en": "Berlin (Euler's letter)",
+   "ja": "ベルリン（オイラーの手紙）"
+  },
+  "img": "img/m65.webp",
+  "credit": "Image: Acme klein bottle.jpg — CC BY-SA 3.0, via Wikimedia Commons",
+  "brain": ""
  }
 ];

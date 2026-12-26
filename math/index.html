@@ -47,6 +47,15 @@ main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
 .tile .y{font-size:12px;color:var(--gold);margin-top:5px;letter-spacing:.05em}
 .tile .g{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 .nohit{color:var(--muted);padding:34px 0;text-align:center;font-size:14.5px;line-height:1.8}
+.today{display:flex;gap:14px;align-items:stretch;background:var(--panel);border:1px solid var(--gold);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--text);font:inherit;width:100%;margin-bottom:16px}
+.today .art{flex:0 0 34%;max-width:300px;background:#000}
+.today .art img{width:100%;height:100%;display:block}
+.today .meta{padding:12px 14px 13px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.today .lab{font-size:11.5px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.today .t{font-size:19px;font-weight:700;line-height:1.35}
+.today .y{font-size:12.5px;color:var(--gold)}
+.today .x{font-size:13.5px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:520px){.today .art{flex-basis:38%}.today .t{font-size:16.5px}}
 footer{max-width:1200px;margin:0 auto;padding:0 16px 46px;color:var(--muted);font-size:12.5px;line-height:1.8}
 /* detail */
 .overlay{position:fixed;inset:0;background:rgba(6,5,3,.74);z-index:60;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -112,6 +121,7 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 </div>
 
 <main id="atlasMain">
+  <div id="todayBand"></div>
   <div class="wall" id="wall"></div>
   <div class="nohit" id="nohit" style="display:none"></div>
 </main>
@@ -142,8 +152,8 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 'use strict';
 var LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['es','Español'],['fr','Français'],['zh','中文（简体）'],['zht','中文（繁體）'],['pt','Português'],['de','Deutsch'],['it','Italiano']];
 var UI={
- ja:{title:'数学',sub:'定理とその物語、数学者、未解決問題。仕組み・実数・歴史・関係・視点で読む、STUDIO 最後の部屋です。ポスターをタップすると詳細が開きます。',searchPh:'数学を探す（定理・概念・人物・分野）',sortDefault:'既定（系譜順）',sortYearAsc:'年代 古い順',sortYearDesc:'年代 新しい順',sortTitle:'タイトル順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は、数学の流れを変えた定理・概念・人物に絞っています。年代と数値は標準的な数学史の出典で裏取りしています。',footCredit:'画像：Wikimedia Commons（各カードにクレジットを明記）。肖像は絵画・写真の実物、図版は歴史的資料を使っています。',era:'年代',place:'場所',branch:'分野',hNumbers:'実数',hMechanism:'仕組み',hStory:'物語',hLens:'視点',hRooms:'他の部屋で見る',hBrain:'BRAIN で読む',brainNote:'このカードの知識は BRAIN にも収録されています',hRelated:'関係するカード',tabAtlas:'図鑑',tabStudy:'学ぶ',studyIntro:'数学の基礎概念と系譜。数えることから始まって、証明・無限・対称性・確率と情報へ——数学がどう組み上がっているかを、各概念のカードへリンクしながら辿ります。',kindFoundation:'基礎概念',kindGenealogy:'系譜',studyExamples:'例のカード',studySource:'出典',backRoom:'← 数学のトップへ',countSuffix:'件'},
- en:{title:'Mathematics',sub:'Theorems and their stories, mathematicians, and unsolved problems — the last room of STUDIO, read through mechanism, numbers, history, relations and viewpoint. Tap a poster to open its card.',searchPh:'Search mathematics (theorem, concept, person, field)',sortDefault:'Default (by lineage)',sortYearAsc:'Oldest first',sortYearDesc:'Newest first',sortTitle:'Title',all:'All',nohit:'Nothing found. Try another word.',foot:'Only theorems, concepts and people that changed the course of mathematics are included. Dates and figures are checked against standard histories of mathematics.',footCredit:'Images: Wikimedia Commons (credit on each card) — real paintings, photographs and historical plates.',era:'Era',place:'Place',branch:'Field',hNumbers:'The numbers',hMechanism:'Mechanism',hStory:'The story',hLens:'Viewpoint',hRooms:'In other rooms',hBrain:'Read in BRAIN',brainNote:'This card\u2019s knowledge is also shelved in BRAIN',hRelated:'Related cards',tabAtlas:'Atlas',tabStudy:'Study',studyIntro:'Foundational concepts and the lineage of mathematics — from counting to proof, infinity, symmetry, probability and information — each linked to cards in this atlas.',kindFoundation:'Foundations',kindGenealogy:'Lineage',studyExamples:'Example cards',studySource:'Source',backRoom:'← Back to Mathematics',countSuffix:' cards'}
+ ja:{title:'数学',sub:'定理とその物語、数学者、未解決問題。仕組み・実数・歴史・関係・視点で読む、STUDIO 最後の部屋です。ポスターをタップすると詳細が開きます。',searchPh:'数学を探す（定理・概念・人物・分野）',sortDefault:'既定（系譜順）',sortYearAsc:'年代 古い順',sortYearDesc:'年代 新しい順',sortTitle:'タイトル順',all:'すべて',todayLabel:'今日の数学',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は、数学の流れを変えた定理・概念・人物に絞っています。年代と数値は標準的な数学史の出典で裏取りしています。',footCredit:'画像：Wikimedia Commons（各カードにクレジットを明記）。肖像は絵画・写真の実物、図版は歴史的資料を使っています。',era:'年代',place:'場所',branch:'分野',hNumbers:'実数',hMechanism:'仕組み',hStory:'物語',hLens:'視点',hRooms:'他の部屋で見る',hBrain:'BRAIN で読む',brainNote:'このカードの知識は BRAIN にも収録されています',hRelated:'関係するカード',tabAtlas:'図鑑',tabStudy:'学ぶ',studyIntro:'数学の基礎概念と系譜。数えることから始まって、証明・無限・対称性・確率と情報へ——数学がどう組み上がっているかを、各概念のカードへリンクしながら辿ります。',kindFoundation:'基礎概念',kindGenealogy:'系譜',studyExamples:'例のカード',studySource:'出典',backRoom:'← 数学のトップへ',countSuffix:'件'},
+ en:{title:'Mathematics',sub:'Theorems and their stories, mathematicians, and unsolved problems — the last room of STUDIO, read through mechanism, numbers, history, relations and viewpoint. Tap a poster to open its card.',searchPh:'Search mathematics (theorem, concept, person, field)',sortDefault:'Default (by lineage)',sortYearAsc:'Oldest first',sortYearDesc:'Newest first',sortTitle:'Title',all:'All',todayLabel:"Today's Mathematics",nohit:'Nothing found. Try another word.',foot:'Only theorems, concepts and people that changed the course of mathematics are included. Dates and figures are checked against standard histories of mathematics.',footCredit:'Images: Wikimedia Commons (credit on each card) — real paintings, photographs and historical plates.',era:'Era',place:'Place',branch:'Field',hNumbers:'The numbers',hMechanism:'Mechanism',hStory:'The story',hLens:'Viewpoint',hRooms:'In other rooms',hBrain:'Read in BRAIN',brainNote:'This card\u2019s knowledge is also shelved in BRAIN',hRelated:'Related cards',tabAtlas:'Atlas',tabStudy:'Study',studyIntro:'Foundational concepts and the lineage of mathematics — from counting to proof, infinity, symmetry, probability and information — each linked to cards in this atlas.',kindFoundation:'Foundations',kindGenealogy:'Lineage',studyExamples:'Example cards',studySource:'Source',backRoom:'← Back to Mathematics',countSuffix:' cards'}
 };
 var BRANCH={
  number:{ja:'数と素数',en:'Numbers & Primes'},
@@ -340,13 +350,35 @@ document.getElementById('studyMain').addEventListener('click',function(e){
   var el=e.target.closest('[data-open]'); if(el){ showAtlas(); openDetail(el.getAttribute('data-open'), true); }
 });
 
-function renderAll(){ renderChrome(); renderWall(); renderStudy(); }
+function renderToday(){
+  var host=document.getElementById('todayBand');
+  if(!host) return;
+  if(state.q || state.branch){ host.innerHTML=''; host.style.display='none'; return; }
+  host.style.display='';
+  var now=new Date();
+  var dayNo=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/86400000);
+  var c=CORE[((dayNo%CORE.length)+CORE.length)%CORE.length];
+  var d=DETAIL[c.id]||{};
+  host.innerHTML='<button class="today" data-open="'+esc(c.id)+'">'
+    +'<span class="art afit"><img src="'+esc(c.img)+'" alt="'+esc(titleOf(c))+'"></span>'
+    +'<span class="meta"><span class="lab">'+esc(t('todayLabel'))+'</span>'
+    +'<span class="t">'+esc(titleOf(c))+'</span>'
+    +'<span class="y">'+esc(L(c.era))+'</span>'
+    +'<span class="x">'+esc(d.mechanism? L(d.mechanism):'')+'</span></span></button>';
+  if(window.LayerArtFit) LayerArtFit.scan(host);
+}
+
+function renderAll(){ renderChrome(); renderToday(); renderWall(); renderStudy(); }
 
 document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); });
 document.getElementById('sortSel').addEventListener('change',function(e){ state.sort=e.target.value; renderWall(); });
 document.getElementById('wall').addEventListener('click',function(e){
   var el=e.target.closest('[data-open]'); if(el) openDetail(el.getAttribute('data-open'), true);
 });
+document.getElementById('todayBand').addEventListener('click',function(e){
+  var el=e.target.closest('[data-open]'); if(el) openDetail(el.getAttribute('data-open'), true);
+});
+document.getElementById('search').addEventListener('input',function(){ renderToday(); });
 document.getElementById('overlay').addEventListener('click',function(e){ if(e.target===this) closeDetail(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDetail(); });
 
