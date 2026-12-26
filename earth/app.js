@@ -11,7 +11,7 @@ function blang(){ return lang === 'ja' ? 'ja' : 'en'; } // 本文の言語
 var T = {
   title:{ja:'地球と生命',en:'Earth & Life',ko:'지구와 생명',es:'La Tierra y la vida',fr:'La Terre et la vie',zh:'地球与生命',zht:'地球與生命',pt:'Terra e Vida',de:'Erde & Leben',it:'Terra e vita'},
   sub:{ja:'ビッグバンから人類まで — 物質の変わりようと、時代ごとの地球の姿',en:'From the Big Bang to humanity — how matter changed, and what Earth was like, era by era',ko:'빅뱅부터 인류까지 — 물질의 변화와 시대별 지구의 모습',es:'Del Big Bang a la humanidad: cómo cambió la materia y cómo era la Tierra en cada era',fr:'Du Big Bang à l\u2019humanité : comment la matière a changé, et à quoi ressemblait la Terre, ère après ère',zh:'从大爆炸到人类——物质如何变化，每个时代的地球是什么样子',zht:'從大爆炸到人類——物質如何變化，每個時代的地球是什麼樣子',pt:'Do Big Bang à humanidade — como a matéria mudou e como era a Terra em cada era',de:'Vom Urknall bis zum Menschen — wie sich Materie wandelte und wie die Erde in jeder Ära aussah',it:'Dal Big Bang all\u2019umanità: come è cambiata la materia e com\u2019era la Terra, era dopo era'},
-  intro:{ja:'古い順に並んでいます — 上から読むと、物質が体になるまでの138億年の連鎖になります。',en:'They are ordered oldest first — read top to bottom, they form a 13.8-billion-year chain of matter becoming bodies.',ko:'오래된 순으로 배열되어 있어, 위에서 읽으면 물질이 몸이 되기까지의 138억 년 연쇄가 됩니다.',es:'Están ordenadas de la más antigua a la más reciente: leídas de arriba abajo forman una cadena de 13 800 millones de años de materia que se convierte en cuerpos.',fr:'Elles sont classées de la plus ancienne à la plus récente : lues de haut en bas, elles forment une chaîne de 13,8 milliards d\u2019années où la matière devient des corps.',zh:'它们按从古到今的顺序排列——从上往下读，就是物质变成身体的138亿年链条。',zht:'它們按從古到今的順序排列——從上往下讀，就是物質變成身體的138億年鏈條。',pt:'Estão ordenados do mais antigo ao mais recente — lidos de cima para baixo, formam uma cadeia de 13,8 bilhões de anos de matéria se tornando corpos.',de:'Sie sind vom Ältesten zum Jüngsten geordnet — von oben nach unten gelesen bilden sie eine 13,8 Milliarden Jahre lange Kette, in der Materie zu Körpern wird.',it:'Sono ordinate dalla più antica alla più recente: lette dall\u2019alto in basso, formano una catena di 13,8 miliardi di anni in cui la materia diventa corpi.'},
+  intro:{ja:'この部屋のカードは「時間の川」にもカード型の印で流れています。古い順に並んでいます — 上から読むと、物質が体になるまでの138億年の連鎖になります。',en:'These cards also flow in the River of Time as card-shaped markers. They are ordered oldest first — read top to bottom, they form a 13.8-billion-year chain of matter becoming bodies.',ko:'이 방의 카드는 "시간의 강"에도 카드 모양 표시로 흐르고 있습니다. 오래된 순으로 배열되어 있어, 위에서 읽으면 물질이 몸이 되기까지의 138억 년 연쇄가 됩니다.',es:'Estas fichas también fluyen en el Río del tiempo como marcadores con forma de tarjeta. Están ordenadas de la más antigua a la más reciente: leídas de arriba abajo forman una cadena de 13 800 millones de años de materia que se convierte en cuerpos.',fr:'Ces fiches coulent aussi dans le Fleuve du temps sous forme de repères en forme de carte. Elles sont classées de la plus ancienne à la plus récente : lues de haut en bas, elles forment une chaîne de 13,8 milliards d\u2019années où la matière devient des corps.',zh:'这些卡片也以卡片形状的标记流淌在"时间之河"中。它们按从古到今的顺序排列——从上往下读，就是物质变成身体的138亿年链条。',zht:'這些卡片也以卡片形狀的標記流淌在「時間之河」中。它們按從古到今的順序排列——從上往下讀，就是物質變成身體的138億年鏈條。',pt:'Estes cartões também fluem no Rio do Tempo como marcadores em forma de cartão. Estão ordenados do mais antigo ao mais recente — lidos de cima para baixo, formam uma cadeia de 13,8 bilhões de anos de matéria se tornando corpos.',de:'Diese Karten fließen auch im Fluss der Zeit als kartenförmige Markierungen. Sie sind vom Ältesten zum Jüngsten geordnet — von oben nach unten gelesen bilden sie eine 13,8 Milliarden Jahre lange Kette, in der Materie zu Körpern wird.',it:'Queste schede scorrono anche nel Fiume del tempo come marcatori a forma di scheda. Sono ordinate dalla più antica alla più recente: lette dall\u2019alto in basso, formano una catena di 13,8 miliardi di anni in cui la materia diventa corpi.'},
   secA:{ja:'物質の変わりよう',en:'How Matter Changed',ko:'물질의 변화',es:'Cómo cambió la materia',fr:'Comment la matière a changé',zh:'物质的变化',zht:'物質的變化',pt:'Como a matéria mudou',de:'Wie sich Materie wandelte',it:'Come è cambiata la materia'},
   noteA:{ja:'水素だけの宇宙から、あなたの体の元素まで。1枚が次の1枚の材料になる連鎖です。',en:'From a universe of hydrogen to the elements of your body — each card is the raw material of the next.',ko:'수소뿐인 우주에서 당신의 몸을 이루는 원소까지. 한 장이 다음 장의 재료가 되는 연쇄입니다.',es:'De un universo de hidrógeno a los elementos de tu cuerpo: cada ficha es la materia prima de la siguiente.',fr:'D\u2019un univers d\u2019hydrogène aux éléments de votre corps : chaque fiche est la matière première de la suivante.',zh:'从只有氢的宇宙，到你身体里的元素。每一张都是下一张的原材料。',zht:'從只有氫的宇宙，到你身體裡的元素。每一張都是下一張的原材料。',pt:'De um universo de hidrogênio aos elementos do seu corpo — cada cartão é a matéria-prima do próximo.',de:'Von einem Universum aus Wasserstoff bis zu den Elementen deines Körpers — jede Karte ist der Rohstoff der nächsten.',it:'Da un universo di idrogeno agli elementi del tuo corpo: ogni scheda è la materia prima della successiva.'},
   secB:{ja:'時代のカード',en:'Cards of the Eras',ko:'시대의 카드',es:'Fichas de las eras',fr:'Fiches des ères',zh:'时代卡片',zht:'時代卡片',pt:'Cartões das eras',de:'Karten der Ären',it:'Schede delle ere'},
@@ -25,6 +25,8 @@ var T = {
   hist:{ja:'歴史の変化',en:'How it changed',ko:'역사적 변화',es:'Cómo cambió',fr:'Comment ça a changé',zh:'历史变化',zht:'歷史變化',pt:'Como mudou',de:'Wie es sich wandelte',it:'Come è cambiato'},
   view:{ja:'学の視点',en:'Through a discipline',ko:'학문의 시점',es:'Desde una disciplina',fr:'Regard d\u2019une discipline',zh:'学科的视角',zht:'學科的視角',pt:'Pelo olhar de uma disciplina',de:'Aus Sicht einer Disziplin',it:'Con gli occhi di una disciplina'},
   rel:{ja:'関係',en:'Related',ko:'관계',es:'Relacionado',fr:'Liens',zh:'关系',zht:'關係',pt:'Relacionado',de:'Verbunden',it:'Collegamenti'},
+  pass:{ja:'次のカードへの受け渡し',en:'What it hands on',ko:'다음 카드로 넘기는 것',es:'Lo que entrega a la siguiente',fr:'Ce qu\u2019elle transmet à la suivante',zh:'它交给下一张的东西',zht:'它交給下一張的東西',pt:'O que entrega ao próximo',de:'Was es an die nächste weitergibt',it:'Cosa consegna alla successiva'},
+  xrel:{ja:'他の部屋で',en:'In other rooms',ko:'다른 방에서',es:'En otras salas',fr:'Dans d\u2019autres salles',zh:'在其他房间',zht:'在其他房間',pt:'Em outras salas',de:'In anderen Räumen',it:'In altre sale'},
   src:{ja:'出典',en:'Sources',ko:'출처',es:'Fuentes',fr:'Sources',zh:'出处',zht:'出處',pt:'Fontes',de:'Quellen',it:'Fonti'},
   credit:{ja:'画像',en:'Image',ko:'이미지',es:'Imagen',fr:'Image',zh:'图片',zht:'圖片',pt:'Imagem',de:'Bild',it:'Immagine'},
   circa:{ja:'約',en:'c.',ko:'약',es:'hacia',fr:'vers',zh:'约',zht:'約',pt:'cerca de',de:'um',it:'circa'},
@@ -336,6 +338,8 @@ function openCard(id, push){
     }
     mf.appendChild(mh); mf.appendChild(mi); mf.appendChild(mc); blocks.appendChild(mf);
   }
+  // 連鎖の受け渡し（このカードが次のカードへ何を渡すか）
+  el = blk(tx(T.pass), r.pass ? bt(r.pass) : null); if (el) blocks.appendChild(el);
   // B8：関係（方向ラベルつき）
   if (r.rel && r.rel.length){
     var s = document.createElement('section'); s.className = 'blk';
@@ -360,6 +364,20 @@ function openCard(id, push){
       s.appendChild(gl); s.appendChild(chips);
     });
     blocks.appendChild(s);
+  }
+  // 他の部屋で（外部関係：BRAIN／Universe／MEDICINE／COSMOS への着地つきリンク）
+  if (r.xrel && r.xrel.length){
+    var xs = document.createElement('section'); xs.className = 'blk';
+    var xh = document.createElement('h3'); xh.textContent = tx(T.xrel);
+    xs.appendChild(xh);
+    var xc = document.createElement('div'); xc.className = 'relchips';
+    r.xrel.forEach(function(x){
+      var a = document.createElement('a'); a.className = 'relchip xchip';
+      a.href = x.href; a.textContent = bt(x.label);
+      xc.appendChild(a);
+    });
+    xs.appendChild(xc);
+    blocks.appendChild(xs);
   }
   // B8：前後ナビ（同連鎖）
   (function(){
