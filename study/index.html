@@ -95,6 +95,27 @@ select:focus{border-color:var(--gold)}
 .note{color:var(--dim);font-size:13.5px}
 .center{text-align:center}
 .mt{margin-top:14px}
+.reviewcard{border:1px solid var(--gold);border-radius:14px;padding:18px;margin:0 0 14px;background:linear-gradient(160deg,#2A2416,#1B1D22)}
+.reviewcard h3{margin:0 0 4px;font-size:17px}
+.reviewcard p{margin:4px 0 10px;color:var(--dim);font-size:14px}
+.disccard{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.disccard h3{margin:0;font-size:16.5px;line-height:1.35}
+.disccard .cnt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--dim)}
+.disccard .prog{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.disccard .acts{margin-top:auto;padding-top:8px}
+.fieldblock{border:1px solid var(--edge);border-radius:14px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+.fieldblock h4{margin:0 0 2px;font-size:15.5px}
+.fieldblock .fmeta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--dim)}
+.weakflag{border-color:var(--rec)!important}
+.readitem{border-bottom:1px solid var(--edge);padding:14px 0}
+.readitem:last-child{border-bottom:0}
+.readitem h4{margin:0 0 4px;font-size:17px;line-height:1.45}
+.readitem .rlead{color:var(--gold);font-size:14px;margin:0 0 6px;line-height:1.6}
+.readitem .rbody{font-size:15px;line-height:1.8;white-space:pre-wrap;margin:0}
+.readpair{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.readpair:last-child{border-bottom:0}
+.readpair .rp-a{font-weight:700}
+.readpair .rp-b{color:var(--dim);text-align:right}
 [hidden]{display:none!important}
 </style>
 <style id="ptabs-style">
@@ -149,7 +170,14 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
   <!-- HOME -->
   <main id="viewHome">
     <p><button class="btn gold" id="randomBtn"></button></p>
+    <div id="todayReview"></div>
     <div id="achHome"></div>
+    <h2 class="sec" id="mapHead"></h2>
+    <div class="card" id="overallCard">
+      <div class="kv"><span class="k" id="overallLab"></span><span class="v" id="overallVal"></span></div>
+      <div class="bar"><i id="overallBar" style="width:0%"></i></div>
+    </div>
+    <div class="setgrid" id="discGrid"></div>
     <h2 class="sec" id="bandHead"></h2>
     <div class="setgrid" id="bandSets"></div>
     <h2 class="sec" id="ckHead"></h2>
@@ -237,6 +265,37 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
     <div id="resultBody"></div>
     <p class="mt"><button class="btn ghost" id="backSetBtn"></button>
     <button class="btn ghost" id="backHome2"></button></p>
+  </main>
+
+  <!-- DISCIPLINE MAP (A/E) -->
+  <main id="viewMap" hidden>
+    <p><button class="btn ghost small" id="backHome3"></button></p>
+    <div class="card">
+      <span class="rlabel" id="mapKind"></span>
+      <h1 id="mapName" style="margin-top:6px"></h1>
+      <div class="kv"><span class="k" id="mapTotalLab"></span><span class="v" id="mapTotal"></span></div>
+      <div class="bar" id="mapBarWrap"><i id="mapBar" style="width:0%"></i></div>
+      <div class="kv"><span class="k" id="mapProgLab"></span><span class="v" id="mapProg"></span></div>
+      <div id="mapAch"></div>
+    </div>
+    <div class="stagecard" id="radarCard">
+      <h3 id="radarTitle"></h3>
+      <div id="radarBody"></div>
+    </div>
+    <div id="mapTree"></div>
+  </main>
+
+  <!-- READER (B) -->
+  <main id="viewRead" hidden>
+    <p><button class="btn ghost small" id="readBack"></button></p>
+    <div class="card">
+      <span class="rlabel" id="readKind"></span>
+      <h1 id="readTitle" style="margin-top:6px"></h1>
+      <p id="readLead"></p>
+      <div id="readBody"></div>
+      <p class="mt"><button class="btn" id="readDoneBtn"></button>
+      <button class="btn gold" id="readQuizBtn"></button></p>
+    </div>
   </main>
 </div>
 
@@ -419,6 +478,23 @@ pt:{title:'Estudo intensivo',tagline:'Conjuntos inteiros do Studio em três etap
 de:{title:'Intensiv lernen',tagline:'Ganze Sets aus dem Studio in drei Stufen: Diagnose, Lernen in Teilen, Abschlusstest. Es endet erst, wenn jedes Element sitzt.',learnLang:'Lernsprache (VOCAB)',learnNote:'Teilt seine Daten mit dem VOCAB-Wortbuch',randomSet:'Zufälliges Set ziehen',bandsHead:'Fundament-Bänder — die Basis jeder Disziplin',ckHead:'COCKTAILS — Rezepte',brainHead:'BRAIN — Gesamtwiederholung',vccHead:'VCC — Kursvorbereitung',vocabHead:'VOCAB — Wörter',loading:'Lädt…',total:'{n} Elemente',mastered:'Beherrscht',start:'Starten',resume:'Weiter',view:'Öffnen',diag:'1. Diagnosetest',diagDesc:'Misst zuerst den ganzen Bereich, wie er steht. Dein Ausgangspunkt — mit jedem Fehler beim Namen.',split:'2. Lernen in Teilen',splitDesc:'In Einheiten. Was falsch war, geht zurück ins Deck — die Einheit endet erst, wenn alles bestanden ist.',final:'3. Abschlusstest — der ganze Bereich',finalDesc:'Fragen gleichmäßig aus dem ganzen Set. Nur 100 % schließt das Set ab.',weak:'Schwachstellen wiederholen',weakDesc:'Ein Set nur aus den verfehlten Elementen.',weakBtn:'Nur Schwachstellen üben',attempt:'Attempt {n}',nextAttempt:'Attempt {n} starten',best:'Bestwert',notYet:'Noch nicht gemacht',diagBtn:'Diagnose starten',diagResume:'Diagnose fortsetzen',retake:'Wiederholen',unit:'Einheit {i}',unitRange:'Elemente {a}–{b}',done:'Fertig',inProg:'Läuft',quit:'Speichern & beenden',correct:'Richtig',incorrect:'Noch nicht',missed:'MISSED',know:'Kann ich',still:'Noch nicht',flipHint:'Tippen zum Wenden',next:'Weiter',backSets:'Alle Sets',backSet:'Zurück zum Set',studyTime:'Lernzeit',totalTime:'Gesamt',questions:'Fragen',accuracy:'Trefferquote',achUnlocked:'Achievement Unlocked!',achName:'Meister von {set} — alle {n}',resultDiag:'Diagnoseergebnis — wo du stehst',resultFinal:'Ergebnis des Abschlusstests',resultUnit:'Einheit geschafft',resultWeak:'Schwachstellen beseitigt',finalPass:'Alles richtig — abgeschlossen',finalMore:'noch {x}',toStudy:'Zum Lernen in Teilen',toFinal:'Zum Abschlusstest',noItems:'Keine nutzbaren Elemente für dieses Sprachpaar',session:'Frage',passed:'Bestanden',achList:'Erfolge',date:'Datum',genreAll:'Alle Genres',flashMode:'Karteikarten (Selbstcheck)',quizMode:'4 Auswahl',weakCleared:'Keine Schwachstellen mehr',startFinal:'Abschlusstest starten',ofTotal:'{x} / {n}',pct:'{p}%'},
 it:{title:'Studio intensivo',tagline:'Interi insiemi dello Studio in tre fasi: diagnosi, studio a parti, esame finale. Non finisce finché non sai ogni elemento.',learnLang:'Lingua da imparare (VOCAB)',learnNote:'Condivide i dati con il libro VOCAB',randomSet:'Pesca un insieme a caso',bandsHead:'Fasce di fondamenti — la base di ogni disciplina',ckHead:'COCKTAILS — Ricette',brainHead:'BRAIN — Ripasso totale',vccHead:'VCC — Preparazione ai corsi',vocabHead:'VOCAB — parole',loading:'Caricamento…',total:'{n} elementi',mastered:'Padroneggiati',start:'Inizia',resume:'Riprendi',view:'Apri',diag:'1. Test diagnostico',diagDesc:'Misura prima tutto il campo così com’è. Il tuo punto di partenza, con ogni errore chiamato per nome.',split:'2. Studio a parti',splitDesc:'Per unità. Ciò che sbagli torna nel mazzo: l’unità finisce solo quando tutto è passato.',final:'3. Esame finale — tutto il campo',finalDesc:'Domande da tutto l’insieme, senza squilibri. Solo il 100% completa l’insieme.',weak:'Ripasso dei punti deboli',weakDesc:'Un insieme fatto solo degli elementi sbagliati.',weakBtn:'Ripassa solo i deboli',attempt:'Attempt {n}',nextAttempt:'Fai l’Attempt {n}',best:'Migliore',notYet:'Non ancora fatto',diagBtn:'Fai la diagnosi',diagResume:'Riprendi la diagnosi',retake:'Rifai',unit:'Unità {i}',unitRange:'elementi {a}–{b}',done:'Fatto',inProg:'In corso',quit:'Salva ed esci',correct:'Corretto',incorrect:'Non ancora',missed:'MISSED',know:'Lo so',still:'Non ancora',flipHint:'Tocca per girare',next:'Avanti',backSets:'Tutti gli insiemi',backSet:'Torna all’insieme',studyTime:'Tempo di studio',totalTime:'Totale',questions:'Domande',accuracy:'Precisione',achUnlocked:'Achievement Unlocked!',achName:'Maestro di {set} — tutti i {n}',resultDiag:'Risultato della diagnosi',resultFinal:'Risultato dell’esame finale',resultUnit:'Unità completata',resultWeak:'Punti deboli risolti',finalPass:'Tutto corretto — completato',finalMore:'ne mancano {x}',toStudy:'Allo studio a parti',toFinal:'All’esame finale',noItems:'Nessun elemento utilizzabile per questa coppia di lingue',session:'Domanda',passed:'Superati',achList:'Risultati',date:'Data',genreAll:'Tutti i generi',flashMode:'Flashcard (autovalutazione)',quizMode:'4 scelte',weakCleared:'Nessun punto debole',startFinal:'Fai l’esame finale',ofTotal:'{x} / {n}',pct:'{p}%'}
 };
+/* ---- v2 additions (2026-12-26): discipline map / reader / SRS review /
+ * weak-point radar / completion. Kept as a second dictionary merged into
+ * UI so the original dictionary lines stay untouched. Every key exists in
+ * all 10 languages — no English fallback. ---- */
+var UI2 = {
+ja:{mapHead:'学問マップ — その学問の全て',overallLab:'全体のカバレッジ',conceptsLab:'概念',reviewTitle:'今日の復習',reviewDesc:'忘れかけた頃に、もう一度。期限が来た項目だけを集めた復習です。',reviewStart:'復習をはじめる',reviewSess:'今日の復習',reviewDoneT:'復習完了',reviewLeft:'期限待ちはあと{x}件',readBtn:'読む',readState:'読了',readDoneBtn:'読了にする',toQuizBtn:'確認クイズへ',readerLead:'まず読んでから、確認クイズで確かめる。',weakLab:'弱点レーダー',weakestLab:'いちばん弱い分野',nextLab:'次はこれ',accLab:'正答率',noWeak:'まだデータが足りません。診断を受けるか、ユニットを進めると出てきます。',discDoneLab:'修了',backMapBtn:'マップへ戻る',openMapBtn:'マップを開く'},
+en:{mapHead:'Discipline Map — the whole field',overallLab:'Overall coverage',conceptsLab:'concepts',reviewTitle:"Today's Review",reviewDesc:'Back again, just before you forget. This review holds only the items that are due.',reviewStart:'Start review',reviewSess:"Today's Review",reviewDoneT:'Review complete',reviewLeft:'{x} more items still due',readBtn:'Read',readState:'Read',readDoneBtn:'Mark as read',toQuizBtn:'To the check quiz',readerLead:'Read first — then check yourself with the quiz.',weakLab:'Weak-point radar',weakestLab:'Weakest field',nextLab:'Up next',accLab:'Accuracy',noWeak:'Not enough data yet. Take a diagnostic or work through a unit first.',discDoneLab:'Completed',backMapBtn:'Back to map',openMapBtn:'Open map'},
+ko:{mapHead:'학문 지도 — 그 학문의 전부',overallLab:'전체 커버리지',conceptsLab:'개념',reviewTitle:'오늘의 복습',reviewDesc:'잊어버리기 직전에 한 번 더. 기한이 된 항목만 모은 복습입니다.',reviewStart:'복습 시작',reviewSess:'오늘의 복습',reviewDoneT:'복습 완료',reviewLeft:'기한 대기 {x}개 남음',readBtn:'읽기',readState:'읽음',readDoneBtn:'읽음으로 표시',toQuizBtn:'확인 퀴즈로',readerLead:'먼저 읽고, 확인 퀴즈로 점검하세요.',weakLab:'약점 레이더',weakestLab:'가장 약한 분야',nextLab:'다음은 이것',accLab:'정답률',noWeak:'아직 데이터가 부족합니다. 진단을 받거나 유닛을 진행하면 나옵니다.',discDoneLab:'수료',backMapBtn:'지도로 돌아가기',openMapBtn:'지도 열기'},
+es:{mapHead:'Mapa de disciplinas — todo el campo',overallLab:'Cobertura total',conceptsLab:'conceptos',reviewTitle:'Repaso de hoy',reviewDesc:'De vuelta justo antes de que lo olvides. Este repaso reúne solo lo que vence hoy.',reviewStart:'Empezar el repaso',reviewSess:'Repaso de hoy',reviewDoneT:'Repaso completo',reviewLeft:'quedan {x} elementos por vencer',readBtn:'Leer',readState:'Leído',readDoneBtn:'Marcar como leído',toQuizBtn:'Al cuestionario',readerLead:'Lee primero y luego compruébate con el cuestionario.',weakLab:'Radar de puntos débiles',weakestLab:'Campo más débil',nextLab:'Lo siguiente',accLab:'Aciertos',noWeak:'Aún no hay datos suficientes. Haz un diagnóstico o avanza una unidad.',discDoneLab:'Completado',backMapBtn:'Volver al mapa',openMapBtn:'Abrir mapa'},
+fr:{mapHead:'Carte des disciplines — tout le domaine',overallLab:'Couverture totale',conceptsLab:'concepts',reviewTitle:'Révision du jour',reviewDesc:'De retour juste avant l’oubli. Cette révision ne contient que les éléments arrivés à échéance.',reviewStart:'Commencer la révision',reviewSess:'Révision du jour',reviewDoneT:'Révision terminée',reviewLeft:'encore {x} éléments à échéance',readBtn:'Lire',readState:'Lu',readDoneBtn:'Marquer comme lu',toQuizBtn:'Au quiz de contrôle',readerLead:'Lisez d’abord, puis vérifiez avec le quiz.',weakLab:'Radar des points faibles',weakestLab:'Domaine le plus faible',nextLab:'À suivre',accLab:'Réussite',noWeak:'Pas encore assez de données. Faites un diagnostic ou avancez une unité.',discDoneLab:'Terminé',backMapBtn:'Retour à la carte',openMapBtn:'Ouvrir la carte'},
+zh:{mapHead:'学科地图 — 这门学科的全部',overallLab:'总覆盖率',conceptsLab:'概念',reviewTitle:'今日复习',reviewDesc:'在快要忘记之前再来一次。本复习只包含已到期的项目。',reviewStart:'开始复习',reviewSess:'今日复习',reviewDoneT:'复习完成',reviewLeft:'还有{x}项到期待复习',readBtn:'阅读',readState:'已读',readDoneBtn:'标记为已读',toQuizBtn:'去确认测验',readerLead:'先阅读，再用测验确认。',weakLab:'弱点雷达',weakestLab:'最弱的领域',nextLab:'接下来',accLab:'正确率',noWeak:'数据还不够。先做一次诊断或推进一个单元就会出现。',discDoneLab:'修完',backMapBtn:'返回地图',openMapBtn:'打开地图'},
+zht:{mapHead:'學科地圖 — 這門學科的全部',overallLab:'總覆蓋率',conceptsLab:'概念',reviewTitle:'今日複習',reviewDesc:'在快要忘記之前再來一次。本複習只包含已到期的項目。',reviewStart:'開始複習',reviewSess:'今日複習',reviewDoneT:'複習完成',reviewLeft:'還有{x}項到期待複習',readBtn:'閱讀',readState:'已讀',readDoneBtn:'標記為已讀',toQuizBtn:'去確認測驗',readerLead:'先閱讀，再用測驗確認。',weakLab:'弱點雷達',weakestLab:'最弱的領域',nextLab:'接下來',accLab:'正確率',noWeak:'資料還不夠。先做一次診斷或推進一個單元就會出現。',discDoneLab:'修完',backMapBtn:'返回地圖',openMapBtn:'打開地圖'},
+pt:{mapHead:'Mapa de disciplinas — todo o campo',overallLab:'Cobertura geral',conceptsLab:'conceitos',reviewTitle:'Revisão de hoje',reviewDesc:'De volta bem antes de você esquecer. Esta revisão reúne só os itens vencidos.',reviewStart:'Começar a revisão',reviewSess:'Revisão de hoje',reviewDoneT:'Revisão concluída',reviewLeft:'ainda faltam {x} itens vencidos',readBtn:'Ler',readState:'Lido',readDoneBtn:'Marcar como lido',toQuizBtn:'Ir ao quiz',readerLead:'Leia primeiro — depois confira com o quiz.',weakLab:'Radar de pontos fracos',weakestLab:'Campo mais fraco',nextLab:'A seguir',accLab:'Acertos',noWeak:'Ainda não há dados suficientes. Faça um diagnóstico ou avance uma unidade.',discDoneLab:'Concluído',backMapBtn:'Voltar ao mapa',openMapBtn:'Abrir mapa'},
+de:{mapHead:'Disziplinenkarte — das ganze Fach',overallLab:'Gesamtabdeckung',conceptsLab:'Konzepte',reviewTitle:'Heutige Wiederholung',reviewDesc:'Zurück, kurz bevor du es vergisst. Diese Wiederholung enthält nur die fälligen Elemente.',reviewStart:'Wiederholung starten',reviewSess:'Heutige Wiederholung',reviewDoneT:'Wiederholung abgeschlossen',reviewLeft:'noch {x} Elemente fällig',readBtn:'Lesen',readState:'Gelesen',readDoneBtn:'Als gelesen markieren',toQuizBtn:'Zum Quiz',readerLead:'Zuerst lesen — dann mit dem Quiz prüfen.',weakLab:'Schwachstellen-Radar',weakestLab:'Schwächstes Feld',nextLab:'Als Nächstes',accLab:'Trefferquote',noWeak:'Noch nicht genug Daten. Mach eine Diagnose oder arbeite eine Einheit durch.',discDoneLab:'Abgeschlossen',backMapBtn:'Zurück zur Karte',openMapBtn:'Karte öffnen'},
+it:{mapHead:'Mappa delle discipline — tutto il campo',overallLab:'Copertura totale',conceptsLab:'concetti',reviewTitle:'Ripasso di oggi',reviewDesc:'Di ritorno poco prima di dimenticare. Questo ripasso contiene solo gli elementi in scadenza.',reviewStart:'Inizia il ripasso',reviewSess:'Ripasso di oggi',reviewDoneT:'Ripasso completato',reviewLeft:'ancora {x} elementi in scadenza',readBtn:'Leggi',readState:'Letto',readDoneBtn:'Segna come letto',toQuizBtn:'Al quiz di verifica',readerLead:'Leggi prima — poi verificati con il quiz.',weakLab:'Radar dei punti deboli',weakestLab:'Campo più debole',nextLab:'Il prossimo',accLab:'Precisione',noWeak:'Dati ancora insufficienti. Fai una diagnosi o avanza di un’unità.',discDoneLab:'Completato',backMapBtn:'Torna alla mappa',openMapBtn:'Apri la mappa'}
+};
+Object.keys(UI2).forEach(function(l){ if (UI[l]) Object.keys(UI2[l]).forEach(function(k){ UI[l][k] = UI2[l][k]; }); });
 function T(k){ var d = UI[lang] || UI.en; var v = d[k]; if (v == null) v = UI.en[k]; if (v == null) v = UI.ja[k]; return v == null ? k : v; }
 function F(k, map){ var s = T(k); Object.keys(map||{}).forEach(function(key){ s = s.replace('{'+key+'}', map[key]); }); return s; }
 function $(id){ return document.getElementById(id); }
@@ -722,7 +798,7 @@ function itemById(set, id){ for (var i = 0; i < set.items.length; i++) if (set.i
 <script>
 /* ================= views ================= */
 function show(id){
-  ['viewHome', 'viewSet', 'viewSession', 'viewResult'].forEach(function(v){ $(v).hidden = v !== id; });
+  ['viewHome', 'viewSet', 'viewSession', 'viewResult', 'viewMap', 'viewRead'].forEach(function(v){ $(v).hidden = v !== id; });
   window.scrollTo(0, 0);
 }
 function pctOf(x, n){ return n ? Math.round(x / n * 100) : 0; }
@@ -781,6 +857,7 @@ function renderHome(){
         '<div class="a-stats">' + esc(T('date')) + ' ' + esc(new Date(a.done.at).toLocaleDateString()) +
         ' · ' + esc(F('attempt', {n: a.done.attempts})) + ' · ' + esc(T('studyTime')) + ' ' + esc(FS.fmtMs(a.done.ms)) + '</div></div>';
     }).join('') : '';
+  if (typeof renderMasteryHome === 'function') renderMasteryHome();
   show('viewHome');
 }
 
@@ -820,10 +897,12 @@ function openSet(id){
     var up = prog.units[u.id] || { passed: [], done: false };
     var passedN = (up.passed || []).filter(function(pid){ return itemById(set, pid); }).length;
     return '<div class="unitrow"><span>' + esc(u.label || (F('unit', {i: i + 1}))) +
-      ' <span class="u-prog">' + passedN + ' / ' + u.items.length + '</span></span>' +
+      ' <span class="u-prog">' + passedN + ' / ' + u.items.length + '</span>' +
+      (up.read ? ' <span class="badge">' + esc(T('readState')) + '</span>' : '') + '</span>' +
+      '<span><button class="btn small ghost" data-read-unit="' + esc(u.id) + '">' + esc(T('readBtn')) + '</button> ' +
       (up.done ? '<span class="badge done">' + esc(T('done')) + '</span>' :
         '<button class="btn small ghost" data-unit="' + esc(u.id) + '">' + esc(passedN ? T('resume') : T('start')) + '</button>') +
-      '</div>';
+      '</span></div>';
   }).join('');
   // weak points
   var misses = (prog.misses || []).filter(function(mid){ return itemById(set, mid); });
@@ -852,7 +931,7 @@ function openSet(id){
 /* ================= session ================= */
 var sess = null;
 function flushTime(){
-  if (!sess) return;
+  if (!sess || sess.noTime) return;
   var now = Date.now();
   var add = now - sess.lastTick;
   sess.lastTick = now;
@@ -868,7 +947,7 @@ function sessElapsed(){
 function startTimer(){
   sess.t0 = Date.now();
   sess.lastTick = sess.t0;
-  sess.baseMs = FS.getProg(sess.set.id).totalMs;
+  sess.baseMs = sess.noTime ? 0 : FS.getProg(sess.set.id).totalMs;
   sess.timerInt = setInterval(function(){
     $('sessTimer').textContent = FS.fmtMs(sess.baseMs + (Date.now() - sess.t0));
   }, 500);
@@ -882,7 +961,8 @@ function beginSession(cfg){
   sess = {
     set: cfg.set, stage: cfg.stage, unit: cfg.unit || null,
     runner: cfg.runner, format: null, cur: null, locked: false,
-    presentCount: 0, t0: 0, lastTick: 0, baseMs: 0, timerInt: null
+    presentCount: 0, t0: 0, lastTick: 0, baseMs: 0, timerInt: null,
+    noTime: !!cfg.noTime, reviewAsked: 0, reviewOk: 0
   };
   $('sessLab').textContent = cfg.label;
   $('quitBtn').textContent = T('quit');
@@ -893,16 +973,27 @@ function beginSession(cfg){
 }
 function endSessionToSet(){
   stopTimer();
+  var wasReview = sess.stage === 'review';
   var set = sess.set;
   sess = null;
-  openSet(set.id);
+  if (wasReview) renderHome(); else openSet(set.id);
 }
+/* The set an answer belongs to: in a review session each item carries
+ * its source set; everywhere else it is the session's set. */
+function effSetOf(item){
+  return (sess && sess.stage === 'review' && item && item._srcSet) ? item._srcSet : sess.set;
+}
+function srsNs(set, id){ return (set.store === vocabStore ? 'v:' : 's:') + id; }
 function recordAnswer(item, ok){
-  sess.set.store.quiz(item.id, ok);
-  sess.set.store.setKnown(item.id, ok);
+  var st = effSetOf(item);
+  st.store.quiz(item.id, ok);
+  st.store.setKnown(item.id, ok);
+  FS.srsRecord(srsNs(st, item.id), ok);
+  if (sess.stage === 'review'){ sess.reviewAsked++; if (ok) sess.reviewOk++; }
   flushTime();
 }
 function persistRun(){
+  if (sess.stage === 'review') return; // review state lives in the SRS schedule itself
   var set = sess.set, st = sess.runner.state ? sess.runner.state() : null;
   FS.updateProg(set.id, function(p){
     if (sess.stage === 'diag') p.diagRun = st;
@@ -919,7 +1010,7 @@ function persistRun(){
 }
 function showMiss(item){
   var strip = $('missStrip');
-  strip.textContent = T('missed') + ' — ' + (sess.set.mode === 'word' ? item.front + ' = ' + item.back : item.front);
+  strip.textContent = T('missed') + ' — ' + (effSetOf(item).mode === 'word' ? item.front + ' = ' + item.back : item.front);
   strip.className = 'missed-strip show';
 }
 function renderQuestion(){
@@ -943,15 +1034,16 @@ function renderQuestion(){
   $('sessProgLab').textContent = sess.stage === 'final' ? F('attempt', {n: sess.attemptNo}) : sess.lab2 || '';
   $('sessProg').textContent = progText + ' · ' + barPct + '%';
   $('sessBar').style.width = barPct + '%';
-  // format: diag/final are quiz-first; unit/weak alternate quiz & flash
+  // format: diag/final are quiz-first; unit/weak/review alternate quiz & flash
+  var es = effSetOf(item);
   var useQuiz;
-  if (sess.stage === 'diag' || sess.stage === 'final') useQuiz = set.quizOk;
-  else useQuiz = set.quizOk && (sess.presentCount % 2 === 1);
+  if (sess.stage === 'diag' || sess.stage === 'final') useQuiz = es.quizOk;
+  else useQuiz = es.quizOk && (sess.presentCount % 2 === 1);
   sess.format = useQuiz ? 'quiz' : 'flash';
   if (useQuiz) renderQuiz(item); else renderFlash(item);
 }
 function renderQuiz(item){
-  var set = sess.set;
+  var set = effSetOf(item);
   $('flashArea').hidden = true;
   $('quizArea').hidden = false;
   $('qSub').textContent = set.name() + ' · ' + T('quizMode');
@@ -977,7 +1069,7 @@ function renderQuiz(item){
       });
       $('qFeedback').innerHTML = ok ?
         '<span class="ok">✓ ' + esc(T('correct')) + '</span>' :
-        '<span class="ng">' + esc(T('incorrect')) + ' — ' + esc(quizAnswer(sess.set, sess.cur)) + '</span>';
+        '<span class="ng">' + esc(T('incorrect')) + ' — ' + esc(quizAnswer(effSetOf(sess.cur), sess.cur)) + '</span>';
       if (!ok) showMiss(sess.cur);
       recordAnswer(sess.cur, ok);
       var r = sess.runner.answer(ok);
@@ -1073,6 +1165,13 @@ function finishSession(){
         '<p class="mt"><button class="btn" data-act="toWeak">' + esc(T('weakBtn')) + '</button> ' +
         '<button class="btn gold" data-act="toFinal">' + esc(F('nextAttempt', {n: attemptNo + 1})) + '</button></p>');
     }
+    if (typeof checkMastery === 'function') checkMastery();
+  } else if (stage === 'review'){
+    var leftDue = FS.srsDueList().length;
+    resultHtml = resultCard(T('reviewDoneT'),
+      bigScore(sess.reviewOk, sess.reviewAsked) +
+      (leftDue ? '<p>' + esc(F('reviewLeft', {x: leftDue})) + '</p>' : '') +
+      '<p class="mt"><button class="btn" data-act="toHome">' + esc(T('backSets')) + '</button></p>');
   }
   sess = null;
   $('resultBody').innerHTML = resultHtml;
@@ -1598,5 +1697,326 @@ initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load f
 </script>
 <script src="../shared/app-install.js"></script>
 <script>if(window.LayerAppInstall) LayerAppInstall.mount({});</script>
+<script>
+/* ================= v2: discipline map / reader / SRS review / radar / mastery =================
+ * (2026-12-26『その学問の全てがわかる学習部屋』レーン)
+ * A: each discipline (room) owns a tree of fields -> units, generated from
+ *    the live sets and their unit structure — never a hand-kept list. The
+ *    coverage denominator is the discipline's unique item ids across all
+ *    of its sets (alternate views of the same pool are deduped by id).
+ * B: every unit has a reader generated from its items (term + body);
+ *    marking it read unlocks the path into the unit's check quiz.
+ * D: items answered correctly enter the engine's SRS schedule; the home
+ *    screen assembles "today's review" from whatever is due.
+ * E: per-field accuracy from the shared quiz stores drives a weak-point
+ *    radar with a concrete next unit; a discipline is recorded as
+ *    completed (study-mastery) when every canonical set's Final Test is
+ *    conquered. Canonical sets: where several sets are views of one pool,
+ *    one representative set carries the completion condition —
+ *      vocab: vocab:all (genre / slang-by-country sets are views)
+ *      cocktails: ck-iba (ck-core is its foundation subset)
+ *      brain: brain-genres (brain-rooms is the same pool by room;
+ *             brain-daily-* is a daily sample, outside the discipline)
+ *    Every other discipline's sets are all canonical. */
+var DISCIPLINES = [
+  { id: 'papers', name: {ja:'学術の仕組み',en:'How Scholarship Works',ko:'학술의 구조',es:'El sistema académico',fr:'Le système académique',zh:'学术体系',zht:'學術體系',pt:'O sistema acadêmico',de:'Das Wissenschaftssystem',it:'Il sistema accademico'},
+    sets: function(){ return pickSets(['papers-academy']); }, canonical: ['papers-academy'] },
+  { id: 'vocab', name: {ja:'ことば・言語学',en:'Language & Words',ko:'언어와 단어',es:'Lengua y palabras',fr:'Langue et mots',zh:'语言与词语',zht:'語言與詞語',pt:'Língua e palavras',de:'Sprache & Wörter',it:'Lingua e parole'},
+    sets: function(){ return [findSet('vocab-ling')].concat(vocabSets).filter(Boolean); }, canonical: ['vocab-ling', 'vocab:all'] },
+  { id: 'law', name: {ja:'法学',en:'Law',ko:'법학',es:'Derecho',fr:'Droit',zh:'法学',zht:'法學',pt:'Direito',de:'Rechtswissenschaft',it:'Diritto'},
+    sets: function(){ return pickSets(['law-basics']); }, canonical: ['law-basics'] },
+  { id: 'comics', name: {ja:'漫画学',en:'Manga Studies',ko:'만화학',es:'Estudios del manga',fr:'Études du manga',zh:'漫画学',zht:'漫畫學',pt:'Estudos de mangá',de:'Manga-Studien',it:'Studi sul manga'},
+    sets: function(){ return pickSets(['comics-studies']); }, canonical: ['comics-studies'] },
+  { id: 'games', name: {ja:'ゲーム学',en:'Game Studies',ko:'게임학',es:'Estudios de videojuegos',fr:'Études du jeu',zh:'游戏学',zht:'遊戲學',pt:'Estudos de jogos',de:'Spielwissenschaft',it:'Studi sui giochi'},
+    sets: function(){ return pickSets(['games-study']); }, canonical: ['games-study'] },
+  { id: 'math', name: {ja:'数学',en:'Mathematics',ko:'수학',es:'Matemáticas',fr:'Mathématiques',zh:'数学',zht:'數學',pt:'Matemática',de:'Mathematik',it:'Matematica'},
+    sets: function(){ return pickSets(['math-basics']); }, canonical: ['math-basics'] },
+  { id: 'netcult', name: {ja:'ネット文化・ミーム学',en:'Internet Culture & Meme Studies',ko:'인터넷 문화·밈학',es:'Cultura de internet y memes',fr:'Culture internet et mèmes',zh:'网络文化与模因学',zht:'網路文化與迷因學',pt:'Cultura da internet e memes',de:'Internetkultur & Memetik',it:'Cultura di internet e memetica'},
+    sets: function(){ return bandSets.filter(function(s){ return s.id === 'netcult-meme' || s.id.indexOf('netcult-cul:') === 0 || s.id.indexOf('netcult-slang:') === 0; }); },
+    canonical: null },
+  { id: 'econ', name: {ja:'経済学',en:'Economics',ko:'경제학',es:'Economía',fr:'Économie',zh:'经济学',zht:'經濟學',pt:'Economia',de:'Wirtschaftswissenschaft',it:'Economia'},
+    sets: function(){ return pickSets(['free-econ']); }, canonical: ['free-econ'] },
+  { id: 'cocktails', name: {ja:'カクテル',en:'Cocktails',ko:'칵테일',es:'Cócteles',fr:'Cocktails',zh:'鸡尾酒',zht:'雞尾酒',pt:'Coquetéis',de:'Cocktails',it:'Cocktail'},
+    sets: function(){ return ckSets.slice(); }, canonical: ['ck-iba'] },
+  { id: 'brain', name: {ja:'BRAIN 総ざらい',en:'BRAIN Full Review',ko:'BRAIN 총복습',es:'Repaso total BRAIN',fr:'Révision totale BRAIN',zh:'BRAIN 总复习',zht:'BRAIN 總複習',pt:'Revisão total BRAIN',de:'BRAIN Gesamtwiederholung',it:'Ripasso totale BRAIN'},
+    sets: function(){ return brainSets.filter(function(s){ return s.id === 'brain-genres' || s.id === 'brain-rooms'; }); }, canonical: ['brain-genres'] },
+  { id: 'vcc', name: {ja:'VCC 授業対策',en:'VCC Course Prep',ko:'VCC 수업 대책',es:'Preparación de cursos VCC',fr:'Préparation aux cours VCC',zh:'VCC 课程备考',zht:'VCC 課程備考',pt:'Preparação para cursos VCC',de:'VCC-Kursvorbereitung',it:'Preparazione ai corsi VCC'},
+    sets: function(){ return vccSets.slice(); }, canonical: ['vcc-hosp2102'] }
+];
+function pickSets(ids){ return ids.map(function(id){ return findSet(id); }).filter(Boolean); }
+function discName(d){ return str(d.name) || d.id; }
+function discCanonical(d){ return d.canonical || d.sets().map(function(s){ return s.id; }); }
+
+/* unique items of a discipline: id -> {item, set} (first set wins) */
+function discItems(d){
+  var seen = {}, out = [];
+  d.sets().forEach(function(s){
+    s.items.forEach(function(it){
+      if (!seen[it.id]){ seen[it.id] = 1; out.push({ item: it, set: s }); }
+    });
+  });
+  return out;
+}
+function discStats(d){
+  var pool = discItems(d), known = 0;
+  pool.forEach(function(e){ if (e.set.store.isKnown(e.item.id)) known++; });
+  return { total: pool.length, known: known, pct: pctOf(known, pool.length) };
+}
+/* fields of a set: derived from its unit structure. Grouped units give
+ * named fields; chunked units form one field named after the set. */
+function setFields(set){
+  var fields = [], byKey = {};
+  function field(key, label){
+    if (!byKey[key]){ byKey[key] = { key: key, label: label, units: [] }; fields.push(byKey[key]); }
+    return byKey[key];
+  }
+  set.units.forEach(function(u){
+    var m = /^g:([^:]+)(?::(\d+))?$/.exec(u.id);
+    if (m){
+      var gk = m[1];
+      var fl = field('g:' + gk, (set.groupNames && set.groupNames[gk]) || gk);
+      fl.units.push(u);
+    } else {
+      field('all', set.name()).units.push(u);
+    }
+  });
+  return fields;
+}
+function fieldStats(set, f){
+  var ids = {}, total = 0, known = 0;
+  f.units.forEach(function(u){ u.items.forEach(function(it){ if (!ids[it.id]){ ids[it.id] = 1; total++; if (set.store.isKnown(it.id)) known++; } }); });
+  var quiz = FS.readJSON(set.store.quizKey, {}), ok = 0, asked = 0;
+  Object.keys(ids).forEach(function(id){ var q = quiz[id]; if (q){ ok += q[0]; asked += q[1]; } });
+  return { total: total, known: known, pct: pctOf(known, total), acc: asked ? Math.round(ok / asked * 100) : null, asked: asked };
+}
+/* weakest field of a discipline (needs >=5 recorded answers) + the next
+ * unit to study: first unfinished unit inside the weakest field, else
+ * the first unfinished unit of the first unfinished canonical set. */
+function discRadar(d){
+  var weakest = null;
+  d.sets().forEach(function(s){
+    setFields(s).forEach(function(f){
+      var st = fieldStats(s, f);
+      if (st.asked >= 5 && st.acc != null && (!weakest || st.acc < weakest.acc)) weakest = { set: s, field: f, acc: st.acc };
+    });
+  });
+  var next = null;
+  function firstOpen(set, field){
+    var units = field ? field.units : set.units;
+    for (var i = 0; i < units.length; i++){
+      var p = FS.getProg(set.id);
+      if (!(p.units[units[i].id] && p.units[units[i].id].done)) return { set: set, unit: units[i] };
+    }
+    return null;
+  }
+  if (weakest) next = firstOpen(weakest.set, weakest.field);
+  if (!next){
+    var cans = discCanonical(d);
+    for (var i = 0; i < cans.length && !next; i++){
+      var s = findSet(cans[i]);
+      if (s) next = firstOpen(s, null);
+    }
+  }
+  return { weakest: weakest, next: next };
+}
+function checkMastery(){
+  var all = FS.getMastery();
+  DISCIPLINES.forEach(function(d){
+    if (all[d.id]) return;
+    var cans = discCanonical(d);
+    if (!cans.length) return;
+    var doneAll = cans.every(function(id){ var s = findSet(id); return s && FS.getProg(s.id).done; });
+    if (doneAll) FS.recordMastery(d.id, { at: Date.now(), sets: cans.slice() });
+  });
+  return FS.getMastery();
+}
+
+/* ---------- home: today's review + discipline cards ---------- */
+var REVIEW_CAP = 50;
+function renderMasteryHome(){
+  checkMastery();
+  var due = FS.srsDueList();
+  $('mapHead').textContent = T('mapHead');
+  $('overallLab').textContent = T('overallLab');
+  var tot = 0, kn = 0;
+  var mastery = FS.getMastery();
+  var cards = DISCIPLINES.map(function(d){
+    var st = discStats(d);
+    tot += st.total; kn += st.known;
+    var done = !!mastery[d.id];
+    return '<div class="disccard"><h3>' + esc(discName(d)) + '</h3>' +
+      '<div class="cnt">' + esc(F('total', {n: st.total})) + ' ' + esc(T('conceptsLab')) + '</div>' +
+      '<div class="bar' + (done ? ' g' : '') + '"><i style="width:' + st.pct + '%"></i></div>' +
+      '<div class="prog">' + esc(T('mastered')) + ' ' + st.known + ' / ' + st.total + ' · ' + st.pct + '%' + '</div>' +
+      (done ? '<div><span class="badge done">' + esc(T('discDoneLab')) + ' · ' + esc(new Date(mastery[d.id].at).toLocaleDateString()) + '</span></div>' : '') +
+      '<div class="acts"><button class="btn small" data-disc="' + esc(d.id) + '"' + (st.total ? '' : ' disabled') + '>' + esc(T('openMapBtn')) + '</button></div></div>';
+  }).join('');
+  $('discGrid').innerHTML = cards;
+  $('overallVal').textContent = kn + ' / ' + tot + ' · ' + pctOf(kn, tot) + '%';
+  $('overallBar').style.width = pctOf(kn, tot) + '%';
+  $('todayReview').innerHTML = due.length ?
+    '<div class="reviewcard"><span class="rlabel">' + esc(T('reviewTitle')) + '</span>' +
+    '<h3>' + esc(T('reviewTitle')) + ' — ' + due.length + '</h3>' +
+    '<p>' + esc(T('reviewDesc')) + '</p>' +
+    '<p><button class="btn gold" data-review-start="1">' + esc(T('reviewStart')) + '</button></p></div>' : '';
+}
+
+/* ---------- discipline map view ---------- */
+var currentDisc = null;
+function openMap(discId){
+  var d = DISCIPLINES.filter(function(x){ return x.id === discId; })[0];
+  if (!d) return;
+  currentDisc = d;
+  checkMastery();
+  var mastery = FS.getMastery();
+  var st = discStats(d);
+  $('mapKind').textContent = 'DISCIPLINE MAP';
+  $('mapName').textContent = discName(d);
+  $('mapTotalLab').textContent = T('overallLab');
+  $('mapTotal').textContent = F('total', {n: st.total});
+  $('mapBar').style.width = st.pct + '%';
+  $('mapBarWrap').className = 'bar' + (mastery[d.id] ? ' g' : '');
+  $('mapProgLab').textContent = T('mastered');
+  $('mapProg').textContent = st.known + ' / ' + st.total + ' · ' + st.pct + '%';
+  $('mapAch').innerHTML = mastery[d.id] ?
+    '<div class="ach" style="margin-top:14px"><div class="a-kick">' + esc(T('achUnlocked')) + '</div>' +
+    '<div class="a-name">' + esc(discName(d)) + ' — ' + esc(T('discDoneLab')) + '</div>' +
+    '<div class="a-stats">' + esc(new Date(mastery[d.id].at).toLocaleDateString()) + '</div></div>' : '';
+  // radar
+  var radar = discRadar(d);
+  $('radarTitle').textContent = T('weakLab');
+  var rb = '';
+  if (radar.weakest){
+    rb += '<div class="kv"><span class="k">' + esc(T('weakestLab')) + '</span><span class="v">' +
+      esc(radar.weakest.field.label) + ' · ' + esc(T('accLab')) + ' ' + radar.weakest.acc + '%</span></div>';
+  } else {
+    rb += '<p>' + esc(T('noWeak')) + '</p>';
+  }
+  if (radar.next){
+    rb += '<div class="kv"><span class="k">' + esc(T('nextLab')) + '</span><span class="v">' + esc(radar.next.unit.label || radar.next.set.name()) + '</span></div>' +
+      '<p class="mt"><button class="btn small" data-read-set="' + esc(radar.next.set.id) + '" data-read-unit2="' + esc(radar.next.unit.id) + '">' + esc(T('readBtn')) + '</button> ' +
+      '<button class="btn small gold" data-unit-set="' + esc(radar.next.set.id) + '" data-unit-start="' + esc(radar.next.unit.id) + '">' + esc(T('start')) + '</button></p>';
+  }
+  $('radarBody').innerHTML = rb;
+  // tree: sets -> fields -> units
+  $('mapTree').innerHTML = d.sets().map(function(s){
+    var pl = progLine(s);
+    var prog = FS.getProg(s.id);
+    var fields = setFields(s);
+    return '<h2 class="sec">' + esc(s.name()) + ' <span class="u-prog" style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:var(--dim)">' +
+      pl.known + ' / ' + pl.total + ' · ' + pl.pct + '%' + (prog.done ? ' · ' + esc(T('done')) : '') + '</span></h2>' +
+      fields.map(function(f){
+        var fst = fieldStats(s, f);
+        var weak = radar.weakest && radar.weakest.set === s && radar.weakest.field === f;
+        return '<div class="fieldblock' + (weak ? ' weakflag' : '') + '"><h4>' + esc(f.label) + '</h4>' +
+          '<div class="fmeta">' + fst.known + ' / ' + fst.total + ' · ' + fst.pct + '%' +
+          (fst.acc != null ? ' · ' + esc(T('accLab')) + ' ' + fst.acc + '%' : '') + '</div>' +
+          '<div class="bar"><i style="width:' + fst.pct + '%"></i></div>' +
+          f.units.map(function(u){
+            var up = prog.units[u.id] || { passed: [], done: false };
+            var passedN = (up.passed || []).filter(function(pid){ return itemById(s, pid); }).length;
+            return '<div class="unitrow"><span>' + esc(u.label || u.id) +
+              ' <span class="u-prog">' + passedN + ' / ' + u.items.length + '</span>' +
+              (up.read ? ' <span class="badge">' + esc(T('readState')) + '</span>' : '') + '</span>' +
+              '<span><button class="btn small ghost" data-read-set="' + esc(s.id) + '" data-read-unit2="' + esc(u.id) + '">' + esc(T('readBtn')) + '</button> ' +
+              (up.done ? '<span class="badge done">' + esc(T('done')) + '</span>' :
+                '<button class="btn small ghost" data-unit-set="' + esc(s.id) + '" data-unit-start="' + esc(u.id) + '">' + esc(passedN ? T('resume') : T('start')) + '</button>') +
+              '</span></div>';
+          }).join('') + '</div>';
+      }).join('');
+  }).join('');
+  $('backHome3').textContent = T('backSets');
+  show('viewMap');
+}
+
+/* ---------- reader (B) ---------- */
+var readCtx = null;
+function openReader(setId, unitId){
+  var set = findSet(setId);
+  if (!set) return;
+  var unit = set.units.filter(function(u){ return u.id === unitId; })[0];
+  if (!unit) return;
+  readCtx = { set: set, unit: unit };
+  var prog = FS.getProg(set.id);
+  var up = prog.units[unit.id] || {};
+  $('readKind').textContent = set.name();
+  $('readTitle').textContent = unit.label || set.name();
+  $('readLead').textContent = T('readerLead');
+  if (set.mode === 'word'){
+    $('readBody').innerHTML = unit.items.map(function(it){
+      return '<div class="readpair"><span class="rp-a">' + esc(it.front) + '</span><span class="rp-b">' + esc(it.back) + '</span></div>';
+    }).join('');
+  } else {
+    $('readBody').innerHTML = unit.items.map(function(it){
+      var lead = (it.prompt && it.prompt !== it.back) ? '<p class="rlead">' + esc(it.prompt) + '</p>' : '';
+      return '<div class="readitem"><h4>' + esc(it.front) + '</h4>' + lead + '<p class="rbody">' + esc(it.back) + '</p></div>';
+    }).join('');
+  }
+  $('readDoneBtn').textContent = up.read ? T('readState') : T('readDoneBtn');
+  $('readDoneBtn').disabled = !!up.read;
+  $('readQuizBtn').textContent = T('toQuizBtn');
+  $('readBack').textContent = T('backMapBtn');
+  show('viewRead');
+}
+
+/* ---------- today's review session (D) ---------- */
+function startReview(){
+  var due = FS.srsDueList();
+  if (!due.length) return;
+  var items = [], seen = {};
+  due.forEach(function(e){
+    if (items.length >= REVIEW_CAP) return;
+    var ns = e.ns, store = ns.indexOf('v:') === 0 ? vocabStore : studyStore;
+    var id = ns.slice(2);
+    if (seen[ns]) return;
+    var sets = allSets().filter(function(s){ return s.store === store; });
+    for (var i = 0; i < sets.length; i++){
+      var it = itemById(sets[i], id);
+      if (it){ it._srcSet = sets[i]; seen[ns] = 1; items.push(it); break; }
+    }
+  });
+  if (!items.length) return;
+  var pseudo = { id: '__review', kind: 'review', mode: 'concept', store: studyStore, items: items, units: [], quizOk: true,
+    name: function(){ return T('reviewSess'); } };
+  var runner = FS.newLoop(items, []);
+  beginSession({ set: pseudo, stage: 'review', runner: runner, label: T('reviewSess'), lab2: T('reviewSess'), noTime: true });
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener('click', function(ev){
+  var disc = ev.target.closest('[data-disc]');
+  if (disc){ openMap(disc.getAttribute('data-disc')); return; }
+  var rv = ev.target.closest('[data-review-start]');
+  if (rv){ startReview(); return; }
+  var rd = ev.target.closest('[data-read-set]');
+  if (rd){ openReader(rd.getAttribute('data-read-set'), rd.getAttribute('data-read-unit2')); return; }
+  var ru = ev.target.closest('[data-read-unit]');
+  if (ru && currentSet){ openReader(currentSet.id, ru.getAttribute('data-read-unit')); return; }
+  var us = ev.target.closest('[data-unit-start]');
+  if (us){
+    var s2 = findSet(us.getAttribute('data-unit-set'));
+    if (s2){ var u2 = s2.units.filter(function(x){ return x.id === us.getAttribute('data-unit-start'); })[0]; if (u2) startUnit(s2, u2); }
+    return;
+  }
+  var act = ev.target.closest('[data-act]');
+  if (act && act.getAttribute('data-act') === 'toHome'){ renderHome(); return; }
+});
+$('backHome3').addEventListener('click', renderHome);
+$('readBack').addEventListener('click', function(){ if (currentDisc) openMap(currentDisc.id); else renderHome(); });
+$('readDoneBtn').addEventListener('click', function(){
+  if (!readCtx) return;
+  FS.updateProg(readCtx.set.id, function(p){
+    var u = p.units[readCtx.unit.id] || { passed: [], done: false };
+    u.read = Date.now();
+    p.units[readCtx.unit.id] = u;
+  });
+  $('readDoneBtn').textContent = T('readState');
+  $('readDoneBtn').disabled = true;
+});
+$('readQuizBtn').addEventListener('click', function(){
+  if (!readCtx) return;
+  startUnit(readCtx.set, readCtx.unit);
+});
+</script>
 </body>
 </html>
