@@ -47,7 +47,7 @@ body{
 /* search + filters */
 .search-card{
   margin-top:30px;background:var(--paper);border:2px solid var(--edge);border-radius:14px;
-  box-shadow:6px 7px 0 rgba(34,48,74,.14);padding:16px;
+  box-shadow:6px 7px 0 rgba(34,48,74,.14);padding:16px;scroll-margin-top:84px;
 }
 .search-card label{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--blue);display:block;margin-bottom:8px}
 .search-row{display:flex;gap:10px}
@@ -144,10 +144,19 @@ body{
 .shelf .pcard>*{min-width:0}
 .shelf .pplate{margin:-12px -12px 10px}
 .shelf .pplate img{max-width:100%}
-.shelf .clead{padding:9px 10px 8px;margin:0 0 9px}
+.shelf .clead{padding:9px 10px 8px;margin:0 0 9px;position:relative}
 .shelf .clead .q{font-size:10px;margin:0 0 4px}
-.shelf .clead .a{font-size:13.5px;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.shelf .clead .a.ruby-on{line-height:2.0}
+/* conclusion box scroll (owner directive 2026-12-25 16:44): long text is
+   never truncated or ellipsised away — the box keeps its 3-line height
+   (card dimensions stay uniform) and the full text scrolls inside the
+   box, in place. overscroll stays chained: at the box's end the page
+   scroll takes over, so the reader is never trapped. The old
+   -webkit-line-clamp cut the 3rd line mid-glyph on WebKit because a
+   ruby line's painted height crosses the clamp boundary (4th line's
+   furigana sliced at the box edge, owner's 16:43 screenshot). */
+.shelf .clead .a{font-size:13.5px;line-height:1.7;margin:0;height:calc(3 * 1.7em);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.shelf .clead .a.ruby-on{line-height:2.15;height:calc(3 * 2.15em)}
+.shelf .clead.has-more::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:10px;pointer-events:none;background:linear-gradient(to bottom, rgba(245,248,243,0), #F5F8F3 88%)}
 .shelf .pcard h3{font-size:16.5px;line-height:1.45;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shelf .orig-title{font-size:12px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shelf .meta{font-size:11.5px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -814,6 +823,9 @@ window.__STUDIO_DICT__ = {
     Array.prototype.forEach.call($("list").querySelectorAll("[data-open]"), function (b) {
       b.addEventListener("click", function () { openPaper(b.getAttribute("data-open"), true); });
     });
+    Array.prototype.forEach.call($("list").querySelectorAll(".clead .a"), function (a) {
+      if (a.scrollHeight > a.clientHeight + 1) a.parentNode.classList.add("has-more");
+    });
   }
 
   /* ---------- detail ---------- */
@@ -920,6 +932,26 @@ window.__STUDIO_DICT__ = {
 
   /* ---------- search ---------- */
   $("q").addEventListener("input", function () { state.q = this.value; renderList(); });
+  /* conclusion-box scroll support: the fade cue tracks whether more text
+     waits below; a press that turned into a scroll inside the box is a
+     scroll, not a tap, so it must not open the detail view. */
+  $("list").addEventListener("scroll", function (e) {
+    var a = e.target;
+    if (!a.classList || !a.classList.contains("a")) return;
+    var more = a.scrollHeight > a.clientHeight + 1 && a.scrollTop + a.clientHeight < a.scrollHeight - 2;
+    a.parentNode.classList.toggle("has-more", more);
+  }, true);
+  $("list").addEventListener("pointerdown", function (e) {
+    var a = e.target.closest ? e.target.closest(".clead .a") : null;
+    if (a) a._st0 = a.scrollTop;
+  }, true);
+  $("list").addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".clead .a") : null;
+    if (a && typeof a._st0 === "number" && a.scrollTop !== a._st0) {
+      a._st0 = a.scrollTop;
+      e.stopPropagation(); e.preventDefault();
+    }
+  }, true);
   $("btn-nohit-req").addEventListener("click", function () {
     $("req-title").value = state.q.trim();
     document.getElementById("request").scrollIntoView({ behavior: "smooth", block: "start" });
