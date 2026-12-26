@@ -68,6 +68,22 @@ window.LAW_BASICS = {
       }
     },
     {
+      id: "natlaw",
+      term: { ja: "自然法と法実証主義（法哲学）", en: "Natural law vs legal positivism (philosophy of law)" },
+      body: {
+        ja: "法哲学の中心の問い：法はなぜ従うべきものになるのか。自然法の考えでは、法は普遍の正しさに適ってこそ法であり、不正な法は法の名に値しません。対する法実証主義では、法は正しく制定されたから法なのであって、善悪の評価とは切り離して考えます。歴史上「悪法」への抵抗が問われた場面で、この対立は何度も顔を出しました。",
+        en: "The central question of legal philosophy: what makes law binding at all? Natural law holds that a rule counts as law only if it accords with a universal rightness — an unjust “law” fails the name. Legal positivism separates the two: a rule is law because it was duly enacted, whatever we think of its goodness. The clash resurfaces whenever history asks whether people must resist a wicked law."
+      }
+    },
+    {
+      id: "justice",
+      term: { ja: "正義（法哲学）", en: "Justice (philosophy of law)" },
+      body: {
+        ja: "合法であることと、正しいことは同じではありません。ロールズ『正義論』（1971）は、自分が社会のどの立場に生まれるか知らない状態（無知のヴェール）から決めたルールこそ公正だという思考実験で、現代の正義論を組み替えました。この部屋の場面カードを読むとき「このルールは一番弱い立場の人から見てどうか」と問うのが、その使い方です。",
+        en: "Being legal and being just are not the same thing. Rawls' A Theory of Justice (1971) rebuilt modern thinking on justice with a thought experiment: rules chosen from behind a “veil of ignorance”, not knowing which position in society you will be born into, are the fair ones. Reading this room's scene cards, ask how each rule looks from the weakest position — that is the experiment in use."
+      }
+    },
+    {
       id: "precedent",
       term: { ja: "判例", en: "Precedent" },
       body: {
