@@ -1,6 +1,4 @@
 {
- "target": "brain/assets/library-data.js",
- "sha256": "a16aed79e941342e2c317d9c98abb498825d0cb80b9f4fe624d387bd8ed2a05f",
  "parts": [
   ".muse-ingest/chunks/library-data.js.part000.b64",
   ".muse-ingest/chunks/library-data.js.part001.b64",
@@ -10,5 +8,7 @@
   ".muse-ingest/chunks/library-data.js.part005.b64",
   ".muse-ingest/chunks/library-data.js.part006.b64",
   ".muse-ingest/chunks/library-data.js.part007.b64"
- ]
+ ],
+ "sha256": "a16aed79e941342e2c317d9c98abb498825d0cb80b9f4fe624d387bd8ed2a05f",
+ "target": "brain/assets/library-data.js"
 }
