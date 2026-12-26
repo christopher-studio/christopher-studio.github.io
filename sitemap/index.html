@@ -71,7 +71,7 @@ function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(el
 document.addEventListener("studio-lang-change",function(){applyStatic();if(window.render)render();});
 
 
-var UTIL={"search/":DICT.search.title,"offline/":DICT.offline.title,"random/":DICT.random.title,"credits/":DICT.credits.title,"changelog/":DICT.changelog.title,"glossary/":DICT.glossary.title,"emergency/":DICT.emergency.title,"sitemap/":DICT.sitemap.title,"news/":DICT.news.title,"entrance/":DICT.entrance.title,"timeline/":DICT.timeline.title,"relations/":DICT.relations.title,"questions/":DICT.questions.title,"nobel/":DICT.nobel.title,"journal/":DICT.journal.title,"stocktake/":DICT.stocktake.title,"fillers/":DICT.fillers.title,"listen/":DICT.listen.title,"photo-coach/":DICT.photo-coach.title,"shortcuts/":DICT.shortcuts.title};
+var UTIL={"search/":DICT.search.title,"offline/":DICT.offline.title,"random/":DICT.random.title,"credits/":DICT.credits.title,"changelog/":DICT.changelog.title,"glossary/":DICT.glossary.title,"emergency/":DICT.emergency.title,"sitemap/":DICT.sitemap.title,"news/":DICT.news.title,"entrance/":DICT.entrance.title,"timeline/":DICT.timeline.title,"relations/":DICT.relations.title,"questions/":DICT.questions.title,"nobel/":DICT.nobel.title,"journal/":DICT.journal.title,"stocktake/":DICT.stocktake.title,"fillers/":DICT.fillers.title,"listen/":DICT.listen.title,"photo-coach/":DICT["photo-coach"].title,"shortcuts/":DICT.shortcuts.title};
 function render(){document.querySelectorAll("[data-t-util]").forEach(function(el){var o=UTIL[el.getAttribute("data-t-util")];if(o)el.textContent=T(o);});}
 applyStatic();render();
 </script>
