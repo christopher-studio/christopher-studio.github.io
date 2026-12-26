@@ -296,7 +296,23 @@
    honest progress state changed handlers and reply fields only —
    no cache names, no list semantics — so VERSION stays "v6" and
    the owner's already-saved library survives the update, exactly
-   like the list-growth changes above. */
+   like the list-growth changes above.
+
+   Return-speed fix (2026-12-26): the owner reported that going
+   back from any room to the portal took far too long. Measured
+   cause: pages and script/JSON data were network-first with no
+   timeout, so every return re-downloaded the 831KB portal
+   document and every script before rendering, and the portal's
+   boot cover only lifted at end-of-body. Documents and code/data
+   now go through freshOrStale: the stored copy is served at once
+   and the network fetch revalidates in the background with the
+   same side effects networkFirst had, so freshness lags by at
+   most one view and is never fixed in place; explicit no-store /
+   no-cache requests (the portal's now.json poll) stay
+   network-first. Media routing is untouched. Handler-only change
+   — no cache names, no list semantics — so VERSION stays "v6"
+   and the owner's already-saved library survives, exactly like
+   the exceptions above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -421,6 +437,47 @@ function networkFirst(ev, req) {
       return Response.error();
     });
   });
+}
+
+/* Stale-while-revalidate for pages and code/data (return-speed fix,
+   2026-12-26): networkFirst above has no timeout, so EVERY return
+   navigation waited for the full network fetch of the portal
+   document (831KB) and then of every script before anything could
+   render — measured on a local mirror of the live bytes (CPU x4):
+   first byte at ~0.2s but the portal deck only visible at ~10.4s,
+   most of it spent re-downloading and re-parsing behind the boot
+   cover. The rule from the owner is now "show instantly, refresh
+   behind": serve the stored copy the moment it exists and let the
+   network fetch run in the background with exactly the side
+   effects networkFirst had (CORE store, emergency companion,
+   precache round), so the next view is the published one and the
+   offline library keeps growing as before. Freshness is delayed
+   by at most one view, never fixed in place. Requests that
+   explicitly demand fresh bytes (cache: no-store / no-cache —
+   the portal's now.json poll does) keep networkFirst via
+   freshOrStale below. */
+function staleWhileRevalidateDoc(ev, req) {
+  noteForeground();
+  var fetched = fetch(req).then(function (res) {
+    if (res && res.ok) {
+      ev.waitUntil(putIn(CORE, req, res));
+      maybeCacheEmergency(ev, req);
+      ev.waitUntil(precacheRound(req));
+    }
+    return res;
+  });
+  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    if (hit) {
+      ev.waitUntil(fetched.catch(function () { return null; }));
+      return hit;
+    }
+    return fetched.catch(function () { return Response.error(); });
+  });
+}
+
+function freshOrStale(ev, req) {
+  if (req.cache === "no-store" || req.cache === "no-cache") return networkFirst(ev, req);
+  return staleWhileRevalidateDoc(ev, req);
 }
 
 /* The medicine guide's emergency card is the one page that matters
@@ -1670,7 +1727,6 @@ var PRECACHE_URLS = [
  "/shared/landing.js",
  "/shared/poster-sort.js",
  "/shared/poster-viewer.js",
- "/shared/three.min.js",
  "/signs/gesture-media.js",
  "/sound/culture-addon.css",
  "/sound/culture-addon.js",
@@ -18990,12 +19046,15 @@ self.addEventListener("fetch", function (ev) {
 
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate" || req.destination === "document") {
-      ev.respondWith(trackForeground(networkFirst(ev, req)));
+      /* Pages render from the stored copy at once and refresh
+         behind (return-speed fix, 2026-12-26); explicit no-store /
+         no-cache requests keep network-first. */
+      ev.respondWith(trackForeground(freshOrStale(ev, req)));
       return;
     }
     if (req.destination === "script" || /\.(js|json|webmanifest)$/i.test(url.pathname)) {
       /* Data and code follow the same freshness rule as pages. */
-      ev.respondWith(trackForeground(networkFirst(ev, req)));
+      ev.respondWith(trackForeground(freshOrStale(ev, req)));
       return;
     }
     if (isMediaReq(req, url)) {

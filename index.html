@@ -2202,6 +2202,29 @@ footer.hg-host{content-visibility:auto;contain-intrinsic-size:auto 320px}
 <script>
 (function(){var b=document.getElementById("ldg-boot");if(!b)return;
 function kill(){if(b.parentNode)b.parentNode.removeChild(b);}
+/* LDG-EARLY v1 (2026-12-26, return-speed fix): this cover used to
+   stay up until LDG-INIT at the very end of the body ran, so on a
+   return from a room the whole document and all its scripts had
+   to download and parse behind a black cover before the portal
+   showed. When the gate is not going to play, drop the cover
+   right here, in the same parse pass that painted it. The
+   decision mirrors LayerDoorGate.shouldPlay (shared/door-gate.js)
+   exactly — keep the two in sync. If the gate WILL play, nothing
+   changes: door-gate takes the cover over as before, and the
+   tap / 3.5s safeties below still apply. */
+function willPlay(){
+  try{
+    if(/[?&]gate(=|&|$)/.test(location.search))return true;
+    if(sessionStorage.getItem("ldg-played"))return false;
+    var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+    if(standalone)return true;
+    if(!localStorage.getItem("ldg-seen"))return true;
+    var ref=document.referrer||"";
+    if(ref){var u=new URL(ref);if(u.origin===location.origin&&u.pathname!==location.pathname)return true;}
+  }catch(e){return false;}
+  return false;
+}
+if(!willPlay()){kill();return;}
 b.addEventListener("pointerdown",function(){if(!window.__LDG_TAKEN__)kill();});
 setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
 </script>
