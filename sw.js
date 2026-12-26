@@ -312,7 +312,41 @@
    network-first. Media routing is untouched. Handler-only change
    — no cache names, no list semantics — so VERSION stays "v6"
    and the owner's already-saved library survives, exactly like
-   the exceptions above. */
+   the exceptions above.
+
+   Stall fix (2026-12-26, owner's device report): the offline
+   download sat at 10,271 of 17,181 files (60%) while the byte
+   gauge read 1.17GB of 1.17GB, and no round moved it. Three
+   causes, all fixed in this revision. (1) The lists again held
+   entries for pages that no longer exist — the 30 entries for
+   the four deleted World Model entrance pages (entrance /
+   timeline / relations / questions), removed once by 33947658
+   and resurrected the same morning when a later lane published
+   sw.js from a stale base (309d7a41, the DC-I1 pattern); the
+   owner's unsaved CORE remainder was exactly those 18 CORE
+   entries. The 30 are removed, and a repo-tree cross-check of
+   all 15,615 same-origin entries finds no other ghosts. (2) A
+   round's 20-second budget was armed BEFORE its preparation,
+   and the preparation — above all the fresh enumeration of the
+   stored set — costs more than the whole budget once the
+   library is large (this file's own memo note measured 89s at
+   4,400 entries on a loaded device), so rounds reached their
+   fetch loop with the deadline already spent and stored
+   nothing, round after round, while their state writes kept
+   the "last activity" timestamp fresh. The budget is now armed
+   when the fetch loop starts, and a round start uses the
+   stored-set memo instead of re-enumerating (the fresh
+   enumeration still guards the DONE decision). (3) Failure
+   attempts were persisted only at store-driven or round-end
+   flushes, so a worker killed mid-round lost them and
+   un-fetchable items never accumulated the three attempts
+   that park them in givenUp; markFailed now persists the
+   ledger itself (throttled). The downloader's standing rule
+   from this revision: one failure never stalls the queue —
+   a failure is skipped, recorded, and resurfaces only in the
+   failed list the progress reply carries. VERSION stays "v6"
+   for the same reason as above: no cache names change, and a
+   bump would delete the owner's already-saved library. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -1460,22 +1494,6 @@ var PRECACHE_URLS = [
 "/vocab/lottie.min.js",
 "/vocab/meanings.js",
 "/vocab/motion.js",
-"/entrance/",
-"/entrance/index.html",
-"/timeline/",
-"/timeline/index.html",
-"/timeline/timeline-data.js",
-"/relations/",
-"/relations/index.html",
-"/relations/relations-data.js",
-"/questions/",
-"/questions/index.html",
-"/questions/qdata-1.js",
-"/questions/qdata-2.js",
-"/questions/qdata-3.js",
-"/questions/qdata-4.js",
-"/questions/qdata-5.js",
-"/questions/qdata-6.js",
  "/anime/relations-addon.js",
  "/art/globe-countries.js",
  "/brain/assets/library-i18n-3.js",
@@ -1721,9 +1739,7 @@ var PRECACHE_URLS = [
  "/portal-views-day.zh.js",
  "/portal-views-day.zht.js",
  "/portal-views.js",
- "/questions/landing-pilot.js",
- "/relations/landing-origin.js",
- "/shared/app-install.js",
+   "/shared/app-install.js",
  "/shared/artfit.js",
  "/shared/door-gate.js",
  "/shared/earth-canonical.js",
@@ -15914,10 +15930,7 @@ var PRECACHE_FULL_URLS = [
  "/earth/img/e10-map.jpg",
  "/earth/img/e11-map.jpg",
  "/earth/img/e12-map.jpg",
- "/entrance/apple-touch-icon.png",
- "/entrance/icon-192.png",
- "/entrance/icon-512.png",
- "/games/img/g13536.webp",
+    "/games/img/g13536.webp",
  "/math/img/m01.webp",
  "/math/img/m02.webp",
  "/math/img/m03.webp",
@@ -16025,13 +16038,7 @@ var PRECACHE_FULL_URLS = [
  "/photo-coach/examples/portrait-thirds-before.jpg",
  "/photo-coach/examples/water-low-after.jpg",
  "/photo-coach/examples/water-low-before.jpg",
- "/questions/apple-touch-icon.png",
- "/questions/icon-192.png",
- "/questions/icon-512.png",
- "/relations/apple-touch-icon.png",
- "/relations/icon-192.png",
- "/relations/icon-512.png",
- "/shortcuts/apple-touch-icon.png",
+       "/shortcuts/apple-touch-icon.png",
  "/shortcuts/icon-192.png",
  "/shortcuts/icon-512.png",
  "/signs/gimg/beckoning-anim.webp",
@@ -16083,10 +16090,7 @@ var PRECACHE_FULL_URLS = [
  "/stars/apple-touch-icon.png",
  "/stars/icon-192.png",
  "/stars/icon-512.png",
- "/timeline/apple-touch-icon.png",
- "/timeline/icon-192.png",
- "/timeline/icon-512.png",
- "/tobacco/img/agarwood.jpg",
+    "/tobacco/img/agarwood.jpg",
  "/tobacco/img/arabica.jpg",
  "/tobacco/img/artificial-sweeteners.jpg",
  "/tobacco/img/assam.jpg",
@@ -18425,7 +18429,17 @@ function precacheRound(navReq, startFull) {
             headers: { "Content-Type": "text/plain" }
           })).catch(function () {});
         }
-        var deadline = Date.now() + PRECACHE_BUDGET_MS;
+        /* The round budget is armed when the fetch loop starts
+           (below), NOT here (stall fix, 2026-12-26): everything
+           between this point and the loop -- state load, generation
+           adoption, the stored-set enumeration -- used to be charged
+           against the same 20 seconds, and on the owner's iPhone the
+           enumeration of a ~10,000-entry library outgrew the budget
+           on its own, so every round reached its loop with the
+           deadline already spent and stored nothing, forever, while
+           its state writes kept the activity timestamp fresh. The
+           budget now buys fetching, which is what it was for. */
+        var deadline = 0;
         function saveState() {
           /* Redundant write (crash-resilience fix, 2026-12-24):
              the same stamped payload lands in the state entry
@@ -18509,11 +18523,23 @@ function precacheRound(navReq, startFull) {
           liveEvents.push([Date.now(), size || 0]);
           flushLive(false);
         };
+        var lastFailSave = 0;
         function markFailed(u) {
           state.attempts[u] = (state.attempts[u] || 0) + 1;
           if (state.attempts[u] >= PRECACHE_MAX_ATTEMPTS && state.givenUp.indexOf(u) < 0) {
             state.givenUp.push(u);
           }
+          /* Persist promptly (stall fix, 2026-12-26): attempt counts
+             used to sit in memory until the next store-driven flush
+             or the round-end flush, so a worker killed mid-round --
+             the iOS pattern, above all in an all-failure stretch of
+             queue where nothing stores and nothing flushes -- lost
+             every failure it had recorded, and the same un-fetchable
+             items restarted from zero attempts on every visit and
+             never reached givenUp. A failure now writes the ledger
+             itself, throttled to one write per second. */
+          var nowF = Date.now();
+          if (nowF - lastFailSave >= 1000) { lastFailSave = nowF; saveState(); }
         }
         /* Buffered fetch with a STALL timeout (99% stall fix,
            2026-12-23). The pre-fix code armed ONE hard deadline of
@@ -18632,7 +18658,15 @@ function precacheRound(navReq, startFull) {
           });
         }
         return adoptGenerations().then(function () {
-          return storedSets(true);
+          /* Memo, not a fresh enumeration (stall fix, 2026-12-26):
+             a round start that re-enumerates ~10,000 cache entries
+             on every kick pays the device's slowest operation before
+             it may fetch anything, and iOS usually kills the worker
+             inside it. The memo is built once per worker lifetime
+             and updated on every store this worker makes; the fresh
+             enumeration still guards the DONE decision below, where
+             being wrong would fake a 100%. */
+          return storedSets(false);
         }).then(function (sets) {
           /* Priority order (owner request, 2026-12-25): what the
              reader is looking at — and is most likely to open next —
@@ -18809,6 +18843,7 @@ function precacheRound(navReq, startFull) {
               return worker();
             });
           }
+          deadline = Date.now() + PRECACHE_BUDGET_MS;
           var pool = [];
           for (var i = 0; i < PRECACHE_CONCURRENCY; i++) pool.push(worker());
           return Promise.all(pool).then(function () { roundNetErr = netErr; return flushLive(true); });
@@ -18946,7 +18981,7 @@ function precacheProgressRaw() {
            nothing, the library really is gone and 0 is the
            truth. The enumeration runs only on this path, so the
            normal reply stays one small cache read. */
-        return storedSets(true).then(function (sets) {
+        return storedSets(false).then(function (sets) {
           var lh = getListHrefs();
           var cc = 0, cf = 0, i;
           for (i = 0; i < lh.core.length; i++) { if (sets.same[lh.core[i]]) cc++; }
