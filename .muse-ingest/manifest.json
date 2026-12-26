@@ -1,7 +1,1 @@
-{
- "target": "games/img/g24881.webp",
- "sha256": "ba918bada0cfff84bee36bca10e678d86963403ed9a6e9bfa7681b591a26e927",
- "parts": [
-  ".muse-ingest/chunks/games_img_g24881.webp.part000.b64"
- ]
-}
+{"target":"brain/assets/library-data.js","sha256":"3cab24a2770fd12711c1ad2f53abf8a3f6737f74f81369f7a686eec46d59d543","parts":[".muse-ingest/chunks/brain-library-data.js.part000.b64",".muse-ingest/chunks/brain-library-data.js.part001.b64",".muse-ingest/chunks/brain-library-data.js.part002.b64",".muse-ingest/chunks/brain-library-data.js.part003.b64",".muse-ingest/chunks/brain-library-data.js.part004.b64",".muse-ingest/chunks/brain-library-data.js.part005.b64"]}
