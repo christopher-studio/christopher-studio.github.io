@@ -118,7 +118,7 @@ function applyStatic(){
   $('backBtn').textContent = '← ' + T('back');
   fillLangSel($('langSel'), lang); fillLangSel($('learnSel'), learn);
   var dg = $('deckGenre');
-  dg.innerHTML = GENRES.map(function(g){
+  dg.innerHTML = '<option value="all">' + esc(T('allGenres')) + '</option>' + GENRES.map(function(g){
     return '<option value="' + g.k + '">' + esc(g.n[lang] || g.n.en) + '</option>';
   }).join('');
   if (deck.genre) dg.value = deck.genre;
@@ -156,6 +156,10 @@ DATA.forEach(function(e){ if (genreEntries[e.g]) genreEntries[e.g].push(e); });
 Object.keys(genreEntries).forEach(function(k){
   genreEntries[k].sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
 });
+/* all-genres deck order: genres in GENRES (frequency) order, each genre's
+   entries in their own frequency order — same ordering rule as the book. */
+var allByGenreOrder = [];
+GENRES.forEach(function(g){ (genreEntries[g.k] || []).forEach(function(e){ allByGenreOrder.push(e); }); });
 var secState = {};   // genre -> {open, shown}
 var CHUNK = 120;
 function buildSections(){
@@ -314,7 +318,8 @@ document.addEventListener('click', function(ev){
 var deck = { genre: GENRES[0].k, list: [], idx: 0, flipped: false };
 function buildDeck(){
   var ro = $('deckReviewOnly') && $('deckReviewOnly').checked;
-  deck.list = genreEntries[deck.genre].filter(function(e){ return (e.n[lang] || e.n.en || e.n.ja) && (!ro || !known[e.vid]); });
+  var src = deck.genre === 'all' ? allByGenreOrder : (genreEntries[deck.genre] || []);
+  deck.list = src.filter(function(e){ return (e.n[lang] || e.n.en || e.n.ja) && (!ro || !known[e.vid]); });
   deck.idx = 0; deck.flipped = false; paintCard();
 }
 function paintCard(){
@@ -329,11 +334,15 @@ function paintCard(){
   }
   var g = GN[e.g];
   $('fcard').classList.toggle('flipped', deck.flipped);
-  $('ffGenre').textContent = (g.n[lang] || g.n.en) + ' · ' + (window.VOCAB_LANG_NAMES[lang]);
+  /* the subcategory (e.s) rides in the genre header line as metadata, like
+     the tiles do — never alone under the headword, where an English
+     category word (e.g. "people" for いとこ) reads as its translation. */
+  var subPart = e.s ? ' · ' + e.s : '';
+  $('ffGenre').textContent = (g.n[lang] || g.n.en) + subPart + ' · ' + (window.VOCAB_LANG_NAMES[lang]);
   var fw = nameFor(e, lang);
   $('ffWord').textContent = fw.t; $('ffWord').classList.remove('missing');
-  $('ffSub').textContent = e.s || '';
-  $('fbGenre').textContent = (g.n[lang] || g.n.en) + ' · ' + (window.VOCAB_LANG_NAMES[learn]);
+  $('ffSub').textContent = '';
+  $('fbGenre').textContent = (g.n[lang] || g.n.en) + subPart + ' · ' + (window.VOCAB_LANG_NAMES[learn]);
   var bw = $('fbWord');
   if (e.n[learn]){ bw.textContent = e.n[learn]; bw.classList.remove('missing'); }
   else { bw.textContent = T('notRecorded'); bw.classList.add('missing'); }
