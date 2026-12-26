@@ -31,6 +31,8 @@ var hist = [];             // detail history stack of vids
 var known = {}, qstats = {};
 try { known = JSON.parse(localStorage.getItem('vocab-known') || '{}') || {}; } catch (e) { known = {}; }
 try { qstats = JSON.parse(localStorage.getItem('vocab-quiz') || '{}') || {}; } catch (e) { qstats = {}; }
+/* Focus Study link label (10 languages) — set in applyQuizI18n below. */
+var FOCUS_STUDY_T = {ja:'集中学習で全部覚える →',en:'Focus Study — master the whole set →',es:'Estudio intensivo: domina todo el set →',fr:'Étude ciblée — maîtriser tout le set →',de:'Fokus-Lernen — das ganze Set meistern →',zh:'集中学习 — 掌握整套 →',zht:'集中學習 — 掌握整套 →',ko:'집중 학습 — 세트 전부 마스터 →',pt:'Estudo focado — dominar todo o conjunto →',ru:'Фокус-учёба — освоить весь набор →',it:'Studio mirato — padroneggia tutto il set →',ar:'الدراسة المركزة — أتقن المجموعة كاملة ←'};
 function saveKnown(){ try { localStorage.setItem('vocab-known', JSON.stringify(known)); } catch (e) {} }
 function saveQstats(){ try { localStorage.setItem('vocab-quiz', JSON.stringify(qstats)); } catch (e) {} }
 function isKnown(e){ return !!(e && known[e.vid]); }
@@ -450,6 +452,7 @@ function fillQuizControls(){
   $('quizMissedTitle').textContent = T('missedWords');
   $('quizSpeak').textContent = T('speak');
   $('quizEmpty').textContent = T('quizEmpty');
+  var fsl = $('focusStudyLink'); if (fsl) fsl.textContent = FOCUS_STUDY_T[lang] || FOCUS_STUDY_T.en;
 }
 function shuffleArr(a){
   for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
