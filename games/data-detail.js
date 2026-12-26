@@ -23,7 +23,12 @@ window.GAMES_DETAIL = {
    "track": "",
    "source": "https://www.gamedeveloper.com/audio/there-and-back-again-the-circular-journey-of-sound-and-music-in-video-games",
    "note": "No composer: only three circuit tones created by engineer Allan Alcorn as sound effects; no musical score."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "magic-circle",
+   "preservation"
+  ]
  },
  "g52444": {
   "summary": {
@@ -49,7 +54,11 @@ window.GAMES_DETAIL = {
    "track": "Theme from Space Invaders",
    "source": "https://en.wikipedia.org/wiki/Space_Invaders",
    "note": "Wikipedia credits Michiyuki Kamei as composer; the iconic four-note descending loop is the theme. Designer Tomohiro Nishikado is sometimes credited with its conception in museum sources."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ]
  },
  "g24881": {
   "summary": {
@@ -68,14 +77,28 @@ window.GAMES_DETAIL = {
   "related": [
    "g53138",
    "g52444",
-   "g52512"
+   "g52512",
+   "g52438"
   ],
   "music": {
    "composer": "Toshio Kai, Shigeichi Ishimura",
    "track": "Start Music",
    "source": "https://en.wikipedia.org/wiki/Pac-Man",
    "note": "Kai composed Start Music and Coffee Break Music; Ishimura contributed audio/sound effects per VGMPF."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "パックマン",
+     "en": "Pac-Man"
+    },
+    "year": 1982,
+    "kind": "series",
+    "tmdb": 12307,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g52512": {
   "summary": {
@@ -102,7 +125,20 @@ window.GAMES_DETAIL = {
    "track": "25m Theme",
    "source": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
    "note": "Also listed as Round 1 BGM in Mario Wiki."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ドンキーコング",
+     "en": "Donkey Kong Country"
+    },
+    "year": 1998,
+    "kind": "series",
+    "tmdb": 2784,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g52623": {
   "summary": {
@@ -127,7 +163,24 @@ window.GAMES_DETAIL = {
    "track": "Korobeiniki",
    "source": "https://en.wikipedia.org/wiki/Korobeiniki",
    "note": "Original 1984 Tetris had no music; Korobeiniki became the theme via Tanaka's 1989 Game Boy arrangement as A-Type. Traditional Russian folk song, arranged by Tanaka."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "テトリス",
+     "en": "Tetris"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 726759,
+    "inFilm": true,
+    "filmHash": "a=fkrr"
+   }
+  ],
+  "study": [
+   "flow",
+   "ludology-narratology"
+  ]
  },
  "g25080": {
   "summary": {
@@ -152,18 +205,42 @@ window.GAMES_DETAIL = {
    }
   ],
   "related": [
-   "g54528",
-   "g27024",
    "g52512",
    "g52623",
-   "g53551"
+   "g24899",
+   "g53551",
+   "g54528",
+   "g27024"
   ],
   "music": {
    "composer": "Koji Kondo",
    "track": "Ground Theme",
    "source": "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
    "note": "Also called Overworld Theme / Ground BGM."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "スーパーマリオ 魔界帝国の女神",
+     "en": "Super Mario Bros."
+    },
+    "year": 1993,
+    "kind": "film",
+    "tmdb": 9607,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ザ・スーパーマリオブラザーズ・ムービー",
+     "en": "The Super Mario Bros. Movie"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 502356,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g24072": {
   "summary": {
@@ -180,6 +257,7 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
+   "g25096",
    "g25097",
    "g22511"
   ],
@@ -188,7 +266,20 @@ window.GAMES_DETAIL = {
    "track": "The Legend of Zelda Theme",
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)",
    "note": "Main / Overworld theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ゼルダの伝説",
+     "en": "The Legend of Zelda"
+    },
+    "year": 1989,
+    "kind": "series",
+    "tmdb": 346575,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g53938": {
   "summary": {
@@ -205,8 +296,8 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g27022",
    "g55132",
+   "g27022",
    "g3449",
    "g56184"
   ],
@@ -215,7 +306,20 @@ window.GAMES_DETAIL = {
    "track": "Game Start",
    "source": "https://en.wikipedia.org/wiki/Mega_Man_(1987_video_game)",
    "note": "Matsumae is best known for Mega Man including its iconic Game Start jingle per Wikipedia biography; stage themes such as Elec Man are also representative."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ロックマン",
+     "en": "Mega Man"
+    },
+    "year": 1994,
+    "kind": "series",
+    "tmdb": 1323,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g52936": {
   "summary": {
@@ -232,9 +336,9 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g52939",
    "g54821",
    "g52800",
+   "g52939",
    "g59184"
   ],
   "music": {
@@ -242,7 +346,9 @@ window.GAMES_DETAIL = {
    "track": "Prelude",
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g54821": {
   "summary": {
@@ -267,7 +373,20 @@ window.GAMES_DETAIL = {
    "track": "Overture",
    "source": "https://en.wikipedia.org/wiki/Dragon_Quest_III",
    "note": "Representative series theme in DQIII is the Overture; DQIII-specific celebrated piece is And Into the Legend... (Soshite Densetsu e). Overture chosen as most representative overall."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ドラゴンクエスト ユア・ストーリー",
+     "en": "Dragon Quest: Your Story"
+    },
+    "year": 2019,
+    "kind": "film",
+    "tmdb": 592867,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g54172": {
   "summary": {
@@ -291,7 +410,11 @@ window.GAMES_DETAIL = {
    "track": "",
    "source": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
    "note": "Original 1989 SimCity has no music composer credit; DOS credits list sound to Steve Hales and Will Wright with no music credit. The well-known SNES score is by Soyo Oka (1991), a different version, so no single composer/track for the original."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "serious-games"
+  ]
  },
  "g57277": {
   "summary": {
@@ -321,7 +444,9 @@ window.GAMES_DETAIL = {
    "track": "Opening",
    "source": "https://en.wikipedia.org/wiki/Zero_Wing",
    "note": "Opening is famous for the 'All your base are belong to us' intro sequence."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g53551": {
   "summary": {
@@ -345,7 +470,40 @@ window.GAMES_DETAIL = {
    "track": "Green Hill Zone",
    "source": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)",
    "note": ""
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ソニック・ザ・ムービー",
+     "en": "Sonic the Hedgehog"
+    },
+    "year": 2020,
+    "kind": "film",
+    "tmdb": 454626,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ソニック・ザ・ムービー／ソニック VS ナックルズ",
+     "en": "Sonic the Hedgehog 2"
+    },
+    "year": 2022,
+    "kind": "film",
+    "tmdb": 675353,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ソニック × シャドウ TOKYO MISSION",
+     "en": "Sonic the Hedgehog 3"
+    },
+    "year": 2024,
+    "kind": "film",
+    "tmdb": 939243,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g55132": {
   "summary": {
@@ -362,8 +520,8 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g54285",
    "g53938",
+   "g54285",
    "g3449",
    "g56184"
   ],
@@ -372,7 +530,32 @@ window.GAMES_DETAIL = {
    "track": "Guile's Theme",
    "source": "https://en.wikipedia.org/wiki/Street_Fighter_II",
    "note": "Shimomura composed all but three tracks; Guile's Theme is the most famous stage theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ストリートファイター",
+     "en": "Street Fighter"
+    },
+    "year": 1994,
+    "kind": "film",
+    "tmdb": 11667,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ストリートファイターII MOVIE",
+     "en": "Street Fighter II: The Animated Movie"
+    },
+    "year": 1994,
+    "kind": "film",
+    "tmdb": 12613,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "caillois"
+  ]
  },
  "g54285": {
   "summary": {
@@ -396,7 +579,30 @@ window.GAMES_DETAIL = {
    "track": "Character Select",
    "source": "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)",
    "note": "Techno Syndrome by The Immortals is associated with the 1995 film/album, not the original 1992 arcade score by Forden, so it is not listed as the game track."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "モータル・コンバット",
+     "en": "Mortal Kombat"
+    },
+    "year": 1995,
+    "kind": "film",
+    "tmdb": 9312,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "モータルコンバット",
+     "en": "Mortal Kombat"
+    },
+    "year": 2021,
+    "kind": "film",
+    "tmdb": 460465,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g52884": {
   "summary": {
@@ -413,14 +619,28 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g18080"
+   "g18080",
+   "g2454"
   ],
   "music": {
    "composer": "Bobby Prince",
    "track": "At Doom's Gate",
    "source": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
    "note": "E1M1 theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "DOOM ドゥーム",
+     "en": "Doom"
+    },
+    "year": 2005,
+    "kind": "film",
+    "tmdb": 8814,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g27022": {
   "summary": {
@@ -444,7 +664,11 @@ window.GAMES_DETAIL = {
    "track": "Theme of Super Metroid",
    "source": "https://en.wikipedia.org/wiki/Super_Metroid",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "speedrun"
+  ]
  },
  "g52800": {
   "summary": {
@@ -469,7 +693,9 @@ window.GAMES_DETAIL = {
    "track": "Chrono Trigger",
    "source": "https://en.wikipedia.org/wiki/Chrono_Trigger",
    "note": "Main theme, also titled A Premonition / Chrono Trigger. Mitsuda was lead composer; Uematsu completed tracks after Mitsuda's illness."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g54528": {
   "summary": {
@@ -487,15 +713,41 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g25080",
-   "g27024",
-   "g25097"
+   "g24899",
+   "g25097",
+   "g27024"
   ],
   "music": {
    "composer": "Koji Kondo",
    "track": "Main Theme",
    "source": "https://en.wikipedia.org/wiki/Super_Mario_64",
    "note": "Also known as Super Mario 64 Main Theme / Bob-omb Battlefield theme arrangement."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "スーパーマリオ 魔界帝国の女神",
+     "en": "Super Mario Bros."
+    },
+    "year": 1993,
+    "kind": "film",
+    "tmdb": 9607,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ザ・スーパーマリオブラザーズ・ムービー",
+     "en": "The Super Mario Bros. Movie"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 502356,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "speedrun"
+  ]
  },
  "g23762": {
   "summary": {
@@ -517,7 +769,20 @@ window.GAMES_DETAIL = {
    "track": "Title Screen",
    "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
    "note": "Masuda composed music and sound effects. Title Screen / Opening is the representative theme; Pallet Town and Battle themes are also iconic."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "名探偵ピカチュウ",
+     "en": "Pokémon Detective Pikachu"
+    },
+    "year": 2019,
+    "kind": "film",
+    "tmdb": 447404,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g3449": {
   "summary": {
@@ -534,16 +799,39 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g56184",
    "g53938",
-   "g55132"
+   "g55132",
+   "g56184"
   ],
   "music": {
    "composer": "Masami Ueda, Shusaku Uchiyama, Shun Nishigaki",
    "track": "Main Hall",
    "source": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
    "note": "Mansion Main Hall theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "バイオハザード",
+     "en": "Resident Evil"
+    },
+    "year": 2002,
+    "kind": "film",
+    "tmdb": 1576,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "バイオハザード：ウェルカム・トゥ・ラクーンシティ",
+     "en": "Resident Evil: Welcome to Raccoon City"
+    },
+    "year": 2021,
+    "kind": "film",
+    "tmdb": 460458,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g52995": {
   "summary": {
@@ -565,7 +853,9 @@ window.GAMES_DETAIL = {
    "track": "Moon Over the Castle",
    "source": "https://en.wikipedia.org/wiki/Gran_Turismo_(1997_video_game)",
    "note": "Andoh (T-Square) composed Moon Over the Castle, the series main theme. Japanese version representative track."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g52939": {
   "summary": {
@@ -592,7 +882,20 @@ window.GAMES_DETAIL = {
    "track": "One-Winged Angel",
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
    "note": ""
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ファイナルファンタジーVII アドベントチルドレン",
+     "en": "Final Fantasy VII: Advent Children"
+    },
+    "year": 2005,
+    "kind": "film",
+    "tmdb": 647,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g54403": {
   "summary": {
@@ -616,7 +919,9 @@ window.GAMES_DETAIL = {
    "track": "Facility",
    "source": "https://en.wikipedia.org/wiki/GoldenEye_007_(1997_video_game)",
    "note": "Facility is a signature Kirkhope/Norgate track; the score adapts the James Bond Theme originally by Monty Norman / John Barry."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g54520": {
   "summary": {
@@ -646,7 +951,9 @@ window.GAMES_DETAIL = {
    "track": "Main Theme",
    "source": "https://en.wikipedia.org/wiki/Star_Fox_64",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g18080": {
   "summary": {
@@ -663,8 +970,8 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g13537",
    "g52884",
+   "g13537",
    "g13536"
   ],
   "music": {
@@ -672,7 +979,9 @@ window.GAMES_DETAIL = {
    "track": "Diabolical Adrenaline Guitar",
    "source": "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
    "note": "Bailey was Valve's lead composer/sound designer for Half-Life."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g57607": {
   "summary": {
@@ -688,13 +997,17 @@ window.GAMES_DETAIL = {
    "ja": "約600万本以上を販売し、シリーズの世界的地位を確立した。小島秀夫の名を世界のゲームファンに知らしめた作品でもある。"
   },
   "memes": [],
-  "related": [],
+  "related": [
+   "g3192"
+  ],
   "music": {
    "composer": "Tappi Iwase, Kazuki Muraoka",
    "track": "Metal Gear Solid Main Theme",
    "source": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)",
    "note": "Main theme composed by TAPPY (Tappi Iwase); score by KCE Japan sound team including Kazuki Muraoka. Vocal ending theme is The Best Is Yet to Come by Rika Muranaka."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g32716": {
   "summary": {
@@ -720,7 +1033,11 @@ window.GAMES_DETAIL = {
    "track": "Terran Theme One",
    "source": "https://en.wikipedia.org/wiki/StarCraft_(video_game)",
    "note": "Blizzard sound team; Terran themes primarily Glenn Stafford."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "esports"
+  ]
  },
  "g25097": {
   "summary": {
@@ -738,15 +1055,29 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g24072",
-   "g22511",
-   "g54528"
+   "g25096",
+   "g54528",
+   "g22511"
   ],
   "music": {
    "composer": "Koji Kondo",
    "track": "Zelda's Lullaby",
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time",
    "note": ""
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ゼルダの伝説",
+     "en": "The Legend of Zelda"
+    },
+    "year": 1989,
+    "kind": "series",
+    "tmdb": 346575,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g31080": {
   "summary": {
@@ -771,7 +1102,11 @@ window.GAMES_DETAIL = {
    "track": "The Sims Theme",
    "source": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
    "note": "Martin was lead composer; Buy Mode / Build Mode tracks are also representative."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "caillois"
+  ]
  },
  "g22512": {
   "summary": {
@@ -796,7 +1131,9 @@ window.GAMES_DETAIL = {
    "track": "Tristram",
    "source": "https://en.wikipedia.org/wiki/Diablo_II",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g28448": {
   "summary": {
@@ -820,7 +1157,30 @@ window.GAMES_DETAIL = {
    "track": "Halo Theme",
    "source": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
    "note": ""
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ヘイロー4：フォワード・オントゥ・ドーン",
+     "en": "Halo 4: Forward Unto Dawn"
+    },
+    "year": 2012,
+    "kind": "series",
+    "tmdb": 56295,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "Halo",
+     "en": "Halo"
+    },
+    "year": 2022,
+    "kind": "series",
+    "tmdb": 52814,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g432": {
   "summary": {
@@ -837,6 +1197,8 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
+   "g416",
+   "g4459",
    "g3498",
    "g28"
   ],
@@ -845,7 +1207,9 @@ window.GAMES_DETAIL = {
    "track": "",
    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
    "note": "Licensed-music radio stations dominate the soundtrack; Craig Conner composed the original score / title music (O mio babbino caro is a licensed Puccini aria used in opening). No single original representative track, so track left empty rather than misattributing a licensed song."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g59184": {
   "summary": {
@@ -862,15 +1226,17 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g52939",
-   "g52936"
+   "g52936",
+   "g52939"
   ],
   "music": {
    "composer": "Yoko Shimomura",
    "track": "Dearly Beloved",
    "source": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)",
    "note": "Hikari / Simple and Clean by Hikaru Utada is the licensed vocal theme song, separate from Shimomura's score."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g23599": {
   "summary": {
@@ -904,7 +1270,22 @@ window.GAMES_DETAIL = {
    "track": "Legends of Azeroth",
    "source": "https://en.wikipedia.org/wiki/World_of_Warcraft",
    "note": "Hayes was lead composer at launch; additional music by Tracy W. Bush, Derek Duke and Glenn Stafford."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ウォークラフト",
+     "en": "Warcraft"
+    },
+    "year": 2016,
+    "kind": "film",
+    "tmdb": 68735,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "player-studies"
+  ]
  },
  "g13537": {
   "summary": {
@@ -929,7 +1310,9 @@ window.GAMES_DETAIL = {
    "track": "Triage at Dawn",
    "source": "https://en.wikipedia.org/wiki/Half-Life_2",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g56184": {
   "summary": {
@@ -946,16 +1329,39 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g3449",
    "g53938",
-   "g55132"
+   "g55132",
+   "g3449"
   ],
   "music": {
    "composer": "Shusaku Uchiyama, Misao Senbongi",
    "track": "Serenity",
    "source": "https://en.wikipedia.org/wiki/Resident_Evil_4",
    "note": "Save-room theme Serenity is the most recognised piece."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "バイオハザード",
+     "en": "Resident Evil"
+    },
+    "year": 2002,
+    "kind": "film",
+    "tmdb": 1576,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "バイオハザード：ウェルカム・トゥ・ラクーンシティ",
+     "en": "Resident Evil: Welcome to Raccoon City"
+    },
+    "year": 2021,
+    "kind": "film",
+    "tmdb": 460458,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g25057": {
   "summary": {
@@ -977,7 +1383,9 @@ window.GAMES_DETAIL = {
    "track": "Title Theme",
    "source": "https://en.wikipedia.org/wiki/Wii_Sports",
    "note": "Wii Sports main / title theme by Totaka."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g13536": {
   "summary": {
@@ -992,25 +1400,24 @@ window.GAMES_DETAIL = {
    "en": "The centrepiece of The Orange Box bundle, it won numerous year-end awards and is treated worldwide as the pinnacle of the short-form game.",
    "ja": "発売時の同梱パッケージ『The Orange Box』の目玉となり、多数の年間賞を受賞。短編ゲームの最高峰として各国の総覧で扱われる。"
   },
-  "memes": [
-   {
-    "slug": "the-cake-is-a-lie",
-    "name": {
-     "ja": "The cake is a lie（ケーキは嘘）",
-     "en": "The Cake Is a Lie"
-    }
-   }
-  ],
+  "memes": [],
   "related": [
    "g18080",
-   "g13537"
+   "g13537",
+   "g4200"
   ],
   "music": {
    "composer": "Kelly Bailey, Mike Morasky",
    "track": "Still Alive",
    "source": "https://en.wikipedia.org/wiki/Portal_(video_game)",
    "note": "Still Alive written and performed by Jonathan Coulton as the ending song; ambient score by Bailey and Morasky."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "caillois",
+   "serious-games",
+   "speedrun"
+  ]
  },
  "g4286": {
   "summary": {
@@ -1025,14 +1432,26 @@ window.GAMES_DETAIL = {
    "en": "Scored 96 on Metacritic and won many year-end awards; Rapture endures as one of gaming's great settings.",
    "ja": "Metacritic 96点を記録し、多数の年間賞を受賞。シリーズ化され、海底都市ラプチャーはゲーム史に残る舞台の1つになった。"
   },
-  "memes": [],
-  "related": [],
+  "memes": [
+   {
+    "slug": "the-cake-is-a-lie",
+    "name": {
+     "ja": "The cake is a lie（ケーキは嘘）",
+     "en": "The Cake Is a Lie"
+    }
+   }
+  ],
+  "related": [
+   "g4062"
+  ],
   "music": {
    "composer": "Garry Schyman",
    "track": "The Ocean on His Shoulders",
    "source": "https://en.wikipedia.org/wiki/BioShock",
    "note": "Opening / main theme. Licensed period songs are separate from Schyman's original score."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g4535": {
   "summary": {
@@ -1054,7 +1473,9 @@ window.GAMES_DETAIL = {
    "track": "Main Theme",
    "source": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
    "note": "Gregson-Williams composed the main theme; Barton composed the majority of the score."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g27024": {
   "summary": {
@@ -1072,6 +1493,7 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g25080",
+   "g24899",
    "g54528"
   ],
   "music": {
@@ -1079,7 +1501,30 @@ window.GAMES_DETAIL = {
    "track": "Gusty Garden Galaxy",
    "source": "https://en.wikipedia.org/wiki/Super_Mario_Galaxy",
    "note": "Yokota was lead composer; Kondo contributed several themes including the observatory / title themes."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "スーパーマリオ 魔界帝国の女神",
+     "en": "Super Mario Bros."
+    },
+    "year": 1993,
+    "kind": "film",
+    "tmdb": 9607,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ザ・スーパーマリオブラザーズ・ムービー",
+     "en": "The Super Mario Bros. Movie"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 502356,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g5562": {
   "summary": {
@@ -1096,14 +1541,29 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g5679"
+   "g5563",
+   "g5679",
+   "g3070"
   ],
   "music": {
    "composer": "Inon Zur",
    "track": "Main Title",
    "source": "https://en.wikipedia.org/wiki/Fallout_3",
    "note": "Licensed Ink Spots song I Don't Want to Set the World on Fire is strongly associated but is not Zur's score, so the original Main Title is listed."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "フォールアウト",
+     "en": "Fallout"
+    },
+    "year": 2024,
+    "kind": "series",
+    "tmdb": 106379,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g22509": {
   "summary": {
@@ -1127,7 +1587,24 @@ window.GAMES_DETAIL = {
    "track": "Sweden",
    "source": "https://en.wikipedia.org/wiki/Minecraft",
    "note": "Credited as C418."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "マインクラフト／ザ・ムービー",
+     "en": "A Minecraft Movie"
+    },
+    "year": 2025,
+    "kind": "film",
+    "tmdb": 950387,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "mda",
+   "player-studies",
+   "serious-games"
+  ]
  },
  "g5538": {
   "summary": {
@@ -1144,6 +1621,9 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
+   "g3387",
+   "g2551",
+   "g50734",
    "g326243"
   ],
   "music": {
@@ -1151,7 +1631,9 @@ window.GAMES_DETAIL = {
    "track": "Gwyn, Lord of Cinder",
    "source": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)",
    "note": "Final boss theme, the score's most celebrated piece."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g5679": {
   "summary": {
@@ -1166,22 +1648,7 @@ window.GAMES_DETAIL = {
    "en": "Bethesda has stated sales above 60 million copies as of 2023; its endless re-releases became an industry in-joke of their own.",
    "ja": "2023年時点で累計6,000万本以上を販売したと公表されている。機種を問わず移植され続け、「まだスカイリムが出る」は業界の自虐ネタにもなった。"
   },
-  "memes": [
-   {
-    "slug": "arrow-in-the-knee",
-    "name": {
-     "ja": "かつては冒険者だった（膝に矢を受けた）",
-     "en": "I Took an Arrow in the Knee"
-    }
-   },
-   {
-    "slug": "fus-ro-dah",
-    "name": {
-     "ja": "フス・ロ・ダー！",
-     "en": "Fus Ro Dah"
-    }
-   }
-  ],
+  "memes": [],
   "related": [
    "g5562"
   ],
@@ -1190,7 +1657,9 @@ window.GAMES_DETAIL = {
    "track": "Dragonborn",
    "source": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim",
    "note": "Main theme."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g3498": {
   "summary": {
@@ -1208,6 +1677,8 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g432",
+   "g416",
+   "g4459",
    "g28"
   ],
   "music": {
@@ -1215,7 +1686,9 @@ window.GAMES_DETAIL = {
    "track": "",
    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
    "note": "Score composed collaboratively by Tangerine Dream, Woody Jackson, The Alchemist and Oh No for missions; the bulk of listening is licensed radio stations, so no single representative track is forced. Title-associated licensed/score cue is Welcome to Los Santos (original, by Oh No) in the opening."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g3990": {
   "summary": {
@@ -1237,7 +1710,22 @@ window.GAMES_DETAIL = {
    "track": "The Last of Us",
    "source": "https://en.wikipedia.org/wiki/The_Last_of_Us",
    "note": "Main theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "THE LAST OF US",
+     "en": "The Last of Us"
+    },
+    "year": 2023,
+    "kind": "series",
+    "tmdb": 100088,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "ludology-narratology"
+  ]
  },
  "g3328": {
   "summary": {
@@ -1252,7 +1740,22 @@ window.GAMES_DETAIL = {
    "en": "CD PROJEKT announced in 2023 that this game alone had passed 50 million copies; it remains a permanent name in 'greatest RPG' debates.",
    "ja": "2023年に本作単体で5,000万本突破が公表された。年間最優秀ゲーム賞を多数受賞し、今も「RPGの最高峰」の議論に必ず名が挙がる。"
   },
-  "memes": [],
+  "memes": [
+   {
+    "slug": "arrow-in-the-knee",
+    "name": {
+     "ja": "かつては冒険者だった（膝に矢を受けた）",
+     "en": "I Took an Arrow in the Knee"
+    }
+   },
+   {
+    "slug": "fus-ro-dah",
+    "name": {
+     "ja": "フス・ロ・ダー！",
+     "en": "Fus Ro Dah"
+    }
+   }
+  ],
   "related": [
    "g324997"
   ],
@@ -1261,7 +1764,9 @@ window.GAMES_DETAIL = {
    "track": "Geralt of Rivia",
    "source": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
    "note": "Main theme. Additional music by Piotr Musial; folk band Percival contributed performances."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g13627": {
   "summary": {
@@ -1285,7 +1790,11 @@ window.GAMES_DETAIL = {
    "track": "Megalovania",
    "source": "https://en.wikipedia.org/wiki/Undertale",
    "note": "Fox composed the entire soundtrack solo."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "ludology-narratology"
+  ]
  },
  "g49": {
   "summary": {
@@ -1307,7 +1816,20 @@ window.GAMES_DETAIL = {
    "track": "Last Surprise",
    "source": "https://en.wikipedia.org/wiki/Persona_5",
    "note": "Battle theme; vocal tracks performed by Lyn Inaizumi."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "PERSONA5 the Animation",
+     "en": "PERSONA5 the Animation"
+    },
+    "year": 2018,
+    "kind": "series",
+    "tmdb": 77701,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g22508": {
   "summary": {
@@ -1332,7 +1854,9 @@ window.GAMES_DETAIL = {
    "track": "Hollywood",
    "source": "https://en.wikipedia.org/wiki/Overwatch_(video_game)",
    "note": "Music team led by Derek Duke; Hollywood is an early signature map theme. Main menu theme is Overture / Rally the Heroes in later releases."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g47137": {
   "summary": {
@@ -1354,7 +1878,11 @@ window.GAMES_DETAIL = {
    "track": "Lobby Music",
    "source": "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
    "note": "Di Prisco and Toprak are credited composers for Fortnite (Toprak mainly Save the World / Chapter themes); Battle Royale is dominated by licensed emote music, but the original lobby music is the representative original cue."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "esports"
+  ]
  },
  "g22511": {
   "summary": {
@@ -1372,6 +1900,7 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g24072",
+   "g25096",
    "g25097"
   ],
   "music": {
@@ -1379,7 +1908,20 @@ window.GAMES_DETAIL = {
    "track": "Main Theme",
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
    "note": "Kataoka was sound director / lead composer."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ゼルダの伝説",
+     "en": "The Legend of Zelda"
+    },
+    "year": 1989,
+    "kind": "series",
+    "tmdb": 346575,
+    "inFilm": false
+   }
+  ],
+  "study": []
  },
  "g356714": {
   "summary": {
@@ -1401,7 +1943,11 @@ window.GAMES_DETAIL = {
    "track": "Main Menu Theme",
    "source": "https://en.wikipedia.org/wiki/Among_Us",
    "note": "Bromander (PuffballsUnited), Innersloth co-founder, created the game's art, sound and minimal menu music; the game has almost no in-game music by design."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "mda"
+  ]
  },
  "g28": {
   "summary": {
@@ -1426,7 +1972,9 @@ window.GAMES_DETAIL = {
    "track": "See the Fire in Your Eyes",
    "source": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
    "note": "Jackson composed the interactive score; vocal songs are by various artists including D'Angelo (Unshaken) and were produced by Daniel Lanois, separate from the score."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g421698": {
   "summary": {
@@ -1450,7 +1998,22 @@ window.GAMES_DETAIL = {
    "track": "Welcome Horizons",
    "source": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons",
    "note": "Kazumi Totaka was sound director. Welcome Horizons is the title theme."
-  }
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "劇場版 どうぶつの森",
+     "en": "Animal Crossing: The Movie"
+    },
+    "year": 2006,
+    "kind": "film",
+    "tmdb": 20523,
+    "inFilm": false
+   }
+  ],
+  "study": [
+   "magic-circle"
+  ]
  },
  "g274755": {
   "summary": {
@@ -1474,7 +2037,11 @@ window.GAMES_DETAIL = {
    "track": "No Escape",
    "source": "https://en.wikipedia.org/wiki/Hades_(video_game)",
    "note": "Korb composed the full score and voices Zagreus."
-  }
+  },
+  "adaptations": [],
+  "study": [
+   "flow"
+  ]
  },
  "g326243": {
   "summary": {
@@ -1498,7 +2065,9 @@ window.GAMES_DETAIL = {
    "track": "Elden Ring",
    "source": "https://en.wikipedia.org/wiki/Elden_Ring",
    "note": "Main theme, credited to Tsukasa Saitoh as lead composer."
-  }
+  },
+  "adaptations": [],
+  "study": []
  },
  "g324997": {
   "summary": {
@@ -1522,6 +2091,1439 @@ window.GAMES_DETAIL = {
    "track": "Down by the River",
    "source": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
    "note": ""
-  }
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4200": {
+  "summary": {
+   "ja": "Valveが2011年に発売した一人称パズルゲーム。プレイヤーは被験者チェルとなり、2つの出入り口をつなぐ「ポータル」を撃ち出すポータルガンで、荒廃したアパーチャー・サイエンスのテストチャンバーを進む。管理AIのGLaDOSや新登場の人格コア・ウィートリーとの掛け合いが物語を運び、2人協力プレイモードも収録された。",
+   "en": "Valve's 2011 first-person puzzle game. As test subject Chell, the player fires a portal gun that links two points in space to cross the ruined test chambers of Aperture Science, now run by the AI GLaDOS and the personality core Wheatley. A two-player cooperative campaign is included alongside the single-player story."
+  },
+  "lens": {
+   "ja": "前作『Portal』（2007年）の仕組みを、ジェルによる加速・反発、光の橋、トラクタービームなどの新要素で拡張し、「パズルは解法を教えずに理解させる」設計を完成させた作品とされる。脚本と声の演技によるコメディの比重が高く、ゲームにおける語りと笑いの両立の実例として参照されることが多い。音楽はプレイヤーの進行に合わせてリアルタイム生成される仕組みを取り入れた。発売後はユーザー制作テストチャンバーを共有する仕組み（Steam Workshop／Perpetual Testing Initiative）が追加され、作る側と解く側の循環が続いた。",
+   "en": "It expanded the 2007 original's portal mechanics with gels that change speed and bounciness, light bridges and tractor beams, refining a design that teaches solutions without explaining them. Its writing and voice acting put comedy at the centre of a puzzle game, and it is still cited as a model for combining narrative and humour in games. The score is partly generated in real time in response to the player's progress. Post-launch support added community-made test chambers through the Perpetual Testing Initiative and Steam Workshop, keeping a cycle of makers and solvers running."
+  },
+  "fame": {
+   "ja": "2012年5月時点で全世界400万本以上の販売をValveが公表した。2011年のGolden Joystick Awardsでは最高賞のUltimate Game of the Yearを受賞し、Metacriticスコアは95。",
+   "en": "Valve reported sales of more than 4 million copies by May 2012. It won Ultimate Game of the Year at the 2011 Golden Joystick Awards and holds a Metacritic score of 95."
+  },
+  "memes": [
+   {
+    "slug": "the-cake-is-a-lie",
+    "name": {
+     "ja": "The cake is a lie（ケーキは嘘）",
+     "en": "The Cake Is a Lie"
+    }
+   }
+  ],
+  "related": [
+   "g13536"
+  ],
+  "music": {
+   "composer": "Mike Morasky",
+   "track": "Want You Gone",
+   "source": "https://en.wikipedia.org/wiki/Music_of_Portal_2",
+   "note": "Score by Valve composer Mike Morasky, partly procedurally generated. 'Want You Gone' is the end-credits song written and composed by Jonathan Coulton and sung by Ellen McLain as GLaDOS."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4062": {
+  "summary": {
+   "ja": "Irrational Gamesが2013年に発売した一人称シューター。1912年、空に浮かぶ都市コロンビアを舞台に、元探偵のブッカー・デュイットが、塔に幽閉された少女エリザベスを連れ出す依頼を受ける。エリザベスは次元の裂け目「ティア」を開く力を持ち、戦闘でも弾薬や援護を届ける相棒として機能する。",
+   "en": "Irrational Games' 2013 first-person shooter. In 1912, former Pinkerton agent Booker DeWitt is sent to the floating city of Columbia to retrieve Elizabeth, a young woman imprisoned in a tower since childhood. Elizabeth can open 'Tears' in reality, and in combat she supports the player by supplying ammunition, health and cover."
+  },
+  "lens": {
+   "ja": "海底都市を描いた前2作から一転し、空の都市とアメリカ例外主義・宗教・人種といった主題を正面から扱ったことで、発売前後を通じて大きな議論を呼んだ。終盤の平行世界をめぐる展開はシリーズ全体の物語を接続し直す構造になっており、FPSにおける物語表現の到達点の一つとして論じられる。開発元のIrrational Gamesは本作の完成後、2014年に事実上解散し、ケン・レヴィンは少人数の新スタジオへ移行した。",
+   "en": "Where the first two games were set in an undersea city, Infinite moved to a city in the sky and addressed American exceptionalism, religion and race directly, drawing wide discussion before and after release. Its late-game parallel-worlds structure reconnects the whole series' story, and it is regularly discussed as a high point of narrative in first-person shooters. After completing it, developer Irrational Games was effectively closed in 2014, with Ken Levine moving on to a much smaller studio."
+  },
+  "fame": {
+   "ja": "Take-TwoのCEOストラウス・ゼルニックが2015年に公表した販売本数は約1,100万本で、シリーズ最大のヒット作。Metacriticスコアは94。エンディング曲「Will the Circle Be Unbroken?」は2013年のVGXでBest Song in a Gameを受賞した。",
+   "en": "Take-Two CEO Strauss Zelnick reported sales of around 11 million copies in 2015, making it the best-selling entry in the series. Its Metacritic score is 94, and the song 'Will the Circle Be Unbroken?' won Best Song in a Game at the 2013 VGX awards."
+  },
+  "memes": [],
+  "related": [
+   "g4286"
+  ],
+  "music": {
+   "composer": "Garry Schyman, Jim Bonney",
+   "track": "Will the Circle Be Unbroken?",
+   "source": "https://vgmdb.net/album/35887",
+   "note": "Original score by series composer Garry Schyman with additional music by music director Jim Bonney. 'Will the Circle Be Unbroken?' is a 1907 hymn by Ada R. Habershon and Charles H. Gabriel, performed in-game by Courtnee Draper (Elizabeth) and Troy Baker (Booker); it won Best Song in a Game at VGX 2013."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g416": {
+  "summary": {
+   "ja": "Rockstar Northが2004年に発売したオープンワールド・アクション。1992年の架空の州サンアンドレアスを舞台に、帰郷したカール・ジョンソン（CJ）が家族とギャングの再建に巻き込まれていく。ロスサントス、サンフィエロ、ラスベンチュラスという3都市とその間の田園地帯を、区切りなく移動できる。",
+   "en": "Rockstar North's 2004 open-world action game. Set in the fictional state of San Andreas in 1992, it follows Carl 'CJ' Johnson, who returns home and is pulled into rebuilding his family and his gang. Three cities — Los Santos, San Fierro and Las Venturas — and the countryside between them form one seamless map."
+  },
+  "lens": {
+   "ja": "食事や筋力トレーニングで主人公の体格が変わる育成要素、水泳や飛行機の操縦、領地の奪い合いなど、オープンワールドに詰め込める要素の量を大きく押し広げた。1990年代初頭の西海岸ヒップホップ文化やロドニー・キング事件を背景にした物語は、ゲームが時代の空気を記録する例として語られる。一方で、削除されたはずの性的ミニゲーム（Hot Coffee）が改造で発掘され、ESRBレーティングがAdults Onlyへ変更・回収に至った騒動は、レーティング制度とコンテンツ管理をめぐる代表的な事件になった。",
+   "en": "It greatly expanded what an open world could hold: eating and training change the protagonist's build, and swimming, flying and gang territory wars sit alongside the main story. Its story, set against early-1990s West Coast hip-hop culture and the era of the Rodney King case, is cited as an example of a game recording the mood of its time. The 'Hot Coffee' affair — a removed sex minigame uncovered by modders, which forced an Adults Only re-rating and a recall — became a landmark case for rating systems and content management."
+  },
+  "fame": {
+   "ja": "2011年時点で全世界2,750万本を販売し、PlayStation 2版だけで1,733万本と、同ハード史上最大のヒット作。2004年の年間ベストセラーでもあった。",
+   "en": "It had sold 27.5 million copies worldwide by 2011, including 17.33 million on PlayStation 2 alone — the best-selling game on that console. It was also the best-selling game of 2004."
+  },
+  "memes": [],
+  "related": [
+   "g432",
+   "g4459",
+   "g3498"
+  ],
+  "music": {
+   "composer": "Michael Hunter",
+   "track": "Theme from San Andreas",
+   "source": "http://www.grandtheftwiki.com/Michael_Hunter",
+   "note": "Michael Hunter wrote and produced the original theme and incidental music. Most in-game music is licensed tracks played on the in-game radio stations."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4459": {
+  "summary": {
+   "ja": "Rockstar Northが2008年に発売したオープンワールド・アクション。東欧からの移民ニコ・ベリックが、ニューヨークを模したリバティーシティで「アメリカン・ドリーム」を追い、従兄弟ローマンと共に裏社会へ沈んでいく。携帯電話で知人と連絡を取り合い、関係を維持しながら仕事を受ける仕組みが物語と遊びを結びつけた。",
+   "en": "Rockstar North's 2008 open-world action game. Eastern European immigrant Niko Bellic arrives in Liberty City, a stand-in for New York, chasing the American dream, and sinks into its underworld alongside his cousin Roman. An in-game mobile phone ties the story to the play: contacts call, offer work, and expect the relationship to be kept up."
+  },
+  "lens": {
+   "ja": "シリーズのHD時代の起点。物理演算エンジンEuphoriaによる人物の挙動や、街の密度と生活感の描写は、当時のオープンワールドの基準を引き上げた。作風は前作までの誇張された犯罪劇から、移民の現実と戦争の傷を扱う陰のある物語へ転じ、その路線変更は賛否を含めて大きく論じられた。携帯電話やインターネットカフェなど、2000年代後半の都市生活の道具立てをゲーム内に取り込んだ点も特徴。",
+   "en": "The series' entry into the HD era. Its Euphoria-driven character physics and the density and lived-in feel of its city raised the standard for open worlds at the time. The tone shifted from exaggerated crime caper to a bleaker story about immigration and the scars of war, a change that was debated as much as praised. Its use of period city life — mobile phones, internet cafés — as game systems is also characteristic."
+  },
+  "fame": {
+   "ja": "発売初日に約360万本・3億1,000万ドルを売り上げ、当時のエンターテインメント製品として最速の記録を作り、初週では5億ドルを突破した。2013年時点で2,500万本以上を販売。",
+   "en": "It sold about 3.6 million copies and US$310 million on its first day — the fastest-selling entertainment product of its time — and passed US$500 million in its first week. Sales exceeded 25 million copies by 2013."
+  },
+  "memes": [],
+  "related": [
+   "g432",
+   "g416",
+   "g3498"
+  ],
+  "music": {
+   "composer": "Michael Hunter",
+   "track": "Soviet Connection",
+   "source": "https://www.grandtheftwiki.com/GTA_IV_Theme",
+   "note": "Full title 'Soviet Connection - The Theme from Grand Theft Auto IV', written and composed by Michael Hunter, who also wrote the San Andreas theme. Most other in-game music is licensed tracks on the radio stations."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g5286": {
+  "summary": {
+   "ja": "Crystal Dynamicsが2013年に発売した、シリーズのリブート作。21歳の考古学者ララ・クロフトが、伝説の邪馬台国を求める航海の途中で難破し、嵐に閉ざされた島で生き延びながら仲間を救い、島の秘密に迫る。弓やピッケルを武器に、探索と戦闘とサバイバルが一体になった三人称アクション。",
+   "en": "Crystal Dynamics' 2013 reboot of the series. Lara Croft, a 21-year-old archaeologist, is shipwrecked on an island cut off by storms while searching for the lost kingdom of Yamatai, and must survive, rescue her shipmates and uncover the island's secret. It is a third-person action game built around the bow and climbing axe, mixing exploration, combat and survival."
+  },
+  "lens": {
+   "ja": "ベテランの冒険家として確立していたララ・クロフトを、未熟で傷つく一人の若者として描き直したリブートで、キャラクターの「起源」を売りにする再起動の成功例になった。舞台は日本の邪馬台国伝説で、卑弥呼をめぐる物語が組まれている。発売直後、スクウェア・エニックスは340万本を売りながら「目標未達」と発表し、販売予測の立て方をめぐる議論を呼んだが、その後はシリーズ最大のヒット作まで伸びた。",
+   "en": "The reboot recast Lara Croft — long established as a veteran adventurer — as a young, vulnerable survivor, and became a successful example of restarting a character from her origin. Its setting draws on Japan's Yamatai legend and the story of Queen Himiko. On release, Square Enix announced 3.4 million copies sold yet called the result below target, sparking debate about sales forecasting; the game went on to become the series' biggest seller."
+  },
+  "fame": {
+   "ja": "2021年10月時点で1,450万本以上を販売し、シリーズ史上最大のヒット作。発売48時間で100万本を突破し、シリーズの初動記録を更新した。",
+   "en": "It had sold more than 14.5 million copies by October 2021, the best-selling game in the series. It passed 1 million copies within 48 hours of release, setting a new opening record for the franchise."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jason Graves",
+   "track": "A Survivor Is Born",
+   "source": "https://www.musicoftombraider.com/2013/03/track-by-track-tomb-raider-orginal.html",
+   "note": "Graves built a bespoke sculpture, 'The Instrument', from steel, glass and fibreglass to create the score's distinctive sounds. 'A Survivor Is Born' restates the score's four major themes."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "トゥームレイダー",
+     "en": "Lara Croft: Tomb Raider"
+    },
+    "year": 2001,
+    "kind": "film",
+    "tmdb": 1995,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "トゥームレイダー ファースト・ミッション",
+     "en": "Tomb Raider"
+    },
+    "year": 2018,
+    "kind": "film",
+    "tmdb": 338970,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "トゥームレイダー：レジェンド・オブ・ララ・クロフト",
+     "en": "Tomb Raider: The Legend of Lara Croft"
+    },
+    "year": 2024,
+    "kind": "series",
+    "tmdb": 117830,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g4291": {
+  "summary": {
+   "ja": "ValveとHidden Path Entertainmentが2012年に発売した対戦型一人称シューター。テロリストと対テロ特殊部隊に分かれ、爆弾の設置・解除や人質救出をめぐってラウンド制で戦う。武器はラウンド間の賞金で購入する経済システムが特徴で、競技シーンを前提にした5対5の対戦が中心。",
+   "en": "A competitive first-person shooter released in 2012 by Valve and Hidden Path Entertainment. Terrorists and counter-terrorists fight round-based matches over planting or defusing a bomb or rescuing hostages. Weapons are bought between rounds with money earned in play — an economy system that shapes every match — and 5-on-5 competitive play is its core."
+  },
+  "lens": {
+   "ja": "1999年の『Half-Life』のMODから始まったシリーズの第4作。武器スキン（装飾アイテム）の取引市場がSteam上で巨大な経済圏となり、スキンを賭ける違法ギャンブルサイトの問題や、Valveによる対策など、ゲーム内アイテムの所有と売買をめぐる議論の中心になった。大会「Major」は2013年のDreamHack Winterから始まり、eスポーツの主要タイトルの一つとして10年以上運営された。2018年に基本プレイ無料化し、2023年9月に後継作『Counter-Strike 2』へ置き換えられた。",
+   "en": "The fourth entry in a series that began as a Half-Life mod in 1999. Its weapon-skin trading market grew into a large economy on Steam, and the game sat at the centre of debates over in-game item ownership, including skin-gambling sites and Valve's crackdowns. Its Major championships, running since DreamHack Winter 2013, made it a leading esports title for over a decade. It went free-to-play in 2018 and was replaced by Counter-Strike 2 in September 2023."
+  },
+  "fame": {
+   "ja": "発売から11年後の2023年5月、Steamの同時接続プレイヤー数が1,818,773人に達し、本作の歴代最高記録となった（SteamDB集計）。",
+   "en": "In May 2023, eleven years after release, it reached 1,818,773 concurrent players on Steam — its all-time peak, as recorded by SteamDB."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Mike Morasky",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Mike_Morasky",
+   "note": "The original score is credited to Valve composer Mike Morasky, but the default music has no single titled theme track, and since the 2014 Music Kits update the in-game music is designed to be replaced by kits from many different artists, so no single representative track can be fixed."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g3070": {
+  "summary": {
+   "ja": "Bethesda Game Studiosが2015年に発売したオープンワールドRPG。核戦争から210年後のボストン一帯「コモンウェルス」を舞台に、冷凍睡眠から目覚めたVault 111の唯一の生存者が、誘拐された息子を探す。集めた素材で武器や防具を改造し、集落を建設して入植者を集めるクラフト要素が加わった。",
+   "en": "Bethesda Game Studios' 2015 open-world RPG. In the Commonwealth, the ruins of Boston 210 years after nuclear war, the sole survivor of Vault 111 wakes from cryosleep and searches for their kidnapped son. New systems let the player modify weapons and armour from scavenged materials and build settlements for settlers."
+  },
+  "lens": {
+   "ja": "主人公に初めてフルボイスが付いたこと、会話選択肢が4択の要約表示になったことは、シリーズの没入感の作り方をめぐって賛否を分けた。一方で拠点建設とクラフトは、探索して素材を集める動機を強め、後のオープンワールドRPGに広く取り入れられた。発売前発表が発売の約5か月前という短さだったことも当時話題になり、大作の宣伝期間を短縮する流れの一例になった。",
+   "en": "Giving the protagonist a full voice and reducing dialogue to four summarised choices divided opinion over how the series should handle immersion. Its settlement building and crafting, by contrast, strengthened the loop of exploring to gather materials and were widely adopted by later open-world RPGs. Its announcement only about five months before release was also much discussed, and became an example of the shortening publicity cycles of big games."
+  },
+  "fame": {
+   "ja": "発売初日に1,200万本を小売へ出荷し、7億5,000万ドル相当の規模になったとBethesdaが発表した。発売日のSteam同時接続は約47万人に達し、当時Valve製以外のゲームとして最高記録だった。",
+   "en": "Bethesda announced that 12 million copies were shipped to retailers for launch day, representing over US$750 million. Its launch-day Steam peak of almost 470,000 concurrent players was a record at the time for a game not made by Valve."
+  },
+  "memes": [],
+  "related": [
+   "g5562",
+   "g5563"
+  ],
+  "music": {
+   "composer": "Inon Zur",
+   "track": "Fallout 4 Main Theme",
+   "source": "https://bethesda.net/en-NZ/news/fallout-4-behind-the-score-with-inon-zur",
+   "note": "Zur, the series composer since Fallout Tactics, gave the piano a prominent role to match the game's more personal story; the main theme is the opening track of the 65-track original soundtrack."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "フォールアウト",
+     "en": "Fallout"
+    },
+    "year": 2024,
+    "kind": "series",
+    "tmdb": 106379,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g12020": {
+  "summary": {
+   "ja": "Valveが2009年に発売した協力型一人称シューター。ゾンビの感染が広がるアメリカ南部を舞台に、新しい4人の生存者がサバンナからニューオーリンズを目指す。AIディレクターが敵や物資の配置をプレイ状況に合わせて変え、近接武器や新しい特殊感染者が加わった。",
+   "en": "Valve's 2009 cooperative first-person shooter. Four new survivors cross the infected American South from Savannah to New Orleans. The AI Director adjusts enemy and item placement to the players' situation, and the sequel added melee weapons and new special infected."
+  },
+  "lens": {
+   "ja": "前作からわずか1年での発売発表に、一部のファンがボイコット運動を起こしたことでも知られる。発売後は無料を含む大型アップデートが長く続き、2020年にはコミュニティ発の大型更新「The Last Stand」が公式採用された。状況に応じて展開を変えるAIディレクターの設計は、協力シューターの標準的な仕組みとして後続作品に受け継がれた。",
+   "en": "Its announcement only a year after the first game prompted a fan boycott campaign. After release it received large updates for years, and in 2020 the community-made update 'The Last Stand' was adopted officially. The AI Director, which reshapes each run according to the players' state, became a standard reference for cooperative shooter design."
+  },
+  "fame": {
+   "ja": "発売2週間で小売のみで200万本以上を売り、前作の初動の2倍を超えた。シリーズ2作の累計は2012年時点で1,200万本以上とValveのチェット・ファリゼックが公表した。",
+   "en": "It sold more than 2 million retail copies in its first two weeks — more than double the original's opening. Valve's Chet Faliszek reported in 2012 that the two games together had sold over 12 million copies."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Mike Morasky",
+   "track": "Midnight Ride",
+   "source": "https://en.wikipedia.org/wiki/Mike_Morasky",
+   "note": "Morasky composed the dynamic score and also wrote and performed the songs of the fictional in-game hard rock band Midnight Riders, whose concert closes the 'Dark Carnival' campaign."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g1030": {
+  "summary": {
+   "ja": "デンマークのPlaydeadが2010年に発売したパズル・プラットフォーマー。名前のない少年が、行方不明の妹を探して、白黒の影絵のような森や廃墟を進む。台詞も説明もなく、罠や仕掛けに死んでは覚える試行錯誤で先へ進む。",
+   "en": "A puzzle-platformer released in 2010 by Danish studio Playdead. A nameless boy searches for his missing sister through forests and ruins rendered entirely in black-and-white silhouette. There is no dialogue or explanation; progress comes from trial and error, dying to traps and learning from each death."
+  },
+  "lens": {
+   "ja": "モノクロの影絵、フィルムグレイン、環境音だけの音響という徹底した引き算の表現で、「ゲームはアートか」という当時の議論の中心に置かれた作品の一つ。物語は解釈を開いたまま終わり、結末をめぐる考察が多く生まれた。ダウンロード販売の小規模インディー作品が商業的にも成立することを示し、2010年代のインディーゲーム隆盛を象徴する一作になった。",
+   "en": "Its subtractive presentation — monochrome silhouettes, film grain, and a soundscape of ambient noise — placed it at the centre of the period's 'games as art' debate. The story ends open to interpretation, and readings of its ending multiplied. As a small, download-only independent production that also sold, it became a symbol of the 2010s indie game boom."
+  },
+  "fame": {
+   "ja": "2013年6月時点で300万本以上を販売した。発売前の2010年にIndependent Games FestivalでExcellence in Visual ArtとTechnical Excellenceの2部門を受賞し、2011年のGame Developers Choice AwardsではBest Visual Artを受賞した。",
+   "en": "It had sold over 3 million copies by June 2013. Before release it won both Excellence in Visual Art and Technical Excellence at the 2010 Independent Games Festival, and it took Best Visual Art at the 2011 Game Developers Choice Awards."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Martin Stig Andersen",
+   "track": "Sister",
+   "source": "https://www.discogs.com/master/412430-Martin-Stig-Andersen-Limbo-Original-Videogame-Soundtrack",
+   "note": "Andersen's acousmatic ambient score is so integrated with the sound design that many reviewers believed the game had no music. The 2011 soundtrack album has six tracks; 'Sister' closes it."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g2462": {
+  "summary": {
+   "ja": "Naughty Dogが2016年に発売した三人称アクションアドベンチャー。トレジャーハンターを引退していたネイサン・ドレイクが、死んだはずの兄サムの出現をきっかけに、海賊王ヘンリー・エイブリーの財宝を探す最後の冒険に出る。ロープとフックによる移動や、車両で広い地形を走る場面が加わった。",
+   "en": "Naughty Dog's 2016 third-person action-adventure. Nathan Drake, retired from treasure hunting, is drawn into one last hunt for pirate king Henry Avery's treasure when his brother Sam, long thought dead, reappears. New mechanics include a rope and grappling hook, and driving across wide terrain."
+  },
+  "lens": {
+   "ja": "「プレイする映画」として作られてきたシリーズの完結編で、冒険の興奮と、家庭を持つ中年の現実との折り合いという主題を正面から描いた。カットシーンと操作の継ぎ目のなさ、表情の演技の細かさは、物語主導ゲームの技術的な到達点として評価された。エピローグで主人公の人生のその後までを描く構成は、人気シリーズの終わらせ方の実例として参照される。",
+   "en": "The conclusion of a series built as 'a playable film', it deals directly with the tension between the thrill of adventure and the reality of a middle-aged family life. Its seamless joins between cutscene and gameplay and the detail of its facial performance were rated a technical high point for story-driven games. Its epilogue, which shows where the protagonist's life ends up, is cited as an example of how to end a popular series."
+  },
+  "fame": {
+   "ja": "発売1週間で270万本を売り、当時のPlayStation 4ファーストパーティ作品として最速の立ち上がりとなった。2019年5月時点で1,500万本以上を販売し、2017年の英国アカデミー賞（BAFTA）ゲーム部門でBest Gameを受賞、The Game Awards 2016ではBest NarrativeとBest Performance（ノーラン・ノース）を受賞した。",
+   "en": "It sold 2.7 million copies in its first week, the fastest-selling first-party PlayStation 4 game at the time, and had passed 15 million copies by May 2019. It won Best Game at the 2017 BAFTA Games Awards, and Best Narrative and Best Performance (Nolan North) at The Game Awards 2016."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Henry Jackman",
+   "track": "A Thief's End",
+   "source": "https://vgmonline.net/uncharted4/",
+   "note": "Jackman took over from Greg Edmonson, composer of the first three games; the opening track 'A Thief's End' presents Nathan Drake's new main theme, built on Edmonson's Nate's Theme."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "アンチャーテッド",
+     "en": "Uncharted"
+    },
+    "year": 2022,
+    "kind": "film",
+    "tmdb": 335787,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g278": {
+  "summary": {
+   "ja": "Guerrilla Gamesが2017年に発売したオープンワールド・アクションRPG。文明が崩壊して1,000年後の世界で、機械の獣が大地を歩き回り、人々は部族社会に戻っている。狩人アーロイが、自分の出自と、世界が滅びた理由を追う。機械獣は部位ごとに破壊でき、弱点を突く狩りが中心になる。",
+   "en": "Guerrilla Games' 2017 open-world action RPG. A thousand years after civilisation collapsed, machine beasts roam the land and humanity lives in tribes. The hunter Aloy sets out to learn where she came from and why the old world fell. Combat centres on hunting the machines, destroying them part by part and exploiting each one's weaknesses."
+  },
+  "lens": {
+   "ja": "FPS『Killzone』シリーズの開発元が、まったく新しいIPでオープンワールドRPGへ転じた成功例。機械の獣という意匠は、原始的な狩りの道具と高度な機械の対比を一つの絵に収め、本作の視覚的な記号になった。物語は環境破壊やテクノロジー企業の暴走といった現代的な主題を、遠未来の神話として語り直す構造を持つ。2020年にはPC版が発売され、PlayStationの自社タイトルをPCへ展開する方針の初期の一作にもなった。",
+   "en": "A successful pivot: the studio behind the Killzone shooters built an entirely new IP as an open-world RPG. Its machine beasts put primitive hunting tools and advanced machinery in a single image, becoming the game's visual signature. The story retells modern themes — environmental collapse and a technology company out of control — as far-future myth. The 2020 PC release also made it one of the early titles in PlayStation's move to publish its own games on PC."
+  },
+  "fame": {
+   "ja": "発売2週間で260万本を売り、2021年11月時点でPlayStation 4とPC合計で2,000万本を突破したとソニーが発表した。累計プレイ時間は10億時間を超える。",
+   "en": "It sold 2.6 million copies in its first two weeks, and Sony announced in February 2022 that it had passed 20 million copies across PlayStation 4 and PC as of November 2021, with more than 1 billion hours played."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Joris de Man, The Flight, Niels van der Leest",
+   "track": "Aloy's Theme",
+   "source": "https://horizon.fandom.com/wiki/Horizon_Zero_Dawn_(Original_Soundtrack)",
+   "note": "'Aloy's Theme', featuring vocalist Julie Elven, was written for the E3 2015 reveal trailer and became the main menu theme and Aloy's musical voice."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g58134": {
+  "summary": {
+   "ja": "Insomniac Gamesが2018年に発売したオープンワールド・アクション。ヒーロー活動8年目、23歳のピーター・パーカーが、ニューヨークを舞台にミスター・ネガティブ率いる犯罪組織と戦う。ウェブ・スイングで街を高速移動し、ガジェットと格闘を組み合わせて戦う、映画とは独立したオリジナルストーリー。",
+   "en": "Insomniac Games' 2018 open-world action game. Peter Parker, 23 and eight years into his career as Spider-Man, fights the criminal organisation led by Mister Negative across New York. Web-swinging carries the player through the city at speed, combat mixes gadgets with hand-to-hand fighting, and the story is an original tale independent of the films."
+  },
+  "lens": {
+   "ja": "移動そのものの気持ちよさを核に据えた設計で、ウェブ・スイングは速度を落とさず街を渡ることが評価の中心になった。有名ライセンスを使いながら映画の焼き直しをせず、年長のピーターの生活と責任を描いた脚本も評価された。本作の成功後、ソニーは2019年にInsomniac Gamesを買収し、同スタジオはPlayStationの中核開発会社の一つになった。",
+   "en": "Its design puts the pleasure of movement first: web-swinging that crosses the city without losing speed was the centre of its praise. Despite the famous licence, it avoided retelling the films, and its script — about an older Peter's life and responsibilities — was also well received. Following its success, Sony acquired Insomniac Games in 2019, and the studio became one of PlayStation's core developers."
+  },
+  "fame": {
+   "ja": "発売3日間で330万本を売り、当時のソニーのファーストパーティ作品として最速の記録を作った。2019年7月時点で1,320万本を販売した。",
+   "en": "It sold 3.3 million copies in its first three days, the fastest-selling first-party release in Sony's history at the time, and had sold 13.2 million copies by July 2019."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "John Paesano",
+   "track": "Spider-Man",
+   "source": "https://soundtrackworld.com/2018/10/marvels-spider-man-john-paesano/",
+   "note": "The album's opening track 'Spider-Man' introduces Paesano's five-note main theme, which recurs as a leitmotif throughout the score."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4806": {
+  "summary": {
+   "ja": "BioWareが2010年に出したアクションRPG。死から蘇生されたシェパード少佐が、人類コロニーを拉致するコレクターズに挑むため、銀河中から仲間を集めて「自殺任務」と呼ばれる作戦に臨む。前作からのセーブデータ引き継ぎで、過去の選択が物語に反映される。",
+   "en": "BioWare's 2010 action RPG. Commander Shepard, brought back from the dead, recruits a team from across the galaxy for a so-called suicide mission against the Collectors, who are abducting human colonies. Save imports from the first game carry earlier choices into the story."
+  },
+  "lens": {
+   "ja": "仲間一人ひとりの「ロイヤルティミッション」を最終決戦の成否に直結させた構造が革新的だった。準備と信頼がそのまま生存率になるため、サイドクエストが物語の本筋と切り離せない設計になっている。会話と選択で関係を築くBioWare式RPGの完成形とされ、続編へのセーブ引き継ぎも含め、シリーズ型RPGの標準を作った。批評家からは前作を超えた続編の代表例として繰り返し挙げられる。",
+   "en": "Its innovation was tying each squadmate's loyalty mission directly to survival in the final assault. Preparation and trust become survival odds, so side content cannot be separated from the main story. It is widely treated as the completed form of BioWare's dialogue-and-choice RPG, and its save import set a standard for serialised RPGs. Critics repeatedly cite it as a model of a sequel surpassing the original."
+  },
+  "fame": {
+   "ja": "発売初週で200万本以上を出荷したとEAが発表。Xbox 360版のレビュー平均は96点（EA発表時点）に達し、40件のパーフェクトスコアを記録した。",
+   "en": "EA announced more than two million units shipped in the first week. The Xbox 360 version averaged a review score of 96 at launch, with 40 perfect scores recorded by EA."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jack Wall, Sam Hulick, David Kates, Jimmy Hinson",
+   "track": "Suicide Mission",
+   "source": "https://masseffect.fandom.com/wiki/Mass_Effect_2_Soundtracks",
+   "note": "Lead composer Jack Wall; Suicide Mission is the finale track of the Original Videogame Score."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "マスエフェクト：パラゴン・ロスト",
+     "en": "Mass Effect: Paragon Lost"
+    },
+    "year": 2012,
+    "kind": "film",
+    "tmdb": 119685,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g41494": {
+  "summary": {
+   "ja": "CD PROJEKT REDが2020年に出した一人称オープンワールドRPG。舞台は巨大都市ナイトシティで、傭兵Vは不死の鍵となるインプラントを巡る事件に巻き込まれ、頭の中にロックスターのテロリスト、ジョニー・シルヴァーハンドの人格を抱え込む。原作はマイク・ポンドスミスのテーブルトークRPG。",
+   "en": "CD Projekt Red's 2020 first-person open-world RPG set in the megalopolis of Night City. The mercenary V is caught up in a heist over an implant said to grant immortality and ends up sharing a head with the personality of rocker-terrorist Johnny Silverhand. It adapts Mike Pondsmith's tabletop RPG."
+  },
+  "lens": {
+   "ja": "発売直後は旧世代機版の技術的問題が大きく報じられ、PlayStation Storeから一時撤去される事態になった。その後、数年単位のアップデートと拡張パック『仮初めの自由』、アニメ『エッジランナーズ』のヒットを経て評価を回復した過程自体が、大作ゲームの発売後運営を語る代表例になった。2023年にはThe Game AwardsのBest Ongoing Gameを受賞している。ナイトシティの密度の高い一人称都市表現も、没入型RPGの参照点になった。",
+   "en": "At launch its technical problems, especially on older consoles, led to a temporary removal from the PlayStation Store. Years of updates, the Phantom Liberty expansion and the hit anime Edgerunners then rebuilt its reputation, making its recovery a reference case for post-launch game support. It won Best Ongoing Game at The Game Awards 2023. Night City's dense first-person city also became a reference point for immersive RPGs."
+  },
+  "fame": {
+   "ja": "予約だけで800万本に達し、2024年11月時点で累計3,000万本を突破したとCD PROJEKTが発表。拡張パック『仮初めの自由』も800万本を超えた。",
+   "en": "Pre-orders alone reached eight million, and CD Projekt announced in November 2024 that the game had passed 30 million copies sold. The Phantom Liberty expansion passed eight million copies."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Marcin Przybyłowicz, P.T. Adamczyk, Paul Leonard-Morgan",
+   "track": "V",
+   "source": "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077/Soundtrack",
+   "note": "V by Przybyłowicz is track 1 of the Original Score and the main menu theme."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "サイバーパンク エッジランナーズ",
+     "en": "Cyberpunk: Edgerunners"
+    },
+    "year": 2022,
+    "kind": "series",
+    "tmdb": 105248,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g4161": {
+  "summary": {
+   "ja": "Ubisoft Montrealが2012年に出した一人称シューター。南洋のルーク島で海賊に拉致された旅行者ジェイソン・ブロディが、友人たちを救うために戦いながら、島の暴力に染まっていく。拠点制圧や狩猟で装備を強化するオープンワールド型の進行が特徴。",
+   "en": "Ubisoft Montreal's 2012 first-person shooter. Tourist Jason Brody, captured by pirates on the tropical Rook Islands, fights to rescue his friends while being drawn into the island's violence. Progression is built around liberating outposts and hunting to upgrade gear in an open world."
+  },
+  "lens": {
+   "ja": "悪役ヴァース・モンテネグロの存在が作品の評価を決定づけた。マイケル・マンドの演技による「狂気の定義」の独白は、ゲームの悪役像の基準を更新した場面として語られる。拠点を制圧すると周囲が安全になる開放型の構造は、その後のUbisoft製オープンワールドの基本形になった。観光客が殺しに慣れていく物語自体が、シューターの暴力への自己言及として批評の対象にもなった。",
+   "en": "Antagonist Vaas Montenegro defined the game's reputation; Michael Mando's 'definition of insanity' monologue is still cited as a benchmark for video-game villains. Liberating outposts to make surrounding areas safer became a template for later Ubisoft open worlds. The story of a tourist growing used to killing was also read as a self-aware comment on shooter violence."
+  },
+  "fame": {
+   "ja": "2014年10月時点で約1,000万本を販売したとUbisoftが発表。発売前の予約は期待を下回ったとされながら、口コミで伸びた商業的成功例とされる。",
+   "en": "Ubisoft announced approximately 10 million copies sold by October 2014. It did so despite pre-orders that Ubisoft said were below expectations, making it a word-of-mouth commercial success."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Brian Tyler",
+   "track": "Far Cry 3",
+   "source": "https://en.wikipedia.org/wiki/Far_Cry_3",
+   "note": "Track 1 of Far Cry 3 (Original Game Soundtrack), released December 4, 2012."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ファークライ",
+     "en": "Far Cry"
+    },
+    "year": 2008,
+    "kind": "film",
+    "tmdb": 7916,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g28568": {
+  "summary": {
+   "ja": "Ubisoft Montrealが2009年に出したアクションアドベンチャー。ルネサンス期イタリアを舞台に、父と兄弟を処刑されたフィレンツェの青年エツィオ・アウディトーレが暗殺者となり、陰謀への復讐を追う。現代編ではデズモンドがアニムスでその記憶を追体験する。",
+   "en": "Ubisoft Montreal's 2009 action-adventure set in Renaissance Italy. Florentine youth Ezio Auditore, whose father and brothers are executed, becomes an Assassin and pursues the conspiracy behind it. In the modern frame, Desmond relives Ezio's memories through the Animus."
+  },
+  "lens": {
+   "ja": "初代で批判された単調な任務構造を作り替え、経済システム、拠点の改修、多彩なサイド活動を加えてシリーズの型を確立した続編である。フィレンツェやヴェネツィアなど実在の都市を歩ける歴史観光の要素は、後の作品群が世界各地を舞台化する方向を決めた。エツィオはシリーズを代表する主人公となり、三部作の中心に据えられた。歴史上の人物を物語に組み込む手法もここで定着した。",
+   "en": "It rebuilt the first game's criticised repetitive mission structure, adding an economy, a renovable home base and varied side activities, and fixed the series template. Walkable recreations of Florence and Venice established historical tourism as the franchise's direction. Ezio became the series' defining protagonist, carrying a trilogy. Weaving real historical figures into the plot also became standard here."
+  },
+  "fame": {
+   "ja": "発売初週で160万本、2010年5月までに900万本以上を販売。批評家から「史上最高のゲームの一つ」に繰り返し挙げられる作品となった。",
+   "en": "It sold 1.6 million copies in its first week and more than nine million within six months, by May 2010. It is repeatedly listed among the best video games ever made."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jesper Kyd",
+   "track": "Ezio's Family",
+   "source": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II",
+   "note": "Ezio's Family became the musical identity of the whole franchise, rearranged across later entries."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "アサシン クリード",
+     "en": "Assassin's Creed"
+    },
+    "year": 2016,
+    "kind": "film",
+    "tmdb": 121856,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g11859": {
+  "summary": {
+   "ja": "Valveが2007年に出したチーム対戦FPS。REDとBLUの2チームが、スカウトからヘビーまで役割の異なる9つのクラスに分かれて、旗取りや拠点制圧などの目標を争う。2011年に基本プレイ無料化され、装飾アイテムの取引が収益の中心になった。",
+   "en": "Valve's 2007 team-based FPS. Two teams, RED and BLU, fight over objectives such as capture the flag and control points using nine distinct classes, from Scout to Heavy. It went free-to-play in 2011, with cosmetic-item trading becoming its revenue core."
+  },
+  "lens": {
+   "ja": "個性の強いクラス分業を対戦FPSの中心に置いた設計は、後のヒーローシューターの祖型とされる。カートゥーン調の画作りは、写実競争から離れて読みやすさと character 性を優先した選択として評価された。帽子などの装飾アイテムとSteam Workshop／マーケットの経済圏は、ゲーム内アイテム経済の初期の成功例になった。『Meet the Team』短編群によるキャラクター訴求も、以後のライブサービス型タイトルの宣伝手法に影響した。",
+   "en": "Its strongly differentiated class roles are regarded as the forerunner of the hero shooter. The cartoon art direction chose readability and character over the realism race of its time. Hats, the Steam Workshop and the Community Market made it an early success case for in-game item economies. The Meet the Team shorts also influenced how live-service games market characters."
+  },
+  "fame": {
+   "ja": "発売から16年近く経った2023年7月13日、Steam同時接続の自己記録253,997人を記録した（SteamDB集計）。Metacriticは92点。",
+   "en": "On July 13, 2023, nearly 16 years after release, it set its own Steam concurrent-player record of 253,997, according to SteamDB. Its Metacritic score is 92."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Mike Morasky",
+   "track": "Team Fortress 2 (Main Theme)",
+   "source": "https://wiki.teamfortress.com/wiki/Team_Fortress_2_Official_Soundtrack",
+   "note": "Track 1 of the Official Soundtrack, composed by Valve sound director Mike Morasky and performed by the Valve Studio Orchestra."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g3272": {
+  "summary": {
+   "ja": "Psyonixが2015年に出した、ロケットブースト付きの車でサッカーをする対戦ゲーム。ジャンプや空中制御でボールを操り、短い試合時間でゴールを競う。物理演算ベースの操作は単純だが、空中でのボールコントロールに高い技術の天井がある。",
+   "en": "Psyonix's 2015 game of soccer played with rocket-boosted cars. Players jump and steer in mid-air to control the ball in short matches. The physics-based handling is simple to start with, but aerial ball control gives it a very high skill ceiling."
+  },
+  "lens": {
+   "ja": "「車×サッカー」という一文で伝わる題材と、実在スポーツの読み合いをそのまま競技化した設計が、インディー発の対戦ゲームがeスポーツ化する経路を示した。Psyonix自身がRLCS（公式世界大会）を運営し、2020年には基本プレイ無料へ移行した。Epic GamesによるPsyonix買収（2019年）後も競技シーンが継続した点でも、ライブサービス運営の事例として参照される。",
+   "en": "Its one-line premise — cars playing soccer — and the way it turned real sports mind-games into a competitive game showed how an indie title could become an esport. Psyonix ran the official RLCS world championship itself, and the game moved to free-to-play in 2020. The competitive scene continuing after Epic Games acquired Psyonix in 2019 also makes it a live-service case study."
+  },
+  "fame": {
+   "ja": "2018年初頭までに販売1,000万本超、プレイヤー数4,000万人超を記録。2017年3月時点では販売1,050万本超とPsyonixが報告している。",
+   "en": "By the beginning of 2018 it had passed 10 million sales and 40 million players. Psyonix reported over 10.5 million copies sold by March 2017."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Mike Ault",
+   "track": "Rocket League Theme",
+   "source": "https://en.wikipedia.org/wiki/Music_of_Rocket_League",
+   "note": "Original soundtrack produced by Psyonix audio director Mike Ault and his band Hollywood Principle; Rocket League Theme is track 1 of the official soundtrack."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g10213": {
+  "summary": {
+   "ja": "Valveが2013年に正式リリースしたMOBA。5対5の2チームが、それぞれ100体を超えるヒーローから1体を選び、相手本陣の破壊を目指す。原点はWarcraft IIIのユーザーMOD『Defense of the Ancients』で、基本プレイ無料で運営される。",
+   "en": "Valve's MOBA, formally released in 2013. Two teams of five each pick one hero from a roster of over a hundred and aim to destroy the enemy base. It descends from Defense of the Ancients, a Warcraft III mod, and is free-to-play."
+  },
+  "lens": {
+   "ja": "MOD文化から生まれたジャンルが、独立した大作として成立することを証明した作品である。世界選手権The Internationalは、バトルパスの売上の25%を賞金に充てるクラウドファンディング型の仕組みで賞金総額を押し上げ、eスポーツの資金調達モデルを変えた。100体超のヒーローを全て無料で使える方針も、MOBAの課金設計の参照点になった。設計者のIceFrogがMOD時代から継続してバランス調整を担った点も特異である。",
+   "en": "It proved a genre born from mod culture could stand as a full-scale standalone game. Its world championship, The International, changed esports financing by crowdfunding the prize pool with 25 percent of battle-pass revenue. Making all hundred-plus heroes free also became a reference point for MOBA monetisation. Designer IceFrog's continuity from the mod era is another unusual feature."
+  },
+  "fame": {
+   "ja": "The International 2021（TI10）の賞金総額は40,018,195ドル（約4,002万ドル）に達し、eスポーツ単一大会の賞金記録となった。",
+   "en": "The International 2021 (TI10) reached a prize pool of US$40,018,195, the largest single-tournament prize pool in esports history."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jason Hayes, Tim Larkin",
+   "track": "DOTA2",
+   "source": "https://www.polygon.com/2017/6/6/15750312/dota-2-soundtrack-preorder-buy/",
+   "note": "DOTA2 is the main theme, track 1 of The DOTA 2 Official Soundtrack (2017); original theme composed by Jason Hayes and Tim Larkin, recorded with a live orchestra."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "DOTA：ドラゴンの血",
+     "en": "DOTA: Dragon's Blood"
+    },
+    "year": 2021,
+    "kind": "series",
+    "tmdb": 118956,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g2551": {
+  "summary": {
+   "ja": "フロム・ソフトウェアが2016年に出したアクションRPGで、ダークソウル三部作の完結編。火継ぎが途絶えかけた世界ロスリックで、不死の「灰の人」が薪の王たちを玉座に戻すために旅をする。手応えの強い近接戦闘と、断片的なアイテム説明で物語を組み立てる手法が特徴。",
+   "en": "FromSoftware's 2016 action RPG and the closing chapter of the Dark Souls trilogy. In Lothric, where the linking of the fire is failing, an Ashen One journeys to return the Lords of Cinder to their thrones. It is defined by demanding melee combat and storytelling assembled from fragmentary item descriptions."
+  },
+  "lens": {
+   "ja": "高難度と探索の設計を大作市場の主流に押し上げた「ソウルライク」の総本山シリーズの完結編である。本作は過去作の舞台や人物への言及を重ね、シリーズ全体を一つの循環する歴史として閉じた。発売当時はバンダイナムコエンターテインメント史上最速の売れ行きを記録した。後の『エルデンリング』へつながる戦闘速度とボス設計の到達点としても位置づけられる。",
+   "en": "It closes the trilogy that made high difficulty and exploration central to mainstream big-budget games — the home of the 'Soulslike'. It layers references to earlier entries to close the series as one cyclical history. At release it was the fastest-selling game in Bandai Namco's history. Its combat speed and boss design are also a waypoint toward Elden Ring."
+  },
+  "fame": {
+   "ja": "発売2か月で300万本を出荷し、2020年5月までに累計1,000万本を突破。当時のバンダイナムコ史上最速の販売記録だった。",
+   "en": "It shipped three million copies within its first two months and passed 10 million copies by May 2020. It was Bandai Namco's fastest-selling game at the time."
+  },
+  "memes": [],
+  "related": [
+   "g5538",
+   "g3387",
+   "g50734"
+  ],
+  "music": {
+   "composer": "Yuka Kitamura, Motoi Sakuraba",
+   "track": "Soul of Cinder",
+   "source": "https://en.wikipedia.org/wiki/Dark_Souls_III",
+   "note": "Score primarily by Yuka Kitamura, performed by the Tokyo Philharmonic Orchestra; Soul of Cinder is the final-boss theme. Additional music by Motoi Sakuraba, Tsukasa Saitoh and Nobuyoshi Suzuki."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g9767": {
+  "summary": {
+   "ja": "オーストラリアのTeam Cherryが2017年に出した2D探索アクション（メトロイドヴァニア）。滅びた昆虫の王国ハロウネストを、小さな騎士が探索し、能力を得るたびに行ける場所が広がっていく。手描きの絵と、言葉で多くを説明しない物語が特徴。",
+   "en": "A 2D exploration action game (Metroidvania) released in 2017 by Australia's Team Cherry. A small knight explores Hallownest, a ruined kingdom of insects, as new abilities open up more of the map. It is known for its hand-drawn art and a story told with little direct exposition."
+  },
+  "lens": {
+   "ja": "Kickstarter発の小規模チーム開発が、メトロイドヴァニアの現代の基準作になった事例である。マップの相互接続、チェックポイントの配置、ボス戦の学習曲線など、ジャンルの設計文法を高い水準で統合した。無料の大型コンテンツ追加を繰り返して販売を伸ばし続けた運営も、インディーゲームの長期販売の手本とされる。続編『Silksong』を待つファンの熱量自体が、ネット文化の現象になった。",
+   "en": "It is a case of a small Kickstarter-funded team producing the modern benchmark for Metroidvanias. Its interconnected map, checkpoint placement and boss learning curves integrate the genre's design grammar at a high level. Repeated free content expansions that kept sales growing are a model for indie long-tail sales. The fervour around the sequel Silksong itself became an internet-culture phenomenon."
+  },
+  "fame": {
+   "ja": "2025年8月時点で累計1,500万本以上を販売したと、Team CherryがBloombergのインタビューで明かした。開発資金はKickstarterで2,158人の支援者から57,138豪ドルを集めたものが起点。",
+   "en": "Team Cherry told Bloomberg in August 2025 that the game had sold more than 15 million copies. Development began with A$57,138 raised on Kickstarter from 2,158 backers."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Christopher Larkin",
+   "track": "City of Tears",
+   "source": "https://christopherlarkin.bandcamp.com/album/hollow-knight-original-soundtrack",
+   "note": "Track 9 of Hollow Knight (Original Soundtrack); soprano by Amelia Jones."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4248": {
+  "summary": {
+   "ja": "Arkane Studiosが2012年に出した一人称ステルスアクション。疫病に蝕まれる鯨油の都市ダンウォールで、皇后暗殺の濡れ衣を着せられた護衛コルヴォが、瞬間移動などの超能力とステルスを駆使して陰謀に復讐する。殺傷の多寡で街の状態と結末が変わる。",
+   "en": "Arkane Studios' 2012 first-person stealth action game. In Dunwall, a plague-ridden city powered by whale oil, bodyguard Corvo — framed for the Empress's murder — uses supernatural powers such as teleportation and stealth to take revenge. How much he kills changes the city's state and the ending."
+  },
+  "lens": {
+   "ja": "ThiefやDeus Exの系譜にある「イマーシブシム」の設計を、2010年代の大作として成立させた作品である。各ミッションは複数の侵入経路と解決法を持ち、プレイヤーの手段の選択が世界の反応（カオス度）に返る構造が核にある。絵画調の美術と、鯨油を基盤にした架空の産業社会の世界設定も評価の対象になった。非殺傷でのクリアを正式な攻略法として用意した点も、このジャンルの規範を広げた。",
+   "en": "It carried the immersive-sim design lineage of Thief and Deus Ex into a 2010s big-budget production. Each mission offers multiple routes and solutions, and the player's methods feed back into the world through the chaos system. Its painterly art and a fictional industrial society built on whale oil also drew attention. Supporting a fully non-lethal playthrough as a legitimate route widened the genre's norms."
+  },
+  "fame": {
+   "ja": "2013年BAFTAでBest Game、2012年Spike Video Game AwardsでBest Action-Adventure Gameを受賞。英国では2012年最大の新規IPのローンチを記録し、北米では2012年10月に物理版460,200本を販売した。",
+   "en": "It won Best Game at the 2013 BAFTA Games Awards and Best Action-Adventure Game at the 2012 Spike Video Game Awards. In the UK it was the biggest launch of an original game in 2012, and it sold 460,200 physical units in North America in October 2012."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Daniel Licht",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Dishonored",
+   "note": "Score by Daniel Licht (ambient, violin-heavy, designed to evoke 19th-century London). No official soundtrack album with a fixed track listing was released for the 2012 game, so no single representative track title is fixed here rather than inventing one."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g5563": {
+  "summary": {
+   "ja": "Obsidian Entertainmentが2010年に出したアクションRPG。核戦争後のモハーヴェ砂漠で、頭を撃たれた運び屋が、自分を撃った男と奪われた荷物を追って、ニューベガスを巡る勢力争いに巻き込まれる。NCR、シーザー・リージョン、Mr.ハウスなど複数の勢力への肩入れが結末を変える。",
+   "en": "Obsidian Entertainment's 2010 action RPG. In the post-nuclear Mojave, a courier who was shot and left for dead tracks the man who shot them and becomes central to the struggle for New Vegas. Backing factions such as the NCR, Caesar's Legion or Mr. House changes the ending."
+  },
+  "lens": {
+   "ja": "発売時はバグの多さが批判されたが、後に評価が大きく見直された作品である。勢力間の政治と選択の積み重ねで物語が分岐する設計は、欧米RPGの「選択と帰結」の代表例として引用され続けている。開発期間の短さと、その中で成立した脚本の密度の対比も、ゲーム開発史の話題として繰り返し取り上げられる。初期Falloutの開発者が多く参加したObsidianが、シリーズの西部編を担った点も文脈として重要である。",
+   "en": "Criticised for bugs at launch, it was substantially re-evaluated later. Its faction politics and accumulated choices are still cited as a leading example of choice and consequence in Western RPGs. The contrast between its short development period and the density of its writing is a recurring topic in game-development history. That Obsidian, home to many original Fallout developers, made the series' western chapter is also part of its context."
+  },
+  "fame": {
+   "ja": "2010年11月8日までに全世界で500万本を出荷し、3億ドル超の売上を記録したとBethesdaが発表。調査会社EEDARの推計では2015年までに約1,160万本を販売した。台詞量は約65,000行で、当時のFallout 3の記録（40,000行）を上回った。",
+   "en": "Bethesda announced five million units shipped worldwide by November 8, 2010, generating over $300 million in retail sales. Research firm EEDAR estimated about 11.6 million copies sold by 2015. Its roughly 65,000 lines of dialogue surpassed Fallout 3's then-record 40,000."
+  },
+  "memes": [],
+  "related": [
+   "g5562",
+   "g3070"
+  ],
+  "music": {
+   "composer": "Inon Zur",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Fallout:_New_Vegas",
+   "note": "Original score by Inon Zur (adaptive string-quartet score evoking the American Southwest); music from the first two Fallout games by Mark Morgan is also reused. The game's best-known music in practice is its licensed 1940s-50s radio songs, and Zur's score is ambient/adaptive with no single verified representative track, so track is left empty rather than misattributing a licensed song."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "フォールアウト",
+     "en": "Fallout"
+    },
+    "year": 2024,
+    "kind": "series",
+    "tmdb": 106379,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g3192": {
+  "summary": {
+   "ja": "小島プロダクションが2015年に出したステルスアクション。9年の昏睡から目覚めたビッグボス（ヴェノム・スネーク）が、アフガニスタンとアフリカを舞台に、失った仲間と身体への復讐のため私兵組織ダイアモンド・ドッグズを築く。シリーズ初の本格オープンワールドを採用した。",
+   "en": "Kojima Productions' 2015 stealth action game. Big Boss — Venom Snake — wakes from a nine-year coma and builds the Diamond Dogs private army across Afghanistan and Africa, seeking revenge for his lost comrades and body. It is the series' first full open-world entry."
+  },
+  "lens": {
+   "ja": "固定された潜入ルートではなく、天候・時間・装備が連動するオープンワールドで「自分で作戦を立てる」ステルスを成立させた点が転機だった。敵を回収して自軍を育てるフルトン回収の仕組みは、戦闘と経営を一つの循環にした。一方で、開発元の小島秀夫監督とコナミの関係悪化の中で発売され、物語の未完部分を巡る議論が発売後も続いた。シリーズの最終作（小島監督作として）という位置づけ自体が、作品の受容史の一部になっている。",
+   "en": "Its turning point was stealth built as player-planned operations in an open world where weather, time and loadout interact, rather than fixed infiltration routes. The Fulton recovery system — extracting enemies to grow your own army — fused combat and management into one loop. It was also released amid the breakdown between director Hideo Kojima and Konami, and debate over its unfinished story elements continued after launch. Its status as Kojima's final Metal Gear is part of its reception history."
+  },
+  "fame": {
+   "ja": "2015年12月末までに全世界で600万本を出荷したとコナミが決算で発表。発売月の9月だけで300万本規模が出荷されたと報じられた。",
+   "en": "Konami's financial results reported six million units shipped worldwide by the end of December 2015, with around three million shipped in the September launch month alone."
+  },
+  "memes": [],
+  "related": [
+   "g57607"
+  ],
+  "music": {
+   "composer": "Ludvig Forssell, Akihiro Honda",
+   "track": "Sins of the Father",
+   "source": "https://vgmdb.net/product/3505",
+   "note": "Main theme: music by Akihiro Honda, lyrics by Ludvig Forssell (lead composer), performed by Donna Burke. Additional score by Justin Burnett and Daniel James; music produced by Harry Gregson-Williams."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g23027": {
+  "summary": {
+   "ja": "ロバート・カークマンのコミックを原作とする、Telltale Gamesのエピソード形式アドベンチャー。ゾンビの発生直後、元大学教授リー・エバレットが幼いクレメンタインを守りながら生存者たちと旅をする。会話と選択が物語を分岐させ、選択の結果は後のエピソードへ引き継がれる。",
+   "en": "An episodic adventure by Telltale Games based on Robert Kirkman's comic. After the zombie outbreak, former professor Lee Everett protects young Clementine while travelling with other survivors. Dialogue and timed choices branch the story, and their consequences carry across episodes."
+  },
+  "lens": {
+   "ja": "衰退していたポイント＆クリック型アドベンチャーを、選択と感情を中心に据えて復活させた転機の作例として語られる。戦闘よりも人間関係と道徳的な決断を緊張の源泉にし、「誰を救うか」をプレイヤーに迫る設計は、その後の物語主導型ゲームの標準形になった。リーとクレメンタインの関係は、保護者と子という構図でゲームの物語表現の幅を広げた。Telltaleはこの成功を型として他ライセンス作品へ展開した。",
+   "en": "It is cited as the turning point that revived the point-and-click adventure by putting choice and emotion at the centre. Tension comes from relationships and moral decisions rather than combat, and forcing the player to decide who to save became a template for later narrative-led games. The Lee and Clementine relationship broadened what game storytelling could do with a guardian-and-child pairing. Telltale turned the success into a house format applied to other licences."
+  },
+  "fame": {
+   "ja": "2012年末までに850万エピソード以上を販売し、2014年7月までに累計2800万エピソードに達した。Spike Video Game Awards 2012でGame of the Yearを受賞し、2013年のBAFTAではBest StoryとBest Mobile Gameを受賞した。",
+   "en": "It sold over 8.5 million episodes by the end of 2012, reaching 28 million episodes by July 2014. It won Game of the Year at the 2012 Spike Video Game Awards and won Best Story and Best Mobile Game at the 2013 BAFTA Games Awards."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jared Emerson-Johnson",
+   "track": "Alive Inside",
+   "source": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)",
+   "note": "作曲者はクレジットで確認。Alive Insideは本作を代表するテーマとしてサウンドトラックに収録。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g654": {
+  "summary": {
+   "ja": "Eric Barone（ConcernedApe）がほぼ一人で開発した農場生活シミュレーションRPG。祖父の農場を受け継いだ主人公がスターデューバレーへ移住し、作物を育て、家畜を飼い、鉱山を掘り、住民と関係を築く。季節と時間の流れの中で、農場経営と町の暮らしを自由なペースで進められる。",
+   "en": "A farming life-simulation RPG made almost entirely by Eric Barone, known as ConcernedApe. The player inherits a grandfather's farm in Stardew Valley, grows crops, raises animals, mines, and builds relationships with residents. Farming and town life proceed at the player's own pace across seasons and days."
+  },
+  "lens": {
+   "ja": "『牧場物語』へのオマージュとして始まりながら、個人開発のインディーゲームが長期アップデートで育ち続けるモデルを示した。Baroneはプログラム、ドット絵、音楽、シナリオを一人で担い、発売後も大型の無料アップデートを重ねた。企業型の農業への静かな批判を物語に織り込み、効率だけでなく居場所を作る遊びとして農場シミュレーションを再定義した。音楽のコンサートツアーが開催されるなど、ゲーム外の文化展開も続いている。",
+   "en": "Beginning as an homage to Harvest Moon, it demonstrated how a solo-developed indie game could keep growing through long-term updates. Barone handled programming, pixel art, music and writing alone, and continued adding large free updates after launch. Its story quietly criticises corporate farming, redefining the farming sim as making a place to belong rather than only optimising output. Its music has also travelled outside the game through concert tours."
+  },
+  "fame": {
+   "ja": "2026年2月時点で5000万本以上を販売し、史上最も売れたゲームの一つになった。発売後2週間でSteamとGOG.com合計約42万5000本、2か月で100万本を超えた。",
+   "en": "It had sold more than 50 million copies as of February 2026, making it one of the best-selling games of all time. It sold roughly 425,000 copies across Steam and GOG.com in its first two weeks and over one million within two months."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Eric Barone (ConcernedApe)",
+   "track": "Stardew Valley Overture",
+   "source": "https://en.wikipedia.org/wiki/Stardew_Valley",
+   "note": "作曲もBarone本人が担当。Overtureはタイトル画面とトレーラーを開くサウンドトラック第1曲。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g422": {
+  "summary": {
+   "ja": "Re-Logicが開発した2Dのアクションアドベンチャー兼サンドボックス。自動生成される世界で掘削し、素材を集めて建築し、装備を作りながらボスと戦う。昼夜の変化、地下や浮島など多層の世界探索と、段階的に強くなるボス戦が進行の軸になる。",
+   "en": "A 2D action-adventure sandbox developed by Re-Logic. In a procedurally generated world the player digs, gathers materials, builds, crafts equipment and fights bosses. Day-night cycles, layered exploration from underground to floating islands, and progressively harder boss fights structure progress."
+  },
+  "lens": {
+   "ja": "発売当初は「2D版Minecraft」と呼ばれたが、ボス戦を軸にした明確な進行と戦闘の密度で独自のジャンルとして定着した。有料拡張やマイクロトランザクションなしに無料大型アップデートを10年以上続けた運営方針は、インディーゲームの長期支持の事例になった。プレイヤー制作コンテンツの共有も活発で、コミュニティが寿命を支えた。2Dサンドボックスという形式自体の可能性を押し広げた作品である。",
+   "en": "Initially labelled a 2D Minecraft, it established its own genre identity through clear boss-driven progression and dense combat. Its policy of free major updates for over a decade, with no paid expansions or microtransactions, became a case study in long-term indie support. Active player-made content sharing helped sustain its lifespan. It expanded what the 2D sandbox form itself could do."
+  },
+  "fame": {
+   "ja": "Re-Logicの発表では、2024年10月時点で累計6070万本を販売し、そのうちPC版が約3300万本を占める。発売初日で5万本、初週で20万本を売った。",
+   "en": "Re-Logic announced cumulative sales of 60.7 million copies as of October 2024, about 33 million of them on PC. It sold 50,000 copies on its first day and 200,000 in its first week."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Scott Lloyd Shelly",
+   "track": "Overworld Day",
+   "source": "https://store.steampowered.com/app/409210/Terraria_Official_Soundtrack/?l=english",
+   "note": "公式サウンドトラック全74曲を作曲。Overworld Dayはその第1曲で地上・昼のテーマ。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g3254": {
+  "summary": {
+   "ja": "thatgamecompanyが開発したアドベンチャー。言葉も戦闘もなく、布の旅人が砂漠を越えて遠くの山を目指す。途中で匿名のオンラインプレイヤーと出会い、音の合図だけで協力しながら旅をする。プレイ時間は数時間で、旅そのものの感情の起伏が内容になっている。",
+   "en": "An adventure developed by thatgamecompany. Without words or combat, a robed traveller crosses a desert toward a distant mountain. Along the way the player meets anonymous online players and cooperates using only musical chimes. It lasts a few hours, and the emotional arc of the journey itself is the content."
+  },
+  "lens": {
+   "ja": "匿名オンライン協力の設計が革新だった。名前もチャットも持たない相手との短い同行が、競争中心だったオンラインゲームへの対案を示した。英雄の旅の構造に沿った感情曲線と、プレイヤーの行動に反応する動的な音楽で、「ゲームは芸術か」という議論の中心作例になった。短編のダウンロード専売タイトルが批評の主役になりうることも証明した。",
+   "en": "Its anonymous online co-operation was the innovation: a brief journey with a nameless, chat-less stranger offered an alternative to competition-centred online play. An emotional curve following the hero's-journey structure and music that reacts dynamically to the player's actions made it a central example in debates over games as art. It also proved a short download-only title could dominate critical discussion."
+  },
+  "fame": {
+   "ja": "発売時にPlayStation Networkで北米・欧州最速の売上を記録した。2013年のD.I.C.E. AwardsでGame of the Yearを含む8部門、BAFTAで5部門を受賞した。Austin Wintoryのサウンドトラックは、ゲーム音楽として初めてグラミー賞Best Score Soundtrack for Visual Media部門にノミネートされた。",
+   "en": "At launch it became the fastest-selling PlayStation Network game in North America and Europe. It won eight awards at the 2013 D.I.C.E. Awards including Game of the Year, and five BAFTAs. Austin Wintory's soundtrack was the first full video game soundtrack nominated for the Grammy for Best Score Soundtrack for Visual Media."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Austin Wintory",
+   "track": "Apotheosis",
+   "source": "https://austinwintory.bandcamp.com/album/journey",
+   "note": "全18曲をWintoryが作曲。Apotheosisは終盤の登頂場面の曲でサウンドトラック第17曲。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g3387": {
+  "summary": {
+   "ja": "FromSoftwareが開発し、宮崎英高がディレクターを務めたアクションRPG。獣の病に蝕まれるゴシック都市ヤーナムで、狩人が夜の狩りと街の秘密に挑む。盾より回避と反撃を重んじる高速の近接戦闘と、変形する仕掛け武器が特徴である。",
+   "en": "An action RPG developed by FromSoftware and directed by Hidetaka Miyazaki. In the Gothic city of Yharnam, afflicted by a beastly plague, a hunter faces the night's hunt and the city's secrets. Fast melee combat favouring dodging and counterattack over shields, and transforming trick weapons, define it."
+  },
+  "lens": {
+   "ja": "『Demon's Souls』『Dark Souls』で築いた高難度アクションRPGの系譜を、ヴィクトリア朝ゴシックとコズミックホラーで組み替えた。断片的なアイテムテキストで世界を読み解かせる語り口は本作でも徹底され、考察文化を生んだ。攻撃で体力を回復するリゲインシステムなど、攻勢を強制する設計がソウルライクという後のジャンル呼称の中でも独自の速度感を作った。続編やリマスターを求める声が発売から10年以上続いていること自体が、影響の持続を示している。",
+   "en": "It recombined the demanding action-RPG lineage of Demon's Souls and Dark Souls with Victorian Gothic and cosmic horror. Storytelling through fragmentary item text was carried through rigorously and produced a culture of lore analysis. Systems that force aggression, such as regaining health by attacking, gave it a distinct tempo within what later came to be called Soulslikes. Calls for a sequel or remaster persisting more than a decade after release themselves show its lasting impact."
+  },
+  "fame": {
+   "ja": "2022年2月時点で746万本を販売した。発売から約2週間で100万本、2015年9月までに200万本を超え、ソニーは売上が想定を上回ったと述べている。Metacriticのスコアは92である。",
+   "en": "It had sold 7.46 million copies by February 2022. It passed one million copies about two weeks after launch and two million by September 2015, with Sony stating sales exceeded expectations. Its Metacritic score is 92."
+  },
+  "memes": [],
+  "related": [
+   "g5538",
+   "g2551",
+   "g50734"
+  ],
+  "music": {
+   "composer": "Ryan Amon, Tsukasa Saitoh, Yuka Kitamura",
+   "track": "Cleric Beast",
+   "source": "https://musicbrainz.org/release/2c45d90b-e234-4dd8-bb9a-33490130766b",
+   "note": "作曲は計6名（他にNobuyoshi Suzuki、Cris Velasco、Michael Wandmacher）。Cleric Beastは齋藤司による初期ボスの曲。65人編成オーケストラと32人の合唱で録音された。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g290856": {
+  "summary": {
+   "ja": "Respawn Entertainmentが開発した無料プレイのバトルロイヤル・ヒーローシューター。『Titanfall』と同じ世界を舞台に、3人1組のチームが最大60人で戦い、固有のアビリティを持つレジェンドを選ぶ。ピンシステムによる非言語コミュニケーションと、高速な移動が試合の軸になる。",
+   "en": "A free-to-play battle royale hero shooter developed by Respawn Entertainment. Set in the Titanfall universe, teams of three from up to 60 players fight using Legends with unique abilities. Non-verbal communication through the ping system and fast movement structure each match."
+  },
+  "lens": {
+   "ja": "事前告知なしの発売当日に配信開始する「シャドウドロップ」で2019年に登場し、マーケティングの常識を崩した。最大の革新はピンシステムで、音声チャットなしでも位置・敵・アイテムを共有できる設計はその後のシューター各作に採用された。ヒーローシューターの能力設計とバトルロイヤルの大規模対戦を融合させた形も定番になった。シーズン制のライブサービスとして物語を更新し続ける運営も特徴である。",
+   "en": "It arrived in 2019 with a shadow drop — released the day it was announced — overturning marketing convention. Its biggest innovation was the ping system, letting players share locations, enemies and items without voice chat, a design later shooters widely adopted. Fusing hero-shooter abilities with large-scale battle royale also became a standard form. Its seasonal live-service storytelling is another defining trait."
+  },
+  "fame": {
+   "ja": "発売1週間で2500万人、1か月で5000万人のプレイヤーを集め、2021年4月には約1億人に達した。基本プレイ無料タイトルとして、プレイヤー数で史上最も遊ばれたゲームの一つに数えられる。",
+   "en": "It reached 25 million players in its first week and 50 million within its first month, reaching approximately 100 million by April 2021. As a free-to-play title it ranks among the most played games of all time by player count."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Stephen Barton",
+   "track": "Apex Legends: Main Theme",
+   "source": "https://www.dualshockers.com/apex-legends-soundtrack-digital-launch/",
+   "note": "BartonはTitanfallシリーズの作曲者でもある。Main Themeは公式サウンドトラック第1曲で、4音のモチーフが本作のテーマとして使われる。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g4123": {
+  "summary": {
+   "ja": "Rocksteady Studiosが開発したアクションアドベンチャー。ジョーカーに占拠されたアーカム・アサイラムを舞台に、バットマンが島全体を探索しながらヴィランたちと戦う。リズムに乗るフリーフロー戦闘、ステルス、探偵モードによる捜査を組み合わせた一人用ゲームである。脚本はポール・ディニが手がけた。",
+   "en": "An action-adventure developed by Rocksteady Studios. On an Arkham Asylum taken over by the Joker, Batman explores the island while fighting its villains. It combines rhythm-based Freeflow combat, stealth and Detective Mode investigation in a single-player game. Paul Dini wrote the story."
+  },
+  "lens": {
+   "ja": "ライセンスゲームの評価を覆した作例として扱われる。それまで映画原作ゲームは低評価が常だった中で、原作の世界観に閉じた舞台設定と、殴る・隠れる・調べるというバットマンの行動をそのまま遊びに変換した設計が高く評価された。フリーフロー戦闘はその後のアクションゲーム各作に影響を与えた。成功はArkhamシリーズ全体と、スーパーヒーローゲーム再興の起点になった。",
+   "en": "It is treated as the case that overturned expectations for licensed games. Where film tie-ins were routinely poorly received, its self-contained setting and its conversion of Batman's actions — fighting, hiding, investigating — directly into play were highly praised. Freeflow combat influenced many later action games. Its success launched the Arkham series and a revival of superhero games."
+  },
+  "fame": {
+   "ja": "2011年10月時点で世界430万本を販売した。発売後3週間で約200万本、2009年9月末までに250万本に達した。2009年当時、最も高く評価されたコミック原作ゲームとしてギネス記録にも載った。",
+   "en": "It had sold 4.3 million copies worldwide by October 2011. It sold nearly two million units in its first three weeks and 2.5 million by the end of September 2009. In 2009 it also held a Guinness record as the most critically acclaimed comic-book game of its time."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Nick Arundel, Ron Fish",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Batman_Arkham_Asylum",
+   "note": "作曲者は2名で確認できるが、楽曲は場面ごとのスコアの集合で、代表曲を1曲に定める慣行がないためtrackは空欄。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g13633": {
+  "summary": {
+   "ja": "Firaxis Gamesが開発したターン制ストラテジー。プレイヤーは一つの文明を率い、石器時代から未来まで都市を築き、外交・交易・戦争・科学で他文明と競う。本作からマス目が六角形になり、1マスに1ユニットまでの制限で戦術が大きく変わった。拡張パック『Gods & Kings』『Brave New World』で宗教やイデオロギーが加わった。",
+   "en": "A turn-based strategy game developed by Firaxis Games. The player leads one civilisation from the Stone Age to the future, building cities and competing through diplomacy, trade, war and science. This entry introduced hexagonal tiles and a one-unit-per-tile limit that greatly changed tactics. The Gods & Kings and Brave New World expansions added religion and ideology."
+  },
+  "lens": {
+   "ja": "六角形マスと1ユニット制限への移行は、シリーズの戦闘を「積み重ね」から「配置」へ変える大きな賭けだった。「あと1ターンだけ」という中毒性は本作でも健在で、長時間セッションの代名詞になった。発売当初は批判もあった評価が、2つの拡張パックで大きく上向いた経緯は、発売後の育成で評価が変わる事例として語られる。シリーズ全体では2025年時点で累計8000万本を超えるフランチャイズの一作である。",
+   "en": "Moving to hex tiles and one unit per tile was a major gamble that changed series combat from stacking to positioning. Its 'one more turn' pull remained intact and stayed synonymous with long sessions. Its reputation rising substantially across two expansions is cited as a case of a game's standing changing through post-launch development. It is one entry in a franchise that passed 80 million copies overall by 2025."
+  },
+  "fame": {
+   "ja": "本作単体で約800万本を販売したとされ、発売後2週間で100万本を超え、当時シリーズ最速の売れ行きと報じられた。シリーズ累計では8000万本を超えている。",
+   "en": "The game itself is reported at about 8 million copies, selling over one million in its first two weeks, reported at the time as the fastest-selling entry in the series. The franchise total exceeds 80 million copies."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Geoff Knorr, Michael Curran",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Geoff_Knorr",
+   "note": "音楽は指導者ごとに平時曲と戦時曲が用意される構成で、代表曲を1曲に定められないためtrackは空欄。作曲はKnorrとCurranの分担。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g23165": {
+  "summary": {
+   "ja": "Nintendo Switch向けのカートレースゲームで、Wii U版『マリオカート8』の全ダウンロードコンテンツを含む移植版。マリオシリーズのキャラクターがカートで競い、アイテムで順位が入れ替わる。発売後にブースターパックでコースが48から96へ倍増し、刷新されたバトルモードも収録される。",
+   "en": "A kart racing game for Nintendo Switch, an enhanced port of the Wii U Mario Kart 8 including all its downloadable content. Mario series characters race in karts where items constantly shuffle positions. Booster course packs later doubled the courses from 48 to 96, and a revamped battle mode is included."
+  },
+  "lens": {
+   "ja": "失敗したハードWii Uの看板作が、Switchで本体以上の寿命を得た移植の代表例になった。反重力走行や水中走行など8の仕組み自体もシリーズの標準を更新したが、より大きな意味は、1本のレースゲームがハードの全世代を通じて売れ続ける「定番」の形を示したことにある。家族向けパーティゲームと本格的なタイムアタック競技の両立も、シリーズの文化的地位を支えている。",
+   "en": "It became the representative case of a flagship title from the failed Wii U gaining a longer life than its console on Switch. Mario Kart 8's own systems, such as anti-gravity and underwater driving, updated series standards, but its larger significance is showing how one racing game can sell across an entire hardware generation as an evergreen title. Serving both family party play and serious time-trial competition supports the series' cultural standing."
+  },
+  "fame": {
+   "ja": "Nintendo Switchで最も売れたゲームで、2025年3月31日時点で6820万本を販売した（ギネス世界記録にも登録）。Wii U版の846万本と合わせると、マリオカート8全体では7660万本を超える。",
+   "en": "It is the best-selling Nintendo Switch game, with 68.20 million copies sold as of 31 March 2025, also registered by Guinness World Records. Combined with the Wii U version's 8.46 million, Mario Kart 8 overall exceeds 76 million copies."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Shiho Fujii, Atsuko Asahi, Ryo Nagamatsu, Yasuaki Iwata",
+   "track": "Mario Kart Stadium",
+   "source": "https://www.mariowiki.com/index.php?title=Mario_Kart_8_Original_Soundtrack&oldid=5496213",
+   "note": "生バンド演奏のサウンドトラックで知られる。Mario Kart Stadiumは公式サウンドトラック第1曲で岩田恭明の作曲。作曲は上記4名を中心とする複数名体制。"
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "スーパーマリオ 魔界帝国の女神",
+     "en": "Super Mario Bros."
+    },
+    "year": 1993,
+    "kind": "film",
+    "tmdb": 9607,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ザ・スーパーマリオブラザーズ・ムービー",
+     "en": "The Super Mario Bros. Movie"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 502356,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g57842": {
+  "summary": {
+   "ja": "ナムコの対戦格闘ゲーム第3作で、1997年にアーケード、1998年にPlayStationで発売された。時間を大きく進めた物語で風間仁ら新世代の格闘家が中心となり、横移動（サイドステップ）が本格導入された。家庭用版には鉄拳フォースや鉄拳ボールなどの追加モードが収録された。",
+   "en": "Namco's third fighting game, released in arcades in 1997 and on PlayStation in 1998. Its story jumps forward in time, centring on a new generation led by Jin Kazama, and fully introduces sidestepping. The home version added extra modes such as Tekken Force and Tekken Ball."
+  },
+  "lens": {
+   "ja": "3D格闘ゲームの完成度を一段引き上げた作例とされる。サイドステップによる奥行きの使い方が3D対戦の標準文法になり、60fpsの滑らかさと操作応答が評価の中心になった。家庭用移植でアーケードの再現に留まらず独自モードを足す作り方は、格闘ゲームの家庭用版の基準を変えた。エディ・ゴルドのカポエイラは格闘ゲームの多様な武術表現の象徴として長く参照される。",
+   "en": "It is regarded as raising the standard of 3D fighting games. Using depth through sidestepping became standard grammar for 3D versus play, and its 60fps smoothness and responsiveness were central to its praise. A home port that added original modes instead of only reproducing the arcade changed expectations for home fighting games. Eddy Gordo's capoeira remains a long-referenced symbol of diverse martial arts in fighting games."
+  },
+  "fame": {
+   "ja": "PlayStation版は世界で836万本を販売し、初代PlayStationで5番目に売れたゲームになった。アーケード基板も35000台を販売し、日本では家庭用版が発売初日に100万本を超えた。Metascoreは96である。",
+   "en": "The PlayStation version sold 8.36 million copies worldwide, making it the fifth best-selling PlayStation game. The arcade version sold 35,000 units, and in Japan the home version sold over one million copies on its first day. Its Metascore is 96."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Nobuyoshi Sano, Keiichi Okabe",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Tekken_3",
+   "note": "作曲者は2名で確認できるが、楽曲はキャラクター／ステージごとのテーマの集合で代表曲を1曲に定める慣行がないためtrackは空欄。サウンドはビッグビートを採用したことで知られる。"
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "TEKKEN -鉄拳-",
+     "en": "Tekken"
+    },
+    "year": 2010,
+    "kind": "film",
+    "tmdb": 42194,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g58829": {
+  "summary": {
+   "ja": "バンダイナムコスタジオとソラが開発したNintendo Switch向け対戦アクション。任天堂を中心に他社のキャラクターまでが一堂に会し、ダメージを蓄積させて吹っ飛ばすルールで戦う。過去作の全ファイターが参戦し、ダウンロードコンテンツを含め最終的に80体を超えるファイターが揃った。",
+   "en": "A fighting game for Nintendo Switch developed by Bandai Namco Studios and Sora Ltd. Characters from Nintendo and other companies gather to fight under rules where accumulated damage makes opponents easier to launch. Every fighter from past games returned, and downloadable content ultimately brought the roster to over 80 fighters."
+  },
+  "lens": {
+   "ja": "「全員参戦」を実現したことが本作の歴史的な意味である。権利関係の異なるキャラクターを過去作全員分そろえる交渉と実装は、クロスオーバー作品の到達点として記録された。収録楽曲は900曲を超え、ゲーム音楽のアーカイブとしての側面も持つ。格闘ゲームの複雑なコマンドを排したスマッシュの文法が、カジュアル対戦と競技シーンの両方で最大規模に広がった例でもある。",
+   "en": "Realising 'everyone is here' is its historical significance. Negotiating and implementing every past fighter across different rights holders is recorded as a high point for crossover works. With over 900 music tracks it also functions as an archive of game music. It is also the largest-scale spread of Smash's grammar — fighting without complex commands — across both casual play and competitive scenes."
+  },
+  "fame": {
+   "ja": "2025年3月31日時点で3624万本を販売し、史上最も売れた格闘ゲームとしてギネス世界記録に登録されている。Nintendo Switchでは3番目に売れたゲームである。発売初週の世界販売は推定560万本だった。",
+   "en": "It had sold 36.24 million copies as of 31 March 2025 and is registered by Guinness World Records as the best-selling fighting game in history. It is the third best-selling Nintendo Switch game. Its first-week global sales were estimated at 5.6 million copies."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Hideki Sakamoto",
+   "track": "Lifelight",
+   "source": "https://en.wikipedia.org/wiki/Super_Smash_Bros._Ultimate",
+   "note": "メインテーマLifelightを作曲は坂本英城。収録曲自体は900曲を超え、多数の作曲家・アレンジャーが参加している。"
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g52790": {
+  "summary": {
+   "ja": "コナミが1997年にPlayStationで発売したアクションRPG。ドラキュラの息子アルカードが、復活したドラキュラ城を探索する。レベル制や装備収集を取り入れた広大な城の探索が中心で、条件を満たすと城が上下反転した「逆さ城」が現れる。『血の輪廻』の直接の続編にあたる。",
+   "en": "An action RPG released by Konami for PlayStation in 1997. Alucard, Dracula's son, explores the resurrected Dracula's castle. Exploration of a vast castle with levels and equipment collection is central, and meeting conditions reveals an inverted castle flipped upside down. It is a direct sequel to Rondo of Blood."
+  },
+  "lens": {
+   "ja": "『スーパーメトロイド』の探索構造とRPGの成長要素を融合させ、「メトロイドヴァニア」というジャンル名の片方の由来になった。3D全盛の時代に2Dドット絵を極めた選択は発売当時は逆行と見られたが、結果として時代を超える表現になった。逆さ城という仕掛けは、同じマップを二度遊ばせる設計の古典例として参照され続ける。小島文美による耽美なキャラクターデザインもシリーズの視覚的転機になった。",
+   "en": "Fusing Super Metroid's exploration structure with RPG growth systems, it became one half of the origin of the genre name 'Metroidvania'. Choosing to perfect 2D pixel art in the 3D era looked backwards at release but produced expression that outlasted its period. The inverted castle remains a classic example of making one map playable twice. Ayami Kojima's aesthetic character designs were also a visual turning point for the series."
+  },
+  "fame": {
+   "ja": "発売当初は売れ行きが伸びなかったが、口コミで広がり日米合計で703166本を販売するスリーパーヒットになった。その後は史上最高のゲームの一つとして各種ランキングの常連になっている。",
+   "en": "It sold poorly at first but spread by word of mouth into a sleeper hit, selling 703,166 copies across the United States and Japan. It has since become a regular in greatest-games rankings."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Michiru Yamane",
+   "track": "Dracula's Castle",
+   "source": "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night",
+   "note": "山根ミチルが全曲を担当し、クラシックからゴシックロック、ジャズまでを含む。Dracula's Castleは城内エリアの代表曲。"
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "悪魔城ドラキュラ －キャッスルヴァニア－",
+     "en": "Castlevania"
+    },
+    "year": 2017,
+    "kind": "series",
+    "tmdb": 71024,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g25096": {
+  "summary": {
+   "ja": "1991年にスーパーファミコンで発売されたアクションアドベンチャー。少年リンクが、光の世界と闇の世界を行き来しながらハイラルを救うために冒険する。剣と道具を使った探索、ダンジョンの謎解き、ボス戦をテンポよく繰り返す構成がシリーズの基本形になった作品である。",
+   "en": "An action-adventure game released for the Super Nintendo in 1991. Link travels between the Light World and the Dark World to save Hyrule. Its loop of exploration, item-based puzzles, dungeons and boss fights became the template for the series."
+  },
+  "lens": {
+   "ja": "最大の革新は、同じ地形を変形させた二つの世界を重ねる「光と闇の世界」の構造で、探索範囲と謎解きの密度を同時に倍増させた点にある。マスターソードの入手や七賢者の子孫の救出など、後のシリーズが繰り返し参照する物語とシステムの型もここで固まった。2Dゼルダの完成形として、後のアクションアドベンチャー全体のダンジョン設計の基準になった。",
+   "en": "Its key innovation was layering two versions of the same map — the Light World and the Dark World — which doubled both exploration and puzzle density at once. It also fixed story and system patterns later entries kept reusing, from obtaining the Master Sword to rescuing the descendants of the sages. As the definitive 2D Zelda, it set the standard for dungeon design across action-adventure games."
+  },
+  "fame": {
+   "ja": "スーパーファミコン版は2004年までに全世界で461万本、ゲームボーイアドバンス版が189万本を売り上げ、合計約650万本に達した。発売当時は日本のファミ通チャートで1991年11月から1992年1月にかけて首位を続け、その年の日本で最も売れたゲームになった。",
+   "en": "By 2004 it had sold 4.61 million copies on the SNES and another 1.89 million on Game Boy Advance, about 6.5 million in total. In Japan it topped the Famitsu charts from November 1991 into January 1992 and was the best-selling game released that year."
+  },
+  "memes": [],
+  "related": [
+   "g24072",
+   "g25097",
+   "g22511"
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "Overworld Theme",
+   "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_A_Link_to_the_Past",
+   "note": "Composed, arranged and produced by Koji Kondo; the score revived the first game's overworld theme in 16-bit form."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "ゼルダの伝説",
+     "en": "The Legend of Zelda"
+    },
+    "year": 1989,
+    "kind": "series",
+    "tmdb": 346575,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g24899": {
+  "summary": {
+   "ja": "1990年にスーパーファミコンのローンチタイトルとして発売された横スクロールアクション。マリオとルイージが恐竜ランドを舞台に、さらわれたピーチ姫を救うため96のゴール（出口）を目指して進む。本作で初登場したヨッシーに乗ることができ、マントマリオによる飛行も加わった。",
+   "en": "A side-scrolling platformer launched with the Super Nintendo in 1990. Mario and Luigi cross Dinosaur Land to rescue Princess Peach, working through a world map with 96 exits. It introduced Yoshi as a rideable companion and added flight with the Cape Feather."
+  },
+  "lens": {
+   "ja": "ワールドマップ上に隠しルートや別出口を配置し、探索そのものを報酬にした設計が革新的だった。日本版では副題に「スーパーマリオブラザーズ4」と付くシリーズ本編でありながら、ヨッシーという相棒の導入で「乗る・食べる・捨てる」という新しい操作の層を加えた。スーパーファミコンの性能を示す看板作品として、16ビット時代のプラットフォームゲームの基準になった。",
+   "en": "Its innovation was a world map threaded with secret routes and alternate exits, making exploration itself the reward. Released in Japan with the subtitle Super Mario Bros. 4, it added a new layer of play through Yoshi — riding, eating enemies and dismounting. As the SNES showcase title, it set the benchmark for 16-bit platformers."
+  },
+  "fame": {
+   "ja": "全世界で2,061万本を売り上げ、スーパーファミコンで最も売れたゲームである。同梱版として本体の普及を牽引し、その世代で最も売れたゲームの一つになった。",
+   "en": "It sold 20.61 million copies worldwide, making it the best-selling SNES game. As a pack-in title it helped popularise the console and became the best-selling game of its generation."
+  },
+  "memes": [],
+  "related": [
+   "g25080",
+   "g54528",
+   "g27024"
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "Overworld Theme",
+   "source": "https://en.wikipedia.org/wiki/Super_Mario_World",
+   "note": "All music composed by Koji Kondo, who rearranged a shared set of themes across the game's stages in different styles."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "スーパーマリオ 魔界帝国の女神",
+     "en": "Super Mario Bros."
+    },
+    "year": 1993,
+    "kind": "film",
+    "tmdb": 9607,
+    "inFilm": false
+   },
+   {
+    "title": {
+     "ja": "ザ・スーパーマリオブラザーズ・ムービー",
+     "en": "The Super Mario Bros. Movie"
+    },
+    "year": 2023,
+    "kind": "film",
+    "tmdb": 502356,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g50734": {
+  "summary": {
+   "ja": "2019年にフロム・ソフトウェアが発売したアクションアドベンチャー。戦国時代末期の日本を思わせる葦名の国を舞台に、忍び「狼」が主である御子・九郎を救うために戦う。刀同士の鍔迫り合いと体幹を削る弾きを中心にした、ステルスと立体移動を交えた一人専用の作品である。",
+   "en": "An action-adventure game released by FromSoftware in 2019. In a land modelled on Sengoku-era Japan, the shinobi Wolf fights to rescue his young lord Kuro. It is a single-player game built around sword clashes, deflecting to break an enemy's posture, stealth and vertical movement with a grappling hook."
+  },
+  "lens": {
+   "ja": "フロム・ソフトウェアの従来作にあったスタミナ管理やキャラクタービルドを捨て、弾きと体幹という一つの剣戟システムに全てを寄せた点が革新的だった。義手忍具や鉤縄による立体的な探索も、和風アクションの新しい型として定着した。難易度を下げる選択肢を持たない設計は、ゲームの難しさとアクセシビリティを巡る議論の中心にもなった。",
+   "en": "It discarded the stamina management and character builds of FromSoftware's earlier games and concentrated everything on one swordplay system of deflection and posture. Prosthetic tools and grappling-hook movement also established a new model for Japanese action games. Its refusal to offer an easier mode made it a focal point in debates about difficulty and accessibility in games."
+  },
+  "fame": {
+   "ja": "The Game Awards 2019でGame of the YearとBest Action/Adventure Gameを受賞した。全世界の販売本数は2023年9月時点で1,000万本を超えたとフロム・ソフトウェアが発表した。",
+   "en": "It won Game of the Year and Best Action/Adventure Game at The Game Awards 2019. FromSoftware announced in September 2023 that worldwide sales had surpassed 10 million copies."
+  },
+  "memes": [],
+  "related": [
+   "g5538",
+   "g3387",
+   "g2551"
+  ],
+  "music": {
+   "composer": "Yuka Kitamura, Noriyuki Asakura",
+   "track": "Sekiro, The One-Armed Wolf",
+   "source": "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+   "note": "Score composed by Yuka Kitamura with contributions from Noriyuki Asakura, the composer of Tenchu."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g10141": {
+  "summary": {
+   "ja": "2017年にプラチナゲームズが開発しスクウェア・エニックスが発売したアクションRPG。異星人の侵攻で人類が月へ逃れた遠未来の地球を舞台に、アンドロイド2B、9S、A2が機械生命体と戦う。周回ごとに視点と物語が変わる多重構造で、ジャンルが切り替わる演出も特徴である。",
+   "en": "An action RPG developed by PlatinumGames and published by Square Enix in 2017. On a far-future Earth abandoned by humanity, the androids 2B, 9S and A2 fight machine lifeforms. Successive playthroughs change the viewpoint and the story, and the gameplay repeatedly shifts genre."
+  },
+  "lens": {
+   "ja": "エンディング後にセーブデータを消すかどうかをプレイヤー自身に問う仕掛けなど、ゲームのシステムそのものを物語の主題にした点が革新的だった。ディレクターのヨコオタロウによる独特の世界観と、岡部啓一を中心とする音楽の評価が、カルト的な人気だったシリーズを世界的なヒットへ押し上げた。アンドロイドと機械の対立を通して人間性を問う語り口は、その後の物語重視のゲームにも影響を与えた。",
+   "en": "It was innovative in turning the game's own systems into its subject, most famously asking players whether to delete their save data after the final ending. Director Yoko Taro's distinctive world and a score led by Keiichi Okabe pushed a cult series into a worldwide hit. Its way of questioning humanity through a war between androids and machines influenced later narrative-focused games."
+  },
+  "fame": {
+   "ja": "全世界の出荷とダウンロード販売の合計は2024年12月時点で900万本を突破したとスクウェア・エニックスが発表した。当初の予想を大きく上回る売れ行きで、前作『NieR』の低調だった販売から一転してシリーズを代表作に押し上げた。",
+   "en": "Square Enix announced in December 2024 that worldwide shipments and digital sales had surpassed 9 million copies. That far exceeded expectations and turned the series, after the modest sales of the original NieR, into one of the publisher's major properties."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Keiichi Okabe, Keigo Hoashi, Kuniyuki Takahashi",
+   "track": "Weight of the World",
+   "source": "https://en.wikipedia.org/wiki/Nier:_Automata",
+   "note": "Lead composer Keiichi Okabe (MONACA) with Keigo Hoashi and Kuniyuki Takahashi; 'Weight of the World' is the theme song, performed in different versions by J'Nique Nicole, Emi Evans and Marina Kawano."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "NieR:Automata Ver1.1a",
+     "en": "NieR:Automata Ver1.1a"
+    },
+    "year": 2023,
+    "kind": "series",
+    "tmdb": 158373,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g52394": {
+  "summary": {
+   "ja": "1979年にアタリが発売したアーケードシューティング。自機を回転と推力だけで操り、慣性で漂いながら迫る小惑星を撃ち砕いていく。砕けた岩は小さく分裂し、画面の端は反対側につながっている。ベクター表示の白い線画で描かれた、初期アーケードを代表する一作である。",
+   "en": "An arcade shooter released by Atari in 1979. The player rotates and thrusts a ship that drifts with inertia, blasting asteroids that split into smaller pieces, on a screen that wraps around at the edges. Drawn in white vector lines, it is one of the defining games of the early arcade era."
+  },
+  "lens": {
+   "ja": "慣性のある移動と多方向への射撃を組み合わせた操作体系は、後のツインスティック系シューティングの原型になった。ベクターグラフィックスによる鋭い線画表現も当時としては際立っていた。『スペースインベーダー』の人気を米国で追い抜いたことで、シューティングの主役が固定画面の侵攻型から自由移動型へ広がる転機になった。",
+   "en": "Its combination of inertial movement and multidirectional shooting became the prototype for later twin-stick-style shooters. Its sharp vector graphics also stood out at the time. By displacing Space Invaders in popularity in the United States, it marked a shift from fixed invasion shooters toward free-moving ones."
+  },
+  "fame": {
+   "ja": "アップライト筐体47,840台、カクテル筐体8,725台が売れ、総販売数は70,000台を超えてアタリ史上最も売れたアーケードゲームになった。アタリの売上は推定1億5,000万ドル、店舗側のコイン収入は推定5億ドルとされる。1980年には米国で最も収益を上げたアーケードゲームになった。",
+   "en": "It sold 47,840 upright cabinets and 8,725 cocktail cabinets, over 70,000 units in total, becoming Atari's best-selling arcade game of all time. Atari earned an estimated $150 million in sales and operators a further estimated $500 million in coin drops. It was the highest-grossing arcade game of 1980 in the United States."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Asteroids_(video_game)",
+   "note": "No composer and no musical score: the audio consists only of sound effects and a low two-tone thump that speeds up as the wave progresses."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g53830": {
+  "summary": {
+   "ja": "1981年にナムコが発売した固定画面シューティング。自機ファイターを左右に動かし、編隊を組んで飛来して画面上部に整列する昆虫のような敵を撃ち落とす。敵のボスギャラガに自機を捕らえさせ、救出すると2機合体して連射できる「デュアルファイター」が目玉である。",
+   "en": "A fixed shooter released by Namco in 1981. The player moves a fighter left and right, shooting insect-like enemies that arrive in formation and line up at the top of the screen. Its signature mechanic lets a Boss Galaga capture the player's ship, which can then be rescued to form the twin-shooting Dual Fighter."
+  },
+  "lens": {
+   "ja": "前作『ギャラクシアン』の編隊射撃に、敵が曲線を描いて急降下する動きとボーナスステージ「チャレンジングステージ」を加え、固定画面シューティングを完成形に近づけた。リスクを取って自機を捕らえさせることで火力が倍になる設計は、危険と報酬を交換する仕組みの初期の名例である。アーケード黄金期を代表する作品として、後続のシューティングの編隊表現に長く影響した。",
+   "en": "Building on Galaxian's formation shooting, it added swooping dive attacks and the Challenging Stage bonus round, bringing the fixed shooter close to its definitive form. Letting your ship be captured to double your firepower is an early, famous example of trading risk for reward. A defining game of the arcade golden age, it shaped formation design in shooters for years."
+  },
+  "fame": {
+   "ja": "日本では1981年のアーケード収益6位、1982年には3位に入り、北米でも1983年のアーケード収益トップ10に入った。米国の『RePlay』誌の月間チャートには1987年まで載り続けるロングセラーとなり、2000年には『ミズ・パックマン』との合体筐体『Ms. Pac-Man/Galaga - Class of 1981』として再発売された。",
+   "en": "In Japan it was the sixth highest-grossing arcade game of 1981 and the third highest-grossing of 1982, and it was among the top ten highest-grossing arcade games of 1983 in the United States. It kept appearing on RePlay magazine's monthly charts through 1987, and in 2000 it was re-released with Ms. Pac-Man in the Ms. Pac-Man/Galaga - Class of 1981 cabinet."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Nobuyuki Ohnogi",
+   "track": "Galaga Start Music",
+   "source": "https://en.wikipedia.org/wiki/Galaga",
+   "note": "Music and jingles composed by Nobuyuki Ohnogi; the game has no looping BGM, so the short start fanfare is its signature tune."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g52438": {
+  "summary": {
+   "ja": "1982年に北米でミッドウェイが発売したアーケードの迷路アクション。赤いリボンを付けたミズ・パックマンを操作し、4匹のゴーストを避けながら迷路のドットを食べ尽くす。前作『パックマン』から迷路が複数に増え、ゴーストの動きにランダム性が加わり、フルーツが迷路内を移動するようになった。",
+   "en": "An arcade maze game released in North America by Midway in 1982. The player guides Ms. Pac-Man, marked by her red bow, through mazes, eating dots while avoiding four ghosts. Compared with Pac-Man it added multiple mazes, more random ghost behaviour and fruit that moves through the maze."
+  },
+  "lens": {
+   "ja": "もとはゼネラル・コンピュータ社の非公式改造キット『Crazy Otto』で、ミッドウェイが買い取って公式作になったという異例の生い立ちを持つ。女性主人公を前面に出した初期の作品で、女性プレイヤーをアーケードに引き入れた象徴ともされる。前作の完全パターンを覚える遊び方を崩すランダム性の導入は、迷路アクションの寿命を大きく伸ばした。",
+   "en": "It began unusually as Crazy Otto, an unauthorised enhancement kit by General Computer Corporation, which Midway bought and turned into an official release. It was an early game built around a female protagonist and is credited with drawing women into arcades. Adding randomness that broke the original's fixed patterns greatly extended the maze game's lifespan."
+  },
+  "fame": {
+   "ja": "北米で115,000台の筐体を売り上げ、米国製アーケードゲームとして最も成功した作品になった。1982年には『Cash Box』誌とアミューズメント・音楽事業者協会の双方で年間最高収益のゲームに選ばれた。",
+   "en": "It sold 115,000 arcade cabinets in North America, becoming the most successful American-produced arcade game. In 1982 it was named the year's top earner by both Cash Box and the Amusement & Music Operators Association."
+  },
+  "memes": [],
+  "related": [
+   "g24881"
+  ],
+  "music": {
+   "composer": "Chris Rode",
+   "track": "Ms. Pac-Man Opening Theme",
+   "source": "https://simple.wikipedia.org/wiki/Ms._Pac-Man",
+   "note": "Chris Rode is credited as composer; the arcade original uses a new opening theme and sound effects distinct from Pac-Man, with no looping BGM during play."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "パックマン",
+     "en": "Pac-Man"
+    },
+    "year": 1982,
+    "kind": "series",
+    "tmdb": 12307,
+    "inFilm": false
+   }
+  ],
+  "study": []
+ },
+ "g52522": {
+  "summary": {
+   "ja": "1981年にコナミが開発しセガが発売したアーケードアクション。カエルを操作し、車が行き交う道路を渡り、丸太や亀が流れる川を渡って、制限時間内に画面上部の5つの巣へ帰す。攻撃手段は一切なく、タイミングだけで危険を抜けるゲームである。",
+   "en": "An arcade action game developed by Konami and published by Sega in 1981. The player guides a frog across a road of speeding traffic and then across a river on logs and turtles, reaching five homes at the top of the screen before time runs out. There is no way to attack; timing alone gets the frog through."
+  },
+  "lens": {
+   "ja": "撃つゲームが主流だった時代に、暴力も攻撃もない「渡るだけ」の題材で大ヒットした点が画期的だった。道路と川で求められる判断が逆になる二段構成は、シンプルなルールから緊張を作る設計の手本になった。日常の風景をそのままゲーム化した発想は、後のカジュアルな題材の広がりを先取りしていた。",
+   "en": "At a time when shooting games dominated, it was remarkable that a hit game had no violence and no attacks — only crossing. Its two halves demand opposite instincts, on the road and on the river, and remain a model for building tension from simple rules. Turning an everyday scene into a game anticipated the later spread of casual subject matter."
+  },
+  "fame": {
+   "ja": "アーケード版は米国での筐体販売でセガ／グレムリンに1億3,500万ドル以上をもたらし、同社最大の成功作になった。家庭用移植版は2005年までに全世界で2,000万本を売り上げ、そのうちアタリ2600版は1982年末までに400万本を記録した。",
+   "en": "The arcade version earned Sega/Gremlin over $135 million in US cabinet sales, becoming the company's most successful release. By 2005 the various home versions had sold 20 million copies worldwide, including 4 million Atari 2600 cartridges by the end of 1982."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "",
+   "track": "Inu no Omawarisan (The Dog Policeman)",
+   "source": "https://en.wikipedia.org/wiki/Frogger",
+   "note": "No credited original composer: the arcade soundtrack reuses existing tunes, opening with the Japanese children's song 'Inu no Omawarisan' and using anime themes and folk songs such as 'Yankee Doodle' and 'Camptown Races', which is why many ports replaced the music."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g401805": {
+  "summary": {
+   "ja": "2020年にmiHoYo（HoYoverse）が配信を開始した基本プレイ無料のオープンワールドアクションRPG。旅人が生き別れた双子を探して大陸テイワットを巡り、元素反応を組み合わせる4人編成のパーティで戦う。キャラクターや武器は「祈願」と呼ばれるガチャで入手し、数週間ごとの大型アップデートで物語と地域が増え続けている。",
+   "en": "A free-to-play open-world action RPG launched by miHoYo (HoYoverse) in 2020. The Traveler searches the continent of Teyvat for a lost sibling, fighting with a four-character party built around elemental reactions. Characters and weapons are obtained through the Wish gacha system, and major updates every few weeks keep adding story and regions."
+  },
+  "lens": {
+   "ja": "中国の開発会社が、スマートフォンと家庭用ゲーム機とPCで同時に遊べる本格オープンワールドを世界同時展開し、そのまま世界的大ヒットにした最初の例として業界の地図を変えた。各地域の文化に合わせた作曲と実在のオーケストラによる演奏など、音楽面の規模もモバイルゲームの水準を引き上げた。一方でガチャの確率表示や未成年への販売を巡り、2025年には米国連邦取引委員会との和解で2,000万ドルの支払いに至るなど、課金モデルの規制議論の対象にもなった。",
+   "en": "It changed the industry map as the first case of a Chinese studio launching a full open world simultaneously on mobile, console and PC to worldwide success. Its region-by-region scoring, recorded with real orchestras, also raised the musical standard for mobile games. At the same time its gacha model became a subject of regulation, including a 2025 settlement with the US Federal Trade Commission involving a $20 million payment over odds disclosure and sales to minors."
+  },
+  "fame": {
+   "ja": "配信4周年にあたる2024年時点で、累計収益は63億ドルに達したとされる。開発と宣伝の初期費用約1億ドルは配信後2週間で回収したと報じられ、モバイル版の売上は配信から約40か月で50億ドルを超えた。",
+   "en": "By its fourth anniversary in 2024, total revenue had reached US$6.3 billion. Its initial development and marketing budget of around US$100 million was reportedly recouped within two weeks of launch, and mobile player spending passed $5 billion in about 40 months."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Yu-Peng Chen (HOYO-MiX)",
+   "track": "Genshin Impact Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Genshin_Impact",
+   "note": "Score by a HOYO-MiX team headed by Yu-Peng Chen (until his departure in September 2023), performed by the London Philharmonic, Shanghai Symphony and Tokyo Philharmonic orchestras."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g415171": {
+  "summary": {
+   "ja": "2020年にライアットゲームズが配信を開始した基本プレイ無料の5対5タクティカルFPS。正確な射撃と、エージェントごとに異なるアビリティを組み合わせ、攻撃側と防御側に分かれてスパイクの設置と解除を巡ってラウンドを取り合う。低スペックのPCでも動く軽さと、観戦しやすいルール設計が特徴である。",
+   "en": "A free-to-play 5v5 tactical FPS launched by Riot Games in 2020. Teams attack and defend around planting and defusing the Spike, combining precise gunplay with each agent's distinct abilities. It was designed to run on modest PC hardware and to be easy to follow as a spectator sport."
+  },
+  "lens": {
+   "ja": "『Counter-Strike』系の厳密な銃撃戦にヒーローシューターの固有能力を重ね、二つのジャンルの文法を一つの競技ルールにまとめた点が核にある。発売前からeスポーツとしての観戦体験を設計に織り込み、公式世界大会の視聴がそのまま競技人口を支える循環を作った。2024年には家庭用ゲーム機版も加わり、PC発のタクティカルFPSが据え置き機へ広がる例になった。",
+   "en": "Its core idea was to layer hero-shooter abilities onto the strict gunplay of Counter-Strike-style shooters, merging two genres into one competitive ruleset. Spectatorship was designed in from before launch, so official world-championship viewing feeds the player base in a loop. A console release followed in 2024, extending a PC-born tactical FPS to home consoles."
+  },
+  "fame": {
+   "ja": "ライアットゲームズは2024年10月、PCと家庭用ゲーム機を合わせた月間プレイヤー数が3,500万人を超えたと公表した。1周年時点の2021年6月にはPCだけで月間平均1,400万人以上と発表されており、約3年で2.5倍に増えた計算になる。",
+   "en": "In October 2024 Riot Games stated that Valorant was played by over 35 million players a month across PC and console. At its first anniversary in June 2021 the figure was more than 14 million PC players a month, so the monthly audience grew about 2.5 times in roughly three years."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Jesse Harlin",
+   "track": "Valorant Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Valorant",
+   "note": "Composer credited as Jesse Harlin; Riot's audio team has described working with Harlin and the studio Lick on the game's in-game music."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g58175": {
+  "summary": {
+   "ja": "2018年にサンタモニカスタジオが発売したアクションアドベンチャー。舞台をギリシャ神話から北欧神話へ移し、亡き妻の遺灰を最高峰に撒くため、クレイトスが息子アトレウスと旅をする。カメラを切り替えないワンカット演出と、投げて手元に戻るリヴァイアサンアックスの戦闘が特徴である。",
+   "en": "An action-adventure game released by Santa Monica Studio in 2018. Moving the series from Greek to Norse mythology, Kratos journeys with his son Atreus to scatter his late wife's ashes from the highest peak. It is known for its unbroken single-shot camera and the Leviathan Axe, which can be thrown and recalled to hand."
+  },
+  "lens": {
+   "ja": "人気シリーズを続編でありながら実質的な再起動として作り替えた大胆さが核にある。固定気味だったカメラを肩越し視点に変え、戦闘も物語も「父と子」という一つの関係に絞り込んだ。ロード画面もカットも挟まないワンカットの映像文法は、家庭用ゲームの演出の水準として広く参照されるようになった。",
+   "en": "Its boldness lay in remaking a popular series as both a sequel and an effective reboot. The camera moved to an over-the-shoulder view, and both combat and story were narrowed to a single relationship: father and son. Its single-shot presentation, with no cuts or loading screens, became a widely referenced standard for presentation in console games."
+  },
+  "fame": {
+   "ja": "The Game Awards 2018でGame of the Yearを受賞し、BAFTAではBest Game、D.I.C.E. AwardsでもGame of the Yearを獲得した。販売本数は発売後3日で310万本、2022年11月時点で2,300万本を超え、シリーズで最も売れた作品になった。",
+   "en": "It won Game of the Year at The Game Awards 2018, Best Game at the BAFTA Games Awards and Game of the Year at the D.I.C.E. Awards. It sold 3.1 million copies in its first three days and had passed 23 million by November 2022, making it the best-selling game in the series."
+  },
+  "memes": [],
+  "related": [],
+  "music": {
+   "composer": "Bear McCreary",
+   "track": "God of War",
+   "source": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+   "note": "Composed by Bear McCreary using Nordic folk instruments and choir; the soundtrack won the BAFTA Award for Music."
+  },
+  "adaptations": [],
+  "study": []
+ },
+ "g2454": {
+  "summary": {
+   "ja": "2016年にid Softwareが発売した一人称シューティング。火星のUAC施設で悪魔の大群に一人で立ち向かうドゥームスレイヤーを操作する。止まらず動き続けることを前提にした高速戦闘と、瀕死の敵にとどめを刺すグローリーキルで体力が回復する仕組みが中心にある。",
+   "en": "A first-person shooter released by id Software in 2016. The player is the Doom Slayer, alone against demonic hordes at a UAC facility on Mars. Combat is built on constant forward movement, and Glory Kills — melee finishers on staggered enemies — restore health."
+  },
+  "lens": {
+   "ja": "当時のFPSがカバーへの待機や体力の自動回復に寄っていたのに対し、前に出続けることでしか生き残れない設計へ振り切った点が革新的だった。1993年の原作の速度と暴力性を現代の技術で組み立て直し、シリーズの再起動に成功した例として語られる。ミック・ゴードンの工業的なメタルサウンドが戦闘のリズムと一体化した点も、ゲーム音楽の語られ方を変えた。",
+   "en": "Against the era's cover-based shooting and regenerating health, it committed entirely to a design where pushing forward is the only way to survive. It rebuilt the 1993 original's speed and violence with modern technology and is cited as a successful series reboot. Mick Gordon's industrial metal score, fused with the rhythm of combat, also changed how game music was discussed."
+  },
+  "fame": {
+   "ja": "PC版の販売は2016年5月末時点で50万本、同年8月に100万本、2017年7月までに200万本へ達した。サウンドトラックはThe Game Awards 2016でBest Music / Sound Designを受賞した。",
+   "en": "PC sales reached 500,000 copies by the end of May 2016, 1 million in August 2016 and 2 million by July 2017. The soundtrack won Best Music / Sound Design at The Game Awards 2016."
+  },
+  "memes": [],
+  "related": [
+   "g52884"
+  ],
+  "music": {
+   "composer": "Mick Gordon",
+   "track": "BFG Division",
+   "source": "https://en.wikipedia.org/wiki/Doom_(2016_video_game)",
+   "note": "Composed by Mick Gordon with contributions from Richard Devine; Gordon performed 'Rip & Tear' and 'BFG Division' live at The Game Awards 2016."
+  },
+  "adaptations": [
+   {
+    "title": {
+     "ja": "DOOM ドゥーム",
+     "en": "Doom"
+    },
+    "year": 2005,
+    "kind": "film",
+    "tmdb": 8814,
+    "inFilm": false
+   }
+  ],
+  "study": []
  }
 };
