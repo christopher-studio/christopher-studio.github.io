@@ -126,11 +126,12 @@ const ENG = {
 const GENRE_COLOR = { Jazz: "var(--jazz)", Blues: "var(--blues)", Gospel: "var(--gospel)", Rock: "var(--rock)", Pop: "var(--pop)", Soul: "var(--soul)", "R&B": "var(--soul)", Funk: "var(--soul)", Country: "var(--country)", Folk: "var(--country)", "Hip-Hop": "var(--hiphop)", Electronic: "var(--elec)", Dance: "var(--elec)", World: "var(--world)" };
 function gcolor(g) { for (const k in GENRE_COLOR) if (g && g.indexOf(k) >= 0) return GENRE_COLOR[k]; return "var(--copper)"; }
 const NAME2ID = {}; D.singers.forEach(x => { NAME2ID[x.name] = x.id; });
+const NOIMG_S = new Set(D.singers.filter(x => x.np).map(x => x.id));
 function faceImg(name, cls) {
   const id = NAME2ID[name];
   const initCls = cls === "face" ? "faceinit" : "rfaceinit";
   if (!id) return `<span class="${initCls}">${esc(name.charAt(0))}</span>`;
-  return `<span style="position:relative;display:inline-flex;flex:none"><span class="${initCls}">${esc(name.charAt(0))}</span><img class="${cls}" style="position:absolute;inset:0" src="img/s${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span>`;
+  return `<span style="position:relative;display:inline-flex;flex:none"><span class="${initCls}">${esc(name.charAt(0))}</span>${NOIMG_S.has(id) ? "" : `<img class="${cls}" style="position:absolute;inset:0" src="img/s${id}.jpg" alt="" loading="lazy" onerror="this.remove()">`}</span>`;
 }
 function decadeOf(s) {
   const m = (s.era || "").match(/\d{4}s/) || (s.years || "").match(/(\d{4})/);
@@ -142,7 +143,7 @@ let curTab = "wall", query = "", linFilter = "";
 
 function singerCard(s) {
   return `<button class="scard" data-sid="${s.id}" aria-label="${esc(s.name)}">
-    <span class="ph"><img src="img/s${s.id}.jpg" alt="" loading="lazy" onerror="this.remove()">
+    <span class="ph">${NOIMG_S.has(s.id) ? "" : `<img src="img/s${s.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`}
     <span class="initial">${esc(s.name.charAt(0))}</span></span>
     <span class="bd"><span class="nm">${esc(s.name)}</span>
     <span class="yr">${esc(L(s, "years"))} · ${esc(L(s, "country"))}</span>
@@ -160,15 +161,15 @@ function renderRiver() {
   D.singers.filter(matchQ).forEach(s => { const d = decadeOf(s); (byDec[d] = byDec[d] || []).push(s); });
   const decs = Object.keys(byDec).sort();
   return decs.map(d => { const list = byDec[d]; const lead = list[0];
-    return `<div class="decade-hero"><button class="leadph" data-sid="${lead.id}" aria-label="${esc(lead.name)}"><img src="img/s${lead.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>
+    return `<div class="decade-hero"><button class="leadph" data-sid="${lead.id}" aria-label="${esc(lead.name)}">${NOIMG_S.has(lead.id) ? `<span class="initial">${esc(lead.name.charAt(0))}</span>` : `<img src="img/s${lead.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`}</button>
     <div class="dmeta"><span class="yr">${d}</span><span class="air">${esc(eraPick(ERA_AIR, ERA_AIR_EN, ERA_AIR_X, d) || "")}</span>
-    <span class="era-faces">${list.slice(0, 8).map(x => `<button data-sid="${x.id}" aria-label="${esc(x.name)}" title="${esc(x.name)}"><img src="img/s${x.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`).join("")}</span></div></div>
+    <span class="era-faces">${list.slice(0, 8).map(x => `<button data-sid="${x.id}" aria-label="${esc(x.name)}" title="${esc(x.name)}">${NOIMG_S.has(x.id) ? `<span class="initial">${esc(x.name.charAt(0))}</span>` : `<img src="img/s${x.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`}</button>`).join("")}</span></div></div>
     <div class="riverline"><div class="grid">${list.map(singerCard).join("")}</div></div>`; }).join("") || `<p class="empty">—</p>`;
 }
 function renderSingers() {
   const genres = [...new Set(D.singers.map(s => s.genre))];
   return genres.map(g => { const first = D.singers.find(s => s.genre === g);
-    return `<h2 class="sec">${first ? `<img class="secface" src="img/s${first.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no">${esc(L(first, "genre") || g).toUpperCase()}</span></h2>
+    return `<h2 class="sec">${first && !NOIMG_S.has(first.id) ? `<img class="secface" src="img/s${first.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no">${esc(L(first, "genre") || g).toUpperCase()}</span></h2>
     <div class="grid">${D.singers.filter(s => s.genre === g && matchQ(s)).map(singerCard).join("")}</div>`; }).join("");
 }
 function renderLineage() {
@@ -279,7 +280,7 @@ function renderStudy() {
   const c = MSTUDY[dayIndexSnd() % MSTUDY.length];
   const rep = SONGS.find(x => x.study === c.id);
   const singer = c.singer ? D.singers.find(s => s.id === c.singer) : null;
-  const face = singer ? `<button class="ms-face" data-sid="${singer.id}" aria-label="${esc(singer.name)}"><img src="img/s${singer.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`
+  const face = singer && !NOIMG_S.has(singer.id) ? `<button class="ms-face" data-sid="${singer.id}" aria-label="${esc(singer.name)}"><img src="img/s${singer.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`
     : (c.jacket ? `<button class="ms-face" data-jid="${c.jacket}" aria-label="jacket"><img src="img/j${c.jacket}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>` : "");
   el.innerHTML = `<div class="ms-in">
     <div class="ms-head"><span class="ms-k">${esc(msUI("studyH"))}</span><span class="ms-sub">${esc(msUI("studySub"))}</span></div>
@@ -460,7 +461,7 @@ function showRange(name) {
   const r = D.ranges[name]; if (!r) return;
   const sid = NAME2ID[name];
   $("#rangeDetail").innerHTML = `<div class="blk" style="margin:0 0 14px"><h4>${esc(name)} — ${esc(t("voice"))}</h4>
-    <div class="rdetail-head">${sid ? `<img src="img/s${sid}.jpg" alt="" onerror="this.remove()">` : ""}<p style="margin:0">${esc(L(r, "range"))}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} ${esc(t("octaves"))}）</p></div>${keyboardHTML(r)}
+    <div class="rdetail-head">${sid && !NOIMG_S.has(sid) ? `<img src="img/s${sid}.jpg" alt="" onerror="this.remove()">` : ""}<p style="margin:0">${esc(L(r, "range"))}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} ${esc(t("octaves"))}）</p></div>${keyboardHTML(r)}
     <p class="src">${esc(t("source"))}: ${esc(L(r, "source"))}</p></div>`;
   $("#rangeDetail").scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -472,7 +473,7 @@ function openSinger(id) {
   const arrows = D.lineage.filter(l => l.arrow.includes(s.name));
   const sheet = $("#sheet");
   sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>${backBtnHTML()}
-   <div class="head"><span><img src="img/s${s.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(s.name.charAt(0))}</span>'"></span>
+   <div class="head"><span>${NOIMG_S.has(s.id) ? `<span class=initial>${esc(s.name.charAt(0))}</span>` : `<img src="img/s${s.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(s.name.charAt(0))}</span>'">`}</span>
    <div><h3>${esc(s.name)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(L(s, "years"))} · ${esc(L(s, "country"))} · ${esc(L(s, "genre"))} / ${esc(L(s, "era"))}</div>
    <div style="color:var(--copper2);margin-top:6px">♪ ${esc(L(s, "song"))}</div></div></div>
    <div class="blk"><h4>① ${esc(t("history"))}</h4><p>${esc(L(s, "position"))}</p></div>
