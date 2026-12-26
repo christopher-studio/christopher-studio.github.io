@@ -2222,6 +2222,21 @@ html.lai-standalone .lai-guide{display:none!important}
 </style>
 </head>
 <body class="sq">
+<!-- LDG-BOOT v1 (2026-12-25): golden-door opening cover. The app icon is
+     shown from the first paint (no white flash, no raw portal peek);
+     LayerDoorGate (shared/door-gate.js, loaded at the end of body)
+     takes this element over as its overlay when it plays. If nothing
+     takes over, the inline bootstrap below removes it (3.5 s bound, or
+     on tap) — it can never trap the page. -->
+<div id="ldg-boot" style="position:fixed;inset:0;z-index:99000;background:#101013;display:flex;align-items:center;justify-content:center">
+<img src="icon-512.png" alt="" style="width:min(86vmin,500px);aspect-ratio:1/1;object-fit:contain;display:block">
+</div>
+<script>
+(function(){var b=document.getElementById("ldg-boot");if(!b)return;
+function kill(){if(b.parentNode)b.parentNode.removeChild(b);}
+b.addEventListener("pointerdown",function(){if(!window.__LDG_TAKEN__)kill();});
+setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
+</script>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
 
 <!-- studio signage plate -->
@@ -11402,5 +11417,26 @@ footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
 <script src="shared/artfit.js"></script>
 <script>(function(){function tag(){document.querySelectorAll('.td-photo,.mv-img:not(.fig)').forEach(function(e){e.classList.add('afit')})}tag();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){tag();return}}}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 <script src="shared/app-install.js"></script>
+<script src="shared/door-gate.js"></script>
+<script>
+/* LDG-INIT v1 (2026-12-25): play the golden-door opening when
+   LayerDoorGate.maybePlay says so (standalone launch / first visit /
+   return from a room / ?gate preview). Otherwise drop the boot cover
+   at once — repeat visits are never held behind it. */
+(function(){
+  function killBoot(){var b=document.getElementById("ldg-boot");if(b&&!window.__LDG_TAKEN__&&b.parentNode)b.parentNode.removeChild(b);}
+  try{
+    var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
+      iconSrc:"icon-512.png",
+      readyFn:function(){
+        return document.readyState!=="loading"
+          && !!document.querySelector("main.stage #deck")
+          && !!document.querySelector("main.stage #heroLogo");
+      }
+    });
+    if(!played)killBoot();
+  }catch(e){killBoot();}
+})();
+</script>
 </body>
 </html>
