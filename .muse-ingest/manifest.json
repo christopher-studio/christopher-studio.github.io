@@ -1,9 +1,0 @@
-{
- "target": "medicine-guide/core-data.js",
- "sha256": "b652200f6aceb582d35a99a851d1b40150c63fdd27f8828545a4255cad7a3a52",
- "parts": [
-  ".muse-ingest/chunks/medicine-guide_core-data.js.part000.b64",
-  ".muse-ingest/chunks/medicine-guide_core-data.js.part001.b64",
-  ".muse-ingest/chunks/medicine-guide_core-data.js.part002.b64"
- ]
-}
