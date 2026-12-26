@@ -1121,6 +1121,12 @@ function buildScene() {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputEncoding = THREE.sRGBEncoding;
+  /* interior upgrade (2026-12-25): cinematic tone mapping and soft
+     shadows — the render base for the dream-standard gallery */
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   glHost.appendChild(renderer.domElement);
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x14100d);
@@ -1129,8 +1135,8 @@ function buildScene() {
   camera.rotation.order = "YXZ";
   rayc = new THREE.Raycaster();
   texLoader = new THREE.TextureLoader();
-  scene.add(new THREE.HemisphereLight(0xfff3e0, 0x33291d, 1.05));
-  scene.add(new THREE.AmbientLight(0xffe9c4, 0.35));
+  scene.add(new THREE.HemisphereLight(0xfff3e0, 0x33291d, 0.85));
+  scene.add(new THREE.AmbientLight(0xffe9c4, 0.22));
 
   /* --- 3D quality standard (2026-12-24): code-generated textures,
      per-material roughness/metalness, generated bump and a generated
@@ -1310,12 +1316,125 @@ function buildScene() {
   var planeGeo = new THREE.PlaneGeometry(1, 1);
   var matWall = new THREE.MeshStandardMaterial({ color: 0x37302a, map: wallTex, bumpMap: wallBmp, bumpScale: 0.25, roughness: 0.94, metalness: 0.0 });
   var matWains = new THREE.MeshStandardMaterial({ color: 0x453723, map: woodTex, bumpMap: woodBmp, bumpScale: 0.15, roughness: 0.72, metalness: 0.0 });
-  var matFloor = new THREE.MeshStandardMaterial({ color: 0x33291f, map: floorTex, bumpMap: floorBmp, bumpScale: 0.2, roughness: 0.62, metalness: 0.0, envMapIntensity: 0.35 });
+  var matFloor = new THREE.MeshStandardMaterial({ color: 0x33291f, map: floorTex, bumpMap: floorBmp, bumpScale: 0.2, roughness: 0.45, metalness: 0.0, envMapIntensity: 0.6 });
   var matRunner = new THREE.MeshStandardMaterial({ color: 0x472723, bumpMap: weaveBmp, bumpScale: 0.2, roughness: 1.0, metalness: 0.0 });
   var matCeil = new THREE.MeshStandardMaterial({ color: 0x171310, roughness: 0.96, metalness: 0.0 });
   var matGilt = new THREE.MeshStandardMaterial({ color: 0xa8863c, roughness: 0.32, metalness: 1.0, envMapIntensity: 1.25 });
   var matPed = new THREE.MeshStandardMaterial({ color: 0x453f35, map: stoneTex, bumpMap: stoneBmp, bumpScale: 0.25, roughness: 0.86, metalness: 0.0 });
   sharedBoxGeo = boxGeo; sharedMatPed = matPed;
+  /* ================= interior upgrade kit (2026-12-25) =================
+     Dream-standard gallery dressing, built from the real-museum
+     research ledger shared with the PHOTOS museum lane: 30-degree
+     spot geometry, 3000K pools of light on wall and floor, ceiling
+     tracks with spot heads, toplights, framed depth + liner + glass,
+     metal caption plates, one shadow-casting key light per room.
+     Everything static is instanced (a handful of draw calls), real
+     SpotLights are rigged per wall run and proximity-toggled, and
+     no image files are added (all textures are code-generated). */
+  function ikCanvas(w, h, draw) {
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    draw(cv.getContext("2d"), w, h);
+    var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  var poolTex = ikCanvas(256, 256, function (c, W, H) {
+    var g = c.createRadialGradient(W / 2, H / 2, 8, W / 2, H / 2, W / 2);
+    g.addColorStop(0, "rgba(255,228,176,0.95)");
+    g.addColorStop(0.45, "rgba(255,214,150,0.42)");
+    g.addColorStop(1, "rgba(255,206,138,0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  });
+  var linerTex = ikCanvas(256, 256, function (c, W, H) {
+    c.fillStyle = "#f5f2ec"; c.fillRect(0, 0, W, H);
+    var rnd = qRnd(8801);
+    for (var i = 0; i < 900; i++) {
+      c.fillStyle = "rgba(120,110,92," + (0.02 + rnd() * 0.04) + ")";
+      c.fillRect(rnd() * W, rnd() * H, 1.4, 1.4);
+    }
+    function edge(x0, y0, x1, y1, horiz) {
+      var g = horiz ? c.createLinearGradient(x0, y0, x1, y1) : c.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, "rgba(60,50,36,0.30)"); g.addColorStop(1, "rgba(60,50,36,0)");
+      c.fillStyle = g; c.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0) || W, Math.abs(y1 - y0) || H);
+    }
+    edge(0, 0, 26, 0, false); edge(W, 0, W - 26, 0, false);
+    edge(0, 0, 0, 26, true); edge(0, H, 0, H - 26, true);
+  });
+  var shaftTex = ikCanvas(64, 256, function (c, W, H) {
+    var g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(255,238,200,0.85)");
+    g.addColorStop(1, "rgba(255,238,200,0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var g2 = c.createLinearGradient(0, 0, W, 0);
+    g2.addColorStop(0, "rgba(0,0,0,1)"); g2.addColorStop(0.25, "rgba(0,0,0,0)");
+    g2.addColorStop(0.75, "rgba(0,0,0,0)"); g2.addColorStop(1, "rgba(0,0,0,1)");
+    c.globalCompositeOperation = "destination-out";
+    c.fillStyle = g2; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = "source-over";
+  });
+  var dotTex = ikCanvas(64, 64, function (c, W, H) {
+    var g = c.createRadialGradient(32, 32, 1, 32, 32, 30);
+    g.addColorStop(0, "rgba(255,240,210,1)");
+    g.addColorStop(0.4, "rgba(255,240,210,0.4)");
+    g.addColorStop(1, "rgba(255,240,210,0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  });
+  var matTrack = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.5, metalness: 0.9, envMapIntensity: 0.35 });
+  var matToplight = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffdf9e, emissiveIntensity: 1.25, roughness: 1.0, metalness: 0.0 });
+  var matPlate = new THREE.MeshStandardMaterial({ color: 0x77603a, roughness: 0.42, metalness: 1.0, envMapIntensity: 1.1 });
+  var matLiner = new THREE.MeshStandardMaterial({ map: linerTex, roughness: 0.96, metalness: 0.0 });
+  var matGlass = new THREE.MeshStandardMaterial({ color: 0xdfe9ea, transparent: true, opacity: 0.05, roughness: 0.06, metalness: 0.0, envMapIntensity: 1.5, depthWrite: false });
+  var matPoolW = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false });
+  var matPoolF = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false });
+  var matShaft = new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  var IK = { plate: [], liner: [], glass: [], poolW: [], poolF: [], track: [], head: [], aperture: [] };
+  var ikDummy = new THREE.Object3D();
+  function ikPush(key, x, y, z, rx, ry, sx, sy, sz) {
+    ikDummy.position.set(x, y, z);
+    ikDummy.rotation.order = "YXZ";
+    ikDummy.rotation.set(rx || 0, ry || 0, 0);
+    ikDummy.quaternion.setFromEuler(ikDummy.rotation);
+    ikDummy.scale.set(sx, sy, sz);
+    ikDummy.updateMatrix();
+    IK[key].push(ikDummy.matrix.clone());
+  }
+  function ikPushQ(key, x, y, z, q, sx, sy, sz) {
+    ikDummy.position.set(x, y, z);
+    ikDummy.quaternion.copy(q);
+    ikDummy.scale.set(sx, sy, sz);
+    ikDummy.updateMatrix();
+    IK[key].push(ikDummy.matrix.clone());
+  }
+  var headGeo = new THREE.CylinderGeometry(0.042, 0.055, 0.17, 20);
+  var circGeo = new THREE.CircleGeometry(0.034, 20);
+  function ikHead(x, y, z, dx, dz) {
+    /* beam direction: 30 degrees from vertical toward the wall */
+    var beam = new THREE.Vector3(dx * 0.5, -0.866, dz * 0.5).normalize();
+    var up = new THREE.Vector3(0, 1, 0);
+    var q = new THREE.Quaternion().setFromUnitVectors(up, beam.clone().negate());
+    ikPushQ("head", x, y, z, q, 1, 1, 1);
+    var bx = x + beam.x * 0.088, by = y + beam.y * 0.088, bz = z + beam.z * 0.088;
+    var q2 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), beam);
+    ikPushQ("aperture", bx, by, bz, q2, 1, 1, 1);
+  }
+  function ikBuild() {
+    function mk(list, geo, mat) {
+      if (!list.length) return;
+      var im = new THREE.InstancedMesh(geo, mat, list.length);
+      for (var i = 0; i < list.length; i++) im.setMatrixAt(i, list[i]);
+      im.instanceMatrix.needsUpdate = true;
+      im.frustumCulled = false;
+      scene.add(im);
+    }
+    mk(IK.plate, boxGeo, matPlate);
+    mk(IK.liner, planeGeo, matLiner);
+    mk(IK.glass, planeGeo, matGlass);
+    mk(IK.poolW, planeGeo, matPoolW);
+    mk(IK.poolF, planeGeo, matPoolF);
+    mk(IK.track, boxGeo, matTrack);
+    mk(IK.head, headGeo, matTrack);
+    mk(IK.aperture, circGeo, matToplight);
+  }
+
   function box(w, h, d, mat, x, y, z) {
     var m = new THREE.Mesh(boxGeo, mat);
     m.scale.set(w, h, d); m.position.set(x, y, z);
@@ -1346,6 +1465,42 @@ function buildScene() {
     plane(w, d, matCeil, cx, WALLH, cz, Math.PI / 2, 0);
     if (r.kind === "annex") plane(2.2, d - 1.4, matRunner, cx, 0.012, cz, -Math.PI / 2, 0);
     else plane(3.4, d, matRunner, cx, 0.012, cz, -Math.PI / 2, 0);
+  });
+
+  /* ---- interior upgrade: ceiling tracks, spot heads, beams,
+     toplights — the equipment of a real gallery, integrated into
+     a regular dark pattern so the ceiling reads as designed ---- */
+  rooms.forEach(function (r) {
+    var w = r.x1 - r.x0, d = r.zS - r.zN, cx = (r.x0 + r.x1) / 2, cz = (r.zN + r.zS) / 2;
+    var inset = 1.62, ty = WALLH - 0.05;
+    if (w > 2 * inset + 1.2 && d > 2 * inset + 1.2) {
+      ikPush("track", cx, ty, r.zN + inset, 0, 0, w - 2 * inset + 0.1, 0.055, 0.09);
+      ikPush("track", cx, ty, r.zS - inset, 0, 0, w - 2 * inset + 0.1, 0.055, 0.09);
+      ikPush("track", r.x0 + inset, ty, cz, 0, 0, 0.09, 0.055, d - 2 * inset + 0.1);
+      ikPush("track", r.x1 - inset, ty, cz, 0, 0, 0.09, 0.055, d - 2 * inset + 0.1);
+      var step = 2.2, t, hx, hz;
+      for (t = -((w - 2 * inset) / 2) + step * 0.5; t < (w - 2 * inset) / 2 - 0.4; t += step) {
+        ikHead(cx + t, ty - 0.1, r.zN + inset, 0, -1);
+        ikHead(cx + t, ty - 0.1, r.zS - inset, 0, 1);
+      }
+      for (t = -((d - 2 * inset) / 2) + step * 0.5; t < (d - 2 * inset) / 2 - 0.4; t += step) {
+        ikHead(r.x0 + inset, ty - 0.1, cz + t, -1, 0);
+        ikHead(r.x1 - inset, ty - 0.1, cz + t, 1, 0);
+      }
+    }
+    if (r.kind === "hall" || r.kind === "lobby") {
+      ikPush("track", cx, WALLH - 0.15, cz - d / 6, 0, 0, w, 0.3, 0.2);
+      ikPush("track", cx, WALLH - 0.15, cz + d / 6, 0, 0, w, 0.3, 0.2);
+      var pw = Math.min(w * 0.34, 3.6), pd = Math.min(d * 0.24, 2.0);
+      plane(pw, pd, matToplight, cx, WALLH - 0.03, cz, Math.PI / 2, 0);
+      ikPush("track", cx, WALLH - 0.028, cz - pd / 2, 0, 0, pw + 0.12, 0.03, 0.07);
+      ikPush("track", cx, WALLH - 0.028, cz + pd / 2, 0, 0, pw + 0.12, 0.03, 0.07);
+      ikPush("track", cx - pw / 2, WALLH - 0.028, cz, 0, 0, 0.07, 0.03, pd + 0.12);
+      ikPush("track", cx + pw / 2, WALLH - 0.028, cz, 0, 0, 0.07, 0.03, pd + 0.12);
+      ikPush("track", cx, WALLH - 0.05, cz, 0, 0, pw, 0.035, 0.05);
+      ikPush("track", cx - pw / 6, WALLH - 0.05, cz, 0, 0, 0.05, 0.035, pd);
+      ikPush("track", cx + pw / 6, WALLH - 0.05, cz, 0, 0, 0.05, 0.035, pd);
+    }
   });
   /* walls: every room side is built from solid segments with
      the doorways of the door list cut out. A plane shared by
@@ -1500,12 +1655,12 @@ function buildScene() {
     var g = new THREE.Group();
     var nx = Math.sin(p.rotY), nz = Math.cos(p.rotY);
     var frame = new THREE.Mesh(boxGeo, matGilt);
-    frame.scale.set(p.dw + 0.13, p.dh + 0.13, 0.07);
-    frame.position.set(p.x - nx * 0.045, p.y, p.z - nz * 0.045);
+    frame.scale.set(p.dw + 0.24, p.dh + 0.24, 0.095);
+    frame.position.set(p.x - nx * 0.055, p.y, p.z - nz * 0.055);
     frame.rotation.y = p.rotY;
     g.add(frame);
     p.frameMesh = frame;
-    p.mat = new THREE.MeshBasicMaterial({ color: 0x4a4238 });
+    p.mat = new THREE.MeshStandardMaterial({ color: 0x4a4238, roughness: 0.92, metalness: 0.0, emissive: 0x4d4d4d, emissiveIntensity: 1.0 });
     var art = new THREE.Mesh(planeGeo, p.mat);
     art.scale.set(p.dw, p.dh, 1);
     art.position.set(p.x, p.y, p.z);
@@ -1528,6 +1683,13 @@ function buildScene() {
     plate.position.set(p.plate.x, p.plate.y, p.plate.z);
     plate.rotation.y = p.plate.rotY;
     g.add(plate);
+    /* interior upgrade: metal plate backing, liner, glass, and the
+       work's pool of light on wall and floor (instanced, see kit) */
+    ikPush("plate", p.plate.x - Math.sin(p.plate.rotY) * 0.007, p.plate.y, p.plate.z - Math.cos(p.plate.rotY) * 0.007, 0, p.plate.rotY, 0.5, 0.17, 0.014);
+    ikPush("liner", p.x - nx * 0.004, p.y, p.z - nz * 0.004, 0, p.rotY, p.dw + 0.13, p.dh + 0.13, 1);
+    ikPush("glass", p.x + nx * 0.014, p.y, p.z + nz * 0.014, 0, p.rotY, p.dw, p.dh, 1);
+    ikPush("poolW", p.x - nx * 0.03, p.y + 0.06, p.z - nz * 0.03, 0, p.rotY, p.dw + 1.15, p.dh + 1.6, 1);
+    ikPush("poolF", p.x + nx * 0.95, 0.02, p.z + nz * 0.95, -Math.PI / 2, p.rotY, p.dw + 0.9, 1.7, 1);
     if (p.ped) {
       var ped = new THREE.Mesh(boxGeo, matPed);
       ped.scale.set(0.55, 1.02, 0.55);
@@ -1653,6 +1815,85 @@ function buildScene() {
     scene.add(g);
     furnGroups.push({ g: g, x: f.x, z: f.z });
   });
+
+  /* ---- interior upgrade: assemble instanced dressing, shadow
+     flags, the per-wall-run spot rig, the room key light, and the
+     lobby's light shafts and dust ---- */
+  scene.traverse(function (o) {
+    if (!o.isMesh) return;
+    if (o.material && o.material.isMeshBasicMaterial) return;
+    o.castShadow = true; o.receiveShadow = true;
+  });
+  ikBuild();
+  var rigLights = [];
+  (function () {
+    var groups = {};
+    placements.forEach(function (p) {
+      var k = (p.room ? p.room.id : "?") + "|" + Math.round(p.rotY * 50);
+      (groups[k] = groups[k] || []).push(p);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var ps = groups[k], cx = 0, cz = 0;
+      ps.forEach(function (p) { cx += p.x; cz += p.z; });
+      cx /= ps.length; cz /= ps.length;
+      var sp = new THREE.SpotLight(0xffb16e, 1.5, 0, 0.62, 1.0, 1.2);
+      sp.position.set(cx + ps[0].nx * 1.5, WALLH - 0.25, cz + ps[0].nz * 1.5);
+      sp.target.position.set(cx, 1.5, cz);
+      scene.add(sp); scene.add(sp.target);
+      rigLights.push({ sp: sp, x: cx, z: cz });
+    });
+  })();
+  var keySpot = new THREE.SpotLight(0xffe2b0, 0.9, 0, 0.95, 1.0, 1.0);
+  keySpot.castShadow = true;
+  keySpot.shadow.mapSize.set(1024, 1024);
+  keySpot.shadow.camera.near = 0.5;
+  keySpot.shadow.camera.far = 14;
+  keySpot.shadow.bias = -0.0004;
+  scene.add(keySpot); scene.add(keySpot.target);
+  var dustPts = null;
+  (function () {
+    var lb = null;
+    rooms.forEach(function (r) { if (r.kind === "lobby") lb = r; });
+    if (!lb) return;
+    var cx = (lb.x0 + lb.x1) / 2, cz = (lb.zN + lb.zS) / 2;
+    for (var i = 0; i < 2; i++) {
+      var sh = new THREE.Mesh(planeGeo, matShaft);
+      sh.scale.set(2.8, WALLH + 1.6, 1);
+      sh.position.set(cx - 1.7 + i * 3.4, WALLH / 2, cz);
+      sh.rotation.set(0.16, i * 0.9 + 0.3, 0.08);
+      scene.add(sh);
+    }
+    var n = 420, pos = new Float32Array(n * 3), rnd = qRnd(9901);
+    for (var j = 0; j < n; j++) {
+      pos[j * 3] = lb.x0 + rnd() * (lb.x1 - lb.x0);
+      pos[j * 3 + 1] = 0.3 + rnd() * (WALLH - 0.6);
+      pos[j * 3 + 2] = lb.zN + rnd() * (lb.zS - lb.zN);
+    }
+    var dg = new THREE.BufferGeometry();
+    dg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    dustPts = new THREE.Points(dg, new THREE.PointsMaterial({ size: 0.035, map: dotTex, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe9c0 }));
+    scene.add(dustPts);
+  })();
+  setInterval(function () {
+    if (!M.open || !camera || !scene) return;
+    var cp = camera.position;
+    for (var i = 0; i < rigLights.length; i++) {
+      var rl = rigLights[i];
+      var on = Math.hypot(rl.x - cp.x, rl.z - cp.z) < 14;
+      if (rl.sp.visible !== on) rl.sp.visible = on;
+    }
+    var room = null;
+    for (var j = 0; j < rooms.length; j++) {
+      var r = rooms[j];
+      if (cp.x >= r.x0 && cp.x <= r.x1 && cp.z >= r.zN && cp.z <= r.zS) { room = r; break; }
+    }
+    if (room) {
+      keySpot.visible = true;
+      keySpot.position.set((room.x0 + room.x1) / 2, WALLH - 0.15, (room.zN + room.zS) / 2);
+      keySpot.target.position.set(cp.x, 0, cp.z);
+    } else keySpot.visible = false;
+    if (dustPts) dustPts.position.y = Math.sin(Date.now() * 0.00016) * 0.12;
+  }, 350);
   bindInput(renderer.domElement);
   onResize();
   texTick(true);
@@ -1664,7 +1905,7 @@ function setWorkTexture(p, level) {
   p.texLevel = level;
   if (p.tex) { p.tex.dispose(); p.tex = null; }
   if (!level) {
-    p.mat.map = null; p.mat.color.set(0x4a4238); p.mat.needsUpdate = true;
+    p.mat.map = null; p.mat.emissiveMap = null; p.mat.color.set(0x4a4238); p.mat.needsUpdate = true;
     return;
   }
   var url = level === "lg" ? (p.w.imgLg || p.w.img) : p.w.img;
@@ -1673,7 +1914,7 @@ function setWorkTexture(p, level) {
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
     p.tex = tex;
-    p.mat.map = tex; p.mat.color.set(0xffffff); p.mat.needsUpdate = true;
+    p.mat.map = tex; p.mat.emissiveMap = tex; p.mat.color.set(0xffffff); p.mat.needsUpdate = true;
   }, undefined, function () { p.texLevel = "err"; });
 }
 /* ---------------- real 3D models ----------------
