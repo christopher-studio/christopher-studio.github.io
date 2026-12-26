@@ -434,8 +434,9 @@
  * LayerLanding named-return (DC-E9 rollout, 2026-12-25 lane-g)
  * PAPERS addresses its records by hash (#p=<slug>), so the mount
  * condition also accepts that form. Behaviour is otherwise the
- * shared pattern: named return with an origin token, room-top
- * fallback on a direct open, no button on a normal visit.
+ * shared pattern: named return with an origin token only (the
+ * room-top fallback was removed, owner decision 2026-12-25), and
+ * no button on a normal visit.
  * ============================================================ */
 (function () {
   var ROOM = 'PAPERS';
@@ -445,7 +446,7 @@
     try {
       var a = window.LayerLanding.parse();
       if (a.card || a.sec || a.ret || a.from || /#p=/.test(location.hash || '')) {
-        window.LayerLanding.mountReturn({ roomName: ROOM, roomTopUrl: './', fallback: 'room' });
+        window.LayerLanding.mountReturn({ fallback: 'none' });
       }
     } catch (e) {}
   }

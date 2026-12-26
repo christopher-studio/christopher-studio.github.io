@@ -222,8 +222,9 @@ if (typeof customBoot === "function") customBoot(boot); else boot();
  * On a deep-link landing (a record address in the URL), mount the
  * named return button from the shared helper: with an origin
  * token it reads "← <origin>に戻る" and restores the origin
- * page's state; on a direct open it falls back to this room's
- * top. Normal visits (no address in the URL) get no button.
+ * page's state. Without an origin token no button is mounted:
+ * the room-top fallback was removed (owner decision, 2026-12-25).
+ * Normal visits (no address in the URL) get no button either.
  * ============================================================ */
 (function () {
   var ROOM = 'ART';
@@ -233,7 +234,7 @@ if (typeof customBoot === "function") customBoot(boot); else boot();
     try {
       var a = window.LayerLanding.parse();
       if (a.card || a.sec || a.ret || a.from) {
-        window.LayerLanding.mountReturn({ roomName: ROOM, roomTopUrl: './', fallback: 'room' });
+        window.LayerLanding.mountReturn({ fallback: 'none' });
       }
     } catch (e) {}
   }

@@ -543,8 +543,9 @@ new MutationObserver(function(){
  * LayerLanding named-return (DC-E9 rollout, 2026-12-25 lane-g)
  * COMICS is both a landing destination and an origin:
  *  - Destination: on a deep-link landing (?card= in the URL),
- *    mount the named return button (origin restore, or this
- *    room's top on a direct open). Normal visits get no button.
+ *    mount the named return button (origin restore only; the
+ *    room-top fallback was removed, owner decision 2026-12-25).
+ *    Normal visits get no button.
  *  - Origin: clicks on cross-room record chips (a.ce-chip with a
  *    ?card= href, rendered inside the detail modal) save this
  *    page's state — the currently open work, tracked through the
@@ -565,7 +566,7 @@ new MutationObserver(function(){
     try {
       var a = window.LayerLanding.parse();
       if (a.card || a.sec || a.ret || a.from) {
-        window.LayerLanding.mountReturn({ roomName: ROOM, roomTopUrl: './', fallback: 'room' });
+        window.LayerLanding.mountReturn({ fallback: 'none' });
       }
     } catch (e) {}
   }
