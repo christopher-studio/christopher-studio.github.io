@@ -2674,7 +2674,7 @@
   }
   function toggleFs() {
     try {
-      if (fsFallback) { exitFsFallback(); }
+      if (fsFallback) { exitFs(); }
       else if (document.fullscreenElement || document.webkitFullscreenElement) {
         toggleFs._n = (toggleFs._n || 0) + 1;
         var ex = document.exitFullscreen || document.webkitExitFullscreen;
@@ -2710,14 +2710,33 @@
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
   function exitFs() {
-    if (fsFallback) { exitFsFallback(); return; }
-    if (!fsActive()) return;
-    try {
-      var ex = document.exitFullscreen || document.webkitExitFullscreen;
-      if (ex) ex.call(document);
-    } catch (e) {}
+    /* exit BOTH states: a native request that lands late (after the
+       fallback frame is already up) leaves the two engaged at once,
+       and dropping only one strands the page — the walk gets hidden
+       while it is still the fullscreen element, and nothing on the
+       wall behind can be reached (the owner's 2026-12-23 report:
+       back to the wall from fullscreen, then stuck). */
+    if (fsFallback) exitFsFallback();
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) ex.call(document);
+      } catch (e) {}
+    }
   }
   function onFsChange() {
+    /* a native entry that lands while the fallback frame is up
+       leaves both engaged: keep exactly one — the native one when
+       it really is a fullscreen display, otherwise the frame */
+    if (fsFallback && (document.fullscreenElement === walk || document.webkitFullscreenElement === walk)) {
+      if (fsDisplayFull()) exitFsFallback();
+      else {
+        try {
+          var ex3 = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex3) ex3.call(document);
+        } catch (e) {}
+      }
+    }
     M.fs = fsActive();
     fsBtn.innerHTML = M.fs ? SVG_FS_OUT : SVG_FS_IN;
     fsBtn.setAttribute("aria-label", t(M.fs ? "fullExit" : "full"));
