@@ -192,6 +192,9 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
     <h2 class="sec" id="vocabHead"></h2>
     <p class="note" id="vocabLoading"></p>
     <div class="setgrid" id="vocabSets"></div>
+    <h2 class="sec" id="poolHead"></h2>
+    <p class="note" id="poolLoading"></p>
+    <div class="setgrid" id="poolSets"></div>
   </main>
 
   <!-- SET PROGRAM -->
@@ -483,16 +486,16 @@ it:{title:'Studio intensivo',tagline:'Interi insiemi dello Studio in tre fasi: d
  * UI so the original dictionary lines stay untouched. Every key exists in
  * all 10 languages — no English fallback. ---- */
 var UI2 = {
-ja:{mapHead:'学問マップ — その学問の全て',overallLab:'全体のカバレッジ',conceptsLab:'概念',reviewTitle:'今日の復習',reviewDesc:'忘れかけた頃に、もう一度。期限が来た項目だけを集めた復習です。',reviewStart:'復習をはじめる',reviewSess:'今日の復習',reviewDoneT:'復習完了',reviewLeft:'期限待ちはあと{x}件',readBtn:'読む',readState:'読了',readDoneBtn:'読了にする',toQuizBtn:'確認クイズへ',readerLead:'まず読んでから、確認クイズで確かめる。',weakLab:'弱点レーダー',weakestLab:'いちばん弱い分野',nextLab:'次はこれ',accLab:'正答率',noWeak:'まだデータが足りません。診断を受けるか、ユニットを進めると出てきます。',discDoneLab:'修了',backMapBtn:'マップへ戻る',openMapBtn:'マップを開く'},
-en:{mapHead:'Discipline Map — the whole field',overallLab:'Overall coverage',conceptsLab:'concepts',reviewTitle:"Today's Review",reviewDesc:'Back again, just before you forget. This review holds only the items that are due.',reviewStart:'Start review',reviewSess:"Today's Review",reviewDoneT:'Review complete',reviewLeft:'{x} more items still due',readBtn:'Read',readState:'Read',readDoneBtn:'Mark as read',toQuizBtn:'To the check quiz',readerLead:'Read first — then check yourself with the quiz.',weakLab:'Weak-point radar',weakestLab:'Weakest field',nextLab:'Up next',accLab:'Accuracy',noWeak:'Not enough data yet. Take a diagnostic or work through a unit first.',discDoneLab:'Completed',backMapBtn:'Back to map',openMapBtn:'Open map'},
-ko:{mapHead:'학문 지도 — 그 학문의 전부',overallLab:'전체 커버리지',conceptsLab:'개념',reviewTitle:'오늘의 복습',reviewDesc:'잊어버리기 직전에 한 번 더. 기한이 된 항목만 모은 복습입니다.',reviewStart:'복습 시작',reviewSess:'오늘의 복습',reviewDoneT:'복습 완료',reviewLeft:'기한 대기 {x}개 남음',readBtn:'읽기',readState:'읽음',readDoneBtn:'읽음으로 표시',toQuizBtn:'확인 퀴즈로',readerLead:'먼저 읽고, 확인 퀴즈로 점검하세요.',weakLab:'약점 레이더',weakestLab:'가장 약한 분야',nextLab:'다음은 이것',accLab:'정답률',noWeak:'아직 데이터가 부족합니다. 진단을 받거나 유닛을 진행하면 나옵니다.',discDoneLab:'수료',backMapBtn:'지도로 돌아가기',openMapBtn:'지도 열기'},
-es:{mapHead:'Mapa de disciplinas — todo el campo',overallLab:'Cobertura total',conceptsLab:'conceptos',reviewTitle:'Repaso de hoy',reviewDesc:'De vuelta justo antes de que lo olvides. Este repaso reúne solo lo que vence hoy.',reviewStart:'Empezar el repaso',reviewSess:'Repaso de hoy',reviewDoneT:'Repaso completo',reviewLeft:'quedan {x} elementos por vencer',readBtn:'Leer',readState:'Leído',readDoneBtn:'Marcar como leído',toQuizBtn:'Al cuestionario',readerLead:'Lee primero y luego compruébate con el cuestionario.',weakLab:'Radar de puntos débiles',weakestLab:'Campo más débil',nextLab:'Lo siguiente',accLab:'Aciertos',noWeak:'Aún no hay datos suficientes. Haz un diagnóstico o avanza una unidad.',discDoneLab:'Completado',backMapBtn:'Volver al mapa',openMapBtn:'Abrir mapa'},
-fr:{mapHead:'Carte des disciplines — tout le domaine',overallLab:'Couverture totale',conceptsLab:'concepts',reviewTitle:'Révision du jour',reviewDesc:'De retour juste avant l’oubli. Cette révision ne contient que les éléments arrivés à échéance.',reviewStart:'Commencer la révision',reviewSess:'Révision du jour',reviewDoneT:'Révision terminée',reviewLeft:'encore {x} éléments à échéance',readBtn:'Lire',readState:'Lu',readDoneBtn:'Marquer comme lu',toQuizBtn:'Au quiz de contrôle',readerLead:'Lisez d’abord, puis vérifiez avec le quiz.',weakLab:'Radar des points faibles',weakestLab:'Domaine le plus faible',nextLab:'À suivre',accLab:'Réussite',noWeak:'Pas encore assez de données. Faites un diagnostic ou avancez une unité.',discDoneLab:'Terminé',backMapBtn:'Retour à la carte',openMapBtn:'Ouvrir la carte'},
-zh:{mapHead:'学科地图 — 这门学科的全部',overallLab:'总覆盖率',conceptsLab:'概念',reviewTitle:'今日复习',reviewDesc:'在快要忘记之前再来一次。本复习只包含已到期的项目。',reviewStart:'开始复习',reviewSess:'今日复习',reviewDoneT:'复习完成',reviewLeft:'还有{x}项到期待复习',readBtn:'阅读',readState:'已读',readDoneBtn:'标记为已读',toQuizBtn:'去确认测验',readerLead:'先阅读，再用测验确认。',weakLab:'弱点雷达',weakestLab:'最弱的领域',nextLab:'接下来',accLab:'正确率',noWeak:'数据还不够。先做一次诊断或推进一个单元就会出现。',discDoneLab:'修完',backMapBtn:'返回地图',openMapBtn:'打开地图'},
-zht:{mapHead:'學科地圖 — 這門學科的全部',overallLab:'總覆蓋率',conceptsLab:'概念',reviewTitle:'今日複習',reviewDesc:'在快要忘記之前再來一次。本複習只包含已到期的項目。',reviewStart:'開始複習',reviewSess:'今日複習',reviewDoneT:'複習完成',reviewLeft:'還有{x}項到期待複習',readBtn:'閱讀',readState:'已讀',readDoneBtn:'標記為已讀',toQuizBtn:'去確認測驗',readerLead:'先閱讀，再用測驗確認。',weakLab:'弱點雷達',weakestLab:'最弱的領域',nextLab:'接下來',accLab:'正確率',noWeak:'資料還不夠。先做一次診斷或推進一個單元就會出現。',discDoneLab:'修完',backMapBtn:'返回地圖',openMapBtn:'打開地圖'},
-pt:{mapHead:'Mapa de disciplinas — todo o campo',overallLab:'Cobertura geral',conceptsLab:'conceitos',reviewTitle:'Revisão de hoje',reviewDesc:'De volta bem antes de você esquecer. Esta revisão reúne só os itens vencidos.',reviewStart:'Começar a revisão',reviewSess:'Revisão de hoje',reviewDoneT:'Revisão concluída',reviewLeft:'ainda faltam {x} itens vencidos',readBtn:'Ler',readState:'Lido',readDoneBtn:'Marcar como lido',toQuizBtn:'Ir ao quiz',readerLead:'Leia primeiro — depois confira com o quiz.',weakLab:'Radar de pontos fracos',weakestLab:'Campo mais fraco',nextLab:'A seguir',accLab:'Acertos',noWeak:'Ainda não há dados suficientes. Faça um diagnóstico ou avance uma unidade.',discDoneLab:'Concluído',backMapBtn:'Voltar ao mapa',openMapBtn:'Abrir mapa'},
-de:{mapHead:'Disziplinenkarte — das ganze Fach',overallLab:'Gesamtabdeckung',conceptsLab:'Konzepte',reviewTitle:'Heutige Wiederholung',reviewDesc:'Zurück, kurz bevor du es vergisst. Diese Wiederholung enthält nur die fälligen Elemente.',reviewStart:'Wiederholung starten',reviewSess:'Heutige Wiederholung',reviewDoneT:'Wiederholung abgeschlossen',reviewLeft:'noch {x} Elemente fällig',readBtn:'Lesen',readState:'Gelesen',readDoneBtn:'Als gelesen markieren',toQuizBtn:'Zum Quiz',readerLead:'Zuerst lesen — dann mit dem Quiz prüfen.',weakLab:'Schwachstellen-Radar',weakestLab:'Schwächstes Feld',nextLab:'Als Nächstes',accLab:'Trefferquote',noWeak:'Noch nicht genug Daten. Mach eine Diagnose oder arbeite eine Einheit durch.',discDoneLab:'Abgeschlossen',backMapBtn:'Zurück zur Karte',openMapBtn:'Karte öffnen'},
-it:{mapHead:'Mappa delle discipline — tutto il campo',overallLab:'Copertura totale',conceptsLab:'concetti',reviewTitle:'Ripasso di oggi',reviewDesc:'Di ritorno poco prima di dimenticare. Questo ripasso contiene solo gli elementi in scadenza.',reviewStart:'Inizia il ripasso',reviewSess:'Ripasso di oggi',reviewDoneT:'Ripasso completato',reviewLeft:'ancora {x} elementi in scadenza',readBtn:'Leggi',readState:'Letto',readDoneBtn:'Segna come letto',toQuizBtn:'Al quiz di verifica',readerLead:'Leggi prima — poi verificati con il quiz.',weakLab:'Radar dei punti deboli',weakestLab:'Campo più debole',nextLab:'Il prossimo',accLab:'Precisione',noWeak:'Dati ancora insufficienti. Fai una diagnosi o avanza di un’unità.',discDoneLab:'Completato',backMapBtn:'Torna alla mappa',openMapBtn:'Apri la mappa'}
+ja:{poolHead:'全室プール — 各部屋の全て',mapHead:'学問マップ — その学問の全て',overallLab:'全体のカバレッジ',conceptsLab:'概念',reviewTitle:'今日の復習',reviewDesc:'忘れかけた頃に、もう一度。期限が来た項目だけを集めた復習です。',reviewStart:'復習をはじめる',reviewSess:'今日の復習',reviewDoneT:'復習完了',reviewLeft:'期限待ちはあと{x}件',readBtn:'読む',readState:'読了',readDoneBtn:'読了にする',toQuizBtn:'確認クイズへ',readerLead:'まず読んでから、確認クイズで確かめる。',weakLab:'弱点レーダー',weakestLab:'いちばん弱い分野',nextLab:'次はこれ',accLab:'正答率',noWeak:'まだデータが足りません。診断を受けるか、ユニットを進めると出てきます。',discDoneLab:'修了',backMapBtn:'マップへ戻る',openMapBtn:'マップを開く'},
+en:{poolHead:'Full Pools — everything in every room',mapHead:'Discipline Map — the whole field',overallLab:'Overall coverage',conceptsLab:'concepts',reviewTitle:"Today's Review",reviewDesc:'Back again, just before you forget. This review holds only the items that are due.',reviewStart:'Start review',reviewSess:"Today's Review",reviewDoneT:'Review complete',reviewLeft:'{x} more items still due',readBtn:'Read',readState:'Read',readDoneBtn:'Mark as read',toQuizBtn:'To the check quiz',readerLead:'Read first — then check yourself with the quiz.',weakLab:'Weak-point radar',weakestLab:'Weakest field',nextLab:'Up next',accLab:'Accuracy',noWeak:'Not enough data yet. Take a diagnostic or work through a unit first.',discDoneLab:'Completed',backMapBtn:'Back to map',openMapBtn:'Open map'},
+ko:{poolHead:'전실 풀 — 각 방의 전부',mapHead:'학문 지도 — 그 학문의 전부',overallLab:'전체 커버리지',conceptsLab:'개념',reviewTitle:'오늘의 복습',reviewDesc:'잊어버리기 직전에 한 번 더. 기한이 된 항목만 모은 복습입니다.',reviewStart:'복습 시작',reviewSess:'오늘의 복습',reviewDoneT:'복습 완료',reviewLeft:'기한 대기 {x}개 남음',readBtn:'읽기',readState:'읽음',readDoneBtn:'읽음으로 표시',toQuizBtn:'확인 퀴즈로',readerLead:'먼저 읽고, 확인 퀴즈로 점검하세요.',weakLab:'약점 레이더',weakestLab:'가장 약한 분야',nextLab:'다음은 이것',accLab:'정답률',noWeak:'아직 데이터가 부족합니다. 진단을 받거나 유닛을 진행하면 나옵니다.',discDoneLab:'수료',backMapBtn:'지도로 돌아가기',openMapBtn:'지도 열기'},
+es:{poolHead:'Pools completos — todo de cada sala',mapHead:'Mapa de disciplinas — todo el campo',overallLab:'Cobertura total',conceptsLab:'conceptos',reviewTitle:'Repaso de hoy',reviewDesc:'De vuelta justo antes de que lo olvides. Este repaso reúne solo lo que vence hoy.',reviewStart:'Empezar el repaso',reviewSess:'Repaso de hoy',reviewDoneT:'Repaso completo',reviewLeft:'quedan {x} elementos por vencer',readBtn:'Leer',readState:'Leído',readDoneBtn:'Marcar como leído',toQuizBtn:'Al cuestionario',readerLead:'Lee primero y luego compruébate con el cuestionario.',weakLab:'Radar de puntos débiles',weakestLab:'Campo más débil',nextLab:'Lo siguiente',accLab:'Aciertos',noWeak:'Aún no hay datos suficientes. Haz un diagnóstico o avanza una unidad.',discDoneLab:'Completado',backMapBtn:'Volver al mapa',openMapBtn:'Abrir mapa'},
+fr:{poolHead:'Pools complets — tout de chaque salle',mapHead:'Carte des disciplines — tout le domaine',overallLab:'Couverture totale',conceptsLab:'concepts',reviewTitle:'Révision du jour',reviewDesc:'De retour juste avant l’oubli. Cette révision ne contient que les éléments arrivés à échéance.',reviewStart:'Commencer la révision',reviewSess:'Révision du jour',reviewDoneT:'Révision terminée',reviewLeft:'encore {x} éléments à échéance',readBtn:'Lire',readState:'Lu',readDoneBtn:'Marquer comme lu',toQuizBtn:'Au quiz de contrôle',readerLead:'Lisez d’abord, puis vérifiez avec le quiz.',weakLab:'Radar des points faibles',weakestLab:'Domaine le plus faible',nextLab:'À suivre',accLab:'Réussite',noWeak:'Pas encore assez de données. Faites un diagnostic ou avancez une unité.',discDoneLab:'Terminé',backMapBtn:'Retour à la carte',openMapBtn:'Ouvrir la carte'},
+zh:{poolHead:'全室题池 — 每个房间的全部',mapHead:'学科地图 — 这门学科的全部',overallLab:'总覆盖率',conceptsLab:'概念',reviewTitle:'今日复习',reviewDesc:'在快要忘记之前再来一次。本复习只包含已到期的项目。',reviewStart:'开始复习',reviewSess:'今日复习',reviewDoneT:'复习完成',reviewLeft:'还有{x}项到期待复习',readBtn:'阅读',readState:'已读',readDoneBtn:'标记为已读',toQuizBtn:'去确认测验',readerLead:'先阅读，再用测验确认。',weakLab:'弱点雷达',weakestLab:'最弱的领域',nextLab:'接下来',accLab:'正确率',noWeak:'数据还不够。先做一次诊断或推进一个单元就会出现。',discDoneLab:'修完',backMapBtn:'返回地图',openMapBtn:'打开地图'},
+zht:{poolHead:'全室題池 — 每個房間的全部',mapHead:'學科地圖 — 這門學科的全部',overallLab:'總覆蓋率',conceptsLab:'概念',reviewTitle:'今日複習',reviewDesc:'在快要忘記之前再來一次。本複習只包含已到期的項目。',reviewStart:'開始複習',reviewSess:'今日複習',reviewDoneT:'複習完成',reviewLeft:'還有{x}項到期待複習',readBtn:'閱讀',readState:'已讀',readDoneBtn:'標記為已讀',toQuizBtn:'去確認測驗',readerLead:'先閱讀，再用測驗確認。',weakLab:'弱點雷達',weakestLab:'最弱的領域',nextLab:'接下來',accLab:'正確率',noWeak:'資料還不夠。先做一次診斷或推進一個單元就會出現。',discDoneLab:'修完',backMapBtn:'返回地圖',openMapBtn:'打開地圖'},
+pt:{poolHead:'Pools completos — tudo de cada sala',mapHead:'Mapa de disciplinas — todo o campo',overallLab:'Cobertura geral',conceptsLab:'conceitos',reviewTitle:'Revisão de hoje',reviewDesc:'De volta bem antes de você esquecer. Esta revisão reúne só os itens vencidos.',reviewStart:'Começar a revisão',reviewSess:'Revisão de hoje',reviewDoneT:'Revisão concluída',reviewLeft:'ainda faltam {x} itens vencidos',readBtn:'Ler',readState:'Lido',readDoneBtn:'Marcar como lido',toQuizBtn:'Ir ao quiz',readerLead:'Leia primeiro — depois confira com o quiz.',weakLab:'Radar de pontos fracos',weakestLab:'Campo mais fraco',nextLab:'A seguir',accLab:'Acertos',noWeak:'Ainda não há dados suficientes. Faça um diagnóstico ou avance uma unidade.',discDoneLab:'Concluído',backMapBtn:'Voltar ao mapa',openMapBtn:'Abrir mapa'},
+de:{poolHead:'Volle Pools — alles aus jedem Zimmer',mapHead:'Disziplinenkarte — das ganze Fach',overallLab:'Gesamtabdeckung',conceptsLab:'Konzepte',reviewTitle:'Heutige Wiederholung',reviewDesc:'Zurück, kurz bevor du es vergisst. Diese Wiederholung enthält nur die fälligen Elemente.',reviewStart:'Wiederholung starten',reviewSess:'Heutige Wiederholung',reviewDoneT:'Wiederholung abgeschlossen',reviewLeft:'noch {x} Elemente fällig',readBtn:'Lesen',readState:'Gelesen',readDoneBtn:'Als gelesen markieren',toQuizBtn:'Zum Quiz',readerLead:'Zuerst lesen — dann mit dem Quiz prüfen.',weakLab:'Schwachstellen-Radar',weakestLab:'Schwächstes Feld',nextLab:'Als Nächstes',accLab:'Trefferquote',noWeak:'Noch nicht genug Daten. Mach eine Diagnose oder arbeite eine Einheit durch.',discDoneLab:'Abgeschlossen',backMapBtn:'Zurück zur Karte',openMapBtn:'Karte öffnen'},
+it:{poolHead:'Pool completi — tutto di ogni stanza',mapHead:'Mappa delle discipline — tutto il campo',overallLab:'Copertura totale',conceptsLab:'concetti',reviewTitle:'Ripasso di oggi',reviewDesc:'Di ritorno poco prima di dimenticare. Questo ripasso contiene solo gli elementi in scadenza.',reviewStart:'Inizia il ripasso',reviewSess:'Ripasso di oggi',reviewDoneT:'Ripasso completato',reviewLeft:'ancora {x} elementi in scadenza',readBtn:'Leggi',readState:'Letto',readDoneBtn:'Segna come letto',toQuizBtn:'Al quiz di verifica',readerLead:'Leggi prima — poi verificati con il quiz.',weakLab:'Radar dei punti deboli',weakestLab:'Campo più debole',nextLab:'Il prossimo',accLab:'Precisione',noWeak:'Dati ancora insufficienti. Fai una diagnosi o avanza di un’unità.',discDoneLab:'Completato',backMapBtn:'Torna alla mappa',openMapBtn:'Apri la mappa'}
 };
 Object.keys(UI2).forEach(function(l){ if (UI[l]) Object.keys(UI2[l]).forEach(function(k){ UI[l][k] = UI2[l][k]; }); });
 function T(k){ var d = UI[lang] || UI.en; var v = d[k]; if (v == null) v = UI.en[k]; if (v == null) v = UI.ja[k]; return v == null ? k : v; }
@@ -791,7 +794,7 @@ function initVocab(){
     vocabReady = true;
   });
 }
-function allSets(){ return bandSets.concat(ckSets, brainSets, vccSets, vocabSets); }
+function allSets(){ return bandSets.concat(ckSets, brainSets, vccSets, vocabSets, poolSets); }
 function findSet(id){ var a = allSets(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function itemById(set, id){ for (var i = 0; i < set.items.length; i++) if (set.items[i].id === id) return set.items[i]; return null; }
 </script>
@@ -845,6 +848,9 @@ function renderHome(){
   $('brainSets').innerHTML = brainSets.map(setCard).join('');
   $('vccSets').innerHTML = vccSets.map(setCard).join('');
   $('vocabSets').innerHTML = vocabSets.map(setCard).join('');
+  $('poolHead').textContent = T('poolHead');
+  $('poolLoading').textContent = poolReady ? '' : T('loading');
+  $('poolSets').innerHTML = poolSets.filter(function(s){ return s.items.length; }).map(setCard).join('');
   var ach = [];
   allSets().forEach(function(set){
     var p = FS.getProg(set.id);
@@ -869,7 +875,7 @@ function openSet(id){
   currentSet = set;
   var prog = FS.getProg(set.id);
   var pl = progLine(set);
-  $('setKind').textContent = ({vocab: 'VOCAB', ck: 'COCKTAILS', brain: 'BRAIN', vcc: 'VCC'})[set.kind] || 'FOUNDATION';
+  $('setKind').textContent = ({vocab: 'VOCAB', ck: 'COCKTAILS', brain: 'BRAIN', vcc: 'VCC', pool: 'ALL CARDS'})[set.kind] || 'FOUNDATION';
   $('setName').textContent = set.name();
   $('setTotalLab').textContent = T('total', {n: ''}).replace('{n}', '').trim() || 'TOTAL';
   $('setTotal').textContent = F('total', {n: pl.total});
@@ -1332,6 +1338,92 @@ function initVcc(){
     vccReady = true;
   });
 }
+/* ================= coverage pools (2026-12-26, lane C) =================
+ * Per-room full-coverage pools generated by gen-coverage.cjs
+ * (study-mastery-room-2026-12-26): every room record that was not
+ * already reachable through the BRAIN full-review pool, as a concept
+ * set grouped by the record's own axis (gk). The data files live
+ * beside this page as data-<room>.js and define
+ * __STUDY_POOL_<ROOM>__ = {name:{ja,en}, items:[{id,gk,f,p,b}]}
+ * (regeneration: gen/gen-coverage.cjs in that folder; the data files
+ * are replaced, this loader is data-driven and does not change).
+ * Group labels: a pool with a single group uses the set name; the
+ * games-hardware generations are labelled from the source data's gen
+ * field; every other group falls back to its gk key (the same
+ * fallback the BRAIN sets use without dictNames). */
+var poolSets = [];
+var poolReady = false;
+var POOL_DEFS = [
+  { id: 'pool-film', file: 'data-film.js', global: '__STUDY_POOL_FILM__' },
+  { id: 'pool-anime', file: 'data-anime.js', global: '__STUDY_POOL_ANIME__' },
+  { id: 'pool-comics', file: 'data-comics.js', global: '__STUDY_POOL_COMICS__' },
+  { id: 'pool-art', file: 'data-art.js', global: '__STUDY_POOL_ART__' },
+  { id: 'pool-art-museum', file: 'data-art-museum.js', global: '__STUDY_POOL_ART_MUSEUM__' },
+  { id: 'pool-art-wonders', file: 'data-art-wonders.js', global: '__STUDY_POOL_ART_WONDERS__' },
+  { id: 'pool-civ', file: 'data-civ.js', global: '__STUDY_POOL_CIV__' },
+  { id: 'pool-law', file: 'data-law.js', global: '__STUDY_POOL_LAW__' },
+  { id: 'pool-manner', file: 'data-manner.js', global: '__STUDY_POOL_MANNER__' },
+  { id: 'pool-math', file: 'data-math.js', global: '__STUDY_POOL_MATH__' },
+  { id: 'pool-earth', file: 'data-earth.js', global: '__STUDY_POOL_EARTH__' },
+  { id: 'pool-games', file: 'data-games.js', global: '__STUDY_POOL_GAMES__' },
+  { id: 'pool-games-hw', file: 'data-games-hw.js', global: '__STUDY_POOL_GAMES_HW__' },
+  { id: 'pool-netcult', file: 'data-netcult.js', global: '__STUDY_POOL_NETCULT__' },
+  { id: 'pool-hands', file: 'data-hands.js', global: '__STUDY_POOL_HANDS__' },
+  { id: 'pool-sound', file: 'data-sound.js', global: '__STUDY_POOL_SOUND__' },
+  { id: 'pool-sound-songs', file: 'data-sound-songs.js', global: '__STUDY_POOL_SOUND_SONGS__' },
+  { id: 'pool-tobacco', file: 'data-tobacco.js', global: '__STUDY_POOL_TOBACCO__' },
+  { id: 'pool-medicine', file: 'data-medicine.js', global: '__STUDY_POOL_MEDICINE__' },
+  { id: 'pool-medicine-symptoms', file: 'data-medicine-symptoms.js', global: '__STUDY_POOL_MEDICINE_SYMPTOMS__' },
+  { id: 'pool-papers', file: 'data-papers.js', global: '__STUDY_POOL_PAPERS__' },
+  { id: 'pool-papers-mow', file: 'data-papers-mow.js', global: '__STUDY_POOL_PAPERS_MOW__' },
+  { id: 'pool-free-atlas', file: 'data-free-atlas.js', global: '__STUDY_POOL_FREE_ATLAS__' },
+  { id: 'pool-cosmos-const', file: 'data-cosmos-const.js', global: '__STUDY_POOL_COSMOS_CONST__' },
+  { id: 'pool-cosmos-bodies', file: 'data-cosmos-bodies.js', global: '__STUDY_POOL_COSMOS_BODIES__' },
+  { id: 'pool-cosmos-dsos', file: 'data-cosmos-dsos.js', global: '__STUDY_POOL_COSMOS_DSOS__' },
+  { id: 'pool-cosmos-sats', file: 'data-cosmos-sats.js', global: '__STUDY_POOL_COSMOS_SATS__' },
+  { id: 'pool-cocktails-extra', file: 'data-cocktails-extra.js', global: '__STUDY_POOL_COCKTAILS_EXTRA__' },
+  { id: 'pool-cocktails-venue', file: 'data-cocktails-venue.js', global: '__STUDY_POOL_COCKTAILS_VENUE__' },
+  { id: 'pool-cocktails-var', file: 'data-cocktails-var.js', global: '__STUDY_POOL_COCKTAILS_VAR__' }
+];
+var POOL_GROUP_NAMES = {
+  'pool-games-hw': {
+    hw1: { ja: '第1世代', en: 'Generation 1' },
+    hw2: { ja: '第2世代', en: 'Generation 2' },
+    hw3: { ja: '第3世代', en: 'Generation 3' },
+    hw4: { ja: '第4世代', en: 'Generation 4' },
+    hw5: { ja: '第5世代', en: 'Generation 5' },
+    hw6: { ja: '第6世代', en: 'Generation 6' },
+    hw7: { ja: '第7世代', en: 'Generation 7' },
+    hw8: { ja: '第8世代', en: 'Generation 8' },
+    hw9: { ja: '第9世代', en: 'Generation 9' }
+  }
+};
+function initPools(){
+  var order = {};
+  POOL_DEFS.forEach(function(def, i){ order[def.id] = i; });
+  return Promise.all(POOL_DEFS.map(function(def){
+    return loadOnce(def.file).then(function(){
+      var D = window[def.global];
+      if (!D) throw new Error('missing ' + def.global);
+      var s = makeSet({ id: def.id, kind: 'pool', mode: 'concept', store: studyStore,
+        nameRaw: D.name, unitMode: 'groupchunks', rawItems: D.items,
+        convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined, gk: raw.gk }; } });
+      var gn = POOL_GROUP_NAMES[def.id] || null;
+      if (!gn){
+        var seen = {};
+        D.items.forEach(function(r){ seen[r.gk] = 1; });
+        var gks = Object.keys(seen);
+        if (gks.length === 1){ gn = {}; gn[gks[0]] = D.name; }
+      }
+      if (gn) s.groupNames = dictNames(gn);
+      poolSets.push(s);
+    }).catch(function(e){ console.warn('pool load failed', def.id, e); });
+  })).then(function(){
+    poolSets.sort(function(a, b){ return order[a.id] - order[b.id]; });
+    poolSets.forEach(function(s){ s.materialize(); });
+    poolReady = true;
+  });
+}
 function refreshHomeIfVisible(){ if ($('viewHome').hidden === false) renderHome(); }
 
 /* ================= wiring ================= */
@@ -1416,6 +1508,7 @@ function rematerializeAll(){
   brainSets.forEach(function(s){ s.materialize(); });
   vccSets.forEach(function(s){ s.materialize(); });
   vocabSets.forEach(function(s){ s.materialize(); });
+  poolSets.forEach(function(s){ s.materialize(); });
   // band sets whose raw data is language-specific (netcult / free-econ) reload:
   initLangLockedBands();
 }
@@ -1441,6 +1534,7 @@ initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed'
 initCk().then(refreshHomeIfVisible).catch(function(e){ console.warn('cocktails load failed', e); $('ckLoading').textContent = T('noItems'); });
 initBrain().then(refreshHomeIfVisible).catch(function(e){ console.warn('brain load failed', e); $('brainLoading').textContent = T('noItems'); });
 initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load failed', e); $('vccLoading').textContent = T('noItems'); });
+initPools().then(refreshHomeIfVisible).catch(function(e){ console.warn('pools load failed', e); $('poolLoading').textContent = T('noItems'); });
 </script>
 <script>
 /* Layer Library / motion / spring.js — inlined verbatim (the layer
@@ -1720,28 +1814,50 @@ initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load f
  *    Every other discipline's sets are all canonical. */
 var DISCIPLINES = [
   { id: 'papers', name: {ja:'学術の仕組み',en:'How Scholarship Works',ko:'학술의 구조',es:'El sistema académico',fr:'Le système académique',zh:'学术体系',zht:'學術體系',pt:'O sistema acadêmico',de:'Das Wissenschaftssystem',it:'Il sistema accademico'},
-    sets: function(){ return pickSets(['papers-academy']); }, canonical: ['papers-academy'] },
+    sets: function(){ return pickSets(['papers-academy', 'pool-papers', 'pool-papers-mow']); }, canonical: ['papers-academy', 'pool-papers', 'pool-papers-mow'] },
   { id: 'vocab', name: {ja:'ことば・言語学',en:'Language & Words',ko:'언어와 단어',es:'Lengua y palabras',fr:'Langue et mots',zh:'语言与词语',zht:'語言與詞語',pt:'Língua e palavras',de:'Sprache & Wörter',it:'Lingua e parole'},
     sets: function(){ return [findSet('vocab-ling')].concat(vocabSets).filter(Boolean); }, canonical: ['vocab-ling', 'vocab:all'] },
   { id: 'law', name: {ja:'法学',en:'Law',ko:'법학',es:'Derecho',fr:'Droit',zh:'法学',zht:'法學',pt:'Direito',de:'Rechtswissenschaft',it:'Diritto'},
-    sets: function(){ return pickSets(['law-basics']); }, canonical: ['law-basics'] },
+    sets: function(){ return pickSets(['law-basics', 'pool-law']); }, canonical: ['law-basics', 'pool-law'] },
   { id: 'comics', name: {ja:'漫画学',en:'Manga Studies',ko:'만화학',es:'Estudios del manga',fr:'Études du manga',zh:'漫画学',zht:'漫畫學',pt:'Estudos de mangá',de:'Manga-Studien',it:'Studi sul manga'},
-    sets: function(){ return pickSets(['comics-studies']); }, canonical: ['comics-studies'] },
+    sets: function(){ return pickSets(['comics-studies', 'pool-comics']); }, canonical: ['comics-studies', 'pool-comics'] },
   { id: 'games', name: {ja:'ゲーム学',en:'Game Studies',ko:'게임학',es:'Estudios de videojuegos',fr:'Études du jeu',zh:'游戏学',zht:'遊戲學',pt:'Estudos de jogos',de:'Spielwissenschaft',it:'Studi sui giochi'},
-    sets: function(){ return pickSets(['games-study']); }, canonical: ['games-study'] },
+    sets: function(){ return pickSets(['games-study', 'pool-games', 'pool-games-hw']); }, canonical: ['games-study', 'pool-games', 'pool-games-hw'] },
   { id: 'math', name: {ja:'数学',en:'Mathematics',ko:'수학',es:'Matemáticas',fr:'Mathématiques',zh:'数学',zht:'數學',pt:'Matemática',de:'Mathematik',it:'Matematica'},
-    sets: function(){ return pickSets(['math-basics']); }, canonical: ['math-basics'] },
+    sets: function(){ return pickSets(['math-basics', 'pool-math']); }, canonical: ['math-basics', 'pool-math'] },
   { id: 'netcult', name: {ja:'ネット文化・ミーム学',en:'Internet Culture & Meme Studies',ko:'인터넷 문화·밈학',es:'Cultura de internet y memes',fr:'Culture internet et mèmes',zh:'网络文化与模因学',zht:'網路文化與迷因學',pt:'Cultura da internet e memes',de:'Internetkultur & Memetik',it:'Cultura di internet e memetica'},
-    sets: function(){ return bandSets.filter(function(s){ return s.id === 'netcult-meme' || s.id.indexOf('netcult-cul:') === 0 || s.id.indexOf('netcult-slang:') === 0; }); },
+    sets: function(){ return bandSets.filter(function(s){ return s.id === 'netcult-meme' || s.id.indexOf('netcult-cul:') === 0 || s.id.indexOf('netcult-slang:') === 0; }).concat(pickSets(['pool-netcult'])); },
     canonical: null },
   { id: 'econ', name: {ja:'経済学',en:'Economics',ko:'경제학',es:'Economía',fr:'Économie',zh:'经济学',zht:'經濟學',pt:'Economia',de:'Wirtschaftswissenschaft',it:'Economia'},
-    sets: function(){ return pickSets(['free-econ']); }, canonical: ['free-econ'] },
+    sets: function(){ return pickSets(['free-econ', 'pool-free-atlas']); }, canonical: ['free-econ', 'pool-free-atlas'] },
   { id: 'cocktails', name: {ja:'カクテル',en:'Cocktails',ko:'칵테일',es:'Cócteles',fr:'Cocktails',zh:'鸡尾酒',zht:'雞尾酒',pt:'Coquetéis',de:'Cocktails',it:'Cocktail'},
-    sets: function(){ return ckSets.slice(); }, canonical: ['ck-iba'] },
+    sets: function(){ return ckSets.concat(pickSets(['pool-cocktails-extra', 'pool-cocktails-venue', 'pool-cocktails-var'])); }, canonical: ['ck-iba', 'pool-cocktails-extra', 'pool-cocktails-venue'] },
   { id: 'brain', name: {ja:'BRAIN 総ざらい',en:'BRAIN Full Review',ko:'BRAIN 총복습',es:'Repaso total BRAIN',fr:'Révision totale BRAIN',zh:'BRAIN 总复习',zht:'BRAIN 總複習',pt:'Revisão total BRAIN',de:'BRAIN Gesamtwiederholung',it:'Ripasso totale BRAIN'},
     sets: function(){ return brainSets.filter(function(s){ return s.id === 'brain-genres' || s.id === 'brain-rooms'; }); }, canonical: ['brain-genres'] },
   { id: 'vcc', name: {ja:'VCC 授業対策',en:'VCC Course Prep',ko:'VCC 수업 대책',es:'Preparación de cursos VCC',fr:'Préparation aux cours VCC',zh:'VCC 课程备考',zht:'VCC 課程備考',pt:'Preparação para cursos VCC',de:'VCC-Kursvorbereitung',it:'Preparazione ai corsi VCC'},
-    sets: function(){ return vccSets.slice(); }, canonical: ['vcc-hosp2102'] }
+    sets: function(){ return vccSets.slice(); }, canonical: ['vcc-hosp2102'] },
+  { id: 'film', name: {ja:'映画学',en:'Film Studies',ko:'영화학',es:'Estudios de cine',fr:'Études cinématographiques',zh:'电影学',zht:'電影學',pt:'Estudos de cinema',de:'Filmwissenschaft',it:'Studi cinematografici'},
+    sets: function(){ return pickSets(['pool-film']); }, canonical: ['pool-film'] },
+  { id: 'anime', name: {ja:'アニメ学',en:'Anime Studies',ko:'애니메이션학',es:'Estudios de anime',fr:"Études d'animation japonaise",zh:'动画学',zht:'動畫學',pt:'Estudos de anime',de:'Anime-Studien',it:"Studi sull'anime"},
+    sets: function(){ return pickSets(['pool-anime']); }, canonical: ['pool-anime'] },
+  { id: 'art', name: {ja:'美術',en:'Art',ko:'미술',es:'Arte',fr:'Art',zh:'美术',zht:'美術',pt:'Arte',de:'Kunst',it:'Arte'},
+    sets: function(){ return pickSets(['pool-art', 'pool-art-museum', 'pool-art-wonders']); }, canonical: ['pool-art', 'pool-art-museum', 'pool-art-wonders'] },
+  { id: 'civ', name: {ja:'文明',en:'Civilization',ko:'문명',es:'Civilización',fr:'Civilisation',zh:'文明',zht:'文明',pt:'Civilização',de:'Zivilisation',it:'Civiltà'},
+    sets: function(){ return pickSets(['pool-civ']); }, canonical: ['pool-civ'] },
+  { id: 'manner', name: {ja:'礼法・マナー',en:'Etiquette & Manners',ko:'예법·매너',es:'Etiqueta y modales',fr:'Étiquette et manières',zh:'礼仪与礼节',zht:'禮儀與禮節',pt:'Etiqueta e boas maneiras',de:'Etikette & Manieren',it:'Galateo e buone maniere'},
+    sets: function(){ return pickSets(['pool-manner']); }, canonical: ['pool-manner'] },
+  { id: 'hands', name: {ja:'手話',en:'Sign Language',ko:'수화',es:'Lengua de señas',fr:'Langue des signes',zh:'手语',zht:'手語',pt:'Língua de sinais',de:'Gebärdensprache',it:'Lingua dei segni'},
+    sets: function(){ return pickSets(['pool-hands']); }, canonical: ['pool-hands'] },
+  { id: 'sound', name: {ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'},
+    sets: function(){ return pickSets(['pool-sound', 'pool-sound-songs']); }, canonical: ['pool-sound', 'pool-sound-songs'] },
+  { id: 'tobacco', name: {ja:'嗜好品の文化',en:'The Culture of Pleasures',ko:'기호품 문화',es:'Cultura de los placeres',fr:'Culture des plaisirs',zh:'嗜好品文化',zht:'嗜好品文化',pt:'Cultura dos prazeres',de:'Genusskultur',it:'Cultura dei piaceri'},
+    sets: function(){ return pickSets(['pool-tobacco']); }, canonical: ['pool-tobacco'] },
+  { id: 'medicine', name: {ja:'お薬',en:'Medicine',ko:'의약',es:'Medicina',fr:'Médecine',zh:'医药',zht:'醫藥',pt:'Medicina',de:'Medizin',it:'Medicina'},
+    sets: function(){ return pickSets(['pool-medicine', 'pool-medicine-symptoms']); }, canonical: ['pool-medicine'] },
+  { id: 'earth', name: {ja:'地球と生命',en:'Earth & Life',ko:'지구와 생명',es:'La Tierra y la vida',fr:'La Terre et la vie',zh:'地球与生命',zht:'地球與生命',pt:'A Terra e a vida',de:'Erde & Leben',it:'Terra e vita'},
+    sets: function(){ return pickSets(['pool-earth']); }, canonical: ['pool-earth'] },
+  { id: 'cosmos', name: {ja:'宇宙',en:'The Universe',ko:'우주',es:'El universo',fr:"L'univers",zh:'宇宙',zht:'宇宙',pt:'O universo',de:'Das Universum',it:"L'universo"},
+    sets: function(){ return pickSets(['pool-cosmos-const', 'pool-cosmos-bodies', 'pool-cosmos-dsos', 'pool-cosmos-sats']); }, canonical: ['pool-cosmos-const', 'pool-cosmos-bodies'] }
 ];
 function pickSets(ids){ return ids.map(function(id){ return findSet(id); }).filter(Boolean); }
 function discName(d){ return str(d.name) || d.id; }
