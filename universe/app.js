@@ -384,8 +384,16 @@ function latLon(lat,lon,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/
 async function load(){ IDX=await (await fetch('universe-index.json')).json(); build(); animate();
   const f=qs.get('focus'); if(f&&centers[f]) focusOn(f);
   if(qs.get('card')){ const [r,i]=qs.get('card').split(':'); const cs=IDX.cards.filter(c=>c.room===r); const c=cs[+i||0]; if(c) showCard(c); }
-  if(qs.get('earth')) showEarth(); if(qs.get('sun')) showSun();
-  if(qs.get('earthmode')){ focusBody='earth'; enterEarth(); } }
+  if(qs.get('earth')){ focusBody='earth'; enterEarth(); } if(qs.get('sun')) showSun();
+  if(qs.get('earthmode')){ focusBody='earth'; enterEarth(); }
+  /* Initial state (user, 2026-12-25): opening the Universe starts already
+     zoomed in on the Earth — the enterEarth() close-up where the place
+     pins are usable — not the distant all-sky view with a small Earth.
+     True for the plain opening and for ?earth=1 alike; a specific target
+     (focus / card / sun) still wins. transT snaps to 1 so the very first
+     frame is already the close-up, not a glide from the sky. */
+  if(mode==='earth') transT=1;
+  else if(!qs.get('focus')&&!qs.get('card')&&!qs.get('sun')){ focusBody='earth'; enterEarth(); transT=1; } }
 function pointsMaterial(coreR,haloK){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,blending:THREE.AdditiveBlending,uniforms:{uPx:{value:600},uCore:{value:coreR==null?0.44:coreR},uHalo:{value:haloK==null?1.0:haloK}},
   vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),2.0,44.0); gl_Position=projectionMatrix*mv;}',
   fragmentShader:'varying vec3 vC; uniform float uCore; uniform float uHalo; void main(){ float d=length(gl_PointCoord-0.5)*2.0; float core=pow(smoothstep(uCore,0.0,d),1.5); float halo=pow(max(0.0,1.0-d),1.8)*uHalo; float b=core*1.5+halo; gl_FragColor=vec4(vC*b,1.0); }'});
