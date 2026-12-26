@@ -82,6 +82,17 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 .scard .exlabel{font-size:13px;color:var(--muted);margin:10px 0 8px}
 .credit{color:var(--muted);font-size:12px;margin-top:28px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
 .hwtext{font-size:14.5px;line-height:1.8;color:var(--text)}
+
+/* ===== 今日のゲーム（日次スポットライト・追加のみ） ===== */
+.dspot{display:flex;gap:14px;align-items:center;width:calc(100% - 32px);max-width:1168px;margin:12px auto 0;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--text);font:inherit;}
+.dspot:hover{border-color:var(--gold2);}
+.dspot .dph{flex:0 0 104px;width:104px;height:78px;border-radius:8px;overflow:hidden;background:var(--panel2);}
+.dspot .dph img{width:100%;height:100%;object-fit:cover;display:block;}
+.dspot .dtx{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.dspot .dlab{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;}
+.dspot .dtt{font-size:19px;font-weight:800;line-height:1.35;}
+.dspot .dsub{font-size:12.5px;color:var(--muted);}
+
 </style>
 </head>
 <body>
@@ -92,6 +103,11 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
   <div class="count" id="countLine"></div>
   <div class="langbar" id="langbar"></div>
 </header>
+
+<button class="dspot" id="dailySpot">
+  <span class="dph"></span>
+  <span class="dtx"><span class="dlab"></span><span class="dtt"></span><span class="dsub"></span></span>
+</button>
 
 <div class="controls">
   <div class="searchrow">
@@ -701,6 +717,34 @@ if(studyHash) showStudy(studyHash[1]);
   else init();
 
   window.LayerLangTab = { attach: attach, version: 1 };
+})();
+</script>
+<script>
+/* 今日のゲーム — 日付シードで正本カード（GAMES_CORE）から1件を決定的に選ぶ日次スポットライト。タップで壁のタイル経由で詳細へ着地する。 */
+(function(){
+  var LBL={ja:'今日のゲーム',en:"Today's Game",ko:'오늘의 게임',es:'El juego de hoy',fr:'Le jeu du jour',zh:'今日游戏',zht:'今日遊戲',pt:'O jogo de hoje',de:'Das Spiel des Tages',it:'Il gioco di oggi'};
+  var box=document.getElementById('dailySpot');
+  var POOL=window.GAMES_CORE||[];
+  if(!box||!POOL.length) return;
+  var d=new Date();var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();var pick=(Math.imul(seed,2654435761)>>>0)%POOL.length;
+  var g=POOL[pick];
+  function lang(){ try{ return localStorage.getItem('studio-lang')||'ja'; }catch(e){ return 'ja'; } }
+  function titleOf(){ var tt=g.title||{}; var l=lang(); if(l==='ja') return tt.ja||tt.en||tt.original; return tt[l]||tt.en||tt.original||''; }
+  function render(){
+    box.querySelector('.dlab').textContent=LBL[lang()]||LBL.en;
+    box.querySelector('.dtt').textContent=titleOf();
+    box.querySelector('.dsub').textContent=g.year+' ・ '+((g.genres||[]).join(' / '))+((g.developers&&g.developers[0])?' ・ '+g.developers[0]:'');
+    var ph=box.querySelector('.dph'); ph.innerHTML='';
+    if(g.img){ var im=document.createElement('img'); im.src=g.img; im.alt=titleOf(); im.onerror=function(){ ph.style.display='none'; }; ph.appendChild(im); ph.style.display=''; }
+    else ph.style.display='none';
+  }
+  render();
+  document.addEventListener('click',function(){ setTimeout(render,40); });
+  box.addEventListener('click',function(e){
+    e.stopPropagation();
+    var tile=document.querySelector('#wall [data-open="'+g.id+'"]');
+    if(tile){ tile.click(); } else { location.href='?card='+encodeURIComponent(g.id); }
+  });
 })();
 </script>
 </body>
