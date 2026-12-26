@@ -1,9 +1,0 @@
-{
- "version": 1,
- "target": "comics/img/cover-038.jpg",
- "sha256": "642d1b04699b9adbf64ca274118c3defe53f796e891c617cac7aa2d306543eb6",
- "size": 93268,
- "parts": [
-  ".muse-ingest/chunks/cover-038.jpg.part000"
- ]
-}
