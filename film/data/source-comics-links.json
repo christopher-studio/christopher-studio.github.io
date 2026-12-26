@@ -1,0 +1,79 @@
+{
+ "81": {
+  "comicsI": 328,
+  "titleJa": "風の谷のナウシカ",
+  "titleEn": "Nausicaä of the Valley of the Wind",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "ナウシカ漫画 (1982) が原作"
+ },
+ "149": {
+  "comicsI": 289,
+  "titleJa": "AKIRA",
+  "titleEn": "Akira",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "AKIRA 漫画 (1982) が原作"
+ },
+ "11621": {
+  "comicsI": 521,
+  "titleJa": "飛行艇時代",
+  "titleEn": "Hikoutei Jidai",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "飛行艇時代が紅の豚の原案"
+ },
+ "15370": {
+  "comicsI": 428,
+  "titleJa": "バロン・猫の男爵",
+  "titleEn": "The Cat Returns",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "バロン漫画が映画の原案"
+ },
+ "37797": {
+  "comicsI": 484,
+  "titleJa": "耳をすませば",
+  "titleEn": "Mimi wo Sumaseba",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "耳をすませば漫画が原作"
+ },
+ "37961": {
+  "comicsI": 123,
+  "titleJa": "賭博黙示録カイジ",
+  "titleEn": "Gambling Apocalypse Kaiji",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "カイジ漫画の実写化 (FILM 収録)"
+ },
+ "378108": {
+  "comicsI": 533,
+  "titleJa": "この世界の片隅に",
+  "titleEn": "In This Corner of the World",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "この世界の片隅に漫画が原作"
+ },
+ "635302": {
+  "comicsI": 14,
+  "titleJa": "鬼滅の刃",
+  "titleEn": "Demon Slayer: Kimetsu no Yaiba",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "無限列車編は漫画の映画化"
+ },
+ "810693": {
+  "comicsI": 649,
+  "titleJa": "呪術廻戦 0 東京都立呪術高等専門学校",
+  "titleEn": "Jujutsu Kaisen 0",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "呪術廻戦0 漫画が原作"
+ },
+ "1218925": {
+  "comicsI": 99,
+  "titleJa": "チェンソーマン",
+  "titleEn": "Chainsaw Man",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "レゼ編は漫画の映画化"
+ },
+ "1244492": {
+  "comicsI": 331,
+  "titleJa": "ルックバック",
+  "titleEn": "Look Back",
+  "basis": "kitsu/tmdb-id-anchor + individual-direction-check",
+  "note": "ルックバック漫画が原作"
+ }
+}
