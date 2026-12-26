@@ -68,6 +68,22 @@ window.PAPERS_ACADEMY = {
       }
     },
     {
+      id: "falsify",
+      term: { ja: "反証可能性（科学哲学）", en: "Falsifiability (philosophy of science)" },
+      body: {
+        ja: "科学哲学の問い：何が科学で、何が科学でないのか。ポパーは『科学的発見の論理』（1934）で、反証可能性——「こうなったら間違いだと認める」という観察が原理的にありうること——を科学の条件としました。論文の結論を読むとき「何が見つかればこの主張は崩れるか」と問うのは、この物差しの使い方です。",
+        en: "A question from the philosophy of science: what separates science from non-science? In The Logic of Scientific Discovery (1934), Popper proposed falsifiability — a claim is scientific if some possible observation could show it wrong. Reading a paper's conclusion, asking “what finding would break this claim?” is that yardstick in use."
+      }
+    },
+    {
+      id: "paradigm",
+      term: { ja: "パラダイム（科学哲学）", en: "Paradigms (philosophy of science)" },
+      body: {
+        ja: "クーン『科学革命の構造』（1962）は、科学は少しずつ積み上がるだけでなく、枠組み（パラダイム）ごと入れ替わると説きました。通常科学の時代に説明できない異常が積もると、枠組み自体が転換します。この部屋の古い論文と新しい論文の見方が食い違うとき、その間にはパラダイム転換があったのかもしれません。",
+        en: "Kuhn's The Structure of Scientific Revolutions (1962) argued that science does not only accumulate — its whole frame, the paradigm, is sometimes replaced. When anomalies pile up beyond what normal science can explain, the frame itself shifts. When an old paper and a new one in this room seem to see the world differently, a paradigm shift may lie between them."
+      }
+    },
+    {
       id: "open",
       term: { ja: "オープンアクセス", en: "Open access" },
       body: {
