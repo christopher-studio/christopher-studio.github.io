@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学 | STUDIO</title>
+<meta name="description" content="定理とその物語、数学者、未解決問題——数学を仕組み・実数・歴史・関係・視点で読む図鑑。STUDIO 最後の部屋。">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{
+  --bg:#0e0d0a; --panel:#171410; --panel2:#1f1a13; --line:#322b1f;
+  --text:#ece7da; --muted:#a39a86; --gold:#d9a441; --gold2:#eccd8a;
+  --chip:#221d15;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2)}
+header.top{padding:14px 16px 6px;max-width:1200px;margin:0 auto}
+.pillrow{display:flex;align-items:center;gap:10px}
+.studio-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.14em;text-decoration:none}
+h1{font-size:30px;margin:12px 0 2px;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 4px}
+.count{color:var(--gold);font-size:13px;letter-spacing:.08em}
+.langbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.langbar button{background:var(--chip);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.langbar button.on{color:#171207;background:var(--gold);border-color:var(--gold);font-weight:700}
+.controls{max-width:1200px;margin:0 auto;padding:10px 16px 4px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.searchrow input[type=search]{flex:1 1 220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 14px;font-size:15px}
+.searchrow select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--gold);color:#171207;border-color:var(--gold);font-weight:700}
+.chips .n{opacity:.65;font-size:11.5px;margin-left:4px}
+main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+@media (max-width:520px){.wall{grid-template-columns:repeat(2,1fr);gap:10px}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--text);font:inherit;display:flex;flex-direction:column}
+.tile:hover{border-color:var(--gold)}
+.tile .art{aspect-ratio:3/2;background:#000}
+.tile .art img{width:100%;height:100%;display:block}
+.tile .meta{padding:9px 11px 11px}
+.tile .t,.tile .o,.tile .y,.tile .g{display:block}
+.tile .t{font-size:14.5px;font-weight:700;line-height:1.35}
+.tile .o{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.tile .y{font-size:12px;color:var(--gold);margin-top:5px;letter-spacing:.05em}
+.tile .g{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.nohit{color:var(--muted);padding:34px 0;text-align:center;font-size:14.5px;line-height:1.8}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 46px;color:var(--muted);font-size:12.5px;line-height:1.8}
+/* detail */
+.overlay{position:fixed;inset:0;background:rgba(6,5,3,.74);z-index:60;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay.open{display:block}
+.sheet{max-width:860px;margin:0 auto;background:var(--bg);min-height:100%;padding:0 0 60px}
+.sheet .hero{aspect-ratio:3/2;max-height:52vh;background:#000;margin:0 auto}
+.sheet .hero img{width:100%;height:100%;display:block}
+.sheet .body{padding:16px 18px 0}
+.backrow{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.backbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.sheet h2{font-size:25px;margin:8px 0 2px;line-height:1.3}
+.sheet .orig{color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 18px;margin:16px 0 4px}
+.facts div{font-size:13.5px;line-height:1.55}
+.facts b{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.1em;font-weight:600;margin-bottom:1px}
+section.blk{margin-top:22px}
+section.blk h3{font-size:15px;letter-spacing:.12em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 9px}
+section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wrap}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.relgrid .tile .t{font-size:13px}
+.roomlink{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;margin:0 8px 8px 0;font-size:14px;text-decoration:none;color:var(--text)}
+.roomlink:hover{border-color:var(--gold)}
+.roomlink .rn{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.credit{color:var(--muted);font-size:11.5px;margin-top:10px;line-height:1.6}
+.viewtabs{display:flex;gap:8px;justify-content:center;margin:4px 0 14px}
+.vtab{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 22px;font-size:15px;cursor:pointer}
+.vtab.on{background:var(--gold);color:#171207;border-color:var(--gold);font-weight:700}
+.studyintro{max-width:760px;margin:0 auto 16px;color:var(--muted);font-size:14.5px;line-height:1.7;text-align:center}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:860px;margin:0 auto 16px;scroll-margin-top:16px}
+.scard.flash{border-color:var(--gold)}
+.scard .kindtag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.scard h3{margin:0 0 10px;font-size:20px}
+.scard p{margin:0 0 12px;line-height:1.8;font-size:15px}
+.scard .src{color:var(--muted);font-size:13px;margin-bottom:12px}
+.scard .exlabel{font-size:13px;color:var(--muted);margin:10px 0 8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="pillrow"><a class="studio-pill" href="../">STUDIO</a></div>
+  <h1 id="roomTitle">数学</h1>
+  <p class="sub" id="roomSub"></p>
+  <div class="count" id="countLine"></div>
+  <div class="langbar" id="langbar"></div>
+</header>
+
+<div class="controls">
+  <div class="searchrow">
+    <input type="search" id="search" autocomplete="off">
+    <select id="sortSel" aria-label="sort">
+      <option value="default"></option>
+      <option value="year-asc"></option>
+      <option value="year-desc"></option>
+      <option value="title"></option>
+    </select>
+  </div>
+  <div class="chips" id="branchChips"></div>
+</div>
+
+<div class="viewtabs" role="tablist">
+  <button class="vtab on" id="tabAtlasBtn" role="tab"></button>
+  <button class="vtab" id="tabStudyBtn" role="tab"></button>
+</div>
+
+<main id="atlasMain">
+  <div class="wall" id="wall"></div>
+  <div class="nohit" id="nohit" style="display:none"></div>
+</main>
+
+<section id="studyMain" style="display:none">
+  <p class="studyintro" id="studyIntro"></p>
+  <div id="studyList"></div>
+</section>
+
+<footer>
+  <p id="footNote"></p>
+  <p id="footCredit"></p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="data-core.js"></script>
+<script src="data-detail.js"></script>
+<script src="data-study.js"></script>
+<script src="../shared/landing.js"></script>
+<script src="../shared/artfit.js"></script>
+<script src="../shared/app-install.js"></script>
+<script src="../shared/poster-viewer.js" data-lpv-bind="#sheet .hero img"></script>
+<script>
+(function(){
+'use strict';
+var LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['es','Español'],['fr','Français'],['zh','中文（简体）'],['zht','中文（繁體）'],['pt','Português'],['de','Deutsch'],['it','Italiano']];
+var UI={
+ ja:{title:'数学',sub:'定理とその物語、数学者、未解決問題。仕組み・実数・歴史・関係・視点で読む、STUDIO 最後の部屋です。ポスターをタップすると詳細が開きます。',searchPh:'数学を探す（定理・概念・人物・分野）',sortDefault:'既定（系譜順）',sortYearAsc:'年代 古い順',sortYearDesc:'年代 新しい順',sortTitle:'タイトル順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は、数学の流れを変えた定理・概念・人物に絞っています。年代と数値は標準的な数学史の出典で裏取りしています。',footCredit:'画像：Wikimedia Commons（各カードにクレジットを明記）。肖像は絵画・写真の実物、図版は歴史的資料を使っています。',era:'年代',place:'場所',branch:'分野',hNumbers:'実数',hMechanism:'仕組み',hStory:'物語',hLens:'視点',hRooms:'他の部屋で見る',hBrain:'BRAIN で読む',brainNote:'このカードの知識は BRAIN にも収録されています',hRelated:'関係するカード',tabAtlas:'図鑑',tabStudy:'学ぶ',studyIntro:'数学の基礎概念と系譜。数えることから始まって、証明・無限・対称性・確率と情報へ——数学がどう組み上がっているかを、各概念のカードへリンクしながら辿ります。',kindFoundation:'基礎概念',kindGenealogy:'系譜',studyExamples:'例のカード',studySource:'出典',backRoom:'← 数学のトップへ',countSuffix:'件'},
+ en:{title:'Mathematics',sub:'Theorems and their stories, mathematicians, and unsolved problems — the last room of STUDIO, read through mechanism, numbers, history, relations and viewpoint. Tap a poster to open its card.',searchPh:'Search mathematics (theorem, concept, person, field)',sortDefault:'Default (by lineage)',sortYearAsc:'Oldest first',sortYearDesc:'Newest first',sortTitle:'Title',all:'All',nohit:'Nothing found. Try another word.',foot:'Only theorems, concepts and people that changed the course of mathematics are included. Dates and figures are checked against standard histories of mathematics.',footCredit:'Images: Wikimedia Commons (credit on each card) — real paintings, photographs and historical plates.',era:'Era',place:'Place',branch:'Field',hNumbers:'The numbers',hMechanism:'Mechanism',hStory:'The story',hLens:'Viewpoint',hRooms:'In other rooms',hBrain:'Read in BRAIN',brainNote:'This card\u2019s knowledge is also shelved in BRAIN',hRelated:'Related cards',tabAtlas:'Atlas',tabStudy:'Study',studyIntro:'Foundational concepts and the lineage of mathematics — from counting to proof, infinity, symmetry, probability and information — each linked to cards in this atlas.',kindFoundation:'Foundations',kindGenealogy:'Lineage',studyExamples:'Example cards',studySource:'Source',backRoom:'← Back to Mathematics',countSuffix:' cards'}
+};
+var BRANCH={
+ number:{ja:'数と素数',en:'Numbers & Primes'},
+ algebra:{ja:'代数',en:'Algebra'},
+ geometry:{ja:'幾何',en:'Geometry'},
+ analysis:{ja:'解析',en:'Analysis'},
+ probability:{ja:'確率と統計',en:'Probability & Statistics'},
+ discrete:{ja:'離散と情報',en:'Discrete & Information'},
+ people:{ja:'数学者',en:'Mathematicians'}
+};
+var B_ORDER=['number','algebra','geometry','analysis','probability','discrete','people'];
+var CORE=window.MATH_CORE||[];
+var DETAIL=window.MATH_DETAIL||{};
+var byId={}; CORE.forEach(function(g){byId[g.id]=g;});
+var state={lang:'ja',q:'',branch:'',sort:'default'};
+try{state.lang=localStorage.getItem('studio-lang')||'ja';}catch(e){}
+if(!UI[state.lang]) state.lang = (state.lang==='ja'?'ja':'en');
+
+function lang(){return state.lang;}
+function t(k){var d=UI[lang()]||UI.en; return d[k]||UI.en[k]||k;}
+function L(obj){ if(!obj) return ''; return obj[lang()]||obj.en||obj.ja||''; }
+function branchLabel(b){ var d=BRANCH[b]; if(!d) return b; return lang()==='ja'? d.ja : d.en; }
+function titleOf(g){ return lang()==='ja'? (g.title.ja||g.title.en) : (g.title.en||g.title.ja); }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function renderChrome(){
+  document.documentElement.lang=lang();
+  document.getElementById('roomTitle').textContent=t('title');
+  document.getElementById('roomSub').textContent=t('sub');
+  document.getElementById('search').placeholder=t('searchPh');
+  document.getElementById('countLine').textContent=CORE.length+t('countSuffix');
+  document.getElementById('footNote').textContent=t('foot');
+  document.getElementById('footCredit').textContent=t('footCredit');
+  document.getElementById('nohit').textContent=t('nohit');
+  var sel=document.getElementById('sortSel');
+  sel.options[0].textContent=t('sortDefault'); sel.options[1].textContent=t('sortYearAsc');
+  sel.options[2].textContent=t('sortYearDesc'); sel.options[3].textContent=t('sortTitle');
+  sel.value=state.sort;
+  var lb=document.getElementById('langbar'); lb.innerHTML='';
+  LANGS.forEach(function(pair){
+    var b=document.createElement('button'); b.textContent=pair[1];
+    if(pair[0]===lang()) b.className='on';
+    b.addEventListener('click',function(){ state.lang=pair[0]; try{localStorage.setItem('studio-lang',pair[0]);}catch(e){} renderAll(); });
+    lb.appendChild(b);
+  });
+  var counts={}; CORE.forEach(function(g){counts[g.branch]=(counts[g.branch]||0)+1;});
+  var gc=document.getElementById('branchChips'); gc.innerHTML='';
+  var mk=function(val,label){
+    var b=document.createElement('button'); b.innerHTML=esc(label)+(val? '<span class="n">'+counts[val]+'</span>':'');
+    if(state.branch===val) b.className='on';
+    b.addEventListener('click',function(){state.branch=val; renderAll();});
+    gc.appendChild(b);
+  };
+  mk('',t('all'));
+  B_ORDER.forEach(function(n){ if(counts[n]) mk(n, branchLabel(n)); });
+}
+
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var list=CORE.filter(function(g){
+    if(state.branch && g.branch!==state.branch) return false;
+    if(!q) return true;
+    var d=DETAIL[g.id]||{};
+    var hay=[g.title.ja,g.title.en,L(g.era),L(g.place),branchLabel(g.branch),
+      d.mechanism?d.mechanism.ja+' '+d.mechanism.en:'', d.story?d.story.ja+' '+d.story.en:'',
+      (d.numbers||[]).map(function(n){return n.v;}).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(state.sort==='year-asc') list.sort(function(a,b){return a.year-b.year;});
+  else if(state.sort==='year-desc') list.sort(function(a,b){return b.year-a.year;});
+  else if(state.sort==='title') list.sort(function(a,b){return titleOf(a).localeCompare(titleOf(b));});
+  else list.sort(function(a,b){return (B_ORDER.indexOf(a.branch)-B_ORDER.indexOf(b.branch)) || (a.year-b.year);});
+  return list;
+}
+
+function tileHtml(g){
+  return '<button class="tile" data-open="'+esc(g.id)+'">'
+    +'<span class="art afit"><img loading="lazy" src="'+esc(g.img)+'" alt="'+esc(titleOf(g))+'"></span>'
+    +'<span class="meta"><span class="t">'+esc(titleOf(g))+'</span>'
+    +(lang()==='ja'&&g.title.en? '<span class="o">'+esc(g.title.en)+'</span>':'')
+    +'<span class="y">'+esc(L(g.era))+'</span>'
+    +'<span class="g">'+esc(branchLabel(g.branch))+'</span></span></button>';
+}
+
+function renderWall(){
+  var list=filtered();
+  var wall=document.getElementById('wall');
+  wall.innerHTML=list.map(tileHtml).join('');
+  document.getElementById('nohit').style.display=list.length? 'none':'block';
+  if(window.LayerArtFit) LayerArtFit.scan(wall);
+}
+
+function fact(label,val){ if(val==null||val===''|| (Array.isArray(val)&&!val.length)) return ''; return '<div><b>'+esc(label)+'</b>'+esc(Array.isArray(val)? val.join(' / ') : val)+'</div>'; }
+
+function openDetail(id, push){
+  var g=byId[id]; if(!g) return false;
+  var d=DETAIL[id]||{};
+  var sheet=document.getElementById('sheet');
+  var h='';
+  h+='<div class="backrow"><button class="backbtn" id="backBtn">'+esc(t('backRoom'))+'</button></div>';
+  h+='<div class="hero afit"><img src="'+esc(g.img)+'" alt="'+esc(titleOf(g))+'"></div>';
+  h+='<div class="body">';
+  h+='<h2>'+esc(titleOf(g))+'</h2><div class="orig">'+esc(lang()==='ja'? g.title.en : g.title.ja)+'</div>';
+  h+='<div class="facts">'
+    +fact(t('era'), L(g.era))
+    +fact(t('place'), L(g.place))
+    +fact(t('branch'), branchLabel(g.branch))
+    +'</div>';
+  if(d.numbers && d.numbers.length){
+    h+='<section class="blk"><h3>'+esc(t('hNumbers'))+'</h3><div class="facts" style="margin-top:0">'
+      + d.numbers.map(function(n){ return fact(L(n.k), n.v); }).join('')
+      +'</div></section>';
+  }
+  if(d.mechanism) h+='<section class="blk"><h3>'+esc(t('hMechanism'))+'</h3><p>'+esc(L(d.mechanism))+'</p></section>';
+  if(d.story) h+='<section class="blk"><h3>'+esc(t('hStory'))+'</h3><p>'+esc(L(d.story))+'</p></section>';
+  if(d.lens) h+='<section class="blk"><h3>'+esc(t('hLens'))+'</h3><p>'+esc(L(d.lens))+'</p></section>';
+  if(d.rooms && d.rooms.length){
+    h+='<section class="blk"><h3>'+esc(t('hRooms'))+'</h3><div>'
+      + d.rooms.map(function(r){ return '<a class="roomlink" href="'+esc(r.href)+'">'+esc(L(r.label))+'<span class="rn">'+esc(L(r.note))+'</span></a>'; }).join('')
+      +'</div></section>';
+  }
+  if(g.brain){
+    h+='<section class="blk"><h3>'+esc(t('hBrain'))+'</h3><div>'
+      +'<a class="roomlink" href="../brain/#t='+esc(g.brain)+'">BRAIN<span class="rn">'+esc(t('brainNote'))+'</span></a>'
+      +'</div></section>';
+  }
+  if(d.related && d.related.length){
+    var rel=d.related.map(function(rid){return byId[rid];}).filter(Boolean);
+    if(rel.length) h+='<section class="blk"><h3>'+esc(t('hRelated'))+'</h3><div class="relgrid">'+rel.map(tileHtml).join('')+'</div></section>';
+  }
+  if(g.credit) h+='<div class="credit">'+esc(g.credit)+'</div>';
+  h+='</div>';
+  sheet.innerHTML=h;
+  var ov=document.getElementById('overlay');
+  ov.classList.add('open'); ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+  document.getElementById('backBtn').addEventListener('click',closeDetail);
+  sheet.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(){ openDetail(el.getAttribute('data-open'), true); });
+  });
+  if(window.LayerArtFit) LayerArtFit.scan(sheet);
+  var heroEl=sheet.querySelector('.hero'),heroImg=heroEl?heroEl.querySelector('img'):null;
+  if(heroEl&&heroImg){var fitHero=function(){if(!heroImg.naturalWidth)return;heroEl.style.aspectRatio=heroImg.naturalWidth+'/'+heroImg.naturalHeight;var maxH=Math.round(innerHeight*0.52),w=sheet.clientWidth||heroEl.clientWidth;if(w/(heroImg.naturalWidth/heroImg.naturalHeight)>maxH)heroEl.style.width=Math.round(maxH*heroImg.naturalWidth/heroImg.naturalHeight)+'px';};heroImg.addEventListener('load',fitHero);if(heroImg.complete)fitHero();}
+  if(push!==false){
+    try{ var u=new URL(location.href); u.searchParams.set('card',id); history.replaceState(null,'',u.toString()); }catch(e){}
+  }
+  return true;
+}
+function closeDetail(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  try{ var u=new URL(location.href); u.searchParams.delete('card'); history.replaceState(null,'',u.toString()); }catch(e){}
+}
+function isOpen(){ var ov=document.getElementById('overlay'); return ov.classList.contains('open') && !!document.querySelector('#sheet h2'); }
+
+/* ---- Study view ---- */
+function renderStudy(){
+  document.getElementById('tabAtlasBtn').textContent=t('tabAtlas');
+  document.getElementById('tabStudyBtn').textContent=t('tabStudy');
+  document.getElementById('studyIntro').textContent=t('studyIntro');
+  var list=document.getElementById('studyList');
+  if(!window.MATH_STUDY){ list.innerHTML=''; return; }
+  list.innerHTML=window.MATH_STUDY.map(function(c){
+    var cards=(c.cards||[]).map(function(gid){return byId[gid];}).filter(Boolean);
+    return '<article class="scard" id="study-'+esc(c.id)+'">'
+      +'<span class="kindtag">'+esc(t(c.kind==='genealogy'?'kindGenealogy':'kindFoundation'))+'</span>'
+      +'<h3>'+esc(L(c.title))+'</h3>'
+      +'<p>'+esc(L(c.body))+'</p>'
+      +'<div class="src">'+esc(t('studySource'))+': '+esc(L(c.source))+'</div>'
+      +(cards.length? '<div class="exlabel">'+esc(t('studyExamples'))+'</div><div class="relgrid">'+cards.map(tileHtml).join('')+'</div>' : '')
+      +'</article>';
+  }).join('');
+  if(window.LayerArtFit) LayerArtFit.scan(list);
+}
+function showAtlas(){
+  document.getElementById('atlasMain').style.display='';
+  document.getElementById('studyMain').style.display='none';
+  document.getElementById('tabAtlasBtn').classList.add('on');
+  document.getElementById('tabStudyBtn').classList.remove('on');
+}
+function showStudy(cid){
+  document.getElementById('atlasMain').style.display='none';
+  document.getElementById('studyMain').style.display='';
+  document.getElementById('tabAtlasBtn').classList.remove('on');
+  document.getElementById('tabStudyBtn').classList.add('on');
+  if(cid){
+    var el=document.getElementById('study-'+cid);
+    if(el){ el.scrollIntoView({block:'start'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); },1600); }
+  } else { window.scrollTo(0,0); }
+}
+document.getElementById('tabAtlasBtn').addEventListener('click',showAtlas);
+document.getElementById('tabStudyBtn').addEventListener('click',function(){ showStudy(null); });
+document.getElementById('studyMain').addEventListener('click',function(e){
+  var el=e.target.closest('[data-open]'); if(el){ showAtlas(); openDetail(el.getAttribute('data-open'), true); }
+});
+
+function renderAll(){ renderChrome(); renderWall(); renderStudy(); }
+
+document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); });
+document.getElementById('sortSel').addEventListener('change',function(e){ state.sort=e.target.value; renderWall(); });
+document.getElementById('wall').addEventListener('click',function(e){
+  var el=e.target.closest('[data-open]'); if(el) openDetail(el.getAttribute('data-open'), true);
+});
+document.getElementById('overlay').addEventListener('click',function(e){ if(e.target===this) closeDetail(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDetail(); });
+
+renderAll();
+
+if(window.LayerLanding){
+  LayerLanding.land({
+    ready:function(){ return CORE.length>0; },
+    open:function(cardId){ return openDetail(cardId, false); },
+    isOpen:function(){ return isOpen(); }
+  });
+  LayerLanding.mountReturn({ fallback:'none' });
+}
+if(window.LayerAppInstall) LayerAppInstall.mount();
+var studyHash=/^#study-([a-z0-9-]+)$/.exec(location.hash||'');
+if(studyHash) showStudy(studyHash[1]);
+})();
+</script>
+</body>
+</html>
