@@ -17,7 +17,7 @@ window.MATH_CORE = [
   },
   "img": "img/m01.webp",
   "credit": "Image: Bakhshali manuscript.jpg — Public domain, National Geographic, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha0"
  },
  {
   "id": "m02",
@@ -37,7 +37,7 @@ window.MATH_CORE = [
   },
   "img": "img/m02.webp",
   "credit": "Image: P. Oxy. I 29.jpg — Public domain, Euclid, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha1"
  },
  {
   "id": "m03",
@@ -57,7 +57,7 @@ window.MATH_CORE = [
   },
   "img": "img/m03.webp",
   "credit": "Image: Domenico-Fetti Archimedes 1620.jpg — Public domain, Domenico Fetti, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha2"
  },
  {
   "id": "m04",
@@ -77,7 +77,7 @@ window.MATH_CORE = [
   },
   "img": "img/m04.webp",
   "credit": "Image: Liber abbaci magliab f124r.jpg — Public domain, See Commons file page, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha3"
  },
  {
   "id": "m05",
@@ -97,7 +97,7 @@ window.MATH_CORE = [
   },
   "img": "img/m05.webp",
   "credit": "Image: Ulam Spiral from 1 to 3976036.png — CC BY-SA 4.0, Vukan J, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha4"
  },
  {
   "id": "m06",
@@ -117,7 +117,7 @@ window.MATH_CORE = [
   },
   "img": "img/m06.webp",
   "credit": "Image: MarinMersenneDuflos.jpg — Public domain, Claude Duflos, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha5"
  },
  {
   "id": "m07",
@@ -137,7 +137,7 @@ window.MATH_CORE = [
   },
   "img": "img/m07.webp",
   "credit": "Image: Srinivasa Ramanujan - OPC - 2 (cleaned).jpg — Public domain, Konrad Jacobs, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha6"
  },
  {
   "id": "m08",
@@ -157,7 +157,7 @@ window.MATH_CORE = [
   },
   "img": "img/m08.webp",
   "credit": "Image: Portrait of Bernhard Riemann (1826-1866), Mathematician (2551069295).jpg — No restrictions, Smithsonian Institution from United States, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha7"
  },
  {
   "id": "m09",
@@ -177,7 +177,7 @@ window.MATH_CORE = [
   },
   "img": "img/m09.webp",
   "credit": "Image: Bodleian MS. Huntington 214 roll332 frame36.jpg — Public domain, Muḥammad ibn Musa al-Khwarizmi, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha8"
  },
  {
   "id": "m10",
@@ -197,7 +197,7 @@ window.MATH_CORE = [
   },
   "img": "img/m10.webp",
   "credit": "Image: Girolamo Cardano.jpg — CC BY-SA 3.0, Yazhang, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ha9"
  },
  {
   "id": "m11",
@@ -217,7 +217,7 @@ window.MATH_CORE = [
   },
   "img": "img/m11.webp",
   "credit": "Image: Argand.png — CC BY-SA 3.0, Ekul81, via Wikimedia Commons",
-  "brain": ""
+  "brain": "haa"
  },
  {
   "id": "m12",
@@ -237,7 +237,7 @@ window.MATH_CORE = [
   },
   "img": "img/m12.webp",
   "credit": "Image: Évariste Galois par son frère.jpg — Public domain, Alfred Galois, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hab"
  },
  {
   "id": "m13",
@@ -257,7 +257,7 @@ window.MATH_CORE = [
   },
   "img": "img/m13.webp",
   "credit": "Image: Napier's Bones circa 1700, Computer History Museum.jpg — CC BY-SA 4.0, The wub, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hac"
  },
  {
   "id": "m14",
@@ -277,7 +277,7 @@ window.MATH_CORE = [
   },
   "img": "img/m14.webp",
   "credit": "Image: Emmy Noether.jpg — Public domain, Unknown author Unknown author Publisher: Mathematical Association of America [3] , Brooklyn Museum [4] , Agnes Scott College [5] , [6], via Wikimedia Commons",
-  "brain": ""
+  "brain": "had"
  },
  {
   "id": "m15",
@@ -297,7 +297,7 @@ window.MATH_CORE = [
   },
   "img": "img/m15.webp",
   "credit": "Image: Bust of Pythagoras at the Capitoline Museum.jpg — CC BY-SA 4.0, Cmick25, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hae"
  },
  {
   "id": "m16",
@@ -317,7 +317,7 @@ window.MATH_CORE = [
   },
   "img": "img/m16.webp",
   "credit": "Image: Euclidi Megaren (Euclide) - Studiolo di Federico da Montefeltro.jpg — Public domain, Justus van Gent / Pedro Berruguete, via Wikimedia Commons",
-  "brain": ""
+  "brain": "haf"
  },
  {
   "id": "m17",
@@ -337,7 +337,7 @@ window.MATH_CORE = [
   },
   "img": "img/m17.webp",
   "credit": "Image: Portrait of Eratosthenes.png — Public domain, See Commons file page, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hag"
  },
  {
   "id": "m18",
@@ -357,7 +357,7 @@ window.MATH_CORE = [
   },
   "img": "img/m18.webp",
   "credit": "Image: Frans Hals - Portret van René Descartes.jpg — Public domain, After Frans Hals, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hah"
  },
  {
   "id": "m19",
@@ -377,7 +377,7 @@ window.MATH_CORE = [
   },
   "img": "img/m19.webp",
   "credit": "Image: Nikolai Lobachevsky.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hai"
  },
  {
   "id": "m20",
@@ -397,7 +397,7 @@ window.MATH_CORE = [
   },
   "img": "img/m20.webp",
   "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
-  "brain": ""
+  "brain": "haj"
  },
  {
   "id": "m21",
@@ -417,7 +417,7 @@ window.MATH_CORE = [
   },
   "img": "img/m21.webp",
   "credit": "Image: Möbius strip.jpg — CC BY-SA 3.0, David Benbennick, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hak"
  },
  {
   "id": "m22",
@@ -437,7 +437,7 @@ window.MATH_CORE = [
   },
   "img": "img/m22.webp",
   "credit": "Image: Mandelbrot Set Image 03.png — CC0, Aokoroko, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hal"
  },
  {
   "id": "m23",
@@ -457,7 +457,7 @@ window.MATH_CORE = [
   },
   "img": "img/m23.webp",
   "credit": "Image: Konigsberg bridges.png — CC BY-SA 3.0, Bogdan Giuşcă, via Wikimedia Commons",
-  "brain": ""
+  "brain": "ham"
  },
  {
   "id": "m24",
@@ -477,7 +477,7 @@ window.MATH_CORE = [
   },
   "img": "img/m24.webp",
   "credit": "Image: Parthenon from west.jpg — Public domain, User:Mountain, via Wikimedia Commons",
-  "brain": ""
+  "brain": "han"
  },
  {
   "id": "m25",
@@ -497,7 +497,7 @@ window.MATH_CORE = [
   },
   "img": "img/m25.webp",
   "credit": "Image: GodfreyKneller-IsaacNewton-1689.jpg — Public domain, Godfrey Kneller, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hao"
  },
  {
   "id": "m26",
@@ -517,7 +517,7 @@ window.MATH_CORE = [
   },
   "img": "img/m26.webp",
   "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hap"
  },
  {
   "id": "m27",
@@ -537,7 +537,7 @@ window.MATH_CORE = [
   },
   "img": "img/m27.webp",
   "credit": "Image: Joseph Fourier.jpg — Public domain, Amédée Félix Barthélemy Geille / After Julien-Léopold Boilly, via Wikimedia Commons",
-  "brain": ""
+  "brain": "haq"
  },
  {
   "id": "m28",
@@ -557,7 +557,7 @@ window.MATH_CORE = [
   },
   "img": "img/m28.webp",
   "credit": "Image: George Cantor (Kunstbibliothek Berlin) - crop.jpg — Public domain, Ferdinand Anders-Paltzow / Otto Zeth, via Wikimedia Commons",
-  "brain": ""
+  "brain": "har"
  },
  {
   "id": "m29",
@@ -577,7 +577,7 @@ window.MATH_CORE = [
   },
   "img": "img/m29.webp",
   "credit": "Image: Hilbert.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": ""
+  "brain": "has"
  },
  {
   "id": "m30",
@@ -597,7 +597,7 @@ window.MATH_CORE = [
   },
   "img": "img/m30.webp",
   "credit": "Image: Young Kurt Gödel as a student in 1925.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hat"
  },
  {
   "id": "m31",
@@ -617,7 +617,7 @@ window.MATH_CORE = [
   },
   "img": "img/m31.webp",
   "credit": "Image: Grigori Perelman, 1993 (re-scanned) (cropped).jpg — CC BY-SA 4.0, George Bergman, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hau"
  },
  {
   "id": "m32",
@@ -637,7 +637,7 @@ window.MATH_CORE = [
   },
   "img": "img/m32.webp",
   "credit": "Image: Andrew wiles1-3.jpg — Attribution, \"copyright C. J. Mozzochi, Princeton N.J\", via Wikimedia Commons",
-  "brain": ""
+  "brain": "hav"
  },
  {
   "id": "m33",
@@ -657,7 +657,7 @@ window.MATH_CORE = [
   },
   "img": "img/m33.webp",
   "credit": "Image: Blaise Pascal Versailles.JPG — Public domain, unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691 [réf. nécessaire] ., via Wikimedia Commons",
-  "brain": ""
+  "brain": "haw"
  },
  {
   "id": "m34",
@@ -677,7 +677,7 @@ window.MATH_CORE = [
   },
   "img": "img/m34.webp",
   "credit": "Image: ThomasBayes.png — CC BY-SA 4.0, Mark Riehl, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hax"
  },
  {
   "id": "m35",
@@ -697,7 +697,7 @@ window.MATH_CORE = [
   },
   "img": "img/m35.webp",
   "credit": "Image: Carl Friedrich Gauß (10 DM).jpg — CC BY-SA 3.0, Deutsche Bundesbank, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hay"
  },
  {
   "id": "m36",
@@ -717,7 +717,7 @@ window.MATH_CORE = [
   },
   "img": "img/m36.webp",
   "credit": "Image: Domestic goat portrait.jpg — CC BY-SA 3.0, Von.grzanka, via Wikimedia Commons",
-  "brain": ""
+  "brain": "haz"
  },
  {
   "id": "m37",
@@ -737,7 +737,7 @@ window.MATH_CORE = [
   },
   "img": "img/m37.webp",
   "credit": "Image: John Forbes Nash, Jr..jpg — CC BY-SA 3.0, Economicforum, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb0"
  },
  {
   "id": "m38",
@@ -757,7 +757,7 @@ window.MATH_CORE = [
   },
   "img": "img/m38.webp",
   "credit": "Image: Lorenz attractor.png — CC BY-SA 2.5, See Commons file page, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb1"
  },
  {
   "id": "m39",
@@ -777,7 +777,7 @@ window.MATH_CORE = [
   },
   "img": "img/m39.webp",
   "credit": "Image: Alan Turing (1951).jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb2"
  },
  {
   "id": "m40",
@@ -797,7 +797,7 @@ window.MATH_CORE = [
   },
   "img": "img/m40.webp",
   "credit": "Image: Claude Shannon 1958 MIT portrait cropped.jpg — Public domain, MIT Photo Service, digitized by the MIT Museum, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb3"
  },
  {
   "id": "m41",
@@ -817,7 +817,7 @@ window.MATH_CORE = [
   },
   "img": "img/m41.webp",
   "credit": "Image: EnigmaMachine.jpg — Public domain, Karsten Sperling , http://spiff.de/photo, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb4"
  },
  {
   "id": "m42",
@@ -837,7 +837,7 @@ window.MATH_CORE = [
   },
   "img": "img/m42.webp",
   "credit": "Image: Four color theorem map of Germany 1.png — CC0, Tomwsulcer, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb5"
  },
  {
   "id": "m43",
@@ -857,7 +857,7 @@ window.MATH_CORE = [
   },
   "img": "img/m43.webp",
   "credit": "Image: NEW YORK STOCK EXCHANGE 20240521.jpg — CC BY-SA 4.0, 颐园居, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb6"
  },
  {
   "id": "m44",
@@ -877,7 +877,7 @@ window.MATH_CORE = [
   },
   "img": "img/m44.webp",
   "credit": "Image: QR codes at Ding Darling Refuge.jpg — Public domain, U.S. Fish and Wildlife Service Headquarters, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb7"
  },
  {
   "id": "m45",
@@ -897,7 +897,7 @@ window.MATH_CORE = [
   },
   "img": "img/m45.webp",
   "credit": "Image: Hypatia (Charles William Mitchell).jpg — Public domain, Charles William Mitchell, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb8"
  },
  {
   "id": "m46",
@@ -917,7 +917,7 @@ window.MATH_CORE = [
   },
   "img": "img/m46.webp",
   "credit": "Image: Remise de la médaille Fields à Maryam Mirzakhani.jpg — CC BY-SA 3.0, Florian Caullery, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hb9"
  },
  {
   "id": "m47",
@@ -937,7 +937,7 @@ window.MATH_CORE = [
   },
   "img": "img/m47.webp",
   "credit": "Image: Seki Kowa.jpg — Public domain, Ichinoseki City Museum, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hba"
  },
  {
   "id": "m48",
@@ -957,7 +957,7 @@ window.MATH_CORE = [
   },
   "img": "img/m48.webp",
   "credit": "Image: FieldsMedalFront.jpg — Public domain, Stefan Zachow for the International Mathematical Union ; retouched by King of Hearts, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hbb"
  },
  {
   "id": "m49",
