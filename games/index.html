@@ -89,6 +89,7 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
       <option value="year-asc"></option>
       <option value="title"></option>
       <option value="rating"></option>
+      <option value="popularity"></option>
     </select>
   </div>
   <div class="chips" id="genreChips"></div>
@@ -119,8 +120,8 @@ section.blk p{font-size:15px;line-height:1.95;margin:0 0 10px;white-space:pre-wr
 'use strict';
 var LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['es','Español'],['fr','Français'],['zh','中文（简体）'],['zht','中文（繁體）'],['pt','Português'],['de','Deutsch'],['it','Italiano']];
 var UI={
- ja:{title:'ゲーム図鑑',sub:'世界的に有名なゲームを、発売年・作り手・評価と「視点」で読む図鑑。ポスターをタップすると詳細が開きます。',searchPh:'ゲームを探す（タイトル・開発元・ジャンル）',sortDefault:'既定（時代順）',sortYearDesc:'年 新しい順',sortYearAsc:'年 古い順',sortTitle:'タイトル順',sortRating:'評価順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は「世界的に有名／その国で超有名」な作品だけに絞っています。各レコードは RAWG の ID で裏取りしています。',released:'発売',developer:'開発',publisher:'発売元',platforms:'対応機種',genres:'ジャンル',metacritic:'Metacritic',rawgRating:'RAWG 評価',playtime:'平均プレイ時間',playtimeUnit:'時間',esrb:'ESRB',website:'公式サイト',hSummary:'概要',hLens:'視点',hFame:'有名さの証拠',hMemes:'生まれたミーム',hRelated:'関係するゲーム',backRoom:'← ゲーム図鑑のトップへ',backFromNetcult:'← ネット文化に戻る',countSuffix:'件'},
- en:{title:'Games Atlas',sub:'A field guide to the world\u2019s famous games — release years, makers, scores, and a viewpoint essay for each. Tap a poster to open its card.',searchPh:'Search games (title, developer, genre)',sortDefault:'Default (by era)',sortYearDesc:'Year, newest',sortYearAsc:'Year, oldest',sortTitle:'Title',sortRating:'Top rated',all:'All',nohit:'Nothing found. Try another word.',foot:'Only games that are world-famous, or hugely famous in their home country, are included. Every record is anchored to its RAWG id.',released:'Released',developer:'Developer',publisher:'Publisher',platforms:'Platforms',genres:'Genres',metacritic:'Metacritic',rawgRating:'RAWG rating',playtime:'Average playtime',playtimeUnit:'h',esrb:'ESRB',website:'Official site',hSummary:'Summary',hLens:'Viewpoint',hFame:'Evidence of fame',hMemes:'Memes born from this game',hRelated:'Related games',backRoom:'← Back to Games Atlas',backFromNetcult:'← Back to Net Culture',countSuffix:' games'}
+ ja:{title:'ゲーム図鑑',sub:'世界的に有名なゲームを、発売年・作り手・評価と「視点」で読む図鑑。ポスターをタップすると詳細が開きます。',searchPh:'ゲームを探す（タイトル・開発元・ジャンル）',sortDefault:'既定（時代順）',sortYearDesc:'年 新しい順',sortYearAsc:'年 古い順',sortTitle:'タイトル順',sortRating:'評価順',sortPopularity:'人気順',all:'すべて',nohit:'見つかりませんでした。別の言葉で探してみてください。',foot:'収録は「世界的に有名／その国で超有名」な作品だけに絞っています。各レコードは RAWG の ID で裏取りしています。',released:'発売',developer:'開発',publisher:'発売元',platforms:'対応機種',genres:'ジャンル',metacritic:'Metacritic',rawgRating:'RAWG 評価',playtime:'平均プレイ時間',playtimeUnit:'時間',esrb:'ESRB',website:'公式サイト',stores:'今遊べる場所',hSummary:'概要',hLens:'視点',hFame:'有名さの証拠',hMusic:'音楽',composer:'作曲',track:'代表曲',hMemes:'生まれたミーム',hRelated:'関係するゲーム',backRoom:'← ゲーム図鑑のトップへ',backFromNetcult:'← ネット文化に戻る',countSuffix:'件'},
+ en:{title:'Games Atlas',sub:'A field guide to the world\u2019s famous games — release years, makers, scores, and a viewpoint essay for each. Tap a poster to open its card.',searchPh:'Search games (title, developer, genre)',sortDefault:'Default (by era)',sortYearDesc:'Year, newest',sortYearAsc:'Year, oldest',sortTitle:'Title',sortRating:'Top rated',sortPopularity:'Most popular',all:'All',nohit:'Nothing found. Try another word.',foot:'Only games that are world-famous, or hugely famous in their home country, are included. Every record is anchored to its RAWG id.',released:'Released',developer:'Developer',publisher:'Publisher',platforms:'Platforms',genres:'Genres',metacritic:'Metacritic',rawgRating:'RAWG rating',playtime:'Average playtime',playtimeUnit:'h',esrb:'ESRB',website:'Official site',stores:'Where to play now',hSummary:'Summary',hLens:'Viewpoint',hFame:'Evidence of fame',hMusic:'Music',composer:'Composer',track:'Signature track',hMemes:'Memes born from this game',hRelated:'Related games',backRoom:'← Back to Games Atlas',backFromNetcult:'← Back to Net Culture',countSuffix:' games'}
 };
 var GENRE_JA={'Action':'アクション','RPG':'ロールプレイング','Adventure':'アドベンチャー','Shooter':'シューティング','Platformer':'プラットフォーム','Puzzle':'パズル','Racing':'レース','Sports':'スポーツ','Fighting':'格闘','Strategy':'ストラテジー','Simulation':'シミュレーション','Arcade':'アーケード','Indie':'インディー','Casual':'カジュアル','Massively Multiplayer':'MMO','Horror':'ホラー','Family':'ファミリー','Board Games':'ボードゲーム','Educational':'教育','Card':'カード','Point-and-click':'ポイント＆クリック'};
 var CORE=window.GAMES_CORE||[];
@@ -148,7 +149,7 @@ function renderChrome(){
   document.getElementById('nohit').textContent=t('nohit');
   var sel=document.getElementById('sortSel');
   sel.options[0].textContent=t('sortDefault'); sel.options[1].textContent=t('sortYearDesc');
-  sel.options[2].textContent=t('sortYearAsc'); sel.options[3].textContent=t('sortTitle'); sel.options[4].textContent=t('sortRating');
+  sel.options[2].textContent=t('sortYearAsc'); sel.options[3].textContent=t('sortTitle'); sel.options[4].textContent=t('sortRating'); sel.options[5].textContent=t('sortPopularity');
   sel.value=state.sort;
   var lb=document.getElementById('langbar'); lb.innerHTML='';
   LANGS.forEach(function(pair){
@@ -183,6 +184,7 @@ function filtered(){
   else if(state.sort==='year-asc') list.sort(function(a,b){return a.year-b.year;});
   else if(state.sort==='title') list.sort(function(a,b){return titleOf(a).localeCompare(titleOf(b));});
   else if(state.sort==='rating') list.sort(function(a,b){return (b.rating||0)-(a.rating||0);});
+  else if(state.sort==='popularity') list.sort(function(a,b){return (b.ratingsCount||0)-(a.ratingsCount||0) || (b.rating||0)-(a.rating||0) || a.year-b.year;});
   else list.sort(function(a,b){return a.year-b.year || (a.title.original||'').localeCompare(b.title.original||'');});
   return list;
 }
@@ -224,6 +226,7 @@ function openDetail(id, push){
     +fact(t('developer'), g.developers)
     +fact(t('publisher'), g.publishers)
     +fact(t('platforms'), g.platforms)
+    +fact(t('stores'), (g.stores||[]).map(function(s){return s.name;}))
     +fact(t('genres'), (g.genres||[]).map(genreLabel))
     +fact(t('metacritic'), g.metacritic)
     +fact(t('rawgRating'), (g.rating? g.rating+' / 5（'+(g.ratingsCount||0)+'）':''))
@@ -234,6 +237,12 @@ function openDetail(id, push){
   if(d.summary) h+='<section class="blk"><h3>'+esc(t('hSummary'))+'</h3><p>'+esc(L(d.summary))+'</p></section>';
   if(d.lens) h+='<section class="blk"><h3>'+esc(t('hLens'))+'</h3><p>'+esc(L(d.lens))+'</p></section>';
   if(d.fame) h+='<section class="blk"><h3>'+esc(t('hFame'))+'</h3><p>'+esc(L(d.fame))+'</p></section>';
+  if(d.music && (d.music.composer || d.music.track)){
+    h+='<section class="blk"><h3>'+esc(t('hMusic'))+'</h3><div class="facts" style="margin-top:0">'
+      +fact(t('composer'), d.music.composer)
+      +fact(t('track'), d.music.track)
+      +'</div></section>';
+  }
   if(d.memes && d.memes.length){
     h+='<section class="blk"><h3>'+esc(t('hMemes'))+'</h3><div>'
       + d.memes.map(function(m){ return '<a class="memelink" href="../netcult/#'+esc(m.slug)+'">'+esc(L(m.name))+'</a>'; }).join('')

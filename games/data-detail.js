@@ -17,7 +17,13 @@ window.GAMES_DETAIL = {
    "g52444",
    "g24881",
    "g52512"
-  ]
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://www.gamedeveloper.com/audio/there-and-back-again-the-circular-journey-of-sound-and-music-in-video-games",
+   "note": "No composer: only three circuit tones created by engineer Allan Alcorn as sound effects; no musical score."
+  }
  },
  "g52444": {
   "summary": {
@@ -37,7 +43,13 @@ window.GAMES_DETAIL = {
    "g53138",
    "g24881",
    "g52512"
-  ]
+  ],
+  "music": {
+   "composer": "Michiyuki Kamei",
+   "track": "Theme from Space Invaders",
+   "source": "https://en.wikipedia.org/wiki/Space_Invaders",
+   "note": "Wikipedia credits Michiyuki Kamei as composer; the iconic four-note descending loop is the theme. Designer Tomohiro Nishikado is sometimes credited with its conception in museum sources."
+  }
  },
  "g24881": {
   "summary": {
@@ -54,10 +66,16 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
+   "g53138",
    "g52444",
-   "g52512",
-   "g53138"
-  ]
+   "g52512"
+  ],
+  "music": {
+   "composer": "Toshio Kai, Shigeichi Ishimura",
+   "track": "Start Music",
+   "source": "https://en.wikipedia.org/wiki/Pac-Man",
+   "note": "Kai composed Start Music and Coffee Break Music; Ishimura contributed audio/sound effects per VGMPF."
+  }
  },
  "g52512": {
   "summary": {
@@ -74,10 +92,17 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g25080",
+   "g53138",
+   "g52444",
    "g24881",
-   "g52444"
-  ]
+   "g25080"
+  ],
+  "music": {
+   "composer": "Yukio Kaneoka",
+   "track": "25m Theme",
+   "source": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
+   "note": "Also listed as Round 1 BGM in Mario Wiki."
+  }
  },
  "g52623": {
   "summary": {
@@ -94,8 +119,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g25080"
-  ]
+   "g25080",
+   "g22509"
+  ],
+  "music": {
+   "composer": "Hirokazu Tanaka",
+   "track": "Korobeiniki",
+   "source": "https://en.wikipedia.org/wiki/Korobeiniki",
+   "note": "Original 1984 Tetris had no music; Korobeiniki became the theme via Tanaka's 1989 Game Boy arrangement as A-Type. Traditional Russian folk song, arranged by Tanaka."
+  }
  },
  "g25080": {
   "summary": {
@@ -123,8 +155,15 @@ window.GAMES_DETAIL = {
    "g54528",
    "g27024",
    "g52512",
+   "g52623",
    "g53551"
-  ]
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "Ground Theme",
+   "source": "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+   "note": "Also called Overworld Theme / Ground BGM."
+  }
  },
  "g24072": {
   "summary": {
@@ -143,7 +182,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g25097",
    "g22511"
-  ]
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "The Legend of Zelda Theme",
+   "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)",
+   "note": "Main / Overworld theme."
+  }
  },
  "g53938": {
   "summary": {
@@ -160,8 +205,17 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g27022"
-  ]
+   "g27022",
+   "g55132",
+   "g3449",
+   "g56184"
+  ],
+  "music": {
+   "composer": "Manami Matsumae",
+   "track": "Game Start",
+   "source": "https://en.wikipedia.org/wiki/Mega_Man_(1987_video_game)",
+   "note": "Matsumae is best known for Mega Man including its iconic Game Start jingle per Wikipedia biography; stage themes such as Elec Man are also representative."
+  }
  },
  "g52936": {
   "summary": {
@@ -180,8 +234,15 @@ window.GAMES_DETAIL = {
   "related": [
    "g52939",
    "g54821",
-   "g52800"
-  ]
+   "g52800",
+   "g59184"
+  ],
+  "music": {
+   "composer": "Nobuo Uematsu",
+   "track": "Prelude",
+   "source": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)",
+   "note": ""
+  }
  },
  "g54821": {
   "summary": {
@@ -200,7 +261,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g52936",
    "g52939"
-  ]
+  ],
+  "music": {
+   "composer": "Koichi Sugiyama",
+   "track": "Overture",
+   "source": "https://en.wikipedia.org/wiki/Dragon_Quest_III",
+   "note": "Representative series theme in DQIII is the Overture; DQIII-specific celebrated piece is And Into the Legend... (Soshite Densetsu e). Overture chosen as most representative overall."
+  }
  },
  "g54172": {
   "summary": {
@@ -218,7 +285,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g31080"
-  ]
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
+   "note": "Original 1989 SimCity has no music composer credit; DOS credits list sound to Steve Hales and Will Wright with no music credit. The well-known SNES score is by Soyo Oka (1991), a different version, so no single composer/track for the original."
+  }
  },
  "g57277": {
   "summary": {
@@ -242,7 +315,13 @@ window.GAMES_DETAIL = {
     }
    }
   ],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Tatsuya Uemura, Masahiro Yuge, Toshiaki Tomizawa",
+   "track": "Opening",
+   "source": "https://en.wikipedia.org/wiki/Zero_Wing",
+   "note": "Opening is famous for the 'All your base are belong to us' intro sequence."
+  }
  },
  "g53551": {
   "summary": {
@@ -260,7 +339,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g25080"
-  ]
+  ],
+  "music": {
+   "composer": "Masato Nakamura",
+   "track": "Green Hill Zone",
+   "source": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)",
+   "note": ""
+  }
  },
  "g55132": {
   "summary": {
@@ -277,8 +362,17 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g54285"
-  ]
+   "g54285",
+   "g53938",
+   "g3449",
+   "g56184"
+  ],
+  "music": {
+   "composer": "Yoko Shimomura, Isao Abe",
+   "track": "Guile's Theme",
+   "source": "https://en.wikipedia.org/wiki/Street_Fighter_II",
+   "note": "Shimomura composed all but three tracks; Guile's Theme is the most famous stage theme."
+  }
  },
  "g54285": {
   "summary": {
@@ -296,7 +390,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g55132"
-  ]
+  ],
+  "music": {
+   "composer": "Dan Forden",
+   "track": "Character Select",
+   "source": "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)",
+   "note": "Techno Syndrome by The Immortals is associated with the 1995 film/album, not the original 1992 arcade score by Forden, so it is not listed as the game track."
+  }
  },
  "g52884": {
   "summary": {
@@ -314,7 +414,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g18080"
-  ]
+  ],
+  "music": {
+   "composer": "Bobby Prince",
+   "track": "At Doom's Gate",
+   "source": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+   "note": "E1M1 theme."
+  }
  },
  "g27022": {
   "summary": {
@@ -332,7 +438,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g53938"
-  ]
+  ],
+  "music": {
+   "composer": "Kenji Yamamoto, Minako Hamano",
+   "track": "Theme of Super Metroid",
+   "source": "https://en.wikipedia.org/wiki/Super_Metroid",
+   "note": ""
+  }
  },
  "g52800": {
   "summary": {
@@ -349,9 +461,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g52939",
-   "g52936"
-  ]
+   "g52936",
+   "g52939"
+  ],
+  "music": {
+   "composer": "Yasunori Mitsuda, Nobuo Uematsu, Noriko Matsueda",
+   "track": "Chrono Trigger",
+   "source": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+   "note": "Main theme, also titled A Premonition / Chrono Trigger. Mitsuda was lead composer; Uematsu completed tracks after Mitsuda's illness."
+  }
  },
  "g54528": {
   "summary": {
@@ -371,7 +489,13 @@ window.GAMES_DETAIL = {
    "g25080",
    "g27024",
    "g25097"
-  ]
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Super_Mario_64",
+   "note": "Also known as Super Mario 64 Main Theme / Bob-omb Battlefield theme arrangement."
+  }
  },
  "g23762": {
   "summary": {
@@ -387,7 +511,13 @@ window.GAMES_DETAIL = {
    "ja": "第1世代だけで全世界約3,100万本を販売。ポケモン全体は世界で最も稼ぐメディアフランチャイズとされ、ゲームシリーズ累計は4億本を超える。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Junichi Masuda",
+   "track": "Title Screen",
+   "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+   "note": "Masuda composed music and sound effects. Title Screen / Opening is the representative theme; Pallet Town and Battle themes are also iconic."
+  }
  },
  "g3449": {
   "summary": {
@@ -404,8 +534,16 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g56184"
-  ]
+   "g56184",
+   "g53938",
+   "g55132"
+  ],
+  "music": {
+   "composer": "Masami Ueda, Shusaku Uchiyama, Shun Nishigaki",
+   "track": "Main Hall",
+   "source": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+   "note": "Mansion Main Hall theme."
+  }
  },
  "g52995": {
   "summary": {
@@ -421,7 +559,13 @@ window.GAMES_DETAIL = {
    "ja": "初代プレイステーションで最も売れたソフト（約1,085万本）。シリーズ累計は9,000万本を超える。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Masahiro Andoh, Isamu Ohira",
+   "track": "Moon Over the Castle",
+   "source": "https://en.wikipedia.org/wiki/Gran_Turismo_(1997_video_game)",
+   "note": "Andoh (T-Square) composed Moon Over the Castle, the series main theme. Japanese version representative track."
+  }
  },
  "g52939": {
   "summary": {
@@ -439,9 +583,16 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g52936",
+   "g54821",
    "g52800",
    "g59184"
-  ]
+  ],
+  "music": {
+   "composer": "Nobuo Uematsu",
+   "track": "One-Winged Angel",
+   "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
+   "note": ""
+  }
  },
  "g54403": {
   "summary": {
@@ -459,7 +610,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g28448"
-  ]
+  ],
+  "music": {
+   "composer": "Graeme Norgate, Grant Kirkhope, Robin Beanland",
+   "track": "Facility",
+   "source": "https://en.wikipedia.org/wiki/GoldenEye_007_(1997_video_game)",
+   "note": "Facility is a signature Kirkhope/Norgate track; the score adapts the James Bond Theme originally by Monty Norman / John Barry."
+  }
  },
  "g54520": {
   "summary": {
@@ -483,7 +640,13 @@ window.GAMES_DETAIL = {
     }
    }
   ],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Koji Kondo, Hajime Wakai",
+   "track": "Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Star_Fox_64",
+   "note": ""
+  }
  },
  "g18080": {
   "summary": {
@@ -501,9 +664,15 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g13537",
-   "g13536",
-   "g52884"
-  ]
+   "g52884",
+   "g13536"
+  ],
+  "music": {
+   "composer": "Kelly Bailey",
+   "track": "Diabolical Adrenaline Guitar",
+   "source": "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
+   "note": "Bailey was Valve's lead composer/sound designer for Half-Life."
+  }
  },
  "g57607": {
   "summary": {
@@ -519,7 +688,13 @@ window.GAMES_DETAIL = {
    "ja": "約600万本以上を販売し、シリーズの世界的地位を確立した。小島秀夫の名を世界のゲームファンに知らしめた作品でもある。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Tappi Iwase, Kazuki Muraoka",
+   "track": "Metal Gear Solid Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)",
+   "note": "Main theme composed by TAPPY (Tappi Iwase); score by KCE Japan sound team including Kazuki Muraoka. Vocal ending theme is The Best Is Yet to Come by Rika Muranaka."
+  }
  },
  "g32716": {
   "summary": {
@@ -539,7 +714,13 @@ window.GAMES_DETAIL = {
    "g22512",
    "g23599",
    "g22508"
-  ]
+  ],
+  "music": {
+   "composer": "Glenn Stafford, Derek Duke, Jason Hayes, Tracy W. Bush",
+   "track": "Terran Theme One",
+   "source": "https://en.wikipedia.org/wiki/StarCraft_(video_game)",
+   "note": "Blizzard sound team; Terran themes primarily Glenn Stafford."
+  }
  },
  "g25097": {
   "summary": {
@@ -559,7 +740,13 @@ window.GAMES_DETAIL = {
    "g24072",
    "g22511",
    "g54528"
-  ]
+  ],
+  "music": {
+   "composer": "Koji Kondo",
+   "track": "Zelda's Lullaby",
+   "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time",
+   "note": ""
+  }
  },
  "g31080": {
   "summary": {
@@ -576,8 +763,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g54172"
-  ]
+   "g54172",
+   "g421698"
+  ],
+  "music": {
+   "composer": "Jerry Martin",
+   "track": "The Sims Theme",
+   "source": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
+   "note": "Martin was lead composer; Buy Mode / Build Mode tracks are also representative."
+  }
  },
  "g22512": {
   "summary": {
@@ -596,7 +790,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g32716",
    "g23599"
-  ]
+  ],
+  "music": {
+   "composer": "Matt Uelmen",
+   "track": "Tristram",
+   "source": "https://en.wikipedia.org/wiki/Diablo_II",
+   "note": ""
+  }
  },
  "g28448": {
   "summary": {
@@ -614,7 +814,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g54403"
-  ]
+  ],
+  "music": {
+   "composer": "Martin O'Donnell, Michael Salvatori",
+   "track": "Halo Theme",
+   "source": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
+   "note": ""
+  }
  },
  "g432": {
   "summary": {
@@ -633,7 +839,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g3498",
    "g28"
-  ]
+  ],
+  "music": {
+   "composer": "Craig Conner",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
+   "note": "Licensed-music radio stations dominate the soundtrack; Craig Conner composed the original score / title music (O mio babbino caro is a licensed Puccini aria used in opening). No single original representative track, so track left empty rather than misattributing a licensed song."
+  }
  },
  "g59184": {
   "summary": {
@@ -650,8 +862,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g52939"
-  ]
+   "g52939",
+   "g52936"
+  ],
+  "music": {
+   "composer": "Yoko Shimomura",
+   "track": "Dearly Beloved",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)",
+   "note": "Hikari / Simple and Clean by Hikaru Utada is the licensed vocal theme song, separate from Shimomura's score."
+  }
  },
  "g23599": {
   "summary": {
@@ -679,7 +898,13 @@ window.GAMES_DETAIL = {
    "g32716",
    "g22512",
    "g22508"
-  ]
+  ],
+  "music": {
+   "composer": "Jason Hayes",
+   "track": "Legends of Azeroth",
+   "source": "https://en.wikipedia.org/wiki/World_of_Warcraft",
+   "note": "Hayes was lead composer at launch; additional music by Tracy W. Bush, Derek Duke and Glenn Stafford."
+  }
  },
  "g13537": {
   "summary": {
@@ -698,7 +923,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g18080",
    "g13536"
-  ]
+  ],
+  "music": {
+   "composer": "Kelly Bailey",
+   "track": "Triage at Dawn",
+   "source": "https://en.wikipedia.org/wiki/Half-Life_2",
+   "note": ""
+  }
  },
  "g56184": {
   "summary": {
@@ -715,8 +946,16 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g3449"
-  ]
+   "g3449",
+   "g53938",
+   "g55132"
+  ],
+  "music": {
+   "composer": "Shusaku Uchiyama, Misao Senbongi",
+   "track": "Serenity",
+   "source": "https://en.wikipedia.org/wiki/Resident_Evil_4",
+   "note": "Save-room theme Serenity is the most recognised piece."
+  }
  },
  "g25057": {
   "summary": {
@@ -732,7 +971,13 @@ window.GAMES_DETAIL = {
    "ja": "同梱分を含め約8,290万本が出荷され、長く「史上最も売れたゲームソフト」の座にあった。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Kazumi Totaka",
+   "track": "Title Theme",
+   "source": "https://en.wikipedia.org/wiki/Wii_Sports",
+   "note": "Wii Sports main / title theme by Totaka."
+  }
  },
  "g13536": {
   "summary": {
@@ -757,9 +1002,15 @@ window.GAMES_DETAIL = {
    }
   ],
   "related": [
-   "g13537",
-   "g18080"
-  ]
+   "g18080",
+   "g13537"
+  ],
+  "music": {
+   "composer": "Kelly Bailey, Mike Morasky",
+   "track": "Still Alive",
+   "source": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+   "note": "Still Alive written and performed by Jonathan Coulton as the ending song; ambient score by Bailey and Morasky."
+  }
  },
  "g4286": {
   "summary": {
@@ -775,7 +1026,13 @@ window.GAMES_DETAIL = {
    "ja": "Metacritic 96点を記録し、多数の年間賞を受賞。シリーズ化され、海底都市ラプチャーはゲーム史に残る舞台の1つになった。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Garry Schyman",
+   "track": "The Ocean on His Shoulders",
+   "source": "https://en.wikipedia.org/wiki/BioShock",
+   "note": "Opening / main theme. Licensed period songs are separate from Schyman's original score."
+  }
  },
  "g4535": {
   "summary": {
@@ -791,7 +1048,13 @@ window.GAMES_DETAIL = {
    "ja": "シリーズ最大級の転機となり、コール オブ デューティは年間売上トップの常連フランチャイズへ成長した。本作はリマスター版も発売されている。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Stephen Barton, Harry Gregson-Williams",
+   "track": "Main Theme",
+   "source": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+   "note": "Gregson-Williams composed the main theme; Barton composed the majority of the score."
+  }
  },
  "g27024": {
   "summary": {
@@ -810,7 +1073,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g25080",
    "g54528"
-  ]
+  ],
+  "music": {
+   "composer": "Mahito Yokota, Koji Kondo",
+   "track": "Gusty Garden Galaxy",
+   "source": "https://en.wikipedia.org/wiki/Super_Mario_Galaxy",
+   "note": "Yokota was lead composer; Kondo contributed several themes including the observatory / title themes."
+  }
  },
  "g5562": {
   "summary": {
@@ -828,7 +1097,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g5679"
-  ]
+  ],
+  "music": {
+   "composer": "Inon Zur",
+   "track": "Main Title",
+   "source": "https://en.wikipedia.org/wiki/Fallout_3",
+   "note": "Licensed Ink Spots song I Don't Want to Set the World on Fire is strongly associated but is not Zur's score, so the original Main Title is listed."
+  }
  },
  "g22509": {
   "summary": {
@@ -846,7 +1121,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g52623"
-  ]
+  ],
+  "music": {
+   "composer": "Daniel Rosenfeld (C418)",
+   "track": "Sweden",
+   "source": "https://en.wikipedia.org/wiki/Minecraft",
+   "note": "Credited as C418."
+  }
  },
  "g5538": {
   "summary": {
@@ -864,7 +1145,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g326243"
-  ]
+  ],
+  "music": {
+   "composer": "Motoi Sakuraba",
+   "track": "Gwyn, Lord of Cinder",
+   "source": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)",
+   "note": "Final boss theme, the score's most celebrated piece."
+  }
  },
  "g5679": {
   "summary": {
@@ -897,7 +1184,13 @@ window.GAMES_DETAIL = {
   ],
   "related": [
    "g5562"
-  ]
+  ],
+  "music": {
+   "composer": "Jeremy Soule",
+   "track": "Dragonborn",
+   "source": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim",
+   "note": "Main theme."
+  }
  },
  "g3498": {
   "summary": {
@@ -916,7 +1209,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g432",
    "g28"
-  ]
+  ],
+  "music": {
+   "composer": "Woody Jackson, Tangerine Dream, The Alchemist, Oh No",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+   "note": "Score composed collaboratively by Tangerine Dream, Woody Jackson, The Alchemist and Oh No for missions; the bulk of listening is licensed radio stations, so no single representative track is forced. Title-associated licensed/score cue is Welcome to Los Santos (original, by Oh No) in the opening."
+  }
  },
  "g3990": {
   "summary": {
@@ -932,7 +1231,13 @@ window.GAMES_DETAIL = {
    "ja": "年間最優秀ゲーム賞を200以上受賞したとされ、シリーズ化とドラマ化で今も新しい観客を獲得し続けている。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Gustavo Santaolalla",
+   "track": "The Last of Us",
+   "source": "https://en.wikipedia.org/wiki/The_Last_of_Us",
+   "note": "Main theme."
+  }
  },
  "g3328": {
   "summary": {
@@ -950,7 +1255,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g324997"
-  ]
+  ],
+  "music": {
+   "composer": "Marcin Przybylowicz, Mikolai Stroinski",
+   "track": "Geralt of Rivia",
+   "source": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
+   "note": "Main theme. Additional music by Piotr Musial; folk band Percival contributed performances."
+  }
  },
  "g13627": {
   "summary": {
@@ -966,7 +1277,15 @@ window.GAMES_DETAIL = {
    "ja": "口コミで広がり大ヒットとなり、キャラクターと楽曲は今も世界中で引用され続ける。日本のゲーム文化（MOTHERシリーズ等）への敬意が、日本のファン層にも強く届いた。"
   },
   "memes": [],
-  "related": []
+  "related": [
+   "g274755"
+  ],
+  "music": {
+   "composer": "Toby Fox",
+   "track": "Megalovania",
+   "source": "https://en.wikipedia.org/wiki/Undertale",
+   "note": "Fox composed the entire soundtrack solo."
+  }
  },
  "g49": {
   "summary": {
@@ -982,7 +1301,13 @@ window.GAMES_DETAIL = {
    "ja": "ペルソナ5関連作の累計は1,000万本を超え（2023年公表）、シリーズ最大の成功になった。アニメ化・舞台化もされている。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Shoji Meguro",
+   "track": "Last Surprise",
+   "source": "https://en.wikipedia.org/wiki/Persona_5",
+   "note": "Battle theme; vocal tracks performed by Lyn Inaizumi."
+  }
  },
  "g22508": {
   "summary": {
@@ -999,9 +1324,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g23599",
-   "g32716"
-  ]
+   "g32716",
+   "g23599"
+  ],
+  "music": {
+   "composer": "Derek Duke, Neal Acree",
+   "track": "Hollywood",
+   "source": "https://en.wikipedia.org/wiki/Overwatch_(video_game)",
+   "note": "Music team led by Derek Duke; Hollywood is an early signature map theme. Main menu theme is Overture / Rally the Heroes in later releases."
+  }
  },
  "g47137": {
   "summary": {
@@ -1017,7 +1348,13 @@ window.GAMES_DETAIL = {
    "ja": "登録プレイヤーは数億人規模に達し、最盛期の月間売上はゲーム史上最大級と報じられた。ポップカルチャーの中心として映画や音楽と日常的に交差している。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Rom Di Prisco, Pinar Toprak",
+   "track": "Lobby Music",
+   "source": "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+   "note": "Di Prisco and Toprak are credited composers for Fortnite (Toprak mainly Save the World / Chapter themes); Battle Royale is dominated by licensed emote music, but the original lobby music is the representative original cue."
+  }
  },
  "g22511": {
   "summary": {
@@ -1036,7 +1373,13 @@ window.GAMES_DETAIL = {
   "related": [
    "g24072",
    "g25097"
-  ]
+  ],
+  "music": {
+   "composer": "Manaka Kataoka, Yasuaki Iwata, Hajime Wakai",
+   "track": "Main Theme",
+   "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+   "note": "Kataoka was sound director / lead composer."
+  }
  },
  "g356714": {
   "summary": {
@@ -1052,7 +1395,13 @@ window.GAMES_DETAIL = {
    "ja": "2020年には月間アクティブプレイヤーが約5億人に達したと報じられ、その年のモバイルダウンロード数で世界首位級になった。"
   },
   "memes": [],
-  "related": []
+  "related": [],
+  "music": {
+   "composer": "Marcus Bromander",
+   "track": "Main Menu Theme",
+   "source": "https://en.wikipedia.org/wiki/Among_Us",
+   "note": "Bromander (PuffballsUnited), Innersloth co-founder, created the game's art, sound and minimal menu music; the game has almost no in-game music by design."
+  }
  },
  "g28": {
   "summary": {
@@ -1069,9 +1418,15 @@ window.GAMES_DETAIL = {
   },
   "memes": [],
   "related": [
-   "g3498",
-   "g432"
-  ]
+   "g432",
+   "g3498"
+  ],
+  "music": {
+   "composer": "Woody Jackson",
+   "track": "See the Fire in Your Eyes",
+   "source": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
+   "note": "Jackson composed the interactive score; vocal songs are by various artists including D'Angelo (Unshaken) and were produced by Daniel Lanois, separate from the score."
+  }
  },
  "g421698": {
   "summary": {
@@ -1089,7 +1444,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g31080"
-  ]
+  ],
+  "music": {
+   "composer": "Yasuaki Iwata, Yumi Takahashi, Shinobu Nagata, Sayako Doi, Masato Ohashi",
+   "track": "Welcome Horizons",
+   "source": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons",
+   "note": "Kazumi Totaka was sound director. Welcome Horizons is the title theme."
+  }
  },
  "g274755": {
   "summary": {
@@ -1107,7 +1468,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g13627"
-  ]
+  ],
+  "music": {
+   "composer": "Darren Korb",
+   "track": "No Escape",
+   "source": "https://en.wikipedia.org/wiki/Hades_(video_game)",
+   "note": "Korb composed the full score and voices Zagreus."
+  }
  },
  "g326243": {
   "summary": {
@@ -1125,7 +1492,13 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g5538"
-  ]
+  ],
+  "music": {
+   "composer": "Tsukasa Saitoh, Shoi Miyazawa, Yuka Kitamura, Yoshimi Kudo, Tai Tomisawa",
+   "track": "Elden Ring",
+   "source": "https://en.wikipedia.org/wiki/Elden_Ring",
+   "note": "Main theme, credited to Tsukasa Saitoh as lead composer."
+  }
  },
  "g324997": {
   "summary": {
@@ -1143,6 +1516,12 @@ window.GAMES_DETAIL = {
   "memes": [],
   "related": [
    "g3328"
-  ]
+  ],
+  "music": {
+   "composer": "Borislav Slavov",
+   "track": "Down by the River",
+   "source": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
+   "note": ""
+  }
  }
 };
