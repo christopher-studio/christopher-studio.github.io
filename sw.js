@@ -221,20 +221,16 @@
    published. VERSION stays "v6" for the same reason as
    above.
 
-   World Model entrances (2026-12-24): the four entrances to
-   the world model (D phase) are published as their own pages —
-   the entrance page itself (/entrance/), the River of Time
-   (/timeline/), the Web of Relations (/relations/) and the
-   Door of Questions (/questions/). The CORE list gains their
-   pages and data files (16 entries: entrance 2, timeline 3,
-   relations 3, questions 8 including the six qdata chunks;
-   the Earth & Life room's four files were registered with the
-   EARTH room note above). The FULL list gains the 26 Earth &
-   Life card photos under /earth/img/, whose publication the
-   EARTH room note anticipated. VERSION stays "v6" for the
-   same reason as above: the change only grows the lists, and
-   a bump would delete the owner's already-saved files on
-   activate.
+   World Model entrances (removed 2026-12-26): the four
+   entrance pages (/entrance/, /timeline/, /relations/,
+   /questions/) were deleted by the owner's decision, and
+   their 30 precache entries (16 pages/data, 2 landing
+   pilots, 12 icons) were removed from the lists in the
+   same change. The relations base data
+   (/shared/relations-data.js) is not part of the removal:
+   the rooms' relation chips keep reading it. VERSION
+   stays "v6": the lists only shrink, and a bump would
+   delete the owner's already-saved files on activate.
 
    MEDICINE body atlas (2026-12-24, owner's decision): the
    interactive cross-section atlas (/medicine-guide/atlas.html
@@ -1460,22 +1456,6 @@ var PRECACHE_URLS = [
 "/vocab/lottie.min.js",
 "/vocab/meanings.js",
 "/vocab/motion.js",
-"/entrance/",
-"/entrance/index.html",
-"/timeline/",
-"/timeline/index.html",
-"/timeline/timeline-data.js",
-"/relations/",
-"/relations/index.html",
-"/relations/relations-data.js",
-"/questions/",
-"/questions/index.html",
-"/questions/qdata-1.js",
-"/questions/qdata-2.js",
-"/questions/qdata-3.js",
-"/questions/qdata-4.js",
-"/questions/qdata-5.js",
-"/questions/qdata-6.js",
  "/anime/relations-addon.js",
  "/art/globe-countries.js",
  "/brain/assets/library-i18n-3.js",
@@ -1717,8 +1697,6 @@ var PRECACHE_URLS = [
  "/portal-views-day.zh.js",
  "/portal-views-day.zht.js",
  "/portal-views.js",
- "/questions/landing-pilot.js",
- "/relations/landing-origin.js",
  "/shared/app-install.js",
  "/shared/artfit.js",
  "/shared/door-gate.js",
@@ -15909,9 +15887,6 @@ var PRECACHE_FULL_URLS = [
  "/earth/img/e10-map.jpg",
  "/earth/img/e11-map.jpg",
  "/earth/img/e12-map.jpg",
- "/entrance/apple-touch-icon.png",
- "/entrance/icon-192.png",
- "/entrance/icon-512.png",
  "/games/img/g13536.webp",
  "/law/apple-touch-icon.png",
  "/law/icon-192.png",
@@ -15955,12 +15930,6 @@ var PRECACHE_FULL_URLS = [
  "/photo-coach/examples/portrait-thirds-before.jpg",
  "/photo-coach/examples/water-low-after.jpg",
  "/photo-coach/examples/water-low-before.jpg",
- "/questions/apple-touch-icon.png",
- "/questions/icon-192.png",
- "/questions/icon-512.png",
- "/relations/apple-touch-icon.png",
- "/relations/icon-192.png",
- "/relations/icon-512.png",
  "/shortcuts/apple-touch-icon.png",
  "/shortcuts/icon-192.png",
  "/shortcuts/icon-512.png",
@@ -16013,9 +15982,6 @@ var PRECACHE_FULL_URLS = [
  "/stars/apple-touch-icon.png",
  "/stars/icon-192.png",
  "/stars/icon-512.png",
- "/timeline/apple-touch-icon.png",
- "/timeline/icon-192.png",
- "/timeline/icon-512.png",
  "/tobacco/img/agarwood.jpg",
  "/tobacco/img/arabica.jpg",
  "/tobacco/img/artificial-sweeteners.jpg",
