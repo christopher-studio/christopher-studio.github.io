@@ -509,5 +509,109 @@ window.__PAPERS_LENS__={
  "10-3402-tellusa-v12i2-9366": {
   "en": "Two findings are kept separate: a systematic variation with season and latitude in the concentration and isotopic abundance of atmospheric carbon dioxide in the northern hemisphere, and, in Antarctica, a small but persistent increase in concentration. Possible causes for the variations are discussed.",
   "ja": "大気中の二酸化炭素の濃度と同位体存在度に「季節と緯度で系統的に変わる」パターンを見つけ、南極では小さく持続的な増加があると分けて報告する書き方に注目したい。変動の原因についての議論が添えられている。"
+ },
+ "10-1175-1520-0469-1967-024-0241-teotaw-2-0-co-2": {
+  "en": "The comparison is the engine: one atmosphere with relative humidity held fixed, another with absolute humidity fixed. Watch the doublings that follow — time to reach equilibrium, surface-temperature sensitivity, and the roughly 2°C warming estimated for doubled CO2 all trace back to water vapour adjusting with temperature.",
+  "ja": "同じ大気を、相対湿度を一定にする場合と絶対湿度を一定にする場合で比べる対比が読みどころ。水蒸気が温度に合わせて変わることで、平衡に達するまでの時間も、地表面温度の太陽定数・二酸化炭素・オゾン・雲量への敏感さもほぼ2倍になり、二酸化炭素が2倍で約2度という見積もりもそこから出てくる。"
+ },
+ "10-1126-science-aax0868": {
+  "en": "Two corpora do different work here: ethnographic texts from a representative sample of societies show music in every society observed, while a discography of recordings lets acoustic features be tested against behavioural contexts such as infant care, healing, dance and love. Note also where the variation sits — more within societies than across them.",
+  "ja": "民族誌の記録と録音のディスコグラフィーという2つの資料が、それぞれ別の役割を担っている点に注目したい。音楽は観察されたすべての社会にあり、乳幼児のケア・癒やし・ダンス・恋愛といった場面と結びつき、違いは社会の間よりも社会の中のほうが大きい。"
+ },
+ "10-1177-002224378001700405": {
+  "en": "Satisfaction is modelled as a function of two things — the expectation held beforehand and how the experience disconfirmed it — and then followed downstream to attitude change and purchase intention. The test is a two-stage field study covering both consumers and nonconsumers of a flu inoculation.",
+  "ja": "満足を「事前の期待」と「体験がその期待とどれだけずれたか」の関数として表すモデルが読みどころ。その満足が態度の変化や購買意図へどうつながるかを、インフルエンザ予防接種を受けた人と受けなかった人の2段階のフィールド調査で確かめている。"
+ },
+ "10-1177-002224299606000203": {
+  "en": "The step this paper insists on is from the aggregate to the individual: service quality was already linked to customer retention overall, so the authors model which specific behaviours signal staying or defecting, and test them in a multicompany study. The quality–intentions link, they find, is not the same across the different dimensions of behavioural intentions.",
+  "ja": "サービスの質と顧客維持の関係は会社全体の水準では知られていたので、この論文は「残るか離れるかを示す個々の行動」に落とし込んで確かめている。複数の企業を対象にした実証で、質と行動意図の結びつきは意図の種類ごとに性質が違うことも示された。"
+ },
+ "10-1177-002224299005400105": {
+  "en": "The premise is in the opening: for the customer, the service encounter often is the service. Using the critical incident method, the authors collected 700 incidents from airline, hotel and restaurant customers and sorted them to isolate the specific employee behaviours that separate very satisfactory encounters from very dissatisfactory ones.",
+  "ja": "「顧客にとって接客の場面こそがサービスそのもの」という出発点に注目したい。航空会社・ホテル・レストランの顧客から集めた700件の出来事をクリティカル・インシデント法で分類し、満足と不満を分けた従業員の具体的な行動を切り分けている。"
+ },
+ "10-1038-nn-2726": {
+  "en": "With no abstract on record, the summaries carry the design: dopamine release was tracked with PET and fMRI in the same listeners, and the two phases of musical pleasure separated anatomically — the caudate more involved while anticipating the peak, the nucleus accumbens more involved while experiencing it.",
+  "ja": "要旨が公開されていないため、要約が示す設計が手がかりになる。同じ聴き手でPETとfMRIを使い、音楽のピークを予期する段階では尾状核、実際に味わう段階では側坐核の関与が大きいという、解剖学的に分かれたドーパミン放出を捉えている。"
+ },
+ "10-1073-pnas-191355898": {
+  "en": "The music was chosen by the subjects themselves — pieces that gave them 'chills' — and PET blood-flow changes were read alongside heart rate, muscle and respiration measures as the chills intensified. The regions that responded, including the ventral striatum, amygdala and orbitofrontal cortex, are the same ones known to respond to food, sex and drugs of abuse.",
+  "ja": "被験者自身が選んだ「背筋がぞくっとする」音楽を使い、PETで脳血流を測りながら心拍・筋電図・呼吸の変化も対応づけている点が読みどころ。反応した腹側線条体・扁桃体・眼窩前頭皮質などは、食物や性、乱用薬物にも反応する報酬の領域だった。"
+ },
+ "10-4007-annals-2014-179-3-7": {
+  "en": "The claim is a bound, not a pattern: the liminf of consecutive prime gaps is below 7×10^7, so gaps that small recur no matter how far out the primes go. The proof refines the Goldston–Pintz–Yıldırım work on small gaps, and its major ingredient is a stronger Bombieri–Vinogradov theorem that applies only when the moduli are free of large prime divisors.",
+  "ja": "主張は「差が70000000より小さい素数の組が繰り返し現れる」という上限の証明である点に注目したい。証明はゴールドストン、ピンツ、ユルドゥルムの小さい間隔の研究を精密化したもので、要点は法が大きな素因子を持たない場合に使える、強化版のボンビエリ＝ヴィノグラードフの定理にある。"
+ },
+ "10-1215-ijm-1256049011": {
+  "en": "This is Part I of the four-colour proof, and its title names the technique: discharging. The record's own history sets the stage — Kempe's chain argument worked for four-sided regions but failed for five, as Heawood showed in 1890, while still proving five colours suffice and narrowing any minimal counterexample to maps where a pentagon must appear.",
+  "ja": "四色証明の第1部で、タイトルが手法の名前「放電（ディスチャージング）」を掲げている点に注目したい。前段として、ケンプ鎖の議論は五角形で破れたものの5色で足りることと、最小の反例は五角形を含む地図に絞れることが、証明の出発点になっている。"
+ },
+ "10-1038-nature13673": {
+  "en": "With no abstract on record, the summaries give the sample: nine ancient genomes — a roughly 7,000-year-old farmer from Stuttgart and eight roughly 8,000-year-old hunter-gatherers from Luxembourg and Sweden — read against 2,345 present-day people. Two ancestral populations could not account for the data; three were needed.",
+  "ja": "要旨が公開されていないため、要約が示す標本が手がかりになる。約7000年前の農耕民1個体と約8000年前の狩猟採集民8個体の古代ゲノムを、現在の2345人と比べた分析で、祖先集団は2つでは足りず、西ヨーロッパ狩猟採集民・古代北ユーラシア人・初期ヨーロッパ農耕民の3つが必要になった。"
+ },
+ "10-1126-science-1219669": {
+  "en": "Two origin stories are put to a phylogenetic test: the Pontic steppe, spread by Kurgan pastoralists, against Anatolia, spread with farming. The authors model the family's geographical expansion the way biologists model species, and the analysis supports Anatolia, with an origin between 7,000 and 10,000 years ago — timed with the spread of agriculture.",
+  "ja": "ポントス・ステップ起源説とアナトリア起源説という2つの仮説を、生物の系統解析の方法で検証している点が読みどころ。言語の地理的な広がりをモデル化した結果はアナトリア起源を支持し、時期は7000年前から10000年前で、農耕の広がりと重なるとされた。"
+ },
+ "10-1086-261856": {
+  "en": "Cities are the laboratory for growth theory: if knowledge spillovers drive growth and work best where communication is dense, industry growth across 170 U.S. cities, 1956–1987, should show it. What encouraged employment growth was local competition and urban variety, not regional specialization — spillovers between industries, as Jacobs argued.",
+  "ja": "知識の波及が成長を生むなら、それが効く都市で確かめられるはずだという検証の設計に注目したい。アメリカ170都市の1956年から1987年のデータで雇用成長を促したのは、地域の専門化ではなく地元の競争と産業の多様さで、波及は産業の内部より産業の間に起きるというジェイコブズの考えと合った。"
+ },
+ "10-1126-science-1151419": {
+  "en": "After a century of effort, Batty argues, cities are still poorly understood — but the emerging picture is of a complex system growing mainly from the bottom up, its size and shape following scaling laws born of competition for space. The lens is the synthesis: urban economics and transport joined to network science, allometry and fractal geometry.",
+  "ja": "都市は主に下から育つ複雑系で、大きさと形は空間をめぐる競争から生じるスケーリング則に従う、という見取り図が読みどころ。都市経済学と交通行動を、ネットワーク科学・アロメトリー成長・フラクタル幾何学と結ぶ統合的な理論の試みとして読める。"
+ },
+ "10-1038-415137a": {
+  "en": "With no abstract on record, the summaries define the puzzle and its proposed key: humans cooperate with unrelated strangers they may never meet again, and altruistic punishment — paying a cost to punish non-cooperators, with no material benefit — is tested as the motive. Cooperation flourished when punishment was possible and collapsed when it was excluded.",
+  "ja": "要旨が公開されていないため、要約が示す問いと鍵が手がかりになる。二度と会わない他人とも協力する人間の謎に対し、自分に利益がなく費用だけかかる「利他的懲罰」が鍵として実験で試され、罰が可能な条件では協力が栄え、排除された条件では崩壊した。"
+ },
+ "10-1073-pnas-15-3-168": {
+  "en": "Hubble frames this as a re-examination, deliberately restricted to nebular distances 'believed to be fairly reliable'. The chain of inference is the lens: distances rest on absolute-luminosity criteria for recognisable stars, above all the Cepheid period–luminosity relation and its zero point, with novae and blue stars only checking the order of the distances.",
+  "ja": "「かなり信頼できると考えられる距離だけに基づく再検討」と自ら限定している点に注目したい。距離はセファイド変光星の周期・光度関係とそのゼロ点を土台に、型の分かる星の絶対光度の基準で決まり、新星や青い星は桁の確認にとどまるという、推論の連なりが読みどころ。"
+ },
+ "10-1038-217709a0": {
+  "en": "With no abstract on record, the summaries preserve the report's caution: a rapidly, regularly pulsating radio source, apparently local to the galaxy rather than extragalactic, and two candidate explanations left open — oscillation of a white dwarf or of a neutron star. The paper reports the signal and its puzzle, not a settled identity.",
+  "ja": "要旨が公開されていないため、要約が残す報告の慎重さが読みどころになる。速く規則正しく脈打つ電波源は銀河の外ではなく中にある局所的な天体と見られ、正体は白色矮星か中性子星の振動という2つの候補が挙げられたままにされている。"
+ },
+ "10-1364-josa-61-000001": {
+  "en": "The paradox is stated at the outset: colour sensations track reflectance, even though the light reaching the eye is reflectance multiplied by illumination. Retinex theory's answer is a visual system that never measures flux — three independent cone systems, for long, middle and short wavelengths, each forming its own lightness image, with colour arising from comparing them.",
+  "ja": "出発点の逆説に注目したい。目に届く光の量は反射率と照明の積で決まるのに、色の感覚は反射率と強く結びついている。レチネックス理論は、光の量を測らない仕組みとして、長・中・短波長ごとの3つの錐体系が別々に明度の像を作り、その比較から色が生じると説明する。"
+ },
+ "10-1109-34-730558": {
+  "en": "Modelled on the early primate visual system, the system first compresses a scene into a single topographical saliency map built from multiscale image features, then lets a dynamical neural network visit locations in decreasing order of saliency. Scene understanding is thereby broken into the rapid selection of conspicuous spots for detailed analysis.",
+  "ja": "初期霊長類の視覚系に着想を得て、場面をまず多重スケールの画像特徴から1枚の顕著性マップにまとめ、動的な神経ネットワークが顕著性の高い順に場所を選んでいく設計が読みどころ。場面理解という大きな課題を、目立つ場所の素早い選択へ分解している。"
+ },
+ "10-1037-a0023467": {
+  "en": "The shake never changes — 380 calories on both occasions, for 46 participants — only the story does: a 620-calorie 'indulgent' shake or a 140-calorie 'sensible' one. Ghrelin then fell dramatically more steeply under the indulgent mindset, and satiety matched what participants believed they had consumed, not what they actually had.",
+  "ja": "46人が飲んだのは2回とも同じ380キロカロリーのシェイクで、変わったのは620キロカロリーの「贅沢」か140キロカロリーの「控えめ」かという提示だけだった点が読みどころ。満腹ホルモンのグレリンは贅沢だと思う条件で急激に下がり、満腹感も実際の栄養ではなく本人の思い込みに一致した。"
+ },
+ "10-1038-nature05401": {
+  "en": "With no abstract on record, the summaries present a review with a definite verdict on taste coding: against the idea that each taste cell responds broadly and quality is read from patterns, the evidence points the other way — sweet, sour, bitter, salty and umami are each detected by distinct cell types with their own receptors, separated at the tongue itself.",
+  "ja": "要旨が公開されていないため、要約が示す総説としての結論が手がかりになる。1つの味細胞が広く反応し組み合わせで味を分けるという見方に対し、甘味・酸味・苦味・塩味・うま味はそれぞれ専用の受容体を持つ別種の細胞が担い、味の区別は舌の段階から始まっていると整理している。"
+ },
+ "10-1287-mksc-1040-0071": {
+  "en": "Word of mouth is hard to study for three stated reasons — it is exchanged privately, what to measure is unclear, and it is itself an outcome of past sales. The authors take online conversations as the observable trace, using Usenet for new TV shows of 1999–2000, and find that how widely conversation disperses across communities helps explain ratings.",
+  "ja": "口コミは私的な会話で交わされ、何を測るべきかも曖昧で、しかも過去の売上の結果でもあるという3つの難しさを、オンラインの会話を観察可能な痕跡にすることで乗り越えようとしている。新テレビ番組について、会話のコミュニティ間への分散が視聴率の説明力を持った。"
+ },
+ "10-1098-rsta-1921-0006": {
+  "en": "The paper grew out of a practical investigation at the Royal Aircraft Establishment — how surface scratches and treatments such as filing, grinding and polishing affect metal parts under repeated loads. From fatigue tests Griffith argues a scratched part's safe load range should follow two rupture hypotheses: failure when maximum tensile stress, or maximum extension, passes a critical value.",
+  "ja": "出発点は、表面処理が繰り返し荷重を受ける金属部品の強度をどう変えるかという実務的な調査だった。疲労試験から、傷のある部品の安全な荷重範囲は、最大引張応力か最大の伸びが臨界値を超えると壊れるという2つの破壊仮説で見積もれるはずだと論じている。"
+ },
+ "10-1103-physrev-74-230": {
+  "en": "With no abstract on record, the summaries describe the device: a germanium block carrying two point-contact electrodes, emitter and collector, set very close together, with a large-area contact beneath. A small change in emitter current draws a corresponding change in collector current — over 20 decibels of power gain in the circuit shown.",
+  "ja": "要旨が公開されていないため、要約が示す装置の姿が手がかりになる。ゲルマニウムのブロックにエミッタとコレクタの点接触電極をごく近づけて置いた三要素の装置で、エミッタ電流の小さな変化がコレクタ電流の対応する変化を生み、図の回路では20デシベルを超える電力利得が得られた。"
+ },
+ "10-1017-s0140525x0999094x": {
+  "en": "This target article argues that talk of universals has misled cognitive science into picturing all languages as built to one pattern. Confronting the world's 6,000 to 8,000 languages, the authors find universals holding for all languages to be vanishingly few, with diversity at almost every level — sound, meaning and syntax.",
+  "ja": "「言語はすべて共通のパターンで作られている」という印象こそが誤解だという主張に注目したい。世界の6000から8000の言語を直視すると、すべての言語に当てはまる普遍的特徴は驚くほど少なく、音・意味・統語のほぼあらゆる水準に多様性があるという。"
+ },
+ "10-1126-science-aam6960": {
+  "en": "The abstract on record is a single sentence, and it carries the whole claim: computer code based on continual re-solving beats human professional poker players at heads-up no-limit poker. The lens is what makes the game hard for a machine — a two-player contest of hidden information, where decisions must be made without seeing the opponent's cards.",
+  "ja": "要旨は一文だけで、「問題の継続的な再解決に基づくプログラムが、二人対戦のノーリミット・ポーカーで人間のプロ選手を打ち負かした」という主張のすべてを担っている。相手の手札が見えない不完全情報のゲームで判断する難しさが、この成果の読みどころになる。"
+ },
+ "10-1098-rspb-1979-0086": {
+  "en": "The target is a research programme, not a single finding: adaptationism breaks an organism into unitary traits and tells an adaptive story for each, with trade-offs as the only brake on perfection. Against it, organisms must be analysed as integrated wholes, whose Baupläne — constrained by heritage, development and architecture — can delimit change more than selection does.",
+  "ja": "批判の相手は個別の発見ではなく、生物を形質ごとに分けて適応の物語を作る「適応主義」という研究の進め方そのものにある。対案は生物を統合された全体として見ることで、系統的遺産・発生の経路・全体の建築様式に制約された体の基本設計が、変化の進路を決めるうえで選択より重要になることがあるという。"
  }
 };
