@@ -109,13 +109,13 @@
     var mySeq = ++renderSeq;
     Promise.all([
       load("source-links.json"), load("voice-actors.json"), load("studio-index.json"),
-      load("seichi.json"), load("theme-song-links.json")
+      load("seichi.json"), load("theme-song-links.json"), load("comics-source-map.json")
     ]).then(function (ds) {
       if (mySeq !== renderSeq) return; /* superseded by a newer render */
       var cur = (typeof MCUR !== "undefined" && MCUR) ? MCUR : window.MCUR;
       if (!cur || cur.kind !== "work" || cur.id !== wid) return;
       body.querySelectorAll(".re-anime-elements").forEach(function (x) { x.remove(); });
-      var src = ds[0], va = ds[1], studios = ds[2], seichi = ds[3], theme = ds[4];
+      var src = ds[0], va = ds[1], studios = ds[2], seichi = ds[3], theme = ds[4], cmap = ds[5];
       var W = (window.ANIME_WORKS || []).filter(function (w) { return w.id === wid; })[0];
       var html = "";
       // (1) original work
@@ -128,7 +128,14 @@
           var medium = lang() === "ja" ? (a.mediumJa || a.medium || "") : (a.medium || a.mediumJa || "");
           return '<div class="re-row"><span class="re-chip">' + esc(medium) + '</span> ' +
             esc(name) + '</div>';
-        }).join("") + '<div class="re-src">Kitsu</div></div>';
+        }).join("") + (function () {
+          var cm = cmap && cmap[wid];
+          if (!cm || !cm.length) return "";
+          return '<div class="re-row">' + cm.map(function (e) {
+            var nm = lang() === "ja" ? (e.titleJa || e.titleEn) : (e.titleEn || e.titleJa);
+            return '<a class="re-chip re-link" href="../comics/?card=i' + e.i + '">' + esc(nm) + ' (COMICS)</a>';
+          }).join(" ") + '</div>';
+        })() + '<div class="re-src">Kitsu</div></div>';
       }
       // (2) voice actors -> other works
       if (va && va.index && va.perWork && va.perWork[wid]) {
