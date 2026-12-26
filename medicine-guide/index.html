@@ -1055,8 +1055,7 @@
       }, true);
     })();
     </script>
-    <script src="ing.js"></script>
-<script src="flipside.js"></script>
+    <script src="flipside.js"></script>
 <script src="map3d-ids.js"></script>
 <script src="core-data.js"></script>
 
@@ -1185,10 +1184,14 @@
     });
     return new XMLSerializer().serializeToString(svg);
   }
-  try{
-    Object.keys(STRUCT).forEach(function(k){ if(STRUCT[k] && STRUCT[k].svg) STRUCT[k].svg = normalize(STRUCT[k].svg); });
-    Object.keys(XSTRUCT).forEach(function(k){ XSTRUCT[k] = normalize(XSTRUCT[k]); });
-  }catch(e){ /* display-only enhancement: originals remain valid */ }
+  function structNormalizeRun(){
+    try{
+      Object.keys(STRUCT).forEach(function(k){ if(STRUCT[k] && STRUCT[k].svg) STRUCT[k].svg = normalize(STRUCT[k].svg); });
+      Object.keys(XSTRUCT).forEach(function(k){ XSTRUCT[k] = normalize(XSTRUCT[k]); });
+    }catch(e){ /* display-only enhancement: originals remain valid */ }
+  }
+  window.__structNormalizeRun = structNormalizeRun;
+  structNormalizeRun();
 })();
 </script>
 <script type="text/plain" id="famousSrc"></script>

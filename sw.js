@@ -925,7 +925,7 @@ var PRECACHE_URLS = [
  "/medicine-guide/",
  "/medicine-guide/adoption.css",
  "/medicine-guide/adoption.js",
- "/medicine-guide/core-data.js",
+ "/medicine-guide/core-data.js",  "/medicine-guide/core-lazy.js",
  "/medicine-guide/emergency.html",
  "/medicine-guide/gap-data.js",
  "/medicine-guide/gapview.js",
