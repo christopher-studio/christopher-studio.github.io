@@ -1,0 +1,12 @@
+{
+ "parts": [
+  ".muse-ingest/chunks/library-data.js.part000.b64",
+  ".muse-ingest/chunks/library-data.js.part001.b64",
+  ".muse-ingest/chunks/library-data.js.part002.b64",
+  ".muse-ingest/chunks/library-data.js.part003.b64",
+  ".muse-ingest/chunks/library-data.js.part004.b64",
+  ".muse-ingest/chunks/library-data.js.part005.b64"
+ ],
+ "sha256": "c0d1268495c4572daeb2088784b150ca6de84b2ab800f901f94ecfe1651ee1e6",
+ "target": "brain/assets/library-data.js"
+}
