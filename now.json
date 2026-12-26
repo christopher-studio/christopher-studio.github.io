@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T08:05:39.738Z",
+ "generatedAt": "2026-12-26T11:48:13.599Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -352,7 +352,7 @@
     "ja": "英語圏チャートの今",
     "en": "Charting now in English-language charts"
    },
-   "startsAt": "2026-12-25T00:00:00Z",
+   "startsAt": "2026-12-26T00:00:00Z",
    "strength": 0.6,
    "decay": {
     "type": "exp",
@@ -373,43 +373,6 @@
      "reason": {
       "ja": "英語圏のチャートで今まさに季節の頂点にいる声です。SOUND のカードへ。",
       "en": "The English-language chart signal points at the season's defining voice in SOUND."
-     }
-    }
-   ]
-  },
-  {
-   "id": "trend-music-ja-2026w52",
-   "category": "music",
-   "layer": "lang",
-   "cc": [],
-   "lang": [
-    "ja"
-   ],
-   "name": {
-    "ja": "日本のチャートの今",
-    "en": "Charting now in Japan"
-   },
-   "startsAt": "2026-12-25T00:00:00Z",
-   "strength": 0.6,
-   "decay": {
-    "type": "exp",
-    "halfLifeDays": 3
-   },
-   "candidates": [
-    {
-     "room": "sound",
-     "href": "https://christopher-studio.github.io/sound/?card=song-43",
-     "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
-     "title": {
-      "ja": "Mariah Carey",
-      "en": "Mariah Carey"
-     },
-     "aliases": [
-      "マライア・キャリー"
-     ],
-     "reason": {
-      "ja": "日本のチャートでも上位にいる、この季節の声です。SOUND のカードへ。",
-      "en": "Charting near the top in Japan too — the season's defining voice in SOUND."
      }
     }
    ]
