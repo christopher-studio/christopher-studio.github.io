@@ -1,7 +1,1 @@
-{
- "target": "games/img/g421698.webp",
- "sha256": "6bc22662209d9db5c7b089dedfcd62cb94c95f270a3f2c52bd51769b8f0c4e13",
- "parts": [
-  ".muse-ingest/chunks/games_img_g421698.webp.part000.b64"
- ]
-}
+{"target":"medicine-guide/body3d-assets/body3d-atlas-data-muscle.js","sha256":"5b683b9944d273afc0047f33f87f08010226421bd958272c57acdbef44980275","parts":[".muse-ingest/chunks/body3d-atlas-data-muscle.js.part000.b64",".muse-ingest/chunks/body3d-atlas-data-muscle.js.part001.b64",".muse-ingest/chunks/body3d-atlas-data-muscle.js.part002.b64",".muse-ingest/chunks/body3d-atlas-data-muscle.js.part003.b64",".muse-ingest/chunks/body3d-atlas-data-muscle.js.part004.b64"]}
