@@ -482,10 +482,8 @@ table.cmp .cnm2{font-family:var(--serif);font-weight:700;font-size:15px;color:va
   border:1px solid var(--glass-brd);border-radius:18px;box-shadow:0 34px 70px rgba(0,0,0,.6),inset 0 1px 0 var(--glass-hi);
   animation:sheetinD .32s cubic-bezier(.32,.72,0,1) both}
 @keyframes sheetinD{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}}
-/* the signature motion: the pack itself grows into the record (FLIP /
-   shared-element via View Transitions; plain sheet-in is the fallback) */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
-::view-transition-old(packhero),::view-transition-new(packhero){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+/* the signature motion: the pack itself grows into the record (manual
+   FLIP clone, see flyHero; .vt keeps the panel still while it flies) */
 #detail.vt .dpanel{animation:none}
 .dhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
   padding:calc(64px + env(safe-area-inset-top,0px)) 16px 12px;
@@ -1174,8 +1172,43 @@ function showDetail(){
   document.getElementById("dpanel").scrollTop=0;
   document.body.style.overflow="hidden";
 }
-/* the signature motion: the pack grows into the record (View Transitions
-   FLIP; unsupported engines and reduced-motion fall back to the sheet-in) */
+/* Manual FLIP hero flight (2026-12-25): the detail is already open and
+   usable; a clone of the tapped pack image flies from the card to the
+   hero slot with the old morph's timing (.5s, cubic-bezier(.16,1,.3,1)).
+   Replaces document.startViewTransition: capturing a full-page snapshot
+   of the 813-card wall froze the open for seconds and the transition
+   intermittently aborted, leaving the tap feeling dead. */
+function flyHero(srcIm,det){
+  var hero=document.querySelector("#dbody .dhero .im");
+  if(!hero){det.classList.remove("vt");return;}
+  var sr=srcIm.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+  if(!sr.width||!sr.height||!hr.width||!hr.height){det.classList.remove("vt");return;}
+  var cl=srcIm.cloneNode(true);
+  cl.removeAttribute("id");
+  var cim=cl.querySelector?cl.querySelector("img"):null;
+  if(cim)cim.style.cssText="width:100%;height:100%;object-fit:contain;display:block";
+  cl.style.cssText="position:fixed;left:"+sr.left+"px;top:"+sr.top+"px;width:"+sr.width+"px;height:"+sr.height
+    +"px;margin:0;padding:0;z-index:1001;pointer-events:none;transform-origin:0 0;overflow:hidden;"
+    +"display:flex;align-items:center;justify-content:center";
+  hero.style.visibility="hidden";
+  document.body.appendChild(cl);
+  var fin=false;
+  var cleanup=function(){
+    if(fin)return;fin=true;
+    hero.style.visibility="";
+    if(cl.parentNode)cl.parentNode.removeChild(cl);
+    det.classList.remove("vt");
+  };
+  requestAnimationFrame(function(){
+    cl.style.transition="transform .5s cubic-bezier(.16,1,.3,1)";
+    cl.style.transform="translate("+(hr.left-sr.left)+"px,"+(hr.top-sr.top)+"px)"
+      +" scale("+(hr.width/sr.width)+","+(hr.height/sr.height)+")";
+  });
+  cl.addEventListener("transitionend",cleanup);
+  setTimeout(cleanup,650);
+}
+/* the signature motion: the pack grows into the record (manual FLIP
+   clone via flyHero; reduced-motion falls back to the plain sheet-in) */
 /* detail-to-detail back stack (2026-12-22): in-detail [data-open] hops
    (family head / variants) push the current record; the back button in
    the detail head pops one step. Closing resets the stack. */
@@ -1208,22 +1241,11 @@ function openDetail(id,srcEl){
     if(srcEl.closest&&srcEl.closest(".vitrine"))srcIm=document.querySelector("#vitrine .vit-im");
     else if(srcEl.querySelector)srcIm=srcEl.querySelector(".im");
   }
-  if(!RM&&srcIm&&document.startViewTransition){
+  fillDetail(b);
+  if(!RM&&srcIm){
     var det=document.getElementById("detail");
-    srcIm.style.viewTransitionName="packhero";
-    var t=document.startViewTransition(function(){
-      fillDetail(b);det.classList.add("vt");showDetail();
-      var h=document.querySelector("#dbody .dhero .im");
-      if(h)h.style.viewTransitionName="packhero";
-    });
-    var done=function(){
-      srcIm.style.viewTransitionName="";
-      var h=document.querySelector("#dbody .dhero .im");
-      if(h)h.style.viewTransitionName="";
-      det.classList.remove("vt");
-    };
-    if(t.finished&&t.finished.finally)t.finished.finally(done);else setTimeout(done,700);
-  }else{fillDetail(b);showDetail();}
+    det.classList.add("vt");showDetail();flyHero(srcIm,det);
+  }else showDetail();
 }
 function setView(v){
   state.view=v;
