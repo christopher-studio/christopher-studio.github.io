@@ -346,7 +346,15 @@
    a failure is skipped, recorded, and resurfaces only in the
    failed list the progress reply carries. VERSION stays "v6"
    for the same reason as above: no cache names change, and a
-   bump would delete the owner's already-saved library. */
+   bump would delete the owner's already-saved library.
+
+   Portal-late scripts (2026-12-26): the speed program's stage 3
+   split seven of the portal document's inline blocks (107,320B)
+   into deferred /portal-late/*.js files (commit 47f7d88b). They
+   join the CORE list below so the portal's deferred scripts are
+   part of the offline library like every other portal script.
+   List growth only — VERSION stays "v6" for the same reason as
+   the list-growth notes above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -1739,6 +1747,13 @@ var PRECACHE_URLS = [
  "/portal-views-day.zh.js",
  "/portal-views-day.zht.js",
  "/portal-views.js",
+ "/portal-late/account-sync.js",
+ "/portal-late/door-magnet.js",
+ "/portal-late/lines-left.js",
+ "/portal-late/liquid-glass.js",
+ "/portal-late/mikata.js",
+ "/portal-late/pull-refresh.js",
+ "/portal-late/spotlight-judge.js",
    "/shared/app-install.js",
  "/shared/artfit.js",
  "/shared/door-gate.js",
