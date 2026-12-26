@@ -105,6 +105,17 @@
   .works .wrow .wm{margin-top:6px}
   footer{max-width:1100px;margin:0 auto;padding:0 16px 44px;color:var(--muted);font-size:12px;line-height:1.8}
   .empty{color:var(--muted);padding:34px 0;text-align:center;font-size:14px}
+
+  /* ===== 今日のネット文化（日次スポットライト・追加のみ） ===== */
+  .dspot{display:flex;gap:14px;align-items:center;width:calc(100% - 32px);max-width:1068px;margin:14px auto 0;background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--text);font:inherit;}
+  .dspot .dph{position:relative;flex:0 0 104px;width:104px;height:78px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .dspot .dph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .dspot .dog{position:relative;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);padding:0 6px;text-align:center;}
+  .dspot .dtx{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .dspot .dlab{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700;}
+  .dspot .dtt{font-size:19px;font-weight:800;line-height:1.35;}
+  .dspot .dsub{font-size:12.5px;color:var(--muted);}
+
 </style>
 </head>
 <body>
@@ -115,6 +126,10 @@
   <p class="sub" id="roomSub"></p>
   <div class="langbar" id="langbar"></div>
 </header>
+  <button class="dspot" id="dailySpot">
+    <span class="dph"></span>
+    <span class="dtx"><span class="dlab"></span><span class="dtt"></span><span class="dsub"></span></span>
+  </button>
 <div class="studywrap">
   <button class="studybtn" id="studyBtn" aria-expanded="false"></button>
   <section class="study" id="study" style="display:none"></section>
@@ -515,6 +530,37 @@ if(h){ var found=false; RECORDS.forEach(function(r){ if(r.slug===h) found=true; 
   else init();
 
   window.LayerLangTab = { attach: attach, version: 1 };
+})();
+</script>
+<script>
+/* 今日のネット文化 — 日付シードで正本カード（NETCULT.records）から1件を決定的に選ぶ日次スポットライト。タップで壁のタイル経由で詳細へ着地する。 */
+(function(){
+  var LBL={ja:'今日のネット文化',en:"Today's Net Culture",ko:'오늘의 넷 문화',es:'La cultura de internet de hoy',fr:'La culture internet du jour',zh:'今日网络文化',zht:'今日網路文化',pt:'A cultura da internet de hoje',de:'Die Netzkultur des Tages',it:'La cultura di internet di oggi'};
+  var D=window.NETCULT; var box=document.getElementById('dailySpot');
+  if(!D||!box) return;
+  var POOL=D.records||[]; if(!POOL.length) return;
+  var d=new Date();var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();var pick=(Math.imul(seed,2654435761)>>>0)%POOL.length;
+  var rec=POOL[pick];
+  function lang(){ try{ return localStorage.getItem('netcult-lang')||'ja'; }catch(e){ return 'ja'; } }
+  function L(o){ if(!o) return ''; var l=lang(); return o[l]||o.en||o.ja||o.original||''; }
+  function render(){
+    box.querySelector('.dlab').textContent=LBL[lang()]||LBL.en;
+    box.querySelector('.dtt').textContent=L(rec.name);
+    box.querySelector('.dsub').textContent=[L(D.eraLabel[rec.era]),L(D.catLabel[rec.category]),L(rec.originCulture&&rec.originCulture.label)].filter(Boolean).join(' ・ ');
+    var ph=box.querySelector('.dph'); ph.innerHTML='';
+    ph.style.background='linear-gradient(135deg,'+((rec.colors&&rec.colors[0])||'#333')+','+((rec.colors&&rec.colors[1])||'#555')+')';
+    if(rec.img&&rec.img.src){ var im=document.createElement('img'); im.src=rec.img.src; im.alt=''; im.onerror=function(){ im.remove(); }; ph.appendChild(im); }
+    var og=document.createElement('span'); og.className='dog'; og.textContent=rec.name.original||''; ph.appendChild(og);
+  }
+  render();
+  document.addEventListener('click',function(){ setTimeout(render,40); });
+  box.addEventListener('click',function(e){
+    e.stopPropagation();
+    var tiles=document.querySelectorAll('#wall .tile');
+    var tile=tiles[POOL.indexOf(rec)];
+    if(tile){ var og=tile.querySelector('.orig'); if(og&&og.textContent===(rec.name.original||'')){ tile.click(); return; } }
+    location.hash=rec.slug; location.reload();
+  });
 })();
 </script>
 </body>
