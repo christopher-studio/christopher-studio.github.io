@@ -4016,8 +4016,8 @@ const TRAVEL_LAW = {
      "en": "Hong Kong"
     },
     "lawDelta": {
-     "en": "Hong Kong is a Special Administrative Region under 'one country, two systems', with a common-law legal system. Currency, immigration and customs are separate from the mainland, and crossing the boundary counts as an international move.",
-     "ja": "香港は「一国二制度」の特別行政区で、法体系は英米法系。本土とは通貨・入国・関税が別で、境界を越える移動は国際移動として扱われる。"
+     "en": "Hong Kong is a Special Administrative Region under 'one country, two systems', with a common-law legal system. Currency, immigration and customs are separate from the mainland, and crossing the boundary counts as an international move.Hong Kong is a Special Administrative Region with an immigration system separate from mainland China; holders of ordinary Japanese passports may stay visa-free for up to 90 days for short visits such as tourism. The currency is the Hong Kong dollar (HKD), distinct from the renminbi, traffic drives on the left, and plugs are the British-style Type G. One country, two systems appears concretely in entry, currency and transport.",
+     "ja": "香港は「一国二制度」の特別行政区で、法体系は英米法系。本土とは通貨・入国・関税が別で、境界を越える移動は国際移動として扱われる。香港は中国本土とは別の入境制度を持つ特別行政区で、日本の一般旅券保持者は観光等の短期滞在であれば90日までビザなしで滞在できます。通貨は香港ドル（HKD）で人民元とは別であり、車は左側通行、電源プラグは英国式のGタイプです。本土とは制度が異なる「一国二制度」の具体例が、入境・通貨・交通の各面に表れています。"
     },
     "override": {
      "visa": {
@@ -4077,8 +4077,8 @@ const TRAVEL_LAW = {
      "en": "Okinawa"
     },
     "lawDelta": {
-     "en": "The legal system is the same as mainland Japan. Local cautions: US military facilities have off-limits areas scattered around — do not cross marked boundaries. Some waters restrict collecting coral and shells under local ordinances and fishing rights.",
-     "ja": "法制度は本土と同じ。固有の注意として、米軍施設の立入禁止区域が点在し、境界の標識を越えないこと。サンゴや貝などの自然物の採取が条例・漁業権で制限される海域がある。"
+     "en": "The legal system is the same as mainland Japan. Local cautions: US military facilities have off-limits areas scattered around — do not cross marked boundaries. Some waters restrict collecting coral and shells under local ordinances and fishing rights.Okinawa has reduced liquor taxes under special measures following its reversion to Japan, keeping taxes on awamori and prefecture-brewed beer lower than on the mainland, though rates and coverage are being reviewed. The system is known for supporting local producers such as awamori distilleries and Orion Breweries. Together with island brewing culture, it is an area where institutional differences from the mainland show in food and industry.",
+     "ja": "法制度は本土と同じ。固有の注意として、米軍施設の立入禁止区域が点在し、境界の標識を越えないこと。サンゴや貝などの自然物の採取が条例・漁業権で制限される海域がある。沖縄県には復帰特別措置に基づく酒税の軽減があり、泡盛や県産ビールにかかる酒税が本土より低く抑えられてきました（軽減の割合や対象は見直しが進んでいます）。この制度は泡盛の蔵元やオリオンビールなど県産酒類の産業を支える仕組みとして知られます。あわせて離島の酒造文化とも結びつき、食と産業の面で本土との制度差が表れる分野です。"
     },
     "override": null
    },
@@ -4103,8 +4103,8 @@ const TRAVEL_LAW = {
      "en": "Hawaii"
     },
     "lawDelta": {
-     "en": "Hawaii-specific rules: state law bans the sale of sunscreens containing oxybenzone and similar chemicals to protect coral reefs (in force since 2021). An agriculture declaration form must be completed on the arriving flight; fruits and plants are subject to declaration and inspection. The state levy is a general excise tax (GET) of about 4% (plus county surcharges).",
-     "ja": "ハワイ州の固有ルール：サンゴへの有害性から、オキシベンゾン等を含む日焼け止めの販売が州法で禁止されている（2021年施行）。到着便の機内で農産物申告書の記入が必要で、果物・植物の持ち込みは申告・検査の対象。州の消費税は一般消費税（GET）として約4%台（郡の追加あり）。"
+     "en": "Hawaii-specific rules: state law bans the sale of sunscreens containing oxybenzone and similar chemicals to protect coral reefs (in force since 2021). An agriculture declaration form must be completed on the arriving flight; fruits and plants are subject to declaration and inspection. The state levy is a general excise tax (GET) of about 4% (plus county surcharges).Hawaii state law restricts the sale of sunscreens containing ingredients such as oxybenzone, noted for effects on coral, and reef-safe products are widely sold locally. On arrival, travellers must declare agricultural items and plants, and quarantine also applies when taking produce to the mainland. The drinking age is 21. Regulations protecting nature and agriculture directly affect visitors.",
+     "ja": "ハワイ州の固有ルール：サンゴへの有害性から、オキシベンゾン等を含む日焼け止めの販売が州法で禁止されている（2021年施行）。到着便の機内で農産物申告書の記入が必要で、果物・植物の持ち込みは申告・検査の対象。州の消費税は一般消費税（GET）として約4%台（郡の追加あり）。ハワイ州ではサンゴへの影響が指摘されるオキシベンゾン等を含む日焼け止めの販売が州法で制限されており、現地では「リーフセーフ」と表示される製品が広く売られています。また到着時には農産物や植物の持ち込みに関する申告が求められ、本土への持ち出しにも検疫があります。飲酒は21歳からで、州として自然と農業を守る規制が旅行者にも直接関わります。"
     },
     "override": null
    },
@@ -4115,8 +4115,8 @@ const TRAVEL_LAW = {
      "en": "Guam"
     },
     "lawDelta": {
-     "en": "Guam is a US territory with entry procedures separate from the mainland: Japanese passport holders enter under the Guam-CNMI Visa Waiver Program (up to 45 days) or with ESTA/a visa. Customs and quarantine are handled by Guam's own counters, and a customs declaration is required on arrival.",
-     "ja": "グアムは米国の準州で、入国は米国本土と別扱い。日本の旅券では Guam-CNMI ビザ免除プログラム（45日まで）か、ESTA／ビザでの入国になる。税関・検疫も米国本土とは別にグアムの窓口で受ける。到着時に税関申告書の提出が必要。"
+     "en": "Guam is a US territory with entry procedures separate from the mainland: Japanese passport holders enter under the Guam-CNMI Visa Waiver Program (up to 45 days) or with ESTA/a visa. Customs and quarantine are handled by Guam's own counters, and a customs declaration is required on arrival.Guam has the Guam-CNMI Visa Waiver Program, under which passport holders of eligible countries including Japan may stay for tourism for up to 45 days, a scheme separate from ESTA. Customs and quarantine are operated separately from the US mainland, with its own declaration and inspection for animals and plants. The drinking age is 21, combining US systems with island quarantine.",
+     "ja": "グアムは米国の準州で、入国は米国本土と別扱い。日本の旅券では Guam-CNMI ビザ免除プログラム（45日まで）か、ESTA／ビザでの入国になる。税関・検疫も米国本土とは別にグアムの窓口で受ける。到着時に税関申告書の提出が必要。グアムには日本など対象国の旅券保持者が短期観光で利用できるGuam-CNMIビザ免除プログラムがあり、45日以内の滞在が認められる枠組みがあります（ESTA等とは別の制度です）。税関と検疫は米国本土とは別に運用され、動植物の持ち込みには独自の申告と検査があります。飲酒は21歳からで、米国の制度と島の検疫が重なる点が特徴です。"
     },
     "override": null
    },

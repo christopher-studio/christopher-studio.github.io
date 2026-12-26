@@ -67,6 +67,8 @@ button.herebtn{font-size:12.5px;border:1px solid var(--teal);color:var(--teal2);
 .tag.own{background:var(--teal);color:#fff}
 .sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:6px 0}
 .site{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+a.site{display:block;text-decoration:none;color:inherit}
+.cardlink{color:var(--teal2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .site .afit{height:92px}
 .site img{width:100%;height:100%;object-fit:cover;display:block}
 .site .sn{font-size:12px;padding:5px 8px;line-height:1.45}
@@ -79,6 +81,7 @@ button.herebtn{font-size:12.5px;border:1px solid var(--teal);color:var(--teal2);
 .mitem p{font-size:13.5px;margin:3px 0 0}
 .phr{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .phr .p{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+a.p{display:block;text-decoration:none;color:inherit}
 .phr .big{font-size:16.5px;font-weight:700}
 .phr .sm{font-size:12px;color:var(--ink2)}
 .chk{list-style:none;margin:4px 0;padding:0}
@@ -172,15 +175,19 @@ function sectionCount(c) {
   /* fixed section order: want, regions?, prep, checklist, culture, words, health, practical */
   return 7 + ((c.regions || []).length ? 1 : 0);
 }
-function topicBlock(tp) {
-  if (!tp) return "";
-  return '<div class="mitem"><b>' + esc(tp.t) + '</b><p>' + esc(tp.b) + '</p><p class="src">BRAIN · #' + tp.n + '</p></div>';
+function brainLink(tp, cc) {
+  if (!tp || tp.bi == null) return 'BRAIN · #' + (tp ? tp.n : '');
+  return '<a class="cardlink" href="../brain/#t=' + tp.bi.toString(36) + '" data-origin data-cc="' + cc + '">BRAIN · #' + tp.n + '</a>';
 }
-function sitesGrid(sites) {
+function topicBlock(tp, cc) {
+  if (!tp) return "";
+  return '<div class="mitem"><b>' + esc(tp.t) + '</b><p>' + esc(tp.b) + '</p><p class="src">' + brainLink(tp, cc) + '</p></div>';
+}
+function sitesGrid(sites, cc) {
   if (!sites || !sites.length) return "";
   var h = '<div class="sites">';
   sites.forEach(function (s) {
-    h += '<div class="site"><div class="afit"><img loading="lazy" src="../art/' + esc(s.img) + '" alt=""></div><div class="sn">' + esc(L(s.name)) + '</div><div class="sy">' + s.year + '</div></div>';
+    h += '<a class="site" href="../art/?heritage=' + s.id + '" data-origin data-cc="' + cc + '"><div class="afit"><img loading="lazy" src="../art/' + esc(s.img) + '" alt=""></div><div class="sn">' + esc(L(s.name)) + '</div><div class="sy">' + s.year + '</div></a>';
   });
   return h + '</div>';
 }
@@ -218,8 +225,8 @@ function buildDetail(c) {
     '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a></div></div>';
   /* want */
   var want = "";
-  if (c.topics.climate) want += topicBlock(c.topics.climate);
-  want += '<b>' + esc(t.heritageT) + '（' + c.heritage.count + ' ' + esc(t.sitesUnit) + '）</b>' + sitesGrid(c.heritage.sites);
+  if (c.topics.climate) want += topicBlock(c.topics.climate, c.cc);
+  want += '<b>' + esc(t.heritageT) + '（' + c.heritage.count + ' ' + esc(t.sitesUnit) + '）</b>' + sitesGrid(c.heritage.sites, c.cc);
   want += roomLinks(c.cc);
   h += foldRow("want", t.want, c.heritage.count, want);
   /* regions */
@@ -270,7 +277,7 @@ function buildDetail(c) {
   /* words */
   var w = '<b>' + esc(t.phrT) + '（' + esc(LANG_NAMES[c.spoken] || c.spoken) + '）</b><div class="phr" style="margin-top:7px">';
   c.phrases.forEach(function (p) {
-    w += '<div class="p"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></div>';
+    w += '<a class="p" href="../vocab/?card=signs:' + esc(p.sid || "") + '" data-origin data-cc="' + c.cc + '"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></a>';
   });
   w += '</div><p class="src">VOCAB · HANDS</p>';
   (c.sign || []).forEach(function (s) {
@@ -285,7 +292,7 @@ function buildDetail(c) {
     '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a><a href="../medicine-guide/" data-origin data-cc="' + c.cc + '">MEDICINE ' + esc(t.openRoom) + '</a></div>';
   h += foldRow("health", t.healthT, null, he);
   /* practical */
-  var pr = topicBlock(c.topics.voltage) + topicBlock(c.topics.currency) + topicBlock(c.topics.ride) +
+  var pr = topicBlock(c.topics.voltage, c.cc) + topicBlock(c.topics.currency, c.cc) + topicBlock(c.topics.ride, c.cc) +
     '<div class="kv">' + kv(t.driving, esc(LJ(c.law.driving))) + '</div><p class="src">LAW</p>';
   h += foldRow("practical", t.pracT, 4, pr);
   return h;
@@ -310,13 +317,22 @@ function buildRegion(c, r) {
     '</div>';
   if (r.lawDelta) h += '<div class="mitem"><b>' + esc(t.cultT) + '／' + esc(t.prepT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + esc(LJ(r.lawDelta)) + '</p><p class="src">LAW</p></div>';
   var climate = r.climate || c.topics.climate;
-  if (climate) h += '<div class="mitem"><b>' + esc(climate.t) + (r.climate ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + esc(climate.b) + '</p><p class="src">BRAIN · #' + climate.n + '</p></div>';
-  if (r.voltageTopic) h += topicBlock(r.voltageTopic);
-  if (r.currencyTopic) h += topicBlock(r.currencyTopic);
+  if (climate) h += '<div class="mitem"><b>' + esc(climate.t) + (r.climate ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + esc(climate.b) + '</p><p class="src">' + brainLink(climate, c.cc) + '</p></div>';
+  if (r.sights) h += '<div class="mitem"><b>' + esc(r.sights.t) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + esc(r.sights.b) + '</p><p class="src">' + brainLink(r.sights, c.cc) + '</p></div>';
+  var vtp = r.voltageTopic || c.topics.voltage;
+  if (vtp) h += '<div class="mitem"><b>' + esc(vtp.t) + (r.voltageTopic ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + esc(vtp.b) + '</p><p class="src">' + brainLink(vtp, c.cc) + '</p></div>';
+  var ctp = r.currencyTopic || c.topics.currency;
+  if (ctp) h += '<div class="mitem"><b>' + esc(ctp.t) + (r.currencyTopic ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + esc(ctp.b) + '</p><p class="src">' + brainLink(ctp, c.cc) + '</p></div>';
+  if (c.topics.ride) h += '<div class="mitem"><b>' + esc(c.topics.ride.t) + '<span class="tag inh">' + esc(t.inh) + '</span></b><p>' + esc(c.topics.ride.b) + '</p><p class="src">' + brainLink(c.topics.ride, c.cc) + '</p></div>';
   if (r.practical) h += '<div class="mitem"><b>' + esc(t.pracT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + esc(LJ(r.practical)) + '</p></div>';
+  h += '<div class="kv">' +
+    kv(t.water + (r.healthWater ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>'), esc(L(r.healthWater || c.health.water))) +
+    kv(t.vaccine + '<span class="tag inh">' + esc(t.inh) + '</span>', esc(L(c.health.vaccine))) +
+    '</div><p class="src">MEDICINE</p>';
   var sites = (r.sites && r.sites.length) ? r.sites : c.heritage.sites;
-  if (sites && sites.length) h += '<b>' + esc(t.heritageT) + ((r.sites && r.sites.length) ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b>' + sitesGrid(sites);
-  if (r.sign && r.sign.length) h += '<div class="mitem"><b>' + esc(t.signT) + '<span class="tag own">' + esc(t.own) + '</span></b><p>' + r.sign.map(function (s) { return esc(LANG === "ja" ? s.nameJa : s.nameEn) + '（' + esc(s.nameLocal) + '）'; }).join(' · ') + '</p><p class="src">HANDS</p></div>';
+  if (sites && sites.length) h += '<b>' + esc(t.heritageT) + ((r.sites && r.sites.length) ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b>' + sitesGrid(sites, c.cc);
+  var rsign = (r.sign && r.sign.length) ? r.sign : (c.sign || []);
+  if (rsign.length) h += '<div class="mitem"><b>' + esc(t.signT) + ((r.sign && r.sign.length) ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + rsign.map(function (s) { return esc(LANG === "ja" ? s.nameJa : s.nameEn) + '（' + esc(s.nameLocal) + '）'; }).join(' · ') + '</p><p class="src">HANDS</p></div>';
   h += '<div class="links"><a href="../art/?globe=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.globe) + '</a></div>';
   return h;
 }
