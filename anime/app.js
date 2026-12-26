@@ -171,6 +171,7 @@ const I18N = {
   rSeries: { ja: "シリーズ", en: "Series", ko: "시리즈", es: "Serie", fr: "Série", zh: "系列", zht: "系列", pt: "Série", de: "Reihe", it: "Serie" },
   rSeason: { ja: "シーズン", en: "Season", ko: "시즌", es: "Temporada", fr: "Saison", zh: "季", zht: "季", pt: "Temporada", de: "Staffel", it: "Stagione" },
   lBack: { ja: "戻る", en: "Back", ko: "뒤로", es: "Atrás", fr: "Retour", zh: "返回", zht: "返回", pt: "Voltar", de: "Zurück", it: "Indietro" },
+  lNoHit: { ja: "この条件の項目はまだありません。絞り込みを「すべて」に戻してみてください。", en: "Nothing matches this filter yet. Try setting the filter back to \u201cAll\u201d.", ko: "이 조건의 항목은 아직 없습니다. 필터를 \u201c전체\u201d로 되돌려 보세요.", es: "Aún no hay elementos con este filtro. Vuelve el filtro a \u00abTodo\u00bb.", fr: "Aucun élément pour ce filtre pour le moment. Remettez le filtre sur \u00ab Tout \u00bb.", zh: "这个筛选下还没有条目。把筛选改回\u201c全部\u201d试试。", zht: "這個篩選下還沒有條目。把篩選改回\u300c全部\u300d試試。", pt: "Ainda não há itens com este filtro. Volte o filtro para \u00abTudo\u00bb.", de: "Für diesen Filter gibt es noch keine Einträge. Stellen Sie den Filter auf \u201eAlle\u201c zurück.", it: "Nessun elemento con questo filtro, per ora. Riporta il filtro su \u00abTutte\u00bb." },
 };
 /* Global-readability: credits written in Japanese script are shown in their
    verified international (romaji / official English) form for Latin-script
@@ -475,7 +476,7 @@ function renderWorks() {
   });
   else if (workSort === "name") items.sort((a, b) => workTitle(a).localeCompare(workTitle(b), LANG) || (a.year - b.year) || (num(a.id) - num(b.id)));
   else items.sort((a, b) => (a.year - b.year) || (num(a.id) - num(b.id)));
-  $("#wall").innerHTML = items.map(wcard).join("");
+  $("#wall").innerHTML = items.length ? items.map(wcard).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
   bindCards($("#wall"));
 }
 
@@ -486,7 +487,7 @@ function renderSongs() {
   $("#song-filters").innerHTML = kinds.map(k => `<button data-f="${k}" class="${songFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(T("k" + k))}</button>`).join("");
   document.querySelectorAll("#song-filters button").forEach(b => b.onclick = () => { songFilter = b.dataset.f; renderSongs(); });
   const items = S.filter(s => songFilter === "all" || s.kind === songFilter);
-  $("#song-list").innerHTML = items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(nameA(s.artist))} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("");
+  $("#song-list").innerHTML = items.length ? items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(nameA(s.artist))} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
   document.querySelectorAll("#song-list .srow").forEach(b => b.onclick = () => openSong(b.dataset.sid));
 }
 
@@ -514,10 +515,10 @@ function renderStudios() {
   $("#studio-filters").innerHTML = ["all", ...kinds].map(k => `<button data-f="${k}" class="${studioFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(kindLabel(k))}</button>`).join("");
   document.querySelectorAll("#studio-filters button").forEach(b => b.onclick = () => { studioFilter = b.dataset.f; renderStudios(); });
   const items = SD.filter(s => studioFilter === "all" || s.kind === studioFilter);
-  $("#studio-list").innerHTML = items.map(s => {
+  $("#studio-list").innerHTML = items.length ? items.map(s => {
     const meta = [s.founded ? String(s.founded) : "", s.hq ? LT(s.hq) : "", T("wkUnit").replace("{n}", s.works.length)].filter(Boolean).join(" · ");
     return `<button class="scard" data-sid="${s.id}"><span><span class="snm">${esc(LT(s.name))}</span><br><span class="smeta">${esc(meta)}</span></span><span class="skind k-${s.kind}">${esc(kindLabel(s.kind))}</span></button>`;
-  }).join("");
+  }).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
   document.querySelectorAll("#studio-list .scard").forEach(b => b.onclick = () => openStudio(b.dataset.sid));
 }
 function openStudio(id) {
