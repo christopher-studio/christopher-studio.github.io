@@ -75,6 +75,14 @@ window.VOCAB_LING = {
       }
     },
     {
+      id: "semiotics",
+      term: { ja: "記号論（情報学への橋）", en: "Semiotics — a bridge to informatics" },
+      body: {
+        ja: "記号論は、意味を運ぶ「記号」全般を研究する学問です。ことばはもちろん、標識・ジェスチャー・絵文字も記号。パースは記号をイコン（似ている）／インデックス（つながりを示す）／シンボル（約束事）の3種に分けました。コンピュータが扱うデータや符号も記号の体系であり、記号論は言語学と情報学をつなぐ橋でもあります。",
+        en: "Semiotics studies signs — everything that carries meaning: words, but also road signs, gestures and emoji. Peirce sorted signs into icons (which resemble), indices (which point by connection) and symbols (which work by convention). The data and codes computers handle are sign systems too, which makes semiotics a bridge between linguistics and informatics."
+      }
+    },
+    {
       id: "writing",
       term: { ja: "文字", en: "Writing systems" },
       body: {
