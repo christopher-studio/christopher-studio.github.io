@@ -120,13 +120,80 @@
   var raf = null, lastTs = 0, vel = { yaw: 0, pitch: 0 }, dragging = false, lastInteract = 0;
   var glide = null, selected = null, fsHandle = null, built = false;
 
-  function loadThree(cb) {
-    if (window.THREE) { cb(); return; }
-    var s = document.createElement('script');
-    s.src = '../art/three.min.js';
-    s.onload = cb;
-    s.onerror = function () { noGl(); };
-    document.head.appendChild(s);
+  /* ---------- boot: verified multi-source loading ----------
+   * 欠陥対策 (2026-12-26, 実機 iPad でフォールバック発火):
+   * 起動の入力は全て「単一URL・無検証・即あきらめ」だったため、
+   * three.min.js の断片配信 (SW キャッシュの保存コピー含む) や
+   * 依存スクリプトの断片配信ひとつで即フォールバックになった。
+   * 対策: (1) three は同一バイト (r147, md5 ac4679b1…) の複製が
+   * /art/ /shared/ /universe/ にあるので、読み込み後に
+   * THREE.WebGLRenderer の実在を検証し、ダメなら次の複製へ。
+   * /shared/ は金の扉が実機で使っている実績のある経路。
+   * (2) ページ読込時に欠けた依存 (LayerSpring 等) は動的に
+   * 読み直してから判定する。(3) 失敗段階は lastError に残す。 */
+  var bootState = 'idle', bootWaiters = [], bootError = null;
+  function threeUsable() {
+    return !!(window.THREE && window.THREE.WebGLRenderer && window.THREE.Scene && window.THREE.PerspectiveCamera);
+  }
+  function loadScriptOnce(src, timeoutMs) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var s = document.createElement('script');
+      var timer = setTimeout(function () { finish(false); }, timeoutMs || 20000);
+      function finish(ok) { if (done) return; done = true; clearTimeout(timer); resolve(ok); }
+      s.src = src;
+      s.onload = function () { finish(true); };
+      s.onerror = function () { finish(false); };
+      document.head.appendChild(s);
+    });
+  }
+  var THREE_SOURCES = ['../art/three.min.js', '../shared/three.min.js', '../universe/three.min.js'];
+  function loadThreeVerified() {
+    if (threeUsable()) return Promise.resolve(true);
+    var chain = Promise.resolve(false);
+    THREE_SOURCES.forEach(function (src) {
+      chain = chain.then(function (ok) {
+        if (ok || threeUsable()) return true;
+        return loadScriptOnce(src).then(function () { return threeUsable(); });
+      });
+    });
+    return chain.then(function (ok) { return ok || threeUsable(); });
+  }
+  var DEP_SOURCES = [
+    { global: 'LayerSpring', src: 'spring.js' },
+    { global: 'LayerFSGuard', src: 'fs-guard.js' },
+    { global: 'buildCanonicalEarth', src: 'earth-canonical.js' },
+    { global: 'TRAVEL_GLOBE_PLACES', src: 'globe-places.js' }
+  ];
+  function ensureDeps() {
+    var missing = DEP_SOURCES.filter(function (d) { return !window[d.global]; });
+    if (!missing.length) return Promise.resolve(true);
+    var chain = Promise.resolve();
+    missing.forEach(function (d) {
+      chain = chain.then(function () { return loadScriptOnce(d.src); });
+    });
+    return chain.then(function () {
+      return DEP_SOURCES.every(function (d) { return !!window[d.global]; });
+    });
+  }
+  function ensureBoot(cb) {
+    if (bootState === 'ready') { cb(true); return; }
+    if (bootState === 'loading') { bootWaiters.push(cb); return; }
+    bootState = 'loading';
+    bootWaiters.push(cb);
+    function settle(ok, stage) {
+      bootState = ok ? 'ready' : 'idle';
+      if (!ok) bootError = stage;
+      var ws = bootWaiters; bootWaiters = [];
+      ws.forEach(function (w) { w(ok); });
+    }
+    ensureDeps().then(function (depsOk) {
+      if (!depsOk) { settle(false, 'deps'); return; }
+      loadThreeVerified().then(function (threeOk) {
+        if (!threeOk) { settle(false, 'three'); return; }
+        settle(true);
+      });
+    });
   }
 
   function dotTexture(color, ring) {
@@ -141,11 +208,37 @@
     return t;
   }
 
+  /* レンダラ生成の段階ラダー: 標準構成が正規の経路で、生成に失敗した
+   * 場合だけ端末能力に合わせて段階を落とす (画質の既定は下げない)。
+   * 併せて context lost 時は復帰を1回試みる。 */
+  var rendererTier = 0;
+  function makeRenderer() {
+    var tiers = [
+      { opts: { antialias: true, alpha: true }, pr: Math.min(window.devicePixelRatio || 1, 2) },
+      { opts: { antialias: false, alpha: true }, pr: 1 },
+      { opts: { antialias: false, alpha: false, powerPreference: 'low-power' }, pr: 1 }
+    ];
+    var lastErr = null;
+    for (var i = 0; i < tiers.length; i++) {
+      try {
+        var r = new THREE.WebGLRenderer(tiers[i].opts);
+        r.setPixelRatio(tiers[i].pr);
+        rendererTier = i;
+        r.domElement.addEventListener('webglcontextlost', function (ev) {
+          ev.preventDefault();
+          bootError = 'context-lost';
+          try { r.forceContextRestore(); } catch (e) {}
+        });
+        return r;
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('WebGL unavailable');
+  }
+
   function buildScene() {
     if (built) return; built = true;
     THREE = window.THREE;
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer = makeRenderer();
     canvasWrap.appendChild(renderer.domElement);
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -382,17 +475,19 @@
     document.documentElement.style.overflow = 'hidden';
     if (window.LayerFSGuard) fsHandle = LayerFSGuard.lock(overlay, { onReset: function () { resetView(false); } });
     loadEl.hidden = false;
-    loadThree(function () {
-      if (!window.buildCanonicalEarth || !window.LayerSpring) { noGl(); return; }
+    ensureBoot(function (ok) {
+      if (!ok) { noGl(bootError || 'boot'); return; }
       try {
         buildScene();
-      } catch (e) { noGl(); return; }
+      } catch (e) { noGl('scene'); return; }
       loadEl.hidden = true;
       resize();
       if (!raf) { lastTs = 0; raf = requestAnimationFrame(loop); }
     });
   }
-  function noGl() {
+  function noGl(stage) {
+    bootError = stage || bootError || 'unknown';
+    try { console.warn('[travel-globe] fallback:', bootError); } catch (e) {}
     loadEl.hidden = true;
     alert(tg('nogl'));
     close();
@@ -458,4 +553,6 @@
   else bind();
 
   window.TravelGlobe = { open: open, close: close, select: select, places: places };
+  Object.defineProperty(window.TravelGlobe, 'lastError', { get: function () { return bootError; } });
+  Object.defineProperty(window.TravelGlobe, 'rendererTier', { get: function () { return rendererTier; } });
 })();
