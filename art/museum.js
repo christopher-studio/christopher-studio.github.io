@@ -1997,7 +1997,13 @@ function setWorkTexture(p, level) {
     tex.anisotropy = 4;
     p.tex = tex;
     p.mat.map = tex; p.mat.color.set(0xffffff); p.mat.needsUpdate = true;
-  }, undefined, function () { p.texLevel = "err"; });
+  }, undefined, function () {
+    /* fallback grammar (2026-12-26, shared with the PHOTOS museum):
+       a failed lg load falls back to sm instead of dropping to the
+       error state, so a panel never sits blank over one bad fetch */
+    if (level === "lg") { p.texLevel = null; setWorkTexture(p, "sm"); }
+    else p.texLevel = "err";
+  });
 }
 /* ---------------- real 3D models ----------------
    Sculpture / architecture / craft works whose real object has published
@@ -2085,15 +2091,20 @@ function texTick(force) {
   /* perf fix (2026-12-25): texture upgrades are budgeted — at
      most 3 loads start per tick, nearest first, the rest wait for
      the next tick — so entering a room no longer fires a burst of
-     image decodes and GPU uploads into the same moment. Downgrades
-     (which free GPU memory) and error retries stay immediate, and
-     the forced build-time pass still loads everything at once. */
+     image decodes and GPU uploads into the same moment.
+     always-visible fix (2026-12-26 — owner directive, shared with
+     the PHOTOS museum): want never drops to null any more, so no
+     panel is ever stripped back to the bare placeholder colour;
+     every work keeps at least its sm texture. The build-time
+     force pass now feeds the same budget instead of firing every
+     load at once, so the baseline drains nearest-first from the
+     moment the museum opens; error retries stay immediate. */
   var upgrades = [];
   placements.forEach(function (p) {
     var d = Math.hypot(p.x - cp.x, p.z - cp.z);
     if (p.group) p.group.visible = d < 46;
-    var want = d < 7.5 ? "lg" : d < 30 ? "sm" : null;
-    if (!want || p.texLevel === "err" || force) setWorkTexture(p, want);
+    var want = d < 7.5 ? "lg" : "sm";
+    if (p.texLevel === "err") setWorkTexture(p, want);
     else if (want !== p.texLevel) upgrades.push({ p: p, want: want, d: d });
     if (p.model && p.modelState === "idle") {
       var dm = Math.hypot(p.modelPos.x - cp.x, p.modelPos.z - cp.z);
