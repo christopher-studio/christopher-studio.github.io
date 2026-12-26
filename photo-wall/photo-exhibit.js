@@ -1798,12 +1798,18 @@
     var glowHeroGeos = [];
 
     /* v16 dream: a gently curved screen wall in the hall — the Hoki
-       gesture. Plaster segments on a 5.2 m radius, a dark cap, a
+       gesture. Plaster segments on a 4.9 m radius, a dark cap, a
        plinth, the museum's title carried on the curve, and the
        ceiling washed with its cove light. Colliders approximate
-       the arc; no print layout or furniture moves. */
+       the arc; no print layout or furniture moves.
+       v17 (2026-12-25): the arc moved south (CC z 16.2 -> 18.26,
+       R 5.2 -> 4.9, span +-0.47 -> +-0.30) — at the old seat it
+       crossed Gallery 10's door plane inside the opening and its
+       colliders sealed the doorway outright, and the night
+       hanging sign hung backed by the curve. The door, the sign
+       and every print stay where they were; only the arc moved. */
     (function () {
-      var CC = { x: -11.2, z: 16.2 }, RR = 5.2, HH = 3.3, NSTEPS = 9, A0 = -0.47, A1 = 0.47;
+      var CC = { x: -11.0, z: 18.26 }, RR = 4.9, HH = 3.3, NSTEPS = 9, A0 = -0.30, A1 = 0.30;
       var scol = [0.585, 0.560, 0.510];
       function rbox(cx, cy, cz, w, h, d, rot, col) {
         var c = Math.cos(rot), s = Math.sin(rot);
@@ -1825,10 +1831,10 @@
         rbox(px2, 0.06, pz2, chord, 0.12, 0.26, rot, [0.13, 0.125, 0.12]);
         rbox(px2, HH + 0.035, pz2, chord, 0.07, 0.24, rot, COL.dark);
       }
-      BOXES.push({ x0: -6.85, x1: -6.05, z0: 13.7, z1: 15.1 });
-      BOXES.push({ x0: -6.85, x1: -5.75, z0: 15.1, z1: 17.3 });
-      BOXES.push({ x0: -6.85, x1: -6.05, z0: 17.3, z1: 18.7 });
-      blobs.quad(-6.15, 16.2, 0.9, 5.6, 0.008, [1, 1, 1]);
+      BOXES.push({ x0: -6.45, x1: -5.99, z0: 16.75, z1: 17.81 });
+      BOXES.push({ x0: -6.26, x1: -5.96, z0: 17.74, z1: 18.78 });
+      BOXES.push({ x0: -6.45, x1: -5.99, z0: 18.71, z1: 19.77 });
+      blobs.quad(-6.25, 18.26, 0.9, 3.2, 0.008, [1, 1, 1]);
       /* title sign in three chords on the curve */
       var titleSign = makeSign(1536, 252, function (g, w, h) {
         g.fillStyle = "#f6f3ec"; g.fillRect(0, 0, w, h);
@@ -1840,14 +1846,14 @@
         g.fillText(t("musSub"), w / 2, 198);
       });
       var sm = new THREE.Mesh(
-        new THREE.CylinderGeometry(RR + 0.115, RR + 0.115, 0.55, 24, 1, true, Math.PI / 2 - 0.315, 0.63),
+        new THREE.CylinderGeometry(RR + 0.115, RR + 0.115, 0.44, 24, 1, true, Math.PI / 2 - 0.27, 0.54),
         new THREE.MeshBasicMaterial({ map: titleSign.tex, toneMapped: false }));
       sm.position.set(CC.x, 2.05, CC.z);
       sm.matrixAutoUpdate = false; sm.updateMatrix();
       scene.add(sm);
       /* cove wash on the ceiling above the curve */
       for (var ci = 0; ci < 5; ci++) {
-        var ca = -0.42 + ci * 0.21;
+        var ca = -0.26 + ci * 0.13;
         var cgm = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), null);
         cgm.rotation.x = -Math.PI / 2;
         cgm.position.set(CC.x + (RR - 0.15) * Math.cos(ca), CEIL_H - 0.04, CC.z + (RR - 0.15) * Math.sin(ca));
