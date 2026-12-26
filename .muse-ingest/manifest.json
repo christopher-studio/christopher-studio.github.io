@@ -1,7 +1,10 @@
 {
-  "target": "math/img/m08.webp",
-  "sha256": "3adf723ee363e8f31285fae8561448144e0f22fa048f4fcb9974d8bf71a39a60",
-  "parts": [
-    ".muse-ingest/chunks/math_img_m08.webp.part000.b64"
-  ]
+ "target": "portal-views.fr.js",
+ "sha256": "655ffd692c370f8f0e031aa013e3f8ec6602a6614a2a87d6856b49d5d71a5ff1",
+ "parts": [
+  ".muse-ingest/chunks/portal-views.fr.js.part000.b64",
+  ".muse-ingest/chunks/portal-views.fr.js.part001.b64",
+  ".muse-ingest/chunks/portal-views.fr.js.part002.b64",
+  ".muse-ingest/chunks/portal-views.fr.js.part003.b64"
+ ]
 }
