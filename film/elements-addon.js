@@ -127,7 +127,8 @@
     var lang = curLang();
     Promise.all([
       load("soundtrack-links.json"), load("filming-locations.json"),
-      load("awards.json"), load("series-relations.json"), load("genealogy.json")
+      load("awards.json"), load("series-relations.json"), load("genealogy.json"),
+      load("source-comics-links.json")
     ]).then(function (ds) {
       if (mySeq !== renderSeq) return; // superseded by a newer render
       // detail may have changed while loading
@@ -137,7 +138,7 @@
       if (!inner2) return;
       inner2.querySelectorAll(".re-film-elements").forEach(function (x) { x.remove(); });
       var cur = filmByTmdb(tmdb);
-      var st = ds[0], loc = ds[1], aw = ds[2], ser = ds[3], gen = ds[4];
+      var st = ds[0], loc = ds[1], aw = ds[2], ser = ds[3], gen = ds[4], scl = ds[5];
       var html = "";
       // (1) soundtrack
       if (st && st.links) {
@@ -182,6 +183,14 @@
         });
         if (rows) html += '<div class="re-block"><h4 data-i18n="reSeries">' + esc(t("series")) + '</h4>' + rows +
           '<div class="re-src">Wikidata P179/P155/P156/P144</div></div>';
+      }
+      // (6) original comic (cross-room source link)
+      var SC = scl && scl[String(tmdb)];
+      if (SC) {
+        var scName = lang === "ja" ? (SC.titleJa || SC.titleEn) : (SC.titleEn || SC.titleJa);
+        html += '<div class="re-block"><h4>' + esc(t("basedOn")) + '</h4><div class="re-chips">' +
+          '<a class="re-chip" href="../comics/?card=i' + SC.comicsI + '">' + esc(scName) + ' (COMICS)</a>' +
+          '</div><div class="re-src">Kitsu / TMDB</div></div>';
       }
       // (3) genealogy neighbours (canonical fields on the film record + index)
       if (gen && cur) {
