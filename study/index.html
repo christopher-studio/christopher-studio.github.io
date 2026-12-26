@@ -93,6 +93,17 @@ select:focus{border-color:var(--gold)}
 .mt{margin-top:14px}
 [hidden]{display:none!important}
 </style>
+<style id="ptabs-style">
+.ptabs{display:flex;justify-content:center;margin:16px auto 0;padding:0 16px}
+.ptabs-track{position:relative;display:inline-flex;gap:4px;padding:4px;background:var(--coal,#131418);border:1px solid var(--edge,#33353D);border-radius:999px}
+.ptab{position:relative;z-index:1;display:inline-flex;align-items:center;padding:9px 26px;border-radius:999px;font-family:var(--mono,"IBM Plex Mono",monospace);font-size:13px;font-weight:700;letter-spacing:.12em;text-decoration:none;white-space:nowrap;color:var(--bone,#EDE8DC);transition:color .18s ease}
+.ptab.on{color:#14151A;opacity:1}
+a.ptab{opacity:.66;transition:opacity .18s ease,background .18s ease,color .18s ease}
+a.ptab:hover{opacity:1;background:rgba(237,232,220,.07)}
+a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
+.ptab-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:8px;border-radius:999px;background:var(--bone,#EDE8DC);will-change:transform,width;opacity:0}
+</style>
+<noscript><style>.ptab-pill{display:none}.ptab.on{background:var(--bone,#EDE8DC);color:#14151A}</style></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -114,6 +125,17 @@ select:focus{border-color:var(--gold)}
   </div>
   <h1 id="hTitle"></h1>
   <p class="lede" id="hTagline"></p>
+  <!-- ============ ROOMS / FOCUS STUDY TABS (2026-12-26): the same
+       switcher the portal carries under its masthead, here with
+       Focus Study selected, so the pair works both ways. The pill
+       slide is the shared spring controller (end of body). ====== -->
+  <nav class="ptabs" data-ptab-labels style="margin-bottom:16px" aria-label="Rooms / Focus Study">
+    <div class="ptabs-track">
+      <i class="ptab-pill" aria-hidden="true"></i>
+      <a class="ptab" data-ptab="rooms" href="../">部屋</a>
+      <span class="ptab on" data-ptab="study" aria-current="page">集中学習</span>
+    </div>
+  </nav>
   <div class="learnrow" id="learnRow">
     <span id="learnLab"></span>
     <select id="learnSel"></select>
@@ -1316,6 +1338,259 @@ initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed'
 initCk().then(refreshHomeIfVisible).catch(function(e){ console.warn('cocktails load failed', e); $('ckLoading').textContent = T('noItems'); });
 initBrain().then(refreshHomeIfVisible).catch(function(e){ console.warn('brain load failed', e); $('brainLoading').textContent = T('noItems'); });
 initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load failed', e); $('vccLoading').textContent = T('noItems'); });
+</script>
+<script>
+/* Layer Library / motion / spring.js — inlined verbatim (the layer
+ * library is the canonical source; CATALOG motion/ entry). */
+/* ============================================================
+   Layer Library / motion / spring.js
+   ばね・慣性・イージングの基礎部品。
+   CSS キーフレームの寄せ集めではなく、rAF ループの中で毎フレーム
+   積分して値を出すための物理プリミティブ集。
+
+   読み込み: script タグで読み込んだあと window.LayerSpring として使う
+   検証済みの所在: 『太古決戦 アンキィ覚醒』作り直し (2026-12-24)
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  /* 質点ばね。半陰的オイラー積分＋サブステップで大きな dt でも暴れない。
+     stiffness/damping/mass を持ち、target へ追従する。速度が連続するので
+     「フォロースルー」「行き過ぎて戻る」といった生きた動きが自然に出る。 */
+  class Spring {
+    constructor(value, opts) {
+      opts = opts || {};
+      this.x = value || 0;
+      this.v = 0;
+      this.target = this.x;
+      this.k = opts.stiffness != null ? opts.stiffness : 90;
+      this.c = opts.damping != null ? opts.damping : 14;
+      this.m = opts.mass != null ? opts.mass : 1;
+    }
+    set(target) { this.target = target; }
+    kick(v) { this.v += v; }
+    jump(value) { this.x = value; this.v = 0; this.target = value; }
+    update(dt) {
+      dt = Math.min(dt, 1 / 20);
+      const steps = Math.max(1, Math.ceil(dt / 0.004));
+      const h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        const f = -this.k * (this.x - this.target) - this.c * this.v;
+        this.v += (f / this.m) * h;
+        this.x += this.v * h;
+      }
+      return this.x;
+    }
+    get settled() {
+      return Math.abs(this.x - this.target) < 0.0015 && Math.abs(this.v) < 0.0015;
+    }
+  }
+
+  /* フレームレート非依存の指数平滑（lambda が大きいほど速く追従）。 */
+  function damp(current, target, lambda, dt) {
+    return current + (target - current) * (1 - Math.exp(-lambda * dt));
+  }
+
+  /* 滑らかな「さまよい」: 無理数比のサイン合成で、ループ感のない
+     ゆっくりしたランダム風ドリフトを作る。振幅 1 に正規化済み。 */
+  class Wander {
+    constructor(seed) {
+      this.p1 = (seed || 0) * 1.7 + 0.3;
+      this.p2 = (seed || 0) * 2.9 + 1.9;
+      this.p3 = (seed || 0) * 4.3 + 4.1;
+    }
+    value(t) {
+      return (
+        Math.sin(t * 0.43 + this.p1) * 0.52 +
+        Math.sin(t * 0.71 + this.p2) * 0.31 +
+        Math.sin(t * 1.13 + this.p3) * 0.17
+      );
+    }
+  }
+
+  const Ease = {
+    linear: k => k,
+    outCubic: k => 1 - Math.pow(1 - k, 3),
+    outQuart: k => 1 - Math.pow(1 - k, 4),
+    outQuint: k => 1 - Math.pow(1 - k, 5),
+    inOutCubic: k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
+    outBack: (k, s) => { s = s == null ? 1.4 : s; const u = k - 1; return 1 + (s + 1) * u * u * u + s * u * u; },
+    outElastic: (k, amp, per) => {
+      amp = amp == null ? 1 : amp; per = per == null ? 0.42 : per;
+      if (k === 0 || k === 1) return k;
+      const s = per / (2 * Math.PI) * Math.asin(1 / amp);
+      return amp * Math.pow(2, -10 * k) * Math.sin((k - s) * (2 * Math.PI) / per) + 1;
+    },
+  };
+
+  global.LayerSpring = { Spring, damp, Wander, Ease };
+})(window);
+</script>
+<script>
+/* Rooms / Focus Study tab slide — shared controller (portal + /study/).
+ * Physics: LayerSpring.Spring (stiffness 170 / damping 19.5, ~2.7%
+ * overshoot) integrated on a real requestAnimationFrame loop. */
+(function () {
+  'use strict';
+  var track = document.querySelector('.ptabs-track');
+  if (!track) return;
+  var pill = track.querySelector('.ptab-pill');
+  var tabs = Array.prototype.slice.call(track.querySelectorAll('.ptab'));
+  var sel = track.querySelector('.ptab.on');
+  if (!pill || !sel || tabs.length < 2) return;
+  if (!window.LayerSpring) { pill.style.display = 'none'; sel.style.background = 'var(--bone,#EDE8DC)'; return; }
+  var Spring = window.LayerSpring.Spring;
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var OPTS = { stiffness: 170, damping: 19.5, mass: 1 };
+  var sx = new Spring(0, OPTS);
+  var sw = new Spring(0, OPTS);
+  var dest = sel;
+  var rafId = 0, lastT = 0;
+  var navA = null, navDone = false, navTimer = 0, navFromX = 0, navDist = 0, navAt = 0, pendingFlip = null;
+  var held = false;
+  var homeKey = sel.getAttribute('data-ptab');
+
+  function geo(el) { return { x: el.offsetLeft, w: el.offsetWidth }; }
+  function draw() {
+    pill.style.transform = 'translateX(' + sx.x.toFixed(2) + 'px)';
+    pill.style.width = sw.x.toFixed(2) + 'px';
+    if (pill.style.opacity !== '1') pill.style.opacity = '1';
+  }
+  function rested() {
+    return Math.abs(sx.x - sx.target) < 0.05 && Math.abs(sx.v) < 0.6 &&
+           Math.abs(sw.x - sw.target) < 0.05 && Math.abs(sw.v) < 0.6;
+  }
+  function progress() { return navDist === 0 ? 1 : (sx.x - navFromX) / navDist; }
+  function tryGo() {
+    if (!navA || navDone || held) return;
+    if (progress() >= 0.9 || performance.now() - navAt >= 340) go();
+  }
+  function loop(t) {
+    rafId = 0;
+    var elapsed = (t - lastT) / 1000;
+    lastT = t;
+    if (!(elapsed > 0)) elapsed = 0.016;
+    elapsed = Math.min(elapsed, 0.25);
+    var n = Math.max(1, Math.ceil(elapsed / (1 / 30)));
+    var step = elapsed / n;
+    for (var i = 0; i < n; i++) { sx.update(step); sw.update(step); }
+    draw();
+    if (navA && !navDone) {
+      if (pendingFlip && progress() >= 0.5) { setOn(pendingFlip); pendingFlip = null; }
+      tryGo();
+      if (navDone) return;
+    }
+    if (rested() && !navA) { var g = geo(dest); sx.jump(g.x); sw.jump(g.w); draw(); return; }
+    rafId = requestAnimationFrame(loop);
+  }
+  function kick() { if (!rafId) { lastT = performance.now(); rafId = requestAnimationFrame(loop); } }
+  function slideTo(el) { dest = el; var g = geo(el); sx.set(g.x); sw.set(g.w); kick(); }
+  function snapTo(el) { dest = el; var g = geo(el); sx.jump(g.x); sw.jump(g.w); draw(); }
+  function setOn(el) {
+    tabs.forEach(function (tb) {
+      var on = tb === el;
+      tb.classList.toggle('on', on);
+      if (on) tb.setAttribute('aria-current', 'page'); else tb.removeAttribute('aria-current');
+    });
+  }
+  function go() {
+    if (navDone || !navA) return;
+    navDone = true;
+    clearTimeout(navTimer);
+    if (pendingFlip) { setOn(pendingFlip); pendingFlip = null; }
+    try { sessionStorage.setItem('ptabSlide', JSON.stringify({ from: homeKey, t: Date.now() })); } catch (e) {}
+    window.location.href = navA.getAttribute('href');
+  }
+  function cancelNav() {
+    if (!navA || navDone) return;
+    clearTimeout(navTimer); navA = null; pendingFlip = null; held = false;
+    setOn(sel); slideTo(sel);
+  }
+  function begin(a, isHeld) {
+    var g = geo(a);
+    navFromX = sx.x; navDist = g.x - navFromX; navAt = performance.now();
+    navA = a; navDone = false; pendingFlip = a; held = !!isHeld;
+    dest = a; sx.set(g.x); sw.set(g.w); kick();
+    clearTimeout(navTimer); navTimer = setTimeout(tryGo, 340);
+  }
+  tabs.forEach(function (tb) {
+    if (tb.tagName !== 'A') return;
+    tb.addEventListener('pointerdown', function (e) {
+      if (reduced || navA || navDone) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      begin(tb, true);
+    });
+    tb.addEventListener('click', function (e) {
+      if (reduced) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (!navA && !navDone) begin(tb, false);
+    });
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!navA || navDone) return;
+    if (e.target === navA || navA.contains(e.target)) { held = false; tryGo(); }
+    else cancelNav();
+  });
+  window.addEventListener('pointercancel', function () { if (navA && !navDone) cancelNav(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) cancelNav();
+  });
+  function remeasure() {
+    if (navA) { var g = geo(navA); sx.set(g.x); sw.set(g.w); kick(); }
+    else slideTo(dest);
+  }
+  window.addEventListener('resize', remeasure);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { slideTo(dest); });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function () { if (!navA) slideTo(dest); })
+      .observe(track, { characterData: true, childList: true, subtree: true });
+  }
+  /* arrival: if the sister page started this slide, continue it */
+  snapTo(sel);
+  try {
+    var raw = sessionStorage.getItem('ptabSlide');
+    if (raw) {
+      sessionStorage.removeItem('ptabSlide');
+      var f = JSON.parse(raw);
+      if (!reduced && f && Date.now() - f.t < 12000 && f.from && f.from !== homeKey) {
+        var other = null;
+        tabs.forEach(function (tb) { if (tb.getAttribute('data-ptab') === f.from) other = tb; });
+        if (other) { snapTo(other); slideTo(sel); }
+      }
+    }
+  } catch (e) {}
+
+  /* /study/ only (data-ptab-labels): keep the tab labels in the page
+   * language. "Rooms" mirrors the portal dictionary (tabRooms); the
+   * study label prefers this page's own UI dictionary title. */
+  var nav = track.parentNode;
+  if (nav && nav.hasAttribute('data-ptab-labels')) {
+    var ROOMS = {ja:'部屋',en:'Rooms',ko:'방',es:'Salas',fr:'Salles',zh:'房间',zht:'房間',pt:'Salas',de:'Räume',it:'Stanze'};
+    var STUDY = {ja:'集中学習',en:'Focus Study',ko:'집중 학습',es:'Estudio intensivo',fr:'Étude intensive',zh:'集中学习',zht:'集中學習',pt:'Estudo intensivo',de:'Intensiv lernen',it:'Studio intensivo'};
+    var roomsEl = track.querySelector('[data-ptab="rooms"]');
+    var studyEl = track.querySelector('[data-ptab="study"]');
+    var syncLabels = function () {
+      var l = null;
+      if (window.UI && window.lang && window.UI[window.lang]) l = window.lang;
+      if (!l) { try { l = localStorage.getItem('studio-lang') || localStorage.getItem('vocab-lang'); } catch (e) {} }
+      if (!l || !ROOMS[l]) l = 'ja';
+      if (roomsEl && ROOMS[l]) roomsEl.textContent = ROOMS[l];
+      var t = (window.UI && window.UI[l] && window.UI[l].title) || STUDY[l];
+      if (studyEl && t) studyEl.textContent = t;
+    };
+    syncLabels();
+    document.addEventListener('DOMContentLoaded', syncLabels);
+    var langbar = document.getElementById('langbar');
+    if (langbar) langbar.addEventListener('click', function () { setTimeout(syncLabels, 60); });
+    var hTitle = document.getElementById('hTitle');
+    if (hTitle && window.MutationObserver) {
+      new MutationObserver(syncLabels).observe(hTitle, { characterData: true, childList: true, subtree: true });
+    }
+  }
+})();
 </script>
 </body>
 </html>
