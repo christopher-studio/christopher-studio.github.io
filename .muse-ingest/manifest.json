@@ -1,0 +1,9 @@
+{
+ "parts": [
+  ".muse-ingest/chunks/meanings.js.part000.b64",
+  ".muse-ingest/chunks/meanings.js.part001.b64",
+  ".muse-ingest/chunks/meanings.js.part002.b64"
+ ],
+ "sha256": "9ef47d8437c6bd4bf2e8a6d724e12095070ceac57791a5036d5b0cb0483204a5",
+ "target": "vocab/meanings.js"
+}
