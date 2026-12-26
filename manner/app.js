@@ -50,6 +50,7 @@ const L = (o, f) => { if (!o) return ""; if (LANG === "ja") return o[f] || ""; c
 const LA = (o, f) => { if (!o) return []; if (LANG === "ja") return o[f] || []; const s = LSFX[LANG]; return (s && o[f + s]) || o[f + "En"] || o[f] || []; };
 
 let curTab = "scenes", query = "", sceneFilter = 0, subFilter = "";
+let todayPick = null; /* daily spotlight pick, set in render() (2026-12-26) */
 
 function fld(label, val, cls) {
   if (!val) return "";
@@ -166,6 +167,7 @@ function render() {
   const pick = D.rules[Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % D.rules.length];
   $("#today").innerHTML = `<div class="card"><span class="lab">${esc(t("today"))} — ${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}</span>
     <div class="ttl">${esc(L(pick, "title"))}</div><div class="cnc">${esc(L(pick, "conclusion"))}</div></div>`;
+  todayPick = pick;
   $("#tabs").innerHTML = Object.keys(VIEWS).map(k =>
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === curTab}">${esc(t("t_" + k))}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); }));
@@ -173,6 +175,33 @@ function render() {
   document.querySelectorAll("[data-scene]").forEach(b => b.addEventListener("click", () => { sceneFilter = +b.dataset.scene; subFilter = ""; render(); }));
   document.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => { subFilter = b.dataset.sub; render(); }));
 }
+/* Daily spotlight landing (2026-12-26, STUDIO A/B/C rollout C): tapping
+   the #today card lands on that rule's detail — switch to the scenes
+   view, set its scene filter, open the rule and scroll it into view,
+   so the picked knowledge is visible with no further operation. */
+document.addEventListener("click", e => {
+  const c = e.target.closest && e.target.closest("#today .card");
+  if (!c || !todayPick) return;
+  curTab = "scenes"; sceneFilter = todayPick.scene; subFilter = ""; query = "";
+  const q = $("#q"); if (q) q.value = "";
+  render();
+  /* Poll for the rule element (the same pattern as the room's own
+     ?card= deeplink receiver): other render passes triggered by the
+     same tap can rebuild the list once, so keep opening the picked
+     rule until it is open in the settled DOM. */
+  const rid = todayPick.id;
+  let n = 0;
+  const t = setInterval(() => {
+    n++;
+    const det = document.querySelector('details.rule[data-rid="' + rid + '"]');
+    if (det && !det.open) {
+      det.open = true;
+      det.style.scrollMarginTop = "84px";
+      det.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if ((det && det.open) || n > 10) clearInterval(t);
+  }, 250);
+});
 $("#q").addEventListener("input", e => {
   query = e.target.value.trim();
   if (curTab !== "scenes" && curTab !== "reverse") curTab = "scenes";
