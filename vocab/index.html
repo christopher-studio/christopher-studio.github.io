@@ -379,7 +379,9 @@
 <link rel="stylesheet" href="elements-addon.css">
 <script src="elements-addon.js" defer></script>
 <link rel="stylesheet" href="expansion-addon.css">
-<script src="meanings.js"></script>
+<!-- startup-speed lane 2026-12-26: meanings.js (5.2MB) is no longer a
+     parser-blocking script; expansion-addon.js injects it after startup
+     and repaints when it lands. illustrations.js stays (5KB). -->
 <script src="illustrations.js"></script>
 <script src="../shared/artfit.js"></script>
 <script src="expansion-addon.js"></script>

@@ -916,6 +916,24 @@ var PRECACHE_MAX_ATTEMPTS = 3;
 var PRECACHE_FETCH_TIMEOUT_MS = 25000;
 var precacheRunning = false;
 var lastRoundAt = 0;
+/* Foreground yield (startup-speed lane, 2026-12-26): the same rule the
+   root worker already follows. A navigate-triggered round used to run
+   at full concurrency alongside the lobby's own first load — measured
+   on the mirror: with the root FULL marker present, one ARCADE
+   navigation was followed by 53 asset downloads within 45 s (vs ~3
+   without the marker), straight through the boot window.
+   The round now waits while a reader request is in flight or settled
+   within the last two seconds, so background saving uses the network
+   only in genuinely idle moments. */
+var lastForegroundAt = 0;
+var fgInFlight = 0;
+function noteForeground() { lastForegroundAt = Date.now(); }
+function trackForeground(p) {
+  fgInFlight++;
+  var done = function () { fgInFlight--; lastForegroundAt = Date.now(); };
+  Promise.resolve(p).then(done, done);
+  return p;
+}
 
 self.addEventListener("install", function (ev) {
   /* Install downloads NOTHING (owner decision, final form
@@ -1125,6 +1143,13 @@ function precacheRound(fromInstall, startFull, chained) {
             }
             function worker() {
               if (netErr || Date.now() > deadline || idx >= queue.length) return Promise.resolve();
+              if (fgInFlight > 0 || (lastForegroundAt && Date.now() - lastForegroundAt < 2000)) {
+                /* The reader is being served right now: wait a short
+                   step and re-check (the deadline check above runs
+                   again on re-entry, so a busy foreground can only
+                   pause the round, never wedge it). */
+                return new Promise(function (res) { setTimeout(res, 250); }).then(worker);
+              }
               var u = queue[idx++];
               /* Hard per-fetch timeout, same rule as the root
                  worker: one hung transfer must never wedge the
@@ -1233,7 +1258,7 @@ self.addEventListener("fetch", function (ev) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* Firebase etc. pass through */
   if (req.mode === "navigate") ev.waitUntil(precacheRound(false));
-  ev.respondWith(
+  ev.respondWith(trackForeground(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var refresh = fetch(req).then(function (res) {
         if (res && res.ok) {
@@ -1259,5 +1284,5 @@ self.addEventListener("fetch", function (ev) {
         return Response.error();
       });
     })
-  );
+  ));
 });

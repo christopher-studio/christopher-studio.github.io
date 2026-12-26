@@ -14,6 +14,28 @@
   'use strict';
   var ILLUS = window.VOCAB_ILLUS || {};
   var MEAN = window.VOCAB_MEANINGS || {};
+  /* startup-speed lane (2026-12-26): meanings.js (5.2MB) used to be a
+     parser-blocking <script> in index.html; it now loads lazily so the
+     wall renders without waiting for its parse. When it lands, MEAN is
+     refreshed and a repaint is scheduled — including a detail modal
+     that was opened before arrival (its exp-block is rebuilt if it has
+     no definition yet). Meanings are an enhancement only: until the
+     file arrives the UI is exactly as it was without the data. */
+  if (!window.VOCAB_MEANINGS) {
+    var __ms = document.createElement('script');
+    __ms.src = 'meanings.js';
+    __ms.onload = function () {
+      MEAN = window.VOCAB_MEANINGS || MEAN;
+      var mb = document.getElementById('modalBody');
+      if (mb && mb.hasAttribute('data-exp-painted') && !mb.querySelector('.exp-block .d-def')) {
+        mb.removeAttribute('data-exp-painted');
+        var old = mb.querySelector('.exp-block');
+        if (old) old.remove();
+      }
+      schedule();
+    };
+    (document.head || document.documentElement).appendChild(__ms);
+  }
   var LBL = {
     ja: { def: '意味', ex: '例文', view: '言語学の視点' }, en: { def: 'Meaning', ex: 'Example', view: 'Linguistics viewpoint' },
     ko: { def: '의미', ex: '예문', view: '언어학의 관점' }, es: { def: 'Significado', ex: 'Ejemplo', view: 'Perspectiva lingüística' },

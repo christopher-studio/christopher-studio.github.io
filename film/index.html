@@ -515,17 +515,54 @@ html.cylfig .d-back{z-index:100021}
 <script src="films-data-2.js"></script>
 <script src="films-data-3.js"></script>
 <script src="films-meta.js"></script>
-<script src="lens-data.js"></script>
-<script src="lens2-data.js"></script>
-<script src="enrich-data.js"></script>
+<!-- startup-speed lane 2026-12-26: lens-data.js + lens2-data.js +
+     enrich-data.js (3.9MB) are no longer parser-blocking. They are
+     injected after startup by the merge script below, which re-runs
+     its (already defensive) merge when they land. study-data.js
+     stays: the study tab header renders from it at startup. -->
 <script src="study-data.js"></script>
 <script>
 (function(){
 "use strict";
 var FILMS = window.__CINEMA_FILMS__;
+/* startup-speed lane (2026-12-26): the three merges below used to run
+   once at parse time against parser-blocking data scripts. They are
+   now a callable merge: it runs once here (a no-op while the data
+   files are still in flight) and again when the lazy loader below has
+   injected lens-data.js / lens2-data.js / enrich-data.js. Every block
+   keeps its original "only if present, only fill gaps" semantics. */
+window.__cinemaMergeLate = function () {
 if (window.__CINEMA_LENS__) { var __LN = window.__CINEMA_LENS__; for (var __li = 0; __li < FILMS.length; __li++) { var __n = __LN[FILMS[__li].tmdb]; if (__n && !FILMS[__li].lens) { FILMS[__li].lens = __n.lens; FILMS[__li].lens_i18n = __n.lens_i18n; } } }
 if (window.__CINEMA_LENS2__) { var __L2 = window.__CINEMA_LENS2__; for (var __l2 = 0; __l2 < FILMS.length; __l2++) { var __m = __L2[FILMS[__l2].tmdb]; if (__m) { if (__m.lens && !FILMS[__l2].lens) { FILMS[__l2].lens = __m.lens; FILMS[__l2].lens_i18n = __m.lens_i18n; } if (__m.props) { FILMS[__l2].props = __m.props; FILMS[__l2].props_i18n = __m.props_i18n; } if (__m.later) { FILMS[__l2].later = __m.later; FILMS[__l2].later_i18n = __m.later_i18n; } } } }
 if (window.__CINEMA_ENRICH__) { var __EN = window.__CINEMA_ENRICH__; for (var __ei = 0; __ei < FILMS.length; __ei++) { var __e = __EN[FILMS[__ei].tmdb]; if (__e) { var __f = FILMS[__ei]; __f.enrich = __e; if (__e.cast) { var __names = __e.cast.map(function(c){ return c.n; }); if (!__f.cast || !__f.cast.length || __f.cast.every(function(n){ return __names.indexOf(n) >= 0; })) { __f.cast = __names.slice(0, 10); __f.castChars = {}; __e.cast.forEach(function(c){ if (c.c) __f.castChars[c.n] = c.c; }); } } if (__e.directors && (!__f.directors || !__f.directors.length)) __f.directors = __e.directors; if (__e.countries && (!__f.countries || !__f.countries.length)) __f.countries = __e.countries; if (__e.overview_ja && !__f.overview_ja) __f.overview_ja = __e.overview_ja; if (__e.rating && !__f.rating) __f.rating = __e.rating; if (__e.providers && (!__f.providers || !Object.keys(__f.providers).length)) __f.providers = __e.providers; } } }
+};
+window.__cinemaMergeLate();
+/* Lazy loader for the three deferred data files: starts on window
+   load, or on the first pointerdown (a reader reaching for a card
+   should not wait for the load event), whichever comes first. When
+   all three have executed, the merge re-runs and the wall re-renders
+   so enriched fields (rating / providers / cast) settle in. */
+window.__cinemaLateState = { started: false, done: false };
+window.__cinemaLoadLate = function () {
+  if (window.__cinemaLateState.started) return;
+  window.__cinemaLateState.started = true;
+  var files = ["lens-data.js", "lens2-data.js", "enrich-data.js"];
+  var left = files.length;
+  files.forEach(function (src) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = s.onerror = function () {
+      if (--left === 0) {
+        window.__cinemaLateState.done = true;
+        window.__cinemaMergeLate();
+        try { if (typeof render === "function") render(); } catch (e) {}
+      }
+    };
+    (document.head || document.documentElement).appendChild(s);
+  });
+};
+window.addEventListener("load", window.__cinemaLoadLate);
+document.addEventListener("pointerdown", window.__cinemaLoadLate, { once: true });
 var SUMMARIES = window.__CINEMA_SUMMARIES__ || {}; var SUMMARY_JA = window.__CINEMA_SUMMARY__ || "";
 var JOH = null;
 for (var i=0;i<FILMS.length;i++){ if (FILMS[i].title==="The Strange Thing About the Johnsons"){ JOH=FILMS[i]; break; } }
