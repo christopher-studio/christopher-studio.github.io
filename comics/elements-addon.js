@@ -82,6 +82,8 @@ var L = {
   liveAction:{ja:"実写", en:"Live action", ko:"실사", es:"Imagen real", fr:"Prises de vues réelles", zh:"真人版", zht:"真人版", pt:"Live action", de:"Realverfilmung", it:"Live action"},
   animeFirst:{ja:"アニメが先のメディアミックス（原作はアニメ側）", en:"Anime-first media mix (the anime is the original work)", ko:"애니메이션이 먼저인 미디어믹스 (원작은 애니메이션)", es:"Media mix con el anime primero (el anime es la obra original)", fr:"Media mix où l'anime est l'œuvre originale", zh:"动画先行的跨媒体作品（原作是动画）", zht:"動畫先行的跨媒體作品（原作是動畫）", pt:"Media mix com o anime primeiro (o anime é a obra original)", de:"Anime-zuerst-Media-Mix (der Anime ist das Original)", it:"Media mix con l'anime per primo (l'anime è l'originale)"},
   inAnime:   {ja:"ANIME図鑑", en:"ANIME atlas", ko:"ANIME 도감", es:"Atlas ANIME", fr:"Atlas ANIME", zh:"ANIME图鉴", zht:"ANIME圖鑑", pt:"Atlas ANIME", de:"ANIME-Atlas", it:"Atlante ANIME"},
+  inComics:  {ja:"シリーズ・関連作", en:"Series & related works", ko:"시리즈·관련 작품", es:"Series y obras relacionadas", fr:"Séries et œuvres liées", zh:"系列与相关作品", zht:"系列與相關作品", pt:"Séries e obras relacionadas", de:"Serien & verwandte Werke", it:"Serie e opere correlate"},
+  inFilm:    {ja:"FILM図鑑", en:"FILM atlas", ko:"FILM 도감", es:"Atlas FILM", fr:"Atlas FILM", zh:"FILM图鉴", zht:"FILM圖鑑", pt:"Atlas FILM", de:"FILM-Atlas", it:"Atlante FILM"},
   inArt:     {ja:"ART図鑑", en:"ART atlas", ko:"ART 도감", es:"Atlas ART", fr:"Atlas ART", zh:"ART图鉴", zht:"ART圖鑑", pt:"Atlas ART", de:"ART-Atlas", it:"Atlante ART"},
   awardsSec: {ja:"受賞歴", en:"Awards", ko:"수상 경력", es:"Premios", fr:"Récompenses", zh:"获奖记录", zht:"獲獎記錄", pt:"Prêmios", de:"Auszeichnungen", it:"Premi"},
   influencesSec:{ja:"影響の系譜", en:"Lineage of influence", ko:"영향의 계보", es:"Linaje de influencias", fr:"Lignée d'influences", zh:"影响谱系", zht:"影響譜系", pt:"Linhagem de influências", de:"Einflusslinien", it:"Linea di influenze"},
@@ -389,12 +391,25 @@ function buildConnections(i){
   }
   var links = LINKS["i" + i] || [];
   var animeLinks = links.filter(function(l){ return l.room === "anime"; });
+  var comicsLinks = links.filter(function(l){ return l.room === "comics"; });
+  var filmLinks = links.filter(function(l){ return l.room === "film"; });
   var artLinks = links.filter(function(l){ return l.room === "art"; });
   if (animeLinks.length){
     inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inAnime")) + '</div><div class="ce-chips">' +
       animeLinks.slice(0, 6).map(function(l){
         var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
         return '<a class="ce-chip" href="../anime/?card=' + esc(l.id) + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
+      }).join("") + "</div></div>";
+  }
+  if (comicsLinks.length){
+    inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inComics")) + '</div><div class="ce-chips">' +
+      comicsLinks.slice(0, 8).map(function(l){ return workChip(parseInt(l.id.slice(1), 10)); }).join("") + "</div></div>";
+  }
+  if (filmLinks.length){
+    inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inFilm")) + '</div><div class="ce-chips">' +
+      filmLinks.slice(0, 6).map(function(l){
+        var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
+        return '<a class="ce-chip" href="../film/#a=' + esc(l.id) + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
       }).join("") + "</div></div>";
   }
   if (artLinks.length){
