@@ -1,0 +1,7 @@
+{
+ "target": "travel/img/shanghai.webp",
+ "sha256": "c5415b7e1b987f01340ed7fb7441dad9f168f13a9dd0a47379a93ffeabdc73a9",
+ "parts": [
+  ".muse-ingest/chunks/travel_img_shanghai.webp.part000.b64"
+ ]
+}
