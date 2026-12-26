@@ -1233,6 +1233,7 @@
   /* ----- three.js scene ----- */
   var THREE = null, renderer = null, scene = null, camera = null, rayc = null;
   var photoMeshes = [];            /* raycast targets */
+  var fxTick = null;               /* v16: per-frame FX hook (hall dust) */
   var printByFile = {};
   var signRedraws = [];            /* {tex, canvas, draw()} language-follow signs */
   var plateAtlases = [];           /* per-room caption-plate atlases */
@@ -1278,7 +1279,52 @@
      track become true metal (reflections come from the environment
      map, not the colour) and glass becomes low-roughness glass.
      Geometry, colours, layout and colliders are unchanged. */
-  function MatBatch() { this.matte = new Batch(); this.wood = new Batch(); this.metal = new Batch(); this.glass = new Batch(); }
+  /* v16 dream: plaster walls. Batch UVs are 0..1 per quad, which would
+     stretch a grain texture differently on every wall; the plaster
+     batch derives UVs from world coordinates instead, so the fine
+     trowel grain has one true scale everywhere it is used. */
+  function PlasterBatch() { Batch.call(this); }
+  PlasterBatch.prototype = Object.create(Batch.prototype);
+  PlasterBatch.prototype.quad = function (a, b, c, d, nx, ny, nz, col) {
+    Batch.prototype.quad.call(this, a, b, c, d, nx, ny, nz, col);
+    var pts = [a, b, c, d], S = 0.5, base = this.u.length - 8, k, p, u, v;
+    for (k = 0; k < 4; k++) {
+      p = pts[k];
+      if (Math.abs(nx) > 0.5) { u = p[2]; v = p[1]; }
+      else if (Math.abs(ny) > 0.5) { u = p[0]; v = p[2]; }
+      else { u = p[0]; v = p[1]; }
+      this.u[base + k * 2] = u * S; this.u[base + k * 2 + 1] = v * S;
+    }
+  };
+  function plasterBump() {
+    try {
+      var cv = document.createElement("canvas"); cv.width = cv.height = 256;
+      var g = cv.getContext("2d");
+      g.fillStyle = "#8a8a8a"; g.fillRect(0, 0, 256, 256);
+      var sd = 918273;
+      function rnd() { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }
+      var i, x, y, r, gr, v2;
+      for (i = 0; i < 260; i++) {          /* broad trowel clouds */
+        x = rnd() * 256; y = rnd() * 256; r = 18 + rnd() * 54;
+        gr = g.createRadialGradient(x, y, 0, x, y, r);
+        v2 = rnd() > 0.5 ? "255,255,255" : "0,0,0";
+        gr.addColorStop(0, "rgba(" + v2 + "," + (0.028 + rnd() * 0.03) + ")");
+        gr.addColorStop(1, "rgba(" + v2 + ",0)");
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill();
+      }
+      for (i = 0; i < 3800; i++) {         /* fine grain */
+        var gv = 108 + Math.floor(rnd() * 44);
+        g.fillStyle = "rgba(" + gv + "," + gv + "," + gv + ",0.10)";
+        g.fillRect(rnd() * 256, rnd() * 256, 2.2, 2.2);
+      }
+      var tx = new THREE.CanvasTexture(cv);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      return tx;
+    } catch (e) { return null; }
+  }
+  function MatBatch() { this.matte = new Batch(); this.wood = new Batch(); this.metal = new Batch(); this.glass = new Batch(); this.plaster = new PlasterBatch(); }
+  MatBatch.prototype.wallBox = function (cx, cy, cz, sx, sy, sz, col) { this.plaster.box(cx, cy, cz, sx, sy, sz, col); };
+  MatBatch.prototype.pQuad = function (a, b, c, d, nx, ny, nz, col) { this.plaster.quad(a, b, c, d, nx, ny, nz, col); };
   MatBatch.prototype.route = function (col) {
     if (col === COL.steel || col === COL.gold || col === COL.track) return this.metal;
     if (col === COL.oak) return this.wood;
@@ -1320,13 +1366,17 @@
   }
   MatBatch.prototype.buildInto = function (scn) {
     var wg = woodGrainMaps();
+    var pb = plasterBump();
+    var plasterParams = { vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, metalness: 0.0 };
+    if (pb) { plasterParams.bumpMap = pb; plasterParams.bumpScale = 0.018; }
     var woodParams = { vertexColors: true, side: THREE.DoubleSide, roughness: 0.58, metalness: 0.0 };
     if (wg) { woodParams.map = wg.map; woodParams.bumpMap = wg.bump; woodParams.bumpScale = 0.12; }
     var defs = [
       [this.matte, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.93, metalness: 0.0 }],
       [this.wood, woodParams],
       [this.metal, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.32, metalness: 0.88, envMapIntensity: 1.15 }],
-      [this.glass, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }]
+      [this.glass, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }],
+      [this.plaster, plasterParams]
     ];
     defs.forEach(function (d) {
       if (!d[0].v) return;
@@ -1349,23 +1399,28 @@
     for (i = 0; i < edges.length; i += 2) {
       s0 = edges[i]; s1 = edges[i + 1];
       if (s1 - s0 < 0.01) continue;
-      if (axis === "z") batch.box((s0 + s1) / 2, h / 2, at, s1 - s0, h, WT, col);
-      else batch.box(at, h / 2, (s0 + s1) / 2, WT, h, s1 - s0, col);
+      if (axis === "z") batch.wallBox((s0 + s1) / 2, h / 2, at, s1 - s0, h, WT, col);
+      else batch.wallBox(at, h / 2, (s0 + s1) / 2, WT, h, s1 - s0, col);
       /* skirting on both faces, clear of the gaps */
       var sk = [0.13, 0.125, 0.12];
       if (axis === "z") {
         batch.box((s0 + s1) / 2, 0.045, at - WT / 2 - 0.006, s1 - s0, 0.09, 0.012, sk);
         batch.box((s0 + s1) / 2, 0.045, at + WT / 2 + 0.006, s1 - s0, 0.09, 0.012, sk);
+        /* v16: a cap bead on the skirting — one more step in the profile */
+        batch.box((s0 + s1) / 2, 0.105, at - WT / 2 - 0.009, s1 - s0, 0.03, 0.018, sk);
+        batch.box((s0 + s1) / 2, 0.105, at + WT / 2 + 0.009, s1 - s0, 0.03, 0.018, sk);
         SEGS.push({ x0: s0, z0: at, x1: s1, z1: at });
       } else {
         batch.box(at - WT / 2 - 0.006, 0.045, (s0 + s1) / 2, 0.012, 0.09, s1 - s0, sk);
         batch.box(at + WT / 2 + 0.006, 0.045, (s0 + s1) / 2, 0.012, 0.09, s1 - s0, sk);
+        batch.box(at - WT / 2 - 0.009, 0.105, (s0 + s1) / 2, 0.018, 0.03, s1 - s0, sk);
+        batch.box(at + WT / 2 + 0.009, 0.105, (s0 + s1) / 2, 0.018, 0.03, s1 - s0, sk);
         SEGS.push({ x0: at, z0: s0, x1: at, z1: s1 });
       }
     }
     spans.forEach(function (s) {   /* lintels above the gaps */
-      if (axis === "z") batch.box((s[0] + s[1]) / 2, (s[2] + h) / 2, at, s[1] - s[0], h - s[2], WT, col);
-      else batch.box(at, (s[2] + h) / 2, (s[0] + s[1]) / 2, WT, h - s[2], s[1] - s[0], col);
+      if (axis === "z") batch.wallBox((s[0] + s[1]) / 2, (s[2] + h) / 2, at, s[1] - s[0], h - s[2], WT, col);
+      else batch.wallBox(at, (s[2] + h) / 2, (s[0] + s[1]) / 2, WT, h - s[2], s[1] - s[0], col);
     });
     return sorted;
   }
@@ -1462,7 +1517,7 @@
     return rec;
   }
   function signPlane(rec, pw, ph, doubleSided) {
-    var mat = new THREE.MeshBasicMaterial({ map: rec.tex, side: doubleSided ? THREE.DoubleSide : THREE.FrontSide });
+    var mat = new THREE.MeshBasicMaterial({ map: rec.tex, toneMapped: false, side: doubleSided ? THREE.DoubleSide : THREE.FrontSide });
     var m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), mat);
     return m;
   }
@@ -1484,8 +1539,40 @@
     });
     /* ceilings take the room's own tone (the night gallery's ceiling
        is dark too — a white slab over charcoal walls reads as a lid) */
+    /* v16 dream: the hall ceiling is a frame around a real skylight
+       opening; gallery ceilings gain an inset panel (a coffer shadow
+       line) and every space gains a two-step cornice at the ceiling
+       line — the "fitted" ceiling of a real museum. */
+    var SKY = { x0: 2.2, x1: 10.6, z0: 12.0, z1: 18.0 };
+    function shadeC(col, f) { return [col[0] * f, col[1] * f, col[2] * f]; }
     spaces.forEach(function (S) {
-      B.box((S.x0 + S.x1) / 2, S.h + 0.06, (S.z0 + S.z1) / 2, S.x1 - S.x0 + 0.24, 0.12, S.z1 - S.z0 + 0.24, S.col);
+      var w = S.x1 - S.x0 + 0.24, d = S.z1 - S.z0 + 0.24, cx = (S.x0 + S.x1) / 2, cz = (S.z0 + S.z1) / 2;
+      if (S.h === CEIL_H) {
+        B.box(cx, S.h + 0.06, (S.z0 - 0.12 + SKY.z0) / 2, w, 0.12, SKY.z0 - (S.z0 - 0.12), S.col);
+        B.box(cx, S.h + 0.06, (SKY.z1 + S.z1 + 0.12) / 2, w, 0.12, (S.z1 + 0.12) - SKY.z1, S.col);
+        B.box((S.x0 - 0.12 + SKY.x0) / 2, S.h + 0.06, (SKY.z0 + SKY.z1) / 2, SKY.x0 - (S.x0 - 0.12), 0.12, SKY.z1 - SKY.z0, S.col);
+        B.box((SKY.x1 + S.x1 + 0.12) / 2, S.h + 0.06, (SKY.z0 + SKY.z1) / 2, (S.x1 + 0.12) - SKY.x1, 0.12, SKY.z1 - SKY.z0, S.col);
+        /* curb + beam grid over the opening */
+        B.box((SKY.x0 + SKY.x1) / 2, S.h - 0.03, SKY.z0 - 0.05, SKY.x1 - SKY.x0 + 0.34, 0.18, 0.1, COL.dark);
+        B.box((SKY.x0 + SKY.x1) / 2, S.h - 0.03, SKY.z1 + 0.05, SKY.x1 - SKY.x0 + 0.34, 0.18, 0.1, COL.dark);
+        B.box(SKY.x0 - 0.05, S.h - 0.03, (SKY.z0 + SKY.z1) / 2, 0.1, 0.18, SKY.z1 - SKY.z0 + 0.34, COL.dark);
+        B.box(SKY.x1 + 0.05, S.h - 0.03, (SKY.z0 + SKY.z1) / 2, 0.1, 0.18, SKY.z1 - SKY.z0 + 0.34, COL.dark);
+        for (var bz = 1; bz < 5; bz++) B.box((SKY.x0 + SKY.x1) / 2, S.h - 0.06, SKY.z0 + bz * (SKY.z1 - SKY.z0) / 5, SKY.x1 - SKY.x0, 0.13, 0.085, COL.track);
+        for (var bx = 1; bx < 5; bx++) B.box(SKY.x0 + bx * (SKY.x1 - SKY.x0) / 5, S.h - 0.06, (SKY.z0 + SKY.z1) / 2, 0.085, 0.13, SKY.z1 - SKY.z0, COL.track);
+      } else {
+        B.box(cx, S.h + 0.06, cz, w, 0.12, d, S.col);
+        if (S.h !== CEIL_F) B.box(cx, S.h - 0.028, cz, w - 1.9, 0.055, d - 1.9, shadeC(S.col, 0.90));
+      }
+      /* cornice, two steps, on every interior face */
+      var cLen = S.x1 - S.x0 - 0.34, cLenZ = S.z1 - S.z0 - 0.34;
+      [S.z0 + 0.145, S.z1 - 0.145].forEach(function (zz) {
+        B.box(cx, S.h - 0.10, zz, cLen, 0.07, 0.05, shadeC(S.col, 1.03));
+        B.box(cx, S.h - 0.205, zz === S.z0 + 0.145 ? S.z0 + 0.134 : S.z1 - 0.134, cLen, 0.06, 0.028, shadeC(S.col, 0.97));
+      });
+      [S.x0 + 0.145, S.x1 - 0.145].forEach(function (xx) {
+        B.box(xx, S.h - 0.10, cz, 0.05, 0.07, cLenZ, shadeC(S.col, 1.03));
+        B.box(xx === S.x0 + 0.145 ? S.x0 + 0.134 : S.x1 - 0.134, S.h - 0.205, cz, 0.028, 0.06, cLenZ, shadeC(S.col, 0.97));
+      });
     });
     /* v13: every grid-line segment between two cells (or the
        outside) is built once, pierced by the doors on it. Height
@@ -1632,6 +1719,72 @@
       BOXES.push({ x0: cx - 0.8, x1: cx + 0.8, z0: cz - 0.45, z1: cz + 0.45, top: 1.75 });
     })();
 
+    /* v16 dream: merged floor decals — one draw for every light pool
+       that lands on the floor, one for every soft contact shadow.
+       No shadow maps, no extra lights: the museum look is baked. */
+    function quadCollector() {
+      var o = { pos: [], col: [], uv: [], idx: [], v: 0 };
+      o.quad = function (cx, cz, w, d, y, col) {
+        var x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2, v = o.v, k;
+        o.pos.push(x0, y, z1, x1, y, z1, x1, y, z0, x0, y, z0);
+        for (k = 0; k < 4; k++) o.col.push(col[0], col[1], col[2]);
+        o.uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+        o.idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
+        o.v += 4;
+      };
+      o.build = function (mat) {
+        if (!o.v) return null;
+        var g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(o.pos, 3));
+        g.setAttribute("color", new THREE.Float32BufferAttribute(o.col, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(o.uv, 2));
+        g.setIndex(o.idx);
+        var m = new THREE.Mesh(g, mat);
+        m.matrixAutoUpdate = false; m.updateMatrix();
+        return m;
+      };
+      return o;
+    }
+    var pools = quadCollector();
+    var blobs = quadCollector();
+    var blobTex = (function () {
+      var cv = document.createElement("canvas"); cv.width = cv.height = 128;
+      var g = cv.getContext("2d");
+      var gr = g.createRadialGradient(64, 64, 8, 64, 64, 62);
+      gr.addColorStop(0, "rgba(0,0,0,0.88)");
+      gr.addColorStop(0.62, "rgba(0,0,0,0.42)");
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(cv);
+    })();
+    /* glass skins: one merged geometry for every print in the building */
+    var glassPos = [], glassNor = [], glassIdx = [], glassV = 0;
+    function glassQuad(rec) {
+      var pw2 = rec.w + 0.16, ph2 = rec.h + 0.16;
+      var gx = rec.x + rec.nx * 0.203, gz = rec.z + rec.nz * 0.203;
+      var nx = rec.nx, nz = rec.nz, c0, c1, c2, c3;
+      if (nz === 1) { c0 = [gx - pw2 / 2, HANG - ph2 / 2, gz]; c1 = [gx + pw2 / 2, HANG - ph2 / 2, gz]; c2 = [gx + pw2 / 2, HANG + ph2 / 2, gz]; c3 = [gx - pw2 / 2, HANG + ph2 / 2, gz]; }
+      else if (nz === -1) { c0 = [gx + pw2 / 2, HANG - ph2 / 2, gz]; c1 = [gx - pw2 / 2, HANG - ph2 / 2, gz]; c2 = [gx - pw2 / 2, HANG + ph2 / 2, gz]; c3 = [gx + pw2 / 2, HANG + ph2 / 2, gz]; }
+      else if (nx === 1) { c0 = [gx, HANG - ph2 / 2, gz + pw2 / 2]; c1 = [gx, HANG - ph2 / 2, gz - pw2 / 2]; c2 = [gx, HANG + ph2 / 2, gz - pw2 / 2]; c3 = [gx, HANG + ph2 / 2, gz + pw2 / 2]; }
+      else { c0 = [gx, HANG - ph2 / 2, gz - pw2 / 2]; c1 = [gx, HANG - ph2 / 2, gz + pw2 / 2]; c2 = [gx, HANG + ph2 / 2, gz + pw2 / 2]; c3 = [gx, HANG + ph2 / 2, gz - pw2 / 2]; }
+      [c0, c1, c2, c3].forEach(function (c) { glassPos.push(c[0], c[1], c[2]); glassNor.push(nx, 0, nz); });
+      var v = glassV;
+      glassIdx.push(v, v + 1, v + 2, v, v + 2, v + 3);
+      glassV += 4;
+    }
+
+    /* v16 dream: soft contact shadow grounds every piece of furniture */
+    blobs.quad(HALL.cx - 6, HALL.cz, 2.3, 1.0, 0.008, [1, 1, 1]);
+    blobs.quad(HALL.cx + 6, HALL.cz, 2.3, 1.0, 0.008, [1, 1, 1]);
+    PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; blobs.quad(R.cx, R.cz, 2.3, 1.0, 0.008, [1, 1, 1]); });
+    blobs.quad(6.4, 17.05, 4.0, 1.2, 0.008, [1, 1, 1]);
+    blobs.quad(0.5, 17.6, 2.7, 0.75, 0.008, [1, 1, 1]);
+    blobs.quad(-3.8, 12.9, 2.0, 1.3, 0.008, [1, 1, 1]);
+    [1.6, 11.2].forEach(function (px) { blobs.quad(px, 12.6, 1.25, 1.25, 0.008, [1, 1, 1]); });
+    blobs.quad(17.9, 15.0, 0.8, 5.9, 0.008, [1, 1, 1]);
+    /* the skylight's sun patch, slanted along the key light */
+    pools.quad(4.5, 13.6, 9.6, 7.2, 0.014, [1.9, 1.75, 1.45]);
+
     /* ---- prints: frames + mats merged; photo planes individual ---- */
     var glowTexCv = document.createElement("canvas");
     glowTexCv.width = glowTexCv.height = 128;
@@ -1642,6 +1795,65 @@
     gg.fillStyle = grd; gg.fillRect(0, 0, 128, 128);
     var glowTex = new THREE.CanvasTexture(glowTexCv);
     var glowGeos = [];
+    var glowHeroGeos = [];
+
+    /* v16 dream: a gently curved screen wall in the hall — the Hoki
+       gesture. Plaster segments on a 5.2 m radius, a dark cap, a
+       plinth, the museum's title carried on the curve, and the
+       ceiling washed with its cove light. Colliders approximate
+       the arc; no print layout or furniture moves. */
+    (function () {
+      var CC = { x: -11.2, z: 16.2 }, RR = 5.2, HH = 3.3, NSTEPS = 9, A0 = -0.47, A1 = 0.47;
+      var scol = [0.585, 0.560, 0.510];
+      function rbox(cx, cy, cz, w, h, d, rot, col) {
+        var c = Math.cos(rot), s = Math.sin(rot);
+        function pt(dx, dy, dz) { return [cx + dx * c + dz * s, cy + dy, cz - dx * s + dz * c]; }
+        var x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2, z0 = -d / 2, z1 = d / 2;
+        B.pQuad(pt(x0, y0, z1), pt(x1, y0, z1), pt(x1, y1, z1), pt(x0, y1, z1), s, 0, c, col);
+        B.pQuad(pt(x1, y0, z0), pt(x0, y0, z0), pt(x0, y1, z0), pt(x1, y1, z0), -s, 0, -c, col);
+        B.pQuad(pt(x1, y0, z1), pt(x1, y0, z0), pt(x1, y1, z0), pt(x1, y1, z1), c, 0, -s, col);
+        B.pQuad(pt(x0, y0, z0), pt(x0, y0, z1), pt(x0, y1, z1), pt(x0, y1, z0), -c, 0, s, col);
+        B.pQuad(pt(x0, y1, z1), pt(x1, y1, z1), pt(x1, y1, z0), pt(x0, y1, z0), 0, 1, 0, col);
+        B.pQuad(pt(x0, y0, z0), pt(x1, y0, z0), pt(x1, y0, z1), pt(x0, y0, z1), 0, -1, 0, col);
+      }
+      for (var i = 0; i < NSTEPS; i++) {
+        var am = A0 + (A1 - A0) * (i + 0.5) / NSTEPS;
+        var chord = 2 * RR * Math.sin((A1 - A0) / NSTEPS / 2) + 0.04;
+        var px2 = CC.x + RR * Math.cos(am), pz2 = CC.z + RR * Math.sin(am);
+        var rot = Math.PI / 2 - am;
+        rbox(px2, HH / 2, pz2, chord, HH, 0.18, rot, scol);
+        rbox(px2, 0.06, pz2, chord, 0.12, 0.26, rot, [0.13, 0.125, 0.12]);
+        rbox(px2, HH + 0.035, pz2, chord, 0.07, 0.24, rot, COL.dark);
+      }
+      BOXES.push({ x0: -6.85, x1: -6.05, z0: 13.7, z1: 15.1 });
+      BOXES.push({ x0: -6.85, x1: -5.75, z0: 15.1, z1: 17.3 });
+      BOXES.push({ x0: -6.85, x1: -6.05, z0: 17.3, z1: 18.7 });
+      blobs.quad(-6.15, 16.2, 0.9, 5.6, 0.008, [1, 1, 1]);
+      /* title sign in three chords on the curve */
+      var titleSign = makeSign(1536, 252, function (g, w, h) {
+        g.fillStyle = "#f6f3ec"; g.fillRect(0, 0, w, h);
+        g.strokeStyle = "#2a251e"; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+        g.fillStyle = "#2a251e"; g.textAlign = "center";
+        g.font = "700 108px Georgia, 'Hiragino Mincho ProN', serif";
+        g.fillText("ALL THE PHOTOS", w / 2, 118);
+        g.font = "400 50px 'Helvetica Neue', Arial, sans-serif";
+        g.fillText(t("musSub"), w / 2, 198);
+      });
+      var sm = new THREE.Mesh(
+        new THREE.CylinderGeometry(RR + 0.115, RR + 0.115, 0.55, 24, 1, true, Math.PI / 2 - 0.315, 0.63),
+        new THREE.MeshBasicMaterial({ map: titleSign.tex, toneMapped: false }));
+      sm.position.set(CC.x, 2.05, CC.z);
+      sm.matrixAutoUpdate = false; sm.updateMatrix();
+      scene.add(sm);
+      /* cove wash on the ceiling above the curve */
+      for (var ci = 0; ci < 5; ci++) {
+        var ca = -0.42 + ci * 0.21;
+        var cgm = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), null);
+        cgm.rotation.x = -Math.PI / 2;
+        cgm.position.set(CC.x + (RR - 0.15) * Math.cos(ca), CEIL_H - 0.04, CC.z + (RR - 0.15) * Math.sin(ca));
+        glowGeos.push(cgm);
+      }
+    })();
 
     PLAN.forEach(function (pl) {
       var R = ROOMS[pl.ch];
@@ -1656,23 +1868,29 @@
       plateAtlases.push(atlas);
       var pPos = [], pUv = [], pIdx = [], pN = [], pv = 0;
 
+      /* v16 dream: each room has one hero — its largest print gets
+         the warmer light (the Hoki per-work colour choice). */
+      var heroRec = null, heroArea = -1;
+      R.prints.forEach(function (r2) { var a2 = r2.w * r2.h; if (a2 > heroArea) { heroArea = a2; heroRec = r2; } });
       R.prints.forEach(function (rec, idx) {
         /* offsets are from the wall centre line; the wall face is at
            WT/2 = 0.12, frame back sits slightly into the wall */
-        var fx = rec.x + rec.nx * 0.152, fz = rec.z + rec.nz * 0.152;
-        /* mat (white border) + frame (dark box behind) */
+        var fx = rec.x + rec.nx * 0.175, fz = rec.z + rec.nz * 0.175;
+        /* mat (white border) + frame (dark box behind). v16: the
+           whole stack steps 24 mm further off the wall, so the frame
+           reads at a real shadow-box depth (53 mm off the plaster). */
         if (rec.nz !== 0) {
           B.box(fx, HANG, fz, rec.w + 0.20, rec.h + 0.20, 0.035, COL.mat);
-          B.box(rec.x + rec.nx * 0.125, HANG, rec.z + rec.nz * 0.125, rec.w + 0.30, rec.h + 0.30, 0.05, COL.frame);
+          B.box(rec.x + rec.nx * 0.148, HANG, rec.z + rec.nz * 0.148, rec.w + 0.30, rec.h + 0.30, 0.05, COL.frame);
         } else {
           B.box(fx, HANG, fz, 0.035, rec.h + 0.20, rec.w + 0.20, COL.mat);
-          B.box(rec.x + rec.nx * 0.125, HANG, rec.z + rec.nz * 0.125, 0.05, rec.h + 0.30, rec.w + 0.30, COL.frame);
+          B.box(rec.x + rec.nx * 0.148, HANG, rec.z + rec.nz * 0.148, 0.05, rec.h + 0.30, rec.w + 0.30, COL.frame);
         }
         /* photo plane */
-        var mat4 = new THREE.MeshBasicMaterial({ color: 0x8f8a80 });
+        var mat4 = new THREE.MeshBasicMaterial({ color: 0x8f8a80, toneMapped: false });
         var geo = new THREE.PlaneGeometry(rec.w, rec.h);
         var mesh = new THREE.Mesh(geo, mat4);
-        var px = rec.x + rec.nx * 0.172, pz = rec.z + rec.nz * 0.172;
+        var px = rec.x + rec.nx * 0.196, pz = rec.z + rec.nz * 0.196;
         mesh.position.set(px, HANG, pz);
         if (rec.nz === 1) mesh.rotation.y = 0;
         else if (rec.nz === -1) mesh.rotation.y = Math.PI;
@@ -1681,6 +1899,7 @@
         mesh.userData.rec = rec;
         rec.mesh = mesh;
         rec.level = 0; rec.tex = null;
+        glassQuad(rec);
         scene.add(mesh);
         photoMeshes.push(mesh);
         printByFile[rec.p.file] = rec;
@@ -1690,21 +1909,36 @@
         var gMesh = new THREE.Mesh(gGeo, null);
         gMesh.position.set(rec.x + rec.nx * 0.124, HANG + 0.08, rec.z + rec.nz * 0.124);
         gMesh.rotation.y = mesh.rotation.y;
-        glowGeos.push(gMesh);
+        if (rec === heroRec) glowHeroGeos.push(gMesh); else glowGeos.push(gMesh);
+        /* v16 dream: the wall pool lands on the floor and slides
+           toward the visitor, as a real spot's spill does. */
+        if (rec.nz !== 0) pools.quad(rec.x, rec.z + rec.nz * 0.95, rec.w + 1.15, 1.6, 0.014, rec === heroRec ? [1.35, 1.02, 0.62] : [0.8, 0.76, 0.68]);
+        else pools.quad(rec.x + rec.nx * 0.95, rec.z, 1.6, rec.w + 1.15, 0.014, rec === heroRec ? [1.35, 1.02, 0.62] : [0.8, 0.76, 0.68]);
         var ceil = R.ceil;
         var tx = rec.x + rec.nx * 1.15, tz = rec.z + rec.nz * 1.15;
         B.box(tx, ceil - 0.13, tz, rec.nz !== 0 ? 0.075 : 0.19, 0.1, rec.nz !== 0 ? 0.19 : 0.075, COL.track);
         glow.quad(
           [tx - 0.045, ceil - 0.185, tz - 0.045], [tx + 0.045, ceil - 0.185, tz - 0.045],
           [tx + 0.045, ceil - 0.185, tz + 0.045], [tx - 0.045, ceil - 0.185, tz + 0.045],
-          0, -1, 0, [1, 0.85, 0.62]);
+          0, -1, 0, rec === heroRec ? [1, 0.74, 0.44] : [1, 0.85, 0.62]);
         /* caption plate (atlas UV) */
         var slot = idx, scol = slot % cols, srow = Math.floor(slot / cols);
         var u0 = scol / cols, u1 = (scol + 1) / cols, v1 = 1 - srow / rowsN, v0 = 1 - (srow + 1) / rowsN;
         var pw2 = 0.15, ph2 = 0.115;
         /* v14: plate centre comes from the layout pass (rec.plateC) */
         var pc = (rec.plateC != null) ? rec.plateC : ((rec.wall.axis === "z" ? rec.x : rec.z) + rec.w / 2 + 0.235);
-        var plx = rec.x + rec.nx * 0.126, plz = rec.z + rec.nz * 0.126;
+        var plx = rec.x + rec.nx * 0.152, plz = rec.z + rec.nz * 0.152;
+        /* v16 dream: the caption plate floats — a brushed-steel back
+           and two standoffs hold it 32 mm off the plaster. */
+        if (rec.wall.axis === "z") {
+          B.box(pc, HANG, rec.z + rec.nz * 0.140, 0.175, 0.14, 0.012, COL.steel);
+          B.box(pc - 0.055, HANG, rec.z + rec.nz * 0.133, 0.02, 0.02, 0.026, COL.steel);
+          B.box(pc + 0.055, HANG, rec.z + rec.nz * 0.133, 0.02, 0.02, 0.026, COL.steel);
+        } else {
+          B.box(rec.x + rec.nx * 0.140, HANG, pc, 0.012, 0.14, 0.175, COL.steel);
+          B.box(rec.x + rec.nx * 0.133, HANG, pc - 0.055, 0.026, 0.02, 0.02, COL.steel);
+          B.box(rec.x + rec.nx * 0.133, HANG, pc + 0.055, 0.026, 0.02, 0.02, COL.steel);
+        }
         if (rec.wall.axis === "z") plx = pc; else plz = pc;
         var c0, c1, c2, c3, nx = rec.nx, nz = rec.nz;
         if (nz === 1) { c0 = [plx - pw2 / 2, HANG - ph2 / 2, plz]; c1 = [plx + pw2 / 2, HANG - ph2 / 2, plz]; c2 = [plx + pw2 / 2, HANG + ph2 / 2, plz]; c3 = [plx - pw2 / 2, HANG + ph2 / 2, plz]; }
@@ -1727,7 +1961,7 @@
       pg.setAttribute("normal", new THREE.Float32BufferAttribute(pN, 3));
       pg.setAttribute("uv", new THREE.Float32BufferAttribute(pUv, 2));
       pg.setIndex(pIdx);
-      var pmesh = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: atex }));
+      var pmesh = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: atex, toneMapped: false }));
       pmesh.matrixAutoUpdate = false;
       scene.add(pmesh);
       atlas.geos = pg;
@@ -1743,10 +1977,131 @@
     scene.add(glowMesh);
     /* wall light pools */
     var glowMat = new THREE.MeshBasicMaterial({
-      map: glowTex, transparent: true, opacity: 0.22,
-      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      map: glowTex, transparent: true, opacity: 0.24,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
     });
     glowGeos.forEach(function (m) { m.material = glowMat; scene.add(m); });
+    /* the hero prints burn a little warmer */
+    var glowTexHero = (function () {
+      var cv2 = document.createElement("canvas"); cv2.width = cv2.height = 128;
+      var g2 = cv2.getContext("2d");
+      var gr2 = g2.createRadialGradient(64, 64, 6, 64, 64, 62);
+      gr2.addColorStop(0, "rgba(255,206,138,.85)");
+      gr2.addColorStop(1, "rgba(255,206,138,0)");
+      g2.fillStyle = gr2; g2.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(cv2);
+    })();
+    var glowMatHero = new THREE.MeshBasicMaterial({
+      map: glowTexHero, transparent: true, opacity: 0.34,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
+    });
+    glowHeroGeos.forEach(function (m) { m.material = glowMatHero; scene.add(m); });
+    /* v16 dream: the skylight lives — a bright sky above the beam
+       grid, two crossed families of light shafts slanting with the
+       key light, and dust drifting in them. All faked, all cheap:
+       no new lights, no shadow maps. */
+    (function () {
+      var sky = new THREE.Mesh(
+        new THREE.PlaneGeometry(SKY.x1 - SKY.x0 + 0.6, SKY.z1 - SKY.z0 + 0.6),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(1.85, 2.0, 2.2), fog: false }));
+      sky.rotation.x = Math.PI / 2;
+      sky.position.set((SKY.x0 + SKY.x1) / 2, CEIL_H + 0.55, (SKY.z0 + SKY.z1) / 2);
+      sky.matrixAutoUpdate = false; sky.updateMatrix();
+      scene.add(sky);
+      /* shafts */
+      var shCv = document.createElement("canvas"); shCv.width = 128; shCv.height = 256;
+      var sg = shCv.getContext("2d");
+      var grad = sg.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, "rgba(255,240,214,0.85)");
+      grad.addColorStop(0.72, "rgba(255,240,214,0.26)");
+      grad.addColorStop(1, "rgba(255,240,214,0)");
+      sg.fillStyle = grad; sg.fillRect(0, 0, 128, 256);
+      var sideG = sg.createLinearGradient(0, 0, 128, 0);
+      sideG.addColorStop(0, "rgba(0,0,0,1)");
+      sideG.addColorStop(0.25, "rgba(0,0,0,0)");
+      sideG.addColorStop(0.75, "rgba(0,0,0,0)");
+      sideG.addColorStop(1, "rgba(0,0,0,1)");
+      sg.globalCompositeOperation = "destination-out";
+      sg.fillStyle = sideG; sg.fillRect(0, 0, 128, 256);
+      var shTex = new THREE.CanvasTexture(shCv);
+      var shPos = [], shUv = [], shIdx = [], shV = 0;
+      function shQuad(c0, c1, c2, c3) {
+        [c0, c1, c2, c3].forEach(function (c) { shPos.push(c[0], c[1], c[2]); });
+        shUv.push(0, 1, 1, 1, 1, 0, 0, 0);
+        var v = shV;
+        shIdx.push(v, v + 1, v + 2, v, v + 2, v + 3);
+        shV += 4;
+      }
+      function shaft(cx, cz, w) {
+        var topY = CEIL_H - 0.12, botY = 0.15, ox = -1.9, oz = -1.4;
+        shQuad([cx - w / 2, topY, cz], [cx + w / 2, topY, cz], [cx + ox + w / 2, botY, cz + oz], [cx + ox - w / 2, botY, cz + oz]);
+        var w2 = w * 0.36;
+        shQuad([cx, topY, cz - w2], [cx, topY, cz + w2], [cx + ox, botY, cz + oz + w2], [cx + ox, botY, cz + oz - w2]);
+      }
+      shaft(4.2, 14.2, 2.6);
+      shaft(6.4, 15.8, 3.4);
+      shaft(8.6, 13.6, 2.2);
+      var shGeo = new THREE.BufferGeometry();
+      shGeo.setAttribute("position", new THREE.Float32BufferAttribute(shPos, 3));
+      shGeo.setAttribute("uv", new THREE.Float32BufferAttribute(shUv, 2));
+      shGeo.setIndex(shIdx);
+      var shMesh = new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({
+        map: shTex, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending,
+        depthWrite: false, side: THREE.DoubleSide, fog: false
+      }));
+      shMesh.renderOrder = 4;
+      shMesh.matrixAutoUpdate = false; shMesh.updateMatrix();
+      scene.add(shMesh);
+      /* dust */
+      var dotCv = document.createElement("canvas"); dotCv.width = dotCv.height = 64;
+      var dg = dotCv.getContext("2d");
+      var dgr = dg.createRadialGradient(32, 32, 2, 32, 32, 30);
+      dgr.addColorStop(0, "rgba(255,255,255,1)");
+      dgr.addColorStop(1, "rgba(255,255,255,0)");
+      dg.fillStyle = dgr; dg.fillRect(0, 0, 64, 64);
+      var dotTex = new THREE.CanvasTexture(dotCv);
+      var N = 340, dPos = new Float32Array(N * 3), dBase = new Float32Array(N * 3), dPhase = [];
+      for (var i = 0; i < N; i++) {
+        dBase[i * 3] = 0.5 + Math.random() * 9.5;
+        dBase[i * 3 + 1] = 0.3 + Math.random() * 5.2;
+        dBase[i * 3 + 2] = 11.0 + Math.random() * 7.6;
+        dPos.set(dBase.subarray(i * 3, i * 3 + 3), i * 3);
+        dPhase.push(Math.random() * 6.28, 0.3 + Math.random() * 0.7);
+      }
+      var dGeo = new THREE.BufferGeometry();
+      dGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
+      var dust = new THREE.Points(dGeo, new THREE.PointsMaterial({
+        size: 0.032, map: dotTex, transparent: true, opacity: 0.35, depthWrite: false,
+        blending: THREE.AdditiveBlending, color: 0xffe9c4, sizeAttenuation: true, fog: false
+      }));
+      dust.renderOrder = 5;
+      scene.add(dust);
+      fxTick = function (t) {
+        var arr = dGeo.attributes.position.array;
+        for (var i = 0; i < N; i++) {
+          arr[i * 3] = dBase[i * 3] + Math.sin(t * 0.11 * dPhase[i * 2 + 1] + dPhase[i * 2]) * 0.35;
+          arr[i * 3 + 1] = dBase[i * 3 + 1] + Math.sin(t * 0.07 * dPhase[i * 2 + 1] + dPhase[i * 2] * 1.7) * 0.3;
+        }
+        dGeo.attributes.position.needsUpdate = true;
+      };
+      /* the fullsize room gets a luminous ceiling panel instead of a
+         cut opening — top light, borrowed from the same sky. */
+      var FR = ROOMS.fullsize;
+      var pFrame = new THREE.Mesh(new THREE.PlaneGeometry(7.1, 4.3),
+        new THREE.MeshBasicMaterial({ color: 0x2a2723, fog: false }));
+      pFrame.rotation.x = Math.PI / 2;
+      pFrame.position.set(FR.cx, CEIL_F - 0.018, FR.cz);
+      pFrame.matrixAutoUpdate = false; pFrame.updateMatrix();
+      scene.add(pFrame);
+      var panel = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.8),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.42, 1.5), fog: false }));
+      panel.rotation.x = Math.PI / 2;
+      panel.position.set(FR.cx, CEIL_F - 0.032, FR.cz);
+      panel.matrixAutoUpdate = false; panel.updateMatrix();
+      scene.add(panel);
+      pools.quad(FR.cx, FR.cz, 7.5, 4.6, 0.014, [0.85, 0.9, 0.98]);
+    })();
+
     /* floors: one per space — oak under the nature arc, polished
        concrete under the urban arc and in the hall */
     var woodT = floorTexture("wood"); woodT.repeat.set(3.2, 2.5);
@@ -1775,6 +2130,29 @@
       floorPlane(R.x1 - R.x0 + 0.4, R.z1 - R.z0 + 0.4, R.cx, R.cz, WOOD_CH[pl.ch] ? woodT : concT, WOOD_CH[pl.ch] ? "wood" : "conc");
     });
     floorPlane(HALL.x1 - HALL.x0 + 0.4, HALL.z1 - HALL.z0 + 0.4, HALL.cx, HALL.cz, concT2, "conc");
+    /* v16 dream: the merged decals and the glass go in (3 draws) */
+    var blobMesh = blobs.build(new THREE.MeshBasicMaterial({
+      map: blobTex, transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide, fog: false
+    }));
+    if (blobMesh) { blobMesh.renderOrder = 1; scene.add(blobMesh); }
+    var poolMesh = pools.build(new THREE.MeshBasicMaterial({
+      map: glowTex, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending,
+      depthWrite: false, vertexColors: true, side: THREE.DoubleSide, fog: false
+    }));
+    if (poolMesh) { poolMesh.renderOrder = 2; scene.add(poolMesh); }
+    if (glassV) {
+      var gGeo2 = new THREE.BufferGeometry();
+      gGeo2.setAttribute("position", new THREE.Float32BufferAttribute(glassPos, 3));
+      gGeo2.setAttribute("normal", new THREE.Float32BufferAttribute(glassNor, 3));
+      gGeo2.setIndex(glassIdx);
+      var glassMesh = new THREE.Mesh(gGeo2, new THREE.MeshStandardMaterial({
+        color: 0x20262c, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.13,
+        envMapIntensity: 2.2, depthWrite: false
+      }));
+      glassMesh.renderOrder = 3;
+      glassMesh.matrixAutoUpdate = false; glassMesh.updateMatrix();
+      scene.add(glassMesh);
+    }
     buildSignage();
   }
 
@@ -2578,7 +2956,7 @@
   function initOrbit() {
     var rec = M.sel;
     if (!rec) return;
-    var cxp = rec.x + rec.nx * 0.172, czp = rec.z + rec.nz * 0.172;
+    var cxp = rec.x + rec.nx * 0.196, czp = rec.z + rec.nz * 0.196;
     var dx = M.x - cxp, dz = M.z - czp, dy = EYE - HANG;
     var dist = Math.max(0.55, Math.min(5.5, Math.hypot(Math.hypot(dx, dz), dy)));
     M.orb = {
@@ -2670,6 +3048,7 @@
     if (rm !== M.room) { M.room = rm; refreshHud(); refreshTextures(); texTimer = 0; }
     texTimer += total;
     if (texTimer > 1.5) { texTimer = 0; refreshTextures(); }
+    if (fxTick) fxTick(ts * 0.001);
     renderer.render(scene, camera);
   }
   function stepWorld(dt) {
@@ -2748,21 +3127,29 @@
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.outputEncoding = THREE.sRGBEncoding;
+    /* v16 dream: filmic tone mapping (ACES) — architecture shades like
+       an architectural photograph; photos and signs opt out per-material
+       (toneMapped=false) so the works keep their own brightness. */
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.domElement.className = "px-glcanvas";
     glHost.appendChild(renderer.domElement);
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x14120e);
+    /* v16 dream: a breath of air — gentle aerial perspective so the
+       enfilade falls off with distance. Additive light FX opt out. */
+    scene.fog = new THREE.Fog(0x14120e, 26, 64);
     /* v15 quality: real lights + a procedurally built environment.
        The env scene is a bright-window room rendered once through
        PMREM (no image files); metals and polished floors pick up
        its reflections. Hemisphere + key light are tuned so the
        matte architecture keeps the exposure the room was set with,
        while faces finally shade against each other. */
-    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x77685a, 0.88));
-    var key = new THREE.DirectionalLight(0xffe8c4, 0.34);
+    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x77685a, 0.95));
+    var key = new THREE.DirectionalLight(0xffe8c4, 0.42);
     key.position.set(8, 14, 6);
     scene.add(key);
-    var fill = new THREE.DirectionalLight(0xdfe8ff, 0.12);
+    var fill = new THREE.DirectionalLight(0xdfe8ff, 0.14);
     fill.position.set(-6, 10, -8);
     scene.add(fill);
     try {
