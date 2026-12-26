@@ -285,9 +285,223 @@
     s.textContent = '.ll-back{position:fixed;left:12px;top:12px;z-index:2147483000;'
       + 'padding:8px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.45);'
       + 'background:rgba(20,20,24,.82);color:#f2f2f2;font-size:13px;line-height:1.2;'
-      + 'cursor:pointer;backdrop-filter:blur(6px);}'
-      + '.ll-back:hover{background:rgba(40,40,48,.9);}';
+      + 'cursor:pointer;backdrop-filter:blur(6px);'
+      + 'max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+      + '.ll-back:hover{background:rgba(40,40,48,.9);}'
+      + '.ll-spacer{display:block;width:100%;flex:none;padding:0;margin:0;border:0;}';
     document.head.appendChild(s);
+  }
+
+  // 自動生成した戻るボタンが、ページ側の上部要素に重ならないようにする
+  // （欠陥クラス DC-A1 の再発防止。2026-12-25、EARTH で STUDIO リンクと
+  // タイトルにボタンが重なって両方が隠れた件の是正）。
+  // (1) 固定／sticky の上部クロームがボタンの帯にあれば、その下へ逃がす。
+  // (2) 通常フローの先頭コンテンツがボタンの下端より上から始まっていれば、
+  //     不足分だけスペーサーを挿んで押し下げる（内容を覆わない）。
+  // (3) 画面の大半を覆う固定オーバーレイ（詳細・モーダル・全画面）が
+  //     出ている間はボタンが譲って隠れ、閉じたら戻る（オーバーレイ側の
+  //     戻る／閉じると重ならないため）。
+  // ページ側が mount で既存要素を渡した場合は、その要素の配置が正であり
+  // ここでは何もしない。
+  function dockButton(b) {
+    var st = b.__llDock || (b.__llDock = { spacer: null, padBase: null, padEl: null, overlayHidden: false, mountSnapDone: false, stamped: [] });
+    function vis(el) {
+      if (!el) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      // 完全透明な要素は何も隠さない（BGM の色調ティント層 #bgmTint 等が
+      // 全面を覆っていても、それは「覆い」ではない）。透明な全面層を
+      // オーバーレイと誤判定すると、昇格タイマーが切れるまでボタンが
+      // 出てこない（2026-12-25 tobacco／manner／photo-wall で実測）。
+      if (parseFloat(cs.opacity) === 0) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    // 装飾ウォッシュ（クリックを受けず、薄く透ける全面レイヤー）は
+    // 情報を隠すオーバーレイではない。色調ティント（opacity .05〜.09、
+    // pointer-events:none）が常駐する部屋でボタンが遅れて出るのを防ぐ。
+    function isWash(cs) {
+      return cs.pointerEvents === 'none' && parseFloat(cs.opacity) < 0.5;
+    }
+    // 画面の大半を覆う固定オーバーレイ（詳細・モーダル・全画面・ローダー）が
+    // 現れているか。判定：自身がスクロールする層（overflow-y:auto/scroll）は
+    // 常にオーバーレイとみなす（着地で詳細が先に開く部屋があるため）。
+    // スクロールしない全面要素は、現れてから 5 秒間はオーバーレイとして扱い
+    // （ローダーはこの間に消える）、5 秒を超えて残り続けるものだけを
+    // ページの基盤（ルートコンテナ）とみなして数えない。
+    var ROOT_PROMOTE_MS = 5000;
+    function stamp(el, now) {
+      if (!el.__llSeenAt) { el.__llSeenAt = now; st.stamped.push(el); }
+    }
+    // 要素の矩形がビューポートと重なる面積（画面外へ退場した要素は 0）。
+    function viewCover(el) {
+      var r = el.getBoundingClientRect();
+      var w = Math.min(r.right, global.innerWidth) - Math.max(r.left, 0);
+      var h = Math.min(r.bottom, global.innerHeight) - Math.max(r.top, 0);
+      return (w > 0 && h > 0) ? w * h : 0;
+    }
+    function coversScreen(el) {
+      return viewCover(el) >= global.innerWidth * global.innerHeight * 0.81;
+    }
+    function overlayNow(shallow) {
+      if (!document.body) return false;
+      var now = Date.now();
+      var pool = [];
+      if (shallow) {
+        // オーバーレイは通常 body 直下の層なので、監視駆動の再計測では
+        // 2階層だけを見る（重いページでの走査コストを抑える）。
+        var kids = document.body.children;
+        for (var a = 0; a < kids.length; a++) {
+          pool.push(kids[a]);
+          var sub = kids[a].children || [];
+          for (var c = 0; c < sub.length; c++) pool.push(sub[c]);
+        }
+      } else {
+        pool = document.body.querySelectorAll('*');
+      }
+      var covering = [];
+      for (var i = 0; i < pool.length; i++) {
+        var el = pool[i];
+        if (el === b || el === st.spacer || el.contains(b)) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'fixed') continue;
+        if (!vis(el)) continue;
+        if (!coversScreen(el)) continue;
+        if (isWash(cs)) continue;
+        covering.push(el);
+        if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') return true;
+        stamp(el, now);
+        if (now - el.__llSeenAt >= ROOT_PROMOTE_MS) continue; // 基盤として定着
+        return true;
+      }
+      // オーバーレイが無い時だけ、いなくなった要素のスタンプを掃除する
+      // （閉じて開き直したオーバーレイが即「基盤」扱いにならないように）。
+      for (var s = st.stamped.length - 1; s >= 0; s--) {
+        var sel = st.stamped[s];
+        if (!sel.isConnected || covering.indexOf(sel) < 0) { sel.__llSeenAt = 0; st.stamped.splice(s, 1); }
+      }
+      return false;
+    }
+    function snapshotOverlays() {
+      // マウント時点で見えている全面要素にスタンプを押し、5 秒の計測を始める。
+      if (!document.body) return;
+      var now = Date.now();
+      var all = document.body.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        if (el === b || el === st.spacer || el.contains(b)) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'fixed' || !vis(el)) continue;
+        if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') continue;
+        if (isWash(cs)) continue;
+        if (coversScreen(el)) stamp(el, now);
+      }
+    }
+    function run(shallow) {
+      try {
+        if (!document.body) return;
+        if (!st.mountSnapDone) { st.mountSnapDone = true; snapshotOverlays(); }
+        // オーバーレイが出ている間は、その閉じる導線に譲って隠れる。
+        // 消えたら戻して再ドックする。
+        if (overlayNow(shallow)) {
+          if (!st.overlayHidden) { st.overlayHidden = true; b.style.display = 'none'; }
+          return;
+        }
+        if (st.overlayHidden) { st.overlayHidden = false; b.style.display = ''; }
+        if (!vis(b)) return;
+        // 監視駆動の軽い再計測では、ドック済みなら重なり判定だけに留める
+        if (shallow && st.dockedOnce) return;
+        var GAP = 10;
+        var sy = global.scrollY || 0;
+        var br = b.getBoundingClientRect();
+        // --- (1) fixed/sticky blockers in the top band ---
+        var top = 12;
+        var all = document.body.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          if (el === b || el === st.spacer || el.contains(b) || b.contains(el)) continue;
+          if (!vis(el)) continue;
+          var pos = getComputedStyle(el).position;
+          if (pos !== 'fixed' && pos !== 'sticky') continue;
+          var r = el.getBoundingClientRect();
+          if (r.width >= global.innerWidth * 0.9 && r.height >= global.innerHeight * 0.9) continue;
+          if (r.left < br.right + GAP && r.right > br.left - GAP && r.top < top + br.height + GAP) {
+            top = Math.max(top, Math.ceil(r.bottom) + GAP);
+          }
+        }
+        var wantTop = top !== 12 ? top + 'px' : '';
+        if (b.style.top !== wantTop) b.style.top = wantTop;
+        br = b.getBoundingClientRect();
+        // --- (2) reserve in-flow space (document coordinates) ---
+        var bandBottom = (br.top + sy) + br.height + GAP;
+        var firstTop = Infinity;
+        var kids = document.body.children;
+        for (var j = 0; j < kids.length; j++) {
+          var k = kids[j];
+          if (k === b || k === st.spacer) continue;
+          if (k.tagName === 'SCRIPT' || k.tagName === 'STYLE' || k.tagName === 'LINK' || k.tagName === 'TEMPLATE') continue;
+          if (!vis(k)) continue;
+          var kp = getComputedStyle(k).position;
+          if (kp === 'fixed' || kp === 'absolute') continue;
+          var kt = k.getBoundingClientRect().top + sy;
+          if (kt < firstTop) firstTop = kt;
+        }
+        if (firstTop === Infinity) return;
+        // スペーサー／パディングで既に押し下げた分を差し引いた「素の先頭位置」
+        // を基準に不足分を出す（入れ直すたびに測り直しても振動しない）。
+        var already = 0;
+        if (st.spacer) already = st.spacer.offsetHeight || 0;
+        else if (st.padEl) already = Math.max(0, (parseFloat(getComputedStyle(st.padEl).paddingTop) || 0) - (st.padBase || 0));
+        var shift = Math.max(0, Math.ceil(bandBottom - (firstTop - already)));
+        var bcs = getComputedStyle(document.body);
+        var canSpacer = bcs.display === 'block' || bcs.display === 'flow-root'
+          || ((bcs.display === 'flex' || bcs.display === 'inline-flex')
+            && (bcs.flexDirection === 'column' || bcs.flexDirection === 'column-reverse'));
+        if (canSpacer) {
+          if (!st.spacer) {
+            if (!shift) return;
+            st.spacer = document.createElement('div');
+            st.spacer.className = 'll-spacer';
+            st.spacer.setAttribute('aria-hidden', 'true');
+            document.body.insertBefore(st.spacer, document.body.firstChild);
+          }
+          if (st.spacer.style.height !== shift + 'px') st.spacer.style.height = shift + 'px';
+        } else {
+          // スペーサーを挟めないレイアウトでは body の padding-top で確保する
+          if (st.padBase == null) {
+            st.padEl = document.body;
+            st.padBase = parseFloat(bcs.paddingTop) || 0;
+          }
+          var wantPad = (st.padBase + shift) + 'px';
+          if (st.padEl.style.paddingTop !== wantPad) st.padEl.style.paddingTop = wantPad;
+        }
+        st.dockedOnce = true;
+      } catch (e) {}
+    }
+    run();
+    // フォント読み込みや遅延描画で上部レイアウトが変わる場合に備え、
+    // 短い間だけ再計測する（利用者の操作を奪うものではない）。
+    var n = 0;
+    var t = setInterval(function () { run(); if (++n >= 6) clearInterval(t); }, 700);
+    // 全面要素が「基盤」へ昇格する境界（5秒）も跨いで再計測する
+    // （ローダーが消えた／基盤が定着した、のどちらにも追随するため）。
+    setTimeout(function () { run(); }, 5400);
+    setTimeout(function () { run(); }, 8200);
+    var rz = null;
+    global.addEventListener('resize', function () {
+      if (rz) clearTimeout(rz);
+      rz = setTimeout(run, 200);
+    });
+    // 詳細・モーダル等のオーバーレイの開閉に追随する（開いたら譲り、
+    // 閉じたら戻る）。属性と子要素の変化だけを見る軽い監視。
+    if (global.MutationObserver && document.body) {
+      var pending = null;
+      var mo = new MutationObserver(function () {
+        if (pending) return;
+        pending = setTimeout(function () { pending = null; run(true); }, 250);
+      });
+      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    }
   }
 
   // 戻り先を名指しする戻るボタンを出す。
@@ -311,15 +525,18 @@
     else if (config.mount && config.mount.nodeType === 1) el = config.mount;
     function makeButton(label, onClick) {
       var b = el;
+      var auto = false;
       if (!b) {
         injectCss();
         b = document.createElement('button');
         b.type = 'button';
         b.className = 'll-back';
         document.body.appendChild(b);
+        auto = true;
       }
       b.textContent = label;
       b.addEventListener('click', onClick);
+      if (auto) dockButton(b);
       return b;
     }
     if (state && state.url) {
