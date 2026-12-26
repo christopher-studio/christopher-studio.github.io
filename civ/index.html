@@ -102,6 +102,18 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 #readBtn{margin-top:26px;width:100%;padding:14px;font-size:16px}
 .note{font-size:12.5px;color:var(--mut);background:#fffdf6;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}
 @media (max-width:560px){ .wall{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} .sheet h2{font-size:22px} }
+
+/* ===== 今日の技術（日次スポットライト・追加のみ） ===== */
+.dspot{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:14px auto 0;width:calc(100% - 28px);max-width:1152px;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;box-shadow:var(--shadow);}
+.dspot[hidden]{display:none;}
+.dspot:hover{border-color:var(--accent);}
+.dspot .dph{flex:0 0 96px;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--gold2);}
+.dspot .dph img{width:100%;height:100%;object-fit:cover;display:block;}
+.dspot .dtx{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.dspot .dlab{font-size:11px;letter-spacing:.18em;color:var(--gold2);font-weight:700;}
+.dspot .dtt{font-size:19px;font-weight:700;line-height:1.4;}
+.dspot .dsub{font-size:12.5px;color:var(--mut);line-height:1.55;}
+
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -124,6 +136,11 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
   </div>
   <p class="basis" id="hBasis">配置の根拠: ツリーの位置は前提関係だけで決まります（縦＝根っこからの段数、横＝同じ段の中での分野順）。</p>
 </header>
+
+  <button class="dspot" id="dailySpot" hidden>
+    <span class="dph"></span>
+    <span class="dtx"><span class="dlab"></span><span class="dtt"></span><span class="dsub"></span></span>
+  </button>
 
 <nav class="tabs">
   <button id="tabTree"></button>
@@ -161,5 +178,31 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>
 <script src="../shared/poster-viewer.js" data-lpv-bind=".heroimg"></script>
+<script>
+/* 今日の技術 — 日付シードで正本カード（作り方カードのあるノード）から1件を決定的に選ぶ日次スポットライト。タップで壁のタイル経由で詳細へ着地する。 */
+(function(){
+  var LBL={ja:'今日の技術',en:"Today's Technology",ko:'오늘의 기술',es:'La tecnología de hoy',fr:'La technologie du jour',zh:'今日技术',zht:'今日技術',pt:'A tecnologia de hoje',de:'Die Technik des Tages',it:'La tecnologia di oggi'};
+  var box=document.getElementById('dailySpot'); if(!box) return;
+  var lang='ja'; try{ lang=localStorage.getItem('studio-lang')||'ja'; }catch(e){}
+  var nodes=window.CIV_NODES||[]; var C=window.CIV_CONTENT||{};
+  var POOL=nodes.filter(function(n){ return !!C[n.id]; }); if(!POOL.length) POOL=nodes;
+  if(!POOL.length) return;
+  var d=new Date();var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();var pick=(Math.imul(seed,2654435761)>>>0)%POOL.length;
+  var rec=POOL[pick];
+  var nm=lang==='ja'?rec.ja:rec.en; var tg=lang==='ja'?rec.tagJa:rec.tagEn;
+  var st=null; (window.CIV_STAGES||[]).forEach(function(s){ if(s[0]===rec.stage) st=s; });
+  box.querySelector('.dlab').textContent=LBL[lang]||LBL.en;
+  box.querySelector('.dtt').textContent=nm;
+  box.querySelector('.dsub').textContent=(st?((lang==='ja'?st[1]:st[2])+' ・ '):'')+(tg||'');
+  var ph=box.querySelector('.dph');
+  if(C[rec.id]){ var im=document.createElement('img'); im.src='img/'+rec.id+'.jpg'; im.alt=nm; im.onerror=function(){ ph.textContent=nm.charAt(0); }; ph.appendChild(im); }
+  else ph.textContent=nm.charAt(0);
+  box.hidden=false;
+  box.addEventListener('click',function(){
+    var tile=document.querySelector('#viewWall [data-open="'+rec.id+'"]');
+    if(tile){ tile.click(); } else { location.href='?card='+encodeURIComponent(rec.id); }
+  });
+})();
+</script>
 </body>
 </html>
