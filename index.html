@@ -2206,17 +2206,21 @@ footer.hg-host{content-visibility:auto;contain-intrinsic-size:auto 320px}
      takes this element over as its overlay when it plays. If nothing
      takes over, the inline bootstrap below removes it (3.5 s bound, or
      on tap) — it can never trap the page.
-     LDG-BOOT v1.1 (2026-12-26, fullscreen/no-margin fix): the flat
-     #101013 surround read on a real device as a black margin around a
-     centred square. A backdrop copy of the same icon (cover, blurred,
-     darkened — the same parameters as door-gate.js v2.1's .ldg-bg)
-     now extends the art's own environment to every edge, and the sharp
-     icon sits on top of it, contained and uncropped, at the same size
-     the gate itself uses (min(90vmin,680px)) so the takeover is
+     LDG-BOOT v1.2 (2026-12-26, art expansion — supersedes v1.1's blurred
+     backdrop): the owner corrected the v1.1 direction — the picture
+     itself, not a blurred copy of it, should fill the screen. The boot
+     cover now shows the door artwork outpainted to the screen's aspect
+     (icon-door-wide.jpg 1536x864 / icon-door-tall.jpg 864x1536; the
+     environment — dark wall, light band, floor glow — was painted
+     outward from the original art, whose centre square is the original
+     pixels). No blur layer anywhere. door-gate.js v2.2 takes over with
+     the same art (see LDG-INIT artWide/artTall), so the takeover is
      seamless. -->
 <div id="ldg-boot" style="position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99000;background:#101013;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<div aria-hidden="true" style="position:absolute;inset:0;background:url(icon-512.png) center/cover;filter:blur(26px) brightness(.5) saturate(1.06);transform:scale(1.18)"></div>
-<img src="icon-512.png" alt="" style="position:relative;width:min(90vmin,680px);aspect-ratio:1/1;object-fit:contain;display:block">
+<picture aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<source media="(orientation: portrait)" srcset="icon-door-tall.jpg">
+<img src="icon-door-wide.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+</picture>
 </div>
 <script>
 (function(){var b=document.getElementById("ldg-boot");if(!b)return;
@@ -2272,6 +2276,12 @@ setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
   try{
     var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
       iconSrc:"icon-512.png",
+      /* LDG-INIT v1.2 (2026-12-26, art expansion): the door artwork
+         outpainted to wide/tall screen aspects (door-gate.js v2.2).
+         w/h = art pixels; x/y/s = the original square's position and
+         side inside the art, so the 2.5D stage can sit exactly on it. */
+      artWide:{src:"icon-door-wide.jpg",w:1536,h:864,x:336,y:0,s:864},
+      artTall:{src:"icon-door-tall.jpg",w:864,h:1536,x:0,y:336,s:864},
       readyFn:function(){
         /* LDG-INIT v1.1 (2026-12-26, back-nav speed fix): the ready
            milestone is "the portal's main content exists" -- #deck

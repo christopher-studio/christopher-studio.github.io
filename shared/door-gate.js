@@ -1,15 +1,22 @@
 /* LayerDoorGate — 金の扉の入場ゲート（window.LayerDoorGate）v2
  *
- * v2.1（2026-12-26）：boot／2.5D フェーズの余白ゼロ化。本人の実機スクショで
- * 「中央に四角い絵＋周囲に平らな黒余白」と見えたのはこの2フェーズで、3D
- * フェーズ（canvas 全画面＋壁・床が frame を埋める）には余白が無い。そこで
- * 全フェーズ共通に、アイコン自体を cover＋blur＋減光した環境拡張レイヤー
- * （.ldg-bg）をビューポート全面へ敷き、鋭い絵は従来どおり contain で
- * 切り取らず中央に置く（STUDIO の「全体表示＋ぼかし背景」の文法）。
- * stage／bootimg は overlay 内で min(90vmin,680px) へ拡大。レイヤー寸法は
- * inset:0 に加えて width:100dvw／height:100dvh を明示し、クラシック
- * スクロールバーぶんの細帯も残さない。開く挙動・解放条件は不変。
- * ポータル側 #ldg-boot カバーも同じパラメータで揃えた。
+ * v2.2（2026-12-26）：ぼかし拡張を撤去し「絵そのものの拡張」へ作り直し。
+ * 本人の訂正（「絵自体をぼかしてじゃなくてこの絵自体を広げて綺麗に
+ * したかった」）を受け、v2.1 の .ldg-bg（cover＋blur＋減光）は廃止。
+ * 代わりに、原画を土台に環境側（闇の壁・光の帯・床の反射）を描き足して
+ * 画面比へ完成させたアート（アウトペイント済み、原画スクエア領域は
+ * 原画ピクセルそのもの）を opts.artWide／artTall で受け取り、boot／2.5D
+ * フェーズで cover の全面表示にする。2.5D ステージは、アートが cover
+ * 表示されたときの原画スクエア領域の実 rect へ px 単位で一致させて
+ * 重ねるため、割れアニメーションは継ぎ目なく絵の上で起きる。アートが
+ * 無い／読み込めない場合は従来の中央スクエア表示（bootimg）に落とす。
+ * 開く挙動・解放条件は不変。ポータル側 #ldg-boot カバーも同じアートで
+ * 全面表示に揃えた。
+ *
+ * v2.1（2026-12-26）：boot／2.5D フェーズの余白ゼロ化（ぼかし背景方式。
+ * 本人の訂正により v2.2 で撤去）。レイヤー寸法は inset:0 に加えて
+ * width:100dvw／height:100dvh を明示し、クラシックスクロールバーぶんの
+ * 細帯も残さない。
  *
  * v2（2026-12-26）：扉を実3D化＋全画面化。
  * - 扉は Three.js の実3D（アーチ枠・扉葉とも押し出し成形＋実ジオメトリの
@@ -31,6 +38,9 @@
  *
  * 使い方（ポータル）：shared/door-gate.js を script タグで読み込み、
  *   LayerDoorGate.maybePlay({ iconSrc: "icon-512.png" }) を呼ぶ。
+ *   画面比へ拡張したアートがある場合は artWide／artTall に
+ *   { src, w, h, x, y, s }（アート実寸と原画スクエア領域）を渡すと、
+ *   boot／2.5D フェーズがそのアートの全面表示になる（v2.2）。
  *   three.js は door-gate.js と同じフォルダの three.min.js を自動で読む
  *   （opts.threeSrc で差し替え可）。
  * ループ版（カード絵）：LayerDoorGate.mountLoop(el, { iconSrc })（2.5D のまま）
@@ -42,7 +52,7 @@
   "use strict";
   if (window.LayerDoorGate) return;
 
-  var VERSION = "2.1.0";
+  var VERSION = "2.2.0";
   var SCRIPT_URL = "";
   try { if (document.currentScript && document.currentScript.src) SCRIPT_URL = document.currentScript.src; } catch (e) {}
 
@@ -119,12 +129,9 @@
     "perspective:1150px;will-change:transform;transition:opacity .38s ease}",
     ".ldg-layer{position:absolute;inset:0;width:100%;height:100%}",
     "canvas.ldg-layer{display:block}",
-    /* v2.1：環境拡張レイヤー。アイコン自身を cover で全面に敷き、blur＋減光で
-       「絵の周りの環境（闇と光の筋）」を画面端まで伸ばす。鋭い絵はその上に
-       contain で載るので、扉は切り取られず余白だけが消える。scale は
-       blur の端にじみを画面外へ逃がすため。 */
-    ".ldg-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;",
-    "filter:blur(26px) brightness(.5) saturate(1.06);transform:scale(1.18);pointer-events:none}",
+    /* v2.2：画面比へ拡張済みのアート（アウトペイント）の全面表示レイヤー。
+       ぼかしは使わない。絵そのものがビューポートを覆う。 */
+    ".ldg-art{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:block}",
     ".ldg-overlay .ldg-stage{width:min(90vmin,680px)}",
     ".ldg-overlay .ldg-bootimg{width:min(90vmin,680px)}",
     ".ldg-gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;opacity:0;transition:opacity .38s ease}",
@@ -792,20 +799,62 @@ function buildGoldenDoor(THREE, opts) {
     overlay.setAttribute("role", "presentation");
     document.documentElement.style.overflow = "hidden";
 
-    /* v2.1：環境拡張レイヤーを最背面に敷く（boot／2.5D の余白ゼロ化）。
-       3D canvas（z-index:1、不透明）が着けばその下に隠れる。 */
-    var bg = document.createElement("div");
-    bg.className = "ldg-bg";
-    bg.setAttribute("aria-hidden", "true");
-    bg.style.backgroundImage = "url(\"" + String(iconSrc).replace(/"/g, "%22") + "\")";
-    overlay.appendChild(bg);
+    /* v2.2：画面比へ拡張済みのアートを全面表示する（ぼかしレイヤーは廃止）。
+       3D canvas（z-index:1、不透明）が着けばその下に隠れる。アートが無い／
+       読み込めない場合は従来の中央スクエア（bootimg）表示に落とす。 */
+    var artSpec = null, artImg = null;
+    (function pickArt() {
+      var wantTall = window.innerHeight > window.innerWidth;
+      var spec = wantTall ? (opts.artTall || opts.artWide) : (opts.artWide || opts.artTall);
+      if (spec && spec.src) artSpec = spec;
+    })();
 
     var cap = document.createElement("div");
     cap.className = "ldg-cap"; cap.textContent = "STUDIO";
     function phase(name) { try { if (opts.onPhase) opts.onPhase(name); } catch (e) {} }
-    var ph = document.createElement("img");
-    ph.className = "ldg-bootimg"; ph.src = iconSrc; ph.alt = "";
-    overlay.appendChild(ph);
+    var ph = null;
+    function showBootImg() {
+      if (ph) return;
+      ph = document.createElement("img");
+      ph.className = "ldg-bootimg"; ph.src = iconSrc; ph.alt = "";
+      overlay.appendChild(ph);
+    }
+    if (artSpec) {
+      artImg = document.createElement("img");
+      artImg.className = "ldg-art"; artImg.src = artSpec.src; artImg.alt = "";
+      artImg.setAttribute("aria-hidden", "true");
+      artImg.addEventListener("error", function () {
+        if (artImg && artImg.parentNode) artImg.parentNode.removeChild(artImg);
+        artImg = null; artSpec = null;
+        showBootImg();
+      });
+      overlay.appendChild(artImg);
+    } else {
+      showBootImg();
+    }
+
+    /* アート表示時：2.5D ステージを、アートが cover 表示されたときの
+       原画スクエア領域の実 rect へ一致させ、キャプションをその直下に置く。
+       artSpec = { src, w, h, x, y, s }（x,y は原画スクエアの左上、s は一辺、
+       いずれもアート実ピクセル）。 */
+    function layoutArt() {
+      if (!artSpec || !flat) return;
+      var vw = overlay.clientWidth || window.innerWidth;
+      var vh = overlay.clientHeight || window.innerHeight;
+      var k = Math.max(vw / artSpec.w, vh / artSpec.h);
+      var dx = (vw - artSpec.w * k) / 2, dy = (vh - artSpec.h * k) / 2;
+      var sx = dx + artSpec.x * k, sy = dy + artSpec.y * k, ss = artSpec.s * k;
+      flat.stage.style.left = sx + "px";
+      flat.stage.style.top = sy + "px";
+      flat.stage.style.width = ss + "px";
+      flat.stage.style.height = ss + "px";
+      if (cap.parentNode) {
+        /* キャプションはステージ下端ではなく扉の下端直下へ（横長画面では
+           スクエアが画面の高さいっぱいになり、下端基準だと画面外へ出る）。 */
+        cap.style.left = (sx + ss / 2) + "px";
+        cap.style.top = (sy + LEAF.bottom * ss + 10) + "px";
+      }
+    }
     probe.mode = "boot"; probe.crack = 0; probe.angle = 0; probe.released = false; probe.threeAt = 0;
 
     var promise = new Promise(function (resolve) {
@@ -849,6 +898,14 @@ function buildGoldenDoor(THREE, opts) {
         flat.stage.animate(
           [{ transform: "scale(1)" }, { transform: "scale(2.45)" }],
           { duration: dCam, delay: 240 * pace, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+        /* v2.2：アート表示時は背景アートも同じズームで連動させる。扉中心＝
+           画面中心（中央配置のアウトペイント＋cover の性質）なので、原点を
+           共有する同率ズームで合成が崩れず、場面ごと扉へ吸い込まれる。 */
+        if (artImg) {
+          artImg.animate(
+            [{ transform: "scale(1)" }, { transform: "scale(2.45)" }],
+            { duration: dCam, delay: 240 * pace, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+        }
         overlay.animate(
           [{ opacity: 1 }, { opacity: 1 }, { opacity: 0 }],
           { duration: dCam, delay: 240 * pace, easing: "ease-in", fill: "forwards" })
@@ -901,9 +958,16 @@ function buildGoldenDoor(THREE, opts) {
         if (finished || S3) return;
         var size = Math.min(1024, Math.max(512, img.naturalWidth || 512));
         flat = buildStage(img, size);
-        if (ph.parentNode) ph.parentNode.removeChild(ph);
+        if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
+        if (artSpec) {
+          flat.stage.style.position = "absolute";
+          flat.stage.style.margin = "0";
+          cap.style.position = "absolute";
+          cap.style.transform = "translateX(-50%)";
+        }
         overlay.appendChild(flat.stage);
         overlay.appendChild(cap);
+        layoutArt();
         mode = "flat"; probe.mode = "flat";
         phase("built");
         setCrack(flat, 0);
@@ -924,13 +988,17 @@ function buildGoldenDoor(THREE, opts) {
         requestAnimationFrame(function () {
           cv.classList.add("on");
           if (flat) { flat.stage.style.opacity = "0"; setTimeout(function () { if (flat && flat.stage.parentNode) flat.stage.remove(); }, 420); }
-          if (ph.parentNode) ph.parentNode.removeChild(ph);
+          if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
+          /* 3D ではキャプションは .ldg-3d の CSS（下部中央）が正。
+             アート配置で付けた inline 座標を外して CSS に委ねる。 */
+          if (artSpec && cap.parentNode) { cap.style.left = ""; cap.style.top = ""; }
         });
         mode = "3d"; probe.mode = "3d";
         phase("built3d");
       }).catch(function () { threeFailed = true; /* 2.5D のまま進む */ });
 
       window.addEventListener("resize", function () {
+        layoutArt();
         if (S3 && !released) { S3.resize(); camZ = S3.fitZ(); }
         else if (S3) S3.resize();
       });
