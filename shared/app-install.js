@@ -48,7 +48,6 @@
     scNote: { ja: 'iPhone の「ショートカット」アプリの「URLを開く」でも、この部屋を直接開けます。', en: 'In the iPhone Shortcuts app, the “Open URL” action can open this room directly, too.', ko: 'iPhone의 “단축어” 앱에서 “URL 열기” 동작으로도 이 방을 바로 열 수 있습니다.', es: 'En la app Atajos del iPhone, la acción «Abrir URL» también puede abrir esta sala directamente.', fr: "Dans l'app Raccourcis de l'iPhone, l'action « Ouvrir l'URL » peut aussi ouvrir cette salle directement.", zh: '在 iPhone 的“快捷指令”应用中，使用“打开 URL”操作也可以直接打开这个房间。', zht: '在 iPhone 的「捷徑」應用中，使用「打開 URL」動作也可以直接開啟這個房間。', pt: 'No app Atalhos do iPhone, a ação “Abrir URL” também pode abrir esta sala diretamente.', de: 'In der iPhone-App „Kurzbefehle“ kann auch die Aktion „URL öffnen“ diesen Raum direkt öffnen.', it: "Nell'app Comandi Rapidi dell'iPhone, anche l'azione «Apri URL» può aprire direttamente questa stanza." },
     copy: { ja: 'この部屋のURLをコピー', en: 'Copy this room’s URL', ko: '이 방의 URL 복사', es: 'Copiar la URL de esta sala', fr: "Copier l'URL de cette salle", zh: '复制这个房间的网址', zht: '複製這個房間的網址', pt: 'Copiar o URL desta sala', de: 'URL dieses Raums kopieren', it: "Copia l'URL di questa stanza" },
     copied: { ja: 'コピーしました', en: 'Copied', ko: '복사했습니다', es: 'Copiado', fr: 'Copié', zh: '已复制', zht: '已複製', pt: 'Copiado', de: 'Kopiert', it: 'Copiato' },
-    kbdOpen: { ja: 'キーボードショートカット集を開く', en: 'Open the keyboard shortcuts page', ko: '키보드 단축키 모음 열기', es: 'Abrir la página de atajos de teclado', fr: 'Ouvrir la page des raccourcis clavier', zh: '打开键盘快捷键页面', zht: '開啟鍵盤快捷鍵頁面', pt: 'Abrir a página de atalhos de teclado', de: 'Seite mit Tastaturkürzeln öffnen', it: 'Apri la pagina delle scorciatoie da tastiera' },
     close: { ja: '閉じる', en: 'Close', ko: '닫기', es: 'Cerrar', fr: 'Fermer', zh: '关闭', zht: '關閉', pt: 'Fechar', de: 'Schließen', it: 'Chiudi' }
   };
   /* ポータルカードの印の文言（申し送りスニペットと共有する正本） */
@@ -160,8 +159,6 @@
 
   var ICON_PLUS = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>';
   var ICON_LINK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>';
-  var ICON_KEYS = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M17.5 10h.01M7 14h.01M17.5 14h.01M10 14h4"/></svg>';
-
   var sheet = null, lastFocus = null, curCfg = null;
 
   function closeSheet() {
@@ -199,10 +196,6 @@
     html += '<p class="lai-sec" data-k="scH"></p>'
       + '<p class="lai-note" data-k="scNote"></p>'
       + '<button type="button" class="lai-row" data-lai-copy>' + ICON_LINK + '<span data-k="copy"></span></button>';
-    var onShortcutsPage = /\/shortcuts\/?($|index\.html)/.test(location.pathname);
-    if (!onShortcutsPage) {
-      html += '<a class="lai-row" data-lai-kbd href="' + esc(curCfg.shortcuts || '../shortcuts/') + '">' + ICON_KEYS + '<span data-k="kbdOpen"></span></a>';
-    }
     html += '</div>';
     ov.innerHTML = html;
     ov.querySelector('.lai-title').textContent = t('title').replace('{name}', name);
