@@ -1,9 +1,0 @@
-{
- "version": 1,
- "target": "comics/img/vol/767-v2.jpg",
- "sha256": "3829f383b65758e3b7e4e0e20a16bd4305edebc64c30b2acb63c76e70c633504",
- "size": 24145,
- "parts": [
-  ".muse-ingest/chunks/767-v2.jpg.part000"
- ]
-}
