@@ -99,6 +99,19 @@ a.p{display:block;text-decoration:none;color:inherit}
 footer{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--ink2);font-size:12.5px}
 .src{font-size:11.5px;color:var(--ink2)}
 @media (max-width:560px){ .phr{grid-template-columns:1fr} .hero .afit{height:170px} h1{font-size:22px} }
+
+/* TRAVEL-FIELDS-2026-12-26 */
+.cwrap{overflow-x:auto;margin:6px 0 4px}
+table.ctab{border-collapse:collapse;font-size:11px;min-width:520px;width:100%}
+table.ctab th,table.ctab td{border:1px solid var(--line);padding:3px 4px;text-align:right;white-space:nowrap}
+table.ctab th{background:var(--chip);text-align:center}
+table.ctab td.lb{text-align:left;font-weight:700;color:var(--ink2)}
+.bud{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:6px 0}
+.bud b{font-size:12.5px;color:var(--ink2)}
+.bud div{font-size:14px;text-align:right}
+.bud .tot{border-top:1.5px solid var(--line);padding-top:5px;font-weight:800}
+.near{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.near button{font-size:12.5px;font-weight:700;border:1px solid var(--gold);color:var(--ink);background:var(--card);border-radius:999px;padding:5px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -151,6 +164,8 @@ it:{title:"Carte di viaggio",sub:"Scegli un paese e tutto il viaggio si raccogli
 <script>
 "use strict";
 var D = window.TRAVEL_DATA;
+var UI2 = {"ja":{"climateT":"気候・季節と行事","eventsT":"季節の行事・祭り","moneyT":"お金と予算","budgetT":"1日の予算モデル（中級レンジの目安）","moveT":"時差と移動","safetyT":"安全と注意","hiL":"最高℃","loL":"最低℃","rainL":"降水mm","mealL":"食費（1食）","hotelL":"宿（1泊）","tdayL":"市内交通（1日）","totL":"1日合計の目安","tzL":"バンクーバーとの時差","ahead":"時間進んでいる","behind":"時間遅れている","winL":"冬","sumL":"夏","flightL":"飛行時間の目安（バンクーバー発）","direct":"直行あり","oneStop":"乗継","medsL":"薬の持ち込み","dressL":"服装の目安","nearbyT":"近隣への足のばし","nearbyNone":"近隣の対象国はまだありません","climSrc":"代表都市の平年値（1991–2020）","curL":"通貨","tipL":"チップ","levelL":"物価感","getL":"現地の移動","budSrc":"出典：Budget Your Trip（2026年12月確認）。為替と季節で変わります"},"en":{"climateT":"Climate, seasons & events","eventsT":"Seasonal events & festivals","moneyT":"Money & budget","budgetT":"Daily budget model (mid-range guide)","moveT":"Time difference & getting around","safetyT":"Safety & cautions","hiL":"High °C","loL":"Low °C","rainL":"Rain mm","mealL":"Food (per meal)","hotelL":"Hotel (per night)","tdayL":"Local transport (per day)","totL":"Daily total (guide)","tzL":"Time difference vs Vancouver","ahead":"hours ahead","behind":"hours behind","winL":"winter","sumL":"summer","flightL":"Flight time from Vancouver","direct":"direct flights","oneStop":"connecting","medsL":"Bringing medication","dressL":"What to wear","nearbyT":"Side trips nearby","nearbyNone":"No covered country nearby yet","climSrc":"Climate normals for the representative city (1991–2020)","curL":"Currency","tipL":"Tipping","levelL":"Price level","getL":"Getting around","budSrc":"Source: Budget Your Trip (checked Dec 2026). Varies with exchange rates and season"},"ko":{"climateT":"기후·계절과 행사","eventsT":"계절 행사·축제","moneyT":"돈과 예산","budgetT":"1일 예산 모델 (중급 기준)","moveT":"시차와 이동","safetyT":"안전과 주의","hiL":"최고℃","loL":"최저℃","rainL":"강수mm","mealL":"식비 (1식)","hotelL":"숙박 (1박)","tdayL":"시내 교통 (1일)","totL":"1일 합계 기준","tzL":"밴쿠버와의 시차","ahead":"시간 빠름","behind":"시간 늦음","winL":"겨울","sumL":"여름","flightL":"비행 시간 (밴쿠버 출발)","direct":"직항 있음","oneStop":"경유","medsL":"약 반입","dressL":"복장 기준","nearbyT":"근처로 발걸음","nearbyNone":"근처 대상국이 아직 없습니다","climSrc":"대표 도시 평년값 (1991–2020)","curL":"통화","tipL":"팁","levelL":"물가감","getL":"현지 이동","budSrc":"출처: Budget Your Trip (2026년 12월 확인)"},"es":{"climateT":"Clima, estaciones y eventos","eventsT":"Eventos y fiestas de temporada","moneyT":"Dinero y presupuesto","budgetT":"Presupuesto diario (gama media)","moveT":"Diferencia horaria y transporte","safetyT":"Seguridad y precauciones","hiL":"Máx °C","loL":"Mín °C","rainL":"Lluvia mm","mealL":"Comida (por comida)","hotelL":"Hotel (por noche)","tdayL":"Transporte local (por día)","totL":"Total diario (guía)","tzL":"Diferencia con Vancouver","ahead":"horas por delante","behind":"horas por detrás","winL":"invierno","sumL":"verano","flightL":"Tiempo de vuelo desde Vancouver","direct":"vuelos directos","oneStop":"con escala","medsL":"Llevar medicamentos","dressL":"Qué vestir","nearbyT":"Escapadas cercanas","nearbyNone":"Aún no hay un país cubierto cercano","climSrc":"Normales climáticas de la ciudad representativa (1991–2020)","curL":"Moneda","tipL":"Propina","levelL":"Nivel de precios","getL":"Cómo moverse","budSrc":"Fuente: Budget Your Trip (dic. 2026)"},"fr":{"climateT":"Climat, saisons et événements","eventsT":"Événements et fêtes de saison","moneyT":"Argent et budget","budgetT":"Budget quotidien (milieu de gamme)","moveT":"Décalage horaire et transports","safetyT":"Sécurité et précautions","hiL":"Max °C","loL":"Min °C","rainL":"Pluie mm","mealL":"Nourriture (par repas)","hotelL":"Hôtel (par nuit)","tdayL":"Transports locaux (par jour)","totL":"Total quotidien (repère)","tzL":"Décalage avec Vancouver","ahead":"heures d'avance","behind":"heures de retard","winL":"hiver","sumL":"été","flightL":"Temps de vol depuis Vancouver","direct":"vols directs","oneStop":"avec escale","medsL":"Apporter des médicaments","dressL":"Comment s'habiller","nearbyT":"Excursions à proximité","nearbyNone":"Aucun pays couvert à proximité pour l'instant","climSrc":"Normales climatiques de la ville représentative (1991–2020)","curL":"Monnaie","tipL":"Pourboire","levelL":"Niveau des prix","getL":"Se déplacer","budSrc":"Source : Budget Your Trip (déc. 2026)"},"zh":{"climateT":"气候、季节与活动","eventsT":"季节活动与节日","moneyT":"金钱与预算","budgetT":"每日预算模型（中档参考）","moveT":"时差与交通","safetyT":"安全与注意","hiL":"最高℃","loL":"最低℃","rainL":"降水mm","mealL":"餐饮（每餐）","hotelL":"住宿（每晚）","tdayL":"市内交通（每天）","totL":"每日合计（参考）","tzL":"与温哥华的时差","ahead":"小时较快","behind":"小时较慢","winL":"冬","sumL":"夏","flightL":"飞行时间（温哥华出发）","direct":"有直飞","oneStop":"中转","medsL":"携带药品","dressL":"着装参考","nearbyT":"顺道去附近","nearbyNone":"附近暂无覆盖国家","climSrc":"代表城市气候平均值（1991–2020）","curL":"货币","tipL":"小费","levelL":"物价感","getL":"当地交通","budSrc":"来源：Budget Your Trip（2026年12月确认）"},"zht":{"climateT":"氣候、季節與活動","eventsT":"季節活動與節日","moneyT":"金錢與預算","budgetT":"每日預算模型（中檔參考）","moveT":"時差與交通","safetyT":"安全與注意","hiL":"最高℃","loL":"最低℃","rainL":"降水mm","mealL":"餐飲（每餐）","hotelL":"住宿（每晚）","tdayL":"市內交通（每天）","totL":"每日合計（參考）","tzL":"與溫哥華的時差","ahead":"小時較快","behind":"小時較慢","winL":"冬","sumL":"夏","flightL":"飛行時間（溫哥華出發）","direct":"有直飛","oneStop":"轉機","medsL":"攜帶藥品","dressL":"穿著參考","nearbyT":"順道去附近","nearbyNone":"附近暫無覆蓋國家","climSrc":"代表城市氣候平均值（1991–2020）","curL":"貨幣","tipL":"小費","levelL":"物價感","getL":"當地交通","budSrc":"來源：Budget Your Trip（2026年12月確認）"},"pt":{"climateT":"Clima, estações e eventos","eventsT":"Eventos e festas da estação","moneyT":"Dinheiro e orçamento","budgetT":"Orçamento diário (faixa média)","moveT":"Fuso horário e transporte","safetyT":"Segurança e cuidados","hiL":"Máx °C","loL":"Mín °C","rainL":"Chuva mm","mealL":"Comida (por refeição)","hotelL":"Hotel (por noite)","tdayL":"Transporte local (por dia)","totL":"Total diário (guia)","tzL":"Diferença para Vancouver","ahead":"horas à frente","behind":"horas atrás","winL":"inverno","sumL":"verão","flightL":"Tempo de voo de Vancouver","direct":"voos diretos","oneStop":"com escala","medsL":"Levar medicamentos","dressL":"O que vestir","nearbyT":"Passeios por perto","nearbyNone":"Ainda não há país coberto por perto","climSrc":"Normais climáticas da cidade representativa (1991–2020)","curL":"Moeda","tipL":"Gorjeta","levelL":"Nível de preços","getL":"Como se locomover","budSrc":"Fonte: Budget Your Trip (dez. 2026)"},"de":{"climateT":"Klima, Jahreszeiten & Events","eventsT":"Saisonale Events & Feste","moneyT":"Geld & Budget","budgetT":"Tagesbudget (mittlere Klasse)","moveT":"Zeitunterschied & Verkehr","safetyT":"Sicherheit & Hinweise","hiL":"Max °C","loL":"Min °C","rainL":"Regen mm","mealL":"Essen (pro Mahlzeit)","hotelL":"Hotel (pro Nacht)","tdayL":"Nahverkehr (pro Tag)","totL":"Tagessumme (Richtwert)","tzL":"Zeitunterschied zu Vancouver","ahead":"Stunden voraus","behind":"Stunden zurück","winL":"Winter","sumL":"Sommer","flightL":"Flugzeit ab Vancouver","direct":"Direktflüge","oneStop":"mit Umstieg","medsL":"Medikamente mitnehmen","dressL":"Kleidung","nearbyT":"Abstecher in die Nähe","nearbyNone":"Noch kein abgedecktes Land in der Nähe","climSrc":"Klimanormalwerte der repräsentativen Stadt (1991–2020)","curL":"Währung","tipL":"Trinkgeld","levelL":"Preisniveau","getL":"Vor Ort unterwegs","budSrc":"Quelle: Budget Your Trip (Dez. 2026)"},"it":{"climateT":"Clima, stagioni ed eventi","eventsT":"Eventi e feste di stagione","moneyT":"Soldi e budget","budgetT":"Budget giornaliero (fascia media)","moveT":"Fuso orario e trasporti","safetyT":"Sicurezza e precauzioni","hiL":"Max °C","loL":"Min °C","rainL":"Pioggia mm","mealL":"Cibo (a pasto)","hotelL":"Hotel (a notte)","tdayL":"Trasporti locali (al giorno)","totL":"Totale giornaliero (guida)","tzL":"Differenza con Vancouver","ahead":"ore avanti","behind":"ore indietro","winL":"inverno","sumL":"estate","flightL":"Tempo di volo da Vancouver","direct":"voli diretti","oneStop":"con scalo","medsL":"Portare medicinali","dressL":"Come vestirsi","nearbyT":"Gite nei dintorni","nearbyNone":"Nessun paese coperto nelle vicinanze","climSrc":"Normali climatiche della città rappresentativa (1991–2020)","curL":"Valuta","tipL":"Mancia","levelL":"Livello dei prezzi","getL":"Spostarsi sul posto","budSrc":"Fonte: Budget Your Trip (dic. 2026)"}};
+for (var _k in UI2) { if (UI[_k]) for (var _j in UI2[_k]) UI[_k][_j] = UI2[_k][_j]; }
 var LANG = localStorage.getItem("studio-lang") || "ja";
 if (LANGS.indexOf(LANG) < 0) LANG = "ja";
 var T = function () { return UI[LANG] || UI.en; };
@@ -173,7 +188,7 @@ function sortedCountries() {
 }
 function sectionCount(c) {
   /* fixed section order: want, regions?, prep, checklist, culture, words, health, practical */
-  return 7 + ((c.regions || []).length ? 1 : 0);
+  return 11 + ((c.regions || []).length ? 1 : 0);
 }
 function brainLink(tp, cc) {
   if (!tp || tp.bi == null) return 'BRAIN · #' + (tp ? tp.n : '');
@@ -211,6 +226,73 @@ function foldRow(key, title, count, bodyHtml) {
 function kv(labelHtml, value) {
   return '<b>' + labelHtml + '</b><div>' + value + '</div>';
 }
+function fmtN(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function tzText(c) {
+  var t = T(); var z = c.move.tz;
+  var f = function (d) { return Math.abs(d) + " " + (d >= 0 ? t.ahead : t.behind); };
+  if (z.jan === z.jul) return f(z.jan);
+  return t.winL + " " + f(z.jan) + " / " + t.sumL + " " + f(z.jul);
+}
+function climateRow(c) {
+  var t = T(); var cl = c.climate; if (!cl) return "";
+  var h = topicBlock(c.topics.climate, c.cc);
+  h += '<b>' + esc(L({ ja: cl.city, en: cl.cityEn })) + '</b> · <span class="src">' + esc(t.climSrc) + ' · <a href="' + esc(cl.src) + '" target="_blank" rel="noopener">Wikipedia</a></span>';
+  h += '<div class="cwrap"><table class="ctab"><tr><th></th>' + cl.months.map(function (m) { return '<th>' + m.m + '</th>'; }).join("") + '</tr>' +
+    '<tr><td class="lb">' + esc(t.hiL) + '</td>' + cl.months.map(function (m) { return '<td>' + m.hi + '</td>'; }).join("") + '</tr>' +
+    '<tr><td class="lb">' + esc(t.loL) + '</td>' + cl.months.map(function (m) { return '<td>' + m.lo + '</td>'; }).join("") + '</tr>' +
+    '<tr><td class="lb">' + esc(t.rainL) + '</td>' + cl.months.map(function (m) { return '<td>' + m.rain + '</td>'; }).join("") + '</tr></table></div>';
+  if (c.events && c.events.length) {
+    h += '<b>' + esc(t.eventsT) + '</b>';
+    c.events.forEach(function (e) {
+      h += '<div class="mitem"><b>' + esc(e.mo) + (LANG === "ja" ? '月' : '') + ' · ' + esc(L({ ja: e.nameJa, en: e.nameEn })) + '</b><p>' + esc(LJ({ ja: e.noteJa, en: e.noteJa })) + '</p></div>';
+    });
+    h += '<p class="src">Wikipedia / official tourism</p>';
+  }
+  return foldRow("climate", t.climateT, c.events ? c.events.length : null, h);
+}
+function moneyRow(c) {
+  var t = T(); if (!c.money) return "";
+  var h = '<div class="kv">' + kv(t.curL, esc(c.money.code) + ' (' + esc(c.money.sym) + ')') +
+    kv(t.tipL, esc(L(c.money.tip))) + kv(t.levelL, esc(L(c.money.level))) + '</div><p class="src">MANNER</p>';
+  if (c.budget) {
+    var b = c.budget; var tot = b.meal * 3 + b.hotel + b.transit;
+    h += '<b>' + esc(t.budgetT) + '</b><div class="bud">' +
+      '<b>' + esc(t.mealL) + '</b><div>' + esc(b.cur) + ' ' + fmtN(b.meal) + '</div>' +
+      '<b>' + esc(t.hotelL) + '</b><div>' + esc(b.cur) + ' ' + fmtN(b.hotel) + '</div>' +
+      '<b>' + esc(t.tdayL) + '</b><div>' + esc(b.cur) + ' ' + fmtN(b.transit) + '</div>' +
+      '<b class="tot">' + esc(t.totL) + '</b><div class="tot">' + esc(b.cur) + ' ' + fmtN(tot) + '</div></div>' +
+      '<p class="src">' + esc(t.budSrc) + ' · <a href="' + esc(b.src) + '" target="_blank" rel="noopener">budgetyourtrip.com</a></p>';
+  }
+  return foldRow("money", t.moneyT, null, h);
+}
+function moveRow(c) {
+  var t = T(); if (!c.move) return "";
+  var h = '<div class="kv">' + kv(t.tzL, esc(tzText(c)));
+  if (c.move.flight) {
+    var f = c.move.flight;
+    h += kv(t.flightL, esc(f.to) + ' · ' + f.hours + 'h · ' + (f.direct ? esc(t.direct) : esc(t.oneStop)) + (f.noteJa ? ' — ' + esc(LJ({ ja: f.noteJa, en: f.noteJa })) : ''));
+  }
+  h += kv(t.getL, esc(L(c.move.transit))) + '</div>';
+  h += topicBlock(c.topics.ride, c.cc);
+  return foldRow("move", t.moveT, null, h);
+}
+function safetyRow(c) {
+  var t = T(); if (!c.topics.safety) return "";
+  return foldRow("safety", t.safetyT, null, topicBlock(c.topics.safety, c.cc));
+}
+function nearbyBlock(c) {
+  var t = T();
+  var h = '<b>' + esc(t.nearbyT) + '</b>';
+  if (c.nearby && c.nearby.length) {
+    h += '<div class="near">' + c.nearby.map(function (n) { return '<button type="button" data-nearby="' + n + '">' + esc(L(byCc[n].name)) + '</button>'; }).join("") + '</div>';
+  } else {
+    h += '<p class="src">' + esc(t.nearbyNone) + '</p>';
+  }
+  if ((c.regions || []).length) {
+    h += '<div class="near">' + c.regions.map(function (r) { return '<button type="button" data-nearby-region="' + c.cc + ':' + r.id + '">' + esc(L(r.name)) + '</button>'; }).join("") + '</div>';
+  }
+  return h;
+}
 function buildDetail(c) {
   var t = T();
   var h = "";
@@ -225,9 +307,10 @@ function buildDetail(c) {
     '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a></div></div>';
   /* want */
   var want = "";
-  if (c.topics.climate) want += topicBlock(c.topics.climate, c.cc);
+  if (c.topics.history) want += topicBlock(c.topics.history, c.cc);
   want += '<b>' + esc(t.heritageT) + '（' + c.heritage.count + ' ' + esc(t.sitesUnit) + '）</b>' + sitesGrid(c.heritage.sites, c.cc);
   want += roomLinks(c.cc);
+  want += nearbyBlock(c);
   h += foldRow("want", t.want, c.heritage.count, want);
   /* regions */
   if ((c.regions || []).length) {
@@ -235,6 +318,7 @@ function buildDetail(c) {
     c.regions.forEach(function (r) { rh += regionRow(c, r); });
     h += foldRow("regions", t.regionsT, c.regions.length, rh);
   }
+  h += climateRow(c);
   /* prep */
   var prep = '<p class="src">' + esc(LJ(D.meta.assumption)) + '</p><div class="kv">' +
     kv(t.visa, esc(LJ(c.law.visa))) + kv(t.passport, esc(LJ(c.law.passport))) + kv(t.entry, esc(LJ(c.law.entry))) +
@@ -254,6 +338,7 @@ function buildDetail(c) {
   h += foldRow("checklist", t.chkT, c.prep.length, chk);
   /* culture */
   var cult = "";
+  if (c.dress) cult += '<div class="kv">' + kv(t.dressL, esc(L(c.dress))) + '</div>';
   if (c.manner) {
     cult += '<b>' + esc(t.manT) + '</b>';
     c.manner.items.forEach(function (it) {
@@ -263,6 +348,8 @@ function buildDetail(c) {
     });
     cult += '<p class="src">MANNER</p>';
   }
+  if (c.topics.food) cult += topicBlock(c.topics.food, c.cc);
+  if (c.topics.souvenir) cult += topicBlock(c.topics.souvenir, c.cc);
   if (c.gestures && c.gestures.length) {
     cult += '<b>' + esc(t.gesT) + '</b>';
     c.gestures.forEach(function (g) {
@@ -277,7 +364,8 @@ function buildDetail(c) {
   /* words */
   var w = '<b>' + esc(t.phrT) + '（' + esc(LANG_NAMES[c.spoken] || c.spoken) + '）</b><div class="phr" style="margin-top:7px">';
   c.phrases.forEach(function (p) {
-    w += '<a class="p" href="../vocab/?card=signs:' + esc(p.sid || "") + '" data-origin data-cc="' + c.cc + '"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></a>';
+    if (p.add) { w += '<span class="p"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></span>'; }
+    else { w += '<a class="p" href="../vocab/?card=signs:' + esc(p.sid || "") + '" data-origin data-cc="' + c.cc + '"><div class="big">' + esc(p.n[c.spoken] || p.n.en) + '</div><div class="sm">' + esc(p.n.ja || "") + ' · ' + esc(p.n.en || "") + '</div></a>'; }
   });
   w += '</div><p class="src">VOCAB · HANDS</p>';
   (c.sign || []).forEach(function (s) {
@@ -288,11 +376,14 @@ function buildDetail(c) {
   w += '<div class="links"><a href="../signs/" data-origin data-cc="' + c.cc + '">HANDS ' + esc(t.openRoom) + '</a><a href="../vocab/" data-origin data-cc="' + c.cc + '">VOCAB ' + esc(t.openRoom) + '</a></div>';
   h += foldRow("words", t.wordsT, c.phrases.length + (c.sign ? c.sign.length : 0), w);
   /* health */
-  var he = '<div class="kv">' + kv(t.water, esc(L(c.health.water))) + kv(t.vaccine, esc(L(c.health.vaccine))) + '</div>' +
+  var he = '<div class="kv">' + kv(t.water, esc(L(c.health.water))) + kv(t.vaccine, esc(L(c.health.vaccine))) + (c.health.meds ? kv(t.medsL, esc(L(c.health.meds))) : '') + '</div>' +
     '<div class="links"><a href="../medicine-guide/emergency.html?cc=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.emergCard) + '</a><a href="../medicine-guide/" data-origin data-cc="' + c.cc + '">MEDICINE ' + esc(t.openRoom) + '</a></div>';
   h += foldRow("health", t.healthT, null, he);
+  h += moneyRow(c);
+  h += moveRow(c);
+  h += safetyRow(c);
   /* practical */
-  var pr = topicBlock(c.topics.voltage, c.cc) + topicBlock(c.topics.currency, c.cc) + topicBlock(c.topics.ride, c.cc) +
+  var pr = topicBlock(c.topics.voltage, c.cc) + topicBlock(c.topics.currency, c.cc) +
     '<div class="kv">' + kv(t.driving, esc(LJ(c.law.driving))) + '</div><p class="src">LAW</p>';
   h += foldRow("practical", t.pracT, 4, pr);
   return h;
@@ -365,6 +456,22 @@ function bindDetail(scope) {
       var row = b.parentElement, body = row.querySelector(".sbody");
       var open = row.classList.toggle("open");
       body.hidden = !open;
+    });
+  });
+  scope.querySelectorAll("[data-nearby]").forEach(function (b) {
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", function () {
+      var cc = b.dataset.nearby;
+      toggleCountry(cc, true);
+      var row = document.querySelector('#groups .crow[data-cc="' + cc + '"]');
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  scope.querySelectorAll("[data-nearby-region]").forEach(function (b) {
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", function () {
+      var parts = b.dataset.nearbyRegion.split(":");
+      openRegion(parts[0], parts[1]);
     });
   });
   scope.querySelectorAll("a[data-origin]").forEach(function (a) {
