@@ -1,0 +1,10 @@
+{
+ "target": "vocab/meanings.js",
+ "sha256": "cf67ee0ce973a14a37ac94459cefeb32ae579e74277f1949caa1862b06516a0d",
+ "parts": [
+  ".muse-ingest/chunks/meanings.js.part000.b64",
+  ".muse-ingest/chunks/meanings.js.part001.b64",
+  ".muse-ingest/chunks/meanings.js.part002.b64",
+  ".muse-ingest/chunks/meanings.js.part003.b64"
+ ]
+}
