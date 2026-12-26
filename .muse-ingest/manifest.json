@@ -1,7 +1,0 @@
-{
- "parts": [
-  ".muse-ingest/chunks/cover-774.jpg.part000.b64"
- ],
- "sha256": "7a7a63baf0bcdd54dc95beb6cfa231ed46441126f4589129677be3efc903a2b2",
- "target": "comics/img/cover-774.jpg"
-}
