@@ -300,7 +300,7 @@ function renderHome() {
     return num(a.id) - num(b.id);
   });
   const shown = ensureWallSort() ? wallSort.sort(items) : items;
-  $("#pwall").innerHTML = shown.map(w => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img loading="lazy" src="${esc(w.img)}" alt=""></button>`).join("");
+  $("#pwall").innerHTML = shown.map((w, idx) => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img ${idx < 12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${esc(w.img)}" alt=""></button>`).join("");
   bindCards($("#pwall"));
 }
 
@@ -321,7 +321,7 @@ function renderToday() {
 }
 
 function wcard(w) {
-  return `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}<span class="tag ${w.mediaType}">${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}</span></span></button>`;
+  return `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" decoding="async" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}<span class="tag ${w.mediaType}">${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}</span></span></button>`;
 }
 
 function renderRiver() {
@@ -374,7 +374,7 @@ function renderShelf() {
         ? `<div class="dev-row"><span class="dev-pct">${esc(T("shelfDone"))}</span></div>`
         : `<p class="dev-hint">${esc(T("shelfRubHint"))}</p><div class="dev-row"><span class="dev-pct" data-pct="${e}">0%</span><button type="button" class="dev-btn" data-dev="${e}">${esc(T("shelfReveal"))}</button></div>`)
       + `</div></div>`
-      + `<div class="river-row">${items.map(w => `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}</span><span class="sl">${esc(oneLine(w))}</span></button>`).join("")}</div></div>`;
+      + `<div class="river-row">${items.map(w => `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" decoding="async" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}</span><span class="sl">${esc(oneLine(w))}</span></button>`).join("")}</div></div>`;
   }).join("");
   bindCards($("#shelf"));
   $("#shelf").querySelectorAll(".dev-title").forEach(el => el.onclick = () => openWork(el.dataset.wid));
