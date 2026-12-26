@@ -36,6 +36,8 @@ var L = {
   release:   { ja:"発売日", en:"Release date", ko:"발매일", es:"Fecha de publicación", fr:"Date de parution", zh:"发售日", zht:"發售日", pt:"Data de lançamento", de:"Erscheinungsdatum", it:"Data di uscita" },
   chapters:  { ja:"収録話", en:"Chapters", ko:"수록 화", es:"Capítulos incluidos", fr:"Chapitres inclus", zh:"收录话数", zht:"收錄話數", pt:"Capítulos incluídos", de:"Enthaltene Kapitel", it:"Capitoli inclusi" },
   highlight: { ja:"見どころ", en:"Highlights", ko:"주목 포인트", es:"Aspectos destacados", fr:"Points forts", zh:"看点", zht:"看點", pt:"Destaques", de:"Highlights", it:"Punti salienti" },
+  model:     { ja:"この表紙のモデル", en:"Cover Model", ko:"이 표지의 모델", es:"Modelo de esta portada", fr:"Modèle de cette couverture", zh:"本封面的原型", zht:"本封面的原型", pt:"Modelo desta capa", de:"Vorbild dieses Covers", it:"Modello di questa copertina" },
+  magNote:   { ja:"モデルは週刊少年ジャンプ2017年8号の表紙", en:"Modeled on the cover of Weekly Shonen Jump 2017 No. 8", ko:"모델은 주간 소년 점프 2017년 8호 표지", es:"Modelado en la portada de Weekly Shonen Jump 2017 n.º 8", fr:"D'après la couverture du Weekly Shonen Jump 2017 n° 8", zh:"原型为《周刊少年Jump》2017年8号封面", zht:"原型為《週刊少年Jump》2017年8號封面", pt:"Baseado na capa da Weekly Shonen Jump 2017 nº 8", de:"Vorbild: Cover der Weekly Shonen Jump 2017 Nr. 8", it:"Dalla copertina di Weekly Shonen Jump 2017 n. 8" },
   back:      { ja:"戻る", en:"Back", ko:"뒤로", es:"Atrás", fr:"Retour", zh:"返回", zht:"返回", pt:"Voltar", de:"Zurück", it:"Indietro" },
   novel:     { ja:"小説", en:"Novel", ko:"소설", es:"Novela", fr:"Roman", zh:"小说", zht:"小說", pt:"Romance", de:"Roman", it:"Romanzo" },
   guide:     { ja:"ガイドブック", en:"Guidebook", ko:"가이드북", es:"Guía", fr:"Guide", zh:"指南书", zht:"指南書", pt:"Guia", de:"Guide", it:"Guida" },
@@ -137,6 +139,8 @@ var CSS = [
   ".vw-det .vw-det-sec h4{font-size:12px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:6px}",
   ".vw-det ol.vw-chaps{font-size:13px;line-height:1.8;padding-left:22px}",
   ".vw-det .vw-arc{display:inline-block;background:#efe6d0;border:1px solid #d8c9a3;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}",
+  ".vw-det .vw-model{display:flex;align-items:center;gap:10px;background:#efe6d0;border:1px solid #d8c9a3;border-radius:12px;padding:6px 12px 6px 6px;font-size:14px;font-weight:700;cursor:pointer;color:inherit}",
+  ".vw-det .vw-model img{width:42px;height:67px;object-fit:cover;border-radius:6px;display:block}",
   ".vw-det p.vw-sum{font-size:13.5px;line-height:1.85}"
 ].join("\n");
 var styleEl = document.createElement("style");
@@ -264,6 +268,19 @@ function openVolDet(modal, i, n){
     if (lang() === "en" && v.sum) h += '<p class="vw-sum">' + esc(v.sum) + '</p>';
     h += '</div>';
   }
+  if (v.mod) {
+    var mw = byIdx.get(v.mod.i);
+    if (mw) {
+      h += '<div class="vw-det-sec"><h4>' + esc(t("model")) + '</h4>';
+      h += '<button type="button" class="vw-model" data-mi="' + v.mod.i + '">';
+      var mrec = V[String(v.mod.i)], mvol = null;
+      if (v.mod.n && mrec && mrec.vols) mrec.vols.forEach(function(x){ if (x.n === v.mod.n) mvol = x; });
+      if (mvol && mvol.cov) h += '<img alt="" src="img/vol/' + v.mod.i + '-v' + v.mod.n + '.jpg">';
+      h += '<span>' + esc(titleOf(mw)) + (v.mod.n ? ' ' + esc(volLabel(v.mod.n)) : '') + '</span></button>';
+      if (v.mod.mag) h += '<div class="vw-det-meta">' + esc(t("magNote")) + '</div>';
+      h += '</div>';
+    }
+  }
   var titles = (lang() === "ja" && v.ctJa && v.ctJa.length) ? v.ctJa : (v.ct || []);
   if (v.ch || titles.length) {
     h += '<div class="vw-det-sec"><h4>' + esc(t("chapters")) + '</h4>';
@@ -277,6 +294,11 @@ function openVolDet(modal, i, n){
   }
   el.innerHTML = h;
   el.querySelector(".vw-det-back").addEventListener("click", function(){ closeDet(modal); restoreDetScroll(modal); });
+  var mb = el.querySelector(".vw-model");
+  if (mb) mb.addEventListener("click", function(){
+    var mi = parseInt(mb.getAttribute("data-mi"), 10);
+    myStack.push(i); navFlag = true; window.__COMICS_OPEN__(mi);
+  });
   el.querySelector(".vw-det-x").addEventListener("click", function(){
     var c = document.getElementById("modalClose");
     if (c) c.click();
