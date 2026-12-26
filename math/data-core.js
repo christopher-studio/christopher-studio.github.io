@@ -977,7 +977,7 @@ window.MATH_CORE = [
   },
   "img": "img/m49.webp",
   "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htf"
  },
  {
   "id": "m50",
@@ -997,7 +997,7 @@ window.MATH_CORE = [
   },
   "img": "img/m50.webp",
   "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htg"
  },
  {
   "id": "m51",
@@ -1017,7 +1017,7 @@ window.MATH_CORE = [
   },
   "img": "img/m51.webp",
   "credit": "Image: Georg Cantor (Porträt).jpg — Public domain, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hth"
  },
  {
   "id": "m52",
@@ -1037,7 +1037,7 @@ window.MATH_CORE = [
   },
   "img": "img/m52.webp",
   "credit": "Image: Hilbert.jpg — Public domain, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hti"
  },
  {
   "id": "m53",
@@ -1057,7 +1057,7 @@ window.MATH_CORE = [
   },
   "img": "img/m53.webp",
   "credit": "Image: Alan turing header.jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htj"
  },
  {
   "id": "m54",
@@ -1077,7 +1077,7 @@ window.MATH_CORE = [
   },
   "img": "img/m54.webp",
   "credit": "Image: JohnvonNeumann-LosAlamos.gif — Attribution, LANL, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htk"
  },
  {
   "id": "m55",
@@ -1097,7 +1097,7 @@ window.MATH_CORE = [
   },
   "img": "img/m55.webp",
   "credit": "Image: Alexander Grothendieck.jpg — CC BY-SA 2.0 de, Konrad Jacobs, Erlangen, Copyright by MFO, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htl"
  },
  {
   "id": "m56",
@@ -1117,7 +1117,7 @@ window.MATH_CORE = [
   },
   "img": "img/m56.webp",
   "credit": "Image: Kurt gödel.jpg — Public domain, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htm"
  },
  {
   "id": "m57",
@@ -1137,7 +1137,7 @@ window.MATH_CORE = [
   },
   "img": "img/m57.webp",
   "credit": "Image: P np np-complete np-hard.svg — CC BY-SA 3.0, Behnam Esfahbod, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htn"
  },
  {
   "id": "m58",
@@ -1157,7 +1157,7 @@ window.MATH_CORE = [
   },
   "img": "img/m58.webp",
   "credit": "Image: Hodge conjecture.png — CC BY-SA 4.0, Tazerenix, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hto"
  },
  {
   "id": "m59",
@@ -1177,7 +1177,7 @@ window.MATH_CORE = [
   },
   "img": "img/m59.webp",
   "credit": "Image: BSD data plot for elliptic curve 800h1.svg — CC BY-SA 3.0, RobHar, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htp"
  },
  {
   "id": "m60",
@@ -1197,7 +1197,7 @@ window.MATH_CORE = [
   },
   "img": "img/m60.webp",
   "credit": "Image: CMS Higgs-event.jpg — CC BY-SA 3.0, Lucas Taylor / CERN, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htq"
  },
  {
   "id": "m61",
@@ -1217,7 +1217,7 @@ window.MATH_CORE = [
   },
   "img": "img/m61.webp",
   "credit": "Image: Turbulent flow.jpg — CC BY 2.0, Mr. Lunastorta, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htr"
  },
  {
   "id": "m62",
@@ -1237,7 +1237,7 @@ window.MATH_CORE = [
   },
   "img": "img/m62.webp",
   "credit": "Image: Collatz-10Million.png — CC BY-SA 4.0, Kunashmilovich, via Wikimedia Commons",
-  "brain": ""
+  "brain": "hts"
  },
  {
   "id": "m63",
@@ -1257,7 +1257,7 @@ window.MATH_CORE = [
   },
   "img": "img/m63.webp",
   "credit": "Image: Letter Goldbach-Euler.jpg — Public domain, Christian Goldbach, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htt"
  },
  {
   "id": "m64",
@@ -1277,7 +1277,7 @@ window.MATH_CORE = [
   },
   "img": "img/m64.webp",
   "credit": "Image: Ulam 2.png — Public domain, Will Orrick, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htu"
  },
  {
   "id": "m65",
@@ -1297,6 +1297,6 @@ window.MATH_CORE = [
   },
   "img": "img/m65.webp",
   "credit": "Image: Acme klein bottle.jpg — CC BY-SA 3.0, via Wikimedia Commons",
-  "brain": ""
+  "brain": "htv"
  }
 ];
