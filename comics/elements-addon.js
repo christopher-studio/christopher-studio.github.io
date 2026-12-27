@@ -85,6 +85,9 @@ var L = {
   inComics:  {ja:"シリーズ・関連作", en:"Series & related works", ko:"시리즈·관련 작품", es:"Series y obras relacionadas", fr:"Séries et œuvres liées", zh:"系列与相关作品", zht:"系列與相關作品", pt:"Séries e obras relacionadas", de:"Serien & verwandte Werke", it:"Serie e opere correlate"},
   inFilm:    {ja:"FILM図鑑", en:"FILM atlas", ko:"FILM 도감", es:"Atlas FILM", fr:"Atlas FILM", zh:"FILM图鉴", zht:"FILM圖鑑", pt:"Atlas FILM", de:"FILM-Atlas", it:"Atlante FILM"},
   inArt:     {ja:"ART図鑑", en:"ART atlas", ko:"ART 도감", es:"Atlas ART", fr:"Atlas ART", zh:"ART图鉴", zht:"ART圖鑑", pt:"Atlas ART", de:"ART-Atlas", it:"Atlante ART"},
+  inGames:   {ja:"GAMES図鑑", en:"GAMES atlas", ko:"GAMES 도감", es:"Atlas GAMES", fr:"Atlas GAMES", zh:"GAMES图鉴", zht:"GAMES圖鑑", pt:"Atlas GAMES", de:"GAMES-Atlas", it:"Atlante GAMES"},
+  inTravel:  {ja:"TRAVEL図鑑", en:"TRAVEL atlas", ko:"TRAVEL 도감", es:"Atlas TRAVEL", fr:"Atlas TRAVEL", zh:"TRAVEL图鉴", zht:"TRAVEL圖鑑", pt:"Atlas TRAVEL", de:"TRAVEL-Atlas", it:"Atlante TRAVEL"},
+  inHands:   {ja:"HANDS図鑑", en:"HANDS atlas", ko:"HANDS 도감", es:"Atlas HANDS", fr:"Atlas HANDS", zh:"HANDS图鉴", zht:"HANDS圖鑑", pt:"Atlas HANDS", de:"HANDS-Atlas", it:"Atlante HANDS"},
   awardsSec: {ja:"受賞歴", en:"Awards", ko:"수상 경력", es:"Premios", fr:"Récompenses", zh:"获奖记录", zht:"獲獎記錄", pt:"Prêmios", de:"Auszeichnungen", it:"Premi"},
   influencesSec:{ja:"影響の系譜", en:"Lineage of influence", ko:"영향의 계보", es:"Linaje de influencias", fr:"Lignée d'influences", zh:"影响谱系", zht:"影響譜系", pt:"Linhagem de influências", de:"Einflusslinien", it:"Linea di influenze"},
   influencedBy:{ja:"影響を受けた", en:"Influenced by", ko:"영향을 받음", es:"Influido por", fr:"Influencé par", zh:"受到影响", zht:"受到影響", pt:"Influenciado por", de:"Beeinflusst von", it:"Influenzato da"},
@@ -364,6 +367,14 @@ function buildTimeline(i){
   if (!inner) return "";
   return sec("timeline", inner);
 }
+/* FILM の #a= 受け口は signed base36 (film 本体 addrCodeOf と同一実装:
+ * (id < 0 ? "-" : "") + Math.abs(id).toString(36), 受け側 parseInt(code, 36))。
+ * CE_LINKS の film id は10進 TMDB ID のため、発行時に必ずこの符号化を通す。 */
+function filmAddr(id){
+  var n = parseInt(id, 10);
+  if (isNaN(n)) return String(id);
+  return (n < 0 ? "-" : "") + Math.abs(n).toString(36);
+}
 function buildConnections(i){
   var c = card("i" + i);
   if (!c) return "";
@@ -409,7 +420,7 @@ function buildConnections(i){
     inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inFilm")) + '</div><div class="ce-chips">' +
       filmLinks.slice(0, 6).map(function(l){
         var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
-        return '<a class="ce-chip" href="../film/#a=' + esc(l.id) + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
+        return '<a class="ce-chip" href="../film/#a=' + esc(filmAddr(l.id)) + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
       }).join("") + "</div></div>";
   }
   if (artLinks.length){
@@ -417,6 +428,31 @@ function buildConnections(i){
       artLinks.slice(0, 6).map(function(l){
         var nm = (l.title && (l.title[lang()] || l.title.en)) || l.id;
         return '<a class="ce-chip" href="../art/?card=' + esc(l.id) + '"><span>' + esc(nm) + (l.year ? " (" + l.year + ")" : "") + "</span></a>";
+      }).join("") + "</div></div>";
+  }
+  var gamesLinks = links.filter(function(l){ return l.room === "games"; });
+  if (gamesLinks.length){
+    inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inGames")) + '</div><div class="ce-chips">' +
+      gamesLinks.slice(0, 6).map(function(l){
+        var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
+        return '<a class="ce-chip" href="../games/?card=' + esc(l.id) + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
+      }).join("") + "</div></div>";
+  }
+  var travelLinks = links.filter(function(l){ return l.room === "travel"; });
+  if (travelLinks.length){
+    inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inTravel")) + '</div><div class="ce-chips">' +
+      travelLinks.slice(0, 6).map(function(l){
+        var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
+        var href = "../travel/?card=" + esc(l.id) + (l.sec ? "&sec=" + esc(l.sec) : "");
+        return '<a class="ce-chip" href="' + href + '"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
+      }).join("") + "</div></div>";
+  }
+  var handsLinks = links.filter(function(l){ return l.room === "hands"; });
+  if (handsLinks.length){
+    inner += '<div class="ce-group"><div class="ce-glabel">' + esc(t("inHands")) + '</div><div class="ce-chips">' +
+      handsLinks.slice(0, 6).map(function(l){
+        var nm = lang() === "ja" ? (l.titleJa || l.titleEn) : (l.titleEn || l.titleJa);
+        return '<a class="ce-chip" href="../signs/"><span>' + esc(nm) + " · " + esc(l.via) + "</span></a>";
       }).join("") + "</div></div>";
   }
   if (!inner) return "";
