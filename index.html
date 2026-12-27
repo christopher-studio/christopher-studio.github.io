@@ -2355,41 +2355,55 @@ setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
      so it now starts here, immediately after the cover. Nothing else moves:
      artfit/app-install stay at the end of the body. -->
 <script src="shared/door-gate.js"></script>
+<script src="shared/video-door-gate.js"></script>
 <script>
-/* LDG-INIT v1 (2026-12-25): play the golden-door opening when
-   LayerDoorGate.maybePlay says so (standalone launch / first visit /
-   return from a room / ?gate preview). Otherwise drop the boot cover
-   at once — repeat visits are never held behind it. */
+/* VDG-INIT v1 (2026-12-27, owner decision 2026-12-26 23:00): video-first
+   entrance. When the golden-door gate would play, the short cinematic
+   (door-intro-short.webm/.mp4, 3.7 s) plays first and crossfades into
+   the portal; LayerVideoDoorGate (shared/video-door-gate.js) falls
+   back to LayerDoorGate itself on any video failure. When neither
+   plays, drop the boot cover at once — repeat visits are never held
+   behind it. */
 (function(){
   function killBoot(){var b=document.getElementById("ldg-boot");if(b&&!window.__LDG_TAKEN__&&b.parentNode)b.parentNode.removeChild(b);}
+  var gateOpts={
+    iconSrc:"icon-512.png",
+    /* LDG-INIT v1.2 (2026-12-26, art expansion): the door artwork
+       outpainted to wide/tall screen aspects (door-gate.js v2.2).
+       w/h = art pixels; x/y/s = the original square's position and
+       side inside the art, so the 2.5D stage can sit exactly on it. */
+    artWide:{src:"icon-door-wide.jpg",w:1536,h:864,x:336,y:0,s:864},
+    artTall:{src:"icon-door-tall.jpg",w:864,h:1536,x:0,y:336,s:864},
+    readyFn:function(){
+      /* LDG-INIT v1.1 (2026-12-26, back-nav speed fix): the ready
+         milestone is "the portal's main content exists" -- #deck
+         (byte ~47%) and #heroLogo (byte ~18%) in the DOM. v1 also
+         required readyState!=="loading", which held the golden
+         door shut until the WHOLE 850KB document had parsed
+         (domInteractive) on every gate-playing arrival -- cold
+         visits and returns from a room in a fresh session alike --
+         or until the gate's 6s cap slipped past under load. The
+         door's design ties progress and release to real
+         milestones; the deck existing IS the milestone. If the
+         elements are ever absent, this still returns false and
+         the gate falls back to its cap exactly as before. */
+      return !!document.querySelector("main.stage #deck")
+        && !!document.querySelector("main.stage #heroLogo");
+    }
+  };
   try{
-    var played=window.LayerDoorGate&&LayerDoorGate.maybePlay({
-      iconSrc:"icon-512.png",
-      /* LDG-INIT v1.2 (2026-12-26, art expansion): the door artwork
-         outpainted to wide/tall screen aspects (door-gate.js v2.2).
-         w/h = art pixels; x/y/s = the original square's position and
-         side inside the art, so the 2.5D stage can sit exactly on it. */
-      artWide:{src:"icon-door-wide.jpg",w:1536,h:864,x:336,y:0,s:864},
-      artTall:{src:"icon-door-tall.jpg",w:864,h:1536,x:0,y:336,s:864},
-      readyFn:function(){
-        /* LDG-INIT v1.1 (2026-12-26, back-nav speed fix): the ready
-           milestone is "the portal's main content exists" -- #deck
-           (byte ~47%) and #heroLogo (byte ~18%) in the DOM. v1 also
-           required readyState!=="loading", which held the golden
-           door shut until the WHOLE 850KB document had parsed
-           (domInteractive) on every gate-playing arrival -- cold
-           visits and returns from a room in a fresh session alike --
-           or until the gate's 6s cap slipped past under load. The
-           door's design ties progress and release to real
-           milestones; the deck existing IS the milestone. If the
-           elements are ever absent, this still returns false and
-           the gate falls back to its cap exactly as before. */
-        return !!document.querySelector("main.stage #deck")
-          && !!document.querySelector("main.stage #heroLogo");
-      }
+    var played=window.LayerVideoDoorGate&&LayerVideoDoorGate.maybePlay({
+      gate:gateOpts,
+      webm:"door-intro-short.webm",
+      mp4:"door-intro-short.mp4",
+      posterWide:"icon-door-wide.jpg",
+      posterTall:"icon-door-tall.jpg"
     });
     if(!played)killBoot();
-  }catch(e){killBoot();}
+  }catch(e){
+    try{var played2=window.LayerDoorGate&&LayerDoorGate.maybePlay(gateOpts);if(!played2)killBoot();}
+    catch(e2){killBoot();}
+  }
 })();
 </script>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
