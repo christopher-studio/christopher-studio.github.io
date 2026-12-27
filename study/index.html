@@ -116,6 +116,13 @@ select:focus{border-color:var(--gold)}
 .readpair:last-child{border-bottom:0}
 .readpair .rp-a{font-weight:700}
 .readpair .rp-b{color:var(--dim);text-align:right}
+.rfig{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:12px;background:var(--panel2);margin:10px 0 12px}
+.rfig-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px);transform:scale(1.25);opacity:.5}
+.rfig img{position:relative;display:block;width:100%;height:230px;object-fit:contain}
+.rfig.qfig img{height:210px}
+#ffFig{width:100%}
+#ffFig .rfig{margin:0 0 10px}
+#ffFig .rfig img{height:140px}
 [hidden]{display:none!important}
 </style>
 <style id="ptabs-style">
@@ -248,13 +255,14 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
       <div class="qsub" id="qSub"></div>
       <div class="qprompt" id="qPrompt"></div>
       <div class="choices" id="qChoices"></div>
+      <div id="qFig"></div>
       <div class="feedback" id="qFeedback"></div>
       <p><button class="btn" id="qNext" hidden></button></p>
     </div>
     <div id="flashArea" hidden>
       <div class="fcard" id="fcard"><div class="fcard-in">
         <div class="fface front"><div class="fw" id="ffFront"></div><div class="fh" id="ffHint"></div></div>
-        <div class="fface back"><div class="fb" id="ffBack"></div></div>
+        <div class="fface back"><div id="ffFig"></div><div class="fb" id="ffBack"></div></div>
       </div></div>
       <div class="judge" id="judgeRow" hidden>
         <button class="btn ghost" id="judgeNg"></button>
@@ -303,7 +311,6 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
 </div>
 
 <script src="engine.js"></script>
-<script src="data-index.js"></script>
 <script>/* LANGTAB v1 (2026-12-26) — 言語選択タブ共通部品（window.LayerLangTab）
  *
  * 本人決定（2026-12-26）：言語選択は10言語ピルの横並びではなく「言語選択タブ」
@@ -531,6 +538,24 @@ function loadScript(src){
 }
 var scriptCache = {};
 function loadOnce(src){ if (!scriptCache[src]) scriptCache[src] = loadScript(src); return scriptCache[src]; }
+/* ---- item images (study-images-2026-12-27) ----
+ * data-img.js maps item id -> the source record's own photo (served by
+ * the room that owns the record). Loaded lazily on first reader/session
+ * use so the home page pays nothing. Items without an entry have no
+ * source photo and simply render as text, as before. */
+var IMG = null, imgPromise = null;
+function ensureImg(){
+  if (IMG) return Promise.resolve(IMG);
+  if (!imgPromise) imgPromise = loadOnce('data-img.js').then(function(){ IMG = window.__STUDY_IMG__ || {}; return IMG; }).catch(function(){ IMG = {}; return IMG; });
+  return imgPromise;
+}
+function figHtml(id, cls){
+  var u = IMG && IMG[id];
+  if (!u) return '';
+  var e = esc(u);
+  return '<div class="rfig ' + (cls || '') + '"><div class="rfig-bg" style="background-image:url(\'' + e + '\')"></div>' +
+    '<img loading="lazy" decoding="async" alt="" src="' + e + '" onerror="this.parentNode.style.display=\'none\'"></div>';
+}
 function str(x){ if (x == null) return ''; return typeof x === 'string' ? x : pick(x); }
 function firstSentence(s){ if (!s) return ''; var m = String(s).match(/^[^。．.!?！？]+[。．.!?！？]?/); return (m ? m[0] : String(s)).trim(); }
 
@@ -733,7 +758,19 @@ function initBands(){
       nameRaw: r.nameRaw, rawItems: r.rawItems,
       convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
   }).catch(function(e){ console.warn('math study load failed', e); }));
-  /* netcult-meme / free-econ / netcult country sets: shells from data-index.js (buildBandShells); full data loads on demand via loadNetcultFull. */
+  jobs.push(netcultLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
+  }).catch(function(e){ console.warn('netcult load failed', e); }));
+  jobs.push(freeEconLoader().then(function(r){
+    bandSets.push(makeSet({ id: 'free-econ', kind: 'band', mode: 'concept', store: studyStore,
+      nameRaw: r.nameRaw, rawItems: r.rawItems,
+      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
+  }).catch(function(e){ console.warn('free-econ load failed', e); }));
+  jobs.push(netcultCountrySets().then(function(sets){
+    sets.forEach(function(s){ bandSets.push(s); });
+  }).catch(function(e){ console.warn('netcult country sets failed', e); }));
   return Promise.all(jobs).then(function(){
     var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6, 'math-basics': 7 };
     bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
@@ -744,8 +781,7 @@ function initBands(){
 /* ---- VOCAB ---- */
 var vocabSets = [];
 var vocabReady = false;
-function loadVocabFull(){
-  var built = [];
+function initVocab(){
   return Promise.all([loadOnce('../vocab/i18n.js'), loadOnce('../vocab/data.js')]).then(function(){
     var data = window.VOCAB_DATA || [];
     var genres = (window.VOCAB_GENRES || []).slice().sort(function(a, b){ return (b.gf || 0) - (a.gf || 0); });
@@ -758,7 +794,7 @@ function loadVocabFull(){
     genres.forEach(function(g){
       var list = (byGenre[g.k] || []).slice().sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
       if (!list.length) return;
-      built.push(makeSet({ id: 'vocab:' + g.k, kind: 'vocab', mode: 'word', store: vocabStore,
+      vocabSets.push(makeSet({ id: 'vocab:' + g.k, kind: 'vocab', mode: 'word', store: vocabStore,
         nameRaw: g.n, unitMode: 'chunks',
         rawItems: list.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert }));
     });
@@ -768,7 +804,7 @@ function loadVocabFull(){
       var list = slangByCtry[cc].slice().sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
       if (list.length < 4) return;
       var nm = COUNTRY_NAMES[cc] || { ja: cc, en: cc };
-      built.push(makeSet({ id: 'vocab-slang:' + cc, kind: 'vocab', mode: 'word', store: vocabStore,
+      vocabSets.push(makeSet({ id: 'vocab-slang:' + cc, kind: 'vocab', mode: 'word', store: vocabStore,
         nameRaw: { ja: 'スラング（' + nm.ja + '）', en: 'Slang (' + nm.en + ')' }, unitMode: 'chunks',
         rawItems: list.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert }));
     });
@@ -779,9 +815,8 @@ function loadVocabFull(){
       rawItems: data.map(function(e){ return { id: e.vid, e: e }; }), convert: vocabConvert });
     allSet.groupNames = groupNames;
     allSet.name = function(){ return T('genreAll'); };
-    built.unshift(allSet);
-    built.forEach(function(s){ s.materialize(); });
-    built.forEach(function(real){ absorbInto(findSet(real.id), real); });
+    vocabSets.unshift(allSet);
+    vocabSets.forEach(function(s){ s.materialize(); });
     vocabReady = true;
   });
 }
@@ -962,6 +997,7 @@ function beginSession(cfg){
     noTime: !!cfg.noTime, reviewAsked: 0, reviewOk: 0
   };
   $('sessLab').textContent = cfg.label;
+  ensureImg();
   $('quitBtn').textContent = T('quit');
   $('missStrip').className = 'missed-strip';
   show('viewSession');
@@ -1053,6 +1089,7 @@ function renderQuiz(item){
     return '<button class="qchoice" data-ci="' + i + '">' + esc(c.text) + '</button>';
   }).join('');
   $('qFeedback').innerHTML = '';
+  $('qFig').innerHTML = '';
   $('qNext').hidden = true;
   Array.prototype.forEach.call($('qChoices').querySelectorAll('.qchoice'), function(btn){
     btn.addEventListener('click', function(){
@@ -1067,6 +1104,9 @@ function renderQuiz(item){
       $('qFeedback').innerHTML = ok ?
         '<span class="ok">✓ ' + esc(T('correct')) + '</span>' :
         '<span class="ng">' + esc(T('incorrect')) + ' — ' + esc(quizAnswer(effSetOf(sess.cur), sess.cur)) + '</span>';
+      // the source photo is the answer's referent: reveal it only with the answer
+      var qfh = figHtml(sess.cur.id, 'qfig');
+      if (qfh) $('qFig').innerHTML = qfh;
       if (!ok) showMiss(sess.cur);
       recordAnswer(sess.cur, ok);
       var r = sess.runner.answer(ok);
@@ -1083,6 +1123,7 @@ function renderFlash(item){
   $('flashArea').hidden = false;
   $('fcard').classList.remove('flipped');
   $('ffFront').textContent = item.front;
+  $('ffFig').innerHTML = figHtml(item.id, '');
   $('ffBack').textContent = item.back;
   $('ffHint').textContent = T('flipHint');
   $('judgeRow').hidden = true;
@@ -1258,7 +1299,7 @@ function dictNames(map){
   });
   return out;
 }
-function loadCkFull(){
+function initCk(){
   return loadOnce('data-cocktails.js').then(function(){
     var D = window.__STUDY_COCKTAILS__;
     if (!D) throw new Error('missing __STUDY_COCKTAILS__');
@@ -1270,9 +1311,8 @@ function loadCkFull(){
     var all = makeSet({ id: 'ck-iba', kind: 'ck', mode: 'concept', store: studyStore,
       nameRaw: D.sets.all.name, unitMode: 'groups', rawItems: D.sets.all.items, convert: conv });
     all.groupNames = dictNames(D.groupNames);
-    var built = [core, all];
-    built.forEach(function(s){ s.materialize(); });
-    built.forEach(function(real){ absorbInto(findSet(real.id), real); });
+    ckSets = [core, all];
+    ckSets.forEach(function(s){ s.materialize(); });
     ckReady = true;
   });
 }
@@ -1285,7 +1325,7 @@ function brainRawItems(D){
     return { id: 'brain:' + r[0], gg: r[1], gr: r[2], f: f, b: b, p: p };
   });
 }
-function loadBrainFull(){
+function initBrain(){
   return Promise.all([loadOnce('data-brain.js'), loadOnce('data-brain-b.js')]).then(function(){
     var D = window.__STUDY_BRAIN__;
     if (!D) throw new Error('missing __STUDY_BRAIN__');
@@ -1312,9 +1352,8 @@ function loadBrainFull(){
     var daily = makeSet({ id: 'brain-daily-' + dk, kind: 'brain', mode: 'concept', store: studyStore,
       nameRaw: { ja: '今日の総ざらい（' + md + '）', en: "Today's Full Review (" + md + ")" },
       unitMode: 'single', rawItems: pool.slice(0, 30), convert: convG });
-    var built = [daily, genres, rooms];
-    built.forEach(function(s){ s.materialize(); });
-    built.forEach(function(real, i){ absorbInto(findSet(real.id) || brainSets[i], real); });
+    brainSets = [daily, genres, rooms];
+    brainSets.forEach(function(s){ s.materialize(); });
     brainReady = true;
   });
 }
@@ -1364,8 +1403,6 @@ var POOL_DEFS = [
   { id: 'pool-hands', file: 'data-hands.js', global: '__STUDY_POOL_HANDS__' },
   { id: 'pool-sound', file: 'data-sound.js', global: '__STUDY_POOL_SOUND__' },
   { id: 'pool-sound-songs', file: 'data-sound-songs.js', global: '__STUDY_POOL_SOUND_SONGS__' },
-  { id: 'pool-sound-scores', file: 'data-sound-scores.js', global: '__STUDY_POOL_SOUND_SCORES__' },
-  { id: 'pool-sound-anime', file: 'data-sound-anime.js', global: '__STUDY_POOL_SOUND_ANIME__' },
   { id: 'pool-tobacco', file: 'data-tobacco.js', global: '__STUDY_POOL_TOBACCO__' },
   { id: 'pool-medicine', file: 'data-medicine.js', global: '__STUDY_POOL_MEDICINE__' },
   { id: 'pool-medicine-symptoms', file: 'data-medicine-symptoms.js', global: '__STUDY_POOL_MEDICINE_SYMPTOMS__' },
@@ -1393,8 +1430,7 @@ var POOL_GROUP_NAMES = {
     hw9: { ja: '第9世代', en: 'Generation 9' }
   }
 };
-function loadPoolsFull(){
-  var built = [];
+function initPools(){
   var order = {};
   POOL_DEFS.forEach(function(def, i){ order[def.id] = i; });
   return Promise.all(POOL_DEFS.map(function(def){
@@ -1412,265 +1448,20 @@ function loadPoolsFull(){
         if (gks.length === 1){ gn = {}; gn[gks[0]] = D.name; }
       }
       if (gn) s.groupNames = dictNames(gn);
-      built.push(s);
+      poolSets.push(s);
     }).catch(function(e){ console.warn('pool load failed', def.id, e); });
   })).then(function(){
-    built.sort(function(a, b){ return order[a.id] - order[b.id]; });
-    built.forEach(function(s){ s.materialize(); });
-    built.forEach(function(real){ absorbInto(findSet(real.id), real); });
+    poolSets.sort(function(a, b){ return order[a.id] - order[b.id]; });
+    poolSets.forEach(function(s){ s.materialize(); });
     poolReady = true;
   });
 }
-/* ================= lazy shells (2026-12-26, speed lane wave 2) =================
- * Boot builds lightweight shell sets from data-index.js (names + item
- * ids + group keys only). Home and discipline-map views run entirely
- * on shells; the full data files load on demand the first time a set
- * is opened (or a review pick needs its items), and the real sets are
- * absorbed into the shells. Shell item/unit structure replicates
- * materialize() exactly (verified against the live page for
- * ja/en/ko). groupNames stay boot-localized, exactly as the eager
- * loaders behaved. */
-function makeShell(cfg){
-  var set = {
-    id: cfg.id, kind: cfg.kind, mode: cfg.mode, store: cfg.store,
-    nameRaw: cfg.nameRaw, rawItems: null, unitMode: cfg.unitMode || 'single',
-    items: cfg.itemsArr || [], units: [], quizOk: false,
-    __shell: true, __loaded: false, __loading: null,
-    name: function(){ return str(this.nameRaw) || this.id; },
-    materialize: function(){
-      if (this.__rebuild) this.__rebuild();
-      this.units = buildUnits(this);
-      this.quizOk = this.items.length >= 4;
-      return this.items;
-    },
-    convert: function(){ return null; }
-  };
-  if (cfg.groupNames) set.groupNames = cfg.groupNames;
-  if (cfg.rebuild) set.__rebuild = cfg.rebuild;
-  set.materialize();
-  return set;
-}
-function poolItemsFor(P){
-  var gkOf = {}; P.items.forEach(function(pair){ gkOf[pair[0]] = pair[1]; });
-  var ids = (P.alt && P.alt[lang]) || P.items.map(function(pair){ return pair[0]; });
-  return ids.map(function(id){ return { id: id, gk: gkOf[id] }; });
-}
-function buildPoolShells(){
-  var IX = window.__STUDY_INDEX__; if (!IX) return;
-  poolSets = POOL_DEFS.map(function(def){
-    var P = IX.pools[def.id]; if (!P) return null;
-    var s = makeShell({ id: def.id, kind: 'pool', mode: 'concept', store: studyStore,
-      nameRaw: P.name, unitMode: 'groupchunks',
-      rebuild: function(){ this.items = poolItemsFor(P); } });
-    var gn = POOL_GROUP_NAMES[def.id] || null;
-    if (!gn && P.rawGks && P.rawGks.length === 1){ gn = {}; gn[P.rawGks[0]] = P.name; }
-    if (gn){ s.groupNames = dictNames(gn); s.materialize(); }
-    return s;
-  }).filter(Boolean);
-  poolReady = true;
-}
-function buildBrainShells(){
-  var IX = window.__STUDY_INDEX__; if (!IX) return;
-  var B = IX.brain;
-  function validSet(){ var v = {}; ((B.alt && B.alt[lang]) || B.rows.map(function(r){ return r[0]; })).forEach(function(id){ v[id] = 1; }); return v; }
-  function rowsFiltered(){ var v = validSet(); return B.rows.filter(function(r){ return v[r[0]]; }); }
-  function mk(id, nameRaw, gkIdx){
-    return makeShell({ id: id, kind: 'brain', mode: 'concept', store: studyStore, nameRaw: nameRaw, unitMode: 'groupchunks',
-      rebuild: function(){ this.items = rowsFiltered().map(function(r){ return { id: r[0], gk: r[gkIdx] }; }); } });
-  }
-  var genres = mk('brain-genres', { ja: 'BRAIN総ざらい — 分野別', en: 'BRAIN Full Review — by Field' }, 1);
-  genres.groupNames = dictNames(B.genres); genres.materialize();
-  var rooms = mk('brain-rooms', { ja: 'BRAIN総ざらい — 部屋別', en: 'BRAIN Full Review — by Room' }, 2);
-  rooms.groupNames = dictNames(B.rooms); rooms.materialize();
-  var now = new Date();
-  var dk = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-  var daily = makeShell({ id: 'brain-daily-' + dk, kind: 'brain', mode: 'concept', store: studyStore,
-    nameRaw: { ja: '今日の総ざらい（' + (now.getMonth() + 1) + '/' + now.getDate() + '）', en: "Today's Full Review (" + (now.getMonth() + 1) + '/' + now.getDate() + ')' },
-    unitMode: 'single',
-    rebuild: function(){
-      var seed = 2166136261;
-      for (var i = 0; i < dk.length; i++){ seed ^= dk.charCodeAt(i); seed = Math.imul(seed, 16777619); }
-      var rnd = function(){ seed = Math.imul(seed ^ (seed >>> 15), 2246822507); seed = Math.imul(seed ^ (seed >>> 13), 3266489909); seed ^= seed >>> 16; return (seed >>> 0) / 4294967296; };
-      var pool = B.rows.slice();
-      for (var j = pool.length - 1; j > 0; j--){ var k = Math.floor(rnd() * (j + 1)); var t = pool[j]; pool[j] = pool[k]; pool[k] = t; }
-      var v = validSet();
-      this.items = pool.slice(0, 30).filter(function(r){ return v[r[0]]; }).map(function(r){ return { id: r[0], gk: r[1] }; });
-    } });
-  brainSets = [daily, genres, rooms];
-  brainReady = true;
-}
-function ckItemsFor(S){
-  var gkOf = {}; S.items.forEach(function(pair){ gkOf[pair[0]] = pair[1]; });
-  var ids = (S.alt && S.alt[lang]) || S.items.map(function(pair){ return pair[0]; });
-  return ids.map(function(id){ return { id: id, gk: gkOf[id] }; });
-}
-function buildCkShells(){
-  var IX = window.__STUDY_INDEX__; if (!IX) return;
-  var core = makeShell({ id: 'ck-core', kind: 'ck', mode: 'concept', store: studyStore, nameRaw: IX.ck.core.name, unitMode: 'chunks',
-    rebuild: function(){ this.items = ckItemsFor(IX.ck.core); } });
-  var iba = makeShell({ id: 'ck-iba', kind: 'ck', mode: 'concept', store: studyStore, nameRaw: IX.ck.iba.name, unitMode: 'groups',
-    rebuild: function(){ this.items = ckItemsFor(IX.ck.iba); } });
-  iba.groupNames = dictNames(IX.ck.groupNames); iba.materialize();
-  ckSets = [core, iba];
-  ckReady = true;
-}
-function vocabEntryValid(e, a, b){
-  var ks = e[3] ? e[3].split(',') : [];
-  var ia = ks.indexOf(a), ib = ks.indexOf(b);
-  if (ia < 0 || ib < 0) return false;
-  if (!e[4]) return true;
-  var gs = e[4].split(',');
-  return gs[ia] !== gs[ib];
-}
-function buildVocabShells(){
-  var IX = window.__STUDY_INDEX__; if (!IX || !window.VOCAB_GENRES) return;
-  var V = IX.vocab;
-  var genres = window.VOCAB_GENRES.slice().sort(function(a, b){ return (b.gf || 0) - (a.gf || 0); });
-  var byGenre = {}; V.entries.forEach(function(e){ var k = V.genres[e[1]]; (byGenre[k] = byGenre[k] || []).push(e); });
-  function toItems(list){ return list.filter(function(e){ return vocabEntryValid(e, lang, learn); }).map(function(e){ return { id: 'v' + e[0], gk: V.genres[e[1]] }; }); }
-  function sortedByF(list){ return list.slice().sort(function(a, b){ return (b[2] || 0) - (a[2] || 0); }); }
-  var built = [];
-  genres.forEach(function(g){
-    var raw = byGenre[g.k] || [];
-    if (!raw.length) return;
-    built.push(makeShell({ id: 'vocab:' + g.k, kind: 'vocab', mode: 'word', store: vocabStore, nameRaw: g.n, unitMode: 'chunks',
-      rebuild: function(){ this.items = toItems(sortedByF(raw)); } }));
-  });
-  var slangByCtry = {}; V.entries.forEach(function(e){ if (V.genres[e[1]] === 'slang' && e[5]) (slangByCtry[e[5]] = slangByCtry[e[5]] || []).push(e); });
-  Object.keys(slangByCtry).forEach(function(cc){
-    var raw = slangByCtry[cc];
-    if (raw.length < 4) return;
-    var nm = COUNTRY_NAMES[cc] || { ja: cc, en: cc };
-    built.push(makeShell({ id: 'vocab-slang:' + cc, kind: 'vocab', mode: 'word', store: vocabStore,
-      nameRaw: { ja: 'スラング（' + nm.ja + '）', en: 'Slang (' + nm.en + ')' }, unitMode: 'chunks',
-      rebuild: function(){ this.items = toItems(sortedByF(raw)); } }));
-  });
-  var groupNames = {}; genres.forEach(function(g){ groupNames[g.k] = str(g.n); });
-  var allSet = makeShell({ id: 'vocab:all', kind: 'vocab', mode: 'word', store: vocabStore, nameRaw: null, unitMode: 'groups',
-    rebuild: function(){ this.items = toItems(V.entries); } });
-  allSet.groupNames = groupNames;
-  allSet.name = function(){ return T('genreAll'); };
-  allSet.materialize();
-  built.unshift(allSet);
-  vocabSets = built;
-  vocabReady = true;
-}
-function buildBandShells(){
-  var IX = window.__STUDY_INDEX__; if (!IX) return;
-  var meme = makeShell({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
-    nameRaw: IX.netcult.meme.name, unitMode: 'single',
-    rebuild: function(){ this.items = (IX.netcult.meme.byLang[lang] || []).map(function(i){ return { id: 'netcult-meme:' + i }; }); } });
-  bandSets.push(meme);
-  var econ = makeShell({ id: 'free-econ', kind: 'band', mode: 'concept', store: studyStore,
-    nameRaw: { ja: '経済学の基礎', en: 'Foundations of Economics' }, unitMode: 'single',
-    rebuild: function(){ this.items = (IX.econ.byLang[lang] || []).map(function(id){ return { id: id }; }); } });
-  bandSets.push(econ);
-  var byCul = {}, culOrder = [], bySlang = {}, slangOrder = [];
-  IX.netcult.records.forEach(function(r){
-    if (!byCul[r[1]]){ byCul[r[1]] = []; culOrder.push(r[1]); } byCul[r[1]].push(r);
-    if (r[3] && r[2]){ if (!bySlang[r[2]]){ bySlang[r[2]] = []; slangOrder.push(r[2]); } bySlang[r[2]].push(r); }
-  });
-  function recItems(recs){
-    var b = 1 << LANGS.indexOf(lang);
-    return recs.filter(function(r){ return r[4] & b; }).map(function(r){ return { id: 'nc:' + r[0] }; });
-  }
-  culOrder.forEach(function(code){
-    var recs = byCul[code]; if (recs.length < 4) return;
-    var lab = IX.netcult.culLabels[code] || { ja: code, en: code };
-    bandSets.push(makeShell({ id: 'netcult-cul:' + code, kind: 'band', mode: 'word', store: studyStore,
-      nameRaw: { ja: 'ネット文化：' + lab.ja, en: 'Internet Culture: ' + lab.en }, unitMode: 'chunks',
-      rebuild: function(){ this.items = recItems(recs); } }));
-  });
-  slangOrder.forEach(function(cc){
-    var recs = bySlang[cc]; if (recs.length < 4) return;
-    var lab = IX.netcult.countryLabels[cc] || { ja: cc, en: cc };
-    bandSets.push(makeShell({ id: 'netcult-slang:' + cc, kind: 'band', mode: 'word', store: studyStore,
-      nameRaw: { ja: 'ネット文化のスラング：' + lab.ja, en: 'Internet slang: ' + lab.en }, unitMode: 'chunks',
-      rebuild: function(){ this.items = recItems(recs); } }));
-  });
-}
-function loadNetcultFull(){
-  var built = [];
-  var jobs = [];
-  jobs.push(netcultLoader().then(function(r){
-    built.push(makeSet({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
-  }).catch(function(e){ console.warn('netcult load failed', e); }));
-  jobs.push(freeEconLoader().then(function(r){
-    built.push(makeSet({ id: 'free-econ', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
-  }).catch(function(e){ console.warn('free-econ load failed', e); }));
-  jobs.push(netcultCountrySets().then(function(sets){
-    sets.forEach(function(s){ built.push(s); });
-  }).catch(function(e){ console.warn('netcult country sets failed', e); }));
-  return Promise.all(jobs).then(function(){
-    built.forEach(function(s){ s.materialize(); });
-    built.forEach(function(real){ absorbInto(findSet(real.id), real); });
-  });
-}
-function absorbInto(shell, real){
-  if (!shell || !real) return;
-  var gn = shell.groupNames;
-  shell.rawItems = real.rawItems;
-  shell.convert = real.convert;
-  shell.materialize = real.materialize;
-  shell.items = real.items;
-  shell.units = real.units;
-  shell.quizOk = real.quizOk;
-  shell.nameRaw = real.nameRaw;
-  if (gn) shell.groupNames = gn; else if (real.groupNames) shell.groupNames = real.groupNames;
-  delete shell.__rebuild;
-  shell.__loaded = true;
-}
-function loaderFor(set){
-  if (set.kind === 'pool') return loadPoolsFull;
-  if (set.kind === 'brain') return loadBrainFull;
-  if (set.kind === 'ck') return loadCkFull;
-  if (set.kind === 'vocab') return loadVocabFull;
-  if (set.kind === 'band' && (set.id === 'netcult-meme' || set.id === 'free-econ' || set.id.indexOf('netcult-cul:') === 0 || set.id.indexOf('netcult-slang:') === 0)) return loadNetcultFull;
-  return null;
-}
-function ensureLoaded(set){
-  if (!set || !set.__shell || set.__loaded) return Promise.resolve(set);
-  if (set.__loading) return set.__loading;
-  var fn = loaderFor(set);
-  if (!fn){ set.__loaded = true; return Promise.resolve(set); }
-  set.__loading = fn().then(function(){
-    set.__loading = null;
-    return set;
-  }).catch(function(e){
-    set.__loading = null;
-    console.warn('lazy load failed', set.id, e);
-    return set;
-  });
-  return set.__loading;
-}
-function withLoaded(set, fn){
-  if (set && set.__shell && !set.__loaded){ ensureLoaded(set).then(function(){ if (set.__loaded) fn(); }); }
-  else fn();
-}
-function openSetLazy(id, btn){
-  var set = findSet(id);
-  if (!set) return;
-  if (set.__shell && !set.__loaded){
-    if (btn) btn.disabled = true;
-    ensureLoaded(set).then(function(){
-      if (btn) btn.disabled = false;
-      if (set.__loaded) openSet(id);
-    });
-    return;
-  }
-  openSet(id);
-}
-
 function refreshHomeIfVisible(){ if ($('viewHome').hidden === false) renderHome(); }
 
 /* ================= wiring ================= */
 document.addEventListener('click', function(ev){
   var open = ev.target.closest('[data-open-set]');
-  if (open){ openSetLazy(open.getAttribute('data-open-set'), open); return; }
+  if (open){ openSet(open.getAttribute('data-open-set')); return; }
   var unitBtn = ev.target.closest('[data-unit]');
   if (unitBtn && currentSet){
     var u = currentSet.units.filter(function(x){ return x.id === unitBtn.getAttribute('data-unit'); })[0];
@@ -1709,7 +1500,7 @@ $('randomBtn').addEventListener('click', function(){
   var open = sets.filter(function(s){ return !FS.getProg(s.id).done; });
   var pool = open.length ? open : sets;
   var set = pool[Math.floor(Math.random() * pool.length)];
-  openSetLazy(set.id, null);
+  openSet(set.id);
 });
 function buildLangbar(){
   var bar = $('langbar');
@@ -1754,8 +1545,6 @@ function rematerializeAll(){
   initLangLockedBands();
 }
 function initLangLockedBands(){
-  var memeS = findSet('netcult-meme'), econS = findSet('free-econ');
-  if ((memeS && memeS.__shell && !memeS.__loaded) || (econS && econS.__shell && !econS.__loaded)) return; // unloaded shells were already rebuilt for the new language by rematerializeAll
   // netcult concepts and free-econ datasets are stored per-language in
   // their canonical sources; rebuild those two sets for the new language.
   netcultLoader().then(function(r){
@@ -1772,13 +1561,12 @@ document.addEventListener('visibilitychange', function(){ if (document.hidden) f
 buildLangbar();
 buildLearnSel();
 renderHome();
-buildBandShells();
 initBands().then(renderHome);
-loadOnce('../vocab/i18n.js').then(function(){ buildVocabShells(); refreshHomeIfVisible(); }).catch(function(e){ console.warn('vocab index load failed', e); $('vocabLoading').textContent = T('noItems'); });
-try { buildCkShells(); refreshHomeIfVisible(); } catch(e){ console.warn('cocktails shell failed', e); $('ckLoading').textContent = T('noItems'); }
-try { buildBrainShells(); refreshHomeIfVisible(); } catch(e){ console.warn('brain shell failed', e); $('brainLoading').textContent = T('noItems'); }
+initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed', e); $('vocabLoading').textContent = T('noItems'); });
+initCk().then(refreshHomeIfVisible).catch(function(e){ console.warn('cocktails load failed', e); $('ckLoading').textContent = T('noItems'); });
+initBrain().then(refreshHomeIfVisible).catch(function(e){ console.warn('brain load failed', e); $('brainLoading').textContent = T('noItems'); });
 initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load failed', e); $('vccLoading').textContent = T('noItems'); });
-try { buildPoolShells(); refreshHomeIfVisible(); } catch(e){ console.warn('pool shell failed', e); $('poolLoading').textContent = T('noItems'); }
+initPools().then(refreshHomeIfVisible).catch(function(e){ console.warn('pools load failed', e); $('poolLoading').textContent = T('noItems'); });
 </script>
 <script>
 /* Layer Library / motion / spring.js — inlined verbatim (the layer
@@ -2093,7 +1881,7 @@ var DISCIPLINES = [
   { id: 'hands', name: {ja:'手話',en:'Sign Language',ko:'수화',es:'Lengua de señas',fr:'Langue des signes',zh:'手语',zht:'手語',pt:'Língua de sinais',de:'Gebärdensprache',it:'Lingua dei segni'},
     sets: function(){ return pickSets(['pool-hands']); }, canonical: ['pool-hands'] },
   { id: 'sound', name: {ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'},
-    sets: function(){ return pickSets(['pool-sound', 'pool-sound-songs', 'pool-sound-scores', 'pool-sound-anime']); }, canonical: ['pool-sound', 'pool-sound-songs', 'pool-sound-scores', 'pool-sound-anime'] },
+    sets: function(){ return pickSets(['pool-sound', 'pool-sound-songs']); }, canonical: ['pool-sound', 'pool-sound-songs'] },
   { id: 'tobacco', name: {ja:'嗜好品の文化',en:'The Culture of Pleasures',ko:'기호품 문화',es:'Cultura de los placeres',fr:'Culture des plaisirs',zh:'嗜好品文化',zht:'嗜好品文化',pt:'Cultura dos prazeres',de:'Genusskultur',it:'Cultura dei piaceri'},
     sets: function(){ return pickSets(['pool-tobacco']); }, canonical: ['pool-tobacco'] },
   { id: 'medicine', name: {ja:'お薬',en:'Medicine',ko:'의약',es:'Medicina',fr:'Médecine',zh:'医药',zht:'醫藥',pt:'Medicina',de:'Medizin',it:'Medicina'},
@@ -2309,8 +2097,10 @@ function openReader(setId, unitId){
   } else {
     $('readBody').innerHTML = unit.items.map(function(it){
       var lead = (it.prompt && it.prompt !== it.back) ? '<p class="rlead">' + esc(it.prompt) + '</p>' : '';
-      return '<div class="readitem"><h4>' + esc(it.front) + '</h4>' + lead + '<p class="rbody">' + esc(it.back) + '</p></div>';
+      return '<div class="readitem" data-iid="' + esc(it.id) + '"><h4>' + esc(it.front) + '</h4>' + lead + '<p class="rbody">' + esc(it.back) + '</p></div>';
     }).join('');
+    if (IMG) paintReaderImages();
+    else ensureImg().then(paintReaderImages);
   }
   $('readDoneBtn').textContent = up.read ? T('readState') : T('readDoneBtn');
   $('readDoneBtn').disabled = !!up.read;
@@ -2319,22 +2109,23 @@ function openReader(setId, unitId){
   show('viewRead');
 }
 
+function paintReaderImages(){
+  if (!IMG) return;
+  Array.prototype.forEach.call(document.querySelectorAll('#readBody .readitem[data-iid]'), function(el){
+    if (el.getAttribute('data-fig')) return;
+    var h = figHtml(el.getAttribute('data-iid'), '');
+    if (!h) return;
+    el.setAttribute('data-fig', '1');
+    var h4 = el.querySelector('h4');
+    if (h4) h4.insertAdjacentHTML('afterend', h);
+    else el.insertAdjacentHTML('afterbegin', h);
+  });
+}
+
 /* ---------- today's review session (D) ---------- */
 function startReview(){
   var due = FS.srsDueList();
   if (!due.length) return;
-  var needLoad = [];
-  due.forEach(function(e){
-    var store = e.ns.indexOf('v:') === 0 ? vocabStore : studyStore;
-    var id = e.ns.slice(2);
-    allSets().forEach(function(s){
-      if (s.store === store && s.__shell && !s.__loaded && itemById(s, id) && needLoad.indexOf(s) < 0) needLoad.push(s);
-    });
-  });
-  if (needLoad.length){
-    Promise.all(needLoad.map(function(s){ return ensureLoaded(s); })).then(function(){ startReview(); });
-    return;
-  }
   var items = [], seen = {};
   due.forEach(function(e){
     if (items.length >= REVIEW_CAP) return;
@@ -2361,13 +2152,13 @@ document.addEventListener('click', function(ev){
   var rv = ev.target.closest('[data-review-start]');
   if (rv){ startReview(); return; }
   var rd = ev.target.closest('[data-read-set]');
-  if (rd){ var rset = findSet(rd.getAttribute('data-read-set')); withLoaded(rset, function(){ openReader(rd.getAttribute('data-read-set'), rd.getAttribute('data-read-unit2')); }); return; }
+  if (rd){ openReader(rd.getAttribute('data-read-set'), rd.getAttribute('data-read-unit2')); return; }
   var ru = ev.target.closest('[data-read-unit]');
   if (ru && currentSet){ openReader(currentSet.id, ru.getAttribute('data-read-unit')); return; }
   var us = ev.target.closest('[data-unit-start]');
   if (us){
     var s2 = findSet(us.getAttribute('data-unit-set'));
-    if (s2){ var uid2 = us.getAttribute('data-unit-start'); withLoaded(s2, function(){ var u2 = s2.units.filter(function(x){ return x.id === uid2; })[0]; if (u2) startUnit(s2, u2); }); }
+    if (s2){ var u2 = s2.units.filter(function(x){ return x.id === us.getAttribute('data-unit-start'); })[0]; if (u2) startUnit(s2, u2); }
     return;
   }
   var act = ev.target.closest('[data-act]');
