@@ -775,7 +775,13 @@ window.LayerFSGuard = (function () {
     ui.querySelector(".bm3-card-title").textContent = topicTitle(i);
     var sub = "";
     try { sub = window.__libTakeaway ? window.__libTakeaway(t) : ""; } catch (e) {}
-    if (!sub) { var b = topicBody(i); sub = b.length > 90 ? b.slice(0, 90) + "…" : b; }
+    if (!sub) {
+      var b = topicBody(i);
+      if (!b && topics[i] && topics[i].b === undefined && window.__libEnsureBody) {
+        window.__libEnsureBody(i, function () { if (selected === i) fillCard(i); });
+      }
+      sub = b.length > 90 ? b.slice(0, 90) + "…" : b;
+    }
     ui.querySelector(".bm3-card-sub").textContent = sub;
     ui.querySelector(".bm3-card-tap").textContent = L("tapDetail");
   }
@@ -809,6 +815,11 @@ window.LayerFSGuard = (function () {
     hlLines.geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(lp), 3));
   }
   function openDetail(i, push) {
+    var t0 = topics[i];
+    if (t0 && t0.b === undefined && window.__libEnsureBody) {
+      window.__libEnsureBody(i, function () { openDetail(i, push); });
+      return;
+    }
     if (push && detailIdx >= 0 && detailIdx !== i) hist.push(detailIdx);
     detailIdx = i;
     select(i, true);
