@@ -1726,7 +1726,15 @@ function buildScene() {
     plates.push(pl);
     var plate = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: pl.tex }));
     plate.scale.set(0.46, 0.145, 1);
-    plate.position.set(p.plate.x, p.plate.y, p.plate.z);
+    /* plate face separation fix (2026-12-26, DC-K19): the printed
+       face used to sit exactly ON the metal backing's front face
+       (backing centre = plate - 0.007 along the normal, thickness
+       0.014 -> front face at the plate plane itself), so the two
+       coplanar surfaces z-fought and the gold backing swallowed
+       most or all of the title on real devices. Stand the face
+       6mm proud of the backing, like a card set into its holder:
+       same look, no shared plane. */
+    plate.position.set(p.plate.x + nx * 0.006, p.plate.y, p.plate.z + nz * 0.006);
     plate.rotation.y = p.plate.rotY;
     g.add(plate);
     /* interior upgrade: metal plate backing, liner, glass, and the
