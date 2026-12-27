@@ -2494,6 +2494,22 @@ window.TRAVEL_CROSS = {
     "ja": "シティ・オブ・ゴッド"
    },
    "ev": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)"
+  },
+  {
+   "cc": "JP",
+   "region": null,
+   "room": "film",
+   "id": 15137,
+   "kind": "mod",
+   "place": {
+    "en": "Hakone, Kanagawa",
+    "ja": "箱根（神奈川）"
+   },
+   "title": {
+    "en": "Evangelion: 1.0 You Are (Not) Alone",
+    "ja": "ヱヴァンゲリヲン新劇場版：序"
+   },
+   "ev": "https://ja.wikipedia.org/wiki/%E6%96%B0%E4%B8%96%E7%B4%80%E3%82%A8%E3%83%B4%E3%82%A1%E3%83%B3%E3%82%B2%E3%83%AA%E3%82%AA%E3%83%B3"
   }
  ]
 };
