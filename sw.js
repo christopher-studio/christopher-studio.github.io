@@ -361,7 +361,19 @@
    search / fresh review / offline bar, 140,925B) into deferred
    /portal-late/*.js files. They join the CORE list below with
    the first round's seven, on the same terms: list growth only,
-   VERSION stays "v6". */
+   VERSION stays "v6".
+
+   Speed mainfix list swap (2026-12-26): the TOBACCO and FILM
+   rooms split their monolithic data files — TOBACCO's data.js
+   (10.44MB) became data-core.js plus on-demand detail chunks
+   behind data-loader.js, and FILM's films-data-1..3.js (8.95MB)
+   became films-core.js plus detail chunks behind
+   films-loader.js. The CORE list follows the split: the three
+   films-data entries and the tobacco/data.js entry are replaced
+   by the four core/loader files. The detail chunks stay out of
+   the lists on purpose (they load on demand, like the other
+   rooms' detail chunks). List membership only — VERSION stays
+   "v6" for the same reason as above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -903,9 +915,8 @@ var PRECACHE_URLS = [
  "/film/enrich-data.js",
  "/film/film-defaults.js",
  "/film/film-dual.js",
- "/film/films-data-1.js",
- "/film/films-data-2.js",
- "/film/films-data-3.js",
+ "/film/films-core.js",
+ "/film/films-loader.js",
  "/film/films-meta.js",
  "/film/icon-192-b.png",
  "/film/icon-192-c.png",
@@ -1372,7 +1383,8 @@ var PRECACHE_URLS = [
  "/tobacco/adoption.js",
  "/tobacco/apple-touch-icon-b.png",
  "/tobacco/apple-touch-icon-c.png",
- "/tobacco/data.js",
+ "/tobacco/data-core.js",
+ "/tobacco/data-loader.js",
  "/tobacco/dither.js",
  "/tobacco/icon-192-b.png",
  "/tobacco/icon-192-c.png",
