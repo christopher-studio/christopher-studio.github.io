@@ -18,12 +18,12 @@
     ja: { lineage: 'カバー・サンプリング系譜', media: '映画・CM使用', live: 'ライブ・コンサート公式情報',
           cover: 'カバー', sample: 'サンプリング', interpolation: '補間', remake: 'リメイク', adaptation: '翻案',
           original: '原曲', covered_by: 'カバーしたアーティスト', samples: 'サンプリング元', sampled_by: 'サンプリングした曲',
-          film: '映画', cm: 'CM', anime: 'アニメ', drama: 'ドラマ', source: '出典', official: '公式情報を見る',
+          film: '映画', cm: 'CM', anime: 'アニメ', drama: 'ドラマ', game: 'ゲーム', gameRef: 'GAMES 室でこの作品を見る', mediaGame: 'ゲーム使用・ゲーム音楽', source: '出典', official: '公式情報を見る',
           liveNote: '日程は公式ページで確認できます（本ページには日時を載せていません）。', filmRef: 'FILM 室の作品データと相互参照', animeRef: 'ANIME 室の作品データと相互参照' },
     en: { lineage: 'Cover & Sampling Lineage', media: 'Film & Commercial Use', live: 'Official Live / Concert Info',
           cover: 'Cover', sample: 'Sample', interpolation: 'Interpolation', remake: 'Remake', adaptation: 'Adaptation',
           original: 'Original', covered_by: 'Covered by', samples: 'Samples', sampled_by: 'Sampled by',
-          film: 'Film', cm: 'Commercial', anime: 'Anime', drama: 'TV drama', source: 'Source', official: 'Open official page',
+          film: 'Film', cm: 'Commercial', anime: 'Anime', drama: 'TV drama', game: 'Game', gameRef: 'View this work in the GAMES room', mediaGame: 'Game Use & Game Music', source: 'Source', official: 'Open official page',
           liveNote: 'Dates are listed on the official page only (no dates are stored here).', filmRef: 'Cross-referenced with the FILM room record', animeRef: 'Cross-referenced with the ANIME room record' },
     ko: { lineage: '커버·샘플링 계보', media: '영화·CM 사용', live: '라이브·콘서트 공식 정보',
           cover: '커버', sample: '샘플링', interpolation: '인터폴레이션', remake: '리메이크', adaptation: '번안',
@@ -66,6 +66,16 @@
           film: 'Film', cm: 'Pubblicità', anime: 'Anime', drama: 'Drama TV', source: 'Fonte', official: 'Apri la pagina ufficiale',
           liveNote: 'Le date sono solo sulla pagina ufficiale (qui non sono memorizzate date).', filmRef: 'Riferimento incrociato con la scheda della sala FILM', animeRef: 'Riferimento incrociato con la scheda della sala ANIME' }
   };
+  var GL = {
+    ko: { game: '게임', gameRef: 'GAMES 방에서 이 작품 보기', mediaGame: '게임 사용·게임 음악' },
+    es: { game: 'Videojuego', gameRef: 'Ver esta obra en la sala GAMES', mediaGame: 'Uso en videojuegos y música de juegos' },
+    fr: { game: 'Jeu vidéo', gameRef: 'Voir cette œuvre dans la salle GAMES', mediaGame: 'Utilisation en jeu vidéo et musique de jeu' },
+    zh: { game: '游戏', gameRef: '在 GAMES 室查看这部作品', mediaGame: '游戏使用与游戏音乐' },
+    zht: { game: '遊戲', gameRef: '在 GAMES 室查看這部作品', mediaGame: '遊戲使用與遊戲音樂' },
+    pt: { game: 'Videogame', gameRef: 'Ver esta obra na sala GAMES', mediaGame: 'Uso em videogames e música de jogos' },
+    de: { game: 'Videospiel', gameRef: 'Dieses Werk im GAMES-Raum ansehen', mediaGame: 'Verwendung in Videospielen & Spielemusik' },
+    it: { game: 'Videogioco', gameRef: 'Vedi quest\'opera nella sala GAMES', mediaGame: 'Uso nei videogiochi e musica di gioco' }
+  };
   function lang() {
     var l = window.__SOUND_LANG__ || null;
     if (!l) { try { l = localStorage.getItem('studio-lang'); } catch (e) {} }
@@ -75,7 +85,7 @@
     var two = l.slice(0, 2);
     return L[two] ? two : 'en';
   }
-  function t(k) { var l = lang(); return (L[l] && L[l][k]) || L.en[k] || k; }
+  function t(k) { var l = lang(); return (L[l] && L[l][k]) || (GL[l] && GL[l][k]) || L.en[k] || k; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function section(cls, title, inner) {
     if (!inner) return '';
@@ -97,13 +107,14 @@
     var rels = (window.SOUND_MEDIA_USE || {})[String(songId)];
     if (!rels || !rels.length) return '';
     var rows = rels.map(function (r) {
-      var xref = r.filmTmdbId ? '<p class="snd-el-xref">' + esc(t('filmRef')) + ' (tmdb=' + r.filmTmdbId + ')</p>' : (r.animeTmdbId ? '<p class="snd-el-xref">' + esc(t('animeRef')) + ' (tmdb=' + r.animeTmdbId + ')</p>' : '');
+      var xref = r.gameId ? '<p class="snd-el-xref"><a class="snd-el-official" href="../games/?card=' + esc(r.gameId) + '">' + esc(t('gameRef')) + ' (' + esc(r.gameId) + ')</a></p>' : (r.filmTmdbId ? '<p class="snd-el-xref">' + esc(t('filmRef')) + ' (tmdb=' + r.filmTmdbId + ')</p>' : (r.animeTmdbId ? '<p class="snd-el-xref">' + esc(t('animeRef')) + ' (tmdb=' + r.animeTmdbId + ')</p>' : ''));
       return '<div class="snd-el-row"><span class="snd-el-badge">' + esc(t(r.kind)) + '</span>' +
         '<div class="snd-el-main"><b>' + esc(r.workJa || r.work) + '</b>' + (r.workJa && r.work !== r.workJa ? ' (' + esc(r.work) + ')' : '') + (r.year ? ' (' + r.year + ')' : '') +
         (r.note ? '<p class="snd-el-note">' + esc(r.note) + '</p>' : '') + xref +
         '<p class="snd-el-src">' + esc(t('source')) + ': <a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">' + esc(r.source) + '</a></p></div></div>';
     }).join('');
-    return section('media', t('media'), rows);
+    var onlyGame = rels.every(function (r) { return r.kind === 'game'; });
+    return section('media', onlyGame ? t('mediaGame') : t('media'), rows);
   }
   function liveLinkHTML(singerId) {
     var rec = (window.SOUND_LIVE_LINKS || {})[String(singerId)];
