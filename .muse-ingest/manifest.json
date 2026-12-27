@@ -1,10 +1,10 @@
 {
- "target": "brain/assets/library-core.js",
- "sha256": "a2b6364abe7e7641468625feddbfb6384fb08d1740e20cb153c5eb60dd046a97",
  "parts": [
   ".muse-ingest/chunks/brain_assets_library-core.js.part000.b64",
   ".muse-ingest/chunks/brain_assets_library-core.js.part001.b64",
   ".muse-ingest/chunks/brain_assets_library-core.js.part002.b64",
   ".muse-ingest/chunks/brain_assets_library-core.js.part003.b64"
- ]
+ ],
+ "sha256": "a2b6364abe7e7641468625feddbfb6384fb08d1740e20cb153c5eb60dd046a97",
+ "target": "brain/assets/library-core.js"
 }
