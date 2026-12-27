@@ -382,7 +382,19 @@
    the study room's shell is part of the offline library;
    the on-demand pool files stay out of the lists on purpose.
    List growth only — VERSION stays "v6" for the same reason
-   as the list-growth notes above. */
+   as the list-growth notes above.
+
+   Speed round2 list swap (2026-12-26): the BRAIN library and
+   Nobel data now ship split (library-core.js plus the 21
+   library-body-<genre>.js files, nobel-core.js, nobel-body.js),
+   the portal cross-search index as the 20
+   portal-index-chunk-*.js files, and the Universe cards as
+   universe-cards-{0,1,2}.json plus universe-detail.json. The
+   two old monoliths (library-data.js / nobel-cards.js) leave
+   the CORE list and the 48 split files join the FULL list.
+   The monolith files themselves stay in the repository for
+   compatibility until the split build is confirmed live.
+   VERSION stays "v6" for the same reason as above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -845,7 +857,6 @@ var PRECACHE_URLS = [
  "/brain/assets/brain-review.js",
  "/brain/assets/brain-shell-data.js",
  "/brain/assets/earth-data.js",
- "/brain/assets/library-data.js",
  "/brain/assets/library-i18n-de-2.js",
  "/brain/assets/library-i18n-de.js",
  "/brain/assets/library-i18n-en-2.js",
@@ -864,7 +875,6 @@ var PRECACHE_URLS = [
  "/brain/assets/library-i18n-zh.js",
  "/brain/assets/library-i18n-zht-2.js",
  "/brain/assets/library-i18n-zht.js",
- "/brain/assets/nobel-cards.js",
  "/brain/assets/stars-data.js",
  "/brain/brain-dual.js",
  "/brain/icon-192-b.png",
@@ -5056,6 +5066,30 @@ var PRECACHE_FULL_URLS = [
  "/art/models/venus-de-milo.glb",
  "/art/models/venus-willendorf.glb",
  "/brain/apple-touch-icon.png",
+ "/brain/assets/library-body-body.js",
+ "/brain/assets/library-body-city.js",
+ "/brain/assets/library-body-digital.js",
+ "/brain/assets/library-body-food.js",
+ "/brain/assets/library-body-games.js",
+ "/brain/assets/library-body-histories.js",
+ "/brain/assets/library-body-history.js",
+ "/brain/assets/library-body-hosp.js",
+ "/brain/assets/library-body-marketing.js",
+ "/brain/assets/library-body-math.js",
+ "/brain/assets/library-body-mech.js",
+ "/brain/assets/library-body-money.js",
+ "/brain/assets/library-body-music.js",
+ "/brain/assets/library-body-nature.js",
+ "/brain/assets/library-body-nobel.js",
+ "/brain/assets/library-body-other.js",
+ "/brain/assets/library-body-psych.js",
+ "/brain/assets/library-body-science.js",
+ "/brain/assets/library-body-sports.js",
+ "/brain/assets/library-body-visual.js",
+ "/brain/assets/library-body-words.js",
+ "/brain/assets/library-core.js",
+ "/brain/assets/nobel-body.js",
+ "/brain/assets/nobel-core.js",
  "/brain/icon-192.png",
  "/brain/icon-512.png",
  "/brain/index.html",
@@ -13048,6 +13082,26 @@ var PRECACHE_FULL_URLS = [
  "/portal-card-back.webp",
  "/portal-card-front.jpg",
  "/portal-card-front.webp",
+ "/portal-index-chunk-anime-0.js",
+ "/portal-index-chunk-anime-1.js",
+ "/portal-index-chunk-brain-0.js",
+ "/portal-index-chunk-brain-1.js",
+ "/portal-index-chunk-brain-2.js",
+ "/portal-index-chunk-brain-3.js",
+ "/portal-index-chunk-brain-4.js",
+ "/portal-index-chunk-brain-5.js",
+ "/portal-index-chunk-brain-6.js",
+ "/portal-index-chunk-brain-7.js",
+ "/portal-index-chunk-cocktails-0.js",
+ "/portal-index-chunk-digest-0.js",
+ "/portal-index-chunk-film-0.js",
+ "/portal-index-chunk-free-0.js",
+ "/portal-index-chunk-hands-0.js",
+ "/portal-index-chunk-medicine-0.js",
+ "/portal-index-chunk-papers-0.js",
+ "/portal-index-chunk-photos-0.js",
+ "/portal-index-chunk-rooms-0.js",
+ "/portal-index-chunk-tobacco-0.js",
  "/portal-lg-map.png",
  "/signs/apple-touch-icon.png",
  "/signs/icon-192.png",
@@ -16291,6 +16345,10 @@ var PRECACHE_FULL_URLS = [
  "/travel/img/shanghai.webp",
  "/travel/img/tw.webp",
  "/universe/apple-touch-icon.png",
+ "/universe/universe-cards-0.json",
+ "/universe/universe-cards-1.json",
+ "/universe/universe-cards-2.json",
+ "/universe/universe-detail.json",
  "/universe/icon-192.png",
  "/universe/icon-512.png",
  "/vocab/apple-touch-icon.png",
