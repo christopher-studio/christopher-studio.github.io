@@ -2355,15 +2355,20 @@ setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
      so it now starts here, immediately after the cover. Nothing else moves:
      artfit/app-install stay at the end of the body. -->
 <script src="shared/door-gate.js"></script>
-<script src="shared/video-door-gate.js"></script>
+<script src="shared/frame-door-gate.js"></script>
 <script>
-/* VDG-INIT v1 (2026-12-27, owner decision 2026-12-26 23:00): video-first
-   entrance. When the golden-door gate would play, the short cinematic
-   (door-intro-short.webm/.mp4, 3.7 s) plays first and crossfades into
-   the portal; LayerVideoDoorGate (shared/video-door-gate.js) falls
-   back to LayerDoorGate itself on any video failure. When neither
-   plays, drop the boot cover at once — repeat visits are never held
-   behind it. */
+/* FDG-INIT v1 (2026-12-27, owner report 2026-12-26 23:53): frame-sequence
+   entrance. The video-first version (VDG-INIT, adopted 2026-12-26 23:00)
+   reached the device but the cinematic never played on the owner's iPad
+   (delivered and landed, yet stuck on a still in the in-app browser —
+   iOS autoplay did not start it). At the owner's suggestion the same
+   short cinematic now plays as a frame sequence: all 110 frames
+   (door-frames/f001..f110.webp, from door-intro-short.mp4) are
+   preloaded and drawn one by one on a rAF clock by LayerFrameDoorGate
+   (shared/frame-door-gate.js), which no autoplay policy can block.
+   It falls back to LayerDoorGate itself if any frame fails to load.
+   When neither plays, drop the boot cover at once — repeat visits are
+   never held behind it. The video files stay in the repo, unreferenced. */
 (function(){
   function killBoot(){var b=document.getElementById("ldg-boot");if(b&&!window.__LDG_TAKEN__&&b.parentNode)b.parentNode.removeChild(b);}
   var gateOpts={
@@ -2392,10 +2397,11 @@ setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
     }
   };
   try{
-    var played=window.LayerVideoDoorGate&&LayerVideoDoorGate.maybePlay({
+    var played=window.LayerFrameDoorGate&&LayerFrameDoorGate.maybePlay({
       gate:gateOpts,
-      webm:"door-intro-short.webm",
-      mp4:"door-intro-short.mp4",
+      framesPattern:"door-frames/f%03d.webp",
+      frameCount:110,
+      fps:30,
       posterWide:"icon-door-wide.jpg",
       posterTall:"icon-door-tall.jpg"
     });
