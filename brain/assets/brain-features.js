@@ -464,6 +464,10 @@
     var input = S.panel.querySelector("[data-bf-askq]");
     var go = function () {
       var v = input.value;
+      if (window.__libEnsureAllBodies && window.__libBodiesReady && !window.__libBodiesReady()) {
+        window.__libEnsureAllBodies(function () { go(); });
+        return;
+      }
       var hits = runAsk(v);
       var out = S.panel.querySelector("[data-bf-askout]");
       var P = BV().getProj();
@@ -698,6 +702,11 @@
       '<div data-bf-expout>' + (msgHtml || "") + "</div>";
     var input = S.panel.querySelector("[data-bf-expq]");
     S.panel.querySelector("[data-bf-expfind]").addEventListener("click", function () {
+      if (window.__libEnsureAllBodies && window.__libBodiesReady && !window.__libBodiesReady()) {
+        var btn = this;
+        window.__libEnsureAllBodies(function () { btn.click(); });
+        return;
+      }
       S.expNode = findNode(input.value);
       renderExp(S.expNode < 0 ? '<p class="bf-note">' + esc(L("expNone")) + "</p>" : "");
       bindClose();
