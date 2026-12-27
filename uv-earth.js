@@ -151,6 +151,29 @@
     raf = requestAnimationFrame(tick);
   }
 
+  /* Layout metrics are cached (speed round2, 2026-12-26): the two
+     getBoundingClientRect() reads per frame forced layout work every
+     frame, yet their DIFFERENCE (plate-relative offset) and the scale
+     only change when the layout itself changes — scrolling moves both
+     rects together. Recompute on resize and every 30 frames as a
+     safety net; write width/height only when they actually change.
+     The motion itself (phase from the absolute clock, transform every
+     frame) is untouched. */
+  var layCache = null, layAge = 0, lastW = -1, lastH = -1;
+  function layoutMetrics() {
+    if (layCache && layAge < 30) { layAge++; return layCache; }
+    var sr = svg.getBoundingClientRect(), prt = plate.getBoundingClientRect();
+    if (!(sr.width > 0)) { layCache = null; return null; }
+    layCache = {
+      sc: sr.width / VBW,
+      ox: sr.left - prt.left - plate.clientLeft,
+      oy: sr.top - prt.top - plate.clientTop
+    };
+    layAge = 0;
+    return layCache;
+  }
+  window.addEventListener('resize', function () { layCache = null; });
+
   function draw(now) {
     var el = (now - t0) / 1000; /* seconds since the hand-over */
     var phase = phase0;
@@ -159,17 +182,18 @@
       earth.spin.rotation.y = spin0 + el * Math.PI * 2 / 44; /* one turn per 44s */
     }
     zoom += (zoomT - zoom) * 0.12;
-    var sr = svg.getBoundingClientRect(), prt = plate.getBoundingClientRect();
-    if (sr.width > 0) {
-      var sc = sr.width / VBW;
+    var lm = layoutMetrics();
+    if (lm) {
+      var sc = lm.sc;
       var x = CX + ORBR * Math.cos(phase), y = CY + ORBR * Math.sin(phase);
       /* the canvas is positioned from the plate's padding box, so the
          plate's border (clientLeft/Top) belongs in the offset */
-      var ccx = (sr.left - prt.left - plate.clientLeft) + x * sc;
-      var ccy = (sr.top - prt.top - plate.clientTop) + y * sc;
+      var ccx = lm.ox + x * sc;
+      var ccy = lm.oy + y * sc;
       var w = BOX * sc * zoom;
-      cv.style.width = (BOX * sc) + 'px';
-      cv.style.height = (BOX * sc) + 'px';
+      var bw = BOX * sc;
+      if (Math.abs(bw - lastW) > 0.01) { cv.style.width = bw + 'px'; lastW = bw; }
+      if (Math.abs(bw - lastH) > 0.01) { cv.style.height = bw + 'px'; lastH = bw; }
       cv.style.transform = 'translate(' + (ccx - w / 2) + 'px,' + (ccy - w / 2) + 'px) scale(' + zoom + ')';
     }
     renderer.render(scene, camera);
