@@ -373,7 +373,16 @@
    by the four core/loader files. The detail chunks stay out of
    the lists on purpose (they load on demand, like the other
    rooms' detail chunks). List membership only — VERSION stays
-   "v6" for the same reason as above. */
+   "v6" for the same reason as above.
+
+   Study boot index (2026-12-26): the study room's lazy-load
+   split (speed mainfix) boots from /study/data-index.js, a
+   shell index of set names and item ids, while the pool data
+   itself loads on demand. The index joins the CORE list so
+   the study room's shell is part of the offline library;
+   the on-demand pool files stay out of the lists on purpose.
+   List growth only — VERSION stays "v6" for the same reason
+   as the list-growth notes above. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -1378,6 +1387,7 @@ var PRECACHE_URLS = [
  "/studio-customize.js",
  "/studio-dual.css",
  "/studio-dual.js",
+ "/study/data-index.js",
  "/tobacco/",
  "/tobacco/adoption.css",
  "/tobacco/adoption.js",
