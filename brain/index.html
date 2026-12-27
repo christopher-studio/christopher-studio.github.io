@@ -1114,6 +1114,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   var state = { loaded: false, loading: false, genre: null, query: "", detail: -1 };
   var data = null;
   var searchText = null; // per-topic lowercase haystack: originals + all translations
+  var searchDirty = false; // set by i18n backfill merges; buildSearch() runs lazily on next search (speed diagnosis 2026-12-26)
   function el(id) { return document.getElementById(id); }
   function curLang() {
     try {
@@ -1147,6 +1148,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   }
   function buildSearch() {
     if (!data) return;
+    searchDirty = false;
     searchText = data.topics.map(function (t) {
       var parts = [t.t || "", t.b || ""];
       if (t.x) LANG_ORDER.forEach(function (L) { if (t.x[L]) { parts.push(t.x[L][0] || ""); parts.push(t.x[L][1] || ""); } });
@@ -1163,7 +1165,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       while (i < langs.length && i18nHas(langs[i])) i++;
       if (i >= langs.length) return;
       var l = langs[i++];
-      loadI18nLang(l, function () { mergeI18n(); buildSearch(); setTimeout(next, 300); });
+      loadI18nLang(l, function () { mergeI18n(); searchDirty = true; setTimeout(next, 300); });
     };
     setTimeout(next, 6000);
   }
@@ -1209,8 +1211,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     data = d;
     state.loaded = true;
     state.loading = false;
-    // Build the search haystacks (rebuilt as more languages backfill).
-    buildSearch();
+    // Search haystacks are built lazily on the first search (matchesQuery);
+    // backfill merges only mark them dirty (speed diagnosis 2026-12-26).
+    searchDirty = true;
     scheduleBackfill();
     var l = el("libLoading"); if (l) l.hidden = true;
     var meta = el("libMeta");
@@ -1229,6 +1232,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     return state.query.toLowerCase().split(/\s+/).filter(Boolean);
   }
   function matchesQuery(i) {
+    if (searchDirty) buildSearch();
     var words = queryWords();
     if (!words.length) return true;
     var hay = searchText ? searchText[i] : "";
