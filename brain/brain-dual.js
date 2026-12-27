@@ -180,6 +180,18 @@ function customBoot(boot){
   boot();
   var seen = 0;
   function reBoot(){ if (window.StudioDual) boot(); }
+  /* speed round2 (2026-12-26): topic bodies now arrive per genre on
+     demand; ONLY when dual mode is actually enabled (the stored
+     studio-custom-v1 config says so) pull them all in once and
+     re-register so body pairs are complete, exactly as with i18n. */
+  var dualOn = false;
+  try {
+    var dc = JSON.parse(localStorage.getItem("studio-custom-v1") || "{}");
+    dualOn = !!(dc.dual && dc.dual.enabled && dc.dual.learn);
+  } catch (e) {}
+  if (dualOn && window.__libEnsureAllBodies && window.__libBodiesReady && !window.__libBodiesReady()){
+    window.__libEnsureAllBodies(function(){ reBoot(); });
+  }
   var t0 = Date.now();
   var iv = setInterval(function(){
     var I = G("__LIBRARY_I18N__");
