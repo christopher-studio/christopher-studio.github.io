@@ -452,16 +452,9 @@ function ensureDetail(i) {
   if (_detLoading[ci]) return;
   _detLoading[ci] = _loadScript("data-detail-" + (ci + 1) + ".js").then(() => { _detMerge(ci); _detRefresh(); });
 }
-window.addEventListener("load", () => {
-  let ci = 0;
-  const warm = () => {
-    if (ci >= DETAIL_CHUNKS) return;
-    const c = ci++;
-    if (_detLoading[c]) { warm(); return; }
-    _detLoading[c] = _loadScript("data-detail-" + (c + 1) + ".js").then(() => { _detMerge(c); _detRefresh(); warm(); });
-  };
-  setTimeout(warm, 2500);
-});
+/* Detail chunks load on demand only (ensureDetail). No background warm-up:
+   fetching all 5 chunks (~11.2MB) after load was removed 2026-12-26
+   (speed mainfix) — display content and design are unchanged. */
 
 renderAll();
 })();
