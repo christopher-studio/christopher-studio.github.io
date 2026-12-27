@@ -126,6 +126,48 @@ window.__MED_LAZY__ = {
       tokishakuyakusan:{ja:"6種類の生薬の混合処方のため、単一の構造式はありません。", en:"A mixture of six crude drugs, so there is no single structure diagram."}
     },
 "PRODUCTS": {
+      yokukansan:{
+        JP:[["ツムラ漢方抑肝散エキス顆粒","顆粒 1.875g/包","shelf","yes"]]
+      },
+      kamishoyosan:{
+        JP:[["ツムラ漢方加味逍遙散エキス顆粒","顆粒 1.875g/包","shelf","yes"]]
+      },
+      hangekobokuto:{
+        JP:[["ツムラ漢方半夏厚朴湯エキス顆粒","顆粒 1.875g/包","shelf","yes"]]
+      },
+      shoseiryuto:{
+        JP:[["ツムラ漢方小青竜湯エキス顆粒","顆粒 2.25g/包","shelf","yes"]]
+      },
+      nicotine:{
+        US:[["Nicorette","ガム 2mg・4mg","shelf","yes"]]
+      },
+      minoxidil:{
+        US:[["Rogaine","外用液 5%","shelf","yes"]]
+      },
+      simethicone:{
+        US:[["Gas-X","ソフトジェル 125mg（Extra Strength）","shelf","yes"]]
+      },
+      doxylamine:{
+        US:[["Unisom SleepTabs","錠剤 25mg","shelf","yes"]]
+      },
+      aluminum_chloride:{
+        US:[["Certain Dri","ロールオン液 15%（Clinical Strength）","shelf","yes"]]
+      },
+      hemorrhoid_med:{
+        US:[["Preparation H","クリーム（Maximum Strength）","shelf","yes"]]
+      },
+      antiperspirant_daily:{
+        US:[["Secret","スティック（制汗剤）","shelf","yes"]]
+      },
+      ketotifen_eye:{
+        US:[["Zaditor","点眼液 0.025%","shelf","yes"]]
+      },
+      carbamide_peroxide:{
+        US:[["Debrox","耳用液 6.5%","shelf","yes"]]
+      },
+      petrolatum:{
+        US:[["Vaseline","ゼリー（白色ワセリン100%）","shelf","yes"]]
+      },
       vaginal_antifungal:{
         GB:[["Canesten Thrush Combi","腟カプセル500mg＋外用クリーム2%","shelf","yes"]]
       },
@@ -293,8 +335,8 @@ window.__MED_LAZY__ = {
         GB:[["Pro Plus","錠剤","shelf","yes"]],
         CA:[["Wake-Ups","錠剤","shelf","yes"]]},
       nutdrink:{
-        JP:[["リポビタンD","ドリンク剤（医薬部外品）","shelf","yes"],["オロナミンC","炭酸飲料（清涼飲料水）","shelf","yes"],["ユンケル黄帝液","ドリンク剤（第2類医薬品）","shelf","yes"]],
-        US:[["5-hour Energy","ショット飲料（サプリメント）","shelf","yes"]],
+        JP:[["リポビタンD（医薬部外品）","ドリンク剤（医薬部外品）","shelf","yes"],["オロナミンC（清涼飲料水）","炭酸飲料（清涼飲料水）","shelf","yes"],["ユンケル黄帝液","ドリンク剤（第2類医薬品）","shelf","yes"]],
+        US:[["5-hour Energy（サプリメント）","ショット飲料（サプリメント）","shelf","yes"]],
         KR:[["박카스D","자양강장 드링크","shelf","no"]]},
       eyedrops:{
         JP:[["サンテメディカル12","点眼薬 12mL","shelf","yes"],["ロートV11","点眼薬 13mL","shelf","yes"]]},
