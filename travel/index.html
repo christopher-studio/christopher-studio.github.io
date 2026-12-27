@@ -158,6 +158,7 @@ table.ctab td.lb{text-align:left;font-weight:700;color:var(--ink2)}
   <p><a href="../" id="footBack"></a></p>
 </footer>
 <script src="countries.js"></script>
+<script src="cross-links.js"></script>
 <script src="../shared/landing.js"></script>
 <script src="../shared/artfit.js"></script>
 <script src="../shared/app-install.js"></script>
@@ -205,7 +206,7 @@ function sortedCountries() {
 }
 function sectionCount(c) {
   /* fixed section order: want, regions?, prep, checklist, culture, words, health, practical */
-  return 11 + ((c.regions || []).length ? 1 : 0);
+  return 11 + ((c.regions || []).length ? 1 : 0) + ((window.TRAVEL_CROSS && TRAVEL_CROSS.links.some(function (l) { return l.cc === c.cc && !l.region; })) ? 1 : 0);
 }
 function brainLink(tp, cc) {
   if (!tp || tp.bi == null) return 'BRAIN · #' + (tp ? tp.n : '');
@@ -403,6 +404,7 @@ function buildDetail(c) {
   var pr = topicBlock(c.topics.voltage, c.cc) + topicBlock(c.topics.currency, c.cc) +
     '<div class="kv">' + kv(t.driving, esc(LJ(c.law.driving))) + '</div><p class="src">LAW</p>';
   h += foldRow("practical", t.pracT, 4, pr);
+  if (window.travelCrossFold) h += travelCrossFold(c, null);
   return h;
 }
 function regionRow(c, r) {
@@ -442,6 +444,7 @@ function buildRegion(c, r) {
   var rsign = (r.sign && r.sign.length) ? r.sign : (c.sign || []);
   if (rsign.length) h += '<div class="mitem"><b>' + esc(t.signT) + ((r.sign && r.sign.length) ? '<span class="tag own">' + esc(t.own) + '</span>' : '<span class="tag inh">' + esc(t.inh) + '</span>') + '</b><p>' + rsign.map(function (s) { return esc(LANG === "ja" ? s.nameJa : s.nameEn) + '（' + esc(s.nameLocal) + '）'; }).join(' · ') + '</p><p class="src">HANDS</p></div>';
   h += '<div class="links"><a href="../art/?globe=' + c.cc + '" data-origin data-cc="' + c.cc + '">' + esc(t.globe) + '</a></div>';
+  if (window.travelCrossFold) h += travelCrossFold(c, r.id);
   return h;
 }
 function countryRow(c, isHere) {
