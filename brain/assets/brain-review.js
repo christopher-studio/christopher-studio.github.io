@@ -390,6 +390,10 @@
   }
   function showCard(i) {
     var t = topics()[i]; if (!t) return;
+    if (t.b === undefined && window.__libEnsureBody) {
+      window.__libEnsureBody(i, function () { showCard(i); });
+      return;
+    }
     var tw = ""; try { tw = window.__libTakeaway ? window.__libTakeaway(t) : (t.takeaway || ""); } catch (e) {}
     var sig = tw || (sentences(body(i))[0] || title(i));
     var pts = sentences(body(i)).slice(0, 3);
