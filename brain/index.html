@@ -1195,13 +1195,86 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       onError();
     };
     if (window.__LIBRARY__) { step(); return; }
-    loadScript("assets/library-data.js", step, function () { state.loading = false; onError(); });
+    loadScript("assets/library-core.js", step, function () { state.loading = false; onError(); });
   }
   function onError() {
     state.loading = false;
     var l = el("libLoading"); if (l) l.hidden = true;
     var e = el("libError"); if (e) e.hidden = false;
   }
+  /* ---- speed round2 (2026-12-26): per-genre body chunks ---------------
+     library-core.js carries the index stubs (every field except b and
+     u). Bodies live in assets/library-body-<genre>.js and merge into
+     the SAME topic objects on demand (genre open, detail open, search),
+     so indices, object identity and the index-aligned i18n arrays are
+     untouched. Nobel bodies (b + x) live in assets/nobel-body.js and
+     merge into __NOBEL_CARDS__ the same way. Generator:
+     build-library-split.cjs (brain-globe/). */
+  var bodyState = {};   // genre -> 1 loading, 2 loaded
+  var bodyWaiters = {}; // genre -> [cb]
+  function mergeBodyGenre(g) {
+    var rows = window.__LIB_BODY__ && window.__LIB_BODY__[g];
+    if (!rows) return;
+    rows.forEach(function (r) {
+      var t = data.topics[r[0]];
+      if (t) { t.b = r[1]; if (r[2] != null) t.u = r[2]; }
+    });
+  }
+  function ensureBodyGenre(g, cb) {
+    if (!g) { if (cb) cb(); return; }
+    if (bodyState[g] === 2) { if (cb) cb(); return; }
+    if (bodyState[g] === 1) { (bodyWaiters[g] = bodyWaiters[g] || []).push(cb); return; }
+    bodyState[g] = 1;
+    bodyWaiters[g] = [cb];
+    loadScript("assets/library-body-" + g + ".js", function () {
+      mergeBodyGenre(g);
+      bodyState[g] = 2;
+      searchDirty = true;
+      var ws = bodyWaiters[g] || []; bodyWaiters[g] = [];
+      ws.forEach(function (f) { if (f) f(); });
+    });
+  }
+  var nobelBodyState = 0;
+  var nobelBodyWaiters = [];
+  function ensureNobelBody(cb) {
+    if (nobelBodyState === 2) { if (cb) cb(); return; }
+    if (nobelBodyState === 1) { nobelBodyWaiters.push(cb); return; }
+    nobelBodyState = 1;
+    nobelBodyWaiters = [cb];
+    loadScript("assets/nobel-body.js", function () {
+      var rows = window.__NOBEL_BODY__ || [];
+      var cards = window.__NOBEL_CARDS__ || [];
+      rows.forEach(function (pair, i) {
+        if (cards[i]) { cards[i].b = pair[0]; if (pair[1] != null) cards[i].x = pair[1]; }
+      });
+      nobelBodyState = 2;
+      var ws = nobelBodyWaiters; nobelBodyWaiters = [];
+      ws.forEach(function (f) { if (f) f(); });
+    });
+  }
+  function allBodiesReady() {
+    return !!data && data.topics.every(function (t) { return t.b !== undefined; });
+  }
+  function ensureAllBodies(cb) {
+    var genres = {};
+    data.topics.forEach(function (t) { genres[t.g] = 1; });
+    var list = Object.keys(genres);
+    var left = list.length + 1;
+    function step() { left--; if (left === 0 && cb) cb(); }
+    list.forEach(function (g) { ensureBodyGenre(g, step); });
+    ensureNobelBody(step);
+  }
+  window.__libEnsureBody = function (i, cb) {
+    if (data && i >= 0 && i < data.topics.length) { ensureBodyGenre(data.topics[i].g, cb); return; }
+    ensureNobelBody(cb);
+  };
+  window.__libEnsureAllBodies = function (cb) {
+    if (!data) { if (cb) cb(); return; }
+    if (allBodiesReady() && nobelBodyState === 2) { if (cb) cb(); return; }
+    ensureAllBodies(cb);
+  };
+  window.__libBodiesReady = function () { return allBodiesReady(); };
+
   function onData(d) {
     // Merge the parallel translation array into the topics.
     var tr = window.__LIBRARY_I18N__;
@@ -1232,15 +1305,25 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     return state.query.toLowerCase().split(/\s+/).filter(Boolean);
   }
   function matchesQuery(i) {
-    if (searchDirty) buildSearch();
     var words = queryWords();
     if (!words.length) return true;
+    if (searchDirty) buildSearch();
     var hay = searchText ? searchText[i] : "";
     for (var k = 0; k < words.length; k++) if (hay.indexOf(words[k]) < 0) return false;
     return true;
   }
   function render() {
     if (!data) return;
+    if (state.query && !allBodiesReady()) {
+      // Search covers body text: pull every genre chunk in first, then
+      // render for real (results identical to the monolith build).
+      var ld = el("libLoading"); if (ld) ld.hidden = false;
+      ensureAllBodies(function () {
+        var l2 = el("libLoading"); if (l2) l2.hidden = true;
+        render();
+      });
+      return;
+    }
     var genresEl = el("libGenres"), topicsEl = el("libTopics");
     var res = el("libResult"), emp = el("libEmpty");
     if (!genresEl || !topicsEl) return;
@@ -1497,6 +1580,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function openDetail(i) {
     if (!data || !data.topics[i]) return;
     var t = data.topics[i];
+    if (t.b === undefined) { ensureBodyGenre(t.g, function () { openDetail(i); }); return; }
     state.detail = i;
     var gEl = el("libDetailGenre");
     if (gEl) gEl.textContent = genreLabel(t.g);
@@ -2108,7 +2192,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       var pending = 0, brainFailed = false;
       function step() { if (--pending <= 0) { if (brainFailed) failLoad(); else onBrainData(); } }
       if (!window.__BRAIN__) { pending++; loadScript("assets/brain-data.js", step, function () { brainFailed = true; step(); }); }
-      if (!window.__NOBEL_CARDS__) { pending++; loadScript("assets/nobel-cards.js", step, step); }
+      if (!window.__NOBEL_CARDS__) { pending++; loadScript("assets/nobel-core.js", step, step); }
       if (!pending) onBrainData();
     });
   }
@@ -3973,7 +4057,7 @@ function geoClassify(title, body, genreCode, idx) {
     selected = i;
     bvSetHash(i);
     countOpen(i);
-    if (fullOpen) renderFull(i);
+    if (fullOpen) renderFullBody(i);
     elPanel.classList.add("open");
     syncPanelChrome();
     fireSelectionPulses(i);
@@ -4062,11 +4146,19 @@ function geoClassify(title, body, genreCode, idx) {
        the freshly rendered article. Presentation only. */
     try { document.dispatchEvent(new CustomEvent("arcade-article-open", { detail: { index: i } })); } catch (e) {}
   }
+  function renderFullBody(i) {
+    var t = topics[i];
+    if (t && t.b === undefined && window.__libEnsureBody) {
+      window.__libEnsureBody(i, function () { if (fullOpen && selected === i) renderFull(i); });
+      return;
+    }
+    renderFull(i);
+  }
   function expandFull() {
     if (selected < 0 || !elFull) return;
     fullOpen = true;
     elFull.hidden = false;
-    renderFull(selected);
+    renderFullBody(selected);
   }
   function closeFull() {
     fullOpen = false;
@@ -4226,6 +4318,15 @@ function geoClassify(title, body, genreCode, idx) {
   }
   function applySearch() {
     if (!listBuilt) return;
+    if (!searchHay && searchQuery.trim()) {
+      // The haystack covers body text: load all bodies first, then
+      // build and search (results identical to the monolith build).
+      if (window.__libEnsureAllBodies) {
+        window.__libEnsureAllBodies(function () { buildHaystack(); applySearch(); });
+        return;
+      }
+      buildHaystack();
+    }
     var words = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var total = 0;
     listRows.forEach(function (rows, si) {
@@ -4247,7 +4348,6 @@ function geoClassify(title, body, genreCode, idx) {
   }
   function buildList() {
     if (listBuilt) return; listBuilt = true;
-    if (!searchHay) buildHaystack();
     listRows = []; listHeadCt = [];
     var byShelf = GENRE_JA.map(function () { return []; });
     for (var i = 0; i < N; i++) byShelf[genreOf[i]].push(i);
