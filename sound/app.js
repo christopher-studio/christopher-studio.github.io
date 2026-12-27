@@ -219,9 +219,22 @@ function renderRanges() {
      <p class="src">${esc(t("source"))}: ${esc(lensTx("recordSrc"))}</p></div>`;
 }
 let quizState = null;
+let jacketDesigner = "";
+function jacketDesignerOf(j) {
+  const d = (j.designer || "").split(/[（(／/、,]/)[0].trim();
+  return d;
+}
 function renderJackets() {
-  const withImg = D.jackets;
+  const all = D.jackets;
+  const counts = {};
+  all.forEach(j => { const d = jacketDesignerOf(j); if (d && !d.startsWith("公表資料では未確認")) counts[d] = (counts[d] || 0) + 1; });
+  const groups = Object.keys(counts).filter(d => counts[d] >= 2).sort((a, b) => counts[b] - counts[a] || (a < b ? -1 : 1));
+  const chips = groups.length ? `<div class="jfilter" role="group" aria-label="${esc(t("designer"))}" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px">
+    <button class="chip" data-jd="" aria-pressed="${jacketDesigner === ""}">${esc(t("all"))}</button>
+    ${groups.map(d => `<button class="chip" data-jd="${esc(d)}" aria-pressed="${jacketDesigner === d}">${esc(d)} (${counts[d]})</button>`).join("")}</div>` : "";
+  const withImg = jacketDesigner ? all.filter(j => jacketDesignerOf(j) === jacketDesigner) : all;
   return `<div class="quiz" id="quiz"></div><div style="height:14px"></div>
+   ${chips}
    <div class="jgrid">${withImg.map(j => `<button class="jcard" data-jid="${j.id}">
      <span class="ph" style="display:block;position:relative"><span class="initial">${esc(j.album)}<small>${esc(t("noimg"))}</small></span>
      <img src="img/j${j.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0" onload="this.closest('.ph').classList.add('hasimg')" onerror="this.remove()"></span>
@@ -315,13 +328,21 @@ function ensureWallSort() {
       { id: "year-desc", key: r => r.y, type: "num", dir: -1 },
       { id: "year-asc", key: r => r.y, type: "num", dir: 1 },
       { id: "title", key: r => r.t, type: "str" },
-      { id: "popularity", key: r => r.pc, type: "num", dir: -1 }
+      { id: "popularity", key: r => r.pc, type: "num", dir: -1 },
+      { id: "decade", label: { ja: "年代別", en: "By decade", ko: "연대별", es: "Por década", fr: "Par décennie", zh: "按年代", zht: "按年代", pt: "Por década", de: "Nach Jahrzehnt", it: "Per decennio" }, key: r => Math.floor(r.y / 10) * 10, type: "num", dir: 1 },
+      { id: "genre", label: { ja: "ジャンル別", en: "By genre", ko: "장르별", es: "Por género", fr: "Par genre", zh: "按流派", zht: "按流派", pt: "Por gênero", de: "Nach Genre", it: "Per genere" }, key: r => r.s != null ? ((D.singers.find(s => s.id === r.s) || {}).genre || "Other") : "Film Score", type: "str" }
     ],
     onChange: function () { render(); }
   });
   return wallSort;
 }
 document.addEventListener("DOMContentLoaded", function () { if (ensureWallSort()) render(); });
+document.addEventListener("click", function (e) {
+  const b = e.target.closest && e.target.closest("[data-jd]");
+  if (!b) return;
+  jacketDesigner = b.dataset.jd || "";
+  render();
+});
 function renderWall() {
   /* Trending order (2026-12-23): the wall defaults to what's hot now --
      songs sort by their singer's current Spotify monthly listeners
