@@ -1,9 +1,10 @@
-/* portal-index.js — cross-room index chunk registry (speed round2,
-   2026-12-26). The index ships as per-room chunks loaded in parallel
-   by portal-late/cross-search.js, which assembles the same
-   window.__PORTAL_INDEX__ object the monolith used to define.
-   Row shape: [title, snippet, href, keywords?, {lang: title}?, {lang: snippet}?].
-   Regenerate with gen-portal-index.cjs (emits this stub + chunks). */
+/* portal-index.js — cross-room index chunk registry (speed round2, 2026-12-26).
+   Sources: studio-brain-autoadd/brain/assets/library-data.js + brain-globe/nobel-cards.js (+ library-i18n-*.js titles & snippets),
+   cocktails/data/*.json (+ studio-i18n ck dicts / cocktails-data.json ingredient names),
+   signs/ SIGNS dictionary (github-sync-hands canonical) + signs-i18n-<lang> names/cats/moves, photo-wall manifest.js
+   + PHOTO_QUOTES + __PW_I18N_ALL__ tags/titles/quotes, studio-portal-src/papers/papers-data.js
+   + papers-data-<lang>.js titles & digest conclusions.
+   Row shape: [title, snippet, href, keywords?, {lang: title}?, {lang: snippet}?]. Regenerate when a room's data changes. */
 window.__PIX__ = function (key, part, rows) {
   var P = window.__PORTAL_INDEX_PARTS__ = window.__PORTAL_INDEX_PARTS__ || {};
   (P[key] = P[key] || []).push([part, rows]);

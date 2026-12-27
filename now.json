@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T22:45:16.207Z",
+ "generatedAt": "2026-12-27T11:43:35.389Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -37,74 +37,6 @@
    ]
   },
   {
-   "id": "holiday-ca-christmas-2026",
-   "category": "holiday",
-   "layer": "country",
-   "cc": [
-    "CA"
-   ],
-   "lang": [],
-   "name": {
-    "ja": "カナダのクリスマス",
-    "en": "Christmas in Canada"
-   },
-   "startsAt": "2026-12-24T00:00:00-08:00",
-   "endsAt": "2026-12-26T23:59:59-08:00",
-   "strength": 0.95,
-   "decay": {
-    "type": "window"
-   },
-   "candidates": [
-    {
-     "room": "film",
-     "href": "https://christopher-studio.github.io/film/#a=7bb",
-     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-     "title": {
-      "ja": "ナイトメアー・ビフォア・クリスマス",
-      "en": "The Nightmare Before Christmas"
-     },
-     "reason": {
-      "ja": "カナダは今日がクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
-      "en": "It is Christmas in Canada — the season's own film, where Halloween and Christmas collide."
-     }
-    }
-   ]
-  },
-  {
-   "id": "holiday-gb-christmas-2026",
-   "category": "holiday",
-   "layer": "country",
-   "cc": [
-    "GB"
-   ],
-   "lang": [],
-   "name": {
-    "ja": "イギリスのクリスマス",
-    "en": "Christmas in the United Kingdom"
-   },
-   "startsAt": "2026-12-24T00:00:00+00:00",
-   "endsAt": "2026-12-26T23:59:59+00:00",
-   "strength": 0.95,
-   "decay": {
-    "type": "window"
-   },
-   "candidates": [
-    {
-     "room": "film",
-     "href": "https://christopher-studio.github.io/film/#a=7bb",
-     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-     "title": {
-      "ja": "ナイトメアー・ビフォア・クリスマス",
-      "en": "The Nightmare Before Christmas"
-     },
-     "reason": {
-      "ja": "イギリスはクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
-      "en": "It is Christmas in the United Kingdom — the season's own film, where Halloween and Christmas collide."
-     }
-    }
-   ]
-  },
-  {
    "id": "holiday-jp-yearend-2026",
    "category": "holiday",
    "layer": "country",
@@ -134,40 +66,6 @@
      "reason": {
       "ja": "日本は年末。クリスマスの夜の東京から大晦日へ向かう、今の暦に重なる一本です。",
       "en": "Japan is in its year-end week — a Tokyo Christmas-night story that runs straight into New Year."
-     }
-    }
-   ]
-  },
-  {
-   "id": "holiday-us-christmas-2026",
-   "category": "holiday",
-   "layer": "country",
-   "cc": [
-    "US"
-   ],
-   "lang": [],
-   "name": {
-    "ja": "アメリカのクリスマス",
-    "en": "Christmas in the United States"
-   },
-   "startsAt": "2026-12-24T00:00:00-05:00",
-   "endsAt": "2026-12-26T23:59:59-05:00",
-   "strength": 0.95,
-   "decay": {
-    "type": "window"
-   },
-   "candidates": [
-    {
-     "room": "film",
-     "href": "https://christopher-studio.github.io/film/#a=7bb",
-     "img": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-     "title": {
-      "ja": "ナイトメアー・ビフォア・クリスマス",
-      "en": "The Nightmare Before Christmas"
-     },
-     "reason": {
-      "ja": "アメリカはクリスマス。ハロウィンとクリスマスが衝突する、この季節そのものの映画です。",
-      "en": "It is Christmas in the United States — the season's own film, where Halloween and Christmas collide."
      }
     }
    ]
@@ -234,6 +132,43 @@
      "reason": {
       "ja": "南半球は真夏。クリスマスの信号の下にいる季節の層として、地球が最も熱かった時代のカードです。",
       "en": "Midsummer in the southern hemisphere — the season layer under the Christmas signal: Earth's hottest chapter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trend-music-en-2026w52",
+   "category": "music",
+   "layer": "lang",
+   "cc": [],
+   "lang": [
+    "en"
+   ],
+   "name": {
+    "ja": "英語圏チャートの今",
+    "en": "Charting now in English-language charts"
+   },
+   "startsAt": "2026-12-27T00:00:00Z",
+   "strength": 0.6,
+   "decay": {
+    "type": "exp",
+    "halfLifeDays": 3
+   },
+   "candidates": [
+    {
+     "room": "sound",
+     "href": "https://christopher-studio.github.io/sound/?card=song-43",
+     "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
+     "title": {
+      "ja": "Mariah Carey",
+      "en": "Mariah Carey"
+     },
+     "aliases": [
+      "マライア・キャリー"
+     ],
+     "reason": {
+      "ja": "英語圏のチャートで今まさに季節の頂点にいる声です。SOUND のカードへ。",
+      "en": "The English-language chart signal points at the season's defining voice in SOUND."
      }
     }
    ]
