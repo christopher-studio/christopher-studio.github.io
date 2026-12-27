@@ -775,6 +775,17 @@ window.SOUND_MEDIA_USE = {
    "note": "シリーズ第1作のために作曲された主題。以後全作で使用。FILM 室には未収載のため tmdb 接続なし。",
    "source": "Wikipedia \"James Bond Theme\"",
    "sourceUrl": "https://en.wikipedia.org/wiki/James_Bond_Theme"
+  },
+  {
+   "kind": "game",
+   "work": "GoldenEye 007",
+   "workJa": "ゴールデンアイ 007",
+   "year": 1997,
+   "gameId": "g54403",
+   "useType": "adaptation",
+   "note": "原録音の使用ではなく、ゲームのスコアへの主題編曲（タイトル曲）。スコアは Graeme Norgate／Grant Kirkhope ら。GAMES 室の作品データ（g54403）と相互参照。SOUND 曲ID 285「Facility」とも相互参照。",
+   "source": "Wikipedia – Music of the James Bond series",
+   "sourceUrl": "https://en.wikipedia.org/wiki/James_Bond_music"
   }
  ],
  "230": [
@@ -1291,6 +1302,735 @@ window.SOUND_MEDIA_USE = {
    "note": "この作品のサウンドトラック（2024）第1曲、作品全体の主題。ANIME 室の作品データ（w80）と相互参照。",
    "source": "アニメ『葬送のフリーレン』公式サイト MUSIC",
    "sourceUrl": "https://frieren-anime.jp/music/1st_st/"
+  }
+ ]
+,
+ "120": [
+  {
+   "kind": "game",
+   "work": "Metal Gear Solid V: The Phantom Pain",
+   "workJa": "メタルギアソリッドV ファントムペイン",
+   "year": 2015,
+   "gameId": "g3192",
+   "useType": "licensed",
+   "note": "作中で収集できるカセットテープとして再生できるライセンス曲。GAMES 室の作品データ（g3192）と相互参照。",
+   "source": "Metal Gear Wiki – Licensed songs featured in MGSV",
+   "sourceUrl": "https://metalgear.fandom.com/wiki/Metal_Gear_Solid_V:_The_Phantom_Pain/Licensed_Songs_Featured"
+  }
+ ],
+ "270": [
+  {
+   "kind": "game",
+   "work": "Super Mario Bros.",
+   "workJa": "スーパーマリオブラザーズ",
+   "year": 1985,
+   "gameId": "g25080",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g25080）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+  }
+ ],
+ "271": [
+  {
+   "kind": "game",
+   "work": "The Legend of Zelda: A Link to the Past",
+   "workJa": "ゼルダの伝説 神々のトライフォース",
+   "year": 1991,
+   "gameId": "g25096",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g25096）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_A_Link_to_the_Past"
+  }
+ ],
+ "272": [
+  {
+   "kind": "game",
+   "work": "The Legend of Zelda",
+   "workJa": "ゼルダの伝説",
+   "year": 1986,
+   "gameId": "g24072",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g24072）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)"
+  }
+ ],
+ "273": [
+  {
+   "kind": "game",
+   "work": "Super Mario World",
+   "workJa": "スーパーマリオワールド",
+   "year": 1990,
+   "gameId": "g24899",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g24899）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_World"
+  }
+ ],
+ "274": [
+  {
+   "kind": "game",
+   "work": "Super Mario 64",
+   "workJa": "スーパーマリオ64",
+   "year": 1996,
+   "gameId": "g54528",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g54528）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_64"
+  }
+ ],
+ "275": [
+  {
+   "kind": "game",
+   "work": "The Legend of Zelda: Ocarina of Time",
+   "workJa": "ゼルダの伝説 時のオカリナ",
+   "year": 1998,
+   "gameId": "g25097",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g25097）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time"
+  }
+ ],
+ "276": [
+  {
+   "kind": "game",
+   "work": "Dragon Quest III",
+   "workJa": "ドラゴンクエストIII そして伝説へ…",
+   "year": 1988,
+   "gameId": "g54821",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g54821）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Dragon_Quest_III"
+  }
+ ],
+ "277": [
+  {
+   "kind": "game",
+   "work": "Final Fantasy",
+   "workJa": "ファイナルファンタジー",
+   "year": 1987,
+   "gameId": "g52936",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g52936）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)"
+  }
+ ],
+ "278": [
+  {
+   "kind": "game",
+   "work": "Final Fantasy VII",
+   "workJa": "ファイナルファンタジーVII",
+   "year": 1997,
+   "gameId": "g52939",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g52939）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  }
+ ],
+ "279": [
+  {
+   "kind": "game",
+   "work": "Sonic the Hedgehog",
+   "workJa": "ソニック・ザ・ヘッジホッグ",
+   "year": 1991,
+   "gameId": "g53551",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g53551）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
+  }
+ ],
+ "280": [
+  {
+   "kind": "game",
+   "work": "Street Fighter II: The World Warrior",
+   "workJa": "ストリートファイターII",
+   "year": 1991,
+   "gameId": "g55132",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g55132）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Street_Fighter_II"
+  }
+ ],
+ "281": [
+  {
+   "kind": "game",
+   "work": "Kingdom Hearts",
+   "workJa": "キングダム ハーツ",
+   "year": 2002,
+   "gameId": "g59184",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g59184）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)"
+  }
+ ],
+ "282": [
+  {
+   "kind": "game",
+   "work": "Chrono Trigger",
+   "workJa": "クロノ・トリガー",
+   "year": 1995,
+   "gameId": "g52800",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g52800）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+  }
+ ],
+ "283": [
+  {
+   "kind": "game",
+   "work": "Dark Souls",
+   "workJa": "ダークソウル",
+   "year": 2011,
+   "gameId": "g5538",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g5538）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)"
+  }
+ ],
+ "284": [
+  {
+   "kind": "game",
+   "work": "Halo: Combat Evolved",
+   "workJa": "Halo: Combat Evolved",
+   "year": 2001,
+   "gameId": "g28448",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g28448）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved"
+  }
+ ],
+ "285": [
+  {
+   "kind": "game",
+   "work": "GoldenEye 007",
+   "workJa": "ゴールデンアイ 007",
+   "year": 1997,
+   "gameId": "g54403",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g54403）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/GoldenEye_007_(1997_video_game)"
+  }
+ ],
+ "286": [
+  {
+   "kind": "game",
+   "work": "Portal",
+   "workJa": "Portal",
+   "year": 2007,
+   "gameId": "g13536",
+   "useType": "ending",
+   "note": "このゲームのエンディング曲。GAMES 室の作品データ（g13536）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Portal_(video_game)"
+  }
+ ],
+ "287": [
+  {
+   "kind": "game",
+   "work": "Portal 2",
+   "workJa": "ポータル2",
+   "year": 2011,
+   "gameId": "g4200",
+   "useType": "ending",
+   "note": "このゲームのエンディング曲。GAMES 室の作品データ（g4200）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Music_of_Portal_2"
+  }
+ ],
+ "288": [
+  {
+   "kind": "game",
+   "work": "Journey",
+   "workJa": "風ノ旅ビト",
+   "year": 2012,
+   "gameId": "g3254",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g3254）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://austinwintory.bandcamp.com/album/journey"
+  }
+ ],
+ "289": [
+  {
+   "kind": "game",
+   "work": "Minecraft",
+   "workJa": "マインクラフト",
+   "year": 2009,
+   "gameId": "g22509",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g22509）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Minecraft"
+  }
+ ],
+ "290": [
+  {
+   "kind": "game",
+   "work": "The Elder Scrolls V: Skyrim",
+   "workJa": "The Elder Scrolls V: Skyrim",
+   "year": 2011,
+   "gameId": "g5679",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g5679）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
+  }
+ ],
+ "291": [
+  {
+   "kind": "game",
+   "work": "Undertale",
+   "workJa": "UNDERTALE",
+   "year": 2015,
+   "gameId": "g13627",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g13627）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Undertale"
+  }
+ ],
+ "292": [
+  {
+   "kind": "game",
+   "work": "Mega Man",
+   "workJa": "ロックマン",
+   "year": 1987,
+   "gameId": "g53938",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g53938）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Mega_Man_(1987_video_game)"
+  }
+ ],
+ "293": [
+  {
+   "kind": "game",
+   "work": "DOOM",
+   "workJa": "DOOM",
+   "year": 1993,
+   "gameId": "g52884",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g52884）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+  }
+ ],
+ "294": [
+  {
+   "kind": "game",
+   "work": "Super Metroid",
+   "workJa": "スーパーメトロイド",
+   "year": 1994,
+   "gameId": "g27022",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g27022）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Super_Metroid"
+  }
+ ],
+ "295": [
+  {
+   "kind": "game",
+   "work": "Pokémon Red, Blue, Yellow",
+   "workJa": "ポケットモンスター 赤・緑",
+   "year": 1996,
+   "gameId": "g23762",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g23762）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
+  }
+ ],
+ "296": [
+  {
+   "kind": "game",
+   "work": "Castlevania: Symphony of the Night",
+   "workJa": "悪魔城ドラキュラX 月下の夜想曲",
+   "year": 1997,
+   "gameId": "g52790",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g52790）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night"
+  }
+ ],
+ "297": [
+  {
+   "kind": "game",
+   "work": "Metal Gear Solid",
+   "workJa": "メタルギアソリッド",
+   "year": 1998,
+   "gameId": "g57607",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g57607）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)"
+  }
+ ],
+ "298": [
+  {
+   "kind": "game",
+   "work": "Diablo II",
+   "workJa": "ディアブロII",
+   "year": 2000,
+   "gameId": "g22512",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g22512）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Diablo_II"
+  }
+ ],
+ "299": [
+  {
+   "kind": "game",
+   "work": "Wii Sports",
+   "workJa": "Wii Sports",
+   "year": 2006,
+   "gameId": "g25057",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g25057）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Wii_Sports"
+  }
+ ],
+ "300": [
+  {
+   "kind": "game",
+   "work": "BioShock",
+   "workJa": "バイオショック",
+   "year": 2007,
+   "gameId": "g4286",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g4286）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/BioShock"
+  }
+ ],
+ "301": [
+  {
+   "kind": "game",
+   "work": "BioShock Infinite",
+   "workJa": "バイオショック インフィニット",
+   "year": 2013,
+   "gameId": "g4062",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g4062）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://vgmdb.net/album/35887"
+  }
+ ],
+ "302": [
+  {
+   "kind": "game",
+   "work": "Super Mario Galaxy",
+   "workJa": "スーパーマリオギャラクシー",
+   "year": 2007,
+   "gameId": "g27024",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g27024）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Galaxy"
+  }
+ ],
+ "303": [
+  {
+   "kind": "game",
+   "work": "Assassin's Creed II",
+   "workJa": "アサシン クリード II",
+   "year": 2009,
+   "gameId": "g28568",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g28568）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II"
+  }
+ ],
+ "304": [
+  {
+   "kind": "game",
+   "work": "Fallout 3",
+   "workJa": "Fallout 3",
+   "year": 2008,
+   "gameId": "g5562",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g5562）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Fallout_3"
+  }
+ ],
+ "305": [
+  {
+   "kind": "game",
+   "work": "Fallout 4",
+   "workJa": "フォールアウト4",
+   "year": 2015,
+   "gameId": "g3070",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g3070）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://bethesda.net/en-NZ/news/fallout-4-behind-the-score-with-inon-zur"
+  }
+ ],
+ "306": [
+  {
+   "kind": "game",
+   "work": "Mass Effect 2",
+   "workJa": "マスエフェクト2",
+   "year": 2010,
+   "gameId": "g4806",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g4806）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://masseffect.fandom.com/wiki/Mass_Effect_2_Soundtracks"
+  }
+ ],
+ "307": [
+  {
+   "kind": "game",
+   "work": "The Last Of Us",
+   "workJa": "The Last of Us",
+   "year": 2013,
+   "gameId": "g3990",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g3990）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Last_of_Us"
+  }
+ ],
+ "308": [
+  {
+   "kind": "game",
+   "work": "DOOM",
+   "workJa": "DOOM",
+   "year": 2016,
+   "gameId": "g2454",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g2454）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Doom_(2016_video_game)"
+  }
+ ],
+ "309": [
+  {
+   "kind": "game",
+   "work": "Dark Souls III",
+   "workJa": "ダークソウルIII",
+   "year": 2016,
+   "gameId": "g2551",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g2551）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Dark_Souls_III"
+  }
+ ],
+ "310": [
+  {
+   "kind": "game",
+   "work": "Sekiro: Shadows Die Twice",
+   "workJa": "SEKIRO: SHADOWS DIE TWICE",
+   "year": 2019,
+   "gameId": "g50734",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g50734）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
+  }
+ ],
+ "311": [
+  {
+   "kind": "game",
+   "work": "Persona 5",
+   "workJa": "ペルソナ5",
+   "year": 2016,
+   "gameId": "g49",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g49）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Persona_5"
+  }
+ ],
+ "312": [
+  {
+   "kind": "game",
+   "work": "Stardew Valley",
+   "workJa": "スターデューバレー",
+   "year": 2016,
+   "gameId": "g654",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g654）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Stardew_Valley"
+  }
+ ],
+ "313": [
+  {
+   "kind": "game",
+   "work": "Hollow Knight",
+   "workJa": "Hollow Knight",
+   "year": 2017,
+   "gameId": "g9767",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g9767）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://christopherlarkin.bandcamp.com/album/hollow-knight-original-soundtrack"
+  }
+ ],
+ "314": [
+  {
+   "kind": "game",
+   "work": "NieR:Automata",
+   "workJa": "NieR:Automata（ニーア オートマタ）",
+   "year": 2017,
+   "gameId": "g10141",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g10141）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Nier:_Automata"
+  }
+ ],
+ "315": [
+  {
+   "kind": "game",
+   "work": "The Legend of Zelda: Breath of the Wild",
+   "workJa": "ゼルダの伝説 ブレス オブ ザ ワイルド",
+   "year": 2017,
+   "gameId": "g22511",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g22511）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+  }
+ ],
+ "316": [
+  {
+   "kind": "game",
+   "work": "The Witcher 3: Wild Hunt",
+   "workJa": "ウィッチャー3 ワイルドハント",
+   "year": 2015,
+   "gameId": "g3328",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g3328）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
+  }
+ ],
+ "317": [
+  {
+   "kind": "game",
+   "work": "God of War",
+   "workJa": "ゴッド・オブ・ウォー",
+   "year": 2018,
+   "gameId": "g58175",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g58175）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)"
+  }
+ ],
+ "318": [
+  {
+   "kind": "game",
+   "work": "Hades",
+   "workJa": "Hades",
+   "year": 2020,
+   "gameId": "g274755",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g274755）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Hades_(video_game)"
+  }
+ ],
+ "319": [
+  {
+   "kind": "game",
+   "work": "Genshin Impact",
+   "workJa": "原神",
+   "year": 2020,
+   "gameId": "g401805",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g401805）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Genshin_Impact"
+  }
+ ],
+ "320": [
+  {
+   "kind": "game",
+   "work": "World of Warcraft",
+   "workJa": "ワールド オブ ウォークラフト",
+   "year": 2004,
+   "gameId": "g23599",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g23599）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/World_of_Warcraft"
+  }
+ ],
+ "321": [
+  {
+   "kind": "game",
+   "work": "Baldur's Gate III",
+   "workJa": "バルダーズ・ゲート3",
+   "year": 2023,
+   "gameId": "g324997",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g324997）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+  }
+ ],
+ "322": [
+  {
+   "kind": "game",
+   "work": "Red Dead Redemption 2",
+   "workJa": "レッド・デッド・リデンプション2",
+   "year": 2018,
+   "gameId": "g28",
+   "useType": "original-song",
+   "note": "このゲームのために書かれたボーカル曲。GAMES 室の作品データ（g28）と相互参照。",
+   "source": "GAMES 室データ（music）出典ページ",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
+  }
+ ],
+ "323": [
+  {
+   "kind": "game",
+   "work": "Kingdom Hearts",
+   "workJa": "キングダム ハーツ",
+   "year": 2002,
+   "gameId": "g59184",
+   "useType": "theme",
+   "note": "このゲームの主題歌（英語版タイトルは Simple and Clean）。GAMES 室の作品データ（g59184）と相互参照。劇伴は下村陽子（SOUND 曲ID 281「Dearly Beloved」と相互参照）。",
+   "source": "Wikipedia 'Music of Kingdom Hearts'",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Music_of_Kingdom_Hearts?oldid=887977959"
+  }
+ ],
+ "324": [
+  {
+   "kind": "game",
+   "work": "Fallout: New Vegas",
+   "workJa": "Fallout: New Vegas",
+   "year": 2010,
+   "gameId": "g5563",
+   "useType": "original",
+   "note": "このゲームのために作曲された代表曲。GAMES 室の作品データ（g5563）と相互参照。",
+   "source": "Wikipedia 'Fallout: New Vegas'",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
   }
  ]
 };
