@@ -1,0 +1,1222 @@
+{
+ "81": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w83",
+   "labelJa": "風の谷のナウシカ",
+   "labelEn": "Warriors of the Wind"
+  }
+ ],
+ "10515": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w84",
+   "labelJa": "天空の城ラピュタ",
+   "labelEn": "Castle in the Sky"
+  }
+ ],
+ "20043": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w85",
+   "labelJa": "王立宇宙軍 オネアミスの翼",
+   "labelEn": "Royal Space Force - The Wings of Honneamise"
+  }
+ ],
+ "8392": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w86",
+   "labelJa": "となりのトトロ",
+   "labelEn": "My Neighbor Totoro"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "狭山丘陵（所沢）",
+   "labelEn": "Sayama Hills, Tokorozawa",
+   "kind": "mod"
+  }
+ ],
+ "12477": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w87",
+   "labelJa": "火垂るの墓",
+   "labelEn": "Grave of the Fireflies"
+  }
+ ],
+ "149": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w88",
+   "labelJa": "AKIRA",
+   "labelEn": "Akira"
+  }
+ ],
+ "16859": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w89",
+   "labelJa": "魔女の宅急便",
+   "labelEn": "Kiki's Delivery Service"
+  }
+ ],
+ "11621": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w90",
+   "labelJa": "紅の豚",
+   "labelEn": "Porco Rosso"
+  }
+ ],
+ "15283": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w91",
+   "labelJa": "平成狸合戦ぽんぽこ",
+   "labelEn": "Pom Poko"
+  }
+ ],
+ "37797": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w92",
+   "labelJa": "耳をすませば",
+   "labelEn": "Whisper of the Heart"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "多摩（東京）",
+   "labelEn": "Tama, Tokyo",
+   "kind": "set"
+  }
+ ],
+ "9323": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w93",
+   "labelJa": "GHOST IN THE SHELL / 攻殻機動隊",
+   "labelEn": "Ghost in the Shell"
+  }
+ ],
+ "128": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w94",
+   "labelJa": "もののけ姫",
+   "labelEn": "Princess Mononoke"
+  }
+ ],
+ "18491": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w112",
+   "labelJa": "新世紀エヴァンゲリオン劇場版 Air／まごころを、君に",
+   "labelEn": "Neon Genesis Evangelion: The End of Evangelion"
+  }
+ ],
+ "129": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w95",
+   "labelJa": "千と千尋の神隠し",
+   "labelEn": "Spirited Away"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "道後温泉（愛媛）",
+   "labelEn": "Dogo Onsen, Ehime",
+   "kind": "mod"
+  }
+ ],
+ "15370": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w461",
+   "labelJa": "猫の恩返し",
+   "labelEn": "The Cat Returns"
+  }
+ ],
+ "14069": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w96",
+   "labelJa": "時をかける少女",
+   "labelEn": "The Girl Who Leapt Through Time"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "4977": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w97",
+   "labelJa": "パプリカ",
+   "labelEn": "Paprika"
+  }
+ ],
+ "15137": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w98",
+   "labelJa": "ヱヴァンゲリヲン新劇場版：序",
+   "labelEn": "Evangelion: 1.0 You Are (Not) Alone"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "箱根（神奈川）",
+   "labelEn": "Hakone, Kanagawa",
+   "kind": "mod"
+  }
+ ],
+ "38142": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w99",
+   "labelJa": "秒速5センチメートル",
+   "labelEn": "5 Centimeters per Second"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "-42951": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w124",
+   "labelJa": "逆境無頼カイジ",
+   "labelEn": "Kaiji"
+  }
+ ],
+ "28874": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w100",
+   "labelJa": "サマーウォーズ",
+   "labelEn": "Summer Wars"
+  }
+ ],
+ "22843": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w126",
+   "labelJa": "ヱヴァンゲリヲン新劇場版：破",
+   "labelEn": "Evangelion: 2.0 You Can (Not) Advance"
+  }
+ ],
+ "75629": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w140",
+   "labelJa": "ヱヴァンゲリヲン新劇場版：Q",
+   "labelEn": "Evangelion: 3.0 You Can (Not) Redo"
+  }
+ ],
+ "378108": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w102",
+   "labelJa": "この世界の片隅に",
+   "labelEn": "In This Corner of the World"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "呉（広島）",
+   "labelEn": "Kure, Hiroshima",
+   "kind": "set"
+  }
+ ],
+ "372058": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w103",
+   "labelJa": "君の名は。",
+   "labelEn": "Your Name."
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "568160": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w104",
+   "labelJa": "天気の子",
+   "labelEn": "Weathering with You"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "635302": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w105",
+   "labelJa": "劇場版「鬼滅の刃」無限列車編",
+   "labelEn": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train"
+  }
+ ],
+ "283566": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w106",
+   "labelJa": "シン・エヴァンゲリオン劇場版:||",
+   "labelEn": "Evangelion: 3.0+1.0 Thrice Upon a Time"
+  }
+ ],
+ "810693": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w490",
+   "labelJa": "劇場版 呪術廻戦 0",
+   "labelEn": "Jujutsu Kaisen 0"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "916224": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w107",
+   "labelJa": "すずめの戸締まり",
+   "labelEn": "Suzume"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "日本各地",
+   "labelEn": "Across Japan",
+   "kind": "set"
+  }
+ ],
+ "783675": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w108",
+   "labelJa": "THE FIRST SLAM DUNK",
+   "labelEn": "The First Slam Dunk"
+  }
+ ],
+ "900667": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w109",
+   "labelJa": "ONE PIECE FILM RED",
+   "labelEn": "One Piece Film Red"
+  }
+ ],
+ "1244492": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w110",
+   "labelJa": "ルックバック",
+   "labelEn": "Look Back"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "にかほ（秋田）",
+   "labelEn": "Nikaho, Akita",
+   "kind": "set"
+  }
+ ],
+ "1218925": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w496",
+   "labelJa": "劇場版 チェンソーマン レゼ篇",
+   "labelEn": "Chainsaw Man - The Movie: Reze Arc"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "18148": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "153": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "13398": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京",
+   "labelEn": "Tokyo",
+   "kind": "set"
+  }
+ ],
+ "198375": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "新宿（東京）",
+   "labelEn": "Shinjuku, Tokyo",
+   "kind": "set"
+  }
+ ],
+ "12429": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "鞆の浦（福山）",
+   "labelEn": "Tomonoura, Fukuyama",
+   "kind": "mod"
+  }
+ ],
+ "83389": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "横浜",
+   "labelEn": "Yokohama",
+   "kind": "set"
+  }
+ ],
+ "110420": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "南砺（富山）",
+   "labelEn": "Nanto, Toyama",
+   "kind": "mod"
+  }
+ ],
+ "378064": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "大垣（岐阜）",
+   "labelEn": "Ogaki, Gifu",
+   "kind": "set"
+  }
+ ],
+ "76170": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=JP",
+   "labelJa": "東京・長崎",
+   "labelEn": "Tokyo / Nagasaki",
+   "kind": "set"
+  }
+ ],
+ "238": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "ニューヨーク",
+   "labelEn": "New York City",
+   "kind": "set"
+  },
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=IT",
+   "labelJa": "シチリア",
+   "labelEn": "Sicily",
+   "kind": "set"
+  }
+ ],
+ "769": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "ニューヨーク",
+   "labelEn": "New York City",
+   "kind": "set"
+  }
+ ],
+ "620": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "ニューヨーク",
+   "labelEn": "New York City",
+   "kind": "set"
+  }
+ ],
+ "557": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "ニューヨーク",
+   "labelEn": "New York City",
+   "kind": "set"
+  }
+ ],
+ "1725": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "ニューヨーク",
+   "labelEn": "New York City",
+   "kind": "set"
+  }
+ ],
+ "4960": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=new-york",
+   "labelJa": "スケネクタディ（ニューヨーク州）",
+   "labelEn": "Schenectady, New York",
+   "kind": "set"
+  }
+ ],
+ "313369": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "ロサンゼルス",
+   "labelEn": "Los Angeles",
+   "kind": "set"
+  }
+ ],
+ "829": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "ロサンゼルス",
+   "labelEn": "Los Angeles",
+   "kind": "set"
+  }
+ ],
+ "115": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "ロサンゼルス",
+   "labelEn": "Los Angeles",
+   "kind": "set"
+  },
+  {
+   "room": "COCKTAILS",
+   "pair": "08",
+   "href": "../cocktails/",
+   "labelJa": "ブラック・ルシアン",
+   "labelEn": "Black Russian",
+   "noteJa": "バリエーションのホワイト・ルシアンが主人公デュードの愛飲酒として全編に登場する。",
+   "noteEn": "Its variation, the White Russian, is the Dude's signature drink throughout the film.",
+   "source": "https://en.wikipedia.org/wiki/White_Russian_(cocktail)"
+  }
+ ],
+ "680": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "ロサンゼルス",
+   "labelEn": "Los Angeles",
+   "kind": "set"
+  }
+ ],
+ "872": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "ハリウッド（ロサンゼルス）",
+   "labelEn": "Hollywood, Los Angeles",
+   "kind": "set"
+  }
+ ],
+ "426": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=california",
+   "labelJa": "サンフランシスコ",
+   "labelEn": "San Francisco",
+   "kind": "set"
+  }
+ ],
+ "11544": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=hawaii",
+   "labelJa": "カウアイ島（ハワイ）",
+   "labelEn": "Kauai, Hawaii",
+   "kind": "set"
+  }
+ ],
+ "329": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US&sec=hawaii",
+   "labelJa": "カウアイ島（ハワイ）",
+   "labelEn": "Kauai, Hawaii",
+   "kind": "loc"
+  }
+ ],
+ "615643": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=US",
+   "labelJa": "アーカンソー",
+   "labelEn": "Arkansas",
+   "kind": "set"
+  }
+ ],
+ "22538": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CA&sec=ontario",
+   "labelJa": "トロント",
+   "labelEn": "Toronto",
+   "kind": "set"
+  }
+ ],
+ "508947": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CA&sec=ontario",
+   "labelJa": "トロント",
+   "labelEn": "Toronto",
+   "kind": "set"
+  }
+ ],
+ "837": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CA&sec=ontario",
+   "labelJa": "トロント",
+   "labelEn": "Toronto",
+   "kind": "set"
+  }
+ ],
+ "293660": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CA&sec=bc",
+   "labelJa": "バンクーバー",
+   "labelEn": "Vancouver",
+   "kind": "loc"
+  }
+ ],
+ "433": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=GB",
+   "labelJa": "ロンドン",
+   "labelEn": "London",
+   "kind": "set"
+  }
+ ],
+ "1052": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=GB",
+   "labelJa": "ロンドン",
+   "labelEn": "London",
+   "kind": "set"
+  }
+ ],
+ "207703": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=GB",
+   "labelJa": "ロンドン",
+   "labelEn": "London",
+   "kind": "set"
+  }
+ ],
+ "10693": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=GB",
+   "labelJa": "ロンドン",
+   "labelEn": "London",
+   "kind": "set"
+  }
+ ],
+ "194": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=FR",
+   "labelJa": "モンマルトル（パリ）",
+   "labelEn": "Montmartre, Paris",
+   "kind": "set"
+  }
+ ],
+ "2769": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=FR",
+   "labelJa": "パリ",
+   "labelEn": "Paris",
+   "kind": "set"
+  },
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=sleeping-gypsy",
+   "labelJa": "眠るジプシー女",
+   "labelEn": "The Sleeping Gypsy",
+   "noteJa": "クライマックスのバレエで、ルソーを模した場面に本作のライオンの作り物が登場する。",
+   "noteEn": "In the climactic ballet's Rousseau-styled sequence, a cardboard version of the lion from The Sleeping Gypsy appears.",
+   "source": "https://reverseshot.org/features/221/an-american-in-paris-and-gigi"
+  }
+ ],
+ "824": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=FR",
+   "labelJa": "パリ",
+   "labelEn": "Paris",
+   "kind": "set"
+  }
+ ],
+ "2062": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=FR",
+   "labelJa": "パリ",
+   "labelEn": "Paris",
+   "kind": "set"
+  }
+ ],
+ "353081": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=FR",
+   "labelJa": "パリ",
+   "labelEn": "Paris",
+   "kind": "loc"
+  }
+ ],
+ "10784": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=DE",
+   "labelJa": "ベルリン",
+   "labelEn": "Berlin",
+   "kind": "set"
+  }
+ ],
+ "11906": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=DE",
+   "labelJa": "フライブルク",
+   "labelEn": "Freiburg",
+   "kind": "set"
+  }
+ ],
+ "120467": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=DE",
+   "labelJa": "ゲルリッツ",
+   "labelEn": "Görlitz",
+   "kind": "loc"
+  }
+ ],
+ "11216": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=IT",
+   "labelJa": "シチリア",
+   "labelEn": "Sicily",
+   "kind": "set"
+  }
+ ],
+ "98": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=IT",
+   "labelJa": "ローマ",
+   "labelEn": "Rome",
+   "kind": "set"
+  }
+ ],
+ "63311": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=ES",
+   "labelJa": "トレド",
+   "labelEn": "Toledo",
+   "kind": "set"
+  }
+ ],
+ "496243": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=KR",
+   "labelJa": "ソウル",
+   "labelEn": "Seoul",
+   "kind": "set"
+  }
+ ],
+ "670": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=KR",
+   "labelJa": "ソウル",
+   "labelEn": "Seoul",
+   "kind": "set"
+  }
+ ],
+ "666277": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=KR",
+   "labelJa": "ソウル",
+   "labelEn": "Seoul",
+   "kind": "set"
+  }
+ ],
+ "146": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CN",
+   "labelJa": "中国",
+   "labelEn": "China",
+   "kind": "set"
+  }
+ ],
+ "10674": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CN",
+   "labelJa": "中国",
+   "labelEn": "China",
+   "kind": "set"
+  }
+ ],
+ "9502": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CN",
+   "labelJa": "中国",
+   "labelEn": "China",
+   "kind": "set"
+  }
+ ],
+ "843": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=CN&sec=hong-kong",
+   "labelJa": "香港",
+   "labelEn": "Hong Kong",
+   "kind": "set"
+  }
+ ],
+ "598": [
+  {
+   "room": "TRAVEL",
+   "pair": "06",
+   "href": "../travel/?card=BR",
+   "labelJa": "リオデジャネイロ",
+   "labelEn": "Rio de Janeiro",
+   "kind": "set"
+  }
+ ],
+ "593": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=hunters-snow",
+   "labelJa": "雪中の狩人",
+   "labelEn": "The Hunters in the Snow",
+   "noteJa": "宇宙ステーションの図書室に掲げられ、ハリが見つめる場面でカメラが絵の細部をゆっくりなぞる。",
+   "noteEn": "It hangs in the space station's library; as Hari studies it, the camera pans slowly across its details.",
+   "source": "https://news.artnet.com/art-world/as-seen-on-solaris-tarkovsky-bruegel-2453923"
+  }
+ ],
+ "38757": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=the-swing",
+   "labelJa": "ぶらんこ",
+   "labelEn": "The Swing",
+   "noteJa": "映画全体の美術様式の参照作。グレン・キーンが『ロマンチックで豊かな』油絵の画調のモデルにした。",
+   "noteEn": "A reference for the film's whole artistic style — Glen Keane modelled its 'romantic and lush' oil-painting look on it.",
+   "source": "https://en.wikipedia.org/wiki/Tangled_(2010_film)"
+  }
+ ],
+ "109445": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=the-swing",
+   "labelJa": "ぶらんこ",
+   "labelEn": "The Swing",
+   "noteJa": "アレンデール城の肖像画ギャラリーに本作をもとにした絵が掛かり、『生まれてはじめて』の場面でアナがそのポーズを真似る。",
+   "noteEn": "A version hangs in Arendelle castle's portrait gallery, and Anna copies its pose during 'For the First Time in Forever'.",
+   "source": "https://en.wikipedia.org/wiki/The_Swing_(Fragonard)"
+  }
+ ],
+ "163": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=faberge-egg",
+   "labelJa": "戴冠式",
+   "labelEn": "Imperial Coronation",
+   "noteJa": "窃盗対決の標的。ローマで展示される本物の戴冠式の卵を巡り、オーシャン一味と夜狐が争う。",
+   "noteEn": "The prize of the thieves' contest: the real Imperial Coronation Egg, bound for display in Rome.",
+   "source": "https://en.wikipedia.org/wiki/Ocean%27s_Twelve"
+  }
+ ],
+ "441130": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=book-of-kells",
+   "labelJa": "ケルズの書",
+   "labelEn": "Book of Kells",
+   "noteJa": "森の場面の視覚デザインは、ケルズの書をはじめとする島嶼装飾写本に着想を得ている。",
+   "noteEn": "The visual design of the forest setting is partly inspired by insular illuminated manuscripts like the Book of Kells.",
+   "source": "https://en.wikipedia.org/wiki/Wolfwalkers"
+  }
+ ],
+ "399174": [
+  {
+   "room": "ART",
+   "pair": "07",
+   "href": "../art/?work=great-wave",
+   "labelJa": "富嶽三十六景 神奈川沖浪裏",
+   "labelEn": "The Great Wave off Kanagawa",
+   "noteJa": "犬たちが波に乗る場面で、本作への洒落の効いた解釈が挟まれる。",
+   "noteEn": "The film slips in a tongue-in-cheek interpretation of the Great Wave — the dogs surf it.",
+   "source": "https://www.filmcomment.com/blog/film-week-isle-dogs/"
+  }
+ ],
+ "36557": [
+  {
+   "room": "COCKTAILS",
+   "pair": "08",
+   "href": "../cocktails/",
+   "labelJa": "ヴェスパー",
+   "labelEn": "Vesper",
+   "noteJa": "ボンドがレシピを口述して生まれた一杯。ヴェスパー・リンドにちなんで名づけられた。",
+   "noteEn": "Bond dictates the recipe at the poker table and names it after Vesper Lynd.",
+   "source": "https://en.wikipedia.org/wiki/Vesper_(cocktail)"
+  }
+ ],
+ "239": [
+  {
+   "room": "COCKTAILS",
+   "pair": "08",
+   "href": "../cocktails/",
+   "labelJa": "マンハッタン",
+   "labelEn": "Manhattan",
+   "noteJa": "シュガー（マリリン・モンロー）が列車の寝台で湯たんぽをシェイカー代わりにマンハッタンを作る名場面。",
+   "noteEn": "Sugar (Marilyn Monroe) mixes Manhattans in a hot-water bottle in the famous train-berth scene.",
+   "source": "https://www.wineenthusiast.com/recipes/cocktail-recipes/whiskey-cocktails/manhattan-vs-old-fashioned/"
+  }
+ ],
+ "407806": [
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=crime-trial",
+   "labelJa": "適正手続と裁判を受ける権利",
+   "labelEn": "Due process and the right to a trial"
+  }
+ ],
+ "396371": [
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=crime-trial",
+   "labelJa": "適正手続と裁判を受ける権利",
+   "labelEn": "Due process and the right to a trial"
+  }
+ ],
+ "318846": [
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=crime-fraud",
+   "labelJa": "詐欺罪",
+   "labelEn": "Fraud"
+  }
+ ],
+ "37799": [
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=shop-contract",
+   "labelJa": "契約が成立する瞬間",
+   "labelEn": "The moment a contract is born"
+  },
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=create-rights",
+   "labelJa": "作れば、もう権利がある",
+   "labelEn": "Created it? The right already exists"
+  }
+ ],
+ "726759": [
+  {
+   "room": "LAW",
+   "pair": "09",
+   "href": "../law/?card=create-rights",
+   "labelJa": "作れば、もう権利がある",
+   "labelEn": "Created it? The right already exists"
+  }
+ ],
+ "549559": [
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=spaceship",
+   "labelJa": "宇宙船",
+   "labelEn": "Spaceship"
+  },
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=guidance",
+   "labelJa": "誘導と航法",
+   "labelEn": "Guidance"
+  },
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=reentry",
+   "labelJa": "大気圏再突入と熱シールド",
+   "labelEn": "Re-entry & Heat Shield"
+  }
+ ],
+ "381284": [
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=orbit",
+   "labelJa": "軌道",
+   "labelEn": "Orbit"
+  },
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=computer",
+   "labelJa": "コンピュータ",
+   "labelEn": "Computer"
+  }
+ ],
+ "205596": [
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=computer",
+   "labelJa": "コンピュータ",
+   "labelEn": "Computer"
+  },
+  {
+   "room": "PAPERS",
+   "pair": "10",
+   "href": "../papers/#p=10-1093-mind-lix-236-433",
+   "labelJa": "Computing Machinery and Intelligence",
+   "labelEn": "Computing Machinery and Intelligence",
+   "noteJa": "映画の題名は、この論文でチューリングが提案した「イミテーション・ゲーム」そのもの。論文の著者チューリング自身が主人公として描かれる。",
+   "noteEn": "The film's title is the name of the game Turing proposed in this paper, and Turing himself is the film's protagonist.",
+   "source": "https://en.wikipedia.org/wiki/The_Imitation_Game"
+  }
+ ],
+ "321697": [
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=computer",
+   "labelJa": "コンピュータ",
+   "labelEn": "Computer"
+  }
+ ],
+ "359724": [
+  {
+   "room": "CIV",
+   "pair": "09",
+   "href": "../civ/?card=car",
+   "labelJa": "自動車",
+   "labelEn": "Car"
+  }
+ ],
+ "264660": [
+  {
+   "room": "PAPERS",
+   "pair": "10",
+   "href": "../papers/#p=10-1093-mind-lix-236-433",
+   "labelJa": "Computing Machinery and Intelligence",
+   "labelEn": "Computing Machinery and Intelligence",
+   "noteJa": "主人公が女性型AI「エイヴァ」に課す審査は、この論文のチューリング・テストを下敷きにしたものとして作中で語られる。",
+   "noteEn": "The evaluation Caleb administers to the android Ava is framed in the film itself as a take on the Turing test proposed in this paper.",
+   "source": "https://www.polygon.com/ex-machina-review-now-on-netflix"
+  }
+ ],
+ "453": [
+  {
+   "room": "PAPERS",
+   "pair": "10",
+   "href": "../papers/#p=10-1073-pnas-36-1-48",
+   "labelJa": "Equilibrium points in n-person games",
+   "labelEn": "Equilibrium points in n-person games",
+   "noteJa": "主人公ジョン・ナッシュ本人の伝記映画。この論文で示した均衡（ナッシュ均衡）の考えが、彼の業績の核として描かれる。",
+   "noteEn": "A biographical film of John Nash himself; the equilibrium idea set out in this paper (the Nash equilibrium) is depicted as the core of his work.",
+   "source": "https://en.wikipedia.org/wiki/John_F._Nash_Jr."
+  }
+ ],
+ "329865": [
+  {
+   "room": "PAPERS",
+   "pair": "10",
+   "href": "../papers/#p=10-1006-cogp-2001-0748",
+   "labelJa": "Does Language Shape Thought?: Mandarin and English Speakers' Conceptions of Time",
+   "labelEn": "Does Language Shape Thought?: Mandarin and English Speakers' Conceptions of Time",
+   "noteJa": "映画の中心にあるのは「言語が思考と時間の感じ方を変える」という言語相対性（サピア＝ウォーフ仮説）。この論文はまさにその問いを実験で確かめた研究。",
+   "noteEn": "The film is built on linguistic relativity (the Sapir-Whorf hypothesis): language changing how we think and experience time. This paper is an experimental test of exactly that question.",
+   "source": "https://www.smithsonianmag.com/science-nature/does-century-old-linguistic-hypothesis-center-film-arrival-have-any-merit-180961284/"
+  }
+ ],
+ "157336": [
+  {
+   "room": "PAPERS",
+   "pair": "10",
+   "href": "../papers/#p=10-1103-physrevlett-116-061102",
+   "labelJa": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+   "labelEn": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+   "noteJa": "映画の科学監修は重力物理学者キップ・ソーン。ブラックホール「ガルガンチュア」の姿は彼の計算で描かれ、ソーンはこの重力波観測を成し遂げたLIGOの中心人物でもある。",
+   "noteEn": "The film's science adviser was gravitational physicist Kip Thorne: the black hole Gargantua was rendered from his calculations, and Thorne was a central figure of LIGO, which made the observation reported in this paper.",
+   "source": "https://www.aps.org/apsnews/2025/01/interstellar-wins-best-visual-effects"
+  }
+ ]
+}
