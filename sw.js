@@ -354,7 +354,14 @@
    join the CORE list below so the portal's deferred scripts are
    part of the offline library like every other portal script.
    List growth only — VERSION stays "v6" for the same reason as
-   the list-growth notes above. */
+   the list-growth notes above.
+
+   Portal-late scripts, round 2 (2026-12-26): stage 3's second
+   split moved five more portal blocks (app guide / logos / cross
+   search / fresh review / offline bar, 140,925B) into deferred
+   /portal-late/*.js files. They join the CORE list below with
+   the first round's seven, on the same terms: list growth only,
+   VERSION stays "v6". */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -1748,10 +1755,15 @@ var PRECACHE_URLS = [
  "/portal-views-day.zht.js",
  "/portal-views.js",
  "/portal-late/account-sync.js",
+ "/portal-late/app-guide.js",
+ "/portal-late/cross-search.js",
  "/portal-late/door-magnet.js",
+ "/portal-late/fresh-review.js",
  "/portal-late/lines-left.js",
  "/portal-late/liquid-glass.js",
+ "/portal-late/logos.js",
  "/portal-late/mikata.js",
+ "/portal-late/offline-bar.js",
  "/portal-late/pull-refresh.js",
  "/portal-late/spotlight-judge.js",
    "/shared/app-install.js",
