@@ -387,7 +387,16 @@ function nearestRep(p,y,refP,refY){ const alt=p>=0?Math.PI-p:-Math.PI-p;
 function canonicalRep(p,y){ let pr=p%(2*Math.PI); if(pr>Math.PI)pr-=2*Math.PI; if(pr<-Math.PI)pr+=2*Math.PI;
   if(pr>Math.PI/2)return [Math.PI-pr,y+Math.PI]; if(pr<-Math.PI/2)return [-Math.PI-pr,y+Math.PI]; return [pr,y]; }
 function latLon(lat,lon,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta))}
-async function load(){ IDX=await (await fetch('universe-index.json')).json(); build(); animate();
+async function load(){ IDX=await (await fetch('universe-index.json')).json();
+  /* speed round2 (2026-12-26): the card array ships as sequential
+     byte-packed slices fetched in parallel; concatenation reproduces
+     the monolith's array exactly (order and fields). Detail-only
+     fields (year/author/tags) live in universe-detail.json and merge
+     on first card open (see ensureDetail). */
+  const reqs=[]; for(let i=0;i<(IDX.cardParts||1);i++) reqs.push(fetch('universe-cards-'+i+'.json').then(r=>r.json()));
+  const parts=await Promise.all(reqs);
+  IDX.cards=parts.reduce((a,p)=>a.concat(p),[]);
+  build(); animate();
   const f=qs.get('focus'); if(f&&centers[f]) focusOn(f);
   if(qs.get('card')){ const [r,i]=qs.get('card').split(':'); const cs=IDX.cards.filter(c=>c.room===r); const c=cs[+i||0]; if(c) showCard(c); }
   if(qs.get('earth')){ focusBody='earth'; enterEarth(); } if(qs.get('sun')) showSun();
@@ -925,7 +934,20 @@ function deepLinkFor(c){ const r=IDX.rooms.find(x=>x.id===c.room); if(!r) return
 function setCardLink2(url){ const lk2=$('#card-link2'); if(!lk2) return;
   if(url){ lk2.style.display=''; lk2.textContent=T[LANG].openCard; lk2.href=url; lk2.onclick=null; }
   else { lk2.style.display='none'; lk2.href='#'; lk2.onclick=null; } }
-function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style.display='block';
+let detailLoaded=false, detailLoading=null;
+function ensureDetail(cb){
+  if(detailLoaded){ cb(); return; }
+  if(detailLoading){ detailLoading.then(cb); return; }
+  detailLoading=fetch('universe-detail.json').then(r=>r.json()).then(d=>{
+    d.forEach((row,i)=>{ const c=IDX.cards[i]; if(!c||!row) return;
+      if(row[0]&1) c.year=row[1];
+      if(row[0]&2) c.author=row[2];
+      if(row[0]&4) c.tags=row[3]; });
+    detailLoaded=true; cb();
+  }).catch(()=>{ detailLoaded=true; cb(); });
+}
+function showCard(c){ ensureDetail(()=>showCardNow(c)); }
+function showCardNow(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style.display='block';
   $('#card-room').textContent=(LANG==='ja'?r.name.ja:r.name.en)+' — '+(c.id);
   $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title||c.id;
   $('#card-meta').innerHTML=[c.year!=null?('年 / Year: '+c.year):'',c.author?('作者 / Author: '+c.author):'',(c.tags&&c.tags.length)?('分類 / Tags: '+c.tags.join(' · ')):'',c.num?('代表数字 / Figure: '+c.num.kind+' = '+c.num.value):''].filter(Boolean).join('<br>');
