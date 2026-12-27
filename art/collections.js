@@ -22,9 +22,10 @@
   });
   window.ART_MUS_BY_WORK = musByWork;
   /* perf lane 2 (2026-12-25): ICH detail fields (summary, official
-     description, lens, domains...) live in ich-detail-*.js, fetched in
-     the background after load and merged into the ICH items in place;
-     opening an ICH detail waits for the merge. */
+     description, lens, domains...) live in ich-detail-*.js, fetched on
+     demand only (speed fix 2026-12-26: background prefetch removed) and
+     merged into the ICH items in place; opening an ICH detail waits for
+     the merge. */
   var ICH_DETAIL_CHUNKS = 2, ichDetailPromise = null, ichDetailMerged = false;
   function mergeIchDetail() {
     var byKey = {};
@@ -51,8 +52,6 @@
     }
     return ichDetailPromise;
   }
-  if (document.readyState === "complete") setTimeout(ensureIchDetail, 2000);
-  else window.addEventListener("load", function () { setTimeout(ensureIchDetail, 2000); });
 
 
   function lang() {
