@@ -5,8 +5,9 @@
   'use strict';
   var DATA = window.HERITAGE_DATA || [];
   /* perf lane 2 (2026-12-25): detail-only fields (descriptions, lenses,
-     facts) live in whc-detail-*.js, fetched in the background after load
-     and merged into DATA in place; openDetail waits for the merge. */
+     facts) live in whc-detail-*.js, fetched on demand only (speed fix
+     2026-12-26: background prefetch removed) and merged into DATA in
+     place; openDetail waits for the merge. */
   var WHC_DETAIL_CHUNKS = 3, whcDetailPromise = null, whcDetailMerged = false;
   function mergeWhcDetail() {
     var byId = {};
@@ -353,8 +354,6 @@
     if (bM) bM.addEventListener('click', function () { sec.style.display = ''; });
     initZoom();
     build();
-    if (document.readyState === 'complete') setTimeout(ensureWhcDetail, 1500);
-    else window.addEventListener('load', function () { setTimeout(ensureWhcDetail, 1500); });
   }
   /* universe-deeplink hook (2026-12-24): open a heritage detail by UNESCO id. */
   window.ART_openHeritage = function (id) {
