@@ -3265,6 +3265,7 @@ return out;
       stAdme:{ja:"体の中の旅（吸収から排泄まで）",en:"Journey through the body (absorption to excretion)",ko:"몸속 여행 (흡수부터 배설까지)",es:"El viaje por el cuerpo (de la absorción a la excreción)",fr:"Le voyage dans le corps (de l'absorption à l'excrétion)",zh:"体内之旅（从吸收到排泄）",zht:"體內之旅（從吸收到排泄）",pt:"A viagem pelo corpo (da absorção à excreção)",de:"Die Reise durch den Körper (von der Aufnahme bis zur Ausscheidung)",it:"Il viaggio nel corpo (dall'assorbimento all'escrezione)"},
       stLaw:{ja:"法学の視点",en:"A legal perspective",ko:"법학의 관점",es:"Perspectiva jurídica",fr:"Perspective juridique",zh:"法学视角",zht:"法學視角",pt:"Perspectiva jurídica",de:"Juristische Perspektive",it:"Prospettiva giuridica"},
       stEtym:{ja:"名前の由来",en:"Where the name comes from",ko:"이름의 유래",es:"Origen del nombre",fr:"Origine du nom",zh:"名称的由来",zht:"名稱的由來",pt:"Origem do nome",de:"Woher der Name kommt",it:"Origine del nome"},
+      stChain:{ja:"構造から性質へ（3段のつながり）",en:"From structure to property (the 3-step chain)",ko:"구조에서 성질로 (3단계 연결)",zh:"从结构到性质（三步链条）",zht:"從結構到性質（三步鏈條）",es:"De la estructura a la propiedad (la cadena en 3 pasos)",fr:"De la structure à la propriété (la chaîne en 3 étapes)",de:"Von der Struktur zur Eigenschaft (die 3-Schritte-Kette)",pt:"Da estrutura à propriedade (a cadeia em 3 passos)",it:"Dalla struttura alla proprietà (la catena in 3 passi)"},
       stTerm:{ja:"作用点・標的（専門用語）",en:"Site / target of action (specialist term)",ko:"작용점·표적(전문 용어)",es:"Sitio / diana de acción (término especializado)",fr:"Site / cible d'action (terme spécialisé)",zh:"作用点／靶点（专业术语）",zht:"作用點／靶點（專業術語）",pt:"Local / alvo de ação (termo especializado)",de:"Wirkort / Ziel (Fachbegriff)",it:"Sito / bersaglio d'azione (termine specialistico)"},
       stPd:{ja:"プロドラッグ・代謝の関係",en:"Prodrug / metabolism link",ko:"프로드러그·대사 관계",es:"Relación profármaco / metabolismo",fr:"Lien prodrogue / métabolisme",zh:"前药／代谢关系",zht:"前藥／代謝關係",pt:"Relação pró-fármaco / metabolismo",de:"Prodrug- / Stoffwechselbezug",it:"Relazione profarmaco / metabolismo"},
       stTrap:{ja:"間違えやすいポイント",en:"Easy to mix up",ko:"헷갈리기 쉬운 포인트",es:"Fácil de confundir",fr:"Facile à confondre",zh:"容易混淆的要点",zht:"容易混淆的要點",pt:"Fácil de confundir",de:"Leicht zu verwechseln",it:"Facile da confondere"},
@@ -3363,6 +3364,7 @@ return out;
       var h = "";
       if(d.adme) h += '<div class="st-sec st-lens"><span class="st-lbl">' + esc(ST("stAdme")) + '</span><p>' + esc(L(d.adme)) + '</p></div>';
       if(d.etym) h += '<div class="st-sec st-lens"><span class="st-lbl">' + esc(ST("stEtym")) + '</span><p>' + esc(L(d.etym)) + '</p></div>';
+      if(d.chain) h += '<div class="st-sec st-lens"><span class="st-lbl">' + esc(ST("stChain")) + '</span><p>' + esc(L(d.chain)) + '</p></div>';
       return h;
     }
         function studyLawHtml(key){
