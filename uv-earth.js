@@ -17,7 +17,9 @@
  * Performance contract (the portal's first paint is guarded by the
  * perf lane): nothing here is fetched or built during initial load.
  * three.min.js (the Universe's own copy, so it is warm in cache when
- * the visitor walks through the door) and the Earth builder load only
+ * the visitor walks through the door; skipped when the door gate has
+ * already loaded the byte-identical shared copy — window.THREE present
+ * means no second 608KB parse) and the Earth builder load only
  * after the hero has been seen and the browser is idle; the texture
  * follows inside the builder. Rendering pauses whenever the hero is
  * off-screen or the tab is hidden. If anything fails (no WebGL, a
@@ -63,7 +65,7 @@
     var ric = window.requestIdleCallback
       ? function (f) { requestIdleCallback(f, { timeout: 3000 }); }
       : function (f) { setTimeout(f, 1000); };
-    ric(function () { inject('universe/three.min.js', function (ok) { ok ? inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }) : fail(); }); });
+    ric(function () { if (window.THREE) { inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }); } else { inject('universe/three.min.js', function (ok) { ok ? inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }) : fail(); }); } });
   }
   function inject(src, cb) {
     var s = document.createElement('script');
