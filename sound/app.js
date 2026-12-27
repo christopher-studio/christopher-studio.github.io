@@ -330,7 +330,7 @@ function ensureWallSort() {
       { id: "title", key: r => r.t, type: "str" },
       { id: "popularity", key: r => r.pc, type: "num", dir: -1 },
       { id: "decade", label: { ja: "年代別", en: "By decade", ko: "연대별", es: "Por década", fr: "Par décennie", zh: "按年代", zht: "按年代", pt: "Por década", de: "Nach Jahrzehnt", it: "Per decennio" }, key: r => Math.floor(r.y / 10) * 10, type: "num", dir: 1 },
-      { id: "genre", label: { ja: "ジャンル別", en: "By genre", ko: "장르별", es: "Por género", fr: "Par genre", zh: "按流派", zht: "按流派", pt: "Por gênero", de: "Nach Genre", it: "Per genere" }, key: r => r.s != null ? ((D.singers.find(s => s.id === r.s) || {}).genre || "Other") : "Film Score", type: "str" }
+      { id: "genre", label: { ja: "ジャンル別", en: "By genre", ko: "장르별", es: "Por género", fr: "Par genre", zh: "按流派", zht: "按流派", pt: "Por gênero", de: "Nach Genre", it: "Per genere" }, key: r => r.cat === "anime" ? "Anime Song" : (r.s != null ? ((D.singers.find(s => s.id === r.s) || {}).genre || "Other") : "Film Score"), type: "str" }
     ],
     onChange: function () { render(); }
   });
@@ -341,6 +341,12 @@ document.addEventListener("click", function (e) {
   const b = e.target.closest && e.target.closest("[data-jd]");
   if (!b) return;
   jacketDesigner = b.dataset.jd || "";
+  render();
+});
+document.addEventListener("click", function (e) {
+  const b = e.target.closest && e.target.closest("[data-sa]");
+  if (!b) return;
+  songArtist = b.dataset.sa || "";
   render();
 });
 function renderWall() {
@@ -373,15 +379,31 @@ function songCard(rec) {
     <span class="pos">${esc(L(rec, "view"))}</span>
     ${rec.study ? `<span class="chip" style="border-color:var(--copper);color:var(--copper)">${esc(msUI("viewH"))}</span>` : ""}</span></button>`;
 }
+let songArtist = "";
+const SA_LABEL = { ja: "作曲家・アーティスト", en: "Composer / Artist", ko: "작곡가·아티스트", es: "Compositor / Artista", fr: "Compositeur / Artiste", zh: "作曲家／艺术家", zht: "作曲家／藝術家", pt: "Compositor / Artista", de: "Komponist / Künstler", it: "Compositore / Artista" };
+function songArtistOf(rec) {
+  if (rec.s != null) { const sn = D.singers.find(s => s.id === rec.s); return sn ? sn.name : ""; }
+  return (rec.a || "").split(/[（(]/)[0].trim();
+}
+function songArtistGroups() {
+  const counts = {};
+  SONGS.forEach(rec => { if (rec.s != null) return; const g = songArtistOf(rec); if (g) counts[g] = (counts[g] || 0) + 1; });
+  return Object.keys(counts).filter(g => counts[g] >= 2).sort((a, b) => counts[b] - counts[a] || (a < b ? -1 : 1));
+}
 function renderSongs() {
+  const saGroups = songArtistGroups();
+  const saChips = saGroups.length ? `<div class="jfilter" role="group" aria-label="${esc(SA_LABEL[LANG] || SA_LABEL.en)}" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px">
+    <button class="chip" data-sa="" aria-pressed="${songArtist === ""}">${esc(t("all"))}</button>
+    ${saGroups.map(g => `<button class="chip" data-sa="${esc(g)}" aria-pressed="${songArtist === g}">${esc(g)}</button>`).join("")}</div>` : "";
   const list = SONGS.filter(rec => {
+    if (songArtist && (rec.s != null || songArtistOf(rec) !== songArtist)) return false;
     if (!query) return true;
     const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
     return (rec.t + " " + (singer ? singer.name : (rec.a || "")) + " " + rec.view + " " + (rec.viewEn || "")).toLowerCase().includes(query.toLowerCase());
   });
   const byDec = {};
   list.forEach(rec => { const d = Math.floor(rec.y / 10) * 10 + "s"; (byDec[d] = byDec[d] || []).push(rec); });
-  return `<p class="secsub">${SONGS.length} ${esc(t("songsUnit"))}</p>` + Object.keys(byDec).sort().map(d =>
+  return `<p class="secsub">${SONGS.length} ${esc(t("songsUnit"))}</p>${saChips}` + Object.keys(byDec).sort().map(d =>
     `<h2 class="sec"><span class="no">${d}</span></h2><div class="grid">${byDec[d].map(songCard).join("")}</div>`).join("") || `<p class="empty">—</p>`;
 }
 /* detail-to-detail back stack (2026-12-22): hopping between sheets
