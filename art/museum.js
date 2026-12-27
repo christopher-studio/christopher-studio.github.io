@@ -1292,18 +1292,119 @@ function buildScene() {
       c.fillRect(rnd() * W, rnd() * H, 1.6 + rnd() * 1.4, 1.2 + rnd());
     }
   }
+  /* --- wall texture faithfulness fix (2026-12-26, DC-K20): the old
+     256px plaster was stretched over whole walls (repeat 3x1) and its
+     axis-aligned qNoise rectangles, driven by bumpScale 0.25, read as
+     a mosaic of blocks. Rebuilt at 1024px from how real lime plaster
+     behaves: large soft tonal clouding, broad faint trowel sweeps and
+     undulation, a fine round sand grain and sparse micro-pores — no
+     rectangles anywhere. Every feature is drawn wrapped, so the tile
+     stays seamless at the new repeat. Base tones are unchanged, so
+     the settled wall colour / interior character does not move. --- */
   function drawPlaster(c, W, H, seed, bump) {
-    var rnd = qRnd(seed);
+    var rnd = qRnd(seed), i;
+    var u = W / 1024; /* design unit: sizes below are px at 1024 */
     c.fillStyle = bump ? "#808080" : "#d8d2c8"; c.fillRect(0, 0, W, H);
-    if (!bump) for (var i = 0; i < 7; i++) {
-      var px = rnd() * W, py = rnd() * H, pr = 44 + rnd() * 90;
-      var tn = rnd() < 0.5 ? "168,156,138" : "196,192,182";
-      var rg = c.createRadialGradient(px, py, 0, px, py, pr);
-      rg.addColorStop(0, "rgba(" + tn + "," + (0.05 + rnd() * 0.05) + ")");
-      rg.addColorStop(1, "rgba(" + tn + ",0)");
-      c.fillStyle = rg; c.beginPath(); c.arc(px, py, pr, 0, 6.29); c.fill();
+    function wrap(x, y, r, fn) {
+      fn(x, y);
+      var ox = x < r ? W : (x > W - r ? -W : 0);
+      var oy = y < r ? H : (y > H - r ? -H : 0);
+      if (ox) fn(x + ox, y);
+      if (oy) fn(x, y + oy);
+      if (ox && oy) fn(x + ox, y + oy);
     }
-    qNoise(c, W, H, bump ? 2200 : 2000, bump ? 0.22 : 0.11, true);
+    /* 1) large soft clouding: tonal drift in the colour layer,
+       broad hand-troweled undulation in the bump layer */
+    function blotch(x, y, r, t, a) {
+      var rg = c.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, "rgba(" + t + "," + a + ")");
+      rg.addColorStop(1, "rgba(" + t + ",0)");
+      c.fillStyle = rg; c.beginPath(); c.arc(x, y, r, 0, 6.29); c.fill();
+    }
+    for (i = 0; i < 9; i++) {
+      var px = rnd() * W, py = rnd() * H, pr = (180 + rnd() * 380) * u;
+      var tn = bump ? (rnd() < 0.5 ? "102,102,102" : "154,154,154")
+                    : (rnd() < 0.5 ? "168,156,138" : "196,192,182");
+      var ca = 0.05 + rnd() * (bump ? 0.04 : 0.05);
+      wrap(px, py, pr, function (x, y) { blotch(x, y, pr, tn, ca); });
+    }
+    /* 2) faint trowel sweeps: wide soft arcs, strongest in the bump */
+    var nArc = bump ? 8 : 5;
+    for (i = 0; i < nArc; i++) {
+      var ax = rnd() * W, ay = rnd() * H, ar = (260 + rnd() * 420) * u;
+      var aw = (26 + rnd() * 42) * u, st = rnd() * 6.28, en = st + 0.9 + rnd() * 1.1;
+      var aa = bump ? 0.04 + rnd() * 0.03 : 0.018 + rnd() * 0.014;
+      var at = bump ? (rnd() < 0.55 ? "170,170,170" : "94,94,94")
+                    : (rnd() < 0.55 ? "255,252,244" : "148,138,122");
+      c.strokeStyle = "rgba(" + at + "," + aa + ")";
+      c.lineWidth = aw;
+      wrap(ax, ay, ar + aw, function (x, y) {
+        c.beginPath(); c.arc(x, y, ar, st, en); c.stroke();
+      });
+    }
+    /* soft-dot sprite for the bump layer: plaster grain is not
+       hard-edged at this scale, and hard 1px dots moire badly under
+       bump-map derivatives when the wall is minified */
+    function dotSprite(rgb) {
+      var sv = document.createElement("canvas"); sv.width = sv.height = 32;
+      var sc = sv.getContext("2d");
+      var sg = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+      sg.addColorStop(0, "rgba(" + rgb + ",1)");
+      sg.addColorStop(1, "rgba(" + rgb + ",0)");
+      sc.fillStyle = sg; sc.fillRect(0, 0, 32, 32);
+      return sv;
+    }
+    var sprDark = bump ? dotSprite("72,72,72") : null;
+    var sprLight = bump ? dotSprite("184,184,184") : null;
+    var sprPore = bump ? dotSprite("52,52,52") : null;
+    function softDot(spr, x, y, r, a) {
+      c.globalAlpha = a;
+      c.drawImage(spr, x - r, y - r, r * 2, r * 2);
+      var wx = x < r ? x + W : (x > W - r ? x - W : -1);
+      var wy = y < r ? y + H : (y > H - r ? y - H : -1);
+      if (wx >= 0) c.drawImage(spr, wx - r, y - r, r * 2, r * 2);
+      if (wy >= 0) c.drawImage(spr, x - r, wy - r, r * 2, r * 2);
+      if (wx >= 0 && wy >= 0) c.drawImage(spr, wx - r, wy - r, r * 2, r * 2);
+      c.globalAlpha = 1;
+    }
+    /* 3) fine sand grain: tiny round specks, never rectangles.
+       The colour layer keeps crisp arcs (fine sand); the bump layer
+       uses soft dots so its gradients stay gentle. */
+    var nGrain = Math.round((bump ? 30000 : 26000) * u * u);
+    for (i = 0; i < nGrain; i++) {
+      var gx = rnd() * W, gy = rnd() * H;
+      if (bump) {
+        softDot(rnd() < 0.5 ? sprDark : sprLight, gx, gy, (1.1 + rnd() * 1.7) * u, 0.16 + rnd() * 0.20);
+      } else {
+        var gr = (0.6 + rnd() * 1.2) * u;
+        var ga = 0.04 + rnd() * 0.05;
+        var gt = rnd() < 0.5 ? "122,112,96" : "255,253,246";
+        c.fillStyle = "rgba(" + gt + "," + ga + ")";
+        c.beginPath(); c.arc(gx, gy, gr, 0, 6.29); c.fill();
+        var wx = gx < gr + 1 ? gx + W : (gx > W - gr - 1 ? gx - W : -1);
+        var wy = gy < gr + 1 ? gy + H : (gy > H - gr - 1 ? gy - H : -1);
+        if (wx >= 0) { c.beginPath(); c.arc(wx, gy, gr, 0, 6.29); c.fill(); }
+        if (wy >= 0) { c.beginPath(); c.arc(gx, wy, gr, 0, 6.29); c.fill(); }
+        if (wx >= 0 && wy >= 0) { c.beginPath(); c.arc(wx, wy, gr, 0, 6.29); c.fill(); }
+      }
+    }
+    /* 4) sparse micro-pores: tiny dark pits in the lime */
+    var nPore = Math.round(420 * u * u);
+    for (i = 0; i < nPore; i++) {
+      var qx = rnd() * W, qy = rnd() * H, qr = (0.7 + rnd() * 1.0) * u;
+      if (bump) {
+        softDot(sprPore, qx, qy, qr * 1.6, 0.30 + rnd() * 0.22);
+      } else {
+        var qa = 0.07 + rnd() * 0.07;
+        c.fillStyle = "rgba(104,95,80," + qa + ")";
+        c.beginPath(); c.arc(qx, qy, qr, 0, 6.29); c.fill();
+        var px2 = qx < qr + 1 ? qx + W : (qx > W - qr - 1 ? qx - W : -1);
+        var py2 = qy < qr + 1 ? qy + H : (qy > H - qr - 1 ? qy - H : -1);
+        if (px2 >= 0) { c.beginPath(); c.arc(px2, qy, qr, 0, 6.29); c.fill(); }
+        if (py2 >= 0) { c.beginPath(); c.arc(qx, py2, qr, 0, 6.29); c.fill(); }
+        if (px2 >= 0 && py2 >= 0) { c.beginPath(); c.arc(px2, py2, qr, 0, 6.29); c.fill(); }
+      }
+    }
   }
   function qTex(size, draw, rx, ry) {
     var cv = document.createElement("canvas"); cv.width = cv.height = size;
@@ -1320,8 +1421,9 @@ function buildScene() {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
     return t;
   }
-  var wallTex = qTex(256, function (c, W, H) { drawPlaster(c, W, H, 7101, false); }, 3, 1);
-  var wallBmp = qBump(256, function (c, W, H) { drawPlaster(c, W, H, 7102, true); }, 3, 1);
+  var wallTex = qTex(1024, function (c, W, H) { drawPlaster(c, W, H, 7101, false); }, 4, 1);
+  var wallBmp = qBump(1024, function (c, W, H) { drawPlaster(c, W, H, 7102, true); }, 4, 1);
+  wallTex.anisotropy = 8; wallBmp.anisotropy = 8;
   var floorTex = qTex(256, function (c, W, H) { drawWoodFloor(c, W, H, "#cbb9a0", 7201, false); }, 5, 5);
   var floorBmp = qBump(256, function (c, W, H) { drawWoodFloor(c, W, H, "#808080", 7201, true); }, 5, 5);
   var stoneTex = qTex(256, function (c, W, H) { drawStone(c, W, H, "#d5d0c8", 7301, false); }, 2, 2);
@@ -1353,7 +1455,7 @@ function buildScene() {
   var boxGeo = new THREE.BoxGeometry(1, 1, 1);
   if (THREE.GLTFLoader && !gltfLoader) gltfLoader = new THREE.GLTFLoader();
   var planeGeo = new THREE.PlaneGeometry(1, 1);
-  var matWall = new THREE.MeshStandardMaterial({ color: 0x37302a, map: wallTex, bumpMap: wallBmp, bumpScale: 0.25, roughness: 0.94, metalness: 0.0 });
+  var matWall = new THREE.MeshStandardMaterial({ color: 0x37302a, map: wallTex, bumpMap: wallBmp, bumpScale: 0.03, roughness: 0.94, metalness: 0.0 });
   var matWains = new THREE.MeshStandardMaterial({ color: 0x453723, map: woodTex, bumpMap: woodBmp, bumpScale: 0.15, roughness: 0.72, metalness: 0.0 });
   var matFloor = new THREE.MeshStandardMaterial({ color: 0x33291f, map: floorTex, bumpMap: floorBmp, bumpScale: 0.2, roughness: 0.45, metalness: 0.0, envMapIntensity: 0.6 });
   var matRunner = new THREE.MeshStandardMaterial({ color: 0x472723, bumpMap: weaveBmp, bumpScale: 0.2, roughness: 1.0, metalness: 0.0 });
