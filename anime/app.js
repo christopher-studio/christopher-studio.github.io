@@ -13,6 +13,7 @@ const $ = s => document.querySelector(s);
    waits for the merge, so detail views always show complete data. */
 const DETAIL_CHUNKS = 5;
 let detailPromise = null, detailMerged = false;
+const chunkSettled = {}, chunkPromise = {}, chunkRange = {}, seenDetailParts = new Set();
 function mergeDetailParts() {
   const byId = {};
   for (const p of (window.ANIME_DETAIL_PARTS || [])) for (const id in p) byId[id] = p[id];
@@ -23,23 +24,67 @@ function mergeDetailParts() {
     if (dd.view !== undefined) w.view = dd.view;
     if (dd.providers !== undefined) w.providers = dd.providers;
   }
-  detailMerged = true;
+  /* mainfix (2026-12-26): detailMerged only once every chunk has settled,
+     so a partial (single-chunk) merge never masquerades as complete. */
+  detailMerged = Object.keys(chunkSettled).length >= DETAIL_CHUNKS;
+}
+function noteChunkRange(i) {
+  for (const p of (window.ANIME_DETAIL_PARTS || [])) {
+    if (seenDetailParts.has(p)) continue;
+    seenDetailParts.add(p);
+    let min = Infinity, max = -Infinity;
+    for (const id in p) { const n = parseInt(String(id).replace(/\D/g, ""), 10); if (!isNaN(n)) { if (n < min) min = n; if (n > max) max = n; } }
+    if (max >= min) chunkRange[i] = { min, max };
+  }
+}
+function loadDetailChunk(i) {
+  if (chunkSettled[i]) return Promise.resolve();
+  if (!chunkPromise[i]) {
+    chunkPromise[i] = new Promise(res => {
+      const sc = document.createElement("script");
+      sc.src = "data-detail-" + i + ".js";
+      sc.onload = sc.onerror = () => { chunkSettled[i] = true; noteChunkRange(i); mergeDetailParts(); res(); };
+      document.head.appendChild(sc);
+    });
+  }
+  return chunkPromise[i];
 }
 function ensureDetail() {
   if (detailMerged) return Promise.resolve();
   if (!detailPromise) {
-    detailPromise = new Promise(res => {
-      let left = DETAIL_CHUNKS;
-      if (!left) { mergeDetailParts(); res(); return; }
-      for (let i = 1; i <= DETAIL_CHUNKS; i++) {
-        const sc = document.createElement("script");
-        sc.src = "data-detail-" + i + ".js";
-        sc.onload = sc.onerror = () => { if (--left === 0) { mergeDetailParts(); res(); } };
-        document.head.appendChild(sc);
-      }
-    });
+    const all = [];
+    for (let i = 1; i <= DETAIL_CHUNKS; i++) all.push(loadDetailChunk(i));
+    detailPromise = Promise.all(all).then(() => { mergeDetailParts(); detailMerged = true; });
   }
   return detailPromise;
+}
+/* Load only the chunk that holds one work's detail (found by probing the
+   id ranges of the chunks as they land), for the background today warm-up.
+   Falls back to the full ensureDetail() if the range walk cannot settle. */
+function ensureWorkDetail(id) {
+  if (detailMerged) return Promise.resolve();
+  const w = WBID[id];
+  if (w && w.view !== undefined) return Promise.resolve();
+  const n = parseInt(String(id).replace(/\D/g, ""), 10);
+  if (isNaN(n) || !DETAIL_CHUNKS) return ensureDetail();
+  const visited = new Set();
+  let next = Math.ceil(DETAIL_CHUNKS / 2);
+  const step = () => {
+    if (detailMerged || (w && w.view !== undefined)) return Promise.resolve();
+    if (next < 1 || next > DETAIL_CHUNKS || visited.has(next)) return ensureDetail();
+    visited.add(next);
+    const i = next;
+    return loadDetailChunk(i).then(() => {
+      if (w && w.view !== undefined) return;
+      const r = chunkRange[i];
+      if (r && n >= r.min && n <= r.max) return;
+      if (r && n < r.min) next = i - 1;
+      else if (r && n > r.max) next = i + 1;
+      else next = i + 1;
+      return step();
+    });
+  };
+  return step();
 }
 /* perf lane stage 3 (2026-12-25): songs/studios data (2.3MB) left the
    startup path. Loaded in the background after first render (same
@@ -213,7 +258,7 @@ let curTab = "today", workFilter = "all", workSort = "trend", songFilter = "all"
 /* perf lane stage 3: per-view lazy DOM build (type B). viewLang[v] is
    the language view v was last built in; render() builds only the
    visible view and invalidates the rest for their next activation. */
-const VIEWFN = { today: () => { renderHome(); renderToday(); }, river: () => renderRiver(), shelf: () => renderShelf(), works: () => renderWorks(), songs: () => renderSongs(), lineage: () => renderLineage(), studios: () => renderStudios(), lenses: () => renderLenses() };
+const VIEWFN = { today: () => { renderHome(); renderToday(); }, river: () => renderRiver(), shelf: () => { renderShelf(); if (!detailMerged) ensureDetail().then(refreshViewTexts); }, works: () => renderWorks(), songs: () => { renderSongs(); if (!extraMerged) ensureExtra(); }, lineage: () => renderLineage(), studios: () => { renderStudios(); if (!extraMerged) ensureExtra(); }, lenses: () => renderLenses() };
 const viewLang = {};
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
@@ -656,6 +701,14 @@ menu.querySelectorAll("button").forEach(b => b.onclick = () => { LANG = b.datase
 
 render();
 
-/* perf lane 2: warm the detail data in the background once the wall is up. */
-if ("requestIdleCallback" in window) requestIdleCallback(() => { ensureDetail().then(refreshViewTexts); ensureExtra(); }, { timeout: 2500 });
-else setTimeout(() => { ensureDetail().then(refreshViewTexts); ensureExtra(); }, 1200);
+/* perf mainfix (2026-12-26): the full background prefetch is gone. The
+   today card and the era shelf are the only startup surfaces that show
+   detail text, so the background warms ONLY the chunk holding today's
+   work (refreshViewTexts then re-renders today/shelf exactly as the old
+   full merge did). Everything else loads on demand: openWork waits for
+   the full detail merge, the shelf tab pulls the full merge, and the
+   songs/studios tabs pull ensureExtra (mergeExtraParts re-renders them
+   and updates the counts, same as the old background merge did). */
+function warmTodayDetail() { const w = W.length ? W[dayIndex(W.length)] : null; if (w) ensureWorkDetail(w.id).then(refreshViewTexts); }
+if ("requestIdleCallback" in window) requestIdleCallback(warmTodayDetail, { timeout: 2500 });
+else setTimeout(warmTodayDetail, 1200);
