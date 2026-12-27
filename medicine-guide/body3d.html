@@ -175,6 +175,11 @@
     </div>
   </div>
 
+  <div class="b3-switch" id="modelSwitch" role="navigation" aria-label="model">
+    <a href="body3d.html" id="modelMale">男性（統合モデル）</a>
+    <a href="body3d.html?model=female" id="modelFemale">女性（実CT）</a>
+  </div>
+
   <div id="fsHome">
     <div class="card" id="viewerCard"><div id="app"></div></div>
   </div>
@@ -197,21 +202,30 @@
 <script src="body3d.js"></script>
 <script>
 (function () {
-  var V = window.Body3DViewer, UI = V.UI;
+  var V = window.Body3DViewer, UI = V.UI, UF = V.UI_FEM;
+  var FEM = V.model === 'female';
   var LANG = V.storedLang();
   function pick(o) { return o[LANG] || o.en || o.ja || ''; }
   function renderStatics() {
     document.title = pick(UI.docTitle);
     document.documentElement.lang = LANG === 'zht' ? 'zh-Hant' : LANG;
     document.getElementById('pageTitle').textContent = pick(UI.title);
-    document.getElementById('pageLead').textContent = pick(UI.lead);
+    document.getElementById('pageLead').textContent = pick(FEM ? UF.lead : UI.lead);
     document.getElementById('backLink').textContent = pick(UI.back);
     document.getElementById('langLbl').textContent = pick(UI.langLbl);
-    document.getElementById('rangeNote').textContent = pick(UI.rangeNote);
+    document.getElementById('rangeNote').textContent = pick(FEM ? UF.rangeNote : UI.rangeNote);
+    document.getElementById('modelMale').textContent = pick(UF.modelMale);
+    document.getElementById('modelFemale').textContent = pick(UF.modelFemale);
+    document.getElementById('modelMale').classList.toggle('on', !FEM);
+    document.getElementById('modelFemale').classList.toggle('on', FEM);
+    if (FEM) document.getElementById('modelFemale').setAttribute('aria-current', 'page');
+    else document.getElementById('modelMale').setAttribute('aria-current', 'page');
     var src = document.getElementById('srcLine');
     src.innerHTML = '';
     src.appendChild(document.createTextNode(pick(UI.srcPre)));
-    var sources = [
+    var sources = FEM ? [
+      ['TotalSegmentator dataset v2.0.1 (real CT, Zenodo, CC BY 4.0)', 'https://doi.org/10.5281/zenodo.10047292']
+    ] : [
       ['BodyParts3D, © The Database Center for Life Science (CC BY 4.0)', 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/'],
       ['TotalSegmentator dataset (real CT)', 'https://doi.org/10.5281/zenodo.10047263'],
       ['Z-Anatomy (CC BY-SA 4.0)', 'https://www.z-anatomy.com/']

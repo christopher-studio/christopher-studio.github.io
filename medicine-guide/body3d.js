@@ -88,6 +88,53 @@ window.Body3DViewer = (function () {
     srcNames: { bp3d: 'BodyParts3D 4.0 (DBCLS)', zanatomy: 'Z-Anatomy', totalseg: 'TotalSegmentator (real CT)' }
   };
 
+  /* ---- female model (real CT, s0790) overrides ----
+   * Selected with ?model=female. The female model is ONE real CT of a
+   * 40-year-old woman (TotalSegmentator dataset v2.0.1, CC BY 4.0):
+   * 91 segmented structures + the body surface extracted from the same
+   * CT = 92 structures. The dataset's 117-class set does not include
+   * reproductive organs (uterus / ovaries / fallopian tubes / vagina),
+   * and the range note says so honestly. */
+  var MODEL = (new URLSearchParams(location.search).get('model') === 'female') ? 'female' : 'male';
+  var UI_FEM = {
+    lead: L10(
+      '女性モデルは、40歳女性の実CT（TotalSegmentator データセット、被験者 s0790）から作った3Dビューアです。骨・筋肉・臓器・血管・脊髄の91構造に、同じCTから抽出した体表面（皮膚）を加えた92構造を1つの画面で選べます。近づくと自動で高精細モデルに切り替わります。',
+      'The female model is built from a real CT scan of a 40-year-old woman (TotalSegmentator dataset, subject s0790): 92 selectable structures in one scene — 91 structures of bone, muscle, organs, vessels and spinal cord, plus the body surface (skin) extracted from the same CT. Zooming in switches to the high-detail model automatically.',
+      '여성 모델은 40세 여성의 실제 CT(TotalSegmentator 데이터셋, 피험자 s0790)로 만든 3D 뷰어입니다. 뼈·근육·장기·혈관·척수의 91개 구조에 같은 CT에서 추출한 체표면(피부)을 더한 92개 구조를 한 화면에서 선택할 수 있습니다. 가까이 다가가면 자동으로 고해상도 모델로 전환됩니다.',
+      'El modelo femenino está construido a partir de una TC real de una mujer de 40 años (conjunto de datos TotalSegmentator, sujeto s0790): 92 estructuras seleccionables en una sola escena — 91 estructuras de huesos, músculos, órganos, vasos y médula espinal, más la superficie corporal (piel) extraída de la misma TC. Al acercar se cambia automáticamente al modelo de alto detalle.',
+      'Le modèle féminin est construit à partir d’un scanner réel d’une femme de 40 ans (jeu de données TotalSegmentator, sujet s0790) : 92 structures sélectionnables dans une seule scène — 91 structures d’os, de muscles, d’organes, de vaisseaux et de moelle épinière, plus la surface du corps (peau) extraite du même scanner. En zoomant, le modèle haute définition s’affiche automatiquement.',
+      '女性模型由一位40岁女性的真实CT（TotalSegmentator数据集，受试者s0790）构建：一个画面中可选择92个结构——骨骼、肌肉、器官、血管和脊髓共91个结构，再加上从同一CT提取的体表（皮肤）。靠近时会自动切换到高精细模型。',
+      '女性模型由一位40歲女性的真實CT（TotalSegmentator資料集，受試者s0790）建構：一個畫面中可選擇92個結構——骨骼、肌肉、器官、血管和脊髓共91個結構，再加上從同一CT提取的體表（皮膚）。靠近時會自動切換到高精細模型。',
+      'O modelo feminino foi construído a partir de uma TC real de uma mulher de 40 anos (conjunto de dados TotalSegmentator, sujeito s0790): 92 estruturas selecionáveis numa única cena — 91 estruturas de ossos, músculos, órgãos, vasos e medula espinal, mais a superfície do corpo (pele) extraída da mesma TC. Ao aproximar, muda automaticamente para o modelo de alto detalhe.',
+      'Das weibliche Modell wurde aus einem echten CT einer 40-jährigen Frau erstellt (TotalSegmentator-Datensatz, Subjekt s0790): 92 auswählbare Strukturen in einer Szene — 91 Strukturen aus Knochen, Muskeln, Organen, Gefäßen und Rückenmark plus die aus demselben CT gewonnene Körperoberfläche (Haut). Beim Heranzoomen wird automatisch zum hochdetaillierten Modell gewechselt.',
+      'Il modello femminile è costruito da una TC reale di una donna di 40 anni (dataset TotalSegmentator, soggetto s0790): 92 strutture selezionabili in un’unica scena — 91 strutture di ossa, muscoli, organi, vasi e midollo spinale, più la superficie corporea (pelle) estratta dalla stessa TC. Avvicinandosi si passa automaticamente al modello ad alto dettaglio.'),
+    rangeNote: L10(
+      '収録範囲：頭部から骨盤まで（実CTの撮像範囲で、下肢の下部は含まれません）。全ての構造は同じ40歳女性の実CTから作られていて、体表面（皮膚）も同じCTから抽出しました。このデータセットの分類には子宮・卵巣・卵管・腟などの生殖器が含まれていないため、このモデルにも収録されていません。近づくと高精細モデル（hi）に、離れると軽量モデル（lo）に自動で切り替わります。',
+      'Coverage: head to pelvis (the range of the real CT scan; the lower legs are not included). Every structure comes from the same real CT of a 40-year-old woman, and the body surface (skin) was extracted from that same CT. The classification of this dataset does not include reproductive organs such as the uterus, ovaries, fallopian tubes or vagina, so they are not part of this model. The viewer switches automatically between a high-detail (hi) model up close and a light (lo) model from afar.',
+      '수록 범위: 머리부터 골반까지(실제 CT 촬영 범위로, 다리 아래쪽은 포함되지 않습니다). 모든 구조는 같은 40세 여성의 실제 CT로 만들어졌고, 체표면(피부)도 같은 CT에서 추출했습니다. 이 데이터셋의 분류에는 자궁·난소·난관·질 같은 생식기가 포함되어 있지 않아 이 모델에도 수록되어 있지 않습니다. 가까이에서는 고해상도(hi), 멀리에서는 경량(lo) 모델로 자동 전환됩니다.',
+      'Cobertura: de la cabeza a la pelvis (el rango de la TC real; no incluye la parte inferior de las piernas). Todas las estructuras proceden de la misma TC real de una mujer de 40 años, y la superficie corporal (piel) se extrajo de esa misma TC. La clasificación de este conjunto de datos no incluye órganos reproductores como el útero, los ovarios, las trompas de Falopio o la vagina, por lo que no forman parte de este modelo. El visor alterna automáticamente entre el modelo de alto detalle (hi) de cerca y el ligero (lo) de lejos.',
+      'Couverture : de la tête au bassin (la plage du scanner réel ; le bas des jambes n’est pas inclus). Toutes les structures proviennent du même scanner réel d’une femme de 40 ans, et la surface du corps (peau) a été extraite de ce même scanner. La classification de ce jeu de données ne comprend pas les organes reproducteurs tels que l’utérus, les ovaires, les trompes de Fallope ou le vagin ; ils ne font donc pas partie de ce modèle. Le visualiseur bascule automatiquement entre le modèle haute définition (hi) de près et le modèle léger (lo) de loin.',
+      '收录范围：从头部到骨盆（真实CT的成像范围，不包括小腿以下）。所有结构均来自同一位40岁女性的真实CT，体表（皮肤）也从同一CT提取。该数据集的分类不包含子宫、卵巢、输卵管、阴道等生殖器官，因此本模型也未收录。靠近时自动切换到高精细（hi）模型，远离时切换到轻量（lo）模型。',
+      '收錄範圍：從頭部到骨盆（真實CT的成像範圍，不包括小腿以下）。所有結構均來自同一位40歲女性的真實CT，體表（皮膚）也從同一CT提取。該資料集的分類不包含子宮、卵巢、輸卵管、陰道等生殖器官，因此本模型也未收錄。靠近時自動切換到高精細（hi）模型，遠離時切換到輕量（lo）模型。',
+      'Cobertura: da cabeça à pelve (o alcance da TC real; a parte inferior das pernas não está incluída). Todas as estruturas provêm da mesma TC real de uma mulher de 40 anos, e a superfície do corpo (pele) foi extraída dessa mesma TC. A classificação deste conjunto de dados não inclui órgãos reprodutores como o útero, os ovários, as trompas de Falópio ou a vagina, pelo que não fazem parte deste modelo. O visualizador alterna automaticamente entre o modelo de alto detalhe (hi) de perto e o leve (lo) de longe.',
+      'Abdeckung: vom Kopf bis zum Becken (der Bereich des echten CT; die Unterschenkel sind nicht enthalten). Alle Strukturen stammen aus demselben echten CT einer 40-jährigen Frau, und auch die Körperoberfläche (Haut) wurde aus diesem CT gewonnen. Die Klassifikation dieses Datensatzes enthält keine Fortpflanzungsorgane wie Gebärmutter, Eierstöcke, Eileiter oder Vagina; sie sind daher nicht Teil dieses Modells. Der Betrachter wechselt automatisch zwischen dem hochdetaillierten (hi) Modell aus der Nähe und dem leichten (lo) Modell aus der Ferne.',
+      'Copertura: dalla testa al bacino (l’intervallo della TC reale; la parte inferiore delle gambe non è inclusa). Tutte le strutture provengono dalla stessa TC reale di una donna di 40 anni, e anche la superficie corporea (pelle) è stata estratta da quella TC. La classificazione di questo dataset non include organi riproduttivi come utero, ovaie, tube di Falloppio o vagina, quindi non fanno parte di questo modello. Il visualizzatore alterna automaticamente il modello ad alto dettaglio (hi) da vicino e quello leggero (lo) da lontano.'),
+    pickPrompt: L10(
+      '構造をタップすると名前を表示します。下の検索からも選べます。系統チップで表示を切り替え、分解スライダーで構造を広げられます。',
+      'Tap a structure to see its name, or search below. System chips toggle layers; the explode slider spreads structures apart.',
+      '구조를 탭하면 이름이 표시됩니다. 아래 검색에서도 선택할 수 있습니다. 계통 칩으로 층을 켜고 끄고, 분해 슬라이더로 구조를 펼칠 수 있습니다.',
+      'Toca una estructura para ver su nombre, o busca abajo. Los chips de sistema activan capas y el control de explosión separa las estructuras.',
+      'Touchez une structure pour voir son nom, ou cherchez ci-dessous. Les puces de système activent les couches ; le curseur d’éclatement écarte les structures.',
+      '点按结构可查看名称，也可在下方搜索。系统芯片切换图层，分解滑块把结构展开。',
+      '點按結構可查看名稱，也可在下方搜尋。系統芯片切換圖層，分解滑塊把結構展開。',
+      'Toque numa estrutura para ver o nome, ou pesquise abaixo. Os chips de sistema ativam camadas e o controle de explosão afasta as estruturas.',
+      'Tippen Sie auf eine Struktur, um ihren Namen zu sehen, oder suchen Sie unten. Systemchips schalten Ebenen; der Explosionsregler spreizt Strukturen.',
+      'Tocca una struttura per vederne il nome, o cerca qui sotto. I chip di sistema attivano gli strati e il cursore di esplosione allarga le strutture.'),
+    modelMale: L10('男性（統合モデル）', 'Male (unified model)', '남성(통합 모델)', 'Masculino (modelo unificado)', 'Homme (modèle unifié)', '男性（整合模型）', '男性（整合模型）', 'Masculino (modelo unificado)', 'Männlich (vereintes Modell)', 'Maschile (modello unificato)'),
+    modelFemale: L10('女性（実CT）', 'Female (real CT)', '여성(실제 CT)', 'Femenino (TC real)', 'Femme (scanner réel)', '女性（真实CT）', '女性（真實CT）', 'Feminino (TC real)', 'Weiblich (echtes CT)', 'Femminile (TC reale)'),
+    srcName: 'TotalSegmentator dataset (real CT)'
+  };
+
   function storedLang() {
     var v = null;
     try { v = localStorage.getItem('studio-lang'); } catch (e) {}
@@ -183,6 +230,13 @@ window.Body3DViewer = (function () {
   }
 
   var ASSET = 'body3d-assets/';
+  /* dataset switch: only the meta file/var and the pack prefix/var differ */
+  var FEM = MODEL === 'female';
+  var META_FILE = FEM ? 'body3d-fem-meta.js' : 'body3d-unified-meta.js';
+  var META_VAR = FEM ? 'BODY3D_FEM_META' : 'BODY3D_UNI_META';
+  var PACK_PREFIX = FEM ? 'body3d-fem-data-' : 'body3d-uni-data-';
+  var GEO_VAR = FEM ? 'BODY3D_FEM_GEO' : 'BODY3D_UNI_GEO';
+  var UID_PREFIX = FEM ? 'fem:' : 'ct:';
   var SYS_ROUGH = { skin: 0.55, bone: 0.5, muscle: 0.42, organ: 0.38, vessel: 0.35, nerve: 0.45, lymph: 0.4, joint: 0.5 };
   var SYS_CC = { skin: 0.25, bone: 0.15, muscle: 0.5, organ: 0.55, vessel: 0.5, nerve: 0.3, lymph: 0.4, joint: 0.2 };
 
@@ -197,7 +251,7 @@ window.Body3DViewer = (function () {
     app.innerHTML =
       '<div class="b3-switch" role="navigation">' +
       '<a href="atlas.html">' + pick(UI.viewSlices) + '</a>' +
-      '<a href="body3d.html" class="on" aria-current="page">' + pick(UI.view3d) + '</a></div>' +
+      '<a href="body3d.html' + (FEM ? '?model=female' : '') + '" class="on" aria-current="page">' + pick(UI.view3d) + '</a></div>' +
       '<div id="b3stage" class="b3-stage">' +
       '<div id="b3load" class="b3-load">' + pick(UI.loading) + '</div>' +
       '<div class="b3-tools">' +
@@ -425,9 +479,9 @@ window.Body3DViewer = (function () {
       for (var pi = 0; pi < nparts; pi++) {
         (function (p) {
           chain = chain.then(function () {
-            return loadScript(ASSET + 'body3d-uni-data-' + sysid + '-' + lod + '-p' + p + '.js')
+            return loadScript(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + p + '.js')
               .then(function () {
-                var data = window.BODY3D_UNI_GEO && window.BODY3D_UNI_GEO[sysid + '|' + lod];
+                var data = window[GEO_VAR] && window[GEO_VAR][sysid + '|' + lod];
                 if (data) addChunkMesh(sysid, lod, p, data);
                 else ok = false;
               });
@@ -708,6 +762,7 @@ window.Body3DViewer = (function () {
       return out.slice(0, 6);
     }
     function ensureDefs(cb) {
+      if (FEM) { if (cb) cb(); return; }  /* no Z-Anatomy structures in the female model */
       if (window.BODY3D_UNI_DEFS) { defsLoaded = true; if (cb) cb(); return; }
       if (defsLoading) { if (cb) cb(); return; }
       defsLoading = true;
@@ -717,7 +772,7 @@ window.Body3DViewer = (function () {
     }
     function renderPicked() {
       if (!selected || !meta.structures[selected]) {
-        pickedEl.innerHTML = '<p class="b3-prompt">' + pick(UI.pickPrompt) + '</p>';
+        pickedEl.innerHTML = '<p class="b3-prompt">' + pick(FEM ? UI_FEM.pickPrompt : UI.pickPrompt) + '</p>';
         return;
       }
       var uid = selected;
@@ -730,7 +785,7 @@ window.Body3DViewer = (function () {
       if (e.parent) desc = pick(UI.partOf).replace('{p}', parentName(e));
       else desc = pick(UI.descSys).replace('{s}', pick(sys.names));
       var one = deep ? pick(deep.one) : desc;
-      var srcName = UI.srcNames[e.src] || e.src || '';
+      var srcName = FEM ? UI_FEM.srcName : (UI.srcNames[e.src] || e.src || '');
       var stats = '';
       var sz = sizeStr(e.bb);
       if (sz) stats += '<span><b>' + pick(UI.lblSize) + '</b> ' + sz + '</span>';
@@ -825,9 +880,13 @@ window.Body3DViewer = (function () {
           '<span class="b3-dot" style="background:' + s2.color + '"></span>' + escapeHtml(pick(s2.names)) +
           ' <span class="b3-cnt">' + s2.count + '</span></button>';
       });
-      h += '<button type="button" class="b3-chip b3-ctchip" id="b3ctchip" aria-pressed="' + ctOn + '">' +
-        '<span class="b3-dot" style="background:#0b7285"></span>' + pick(UI.ctChip) +
-        ' <span class="b3-cnt">91</span></button>';
+      /* female mode: every structure is real CT, so a CT chip would hide
+         everything — it is not rendered and ctOn stays true. */
+      if (!FEM) {
+        h += '<button type="button" class="b3-chip b3-ctchip" id="b3ctchip" aria-pressed="' + ctOn + '">' +
+          '<span class="b3-dot" style="background:#0b7285"></span>' + pick(UI.ctChip) +
+          ' <span class="b3-cnt">91</span></button>';
+      }
       chipsEl.innerHTML = h;
       chipsEl.querySelectorAll('[data-sys]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -840,7 +899,8 @@ window.Body3DViewer = (function () {
           requestRender();
         });
       });
-      document.getElementById('b3ctchip').addEventListener('click', function () {
+      var ctChipEl = document.getElementById('b3ctchip');
+      if (ctChipEl) ctChipEl.addEventListener('click', function () {
         ctOn = !ctOn;
         this.setAttribute('aria-pressed', ctOn);
         paintAll();
@@ -1184,8 +1244,8 @@ window.Body3DViewer = (function () {
     function start(wantStruct) {
       loadEl.style.display = 'flex';
       loadEl.textContent = pick(UI.loading);
-      loadScript(ASSET + 'body3d-unified-meta.js').then(function () {
-        meta = window.BODY3D_UNI_META;
+      loadScript(ASSET + META_FILE).then(function () {
+        meta = window[META_VAR];
         if (!meta) throw new Error('no meta');
         sysById = {};
         meta.systems.forEach(function (s2) {
@@ -1219,7 +1279,7 @@ window.Body3DViewer = (function () {
             paintAll();
             if (wantStruct) {
               var uid = meta.structures[wantStruct] ? wantStruct
-                : (meta.structures['ct:' + wantStruct] ? 'ct:' + wantStruct : null);
+                : (meta.structures[UID_PREFIX + wantStruct] ? UID_PREFIX + wantStruct : null);
               if (uid) select(uid, true);
             }
             requestRender();
@@ -1249,6 +1309,7 @@ window.Body3DViewer = (function () {
         explodeMode = m; applyExplodeMix(); requestRender();
       },
       setCt: function (on) {
+        if (FEM) return;  /* female model is all real CT; ctOn is fixed true */
         ctOn = !!on; buildChips(); paintAll();
       },
       resetView: resetView,
@@ -1276,5 +1337,5 @@ window.Body3DViewer = (function () {
       loaded: function () { return loadEl.style.display === 'none'; }
     };
   }
-  return { boot: boot, UI: UI, storedLang: storedLang };
+  return { boot: boot, UI: UI, UI_FEM: UI_FEM, model: MODEL, storedLang: storedLang };
 })();
