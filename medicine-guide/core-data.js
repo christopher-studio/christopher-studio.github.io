@@ -190,6 +190,12 @@
       regDup:{ja:"登録済みの薬と成分が重なります。症状チェックでは重複として警告されます。", en:"This overlaps with a registered medicine and will be flagged as duplication in the symptom check.", ko:"등록된 약과 성분이 겹칩니다. 증상 체크에서 중복으로 경고됩니다.", es:"Esto se solapa con un medicamento registrado y se marcará como duplicado en la revisión de síntomas.", fr:"Cela recoupe un médicament enregistré et sera signalé comme doublon dans la vérification des symptômes.", zh:"这与已登记的药物成分重复，在症状自查中会被警告为重复。", zht:"這與已登記的藥物成分重複，在症狀自查中會被警告為重複。", pt:"Isso se sobrepõe a um medicamento registrado e será sinalizado como duplicação na verificação de sintomas.", de:"Dies überschneidet sich mit einem registrierten Medikament und wird im Symptom-Check als Doppelung markiert.", it:"Questo si sovrappone a un farmaco registrato e verrà segnalato come duplicazione nel controllo dei sintomi."},
       s1t:{ja:"症状を選ぶ（複数OK）", en:"Choose your symptoms (multiple OK)", ko:"증상 선택 (복수 가능)", es:"Elige tus síntomas (puedes elegir varios)", fr:"Choisissez vos symptômes (plusieurs possibles)", zh:"选择症状（可多选）", zht:"選擇症狀（可多選）", pt:"Escolha seus sintomas (pode escolher vários)", de:"Wählen Sie Ihre Symptome (Mehrfachauswahl möglich)", it:"Scegli i tuoi sintomi (scelta multipla)"},
       s1h:{ja:"いま一番つらい症状をタップしてください。", en:"Tap the symptoms you have now.", ko:"현재 있는 증상을 누르세요.", es:"Toca los síntomas que tienes ahora.", fr:"Touchez les symptômes que vous avez en ce moment.", zh:"请点选你现在有的症状。", zht:"請點選你現在有的症狀。", pt:"Toque nos sintomas que você tem agora.", de:"Tippen Sie auf die Symptome, die Sie gerade haben.", it:"Tocca i sintomi che hai adesso."},
+      s1tOne:{ja:"症状を選ぶ", en:"Choose a symptom", ko:"증상 선택", es:"Elige un síntoma", fr:"Choisissez un symptôme", zh:"选择症状", zht:"選擇症狀", pt:"Escolha um sintoma", de:"Symptom wählen", it:"Scegli un sintomo"},
+      s1hMulti:{ja:"当てはまる症状をすべてタップしてください。選び終わったら、下の「候補を表示する」を押してください。", en:"Tap all the symptoms that apply. When you are done, press \"Show options\" below.", ko:"해당하는 증상을 모두 누르세요. 다 고르면 아래의 '후보 보기'를 누르세요.", es:"Toca todos los síntomas que tengas. Cuando termines, pulsa «Mostrar opciones» abajo.", fr:"Touchez tous les symptômes que vous avez. Quand vous avez fini, appuyez sur « Afficher les options » ci-dessous.", zh:"请点选所有符合的症状。选完后，点击下方的“显示候选”。", zht:"請點選所有符合的症狀。選完後，點擊下方的「顯示候選」。", pt:"Toque em todos os sintomas que se aplicam. Quando terminar, toque em \"Mostrar opções\" abaixo.", de:"Tippen Sie auf alle Symptome, die zutreffen. Tippen Sie dann unten auf „Optionen anzeigen“.", it:"Tocca tutti i sintomi che hai. Quando hai finito, premi \"Mostra le opzioni\" qui sotto."},
+      multiSymT:{ja:"複数を選ぶ", en:"Select multiple", ko:"여러 개 선택", es:"Seleccionar varios", fr:"Sélection multiple", zh:"多选", zht:"多選", pt:"Selecionar vários", de:"Mehrere auswählen", it:"Selezione multipla"},
+      commonT:{ja:"選んだ症状に共通する候補", en:"Candidates that cover all your selected symptoms", ko:"선택한 모든 증상에 공통되는 후보", es:"Candidatos comunes a todos los síntomas elegidos", fr:"Candidats communs à tous les symptômes choisis", zh:"所选症状共有的候选", zht:"所選症狀共有的候選", pt:"Candidatos comuns a todos os sintomas escolhidos", de:"Kandidaten für alle gewählten Symptome", it:"Candidati comuni a tutti i sintomi scelti"},
+      commonNote:{ja:"{n}件の候補が、選んだ症状のすべてに対応します（カードに「共通」の印が付いています）。", en:"{n} candidate(s) cover every symptom you selected (marked with a \"Common\" badge on the card).", ko:"{n}개의 후보가 선택한 모든 증상에 대응합니다(카드에 '공통' 표시가 붙어 있습니다).", es:"{n} candidato(s) cubren todos los síntomas elegidos (llevan la marca «Común» en la tarjeta).", fr:"{n} candidat(s) couvrent tous les symptômes choisis (marqués « Commun » sur la carte).", zh:"有{n}个候选对应你所选的全部症状（卡片上标有“共通”）。", zht:"有{n}個候選對應你所選的全部症狀（卡片上標有「共通」）。", pt:"{n} candidato(s) cobrem todos os sintomas escolhidos (com a marca \"Comum\" no cartão).", de:"{n} Kandidat(en) decken alle gewählten Symptome ab (auf der Karte mit „Gemeinsam“ markiert).", it:"{n} candidato/i coprono tutti i sintomi scelti (contrassegnati con \"Comune\" sulla scheda)."},
+      commonBadge:{ja:"共通", en:"Common", ko:"공통", es:"Común", fr:"Commun", zh:"共通", zht:"共通", pt:"Comum", de:"Gemeinsam", it:"Comune"},
       s2t:{ja:"あなたの状態", en:"About you", ko:"본인의 상태", es:"Sobre ti", fr:"À propos de vous", zh:"你的情况", zht:"你的情況", pt:"Sobre você", de:"Über Sie", it:"Su di te"},
       s2h:{ja:"年齢層を1つ選び、当てはまる状態があればタップしてください。安全性の判定に使います。", en:"Pick one age group and any conditions that apply. Used for the safety check.", ko:"연령대를 하나 고르고, 해당되는 상태가 있으면 누르세요. 안전성 판정에 사용됩니다.", es:"Elige un grupo de edad y cualquier condición que aplique. Se usa para la comprobación de seguridad.", fr:"Choisissez une tranche d'âge et les situations qui s'appliquent. Utilisé pour le contrôle de sécurité.", zh:"请选择一个年龄组，并点选符合你的情况。用于安全性判断。", zht:"請選擇一個年齡組，並點選符合你的情況。用於安全性判斷。", pt:"Escolha uma faixa etária e as condições que se aplicam. Usado na verificação de segurança.", de:"Wählen Sie eine Altersgruppe und zutreffende Zustände. Wird für die Sicherheitsprüfung verwendet.", it:"Scegli una fascia d'età e le condizioni che si applicano. Serve per il controllo di sicurezza."},
       s3t:{ja:"いま飲んでいる薬・習慣", en:"Medicines you take now / habits", ko:"복용 중인 약·습관", es:"Medicamentos que tomas ahora / hábitos", fr:"Médicaments que vous prenez / habitudes", zh:"你正在服用的药物、习惯", zht:"你正在服用的藥物、習慣", pt:"Medicamentos que você toma agora / hábitos", de:"Medikamente, die Sie aktuell nehmen / Gewohnheiten", it:"Farmaci che assumi ora / abitudini"},
@@ -629,7 +635,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       if(rs) rs.textContent = state.myMeds.size ? state.myMeds.size + L({ja:"件登録", en:" selected", ko:"개 등록", es:" seleccionados", fr:" sélectionnés", zh:" 件已登记", zht:" 件已登記", pt:" selecionados", de:" ausgewählt", it:" selezionati"}) : t("selNone");
     }
     /* ================= APP LOGIC ================= */
-    var state = { sym:new Set(), age:"adult", cond:new Set(), med:new Set(),
+    var state = { sym:new Set(), age:"adult", cond:new Set(), med:new Set(), multiSym:false,
                   danger:new Set(), allergy:new Set(),
                   mixIng:new Set(), mixMed:new Set(), libCat:"all", libQ:"", symQ:"", compare:new Set(), myMeds:new Set(), mineQ:"", bodyView:"front", bodyModel:"adult", bodySel:new Set(), bodyZoom:null, bodyZoomSide:"", bodyZoomFrom:"", bodyInside:false, childNote:false, libAvailOnly:false, libPop:"", mineForm:"" };
     function $(id){ return document.getElementById(id); }
@@ -803,12 +809,13 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       DANGER.forEach(function(d){
         dc.appendChild(chip(L(d), state.danger.has(d.id), function(){
           state.danger.has(d.id) ? state.danger.delete(d.id) : state.danger.add(d.id); buildChips();
+          if(!state.multiSym && state.sym.size === 1) runCheck();
         }));
       });
       var ac = $("allergyChips"); ac.innerHTML = "";
       ALLERGIES.forEach(function(a){
         ac.appendChild(chip(L(a), state.allergy.has(a.id), function(){
-          state.allergy.has(a.id) ? state.allergy.delete(a.id) : state.allergy.add(a.id); buildChips();
+          state.allergy.has(a.id) ? state.allergy.delete(a.id) : state.allergy.add(a.id); buildChips(); refreshResultsNS();
         }, true));
       });
       var sc = $("symChips"); sc.innerHTML = "";
@@ -819,27 +826,25 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         b.setAttribute("data-sid", s.id);
         b.innerHTML = symIcon(s.id, si < 18)+'<span class="symlabel"></span>';
         b.querySelector(".symlabel").textContent = L(s);
-        b.addEventListener("click", function(){
-          state.sym.has(s.id) ? state.sym.delete(s.id) : state.sym.add(s.id); buildChips();
-        });
+        b.addEventListener("click", function(){ pickSym(s.id, false); });
         sc.appendChild(b);
       });
       applySymFilter();
       var ag = $("ageSeg"); ag.innerHTML = "";
       AGES.forEach(function(a){
-        ag.appendChild(chip(L(a), state.age===a.id, function(){ state.age = a.id; buildChips(); }));
+        ag.appendChild(chip(L(a), state.age===a.id, function(){ state.age = a.id; buildChips(); refreshResultsNS(); }));
       });
       var cc = $("condChips"); cc.innerHTML = "";
       CONDS.forEach(function(c){
         cc.appendChild(chip(L(c), state.cond.has(c.id), function(){
-          state.cond.has(c.id) ? state.cond.delete(c.id) : state.cond.add(c.id); buildChips();
+          state.cond.has(c.id) ? state.cond.delete(c.id) : state.cond.add(c.id); buildChips(); refreshResultsNS();
         }, true));
       });
       applyCondFilter();
       var mc = $("medChips"); mc.innerHTML = "";
       MEDS.forEach(function(m){
         mc.appendChild(chip(L(m), state.med.has(m.id), function(){
-          state.med.has(m.id) ? state.med.delete(m.id) : state.med.add(m.id); buildChips();
+          state.med.has(m.id) ? state.med.delete(m.id) : state.med.add(m.id); buildChips(); refreshResultsNS();
         }, true));
       });
       var mi = $("mixIngChips"); mi.innerHTML = "";
@@ -1205,9 +1210,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       }
       box.innerHTML = h;
       box.querySelectorAll("[data-bsym]").forEach(function(b){ b.addEventListener("click", function(){
-        var sid = b.getAttribute("data-bsym");
-        state.sym.has(sid) ? state.sym.delete(sid) : state.sym.add(sid);
-        buildChips(); renderBodyPanel(); renderBodyGeneral();
+        pickSym(b.getAttribute("data-bsym"), true);
       }); });
       var it = $("insideToggle"); if(it) it.addEventListener("click", function(){ state.bodyInside = !state.bodyInside; renderBodyFig(); renderBodyPanel(); });
       var go = $("bodyGoBtn"); if(go) go.addEventListener("click", function(){
@@ -1350,10 +1353,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         b.setAttribute("aria-pressed", state.sym.has(sid) ? "true" : "false");
         b.innerHTML = symIcon(sid)+'<span class="symlabel"></span>';
         b.querySelector(".symlabel").textContent = L(s);
-        b.addEventListener("click", function(){
-          state.sym.has(sid) ? state.sym.delete(sid) : state.sym.add(sid);
-          buildChips(); renderBodyGeneral(); renderBodyPanel();
-        });
+        b.addEventListener("click", function(){ pickSym(sid, true); });
         box.appendChild(b);
       });
     }
@@ -1364,7 +1364,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
     }
 
     var _bc = buildChips;
-    buildChips = function(){ _bc(); renderMixGraph(); };
+    buildChips = function(){ _bc(); renderMixGraph(); syncSymMode(); };
 
     /* ---------- symptom search filter + reset ---------- */
     function symNorm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -1381,7 +1381,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       var nf = $("symNone"); if(nf) nf.classList.toggle("hidden", !(q && shown === 0));
     }
     function resetCheck(){
-      state.sym.clear(); state.danger.clear(); state.cond.clear(); state.med.clear(); state.allergy.clear();
+      state.sym.clear(); state.danger.clear(); state.cond.clear(); state.med.clear(); state.allergy.clear(); state.multiSym = false;
       state.age = "adult";
       state.bodySel.clear(); state.bodyZoom = null; state.bodyInside = false;
       state.symQ = ""; var ss = $("symSearch"); if(ss) ss.value = "";
@@ -1389,7 +1389,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       $("results").innerHTML = "";
       ["step2Fold", "step3Fold", "bodyFold"].forEach(function(id){ var f = $(id); if(f) f.removeAttribute("open"); });
       buildChips(); renderBodyAll();
-      var h = document.querySelector('[data-i18n="s1t"]');
+      var h = $("s1tSpan");
       if(h) h.scrollIntoView({behavior:"smooth", block:"start"});
     }
     function syncRunBar(){
@@ -1397,17 +1397,64 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       bar.style.display = $("view-check").classList.contains("active") ? "" : "none";
     }
 
+    /* ---------- symptom picker modes (2026-12-27) ----------
+       Default (single): tapping a symptom tile shows its results at once.
+       Multi is an explicit mode: a toggle switches back to multi-select
+       plus the "Show options" button, and results then highlight the
+       candidates that cover every selected symptom. */
+    var _resNoScroll = false;
+    function runCheckNS(){ _resNoScroll = true; runCheck(); }
+    function refreshResultsNS(){
+      if(state.multiSym || state.sym.size !== 1) return;
+      var box = $("results"); if(!box || !box.innerHTML) return;
+      runCheckNS();
+    }
+    function pickSym(sid, ns){
+      if(state.multiSym){
+        state.sym.has(sid) ? state.sym.delete(sid) : state.sym.add(sid);
+        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        return;
+      }
+      if(state.sym.size === 1 && state.sym.has(sid)){
+        state.sym.clear();
+        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        $("results").innerHTML = "";
+        return;
+      }
+      state.sym = new Set([sid]);
+      buildChips(); renderBodyGeneral(); renderBodyPanel();
+      if(ns) runCheckNS(); else runCheck();
+    }
+    function syncSymMode(){
+      var b = $("symMultiBtn"); if(b) b.setAttribute("aria-pressed", state.multiSym ? "true" : "false");
+      var rc = $("runCheck"); if(rc) rc.style.display = state.multiSym ? "" : "none";
+      var h = $("s1tSpan");
+      if(h){ var k = state.multiSym ? "s1t" : "s1tOne"; if(h.getAttribute("data-i18n") !== k) h.setAttribute("data-i18n", k); h.textContent = t(k); }
+      var hint = $("s1hP");
+      if(hint){ var k2 = state.multiSym ? "s1hMulti" : "s1h"; if(hint.getAttribute("data-i18n") !== k2) hint.setAttribute("data-i18n", k2); hint.textContent = t(k2); }
+    }
+    function setMultiSym(on){
+      state.multiSym = !!on;
+      if(!state.multiSym){
+        if(state.sym.size > 1){ var first = state.sym.values().next().value; state.sym = new Set([first]); }
+        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        if(state.sym.size === 1) runCheckNS(); else $("results").innerHTML = "";
+      }
+      syncSymMode();
+    }
+
     /* ---------- symptom check ---------- */
     function runCheck(){
       if (!extraMerged.guide || !extraMerged.detail || !extraMerged.ing || !extraMerged.core || !extraMerged.selfcare) { Promise.all([ensureExtra("guide"), ensureExtra("detail"), ensureExtra("ing"), ensureExtra("core"), ensureExtra("selfcare")]).then(function(){ runCheck(); }); return; }
+      var _ns = _resNoScroll; _resNoScroll = false;
       var box = $("results"); box.innerHTML = "";
       if(state.danger.size > 0){
         box.innerHTML = '<div class="alert ng"><b>'+esc(t("dangerT"))+'</b>'+esc(t("dangerB"))+'<p style="margin:8px 0 0"><b>'+esc(L(EMERG[COUNTRY]))+'</b></p></div>';
-        box.scrollIntoView({behavior:"smooth", block:"start"}); return;
+        if(!_ns) box.scrollIntoView({behavior:"smooth", block:"start"}); return;
       }
       if(state.sym.size === 0){
         box.innerHTML = '<div class="alert warn"><b>'+esc(t("noSym"))+'</b></div>';
-        box.scrollIntoView({behavior:"smooth", block:"start"}); return;
+        if(!_ns) box.scrollIntoView({behavior:"smooth", block:"start"}); return;
       }
       var html = "";
       var reds = [];
@@ -1447,14 +1494,15 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         captureMemo45([]);
         html += memoBtnHtml45();
         html += '<div class="alert plain"><b>' + esc(t("safeNetT")) + '</b>' + esc(t("safeNetB")) + '</div>';
-        box.innerHTML = html; bindDetailButtons(box); box.scrollIntoView({behavior:"smooth", block:"start"}); return;
+        box.innerHTML = html; bindDetailButtons(box); if(!_ns) box.scrollIntoView({behavior:"smooth", block:"start"}); return;
       }
       var _symBackup = state.sym;
       if(guideSyms.length) state.sym = new Set(drugSyms);
       if(state.age === "neonate"){
         html += '<div class="alert ng"><b>' + esc(t("ageGateT")) + '</b>' + esc(t("ageGateB")) + '</div><div class="alert plain"><b>' + esc(t("safeNetT")) + '</b>' + esc(t("safeNetB")) + '</div>';
-        state.sym = _symBackup; box.innerHTML = html; bindDetailButtons(box); box.scrollIntoView({behavior:"smooth", block:"start"}); return;
+        state.sym = _symBackup; box.innerHTML = html; bindDetailButtons(box); if(!_ns) box.scrollIntoView({behavior:"smooth", block:"start"}); return;
       }
+      var drugCount = state.sym.size;
       var candMap = {};
       state.sym.forEach(function(sid){
         ING.forEach(function(g){ if(!g.noCandidate && g.treats.indexOf(sid) >= 0){
@@ -1495,17 +1543,21 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         var ga = a.av==="rx"||a.av==="none" ? 1 : 0, gb = b.av==="rx"||b.av==="none" ? 1 : 0;
         if(ga!==gb) return ga-gb;
         if(avRank[a.av]!==avRank[b.av]) return avRank[a.av]-avRank[b.av];
-        return stRank[a.ev.status]-stRank[b.ev.status];
+        if(stRank[a.ev.status]!==stRank[b.ev.status]) return stRank[a.ev.status]-stRank[b.ev.status];
+        if(state.multiSym && drugCount >= 2) return b.syms.length - a.syms.length;
+        return 0;
       });
       var hasApap = false;
       var buyList = list.filter(function(c){ return c.ev.status !== "ng" && c.av !== "rx" && c.av !== "none"; });
       var rxList = list.filter(function(c){ return c.av === "rx" || c.av === "none"; });
       var ngList = list.filter(function(c){ return c.ev.status === "ng" && c.av !== "rx" && c.av !== "none"; });
+      var commonList = (state.multiSym && drugCount >= 2) ? buyList.filter(function(c){ return c.syms.length === drugCount; }) : [];
       function candCard(c, mode){
         var g = c.ing;
+        var isCommon = state.multiSym && drugCount >= 2 && mode !== "ng" && c.syms.length === drugCount;
         if(g.id==="acetaminophen") hasApap = true;
         html += '<div class="rescard'+(c.ev.status==="ng"?' avoid':'')+'">';
-        html += '<div class="reshead"><div><div class="nm">'+esc(L(g.name))+'</div><div class="en">'+esc(g.name.en)+'</div></div>'+statusBadge(c.ev.status)+'</div>';
+        html += '<div class="reshead"><div><div class="nm">'+esc(L(g.name))+'</div><div class="en">'+esc(g.name.en)+'</div></div>'+(isCommon ? '<span class="commonbadge">'+esc(t("commonBadge"))+'</span>' : '')+statusBadge(c.ev.status)+'</div>';
         html += '<div class="availrow">'+availBadge(c.av);
         if(c.av==="rx"||c.av==="none") html += '<span style="font-size:.85rem;font-weight:700;color:var(--ng)">'+esc(t("notAvail"))+'</span>';
         html += '</div>';
@@ -1529,6 +1581,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         html += '<button class="detail-link" type="button" data-detail="'+g.id+'">'+esc(t("detailBtn"))+'</button>';
         html += '</div>';
       }
+      if(commonList.length){ html += '<div class="alert plain"><b>'+esc(t("commonT"))+'</b><br>'+esc(t("commonNote")).split("{n}").join(commonList.length)+'</div>'; }
       html += '<h2 class="sec" style="margin-top:6px">'+esc(t("resT"))+'（'+esc(L(COUNTRIES[COUNTRY]))+'）</h2><p class="hint">'+esc(t("resNote"))+'</p>';
       if(buyList.length){ buyList.forEach(function(c){ candCard(c, "buy"); }); } else { html += '<p class="hint">'+esc(t("noCandT"))+'</p>'; }
       if(rxList.length){ html += '<h2 class="sec" style="margin-top:14px">'+esc(t("rxGroupT"))+'（'+esc(L(COUNTRIES[COUNTRY]))+'）</h2><p class="hint">'+esc(t("rxGroupNote"))+'</p>'; rxList.forEach(function(c){ candCard(c, "rx"); }); }
@@ -1554,11 +1607,13 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
            into full and thin tiers, which is what the 2026-12-21 correction
            ordered removed. */
         lib.forEach(function(x){ full.push(x); });
+        if (state.multiSym && selArr.length >= 2) full.sort(function(a, b){ var ca = selArr.filter(function(sid){ return (XSYM[a.id]||[]).indexOf(sid) >= 0; }).length; var cb = selArr.filter(function(sid){ return (XSYM[b.id]||[]).indexOf(sid) >= 0; }).length; return cb - ca; });
         if (full.length) {
           html += '<h2 class="sec" style="margin-top:14px">' + esc(t("resFullT")) + '</h2><p class="hint">' + esc(t("resFullNote")) + '</p>';
           full.forEach(function(x){
             var xav = xAv(x, COUNTRY); var xcode = xav ? xAvailCode(xav.s) : "unknown";
-            html += '<div class="rescard"><div class="reshead"><div><div class="nm">' + esc(xName(x)) + '</div><div class="en">' + esc(x.en || "") + '</div></div></div>'
+            var xc = (state.multiSym && selArr.length >= 2 && selArr.every(function(sid){ return (XSYM[x.id]||[]).indexOf(sid) >= 0; })) ? '<span class="commonbadge">' + esc(t("commonBadge")) + '</span>' : '';
+            html += '<div class="rescard"><div class="reshead"><div><div class="nm">' + esc(xName(x)) + '</div><div class="en">' + esc(x.en || "") + '</div></div>' + xc + '</div>'
               + '<div class="availrow">' + availBadge(xcode) + ((xcode === "rx" || xcode === "none") ? '<span style="font-size:.85rem;font-weight:700;color:var(--ng)">' + esc(t("notAvail")) + '</span>' : '') + '</div>'
               + '<p class="why"><span class="lbl">' + esc(t("whyLbl")) + '</span>' + esc(XSA(x.eff || []).join(JSEP())) + '</p>'
               + (x.dose ? '<div class="dose-line"><b>' + esc(t("doseLbl")) + '</b>' + esc(XS(x.dose)) + '</div>' : '')
@@ -1576,7 +1631,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       state.sym = _symBackup;
       box.innerHTML = html;
       bindDetailButtons(box);
-      box.scrollIntoView({behavior:"smooth", block:"start"});
+      if(!_ns) box.scrollIntoView({behavior:"smooth", block:"start"});
     }
 
     /* ---------- library ---------- */
@@ -2760,6 +2815,7 @@ return out;
       });
     });
     $("runCheck").addEventListener("click", runCheck);
+    var _smb = $("symMultiBtn"); if(_smb) _smb.addEventListener("click", function(){ setMultiSym(!state.multiSym); });
     $("resetCheck").addEventListener("click", resetCheck);
     $("symSearch").addEventListener("input", function(e){ state.symQ = e.target.value; applySymFilter(); });
     var mixSearchEl = $("mixSearch");

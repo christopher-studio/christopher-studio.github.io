@@ -230,6 +230,7 @@
       .carebadge.lv1{ background:var(--ok-bg); color:var(--ok); }
       .carebadge.lv2{ background:var(--warn-bg); color:var(--warn); }
       .carebadge.lv3{ background:var(--ng-bg); color:var(--ng); }
+      .commonbadge{ display:inline-block; font-size:.72rem; font-weight:800; border-radius:999px; padding:2px 8px; background:var(--accent); color:var(--accent-ink); white-space:nowrap; align-self:center; }
       .caresrc{ display:block; margin-top:3px; font-size:.76rem; color:var(--ink2); }
       .dose-line{ margin-top:10px; font-size:.88rem; background:var(--surface2); border-radius:8px; padding:8px 10px; }
       .dose-line b{ font-size:.78rem; display:block; color:var(--ink2); }
@@ -661,9 +662,10 @@
         </details>
 
         <div id="emergBar45"></div>
-        <h2 class="sec"><span class="n">1</span><span data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
+        <h2 class="sec"><span class="n">1</span><span id="s1tSpan" data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
         <input class="search" id="symSearch" type="search" data-i18n-ph="symSearchPh" placeholder="症状名で検索（例：頭痛、かぜ）" autocomplete="off" />
-        <p class="hint" data-i18n="s1h">いま一番つらい症状をタップしてください。</p>
+        <p class="hint" id="s1hP" data-i18n="s1h">いま一番つらい症状をタップしてください。</p>
+        <div style="margin:0 0 10px"><button type="button" class="chip small" id="symMultiBtn" aria-pressed="false" data-i18n="multiSymT">複数を選ぶ</button></div>
         <div class="chips symgrid" id="symChips"></div>
         <div class="alert warn hidden" id="symNone" style="margin-top:10px"><b data-i18n="symSearchNone">合う症状が見つかりませんでした</b></div>
 
