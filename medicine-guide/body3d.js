@@ -262,7 +262,10 @@ window.Body3DViewer = (function () {
     var fill = new THREE.DirectionalLight(0xffffff, 0.22);
     fill.position.set(150, -600, 600); scene.add(fill);
 
-    /* shared explode uniforms */
+    /* shared explode uniforms. EXPLODE_MAX scales the baked per-structure
+       offsets (aOff/aOffB are full-strength at slider=1 in the pack data);
+       2.0 doubles the maximum spread (owner request 2026-12-26). */
+    var EXPLODE_MAX = 2.0;
     var U = {
       uExplode: { value: 0 },
       uMixA: { value: 1 },
@@ -574,7 +577,9 @@ window.Body3DViewer = (function () {
       return 430;
     }
     function clampRadius(r) {
-      return Math.max(minRadius(), Math.min(4200, r));
+      /* max zoom-out raised 4200 -> 5200 (2026-12-26) so the fully
+         exploded body (EXPLODE_MAX 2.0) still fits in frame. */
+      return Math.max(minRadius(), Math.min(5200, r));
     }
     function applyCam() {
       if (!cam) return;
@@ -860,7 +865,7 @@ window.Body3DViewer = (function () {
     });
     explodeEl.addEventListener('input', function () {
       explode = explodeEl.value / 100;
-      U.uExplode.value = explode;
+      U.uExplode.value = explode * EXPLODE_MAX;
       lastInteract = performance.now();
       requestRender();
     });
@@ -1238,7 +1243,7 @@ window.Body3DViewer = (function () {
       select: select,
       setExplode: function (v) {
         explode = v; explodeEl.value = Math.round(v * 100);
-        U.uExplode.value = v; requestRender();
+        U.uExplode.value = v * EXPLODE_MAX; requestRender();
       },
       setMode: function (m) {
         explodeMode = m; applyExplodeMix(); requestRender();
