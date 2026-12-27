@@ -72,8 +72,41 @@
     loading=new Promise(function(res,rej){
       var sc=document.createElement('script');
       sc.src='portal-index.js';
-      sc.onload=function(){ var ex=document.createElement('script'); ex.src='portal-index-ext.js'; ex.onload=ex.onerror=function(){ var d=window.__PORTAL_INDEX__||null; var e=window.__PORTAL_INDEX_EXT__; if(d&&e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } } data=d; if(data){ dataFull=true; res(data); } else rej(new Error('no index')); }; document.head.appendChild(ex); };
       sc.onerror=rej;
+      sc.onload=function(){
+        /* speed round2 (2026-12-26): portal-index.js is now a chunk
+           registry; the per-room chunks load in parallel and assemble
+           into the same __PORTAL_INDEX__ object the monolith defined.
+           The ext merge rule is unchanged (existing keys win). */
+        var files=window.__PORTAL_INDEX_CHUNKS__||[];
+        var total=files.length+1, done=0, dead=false;
+        function fail(){ if(!dead){ dead=true; rej(new Error('index chunk')); } }
+        function step(){
+          if(dead) return;
+          if(++done<total) return;
+          var P=window.__PORTAL_INDEX_PARTS__||{};
+          var d={};
+          Object.keys(P).forEach(function(k){
+            var parts=P[k].slice().sort(function(a,b){ return a[0]-b[0]; });
+            var v=parts.length?parts[0][1]:null;
+            if(Array.isArray(v)){ v=[]; parts.forEach(function(p){ v=v.concat(p[1]); }); }
+            d[k]=v;
+          });
+          var e=window.__PORTAL_INDEX_EXT__;
+          if(e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } }
+          window.__PORTAL_INDEX__=d;
+          data=d;
+          if(data){ dataFull=true; res(data); } else rej(new Error('no index'));
+        }
+        files.forEach(function(f){
+          var c=document.createElement('script'); c.src=f;
+          c.onload=step; c.onerror=fail;
+          document.head.appendChild(c);
+        });
+        var ex=document.createElement('script'); ex.src='portal-index-ext.js';
+        ex.onload=step; ex.onerror=step;
+        document.head.appendChild(ex);
+      };
       document.head.appendChild(sc);
     });
     return loading;
