@@ -2032,5 +2032,18 @@ window.SOUND_MEDIA_USE = {
    "source": "Wikipedia 'Fallout: New Vegas'",
    "sourceUrl": "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
   }
+ ],
+ "325": [
+  {
+   "kind": "anime",
+   "work": "The Apothecary Diaries: The Late Lady's Treasure",
+   "workJa": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+   "year": 2026,
+   "animeId": "w500",
+   "animeTmdbId": 1566920,
+   "note": "『劇場版 薬屋のひとりごと 亡妃の秘宝』主題歌。ANIME 室の作品データ（w500）と相互参照。",
+   "source": "オリコンニュース",
+   "sourceUrl": "https://www.oricon.co.jp/news/2497592/full/"
+  }
  ]
 };
