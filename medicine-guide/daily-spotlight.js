@@ -1,9 +1,12 @@
 /* MEDICINE — 今日の成分 (daily spotlight, C-fill 2026-12-26).
    Same grammar as FILM 今日の一本 / BRAIN 今日の知識: one core
-   ingredient chosen deterministically by the local date seed, shown
-   right after the tab bar, tap lands on that ingredient's detail via
-   the room's own openDetail(id). Pool = window.__ING__, the room's
-   canonical core-ingredient data only; no new facts. Added file only. */
+   ingredient chosen deterministically by the local date seed, tap
+   lands on that ingredient's detail via the room's own
+   openDetail(id). Pool = window.__ING__, the room's canonical
+   core-ingredient data only; no new facts. Added file only.
+   Placement (2026-12-28, owner request): shown ONLY inside the
+   学ぶ view (#view-study), as its first block — no longer after
+   the tab bar, so it never appears on the symptom-check view. */
 (function () {
   'use strict';
   var T = {
@@ -32,8 +35,8 @@
   function build() {
     var DATA = window.__ING__ || [];
     if (!DATA.length) return false;
-    var tabs = document.querySelector('.tabs');
-    if (!tabs || !tabs.parentNode) return false;
+    var study = document.getElementById('view-study');
+    if (!study) return false;
     if (document.getElementById('dailySpotlight')) return true;
     var L = lang();
     var g = DATA[seedIndex(DATA.length)];
@@ -50,7 +53,7 @@
       (gloss ? '<span style="display:block;margin-top:4px;font-size:14px;color:var(--ink2,#4A5265)">' + esc(gloss) + '</span>' : '') +
       '<span style="display:block;margin-top:9px;font-size:12px;color:var(--ink2,#4A5265)">' + esc(T.sub[L]) + '</span>' +
       '</button>';
-    tabs.parentNode.insertBefore(el, tabs.nextSibling);
+    study.insertBefore(el, study.firstChild);
     document.getElementById('dsGo').addEventListener('click', function () {
       if (typeof window.openDetail === 'function') window.openDetail(g.id);
     });

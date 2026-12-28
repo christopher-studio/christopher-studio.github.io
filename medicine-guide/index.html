@@ -69,7 +69,7 @@
         font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
         line-height:1.65; font-size:16px;
       }
-      .wrap{ max-width:860px; margin:0 auto; padding:18px 16px calc(110px + env(safe-area-inset-bottom, 0px)); }
+      .wrap{ max-width:860px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); }
       .lat{ font-family:"Archivo","Zen Kaku Gothic New",sans-serif; letter-spacing:.02em; }
 
       /* ---------- intro ---------- */
@@ -82,6 +82,19 @@
       .intro h1{ font-size:1.28rem; margin:2px 0 4px; font-weight:900; line-height:1.35; }
       .intro p{ margin:0; color:var(--ink2); font-size:.92rem; }
       .langrow{ display:flex; justify-content:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+      /* Phone widths: keep country/language side by side on one row —
+         the selects shrink (min-width:0) instead of wrapping into a
+         cramped stack under the status bar. */
+      @media (max-width:560px){
+        /* Site-only addition (not in the app build): the STUDIO fixed
+           account button (#studio-acct-btn, left 10-50px) would cover
+           the start of the country label once the row stretches full
+           width, so the row starts right of the button. */
+        .langrow{ flex-wrap:nowrap; gap:10px; padding-left:44px; }
+        .langrow .sellabel{ flex:1 1 0; min-width:0; }
+        .langrow .sellabel > span{ flex:0 0 auto; }
+        .langrow .selbox{ flex:1 1 auto; min-width:0; width:100%; }
+      }
       .sellabel{ display:inline-flex; align-items:center; gap:7px; font-size:.85rem; font-weight:700; color:var(--ink2); }
       .selbox{
         font:inherit; font-size:.92rem; font-weight:700; color:var(--ink); background:var(--surface);
