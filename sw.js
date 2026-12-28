@@ -394,7 +394,26 @@
    the CORE list and the 48 split files join the FULL list.
    The monolith files themselves stay in the repository for
    compatibility until the split build is confirmed live.
-   VERSION stays "v6" for the same reason as above. */
+   VERSION stays "v6" for the same reason as above.
+
+   Speed round3 (2026-12-27): the owner reported that reopening
+   the app still took long to reach the portal and that every
+   card was slow, with the library at 99% (17,345 of 17,346).
+   Measured on the real code path (populated-cache harness, CPU
+   x4): a single ignoreSearch cache match on the populated
+   library cost ~2.6-6.4s against ~0.1-0.2s for an exact match,
+   and the first stored-set enumeration of a worker lifetime
+   cost ~39s (cold) / ~5s (warm) — with every subresource of the
+   reopen blocked behind it. Three handler/machinery changes,
+   no list or cache-name changes, VERSION stays "v6" so the
+   owner's saved library survives: (1) fetch handlers match
+   exact-first with the ignoreSearch match kept as fallback
+   (matchStored); (2) the stored-set memo is persisted as a
+   list-index bitset snapshot and rebuilt from it on worker
+   start, with fresh enumeration kept for explicit download
+   starts, the DONE decision, and a 24h age cap; (3) the round's
+   queue/count loops read the memoised href arrays instead of
+   constructing a URL per entry per round. */
 var VERSION = "v6";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
@@ -503,6 +522,23 @@ function trackForeground(p) {
   return p;
 }
 
+/* Match fast path (speed round3, 2026-12-27): on a library of
+   ~17,000 entries an ignoreSearch match has to scan the cache
+   (measured in Chromium at ~2.6-6.4s per match on a populated
+   library, against ~0.1-0.2s for an exact match; the same
+   enumeration-class cost the stored-set memo below exists to
+   avoid). Almost every request this worker serves carries no
+   query string, so try the exact match first and keep the
+   ignoreSearch match as the fallback for the few query-carrying
+   requests (font CSS, cache-busted polls): the stored copy found
+   is the same one either way, only the common path gets cheap. */
+function matchStored(req) {
+  return caches.match(req).then(function (hit) {
+    if (hit) return hit;
+    return caches.match(req, { ignoreSearch: true });
+  });
+}
+
 function networkFirst(ev, req) {
   noteForeground();
   var fetched = fetch(req).then(function (res) {
@@ -514,7 +550,7 @@ function networkFirst(ev, req) {
     return res;
   });
   return fetched.catch(function () {
-    return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    return matchStored(req).then(function (hit) {
       if (hit) return hit;
       return Response.error();
     });
@@ -548,7 +584,7 @@ function staleWhileRevalidateDoc(ev, req) {
     }
     return res;
   });
-  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+  return matchStored(req).then(function (hit) {
     if (hit) {
       ev.waitUntil(fetched.catch(function () { return null; }));
       return hit;
@@ -681,7 +717,7 @@ function putVerified(cacheName, req, res) {
    good copy replaces a bad one and a bad copy never lands. */
 function staleWhileRevalidate(ev, req, cacheName, trim) {
   noteForeground();
-  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+  return matchStored(req).then(function (hit) {
     var refresh = fetch(req).then(function (res) {
       if (res && (res.ok || res.type === "opaque")) {
         var p = putVerified(cacheName, req, res);
@@ -728,7 +764,7 @@ function isMediaReq(req, url) {
    probe, exactly like the SWR path), so a bad copy never lands. */
 function cacheFirstMedia(ev, req, cacheName, trim) {
   noteForeground();
-  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+  return matchStored(req).then(function (hit) {
     if (hit) return hit;
     return fetch(req).then(function (res) {
       if (res && (res.ok || res.type === "opaque")) {
@@ -18129,6 +18165,8 @@ var FULL_MARKER = "/__studio-full-started-v5";
 var FULL_CARRYOVER = "/__studio-full-carryover-v5";
 var PRECACHE_STATE_BACKUP = "/__studio-precache-state-backup-v5.json";
 var PRECACHE_SIZES = "/__studio-precache-sizes-v5.json";
+var PRECACHE_SETSNAP = "/__studio-precache-setsnap-v6.json";
+var SETSNAP_MAX_AGE_MS = 24 * 3600 * 1000;
 var PRECACHE_BUDGET_MS = 20000;
 var PRECACHE_CONCURRENCY = 8;
 var PRECACHE_MAX_ATTEMPTS = 3;
@@ -18165,8 +18203,94 @@ function hrefOf(u) {
    100%. */
 var storedMemo = null;
 
+/* Stored-set snapshot (speed round3, 2026-12-27): the memo dies
+   with the worker, and iOS parks the worker between pages, so the
+   first round of nearly every visit paid a full keys()
+   enumeration of the ~17,000-entry library before it could do
+   anything — while every fetch the page was waiting on queued
+   behind the same storage (in the round3 harness the reopen's
+   subresources all sat blocked for the length of one enumeration,
+   ~15s at CPU x4). The snapshot persists the memo as two bitsets
+   over the current lists (bit i = list entry i is stored), written
+   whenever a fresh enumeration completes and refreshed at the end
+   of every round from the memo the round itself maintained. A
+   worker that finds a snapshot whose list totals still match
+   rebuilds the memo from it in milliseconds. Staleness stays
+   inside what the memo already tolerates: an entry stored since
+   the snapshot may be re-fetched once by the next round (a wasted
+   download, never a wrong count — the ledger counts are the
+   rounds' own, not the memo's), and an entry evicted since the
+   snapshot is caught by the fresh enumeration that still guards
+   the DONE decision, by an explicit download start (which always
+   enumerates fresh, see precacheRound), and by the snapshot's
+   24h age cap. */
+function packBits(hrefs, set) {
+  var bytes = new Uint8Array(Math.ceil(hrefs.length / 8));
+  for (var i = 0; i < hrefs.length; i++) {
+    if (set[hrefs[i]]) bytes[i >> 3] |= (1 << (i & 7));
+  }
+  var s = "";
+  for (var j = 0; j < bytes.length; j += 8192) {
+    s += String.fromCharCode.apply(null, bytes.subarray(j, j + 8192));
+  }
+  return btoa(s);
+}
+function unpackBits(b64, hrefs, set) {
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  for (var j = 0; j < hrefs.length; j++) {
+    if (bytes[j >> 3] & (1 << (j & 7))) set[hrefs[j]] = 1;
+  }
+}
+function writeSetsSnapshot(sets) {
+  try {
+    var lh = getListHrefs();
+    var body = JSON.stringify({
+      v: 1, at: Date.now(),
+      core: PRECACHE_URLS.length, full: PRECACHE_FULL_URLS.length,
+      xdom: PRECACHE_XDOM_URLS.length,
+      same: packBits(lh.core.concat(lh.full), sets.same),
+      xdom: packBits(lh.xdom, sets.xdom)
+    });
+    return caches.open(CORE).then(function (c) {
+      return c.put(PRECACHE_SETSNAP, new Response(body, {
+        headers: { "Content-Type": "application/json" }
+      }));
+    }).catch(function () {});
+  } catch (e) { return Promise.resolve(); }
+}
+function readSetsSnapshot() {
+  return caches.open(CORE).then(function (c) {
+    return c.match(PRECACHE_SETSNAP).then(function (r) {
+      if (!r) return null;
+      return r.json().then(function (j) {
+        if (!j || j.core !== PRECACHE_URLS.length ||
+            j.full !== PRECACHE_FULL_URLS.length ||
+            j.xdom !== PRECACHE_XDOM_URLS.length ||
+            !(Date.now() - (j.at || 0) < SETSNAP_MAX_AGE_MS)) return null;
+        var lh = getListHrefs();
+        var sets = { same: {}, xdom: {} };
+        unpackBits(j.same, lh.core.concat(lh.full), sets.same);
+        unpackBits(j.xdom, lh.xdom, sets.xdom);
+        return sets;
+      }).catch(function () { return null; });
+    });
+  }).catch(function () { return null; });
+}
+
 function storedSets(fresh) {
   if (storedMemo && !fresh) return Promise.resolve(storedMemo);
+  if (!fresh && !storedMemo) {
+    return readSetsSnapshot().then(function (snap) {
+      if (snap) { storedMemo = snap; return snap; }
+      return enumerateStoredSets();
+    });
+  }
+  return enumerateStoredSets();
+}
+
+function enumerateStoredSets() {
   return caches.keys().then(function (names) {
     var sets = { same: {}, xdom: {} };
     function collect(name, into) {
@@ -18186,7 +18310,11 @@ function storedSets(fresh) {
       else if (n.indexOf("studio-xdom-") === 0) jobs.push(collect(n, sets.xdom));
       else if (n.indexOf("arcade-pwa-") === 0) jobs.push(collect(n, sets.same));
     });
-    return Promise.all(jobs).then(function () { storedMemo = sets; return sets; });
+    return Promise.all(jobs).then(function () {
+      storedMemo = sets;
+      writeSetsSnapshot(sets);
+      return sets;
+    });
   }).catch(function () { return storedMemo || { same: {}, xdom: {} }; });
 }
 
@@ -18532,6 +18660,11 @@ function precacheRound(navReq, startFull) {
      on. */
   if (precacheRunning) return Promise.resolve();
   if (navReq && navReq.mode !== "navigate") return Promise.resolve();
+  /* An explicit download start (the button, or a start pressed
+     during an earlier round) always enumerates fresh: the reader
+     just asked for the real state of the library, and the stored
+     -set snapshot may lag it (speed round3, 2026-12-27). */
+  var explicitStart = !!(startFull || fullStartPending);
   precacheRunning = true;
   var roundHadWork = false, roundNetErr = false;
   return caches.open(CORE).then(function (c) {
@@ -18837,7 +18970,7 @@ function precacheRound(navReq, startFull) {
              and updated on every store this worker makes; the fresh
              enumeration still guards the DONE decision below, where
              being wrong would fake a 100%. */
-          return storedSets(false);
+          return storedSets(explicitStart);
         }).then(function (sets) {
           /* Priority order (owner request, 2026-12-25): what the
              reader is looking at — and is most likely to open next —
@@ -18866,15 +18999,16 @@ function precacheRound(navReq, startFull) {
             } catch (e) { return ""; }
           }
           var qHome = [], qCore = [], qFull = [], qXdom = [];
-          PRECACHE_URLS.forEach(function (u) {
-            if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) {
+          var lhQ = getListHrefs();
+          PRECACHE_URLS.forEach(function (u, i) {
+            if (state.givenUp.indexOf(u) < 0 && !sets.same[lhQ.core[i]]) {
               var it = { cache: CORE, u: u, noCors: false };
               if (homeRoom && roomOf(u) === homeRoom) qHome.push(it); else qCore.push(it);
             }
           });
           if (state.fullStarted) {
-            PRECACHE_FULL_URLS.forEach(function (u) {
-              if (state.givenUp.indexOf(u) < 0 && !sets.same[hrefOf(u)]) {
+            PRECACHE_FULL_URLS.forEach(function (u, i) {
+              if (state.givenUp.indexOf(u) < 0 && !sets.same[lhQ.full[i]]) {
                 var it2 = { cache: CORE, u: u, noCors: false };
                 if (homeRoom && roomOf(u) === homeRoom) qHome.push(it2); else qFull.push(it2);
               }
@@ -18896,8 +19030,8 @@ function precacheRound(navReq, startFull) {
              verification, 2026-12-22). The completion decision
              below still uses a fresh enumeration, never these. */
           var cntCore = 0, cntFull = 0;
-          PRECACHE_URLS.forEach(function (u) { if (sets.same[hrefOf(u)]) cntCore++; });
-          PRECACHE_FULL_URLS.forEach(function (u) { if (sets.same[hrefOf(u)]) cntFull++; });
+          PRECACHE_URLS.forEach(function (u, i) { if (sets.same[lhQ.core[i]]) cntCore++; });
+          PRECACHE_FULL_URLS.forEach(function (u, i) { if (sets.same[lhQ.full[i]]) cntFull++; });
           PRECACHE_XDOM_URLS.forEach(function (u) { if (sets.xdom[u]) cntFull++; });
           state.counts = { coreSaved: cntCore, fullSaved: cntFull, rooms: roomCounts(sets) };
           /* Sizes sweep (2026-12-23): files stored before size
@@ -19022,7 +19156,10 @@ function precacheRound(navReq, startFull) {
       });
     });
   }).catch(function () {}).then(function () {
-    return writeProgressSnapshot();
+    return writeProgressSnapshot().then(function () {
+      if (storedMemo) return writeSetsSnapshot(storedMemo);
+      return null;
+    });
   }).then(function () {
     precacheRunning = false;
     /* A start that arrived mid-round chains a fresh round at once,
