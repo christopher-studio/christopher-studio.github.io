@@ -314,8 +314,6 @@
       bodyNote:{ja:"候補を表示する前に、この下の「危険なサイン」と「あなたの状態」の確認が安全判定に必要です。", en:"Before showing options, the danger-sign check and 'About you' below are needed for the safety judgement.", ko:"후보를 표시하기 전에 아래의 '위험 신호'와 '본인의 상태' 확인이 안전 판정에 필요합니다.", es:"Antes de mostrar las opciones, se necesita la revisión de señales de peligro y «Sobre ti» de abajo para el juicio de seguridad.", fr:"Avant d'afficher les options, la vérification des signes de danger et « À propos de vous » ci-dessous sont nécessaires pour le jugement de sécurité.", zh:"在显示候选之前，需要先完成下方的「危险信号」和「你的情况」确认，以进行安全判定。", zht:"在顯示候選之前，需要先完成下方的「危險信號」和「你的情況」確認，以進行安全判定。", pt:"Antes de mostrar as opções, a verificação de sinais de perigo e 'Sobre você' abaixo são necessárias para o julgamento de segurança.", de:"Bevor Optionen angezeigt werden, sind die Prüfung der Warnzeichen und 'Über Sie' unten für die Sicherheitsbewertung erforderlich.", it:"Prima di mostrare le opzioni, sono necessari il controllo dei segnali di pericolo e «Su di te» qui sotto per la valutazione di sicurezza."},
       bodyGo:{ja:"確認ステップへ進む", en:"Go to the check steps", ko:"확인 단계로 이동", es:"Ir a los pasos de revisión", fr:"Aller aux étapes de vérification", zh:"前往确认步骤", zht:"前往確認步驟", pt:"Ir para as etapas de verificação", de:"Zu den Prüfschritten", it:"Vai ai passaggi di controllo"},
       bodyListT:{ja:"部位リスト（文字から選ぶ）", en:"Body-part list (choose by name)", ko:"부위 목록 (글로 선택)", es:"Lista de partes del cuerpo (elegir por nombre)", fr:"Liste des parties du corps (choisir par nom)", zh:"部位列表（按名称选择）", zht:"部位列表（依名稱選擇）", pt:"Lista de partes do corpo (escolher pelo nome)", de:"Körperstellen-Liste (nach Name wählen)", it:"Elenco delle parti del corpo (scegli per nome)"},
-      bodyGenT:{ja:"場所では選べない症状", en:"Symptoms not tied to one place", ko:"장소로 고를 수 없는 증상", es:"Síntomas no ligados a un solo lugar", fr:"Symptômes non liés à un seul endroit", zh:"不局限于一个部位的症状", zht:"不侷限於一個部位的症狀", pt:"Sintomas não ligados a um só lugar", de:"Symptome ohne festen Ort", it:"Sintomi non legati a un solo punto"},
-      bodyGenH:{ja:"熱やだるさのように、場所が決まらない症状はこちらから選んでください。", en:"For symptoms without one place — like fever or tiredness — choose here.", ko:"열이나 나른함처럼 장소가 정해지지 않은 증상은 여기서 선택하세요.", es:"Para síntomas sin un lugar fijo, como fiebre o cansancio, elige aquí.", fr:"Pour les symptômes sans endroit précis — comme la fièvre ou la fatigue — choisissez ici.", zh:"对于发烧、乏力等没有固定部位的症状，请在这里选择。", zht:"對於發燒、乏力等沒有固定部位的症狀，請在這裡選擇。", pt:"Para sintomas sem um lugar definido — como febre ou cansaço — escolha aqui.", de:"Für Symptome ohne festen Ort – wie Fieber oder Müdigkeit – wählen Sie hier.", it:"Per sintomi senza un punto preciso, come febbre o stanchezza, scegli qui."},
       viewFront:{ja:"前面", en:"Front", ko:"앞면", es:"Frente", fr:"Avant", zh:"正面", zht:"正面", pt:"Frente", de:"Vorderseite", it:"Davanti"},
       viewBack:{ja:"背面", en:"Back", ko:"뒷면", es:"Espalda", fr:"Dos", zh:"背面", zht:"背面", pt:"Costas", de:"Rückseite", it:"Dietro"},
       viewingBack:{ja:"背中側を見ています", en:"You are looking at the back", ko:"등 쪽을 보고 있습니다", es:"Estás viendo la espalda", fr:"Vous regardez le dos", zh:"当前显示的是背面", zht:"目前顯示的是背面", pt:"Você está vendo as costas", de:"Sie sehen die Rückseite", it:"Stai guardando la schiena"},
@@ -949,7 +947,6 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       epigastrium:"abdomen", umbilicus:"abdomen", abright:"abdomen", ableft:"abdomen", abwhole:"abdomen",
       toes:"foot", sole:"foot", heel:"foot", ankle:"foot"};
     function subById(id){ for(var z in SUBS){ for(var i=0;i<SUBS[z].length;i++) if(SUBS[z][i].id===id) return SUBS[z][i]; } return null; }
-    var GENERAL_SYMS = ["fever","fatigue","nausea","sleepy","insomnia","appetite","hangover","musclepain","irritability","anxiety","commoncold","obesity","winterblues","daysleep","grief","forgetful","stress","adhd","asd","ld","tics","depression","ocd","eating","ptsd","heatstroke","hiccups","foodpoisoning","bruxism","tastesmell","longcovid","enuresis","stutter","presbyopia","hearingloss","dehydration","nightsweats","grayhair","palpitations","grogginess"];
     function organLayer(P){
       var sy = P.shoulderY, hy = P.hipY, hw = P.halfW;
       var chestTop = sy + 6, dia = sy + (hy - sy) * 0.55;
@@ -1366,22 +1363,8 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       }); });
       box.querySelectorAll("[data-blside]").forEach(function(b){ b.addEventListener("click", function(){ selectBodyKey(b.getAttribute("data-blside")); }); });
     }
-    function renderBodyGeneral(){
-      var box = $("bodyGeneral"); if(!box) return;
-      box.innerHTML = "";
-      GENERAL_SYMS.forEach(function(sid){
-        var s = null; SYMPTOMS.forEach(function(x){ if(x.id===sid) s = x; }); if(!s) return;
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "chip tile";
-        b.setAttribute("aria-pressed", state.sym.has(sid) ? "true" : "false");
-        b.innerHTML = symIcon(sid)+'<span class="symlabel"></span>';
-        b.querySelector(".symlabel").textContent = L(s);
-        b.addEventListener("click", function(){ pickSym(sid, true); });
-        box.appendChild(b);
-      });
-    }
     function renderBodyAll(){
-      renderBodySwitch(); renderBodyFig(); renderBodyPanel(); renderBodyConfirm(); renderBodyZoom(); renderBodyList(); renderBodyGeneral();
+      renderBodySwitch(); renderBodyFig(); renderBodyPanel(); renderBodyConfirm(); renderBodyZoom(); renderBodyList();
       updateStepSums();
       var hb = $("heroBanner"); if(hb && !hb.innerHTML) hb.innerHTML = heroBannerSVG();
     }
@@ -1435,17 +1418,17 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
     function pickSym(sid, ns){
       if(state.multiSym){
         state.sym.has(sid) ? state.sym.delete(sid) : state.sym.add(sid);
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         return;
       }
       if(state.sym.size === 1 && state.sym.has(sid)){
         state.sym.clear();
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         $("results").innerHTML = "";
         return;
       }
       state.sym = new Set([sid]);
-      buildChips(); renderBodyGeneral(); renderBodyPanel();
+      buildChips(); renderBodyPanel();
       if(ns) runCheckNS(); else runCheck();
     }
     function syncSymMode(){
@@ -1460,7 +1443,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       state.multiSym = !!on;
       if(!state.multiSym){
         if(state.sym.size > 1){ var first = state.sym.values().next().value; state.sym = new Set([first]); }
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         if(state.sym.size === 1) runCheckNS(); else $("results").innerHTML = "";
       }
       syncSymMode();

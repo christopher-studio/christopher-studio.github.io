@@ -471,10 +471,6 @@
       .bodylist .blname{ flex:1; font-weight:700; font-size:.93rem; background:none; border:0; font:inherit; text-align:left; cursor:pointer; color:var(--ink); padding:8px 4px; min-height:44px; }
       .bodylist .blrow.on .blname{ color:var(--accent); }
       .bodylist .sidebtns{ display:flex; gap:6px; }
-      .symgrid.mini{ grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); }
-      .symgrid.mini .chip.tile{ min-height:112px; }
-      .symgrid.mini .chip.tile svg{ width:64px; height:64px; }
-      .symgrid.mini .chip.tile .picwrap{ width:64px; height:64px; }
       @media (max-width:560px){ .bh-main{ flex-direction:column; } .bh-fig{ flex-basis:230px; width:230px; } .bh-fig:has(.b3s-frame){ flex-basis:auto; width:100%; } .b3s-frame{ height:430px; } }
 
       /* ---------- detail header structure ---------- */
@@ -680,13 +676,6 @@
           <details class="xfold foldplain">
             <summary><span class="ftitle" data-i18n="bodyListT">部位リスト（文字から選ぶ）</span></summary>
             <div class="foldbody"><div id="bodyList"></div></div>
-          </details>
-          <details class="xfold foldplain">
-            <summary><span class="ftitle" data-i18n="bodyGenT">場所では選べない症状</span></summary>
-            <div class="foldbody">
-              <p class="hint" data-i18n="bodyGenH">熱やだるさのように、場所が決まらない症状はこちらから選んでください。</p>
-              <div class="chips symgrid mini" id="bodyGeneral"></div>
-            </div>
           </details>
             </div>
           </details>
