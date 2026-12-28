@@ -795,6 +795,16 @@ window.LayerFSGuard = (function () {
     if (fsViewer) closeFs();
   }
 
+  /* ---------------- public hook for structview.js ----------------
+     The structure-card fullscreen viewer (structview.js) reuses this
+     module's catalogue and viewer instead of building a second 3D stack. */
+  window.__DETAIL3D__ = {
+    has: function (key) { return !!KEYS3D[key]; },
+    create: function (mount, key) { return createViewer(mount, key); },
+    open: function (v) { if (v && !v.open && !v.busy) v.btn.click(); },
+    dispose: function (v) { if (v) { try { v.dispose(); } catch (e) {} } }
+  };
+
   /* ---------------- injection: ingredient details ---------------- */
   function injectDetail(id) {
     if (!id || !KEYS3D[id]) return;

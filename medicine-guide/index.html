@@ -989,6 +989,139 @@
     })();
     </script>
     <script>
+    /* Tab pill slide (2026-12-27): one pill element springs between tabs.
+       Selection state has a single source of truth — aria-selected on
+       .tab, written by the early switcher above, by showView() in the
+       main script, and by programmatic tab.click() calls — so this
+       script only OBSERVES aria-selected (MutationObserver) and never
+       touches view switching itself. The pill lives inside the bar's
+       scroll content (absolute, transform in content coordinates), so
+       horizontal swipe-scrolling of the bar carries it along and the
+       two never fight. Spring integration is an inline expansion of
+       LayerSpring.Spring (layer-library/motion/spring.js): semi-implicit
+       Euler with substeps; velocity carries over on retarget, so rapid
+       switching stays smooth instead of restarting from rest. */
+    (function(){
+      var bar = document.querySelector(".tabs");
+      if (!bar) return;
+      function Spring(value, k, c){
+        this.x = value || 0; this.v = 0; this.target = this.x; this.k = k; this.c = c;
+      }
+      Spring.prototype.set = function(t){ this.target = t; };
+      Spring.prototype.jump = function(v){ this.x = v; this.v = 0; this.target = v; };
+      Spring.prototype.update = function(dt){
+        dt = Math.min(dt, 1/20);
+        var steps = Math.max(1, Math.ceil(dt/0.004)), h = dt/steps, i, f;
+        for (i = 0; i < steps; i++){
+          f = -this.k*(this.x - this.target) - this.c*this.v;
+          this.v += f*h; this.x += this.v*h;
+        }
+        return this.x;
+      };
+      Spring.prototype.settled = function(){
+        return Math.abs(this.x - this.target) < 0.2 && Math.abs(this.v) < 0.2;
+      };
+
+      var pill = document.createElement("span");
+      pill.className = "tab-pill";
+      pill.setAttribute("aria-hidden", "true");
+      bar.insertBefore(pill, bar.firstChild);
+
+      var reduced = false;
+      try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+      function tabs(){ return bar.querySelectorAll(".tab"); }
+      function selected(){
+        var ts = tabs(), i;
+        for (i = 0; i < ts.length; i++) if (ts[i].getAttribute("aria-selected") === "true") return ts[i];
+        return ts[0] || null;
+      }
+      function geom(t){ return { x: t.offsetLeft, y: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight }; }
+
+      var t0 = selected();
+      if (!t0) return;
+      var g0 = geom(t0);
+      var sx = new Spring(g0.x, 300, 32), sw = new Spring(g0.w, 240, 30);
+      var sy = new Spring(g0.y, 300, 32), sh = new Spring(g0.h, 240, 30);
+      var raf = 0, last = 0;
+
+      function clampTargets(){
+        var maxW = bar.scrollWidth || 0;
+        if (maxW > 0){
+          if (sw.target > maxW) sw.target = maxW;
+          if (sx.target < 0) sx.target = 0;
+          if (sx.target > maxW - sw.target) sx.target = Math.max(0, maxW - sw.target);
+        }
+      }
+      function render(){
+        var x = sx.x, maxW = bar.scrollWidth || 0;
+        if (maxW > 0){
+          if (x < 0) x = 0;
+          if (x > maxW - sw.x) x = Math.max(0, maxW - sw.x);
+        }
+        pill.style.transform = "translate(" + x + "px," + sy.x + "px)";
+        pill.style.width = sw.x + "px";
+        pill.style.height = sh.x + "px";
+      }
+      function loop(ts){
+        raf = 0;
+        var dt = last ? (ts - last)/1000 : 0.016;
+        last = ts;
+        sx.update(dt); sw.update(dt); sy.update(dt); sh.update(dt);
+        render();
+        if (!(sx.settled() && sw.settled() && sy.settled() && sh.settled())){
+          raf = requestAnimationFrame(loop);
+        } else {
+          var t = selected();
+          if (t){ var g = geom(t); sx.jump(g.x); sw.jump(g.w); sy.jump(g.y); sh.jump(g.h); render(); }
+          last = 0;
+        }
+      }
+      function kick(){
+        if (reduced){ snap(); return; }
+        if (!raf){ last = 0; raf = requestAnimationFrame(loop); }
+      }
+      function retarget(){
+        var t = selected(); if (!t) return;
+        var g = geom(t);
+        sx.set(g.x); sw.set(g.w); sy.set(g.y); sh.set(g.h);
+        clampTargets();
+        kick();
+      }
+      function snap(){
+        var t = selected(); if (!t) return;
+        var g = geom(t);
+        sx.jump(g.x); sw.jump(g.w); sy.jump(g.y); sh.jump(g.h);
+        render();
+      }
+
+      render();
+      pill.style.opacity = "1";
+      bar.classList.add("pill-on");
+
+      var mo = new MutationObserver(function(muts){
+        for (var i = 0; i < muts.length; i++){
+          if (muts[i].attributeName === "aria-selected"){ retarget(); return; }
+        }
+      });
+      var ts0 = tabs(), i0;
+      for (i0 = 0; i0 < ts0.length; i0++) mo.observe(ts0[i0], { attributes: true, attributeFilter: ["aria-selected"] });
+
+      if (window.ResizeObserver){
+        /* Geometry drift (font swap, label length per language): glide to
+           the corrected geometry via retarget — never snap, so a late
+           font load cannot teleport the pill mid-gesture. */
+        var ro = new ResizeObserver(function(){ retarget(); });
+        ro.observe(bar);
+        var ts1 = tabs(), i1;
+        for (i1 = 0; i1 < ts1.length; i1++) ro.observe(ts1[i1]);
+      }
+      window.addEventListener("resize", snap);
+      window.addEventListener("orientationchange", function(){ setTimeout(snap, 60); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ retarget(); });
+    })();
+    </script>
+    <script>
     /* §42 stale-build self-heal (2026-12-21, recurrence prevention for
        「成分ライブラリまた開けなくなった」): GitHub Pages serves this file
        with Cache-Control max-age=600, and mobile browsers may restore an
@@ -2668,6 +2801,24 @@ details.study-card>summary{flex-wrap:wrap}
 .detail-link{overflow-wrap:break-word}
 </style>
 <style>
+/* tab pill slide (2026-12-27, user: 「この切り替えボタンもアニメーションを
+   持たせたい」): the selected pill becomes ONE element that physically
+   slides between tabs on a spring, instead of each tab painting its own
+   background in place. The look (surface fill, radius, shadow) is the
+   previous per-tab selected style, unchanged. The pill only takes over
+   while its script has it live (.pill-on on the bar); with no JS the
+   original per-tab background still applies, exactly as before. */
+.tabs{position:relative}
+.tab-pill{
+  position:absolute; left:0; top:0; z-index:0;
+  background:var(--surface); border-radius:999px;
+  box-shadow:0 1px 4px rgba(10,40,36,.18);
+  pointer-events:none; opacity:0;
+}
+.tabs.pill-on .tab, .tabs.pill-on #tab-atlas{ position:relative; z-index:1; }
+.tabs.pill-on .tab[aria-selected="true"]{ background:transparent; box-shadow:none; }
+</style>
+<style>
 #studio-rpt-foot{display:flex;justify-content:center;margin:0;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}
 #studio-rpt-foot .studio-rpt-btn{opacity:.72}
 #studio-rpt-foot .studio-rpt-btn:hover{opacity:1}
@@ -3463,5 +3614,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script>LayerAppInstall.mount({});</script>
 <script src="../shared/fullscreen-guard.js"></script>
 <script src="../shared/poster-viewer.js" data-lpv-bind="#detailBody img.pkgthumb"></script>
+<script src="structview.js"></script>
 </body>
 </html>
