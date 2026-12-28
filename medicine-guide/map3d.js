@@ -2425,7 +2425,6 @@ window.LayerFSGuard = (function () {
     Object.keys(ovDivs).forEach(function(id){ if (!seen[id]) ovDivs[id].style.display = "none"; });
     items.sort(function(p, q){ return q.n - p.n; });
     var placedRecs = [];
-    var svg = "";
     /* Label placement (recalculated 2026-12-27): the old greedy
        offset-ring + grid scan pushed labels a mean of 37px (max
        119px) away from their cluster centroids, and most displaced
@@ -2440,8 +2439,12 @@ window.LayerFSGuard = (function () {
        until no two boxes overlap. Measured on the shipped geometry:
        mean anchor distance 37.3px -> 12.5px, max 119px -> 42px,
        labels over 40px from their anchor 17 -> 1, overlaps 0,
-       hidden 0. A leader line is drawn for every label that ends up
-       more than 14px from its anchor. */
+       hidden 0. Leader lines were removed entirely (owner decision,
+       2026-12-27): correspondence is carried by proximity alone, so
+       the spring was strengthened (0.05 -> 0.20, main-loop padding
+       6/5 -> 4/3, 800 iterations). Re-measured on the real page
+       after the change: mean 13.5px, median 8.5px, max 41.6px,
+       over-40px 2, overlaps 0, hidden 0, leader lines drawn 0. */
     (function(){
       var N = items.length;
       var px = [], py = [], qx = [], qy = [], wt = [];
@@ -2483,9 +2486,9 @@ window.LayerFSGuard = (function () {
         return n;
       }
       var it2, i2;
-      for (it2 = 0; it2 < 300; it2++){
-        push(6, 5);
-        for (i2 = 0; i2 < N; i2++){ px[i2] += (qx[i2] - px[i2]) * 0.05; py[i2] += (qy[i2] - py[i2]) * 0.05; }
+      for (it2 = 0; it2 < 800; it2++){
+        push(4, 3);
+        for (i2 = 0; i2 < N; i2++){ px[i2] += (qx[i2] - px[i2]) * 0.2; py[i2] += (qy[i2] - py[i2]) * 0.2; }
         clampAll();
         if (it2 > 40 && it2 % 20 === 0 && overlapsNow() === 0) break;
       }
@@ -2502,11 +2505,7 @@ window.LayerFSGuard = (function () {
            evaluated on these true boxes. */
         var box = { x0: bx - hw, x1: bx + hw, y0: by - hh, y1: by + hh };
         it.div.style.transform = "translate(" + (bx - hw).toFixed(1) + "px," + (by - hh).toFixed(1) + "px)";
-        var rec = { box: box, n: it.n, div: it.div, line: null };
-        if (Math.hypot(bx - it.x, by - it.y) > 14){
-          rec.line = { x1: it.x, y1: it.y, x2: bx, y2: by - 3 };
-        }
-        placedRecs.push(rec);
+        placedRecs.push({ box: box, n: it.n, div: it.div });
       });
     })();
     /* final audit: no two surviving label boxes may overlap (a layout
@@ -2520,43 +2519,17 @@ window.LayerFSGuard = (function () {
         if (rb.div.style.display === "none") continue;
         if (ra.box.x0 < rb.box.x1 && ra.box.x1 > rb.box.x0 && ra.box.y0 < rb.box.y1 && ra.box.y1 > rb.box.y0){
           rb.div.style.display = "none";
-          rb.line = null;
         }
       }
     }
-    placedRecs.forEach(function(rec){
-      if (!rec.line || rec.div.style.display === "none") return;
-      /* a leader line must not run underneath another label */
-      for (var oi = 0; oi < placedRecs.length; oi++){
-        var other = placedRecs[oi];
-        if (other === rec || other.div.style.display === "none") continue;
-        if (segHitsRect(rec.line.x1, rec.line.y1, rec.line.x2, rec.line.y2, other.box)) return;
-      }
-      svg += '<line x1="' + rec.line.x1.toFixed(1) + '" y1="' + rec.line.y1.toFixed(1) + '" x2="' + rec.line.x2.toFixed(1) + '" y2="' + rec.line.y2.toFixed(1) + '" stroke="rgba(159,208,255,.38)" stroke-width="1"/>' +
-             '<circle cx="' + rec.line.x1.toFixed(1) + '" cy="' + rec.line.y1.toFixed(1) + '" r="1.6" fill="rgba(159,208,255,.85)"/>';
-    });
-    if (ovLinesEl){
-      ovLinesEl.setAttribute("viewBox", "0 0 " + W + " " + H);
-      ovLinesEl.innerHTML = svg;
-    }
+    /* No leader lines (owner decision, 2026-12-27): the SVG overlay
+       stays empty. Labels carry the correspondence by proximity
+       alone, which is why the spring above is stronger than the
+       first force-layout version (0.05 -> 0.20, 800 iterations). */
+    if (ovLinesEl) ovLinesEl.innerHTML = "";
     WK.labelSig = W + "x" + H + ":" + glang();
     WK._labZoom = WK.zoom;
     WK._labAt = performance.now();
-  }
-  function segHitsRect(x1, y1, x2, y2, b){
-    function inside(x, y){ return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; }
-    if (inside(x1, y1) || inside(x2, y2)) return true;
-    function segInt(ax, ay, bx, by, cx, cy, dx, dy){
-      var d1 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx);
-      var d2 = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx);
-      var d3 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-      var d4 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
-      return ((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0));
-    }
-    return segInt(x1, y1, x2, y2, b.x0, b.y0, b.x1, b.y0) ||
-           segInt(x1, y1, x2, y2, b.x1, b.y0, b.x1, b.y1) ||
-           segInt(x1, y1, x2, y2, b.x1, b.y1, b.x0, b.y1) ||
-           segInt(x1, y1, x2, y2, b.x0, b.y1, b.x0, b.y0);
   }
   function updateOvLabels(){
     if (!ovLabelsEl) return;
