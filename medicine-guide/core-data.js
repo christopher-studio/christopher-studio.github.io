@@ -1814,31 +1814,95 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       var base = bodyBaseSVG(P, "front");
       state.bodyModel = savedModel; state.bodyView = savedView;
       function TX(x){ return 118 + x*0.94; } function TY(y){ return 8 + y*0.94; }
+      function R1(v){ return Math.round(v*10)/10; }
+      function jit(i){ var v = Math.sin(i*12.9898)*43758.5453; return v - Math.floor(v); }
+      mechSvg._n = (mechSvg._n || 0) + 1;
+      var uid = "mf" + mechSvg._n;
       var s = '<svg viewBox="0 0 330 384" role="img" aria-label="'+esc(t("mechFigT"))+'">';
+      s += '<defs>'
+        + '<radialGradient id="'+uid+'h"><stop offset="0%" style="stop-color:var(--sig)" stop-opacity=".48"/><stop offset="55%" style="stop-color:var(--sig)" stop-opacity=".18"/><stop offset="100%" style="stop-color:var(--sig)" stop-opacity="0"/></radialGradient>'
+        + '<filter id="'+uid+'r" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>'
+        + '</defs>';
       s += '<g transform="translate(118 8) scale(0.94)">' + base + '</g>';
-      mf.pts.forEach(function(pt){
-        s += '<circle class="pulse" cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="16" fill="none" stroke="var(--sig)" stroke-width="2.6"/>';
-        s += '<circle cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="8.6" fill="var(--sig)" opacity=".92"/>';
-        s += '<circle cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="3.4" fill="#fff"/>';
-      });
-      var first = mf.pts[0];
-      if(mode==="oral"){
-        var d = 'M52 58 C 96 40, 150 34, '+(TX(100)-4)+' '+(TY(44));
-        mf.pts.forEach(function(pt, i){ d += (i===0 ? ' L ' : ' L ') + TX(pt[0]) + ' ' + TY(pt[1]); });
-        s += '<path d="'+d+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>';
-        s += '<g transform="rotate(-28 46 54)"><rect x="27" y="45" width="38" height="17" rx="8.5" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><path d="M46 45h3.4v17H46z" fill="var(--pic2)"/><rect x="49.4" y="45" width="15.6" height="17" fill="var(--sig)" opacity=".85"/></g>';
-        s += '<circle cx="'+(TX(100)-4)+'" cy="'+TY(44)+'" r="4" fill="var(--pic2)"/>';
-      } else if(mode==="topical"){
-        var sx = TX(first[0])-58, sy = TY(first[1])-30;
-        s += '<path d="M'+sx+' '+sy+' L '+(TX(first[0])-12)+' '+(TY(first[1])-8)+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>';
-        s += '<path d="M'+(TX(first[0])-16)+' '+(TY(first[1])-14)+' l 12 3.4 -8.6 9z" fill="var(--pic2)"/>';
-        s += '<g transform="rotate(-24 '+sx+' '+sy+')"><rect x="'+(sx-19)+'" y="'+(sy-8)+'" width="38" height="16" rx="5" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><rect x="'+(sx-19)+'" y="'+(sy-8)+'" width="13" height="16" rx="5" fill="var(--pic2)"/></g>';
-      } else if(mode==="spray" || mode==="drop"){
-        var sx2 = TX(first[0])-40, sy2 = TY(first[1])-44;
-        s += '<path d="M'+sx2+' '+sy2+' L '+(TX(first[0])-8)+' '+(TY(first[1])-6)+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>';
-        s += '<circle cx="'+sx2+'" cy="'+sy2+'" r="3.4" fill="var(--pic2)"/><circle cx="'+(sx2+9)+'" cy="'+(sy2+7)+'" r="2.6" fill="var(--pic2)"/><circle cx="'+(sx2+17)+'" cy="'+(sy2+15)+'" r="2" fill="var(--pic2)"/>';
-        s += '<g transform="rotate(24 '+sx2+' '+sy2+')"><rect x="'+(sx2-8)+'" y="'+(sy2-26)+'" width="17" height="27" rx="4.4" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><rect x="'+(sx2-3.4)+'" y="'+(sy2-33)+'" width="8" height="8" rx="2" fill="var(--pic2)"/></g>';
+      function dot(x, y, r, op){
+        return '<circle cx="'+R1(x)+'" cy="'+R1(y)+'" r="'+R1(r)+'" fill="var(--pic2)" opacity="'+op+'"/>';
       }
+      /* paint-dab trail along a polyline (picture-book dotted route, no hard line) */
+      function trail(ptsArr, r0, r1, o0, o1){
+        var total = 0, segs = [], i, j;
+        for(i=0;i<ptsArr.length-1;i++){
+          var dx = ptsArr[i+1][0]-ptsArr[i][0], dy = ptsArr[i+1][1]-ptsArr[i][1];
+          var len = Math.sqrt(dx*dx+dy*dy); segs.push(len); total += len;
+        }
+        if(total < 8) return "";
+        var step = 10.5, out = "", di = 0;
+        for(var d = step*0.55; d < total - 3; d += step){
+          var acc = 0, px = ptsArr[0][0], py = ptsArr[0][1];
+          for(j=0;j<segs.length;j++){
+            if(d <= acc + segs[j]){ var f = segs[j] ? (d-acc)/segs[j] : 0; px = ptsArr[j][0] + (ptsArr[j+1][0]-ptsArr[j][0])*f; py = ptsArr[j][1] + (ptsArr[j+1][1]-ptsArr[j][1])*f; break; }
+            acc += segs[j];
+          }
+          var fr = d/total;
+          out += dot(px, py, (r0 + (r1-r0)*fr) * (0.85 + 0.3*jit(di)), Math.round((o0 + (o1-o0)*fr)*100)/100);
+          di++;
+        }
+        return out;
+      }
+      function cubic(p0, p1, p2, p3, n){
+        var out = [];
+        for(var i=0;i<=n;i++){
+          var u = i/n, v = 1-u;
+          out.push([v*v*v*p0[0] + 3*v*v*u*p1[0] + 3*v*u*u*p2[0] + u*u*u*p3[0],
+                    v*v*v*p0[1] + 3*v*v*u*p1[1] + 3*v*u*u*p2[1] + u*u*u*p3[1]]);
+        }
+        return out;
+      }
+      var first = mf.pts[0];
+      var FX = TX(first[0]), FY = TY(first[1]);
+      var ov = "";
+      if(mode==="oral"){
+        var mx = TX(100)-4, my = TY(44);
+        var chain = cubic([54,57],[96,40],[150,34],[mx,my], 14);
+        mf.pts.forEach(function(pt){ chain.push([TX(pt[0]), TY(pt[1])]); });
+        ov += '<g filter="url(#'+uid+'r)">'
+          + trail(chain, 3.1, 2.5, .78, .55)
+          + '<circle cx="'+mx+'" cy="'+my+'" r="4.6" fill="var(--pic2)" opacity=".85"/>'
+          + '</g>';
+        ov += '<image href="assets/mech-icon-capsule.webp" x="5" y="31" width="86" height="42" transform="rotate(-28 48 52)"/>';
+      } else if(mode==="topical"){
+        var tcx = Math.max(FX-60, 46), tcy = Math.max(FY-24, 34);
+        var tipX = tcx + 34.7, tipY = tcy - 15.5;
+        ov += '<g filter="url(#'+uid+'r)">'
+          + trail([[tipX, tipY],[FX-9, FY-6]], 2.2, 4.1, .55, .9)
+          + '</g>';
+        ov += '<image href="assets/mech-icon-tube.webp" x="'+R1(tcx-38)+'" y="'+R1(tcy-15)+'" width="76" height="30" transform="rotate(-24 '+R1(tcx)+' '+R1(tcy)+')"/>';
+      } else if(mode==="spray"){
+        var bcx = FX-46, bcy = FY-2, ntX = bcx+12.6, ntY = bcy-28.3;
+        var mist = "";
+        [[0,0],[0.3,2.2],[0.52,-2.6],[0.74,3.2],[0.93,-1.6]].forEach(function(mp, i){
+          var px = ntX + (FX-ntX)*mp[0], py = ntY + (FY-ntY)*mp[0];
+          var nx = -(FY-ntY), ny = (FX-ntX), nl = Math.sqrt(nx*nx+ny*ny)||1;
+          mist += dot(px + nx/nl*mp[1], py + ny/nl*mp[1], 3.1 - i*0.32, Math.round((.72 - i*.06)*100)/100);
+        });
+        ov += '<g filter="url(#'+uid+'r)">'+mist+'</g>';
+        ov += '<image href="assets/mech-icon-spray.webp" x="'+R1(bcx-9.4)+'" y="'+R1(bcy-31)+'" width="18.8" height="62" transform="rotate(24 '+R1(bcx)+' '+R1(bcy)+')"/>';
+      } else if(mode==="drop"){
+        var dcx = FX-48, dcy = FY-14;
+        var drX = dcx + 10.2, drY = dcy + 22.9;
+        ov += '<g filter="url(#'+uid+'r)">'
+          + '<path d="M '+R1(drX)+' '+R1(drY-6)+' C '+R1(drX+3.8)+' '+R1(drY-1)+', '+R1(drX+5.4)+' '+R1(drY+1.8)+', '+R1(drX+5.4)+' '+R1(drY+4.4)+' A 5.4 5.4 0 1 1 '+R1(drX-5.4)+' '+R1(drY+4.4)+' C '+R1(drX-5.4)+' '+R1(drY+1.8)+', '+R1(drX-3.8)+' '+R1(drY-1)+', '+R1(drX)+' '+R1(drY-6)+' Z" fill="var(--pic2)" opacity=".88"/>'
+          + '<circle cx="'+R1(drX-1.8)+'" cy="'+R1(drY+3.4)+'" r="1.6" fill="#fff7ea" opacity=".85"/>'
+          + dot(FX-13, FY-1, 2.1, .6)
+          + '</g>';
+        ov += '<image href="assets/mech-icon-dropper.webp" x="'+R1(dcx-9.2)+'" y="'+R1(dcy-25)+'" width="18.3" height="50" transform="rotate(-24 '+R1(dcx)+' '+R1(dcy)+')"/>';
+      }
+      s += ov;
+      mf.pts.forEach(function(pt){
+        var cx = TX(pt[0]), cy = TY(pt[1]);
+        s += '<circle class="pulse" cx="'+R1(cx)+'" cy="'+R1(cy)+'" r="16.5" fill="url(#'+uid+'h)"/>';
+        s += '<g filter="url(#'+uid+'r)"><circle cx="'+R1(cx)+'" cy="'+R1(cy)+'" r="8.4" fill="var(--sig)" opacity=".94"/></g>';
+        s += '<circle cx="'+R1(cx-2.6)+'" cy="'+R1(cy-2.6)+'" r="3.1" fill="#fff7ea" opacity=".92"/>';
+      });
       s += '</svg>';
       return s;
     }
