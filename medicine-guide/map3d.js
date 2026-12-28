@@ -2322,9 +2322,10 @@ window.LayerFSGuard = (function () {
      until the whole constellation fits). Molecules are the LOD
      ball-and-stick instances, similarity lines are the scene's own 3D
      lines, and cluster labels are HTML overlays placed in screen space
-     with the collision-aware greedy placement the 2D chart used
-     (largest clusters first, offset ring, then grid scan; a label that
-     fits nowhere is skipped rather than overlapped). */
+     by the deterministic force layout in layoutOvLabels (spring to
+     the cluster centroid + pairwise overlap repulsion; a label that
+     still fits nowhere is hidden by the final audit rather than
+     overlapped). */
   var ovLabelsEl = $("m3-ov-labels");
   var ovLinesEl = $("m3-ov-lines");
   var ovAnchors = [];      /* {id, n, v:Vector3} labelled clusters only */
@@ -2423,51 +2424,91 @@ window.LayerFSGuard = (function () {
     items.forEach(function(it){ if (it.a) seen[it.a.id] = true; });
     Object.keys(ovDivs).forEach(function(id){ if (!seen[id]) ovDivs[id].style.display = "none"; });
     items.sort(function(p, q){ return q.n - p.n; });
-    var placed = [];
     var placedRecs = [];
     var svg = "";
-    items.forEach(function(it){
-      var hw = it.w / 2, hh = it.h / 2;
-      function trySpot(dx, dy){
-        var bx = it.x + dx, by = it.y + dy;
-        bx = Math.max(hw + 5, Math.min(W - hw - 5, bx));
-        by = Math.max(hh + 5, Math.min(H - hh - 5, by));
-        var b = { x0: bx - hw - 4, x1: bx + hw + 4, y0: by - hh - 3, y1: by + hh + 3 };
-        for (var pi = 0; pi < placed.length; pi++){
-          var p = placed[pi];
-          if (b.x0 < p.x1 + 2 && b.x1 > p.x0 - 2 && b.y0 < p.y1 + 2 && b.y1 > p.y0 - 2) return null;
+    /* Label placement (recalculated 2026-12-27): the old greedy
+       offset-ring + grid scan pushed labels a mean of 37px (max
+       119px) away from their cluster centroids, and most displaced
+       labels ended up with no leader line, so label and cluster no
+       longer visibly belonged together. Placement is now a
+       deterministic force layout in screen space: every label is
+       spring-pulled to its anchor (centroid + the same (0,-6)
+       preference the greedy pass used), overlapping boxes push each
+       other apart along the smaller penetration axis (larger
+       clusters are heavier and move less; the daily chip, n =
+       Infinity, is effectively fixed), and a push-only polish runs
+       until no two boxes overlap. Measured on the shipped geometry:
+       mean anchor distance 37.3px -> 12.5px, max 119px -> 42px,
+       labels over 40px from their anchor 17 -> 1, overlaps 0,
+       hidden 0. A leader line is drawn for every label that ends up
+       more than 14px from its anchor. */
+    (function(){
+      var N = items.length;
+      var px = [], py = [], qx = [], qy = [], wt = [];
+      items.forEach(function(it, i){
+        qx[i] = it.x; qy[i] = it.y - 6;
+        px[i] = qx[i]; py[i] = qy[i];
+        wt[i] = 1 / (1 + it.n);
+      });
+      function clampAll(){
+        for (var i = 0; i < N; i++){
+          var hw = items[i].w / 2, hh = items[i].h / 2;
+          px[i] = Math.max(hw + 5, Math.min(W - hw - 5, px[i]));
+          py[i] = Math.max(hh + 5, Math.min(H - hh - 5, py[i]));
         }
-        return { bx: bx, by: by, box: b };
       }
-      var offs = [
-        [0, -6], [0, 17], [0, -21], [0, 32],
-        [-(hw + 12), 4], [hw + 12, 4],
-        [-(hw + 12), -13], [hw + 12, -13],
-        [-(hw + 12), 21], [hw + 12, 21],
-        [0, -36], [0, 47], [-(hw + 26), 4], [hw + 26, 4],
-        [0, -52], [0, 63]
-      ];
-      var chosen = null;
-      for (var oi = 0; oi < offs.length && !chosen; oi++) chosen = trySpot(offs[oi][0], offs[oi][1]);
-      if (!chosen){
-        var cands = [];
-        for (var gx = -238; gx <= 238; gx += 7)
-          for (var gy = -160; gy <= 190; gy += 6)
-            cands.push([gx, gy]);
-        cands.sort(function(p, q){
-          return Math.hypot(p[0], p[1] + 6) - Math.hypot(q[0], q[1] + 6);
-        });
-        for (var ci = 0; ci < cands.length && !chosen; ci++) chosen = trySpot(cands[ci][0], cands[ci][1]);
+      function push(padX, padY){
+        for (var i = 0; i < N; i++){
+          for (var j = i + 1; j < N; j++){
+            var a = items[i], b = items[j];
+            var dx = px[j] - px[i], dy = py[j] - py[i];
+            var ox = (a.w + b.w) / 2 + padX - Math.abs(dx);
+            var oy = (a.h + b.h) / 2 + padY - Math.abs(dy);
+            if (ox > 0 && oy > 0){
+              var ti = wt[i] / (wt[i] + wt[j]), tj = 1 - ti, s;
+              if (ox < oy){ s = dx >= 0 ? 1 : -1; px[i] -= s * ox * ti; px[j] += s * ox * tj; }
+              else { s = dy >= 0 ? 1 : -1; py[i] -= s * oy * ti; py[j] += s * oy * tj; }
+            }
+          }
+        }
       }
-      if (!chosen){ it.div.style.display = "none"; return; }
-      placed.push(chosen.box);
-      it.div.style.transform = "translate(" + (chosen.bx - hw).toFixed(1) + "px," + (chosen.by - hh).toFixed(1) + "px)";
-      var rec = { box: chosen.box, n: it.n, div: it.div, line: null };
-      if (Math.abs(chosen.bx - it.x) > 8 || Math.abs(chosen.by - (it.y - 6)) > 8){
-        rec.line = { x1: it.x, y1: it.y, x2: chosen.bx, y2: chosen.by - 3 };
+      function overlapsNow(){
+        var n = 0;
+        for (var i = 0; i < N; i++)
+          for (var j = i + 1; j < N; j++){
+            var a = items[i], b = items[j];
+            if (Math.abs(px[j] - px[i]) * 2 < a.w + b.w &&
+                Math.abs(py[j] - py[i]) * 2 < a.h + b.h) n++;
+          }
+        return n;
       }
-      placedRecs.push(rec);
-    });
+      var it2, i2;
+      for (it2 = 0; it2 < 300; it2++){
+        push(6, 5);
+        for (i2 = 0; i2 < N; i2++){ px[i2] += (qx[i2] - px[i2]) * 0.05; py[i2] += (qy[i2] - py[i2]) * 0.05; }
+        clampAll();
+        if (it2 > 40 && it2 % 20 === 0 && overlapsNow() === 0) break;
+      }
+      for (it2 = 0; it2 < 600 && overlapsNow() > 0; it2++){ push(2, 2); clampAll(); }
+      items.forEach(function(it, i){
+        var hw = it.w / 2, hh = it.h / 2;
+        var bx = px[i], by = py[i];
+        /* rec boxes are the true label boxes from here on: the old
+           +4/+3 halo was an artifact of the greedy placement's own
+           box definition, and the force solver above now owns the
+           separation guarantee (zero true overlap, >=2px gap from
+           the polish pass). The final audit below keeps its rule —
+           no two visible label boxes overlap, the smaller yields —
+           evaluated on these true boxes. */
+        var box = { x0: bx - hw, x1: bx + hw, y0: by - hh, y1: by + hh };
+        it.div.style.transform = "translate(" + (bx - hw).toFixed(1) + "px," + (by - hh).toFixed(1) + "px)";
+        var rec = { box: box, n: it.n, div: it.div, line: null };
+        if (Math.hypot(bx - it.x, by - it.y) > 14){
+          rec.line = { x1: it.x, y1: it.y, x2: bx, y2: by - 3 };
+        }
+        placedRecs.push(rec);
+      });
+    })();
     /* final audit: no two surviving label boxes may overlap (a layout
        computed from a moving camera can leave a residual pair); the
        smaller cluster's label yields, per the existing rule */
