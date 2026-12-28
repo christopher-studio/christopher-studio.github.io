@@ -279,6 +279,8 @@
       gfT:{ja:"グレープフルーツは薬の分解酵素（CYP3A4）を止めるため、多くの処方薬では「効きが強くなる」方向に働き、時間をずらしても避けられません。処方薬を飲んでいる人は、グレープフルーツの可否を薬剤師に確認してください。一方フェキソフェナジンでは逆に「弱くなる」方向です。", en:"Grapefruit blocks a drug-breaking enzyme (CYP3A4), making many prescription medicines STRONGER — separating the timing does not avoid it. If you take prescription medicine, ask a pharmacist about grapefruit. With fexofenadine the direction is reversed (weaker).", ko:"자몽은 약 분해 효소 (CYP3A4)를 막아 많은 처방약을 '강해지는' 방향으로 작용시키며, 시간을 비켜도 피할 수 없습니다. 처방약 복용자는 약사에게 자몽 섭취 가능 여부를 확인하세요. 펙소페나딘에서는 반대로 '약해지는' 방향입니다.", es:"El pomelo bloquea una enzima que descompone los medicamentos (CYP3A4), haciendo que muchos medicamentos con receta sean MÁS FUERTES, y separar los horarios no lo evita. Si tomas medicamentos con receta, pregunta a un farmacéutico sobre el pomelo. Con la fexofenadina la dirección es inversa (más débil).", fr:"Le pamplemousse bloque une enzyme qui dégrade les médicaments (CYP3A4), rendant de nombreux médicaments sur ordonnance PLUS FORTS — espacer les prises ne l'évite pas. Si vous prenez des médicaments sur ordonnance, demandez à un pharmacien au sujet du pamplemousse. Avec la fexofénadine, la direction est inverse (plus faible).", zh:"葡萄柚会阻断分解药物的酶（CYP3A4），使许多处方药药效变强——错开时间也无法避免。如果您在服用处方药，请向药剂师确认葡萄柚是否可食。而非索非那定则相反（药效变弱）。", zht:"葡萄柚會阻斷分解藥物的酶（CYP3A4），使許多處方藥藥效變強——錯開時間也無法避免。如果您在服用處方藥，請向藥師確認葡萄柚是否可食。而非索非那定則相反（藥效變弱）。", pt:"A grapefruit bloqueia uma enzima que decompõe medicamentos (CYP3A4), tornando muitos medicamentos com receita MAIS FORTES — separar os horários não evita isso. Se você toma medicamentos com receita, pergunte a um farmacêutico sobre grapefruit. Com a fexofenadina, a direção é inversa (mais fraca).", de:"Grapefruit blockiert ein arzneiabbauendes Enzym (CYP3A4) und macht viele verschreibungspflichtige Medikamente STÄRKER – ein zeitlicher Abstand verhindert das nicht. Wenn Sie verschreibungspflichtige Medikamente einnehmen, fragen Sie einen Apotheker zu Grapefruit. Bei Fexofenadin ist die Richtung umgekehrt (schwächer).", it:"Il pompelmo blocca un enzima che degrada i farmaci (CYP3A4), rendendo molti farmaci su prescrizione PIÙ FORTI: distanziare gli orari non lo evita. Se assumi farmaci su prescrizione, chiedi a un farmacista riguardo al pompelmo. Con la fexofenadina la direzione è inversa (più debole)."},
       prodT:{ja:"この国で買える代表的な商品", en:"Example products sold in this country", ko:"이 국가에서 살 수 있는 대표 제품", es:"Productos de ejemplo vendidos en este país", fr:"Exemples de produits vendus dans ce pays", zh:"该国销售的代表性商品", zht:"該國販售的代表性商品", pt:"Produtos de exemplo vendidos neste país", de:"Beispielprodukte, die in diesem Land verkauft werden", it:"Prodotti di esempio venduti in questo paese"},
       prodCaution:{ja:"商品名は代表例です。ブランドは国や改版で成分構成が変わることがあります。買う前に、必ずパッケージ裏の成分表示で目的の成分と量を確認してください。配合剤は含まれる全成分を表示しています。", en:"Product names are examples. Brands change their formulas by country and over time — always check the ingredient list on the back of the package before buying. Combination products list every ingredient they contain.", ko:"제품명은 대표 예시입니다. 브랜드는 국가나 개정에 따라 성분 구성이 바뀔 수 있으므로, 구매 전에 반드시 포장 뒷면의 성분 표시로 목적 성분과 양을 확인하세요. 배합제는 포함된 전 성분을 표시하고 있습니다.", es:"Los nombres de productos son ejemplos. Las marcas cambian sus fórmulas según el país y con el tiempo: revisa siempre la lista de ingredientes en el reverso del envase antes de comprar. Los productos combinados enumeran todos los ingredientes que contienen.", fr:"Les noms de produits sont des exemples. Les marques changent leurs formules selon les pays et au fil du temps — vérifiez toujours la liste des ingrédients au dos de l'emballage avant d'acheter. Les produits combinés listent tous les ingrédients qu'ils contiennent.", zh:"商品名仅为代表例。品牌会因国家和时间改变配方——购买前务必查看包装背面的成分表。复方产品会列出其包含的全部成分。", zht:"商品名僅為代表例。品牌會因國家和時間改變配方——購買前務必查看包裝背面的成分表。複方產品會列出其包含的全部成分。", pt:"Os nomes dos produtos são exemplos. As marcas mudam suas fórmulas por país e ao longo do tempo — verifique sempre a lista de ingredientes no verso da embalagem antes de comprar. Produtos combinados listam todos os ingredientes que contêm.", de:"Produktnamen sind Beispiele. Marken ändern ihre Formeln je nach Land und im Laufe der Zeit – prüfen Sie vor dem Kauf immer die Zutatenliste auf der Packungsrückseite. Kombinationsprodukte listen jeden enthaltenen Inhaltsstoff auf.", it:"I nomi dei prodotti sono esempi. I marchi cambiano le loro formule in base al paese e nel tempo: controlla sempre l'elenco degli ingredienti sul retro della confezione prima di acquistare. I prodotti combinati elencano ogni ingrediente contenuto."},
+      imgSearchLbl:{ja:"画像を外部で探す", en:"Look up images externally", ko:"이미지 외부에서 찾기", es:"Buscar imágenes fuera", fr:"Chercher des images à l'extérieur", zh:"在外部搜索图片", zht:"在外部搜尋圖片", pt:"Procurar imagens fora", de:"Bilder extern suchen", it:"Cerca immagini all'esterno"},
+      imgSearchNote:{ja:"「画像を外部で探す」は外部サイト（Google画像検索）を新しいタブで開きます。検索結果はこのアプリの確認済み情報ではありません。買う前に、パッケージの成分表示で目的の成分を確認してください。", en:"\u201CLook up images externally\u201D opens an external site (Google Images) in a new tab. Search results are not information verified by this app. Before buying, check the ingredient list on the package for the ingredient you need.", ko:"'이미지 외부에서 찾기'는 외부 사이트(Google 이미지 검색)를 새 탭으로 엽니다. 검색 결과는 이 앱이 확인한 정보가 아닙니다. 구매 전에 패키지의 성분 표시에서 목적 성분을 확인하세요.", es:"\u00ABBuscar imágenes fuera\u00BB abre un sitio externo (Google Imágenes) en una pestaña nueva. Los resultados de búsqueda no son información verificada por esta aplicación. Antes de comprar, comprueba el ingrediente que buscas en la lista de ingredientes del envase.", fr:"\u00AB Chercher des images à l'extérieur \u00BB ouvre un site externe (Google Images) dans un nouvel onglet. Les résultats de recherche ne sont pas des informations vérifiées par cette application. Avant d'acheter, vérifiez l'ingrédient recherché dans la liste des ingrédients sur l'emballage.", zh:"\u201C在外部搜索图片\u201D会在新标签页中打开外部网站（Google 图片搜索）。搜索结果不是本应用确认过的信息。购买前，请在包装的成分表中确认目标成分。", zht:"\u300C在外部搜尋圖片\u300D會在新分頁開啟外部網站（Google 圖片搜尋）。搜尋結果不是本應用程式確認過的資訊。購買前，請在包裝的成分表中確認目標成分。", pt:"\u201CProcurar imagens fora\u201D abre um site externo (Google Imagens) numa nova guia. Os resultados da pesquisa não são informações verificadas por este aplicativo. Antes de comprar, confira o ingrediente desejado na lista de ingredientes da embalagem.", de:"\u201EBilder extern suchen\u201C öffnet eine externe Website (Google Bildersuche) in einem neuen Tab. Die Suchergebnisse sind keine von dieser App geprüften Informationen. Prüfen Sie vor dem Kauf die Zutatenliste auf der Packung auf den gesuchten Wirkstoff.", it:"\u201CCerca immagini all'esterno\u201D apre un sito esterno (Google Immagini) in una nuova scheda. I risultati di ricerca non sono informazioni verificate da questa app. Prima di acquistare, controlla l'ingrediente desiderato nell'elenco degli ingredienti sulla confezione."},
       chShelf:{ja:"棚から自由に取れる", en:"On the shelf", ko:"진열대에서 자유롭게", es:"En el estante", fr:"En rayon", zh:"货架上自由取用", zht:"貨架上自由取用", pt:"Na prateleira", de:"Im Regal", it:"Sullo scaffale"},
       chCounter:{ja:"薬剤師カウンター越し", en:"Pharmacist counter", ko:"약사 카운터", es:"Detrás del mostrador de farmacia", fr:"Derrière le comptoir du pharmacien", zh:"药剂师柜台后", zht:"藥師櫃檯後", pt:"Atrás do balcão da farmácia", de:"Hinter der Apothekentheke", it:"Dietro il banco del farmacista"},
       onYes:{ja:"オンライン購入可（正規ルート）", en:"Online: available (official stores)", ko:"온라인 구매 가능 (정식 루트)", es:"Compra en línea disponible (tiendas oficiales)", fr:"Achat en ligne possible (boutiques officielles)", zh:"可在线购买（正规渠道）", zht:"可線上購買（正規管道）", pt:"Compra online disponível (lojas oficiais)", de:"Online erhältlich (offizielle Shops)", it:"Acquisto online disponibile (negozi ufficiali)"},
@@ -492,8 +494,10 @@
       if(!list.length) return "";
       var h = "";
       list.slice(0, limit||99).forEach(function(pr){
+        var xl = extSearchHtml(pr[0], country);
         h += '<div class="prod" data-prod="'+esc(pr[0])+'">'+pkgImgHtmlLg(pr)+'<span class="pn">'+esc(pr[0])+'</span> <span class="pf">'+esc(txSpec(pr[1]))+'</span>'
           + '<span class="pbadges">'+prodBadges(pr)+'</span>'
+          + (xl ? '<div style="margin-top:5px">'+xl+'</div>' : '')
           + (pr[4] ? '<div class="pf" style="margin-top:4px">'+esc(t("containsLbl"))+'：'+esc(pr[4])+'</div>' : '')
           + '</div>';
       });
@@ -672,6 +676,24 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       return { status: worst===2 ? "ng" : (worst===1 ? "warn" : "ok"), reasons: reasons };
     }
     function pkgImgHtmlLg(pr){ try { var m = window.__PKGIMG__ || {}; var u = m[pr[0]]; return u ? '<img class="pkgthumb" src="' + u + '" alt="" loading="lazy" style="width:64px;height:64px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:8px">' : ''; } catch(e){ return ''; } }
+    /* External image search (2026-12-27 owner decision): for products with no
+       verified package photo in __PKGIMG__, offer a link that opens an image
+       search in the user's own browser. Results are NOT embedded and are
+       labelled as unverified (see imgSearchNote). Query = the product's
+       market name (annotation stripped) + the country's own name for itself. */
+    var EXT_CTRY = {JP:"日本", US:"USA", GB:"UK", CA:"Canada", KR:"한국", FR:"France", DE:"Deutschland", ES:"España", IT:"Italia", CN:"中国", TW:"台灣", BR:"Brasil", OTHER:""};
+    function extSearchHtml(name, cc){
+      try {
+        var full = String(name || "");
+        if(!full || full.indexOf("各社") === 0) return "";
+        var base = full.replace(/[（(][^）)]*[）)]/g, "").trim() || full;
+        var m = window.__PKGIMG__ || {};
+        if(m[full] || m[base]) return "";
+        var q = base + (EXT_CTRY[cc] ? " " + EXT_CTRY[cc] : "");
+        var url = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+        return '<a href="' + url + '" target="_blank" rel="noopener" style="font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap">' + esc(t("imgSearchLbl")) + '</a>';
+      } catch(e){ return ""; }
+    }
     function gotoProd(ingId, prodName){
       openDetail(ingId);
       setTimeout(function(){
@@ -2061,15 +2083,19 @@ return out;
       }
       h += '<p class="src">'+esc(L(UI.onlineRule[COUNTRY]))+'</p>';
       h += '<div class="alert plain" style="margin-top:10px">'+esc(t("prodCaution"))+'</div>';
+      var secStart10 = h.length;
       h += '<table class="brands">';
       ["JP","US","GB","CA","KR","FR","DE","ES","IT","CN","TW","BR","OTHER"].forEach(function(cc){
         if(cc===COUNTRY) return;
         var code = g.avail[cc] || "otc";
         var plist = (PRODUCTS[g.id]||{})[cc] || [];
-        var names = plist.length ? plist.map(function(pr){ return pr[0]; }).join(JSEP()) : (g.brands[cc]||[]).join(JSEP());
-        h += '<tr><th>'+esc(L(COUNTRIES[cc]))+'</th><td>'+availBadge(code)+(names ? '<div style="margin-top:4px">'+esc(names)+'</div>' : '')+'</td></tr>';
+        var nameList = plist.length ? plist.map(function(pr){ return pr[0]; }) : (g.brands[cc]||[]);
+        var names = nameList.map(function(nm){ var xl = extSearchHtml(nm, cc); return esc(nm) + (xl ? ' ' + xl : ''); }).join(JSEP());
+        h += '<tr><th>'+esc(L(COUNTRIES[cc]))+'</th><td>'+availBadge(code)+(names ? '<div style="margin-top:4px">'+names+'</div>' : '')+'</td></tr>';
       });
-      h += '</table></div>';
+      h += '</table>';
+      if(h.slice(secStart10).indexOf("tbm=isch") >= 0 || pl.indexOf("tbm=isch") >= 0) h += '<p class="src" style="margin-top:8px">'+esc(t("imgSearchNote"))+'</p>';
+      h += '</div>';
 
       /* 11 公式文書＋信頼ブロック */
       h += phraseHtml45(g);
@@ -2249,19 +2275,22 @@ return out;
       if(xlens9 && (xlens9.etym || xlens9.adme)) h += '<div class="d-sec"><h3>'+esc(t("viewpointT"))+'</h3><p>'+esc(L(xlens9.etym || xlens9.adme))+'</p></div>';
 
       /* 国別区分と商品 */
+      var xSecStart = h.length;
       h += '<div class="d-sec" id="dx-prod"><h3>'+esc(t("availT"))+'</h3><table class="brands">';
       ["JP","US","GB","CA","KR","FR","DE","ES","IT","CN","TW","BR"].forEach(function(cc){
         var a = xAv(x, cc); if(!a) return;
         var code = xAvailCode(a.s);
         h += '<tr><th>'+esc(L(COUNTRIES[cc]))+'</th><td>'+availBadge(code)
           + '<div style="margin-top:4px">'+esc(XS(a.s))+'</div>'
-          + (a.p && a.p.length ? '<div style="margin-top:4px">'+esc(XSA(a.p).join(JSEP()))+'</div>' : '')
+          + (a.p && a.p.length ? '<div style="margin-top:4px">'+a.p.map(function(nm){ var xl = extSearchHtml(nm, cc); return esc(XS(nm)) + (xl ? ' ' + xl : ''); }).join(JSEP())+'</div>' : '')
           + '</td></tr>';
       });
       h += '</table>'
         + (xav && (!xav.p || !xav.p.length) ? '<p class="hint">'+esc(t("xNoProd"))+'</p>' : '')
         + (x.ocn ? '<p style="margin-top:8px">'+esc(XS(x.ocn))+'</p>' : '')
-        + '<div class="alert plain" style="margin-top:10px">'+esc(t("prodCaution"))+'</div></div>';
+        + '<div class="alert plain" style="margin-top:10px">'+esc(t("prodCaution"))+'</div>'
+        + (h.slice(xSecStart).indexOf("tbm=isch") >= 0 ? '<p class="src" style="margin-top:8px">'+esc(t("imgSearchNote"))+'</p>' : '')
+        + '</div>';
 
       /* 出典 */
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3>'
