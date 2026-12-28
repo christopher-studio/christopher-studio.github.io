@@ -10,6 +10,11 @@
  * Sources are primary / official (NHS, Mayo Clinic, CDC, Cochrane,
  * specialty guidelines). Wording never claims more than the level.
  * verified: 2026-12-27. Companion meta in window.__SELFCARE_META__.
+ * Illustrations (2026-12-27, owner-approved): procedural measures
+ * carry an "art" key naming a shared technique illustration in
+ * selfcare-art/<key>.webp (drawn for this guide, checked against the
+ * cited source procedure). Knowledge-only measures and measures whose
+ * procedure cannot be shown accurately in one still image have no art.
  * This layer raises the MEDICINE data version to 1.2.0; the app
  * bundle adopts it at its next data assembly (bundle/data-version.json).
  */
@@ -29,7 +34,9 @@ window.__SELFCARE_META__ = {
   "2": 66,
   "3": 23
  },
- "noneSymptoms": []
+ "noneSymptoms": [],
+ "artCount": 94,
+ "artTechniques": 55
 };
 window.__SELFCARE__ = {
  "musclepain": [
@@ -47,7 +54,8 @@ window.__SELFCARE__ = {
     "pt": "Descanse o músculo dolorido e aplique gelo envolto em pano se houver inchaço.",
     "de": "Ruhen Sie den schmerzenden Muskel und legen Sie bei Schwellung einen in ein Tuch gewickelten Eisbeutel auf.",
     "it": "Fai riposare il muscolo dolorante e applica ghiaccio avvolto in un panno se c'è gonfiore."
-   }
+   },
+   "art": "ice-pack"
   },
   {
    "lvl": 1,
@@ -63,7 +71,8 @@ window.__SELFCARE__ = {
     "pt": "Use uma faixa elástica para compressão leve e eleve a área acima do coração se houver inchaço.",
     "de": "Verwenden Sie bei Schwellung eine elastische Binde zur leichten Kompression und lagern Sie die Stelle über Herzhöhe.",
     "it": "Usa una benda elastica per una leggera compressione e solleva la zona sopra il livello del cuore se c'è gonfiore."
-   }
+   },
+   "art": "bandage-wrap"
   },
   {
    "lvl": 1,
@@ -79,7 +88,8 @@ window.__SELFCARE__ = {
     "pt": "Após o repouso, retome o uso leve e alongamentos conforme a dor permitir.",
     "de": "Nehmen Sie nach der Ruhe sanfte Bewegung und Dehnung wieder auf, soweit der Schmerz es zulässt.",
     "it": "Dopo il riposo, riprendi uso leggero e stretching per quanto il dolore consente."
-   }
+   },
+   "art": "gentle-stretch"
   },
   {
    "lvl": 2,
@@ -95,7 +105,8 @@ window.__SELFCARE__ = {
     "pt": "Uma toalha quente ou banho morno pode aliviar músculos rígidos e tensos.",
     "de": "Ein warmes Handtuch oder Bad kann bei steifen, verspannten Muskeln wohltuend sein.",
     "it": "Un asciugamano caldo o un bagno tiepido può dare sollievo a muscoli rigidi e tesi."
-   }
+   },
+   "art": "warm-towel-body"
   }
  ],
  "headache": [
@@ -179,7 +190,8 @@ window.__SELFCARE__ = {
     "pt": "Durante uma crise, tente dormir ou deitar em um quarto escuro.",
     "de": "Versuchen Sie während eines Anfalls, in einem abgedunkelten Raum zu schlafen oder zu liegen.",
     "it": "Durante un attacco, prova a dormire o sdraiarti in una stanza buia."
-   }
+   },
+   "art": "dark-rest"
   },
   {
    "lvl": 1,
@@ -277,7 +289,8 @@ window.__SELFCARE__ = {
     "pt": "Compressas quentes ou frias envoltas em pano na articulação podem aliviar a dor em algumas pessoas.",
     "de": "Warme oder kalte, in ein Tuch gewickelte Packungen auf dem Gelenk können bei manchen die Schmerzen lindern.",
     "it": "Impacchi caldi o freddi avvolti in un panno sull'articolazione possono alleviare il dolore in alcune persone."
-   }
+   },
+   "art": "wrapped-pack"
   },
   {
    "lvl": 1,
@@ -327,7 +340,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique gelo envolto em pano por até 20 minutos por vez.",
     "de": "Legen Sie einen in ein Tuch gewickelten Eisbeutel jeweils bis zu 20 Minuten auf.",
     "it": "Applica ghiaccio avvolto in un panno per fino a 20 minuti alla volta."
-   }
+   },
+   "art": "ice-pack"
   },
   {
    "lvl": 1,
@@ -343,7 +357,8 @@ window.__SELFCARE__ = {
     "pt": "Apoie com uma faixa e mantenha elevada sobre um travesseiro o máximo possível.",
     "de": "Stützen Sie sie mit einer Binde und lagern Sie sie möglichst auf einem Kissen hoch.",
     "it": "Sostienila con una benda e tienila sollevata su un cuscino il più possibile."
-   }
+   },
+   "art": "elevate-limb"
   },
   {
    "lvl": 1,
@@ -393,7 +408,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique gelo envolto em pano por até 20 minutos por vez.",
     "de": "Legen Sie einen in ein Tuch gewickelten Eisbeutel jeweils bis zu 20 Minuten auf.",
     "it": "Applica ghiaccio avvolto in un panno per fino a 20 minuti alla volta."
-   }
+   },
+   "art": "ice-pack"
   },
   {
    "lvl": 1,
@@ -409,7 +425,8 @@ window.__SELFCARE__ = {
     "pt": "Apoie a área com faixa elástica ou tala macia, firme sem apertar, e retire antes de dormir.",
     "de": "Stützen Sie die Stelle mit elastischer Binde oder weicher Schiene, eng aber nicht fest, und nehmen Sie sie vor dem Schlafen ab.",
     "it": "Sostieni la zona con benda elastica o tutore morbido, aderente ma non stretto, e toglilo prima di dormire."
-   }
+   },
+   "art": "bandage-wrap"
   },
   {
    "lvl": 1,
@@ -443,7 +460,8 @@ window.__SELFCARE__ = {
     "pt": "Alongue o músculo com cãibra e massageie suavemente; na panturrilha, puxe a ponta do pé em direção ao rosto.",
     "de": "Dehnen Sie den verkrampften Muskel und reiben Sie ihn sanft; bei Wade ziehen Sie die Fußspitze zum Gesicht.",
     "it": "Allunga il muscolo con crampo e massaggialo dolcemente; per il polpaccio, tira la punta del piede verso il viso."
-   }
+   },
+   "art": "calf-stretch"
   },
   {
    "lvl": 1,
@@ -459,7 +477,8 @@ window.__SELFCARE__ = {
     "pt": "Uma toalha quente, banho morno ou massagear com gelo pode ajudar a aliviar a cãibra.",
     "de": "Ein warmes Handtuch, warmes Bad oder Reiben mit Eis kann einen Krampf lindern helfen.",
     "it": "Un asciugamano caldo, un bagno tiepido o massaggiare con ghiaccio può aiutare ad alleviare un crampo."
-   }
+   },
+   "art": "warm-towel-body"
   },
   {
    "lvl": 1,
@@ -491,7 +510,8 @@ window.__SELFCARE__ = {
     "pt": "Alongar antes de dormir e alguns minutos de exercício leve podem ajudar a prevenir cãibras noturnas.",
     "de": "Dehnen vor dem Schlafen und wenige Minuten leichte Bewegung können Nachtkrämpfen vorbeugen helfen.",
     "it": "Stretching prima di dormire e pochi minuti di esercizio leggero possono aiutare a prevenire i crampi notturni."
-   }
+   },
+   "art": "gentle-stretch"
   }
  ],
  "toothache": [
@@ -509,7 +529,8 @@ window.__SELFCARE__ = {
     "pt": "Adultos podem bochechar com água salgada, cuspindo sem engolir; crianças não devem fazer isso.",
     "de": "Erwachsene können mit Salzwasser spülen, es ausspucken und nicht schlucken; Kinder sollten dies nicht tun.",
     "it": "Gli adulti possono sciacquare con acqua salata, sputandola senza ingoiarla; i bambini non devono farlo."
-   }
+   },
+   "art": "salt-rinse"
   },
   {
    "lvl": 1,
@@ -557,7 +578,8 @@ window.__SELFCARE__ = {
     "pt": "Uma compressa fria envolta em pano contra o lado de fora da bochecha pode ajudar na dor e no inchaço.",
     "de": "Eine in ein Tuch gewickelte kalte Packung außen an der Wange kann bei Schmerz und Schwellung helfen.",
     "it": "Un impacco freddo avvolto in un panno contro l'esterno della guancia può aiutare dolore e gonfiore."
-   }
+   },
+   "art": "cold-cheek"
   },
   {
    "lvl": 3,
@@ -591,7 +613,8 @@ window.__SELFCARE__ = {
     "pt": "Escove duas vezes ao dia com pasta com flúor e cuspa após escovar, sem enxaguar.",
     "de": "Putzen Sie zweimal täglich mit fluoridhaltiger Zahnpasta und spucken Sie aus, ohne zu spülen.",
     "it": "Lavati i denti due volte al giorno con dentifricio al fluoro e sputa dopo, senza risciacquare."
-   }
+   },
+   "art": "toothbrush"
   },
   {
    "lvl": 1,
@@ -607,7 +630,8 @@ window.__SELFCARE__ = {
     "pt": "Limpe entre os dentes todos os dias com fio dental ou escovas interdentais.",
     "de": "Reinigen Sie täglich die Zahnzwischenräume mit Zahnseide oder Interdentalbürsten.",
     "it": "Pulisci ogni giorno tra i denti con filo interdentale o scovolini."
-   }
+   },
+   "art": "floss"
   },
   {
    "lvl": 1,
@@ -641,7 +665,8 @@ window.__SELFCARE__ = {
     "pt": "Coloque um pano morno sobre o ouvido afetado.",
     "de": "Legen Sie ein warmes Tuch auf das betroffene Ohr.",
     "it": "Metti un panno caldo sull'orecchio interessato."
-   }
+   },
+   "art": "warm-cloth-face"
   },
   {
    "lvl": 1,
@@ -691,7 +716,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique um pano limpo, fresco e úmido sobre o braço onde tomou a vacina.",
     "de": "Legen Sie ein sauberes, kühles, feuchtes Tuch auf den Arm der Injektion.",
     "it": "Applica un panno pulito, fresco e umido sul braccio dove hai fatto l'iniezione."
-   }
+   },
+   "art": "cool-cloth"
   },
   {
    "lvl": 1,
@@ -741,7 +767,8 @@ window.__SELFCARE__ = {
     "pt": "Use uma almofada térmica ou bolsa de água quente envolta em pano sobre a barriga, ou tome um banho morno.",
     "de": "Legen Sie eine in ein Tuch gewickelte Wärmflasche auf den Bauch oder nehmen Sie ein warmes Bad.",
     "it": "Usa una borsa dell'acqua calda avvolta in un panno sulla pancia, o fai un bagno caldo."
-   }
+   },
+   "art": "heat-abdomen"
   },
   {
    "lvl": 1,
@@ -773,7 +800,8 @@ window.__SELFCARE__ = {
     "pt": "Massagear a barriga e as costas pode ajudar você a se sentir mais confortável.",
     "de": "Den Bauch und Rücken zu massieren kann wohltuend sein.",
     "it": "Massaggiare pancia e schiena può aiutarti a sentirti meglio."
-   }
+   },
+   "art": "belly-massage"
   },
   {
    "lvl": 2,
@@ -905,7 +933,8 @@ window.__SELFCARE__ = {
     "pt": "Gotas ou lavagens nasais com soro salino podem aliviar um pouco os sintomas nasais, mas a certeza da evidência é baixa; use água estéril ou fervida e resfriada.",
     "de": "Salzhaltige Nasentropfen oder Spülungen können Nasensymptome etwas lindern, die Sicherheit der Evidenz ist aber niedrig; verwenden Sie steriles oder abgekochtes, abgekühltes Wasser.",
     "it": "Gocce o lavaggi nasali salini possono alleviare un po' i sintomi nasali, ma la certezza delle prove è bassa; usate acqua sterile o bollita e raffreddata."
-   }
+   },
+   "art": "nasal-rinse"
   },
   {
    "lvl": 2,
@@ -971,7 +1000,8 @@ window.__SELFCARE__ = {
     "pt": "O spray ou a lavagem nasal salina pode remover o muco e aliviar um pouco os sintomas, mas a certeza da evidência é baixa; não use água da torneira pura, use água estéril ou fervida e resfriada.",
     "de": "Salzspray oder Nasenspülung kann Schleim ausspülen und Symptome etwas lindern, die Evidenzsicherheit ist aber niedrig; kein reines Leitungswasser verwenden, sondern steriles oder abgekochtes, abgekühltes Wasser.",
     "it": "Lo spray o il lavaggio nasale salino può rimuovere il muco e alleviare un po' i sintomi, ma la certezza delle prove è bassa; non usate acqua di rubinetto pura, ma acqua sterile o bollita e raffreddata."
-   }
+   },
+   "art": "nasal-rinse"
   },
   {
    "lvl": 2,
@@ -987,7 +1017,8 @@ window.__SELFCARE__ = {
     "pt": "Umidificar o ar com um umidificador limpo ou vaporizador de névoa fria pode aliviar o desconforto nasal; limpe o aparelho conforme as instruções para evitar mofo e bactérias.",
     "de": "Luft mit einem sauberen Luftbefeuchter oder Kaltnebelverdampfer zu befeuchten kann Nasenbeschwerden lindern; reinigen Sie das Gerät nach Anleitung gegen Schimmel und Bakterien.",
     "it": "Umidificare l'aria con un umidificatore pulito o vaporizzatore a nebbia fredda può alleviare il fastidio nasale; pulite l'apparecchio secondo le istruzioni per prevenire muffe e batteri."
-   }
+   },
+   "art": "humidifier"
   },
   {
    "lvl": 1,
@@ -1103,7 +1134,8 @@ window.__SELFCARE__ = {
     "pt": "Umidificar o ar seco com um umidificador limpo pode aliviar a tosse; limpe o aparelho conforme as instruções.",
     "de": "Trockene Luft mit einem sauberen Luftbefeuchter zu befeuchten kann Husten lindern; reinigen Sie das Gerät nach Anleitung.",
     "it": "Umidificare l'aria secca con un umidificatore pulito può alleviare la tosse; pulite l'apparecchio secondo le istruzioni."
-   }
+   },
+   "art": "humidifier"
   },
   {
    "lvl": 1,
@@ -1137,7 +1169,8 @@ window.__SELFCARE__ = {
     "pt": "Adultos podem gargarejar com água morna salgada para acalmar a dor de garganta; crianças não devem fazer isso.",
     "de": "Erwachsene können mit warmem Salzwasser gurgeln, um Halsschmerzen zu lindern; Kinder sollten dies nicht tun.",
     "it": "Gli adulti possono fare gargarismi con acqua tiepida salata per lenire il mal di gola; i bambini non devono farlo."
-   }
+   },
+   "art": "salt-rinse"
   },
   {
    "lvl": 1,
@@ -1301,7 +1334,8 @@ window.__SELFCARE__ = {
     "pt": "A irrigação nasal salina pode aliviar os sintomas da rinite alérgica, mas a certeza da evidência é baixa; use água estéril ou fervida e resfriada.",
     "de": "Salzhaltige Nasenspülung kann Symptome allergischer Rhinitis lindern, die Evidenzsicherheit ist aber niedrig; verwenden Sie steriles oder abgekochtes, abgekühltes Wasser.",
     "it": "L'irrigazione nasale salina può alleviare i sintomi della rinite allergica, ma la certezza delle prove è bassa; usate acqua sterile o bollita e raffreddata."
-   }
+   },
+   "art": "nasal-rinse"
   }
  ],
  "hoarseness": [
@@ -1385,7 +1419,8 @@ window.__SELFCARE__ = {
     "pt": "Escove bem os dentes, inclusive após comer, e escove suavemente a língua para remover bactérias.",
     "de": "Putzen Sie Ihre Zähne gründlich, auch nach dem Essen, und bürsten Sie sanft die Zunge, um Bakterien zu entfernen.",
     "it": "Lavatevi bene i denti, anche dopo i pasti, e spazzolate delicatamente la lingua per rimuovere i batteri."
-   }
+   },
+   "art": "toothbrush"
   },
   {
    "lvl": 1,
@@ -1401,7 +1436,8 @@ window.__SELFCARE__ = {
     "pt": "Use fio dental pelo menos uma vez ao dia para remover restos de comida e placa entre os dentes.",
     "de": "Verwenden Sie mindestens einmal täglich Zahnseide, um Speisereste und Plaque zwischen den Zähnen zu entfernen.",
     "it": "Usate il filo interdentale almeno una volta al giorno per rimuovere residui di cibo e placca tra i denti."
-   }
+   },
+   "art": "floss"
   },
   {
    "lvl": 1,
@@ -1517,7 +1553,8 @@ window.__SELFCARE__ = {
     "pt": "A cera geralmente sai sozinha; se bloquear o ouvido, recomendam-se gotas de azeite para amolecê-la, mas não use gotas se tiver o tímpano perfurado.",
     "de": "Ohrenschmalz fällt meist von selbst heraus; verstopft es das Ohr, werden Olivenöltropfen zum Aufweichen empfohlen, aber keine Tropfen bei perforiertem Trommelfell.",
     "it": "Il cerume di solito esce da solo; se blocca l'orecchio, si raccomandano gocce di olio d'oliva per ammorbidirlo, ma non usate gocce se il timpano è perforato."
-   }
+   },
+   "art": "ear-drops"
   },
   {
    "lvl": 1,
@@ -1567,7 +1604,8 @@ window.__SELFCARE__ = {
     "pt": "Dormir de lado em vez de costas pode reduzir o ronco, pois a língua tem menos chance de bloquear a garganta.",
     "de": "Auf der Seite statt auf dem Rücken zu schlafen kann Schnarchen verringern, da die Zunge den Rachen weniger leicht blockiert.",
     "it": "Dormire su un fianco invece che sulla schiena può ridurre il russamento, perché la lingua blocca meno facilmente la gola."
-   }
+   },
+   "art": "side-sleep"
   },
   {
    "lvl": 1,
@@ -1615,7 +1653,8 @@ window.__SELFCARE__ = {
     "pt": "Tiras nasais podem alargar a passagem nasal e aliviar o ronco em algumas pessoas, mas os efeitos variam.",
     "de": "Nasenpflaster können den Nasengang erweitern und bei manchen Menschen Schnarchen lindern, die Wirkung ist aber unterschiedlich.",
     "it": "I cerotti nasali possono allargare il passaggio nasale e alleviare il russamento in alcune persone, ma gli effetti variano."
-   }
+   },
+   "art": "nasal-strip"
   }
  ],
  "stomachache": [
@@ -1633,7 +1672,8 @@ window.__SELFCARE__ = {
     "pt": "Aplicar calor, como uma bolsa de água quente, ou tomar um banho morno pode aliviar a dor em cólica; cuidado para não se queimar.",
     "de": "Wärme, etwa eine Wärmflasche, oder ein warmes Bad kann krampfartige Schmerzen lindern; achten Sie darauf, sich nicht zu verbrühen.",
     "it": "Applicare calore, ad esempio una borsa dell'acqua calda, o fare un bagno caldo può alleviare i dolori crampiformi; attenzione a non scottarsi."
-   }
+   },
+   "art": "heat-abdomen"
   },
   {
    "lvl": 1,
@@ -1715,7 +1755,8 @@ window.__SELFCARE__ = {
     "pt": "Elevar a cabeceira da cama é sugerido para sintomas noturnos, mas a certeza da evidência é baixa; evite apenas empilhar travesseiros.",
     "de": "Bei nächtlichen Symptomen wird empfohlen, das Kopfende des Bettes zu erhöhen, die Evidenz ist jedoch gering; stapeln Sie nicht nur Kissen.",
     "it": "Sollevare la testata del letto è suggerito per i sintomi notturni, ma la certezza delle prove è bassa; eviti di accumulare solo cuscini."
-   }
+   },
+   "art": "bed-head-up"
   },
   {
    "lvl": 1,
@@ -1847,7 +1888,8 @@ window.__SELFCARE__ = {
     "pt": "Massagear suavemente o abdômen da direita para a esquerda pode ajudar a liberar gases presos.",
     "de": "Ein sanftes Massieren des Bauches von rechts nach links kann helfen, eingeschlossene Luft freizusetzen.",
     "it": "Massaggiare delicatamente l'addome da destra a sinistra può aiutare a liberare i gas intrappolati."
-   }
+   },
+   "art": "belly-massage"
   }
  ],
  "nausea": [
@@ -1963,7 +2005,8 @@ window.__SELFCARE__ = {
     "pt": "Lave bem as mãos com sabão após ir ao banheiro e antes de comer, e fique em casa até pelo menos 2 dias após a diarreia ou o vômito pararem.",
     "de": "Waschen Sie die Hände gründlich mit Seife nach der Toilette und vor dem Essen und bleiben Sie bis mindestens 2 Tage nach Abklingen von Durchfall oder Erbrechen zu Hause.",
     "it": "Si lavi accuratamente le mani con sapone dopo il bagno e prima di mangiare, e resti a casa fino ad almeno 2 giorni dopo la fine di diarrea o vomito."
-   }
+   },
+   "art": "handwash"
   },
   {
    "lvl": 1,
@@ -2045,7 +2088,8 @@ window.__SELFCARE__ = {
     "pt": "Não ignore a vontade de ir, reserve um horário regular e sem pressa para o banheiro, e eleve os joelhos acima dos quadris para ajudar a evacuar.",
     "de": "Ignorieren Sie den Stuhldrang nicht, nehmen Sie sich regelmäßig ungestörte Toilettenzeit und heben Sie die Knie über die Hüften, um den Stuhlgang zu erleichtern.",
     "it": "Non ignori lo stimolo, si riservi un momento regolare e senza fretta per il bagno, e sollevi le ginocchia sopra i fianchi per facilitare l'evacuazione."
-   }
+   },
+   "art": "toilet-posture"
   }
  ],
  "hemorrhoids": [
@@ -2079,7 +2123,8 @@ window.__SELFCARE__ = {
     "pt": "Um banho morno pode aliviar coceira e dor, e uma compressa de gelo enrolada em toalha pode aliviar o desconforto.",
     "de": "Ein warmes Bad kann Juckreiz und Schmerzen lindern, und ein in ein Handtuch gewickelter Eisbeutel kann Beschwerden lindern.",
     "it": "Un bagno caldo può alleviare prurito e dolore, e un impacco di ghiaccio avvolto in un asciugamano può alleviare il fastidio."
-   }
+   },
+   "art": "warm-bath"
   },
   {
    "lvl": 1,
@@ -2377,7 +2422,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique um hidratante sem perfume regularmente, sobretudo após o banho, para evitar o ressecamento.",
     "de": "Tragen Sie regelmäßig, besonders nach dem Baden, eine parfümfreie Feuchtigkeitscreme auf, um Trockenheit vorzubeugen.",
     "it": "Applica regolarmente una crema idratante senza profumo, soprattutto dopo il bagno, per prevenire la secchezza."
-   }
+   },
+   "art": "moisturise"
   },
   {
    "lvl": 1,
@@ -2393,7 +2439,8 @@ window.__SELFCARE__ = {
     "pt": "Não coce; dê batidinhas e aplique um pano úmido e fresco na área.",
     "de": "Nicht kratzen; leicht klopfen und ein kühles, feuchtes Tuch auflegen.",
     "it": "Non grattare; picchietta e applica un panno umido e fresco sulla zona."
-   }
+   },
+   "art": "cool-cloth"
   },
   {
    "lvl": 1,
@@ -2443,7 +2490,8 @@ window.__SELFCARE__ = {
     "pt": "Quando o sangramento parar, enxágue a ferida em água corrente limpa e evite antisséptico dentro dela.",
     "de": "Wenn die Blutung stoppt, spülen Sie die Wunde unter sauberem fließendem Wasser; kein Antiseptikum hineingeben.",
     "it": "Quando il sanguinamento si ferma, sciacqua la ferita sotto acqua corrente pulita ed evita che vi entri l'antisettico."
-   }
+   },
+   "art": "wound-rinse"
   },
   {
    "lvl": 1,
@@ -2459,7 +2507,8 @@ window.__SELFCARE__ = {
     "pt": "Pressione com um pano limpo por vários minutos e eleve a mão ou o braço, se possível.",
     "de": "Drücken Sie mehrere Minuten mit einem sauberen Tuch und lagern Sie Hand oder Arm möglichst hoch.",
     "it": "Premi con un panno pulito per alcuni minuti e solleva mano o braccio, se possibile."
-   }
+   },
+   "art": "wound-pressure"
   },
   {
    "lvl": 1,
@@ -2475,7 +2524,8 @@ window.__SELFCARE__ = {
     "pt": "Após limpar, cubra com curativo estéril, mantenha limpo e troque quando necessário.",
     "de": "Nach dem Reinigen mit sterilem Pflaster oder Verband abdecken, sauber halten und bei Bedarf wechseln.",
     "it": "Dopo la pulizia, copri con un cerotto sterile, mantienilo pulito e cambialo quando necessario."
-   }
+   },
+   "art": "wound-dress"
   }
  ],
  "insectbites": [
@@ -2493,7 +2543,8 @@ window.__SELFCARE__ = {
     "pt": "Retire ferrão ou carrapato que restar na pele e lave a área com água e sabão.",
     "de": "Entfernen Sie Stachel oder Zecke aus der Haut und waschen Sie die Stelle mit Wasser und Seife.",
     "it": "Rimuovi pungiglione o zecca rimasti nella pelle e lava la zona con acqua e sapone."
-   }
+   },
+   "art": "tick-remove"
   },
   {
    "lvl": 1,
@@ -2509,7 +2560,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique compressa fria ou gelo envolto em pano sobre o inchaço por pelo menos 10 minutos.",
     "de": "Legen Sie mindestens 10 Minuten eine kalte Kompresse oder einen in ein Tuch gewickelten Eisbeutel auf die Schwellung.",
     "it": "Applica un impacco freddo o ghiaccio avvolto in un panno sul gonfiore per almeno 10 minuti."
-   }
+   },
+   "art": "ice-pack"
   },
   {
    "lvl": 1,
@@ -2525,7 +2577,8 @@ window.__SELFCARE__ = {
     "pt": "Evite coçar e eleve a área afetada, se possível, para reduzir o inchaço.",
     "de": "Vermeiden Sie Kratzen und lagern Sie die Stelle möglichst hoch, um die Schwellung zu verringern.",
     "it": "Evita di grattare e solleva la zona, se possibile, per ridurre il gonfiore."
-   }
+   },
+   "art": "elevate-limb"
   },
   {
    "lvl": 3,
@@ -2559,7 +2612,8 @@ window.__SELFCARE__ = {
     "pt": "Saia do sol e resfrie a pele com banho fresco ou toalha úmida; não aplique gelo diretamente.",
     "de": "Gehen Sie aus der Sonne und kühlen Sie die Haut mit kühler Dusche oder feuchtem Tuch; Eis nicht direkt auflegen.",
     "it": "Allontanati dal sole e raffredda la pelle con doccia fresca o asciugamano umido; non applicare ghiaccio direttamente."
-   }
+   },
+   "art": "cool-cloth"
   },
   {
    "lvl": 1,
@@ -2575,7 +2629,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique pós-sol ou hidratante sem perfume e beba bastante água.",
     "de": "Tragen Sie Aftersun oder parfümfreie Feuchtigkeitscreme auf und trinken Sie viel Wasser.",
     "it": "Applica doposole o crema senza profumo e bevi molta acqua."
-   }
+   },
+   "art": "moisturise"
   },
   {
    "lvl": 1,
@@ -2609,7 +2664,8 @@ window.__SELFCARE__ = {
     "pt": "Lave suavemente até duas vezes ao dia com água morna, pontas dos dedos e limpador suave.",
     "de": "Waschen Sie bis zu zweimal täglich sanft mit lauwarmem Wasser, Fingerspitzen und mildem Reiniger.",
     "it": "Lava delicatamente fino a due volte al giorno con acqua tiepida, polpastrelli e detergente delicato."
-   }
+   },
+   "art": "face-wash"
   },
   {
    "lvl": 1,
@@ -2659,7 +2715,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique hidratante sem perfume logo após o banho, com a pele ainda úmida.",
     "de": "Tragen Sie direkt nach dem Baden auf noch feuchter Haut eine parfümfreie Feuchtigkeitscreme auf.",
     "it": "Applica una crema senza profumo subito dopo il bagno, sulla pelle ancora umida."
-   }
+   },
+   "art": "moisturise"
   },
   {
    "lvl": 1,
@@ -2675,7 +2732,8 @@ window.__SELFCARE__ = {
     "pt": "Tome banhos curtos com água morna, não quente, e seque com batidinhas sem esfregar.",
     "de": "Baden Sie kurz und lauwarm statt heiß und tupfen Sie die Haut trocken statt zu rubbeln.",
     "it": "Fai bagni brevi con acqua tiepida, non calda, e asciuga tamponando senza strofinare."
-   }
+   },
+   "art": "pat-dry"
   },
   {
    "lvl": 1,
@@ -2709,7 +2767,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique hidratante sem perfume logo após o banho, com a pele ainda úmida.",
     "de": "Tragen Sie direkt nach dem Baden auf noch feuchter Haut eine parfümfreie Feuchtigkeitscreme auf.",
     "it": "Applica una crema senza profumo subito dopo il bagno, sulla pelle ancora umida."
-   }
+   },
+   "art": "moisturise"
   },
   {
    "lvl": 1,
@@ -2725,7 +2784,8 @@ window.__SELFCARE__ = {
     "pt": "Tome banhos curtos com água morna, não quente, e seque com batidinhas sem esfregar.",
     "de": "Baden Sie kurz und lauwarm statt heiß und tupfen Sie die Haut trocken statt zu rubbeln.",
     "it": "Fai bagni brevi con acqua tiepida, non calda, e asciuga tamponando senza strofinare."
-   }
+   },
+   "art": "pat-dry"
   },
   {
    "lvl": 1,
@@ -2759,7 +2819,8 @@ window.__SELFCARE__ = {
     "pt": "Use xampu anticaspa conforme as instruções, deixando-o alguns minutos no couro cabeludo antes de enxaguar, por cerca de um mês.",
     "de": "Verwenden Sie ein Anti-Schuppen-Shampoo nach Anleitung, lassen Sie es einige Minuten auf der Kopfhaut und rinsen Sie dann; etwa einen Monat testen.",
     "it": "Usa uno shampoo antiforfora secondo le istruzioni, lasciandolo alcuni minuti sul cuoio capelluto prima di risciacquare, per circa un mese."
-   }
+   },
+   "art": "shampoo-scalp"
   },
   {
    "lvl": 1,
@@ -2775,7 +2836,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique o xampu com espuma no couro cabeludo, não apenas nos fios.",
     "de": "Schäumen Sie das Shampoo auf der Kopfhaut selbst ein, nicht nur im Haar.",
     "it": "Applica lo shampoo schiumando sul cuoio capelluto stesso, non solo sui capelli."
-   }
+   },
+   "art": "shampoo-scalp"
   }
  ],
  "minorburn": [
@@ -2793,7 +2855,8 @@ window.__SELFCARE__ = {
     "pt": "Resfrie a queimadura em água corrente fresca por 20 minutos o quanto antes; não use gelo nem manteiga.",
     "de": "Kühlen Sie die Verbrennung möglichst bald 20 Minuten unter kühlem fließendem Wasser; kein Eis oder Butter verwenden.",
     "it": "Raffredda l'ustione sotto acqua corrente fresca per 20 minuti il prima possibile; non usare ghiaccio né burro."
-   }
+   },
+   "art": "burn-cool"
   },
   {
    "lvl": 1,
@@ -2825,7 +2888,8 @@ window.__SELFCARE__ = {
     "pt": "Após resfriar, coloque filme plástico solto sobre a queimadura, sem apertar, para mantê-la limpa.",
     "de": "Legen Sie nach dem Kühlen Frischhaltefolie locker auf die Verbrennung, ohne sie fest zu wickeln, um sie sauber zu halten.",
     "it": "Dopo il raffreddamento, appoggia pellicola trasparente senza stringere sull'ustione per mantenerla pulita."
-   }
+   },
+   "art": "burn-clingfilm"
   }
  ],
  "heatrash": [
@@ -2859,7 +2923,8 @@ window.__SELFCARE__ = {
     "pt": "Resfrie com banhos frescos ou pano úmido e dê batidinhas em vez de coçar.",
     "de": "Kühlen Sie mit kühlen Duschen oder feuchtem Tuch und klopfen Sie statt zu kratzen.",
     "it": "Raffredda con docce fresche o panno umido e picchietta invece di grattare."
-   }
+   },
+   "art": "cool-cloth"
   },
   {
    "lvl": 1,
@@ -2943,7 +3008,8 @@ window.__SELFCARE__ = {
     "pt": "Aplique uma pomada espessa sem perfume, como vaselina branca, várias vezes ao dia e antes de dormir.",
     "de": "Tragen Sie mehrmals täglich und vor dem Schlafengehen eine dicke, parfümfreie Salbe wie weiße Vaseline auf.",
     "it": "Applica una pomata densa senza profumo, come vaselina bianca, più volte al giorno e prima di dormire."
-   }
+   },
+   "art": "lip-ointment"
   },
   {
    "lvl": 1,
@@ -2975,7 +3041,8 @@ window.__SELFCARE__ = {
     "pt": "Um umidificador pode ajudar quando o ar interno está muito seco, embora as evidências sejam limitadas.",
     "de": "Ein Luftbefeuchter kann bei sehr trockener Raumluft helfen, die Evidenz ist jedoch begrenzt.",
     "it": "Un umidificatore può aiutare se l'aria interna è molto secca, ma le prove sono limitate."
-   }
+   },
+   "art": "humidifier"
   }
  ],
  "corns": [
@@ -2993,7 +3060,8 @@ window.__SELFCARE__ = {
     "pt": "Deixe de molho em água morna para amolecer e use pedra-pomes ou lixa para pés suavemente com regularidade.",
     "de": "Weichen Sie in warmem Wasser ein und verwenden Sie regelmäßig sanft einen Bimsstein oder eine Fußfeile.",
     "it": "Ammolla in acqua tiepida per ammorbidire e usa regolarmente e delicatamente pietra pomice o lima per piedi."
-   }
+   },
+   "art": "foot-soak-pumice"
   },
   {
    "lvl": 1,
@@ -3043,7 +3111,8 @@ window.__SELFCARE__ = {
     "pt": "Lave as mãos após tocar uma verruga e não compartilhe toalhas, meias ou sapatos.",
     "de": "Waschen Sie nach dem Berühren einer Warze die Hände und teilen Sie keine Handtücher, Socken oder Schuhe.",
     "it": "Lava le mani dopo aver toccato una verruca e non condividere asciugamani, calze o scarpe."
-   }
+   },
+   "art": "handwash"
   },
   {
    "lvl": 1,
@@ -3093,7 +3162,8 @@ window.__SELFCARE__ = {
     "pt": "Use protetor solar de amplo espectro FPS 30 ou mais todos os dias, mesmo nublado, e reaplique a cada duas horas ao ar livre.",
     "de": "Verwenden Sie täglich, auch bei Bewölkung, Breitband-Sonnenschutz mit LSF 30 oder höher und tragen Sie ihn draußen alle zwei Stunden erneut auf.",
     "it": "Usa ogni giorno una protezione solare ad ampio spettro SPF 30 o superiore, anche con nuvole, e riapplicala ogni due ore all'aperto."
-   }
+   },
+   "art": "sunscreen"
   },
   {
    "lvl": 1,
@@ -3159,7 +3229,8 @@ window.__SELFCARE__ = {
     "pt": "Seque bem os pés após lavar, sobretudo entre os dedos, com batidinhas.",
     "de": "Trocknen Sie die Füße nach dem Waschen gründlich, besonders zwischen den Zehen, durch Tupfen.",
     "it": "Asciuga bene i piedi dopo il lavaggio, soprattutto tra le dita, tamponando."
-   }
+   },
+   "art": "dry-feet"
   },
   {
    "lvl": 1,
@@ -3309,7 +3380,8 @@ window.__SELFCARE__ = {
     "pt": "Durante o uso de telas, a cada 20 minutos olhe para algo a cerca de 6 metros por 20 segundos para descansar os olhos.",
     "de": "Schauen Sie bei Bildschirmarbeit alle 20 Minuten 20 Sekunden lang auf etwas etwa 6 Meter Entferntes, um Ihre Augen zu entlasten.",
     "it": "Durante il lavoro allo schermo, ogni 20 minuti guardi qualcosa a circa 6 metri di distanza per 20 secondi per riposare gli occhi."
-   }
+   },
+   "art": "look-far"
   },
   {
    "lvl": 1,
@@ -3325,7 +3397,8 @@ window.__SELFCARE__ = {
     "pt": "Mantenha a tela ligeiramente abaixo dos olhos, à distância de um braço, pisque conscientemente e evite brilho excessivo e ar seco.",
     "de": "Halten Sie den Bildschirm etwas unter Augenhöhe und etwa eine Armlänge entfernt, blinzeln Sie bewusst und vermeiden Sie Blendung und trockene Luft.",
     "it": "Tenga lo schermo leggermente sotto il livello degli occhi, a circa un braccio di distanza, sbatta le palpebre consapevolmente ed eviti abbagliamento e aria secca."
-   }
+   },
+   "art": "screen-posture"
   }
  ],
  "dryeye": [
@@ -3343,7 +3416,8 @@ window.__SELFCARE__ = {
     "pt": "Uma compressa morna — um pano limpo e morno sobre as pálpebras fechadas por alguns minutos — e uma higiene suave das pálpebras podem ajudar.",
     "de": "Eine warme Kompresse — ein sauberes warmes Tuch für einige Minuten auf den geschlossenen Lidern — und sanfte Lidhygiene können helfen.",
     "it": "Un impacco caldo — un panno pulito e caldo sulle palpebre chiuse per alcuni minuti — e una delicata igiene delle palpebre possono aiutare."
-   }
+   },
+   "art": "eye-compress"
   },
   {
    "lvl": 1,
@@ -3409,7 +3483,8 @@ window.__SELFCARE__ = {
     "pt": "Se houver suspeita de conjuntivite, lave as mãos com frequência, não compartilhe toalhas nem travesseiros e limpe suavemente a secreção com algodão limpo.",
     "de": "Waschen Sie bei Verdacht auf Bindehautentzündung oft die Hände, teilen Sie keine Handtücher oder Kissen und wischen Sie Sekret sanft mit sauberer Watte ab.",
     "it": "Se si sospetta una congiuntivite, si lavi spesso le mani, non condivida asciugamani o cuscini e pulisca delicatamente le secrezioni con cotone pulito."
-   }
+   },
+   "art": "eye-clean"
   }
  ],
  "stye": [
@@ -3427,7 +3502,8 @@ window.__SELFCARE__ = {
     "pt": "Mantenha um pano limpo embebido em água morna sobre o olho fechado por 5 a 10 minutos, várias vezes ao dia; isso pode ajudar o terçol a drenar naturalmente.",
     "de": "Halten Sie ein sauberes, in warmem Wasser getränktes Tuch 5 bis 10 Minuten mehrmals täglich auf das geschlossene Auge; das kann helfen, dass sich das Gerstenkorn von selbst entleert.",
     "it": "Appoggi un panno pulito imbevuto di acqua calda sull'occhio chiuso per 5-10 minuti, più volte al giorno; può aiutare l'orzaiolo a drenare naturalmente."
-   }
+   },
+   "art": "eye-compress"
   },
   {
    "lvl": 1,
@@ -3493,7 +3569,8 @@ window.__SELFCARE__ = {
     "pt": "Uma bolsa de água quente na parte inferior da barriga pode aliviar o desconforto de algumas pessoas, mas não é um tratamento; procure atendimento rapidamente em caso de febre ou dor lombar.",
     "de": "Eine Wärmflasche auf dem Unterbauch kann Beschwerden bei manchen lindern, ersetzt aber keine Behandlung; suchen Sie bei Fieber oder Flankenschmerz rasch Hilfe.",
     "it": "Una borsa dell'acqua calda sul basso ventre può alleviare il fastidio in alcune persone, ma non è un trattamento; si rivolga presto a un medico in caso di febbre o dolore al fianco."
-   }
+   },
+   "art": "heat-abdomen"
   },
   {
    "lvl": 2,
@@ -3527,7 +3604,8 @@ window.__SELFCARE__ = {
     "pt": "Faça exercícios do assoalho pélvico diariamente, com contrações curtas e longas; pode levar alguns meses até notar benefício.",
     "de": "Machen Sie täglich Beckenbodenübungen mit kurzen und langen Anspannungen; es kann einige Monate dauern, bis Sie einen Nutzen bemerken.",
     "it": "Faccia esercizi del pavimento pelvico ogni giorno, con contrazioni brevi e lunghe; possono servire alcuni mesi prima di notare un beneficio."
-   }
+   },
+   "art": "pelvic-floor"
   },
   {
    "lvl": 1,
@@ -3577,7 +3655,8 @@ window.__SELFCARE__ = {
     "pt": "Eleve as pernas ou a área inchada sobre uma cadeira ou travesseiros quando puder; procure um médico se não melhorar em poucos dias.",
     "de": "Legen Sie Ihre Beine oder die geschwollene Stelle wenn möglich auf einen Stuhl oder Kissen hoch; suchen Sie einen Arzt auf, wenn es sich in wenigen Tagen nicht bessert.",
     "it": "Sollevi le gambe o la zona gonfia su una sedia o cuscini quando può; si rivolga a un medico se non migliora entro pochi giorni."
-   }
+   },
+   "art": "elevate-limb"
   },
   {
    "lvl": 1,
@@ -3727,7 +3806,8 @@ window.__SELFCARE__ = {
     "pt": "Ao notar sinais de raiva, conte até 10 e respire lentamente, expirando por mais tempo do que inspira, para fazer uma pausa antes de reagir.",
     "de": "Wenn Sie Anzeichen von Ärger bemerken, zählen Sie bis 10 und atmen Sie langsam, mit längerem Aus- als Einatmen, um vor einer Reaktion innezuhalten.",
     "it": "Quando nota segni di rabbia, conti fino a 10 e respiri lentamente, espirando più a lungo di quanto inspira, per fermarsi prima di reagire."
-   }
+   },
+   "art": "slow-breathing"
   },
   {
    "lvl": 1,
@@ -4077,7 +4157,8 @@ window.__SELFCARE__ = {
     "pt": "Se houver suspeita de insolação, leve a pessoa imediatamente para um local fresco, afrouxe as roupas e comece a resfriar pescoço, axilas e virilha; chame a emergência imediatamente se a consciência estiver alterada.",
     "de": "Bringen Sie die Person bei Verdacht auf Hitzschlag sofort an einen kühlen Ort, lockern Sie die Kleidung und beginnen Sie, Hals, Achseln und Leiste zu kühlen; rufen Sie bei Bewusstseinsstörung sofort den Notdienst.",
     "it": "Se si sospetta un colpo di calore, sposti subito la persona in un luogo fresco, allenti gli indumenti e inizi a raffreddare collo, ascelle e inguine; chiami immediatamente i soccorsi se la coscienza è alterata."
-   }
+   },
+   "art": "heatstroke-cool"
   },
   {
    "lvl": 1,
@@ -4245,7 +4326,8 @@ window.__SELFCARE__ = {
     "pt": "Praticar brevemente respiração lenta ou relaxamento muscular antes de situações sociais pode aliviar a tensão.",
     "de": "Kurzes langsames Atmen oder Muskelentspanning vor sozialen Situationen kann Anspannung lindern.",
     "it": "Una breve respirazione lenta o rilassamento muscolare prima di situazioni sociali può alleviare la tensione."
-   }
+   },
+   "art": "slow-breathing"
   },
   {
    "lvl": 2,
@@ -4521,7 +4603,8 @@ window.__SELFCARE__ = {
     "pt": "Usar um termômetro de alimentos para verificar a temperatura central torna o cozimento mais seguro, e o frango cru não deve ser lavado, pois espalha germes.",
     "de": "Mit einem Lebensmittelthermometer die Kerntemperatur zu prüfen macht das Garen sicherer, und rohes Hähnchen sollte nicht gewaschen werden, da es Keime verspritzt.",
     "it": "Usare un termometro per alimenti per controllare la temperatura al centro rende la cottura più sicura, e il pollo crudo non va lavato perché diffonde germi."
-   }
+   },
+   "art": "food-thermometer"
   },
   {
    "lvl": 1,
@@ -4555,7 +4638,8 @@ window.__SELFCARE__ = {
     "pt": "Uma placa noturna ajustada pelo dentista pode ajudar a proteger os dentes do desgaste, embora possa não parar o ranger em si.",
     "de": "Eine zahnärztlich angepasste Nachtschiene kann helfen, die Zähne vor Abrieb zu schützen, auch wenn sie das Knirschen selbst vielleicht nicht stoppt.",
     "it": "Un bite notturno su misura dal dentista può aiutare a proteggere i denti dall'usura, anche se potrebbe non fermare il digrignamento in sé."
-   }
+   },
+   "art": "mouthguard"
   },
   {
    "lvl": 2,
@@ -4571,7 +4655,8 @@ window.__SELFCARE__ = {
     "pt": "Quando a mandíbula dói, uma compressa morna ou fria e uma massagem suave dos músculos da mandíbula podem aliviar.",
     "de": "Bei Kieferschmerzen können eine warme oder kühle Kompresse und eine sanfte Massage der Kiefermuskeln Linderung bringen.",
     "it": "Quando la mascella fa male, un impacco caldo o freddo e un massaggio delicato dei muscoli mascellari possono dare sollievo."
-   }
+   },
+   "art": "warm-cloth-face"
   }
  ],
  "tastesmell": [
@@ -4589,7 +4674,8 @@ window.__SELFCARE__ = {
     "pt": "O treino olfativo é orientado concretamente como cheirar quatro aromas — limão, rosa, cravo e eucalipto — por cerca de 10 segundos cada, duas vezes ao dia, por pelo menos 12 semanas.",
     "de": "Riechtraining wird konkret so angeleitet: vier Düfte — etwa Zitrone, Rose, Nelke und Eukalyptus — je etwa 10 Sekunden, zweimal täglich, mindestens 12 Wochen lang riechen.",
     "it": "L'allenamento olfattivo è indicato concretamente come annusare quattro profumi — limone, rosa, chiodi di garofano ed eucalipto — per circa 10 secondi ciascuno, due volte al giorno, per almeno 12 settimane."
-   }
+   },
+   "art": "smell-training"
   },
   {
    "lvl": 3,
@@ -4811,7 +4897,8 @@ window.__SELFCARE__ = {
     "pt": "Para suores noturnos da menopausa, a respiração lenta e a terapia cognitivo-comportamental podem ajudar a reduzir o incômodo.",
     "de": "Bei menopausalen Nachtschweiß können langsames Atmen und kognitive Verhaltenstherapie helfen, die Belastung zu verringern.",
     "it": "Per le sudorazioni notturne in menopausa, la respirazione lenta e la terapia cognitivo-comportamentale possono aiutare a ridurre il fastidio."
-   }
+   },
+   "art": "slow-breathing"
   },
   {
    "lvl": 3,
@@ -4879,7 +4966,8 @@ window.__SELFCARE__ = {
     "pt": "Pode tentar um bochecho com água salgada (sal dissolvido em água morna, bochechar e cuspir, sem engolir), mas não há evidência forte de que acelere a cura, por isso encare-o apenas como um alívio complementar.",
     "de": "Sie können eine Salzwasserspülung versuchen (Salz in warmem Wasser auflösen, spülen und ausspucken, nicht schlucken), doch starke Belege für eine schnellere Heilung fehlen – sehen Sie sie nur als lindernde Ergänzung.",
     "it": "Puoi provare uno sciacquo con acqua salata (sale sciolto in acqua tiepida, sciacquare e sputare senza ingoiare), ma mancano prove solide che acceleri la guarigione: consideralo solo un sollievo complementare."
-   }
+   },
+   "art": "salt-rinse"
   },
   {
    "lvl": 1,
@@ -4911,7 +4999,8 @@ window.__SELFCARE__ = {
     "pt": "Escovar suavemente com uma escova de cerdas macias ajuda a manter a boca limpa reduzindo a irritação da úlcera.",
     "de": "Sanftes Putzen mit einer Zahnbürste mit weichen Borsten hält den Mund sauber und reizt das Geschwür weniger.",
     "it": "Spazzolare delicatamente con uno spazzolino a setole morbide aiuta a mantenere la bocca pulita riducendo l'irritazione dell'ulcera."
-   }
+   },
+   "art": "toothbrush"
   },
   {
    "lvl": 2,
@@ -4961,7 +5050,8 @@ window.__SELFCARE__ = {
     "pt": "Quando a tontura começar, sente-se ou deite-se de imediato, levante-se devagar quando passar e evite curvar-se ou levantar-se de repente, para reduzir o risco de queda.",
     "de": "Setzen oder legen Sie sich bei einsetzendem Schwindel sofort hin, stehen Sie nach dem Abklingen langsam auf und vermeiden Sie plötzliches Bücken oder Aufstehen, um das Sturzrisiko zu senken.",
     "it": "Quando inizia il capogiro, siediti o sdraiati subito, alzati lentamente quando passa ed evita di piegarti o alzarti all'improvviso, per ridurre il rischio di cadute."
-   }
+   },
+   "art": "sit-lie-safe"
   },
   {
    "lvl": 1,
@@ -5125,7 +5215,8 @@ window.__SELFCARE__ = {
     "pt": "Aplicar um pano fresco e úmido ou gelo embrulhado em pano pode aliviar a ardência ou a coceira, mas não há evidência forte de que acelere a cura.",
     "de": "Ein kühles, feuchtes Tuch oder in Stoff gewickeltes Eis kann Brennen oder Jucken lindern, doch starke Belege für eine schnellere Heilung gibt es nicht.",
     "it": "Applicare un panno fresco e umido o ghiaccio avvolto in un panno può alleviare bruciore o prurito, ma non ci sono prove solide che acceleri la guarigione."
-   }
+   },
+   "art": "cold-cheek"
   },
   {
    "lvl": 1,
@@ -5159,7 +5250,8 @@ window.__SELFCARE__ = {
     "pt": "Mergulhar o pé em água morna com sal ajuda a amolecer a pele ao redor do dedo e reduz a chance de infecção; seque bem o pé depois.",
     "de": "Ein Fußbad in warmem Salzwasser macht die Haut um den Zeh weicher und verringert die Infektionsgefahr; trocknen Sie den Fuß danach gut ab.",
     "it": "Immergere il piede in acqua tiepida salata aiuta ad ammorbidire la pelle intorno al dito e riduce il rischio di infezione; asciuga bene il piede dopo."
-   }
+   },
+   "art": "foot-soak"
   },
   {
    "lvl": 1,
@@ -5207,7 +5299,8 @@ window.__SELFCARE__ = {
     "pt": "Para prevenir recorrências, mantenha os pés limpos e seque-os bem, e corte as unhas retas — não muito curtas nem nas bordas.",
     "de": "Um Rückfälle zu vermeiden, halten Sie die Füße sauber und trocknen Sie sie gründlich, und schneiden Sie die Nägel gerade – nicht zu kurz und nicht an den Rändern.",
     "it": "Per prevenire le recidive, tieni i piedi puliti e asciugali bene e taglia le unghie dritte — non troppo corte e non ai bordi."
-   }
+   },
+   "art": "nail-trim"
   }
  ],
  "lice": [
@@ -5225,7 +5318,8 @@ window.__SELFCARE__ = {
     "pt": "A remoção com pente em cabelo molhado é o método estabelecido sem medicamentos: após o xampu, aplique bastante condicionador e penteie da raiz às pontas com um pente fino de detecção nos dias 1, 5, 9 e 13, e verifique novamente no dia 17.",
     "de": "Nasses Auskämmen ist die etablierte medikamentenfreie Methode: Nach dem Shampoo viel Spülung auftragen und mit einem feinzinkigen Läusekamm an den Tagen 1, 5, 9 und 13 vom Ansatz bis zu den Spitzen kämmen, am Tag 17 erneut kontrollieren.",
     "it": "La pettinatura a umido è il metodo senza farmaci consolidato: dopo lo shampoo, applica molto balsamo e pettina dalle radici alle punte con un pettine fine di rilevamento nei giorni 1, 5, 9 e 13, poi ricontrolla il giorno 17."
-   }
+   },
+   "art": "wet-comb"
   },
   {
    "lvl": 1,
@@ -5291,7 +5385,8 @@ window.__SELFCARE__ = {
     "pt": "A respiração lenta com expiração mais longa (incluindo o 'suspiro cíclico') melhorou o humor em um pequeno estudo randomizado. O efeito é modesto e não substitui o tratamento",
     "zh": "延长呼气的缓慢呼吸（包括“循环叹息”）在一项小型随机研究中改善了情绪。效果温和，不能替代治疗",
     "zht": "延長呼氣的緩慢呼吸（包括「循環嘆息」）在一項小型隨機研究中改善了情緒。效果溫和，不能替代治療"
-   }
+   },
+   "art": "slow-breathing"
   },
   {
    "lvl": 1,
@@ -5323,7 +5418,8 @@ window.__SELFCARE__ = {
     "pt": "Molhar o rosto com água fria de fato desencadeia um 'reflexo de mergulho' real que desacelera o coração, mas em humanos a resposta é fraca e lenta, e a evidência de que acalme a ansiedade limita-se a observações pequenas",
     "zh": "用冷水洗脸确实会触发使心率变慢的“潜水反射”，但在人类身上这种反应弱而慢，其缓解焦虑的证据仍限于小规模观察",
     "zht": "用冷水洗臉確實會觸發使心率變慢的「潛水反射」，但在人類身上這種反應弱而慢，其緩解焦慮的證據仍限於小規模觀察"
-   }
+   },
+   "art": "cold-face"
   },
   {
    "lvl": 3,
@@ -5368,7 +5464,8 @@ window.__SELFCARE__ = {
     "pt": "Lave o nariz com soro fisiológico (irrigação nasal). Revisões que reúnem vários ensaios relatam redução dos sintomas, mas a certeza da evidência é baixa a moderada. Use água fervida e resfriada ou estéril, nunca água da torneira sem tratamento",
     "zh": "用生理盐水冲洗鼻腔。多项试验的综述报告症状有所减轻，但证据确定性为低至中等。请使用煮沸后冷却的水或无菌水，不要直接使用自来水",
     "zht": "用生理鹽水沖洗鼻腔。多項試驗的綜述報告症狀有所減輕，但證據確定性為低至中等。請使用煮沸後冷卻的水或無菌水，不要直接使用自來水"
-   }
+   },
+   "art": "nasal-rinse"
   },
   {
    "lvl": 2,
@@ -5527,7 +5624,8 @@ window.__SELFCARE__ = {
     "pt": "Um estudo pequeno constatou que lavar o rosto com água fria reduziu brevemente a sonolência. O efeito é temporário, porém, e não há evidência de que possa substituir o café",
     "zh": "一项小型研究发现，用冷水洗脸能短暂减轻困倦。但效果是暂时的，没有证据表明它能代替咖啡",
     "zht": "一項小型研究發現，用冷水洗臉能短暫減輕睏倦。但效果是暫時的，沒有證據表明它能代替咖啡"
-   }
+   },
+   "art": "cold-face"
   },
   {
    "lvl": 3,
@@ -5649,7 +5747,8 @@ window.__SELFCARE__ = {
     "pt": "Para palpitações que começam de repente e batem rápido e regularmente, as manobras vagais (manobra de Valsalva: fazer força prendendo a respiração) são usadas primeiro no atendimento médico. Em um ensaio, a versão modificada (deitar-se com as pernas elevadas logo após o esforço) restaurou o ritmo normal em cerca de 43%. Mas se houver dor no peito, falta de ar ou sensação de desmaio, procure atendimento ou orientação de emergência primeiro, em vez de tentar",
     "zh": "对于突然开始、又快又规则的心悸，刺激迷走神经的方法（瓦尔萨尔瓦动作：屏气用力）在医疗中也会首先使用。改良版（用力后立即平躺并抬高双腿）在一项试验中使约43%的人恢复正常节律。但如果伴有胸痛、呼吸困难或快要晕倒的感觉，请优先就医或咨询急救，而不是先尝试此法",
     "zht": "對於突然開始、又快又規則的心悸，刺激迷走神經的方法（瓦爾薩爾瓦動作：屏氣用力）在醫療中也會首先使用。改良版（用力後立即平躺並抬高雙腿）在一項試驗中使約43%的人恢復正常節律。但如果伴有胸痛、呼吸困難或快要暈倒的感覺，請優先就醫或諮詢急救，而不是先嘗試此法"
-   }
+   },
+   "art": "valsalva-legs"
   },
   {
    "lvl": 2,
@@ -5665,7 +5764,8 @@ window.__SELFCARE__ = {
     "pt": "Aplicar água fria ou uma toalha fria no rosto (uma manobra vagal que usa o reflexo de mergulho) também é usado na medicina, mas as taxas de sucesso relatadas em adultos são baixas (menos de 20%)",
     "zh": "把冷水或冷毛巾敷在脸上（利用潜水反射的迷走神经刺激）也在医疗中使用，但据报道成人的成功率较低（不到20%）",
     "zht": "把冷水或冷毛巾敷在臉上（利用潛水反射的迷走神經刺激）也在醫療中使用，但據報道成人的成功率較低（不到20%）"
-   }
+   },
+   "art": "cold-face"
   },
   {
    "lvl": 2,
@@ -5697,7 +5797,8 @@ window.__SELFCARE__ = {
     "pt": "Quando as palpitações vêm com ansiedade, um estudo pequeno relatou que a respiração lenta com expiração mais longa ajuda a se sentir mais calmo. Se as próprias palpitações tiverem uma causa cardíaca, isso precisa de avaliação médica separada",
     "zh": "当心悸伴随焦虑时，一项小型研究报告称，延长呼气的缓慢呼吸有助于平静心情。如果心悸本身源于心脏原因，则需要另行就医评估",
     "zht": "當心悸伴隨焦慮時，一項小型研究報告稱，延長呼氣的緩慢呼吸有助於平靜心情。如果心悸本身源於心臟原因，則需要另行就醫評估"
-   }
+   },
+   "art": "slow-breathing"
   }
  ],
  "sleepy": [

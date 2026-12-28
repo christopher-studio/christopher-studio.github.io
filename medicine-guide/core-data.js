@@ -1508,7 +1508,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         if(!cl || !cl.length) return;
         html += '<div class="careblock"><h3 class="subh">' + esc(symName(sid)) + ' — ' + esc(t("careT")) + '</h3><p class="hint" style="margin:2px 0 0">' + esc(t("careNote")) + '</p><ul class="reasons carelist">'
           + cl.map(function(m){
-              return '<li><span class="carebadge lv' + m.lvl + '">' + esc(t("careLvl" + m.lvl)) + '</span>' + esc(L(m.text)) + '<span class="caresrc">' + esc(t("srcT")) + '\uFF1A' + esc(typeof m.src === "string" ? m.src : L(m.src)) + '</span></li>';
+              return '<li><span class="carebadge lv' + m.lvl + '">' + esc(t("careLvl" + m.lvl)) + '</span>' + esc(L(m.text)) + (m.art ? '<img class="careart" loading="lazy" alt="" src="selfcare-art/' + m.art + '.webp">' : '') + '<span class="caresrc">' + esc(t("srcT")) + '\uFF1A' + esc(typeof m.src === "string" ? m.src : L(m.src)) + '</span></li>';
             }).join("") + '</ul></div>';
       });
       state.sym.forEach(function(sid){ var fh = symFlipHtml(sid); if(fh) html += fh; });
