@@ -225,6 +225,20 @@
       .reasons li.ng{ background:var(--ng-bg); color:var(--ng); }
       .reasons li.warn{ background:var(--warn-bg); color:var(--warn); }
       .careblock{ margin-top:14px; }
+      .hrnote{ border:1px solid var(--line); border-left:4px solid #b3543f; border-radius:10px; padding:10px 12px; margin:0 0 12px; background:var(--card); font-size:13px; line-height:1.6; }
+      .hrrow{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid var(--line); border-radius:12px; padding:12px; margin:0 0 8px; background:var(--card); cursor:pointer; }
+      .hrrow-t{ font-weight:700; font-size:15px; }
+      .hrrow-c{ color:var(--mut); font-size:12px; margin-left:auto; text-align:right; }
+      .hrrow-a{ color:var(--mut); font-size:18px; }
+      .hrmeta{ color:var(--mut); font-size:12px; margin:10px 2px 0; line-height:1.6; }
+      .hrback{ border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; margin:0 0 12px; }
+      .hrname{ font-size:20px; font-weight:800; line-height:1.35; }
+      .hrcls{ color:var(--mut); font-size:13px; margin:2px 0 6px; }
+      .hrsec{ border-top:1px solid var(--line); padding:10px 0 2px; margin-top:10px; }
+      .hrsec-t{ font-weight:700; font-size:14px; margin-bottom:4px; }
+      .hrsec-b{ font-size:14px; line-height:1.75; }
+      .hrrel{ border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 12px; font-size:13px; cursor:pointer; margin:0 6px 6px 0; }
+
       .carelist li{ background:var(--surface2); }
       .carebadge{ display:inline-block; font-size:.72rem; font-weight:800; border-radius:999px; padding:2px 8px; margin-right:6px; white-space:nowrap; }
       .carebadge.lv1{ background:var(--ok-bg); color:var(--ok); }
@@ -619,6 +633,7 @@
         <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学ぶ</button>
         <button class="tab" role="tab" id="tab-mix" aria-selected="false" data-view="view-mix" data-i18n="tabMix">飲み合わせ</button>
         <button class="tab" role="tab" id="tab-supp" aria-selected="false" data-view="view-supp" data-i18n="tabSupp">サプリ</button>
+        <button class="tab" role="tab" id="tab-harmred" aria-selected="false" data-view="view-harmred" data-i18n="tabHarmred">ハームリダクション</button>
         <button class="tab" role="tab" id="tab-map3d" aria-selected="false" data-view="view-map3d" data-i18n="tabMap3d">構造式3Dマップ</button>
         <a id="tab-atlas" href="body3d.html" data-i18n="tabAtlas" style="flex:1 1 0;min-width:max-content;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-weight:700;font-size:.92rem;border-radius:999px;padding:9px 4px;min-height:42px;text-decoration:none">人体の内側</a>
       </div>
@@ -772,6 +787,10 @@
       @media (prefers-reduced-motion: reduce){ .fm-card .chev{ transition:none; } }
       </style>
       <!-- ============ 有名成分（薬ではない） ============ -->
+      <section class="view" id="view-harmred">
+        <div id="harmredList"></div>
+        <div id="harmredDetail" style="display:none"></div>
+      </section>
       <section class="view" id="view-famous">
         <h2 class="sec" data-i18n="fmTitle">薬ではない有名成分</h2>
         <p class="hint" data-i18n="fmIntro">薬ではないのに名前が知られている、体・食べ物・化粧品・日用品の成分を集めた棚です。各成分について、正体・ありか・働きと、検証済みデータ（PubChem）から描いた構造式を載せています。</p>
