@@ -213,15 +213,12 @@
 <main id="mapView" hidden></main>
 
 <script src="i18n.js"></script>
-<script src="data.js"></script>
-<script src="flipside-vocab.js"></script>
-<script src="app.js"></script>
-<script src="daily-spotlight.js"></script>
-<script src="ling-data.js"></script>
-<script src="ling-addon.js"></script>
-<script src="lottie.min.js"></script>
-<script src="known-check.js"></script>
-<script type="module" src="motion.js"></script>
+<!-- C-01 static API separation (2026-12-28): data.js (3.19MB, parser-blocking)
+     is split into data/vocab-data.json, fetched by data-loader.js, which then
+     loads flipside-vocab.js / app.js / daily-spotlight.js / ling-data.js /
+     ling-addon.js / lottie.min.js / known-check.js / motion.js in the
+     original order once window.VOCAB_DATA is set. -->
+<script src="data-loader.js"></script>
 <script>
 /* VOCAB 3D MAP hook — lazy-loads three.js + vocab-map only on first entry.
    The map lives in its own files (vocab-map.js / vocab-map.css); app.js is untouched. */
