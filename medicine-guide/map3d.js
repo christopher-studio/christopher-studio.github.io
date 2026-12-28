@@ -1948,6 +1948,38 @@ window.LayerFSGuard = (function () {
     var look = WK.pos[idx].clone();
     return { pos: look.clone().addScaledVector(wkDir(idx), dist), look: look };
   }
+  /* Overview framing (user, 2026-12-27): the map opens on the whole
+     constellation, not on a close-up of one molecule. The framing is
+     the pulled-back end point walkFrameInner already computes —
+     centre + OV_DIR at the distance where the layout's bounding
+     sphere fits the frame's limiting dimension. */
+  function overviewCamFor(){
+    var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
+    var t2 = Math.tan(THREE.MathUtils.degToRad((WK.camera ? WK.camera.fov : 38) / 2));
+    var ovD = WK.ovR / (t2 * Math.min(1, aspect)) * 1.05;
+    return { pos: WK.ovC.clone().addScaledVector(OV_DIR, ovD), look: WK.ovC.clone(), dist: ovD };
+  }
+  /* Park the camera at the overview framing and hand control to the
+     free camera centred on the layout, so pinch / orbit / dolly from
+     the opening view behave exactly like a free camera the user
+     pulled back by hand (derivedZoom reads ~1, LOD shows every
+     molecule, cluster labels fade in). */
+  function parkOverview(){
+    var oc = overviewCamFor();
+    WK.free = {
+      tgt: WK.ovC.clone(), rad: oc.dist,
+      th: Math.atan2(OV_DIR.x, OV_DIR.z),
+      ph: Math.acos(Math.max(-1, Math.min(1, OV_DIR.y))),
+      vth: 0, vph: 0, vrad: 0, panv: new THREE.Vector3()
+    };
+    WK.freeT = 0;
+    WK.camMode = "free";
+    WK.fly = null;
+    WK.camera.position.copy(oc.pos);
+    WK.camera.lookAt(oc.look);
+    if (WK.lookCur) WK.lookCur.copy(oc.look);
+    WK.labelsDirty = true;
+  }
   function nearestItem(p){
     var best = -1, bd = Infinity;
     for (var k = 0; k < WK.items.length; k++){
@@ -2063,8 +2095,15 @@ window.LayerFSGuard = (function () {
     WK.cur = startIdx; WK.target = startIdx;
     WK.focus = WK.items.length ? startIdx : -1;
     WK.fly = null;
-    WK.camMode = "rail";
-    WK.zoom = 0; WK.zoomTarget = 0;
+    /* open on the whole map (user, 2026-12-27): the first thing seen
+       is the full constellation framed to fit, with today's
+       ingredient marked in place (see layoutOvLabels). The close-up
+       walk view is reached from here — a tap flies to its molecule.
+       An explicit focus request (focusItem) still flies in after
+       this, via selectItem. Without GL there is no camera to park;
+       the rail state stays as the no-GL fallback. */
+    if (WK.camera && WK.items.length) parkOverview();
+    else { WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0; }
     /* no selection and no card on open (user, 2026-12-22): the card
        appears only when a model is tapped */
     WK.sel = -1;
@@ -2199,13 +2238,14 @@ window.LayerFSGuard = (function () {
     vp.classList.remove("dragging");
     var quick = ev.timeStamp - wdrag.t0 < 450;
     if (wdrag.moved < 8 && quick && !wdrag.pan){
-      /* double-tap = back to the default (rail) view (common map
-         grammar, 2026-12-23): a second tap within 320ms near the
+      /* double-tap = back to the default view (the overview;
+         common map grammar, 2026-12-23, default changed to the
+         overview 2026-12-27): a second tap within 320ms near the
          first resets instead of selecting */
       var now = ev.timeStamp; /* event time, not handler time */
       if (lastTap.t && now - lastTap.t < 320 && Math.hypot(wdrag.sx - lastTap.x, wdrag.sy - lastTap.y) < 48){
         lastTap.t = 0;
-        resetToRail();
+        resetToOverview();
       } else {
         lastTap = { t: now, x: wdrag.sx, y: wdrag.sy };
         handleTap(wdrag.sx, wdrag.sy);
@@ -2214,15 +2254,15 @@ window.LayerFSGuard = (function () {
     kick();
   }
   var lastTap = { t: 0, x: 0, y: 0 };
-  /* The default view of this map is the rail view of the current
-     target — the view the walk opens with. Fly back to it the same
-     way a stage-1 tap flies to its molecule. */
-  function resetToRail(){
+  /* The default view of this map is the overview the walk opens
+     with (user, 2026-12-27). Fly back to it the same way a stage-1
+     tap flies to its molecule; on arrival the free camera parks on
+     the layout centre, exactly as on open. */
+  function resetToOverview(){
     if (!WK.camera || !WK.items.length) return;
-    var rc = railCamFor(Math.max(0, Math.min(WK.items.length - 1, WK.target)));
-    flyTo(rc.pos, rc.look, 900, function(){
-      WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
-      WK.labelsDirty = true;
+    var oc = overviewCamFor();
+    flyTo(oc.pos, oc.look, 900, function(){
+      parkOverview();
       kick();
     });
   }
@@ -2289,6 +2329,26 @@ window.LayerFSGuard = (function () {
   var ovLinesEl = $("m3-ov-lines");
   var ovAnchors = [];      /* {id, n, v:Vector3} labelled clusters only */
   var ovDivs = {};         /* cluster id -> label div */
+  var ovDailyDiv = null;   /* 今日の成分 marker chip (overview only) */
+  /* the tag text daily-spotlight.js puts on its card, same 10
+     languages, so the marker and the card read as one feature */
+  var DAILY_TAG = { ja: "今日の成分", en: "Today's Ingredient", ko: "오늘의 성분", es: "El ingrediente de hoy", fr: "L'ingrédient du jour", zh: "今日成分", zht: "今日成分", pt: "O ingrediente de hoje", de: "Wirkstoff des Tages", it: "L'ingrediente di oggi" };
+  function dailyIdx(){
+    /* the same date seed over the same pool (window.__ING__) as
+       daily-spotlight.js, so the marker always names the ingredient
+       the card above the tabs names; -1 when it has no place in the
+       layout (then there is simply no marker) */
+    var a = window.__ING__ || [];
+    if (!a.length || !WK.items.length) return -1;
+    var d = new Date();
+    var s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    var h = 2166136261, str = "medicine:" + s;
+    for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var g = a[(h >>> 0) % a.length];
+    if (!g) return -1;
+    var idx = WK.idxOf[g.id];
+    return idx == null ? -1 : idx;
+  }
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(function(){ WK.labelsDirty = true; kick(); });
   }
@@ -2336,9 +2396,31 @@ window.LayerFSGuard = (function () {
       div.style.display = "";
       items.push({ a: a, div: div, x: p.x, y: p.y, n: a.n, w: div.offsetWidth, h: div.offsetHeight });
     });
+    /* 今日の成分 marker (user, 2026-12-27): a chip on today's
+       ingredient itself, inside the whole-map view — the camera
+       never moves for it. It joins the same placement pass with
+       top priority (n = Infinity sorts it first), so cluster
+       labels route around it and nothing overlaps. */
+    var dIdx = dailyIdx();
+    var dShown = false;
+    if (dIdx >= 0){
+      var dp = ovProject(WK.pos[dIdx], W, H);
+      if (dp){
+        if (!ovDailyDiv){
+          ovDailyDiv = document.createElement("div");
+          ovDailyDiv.className = "m3-ov-label daily";
+          ovLabelsEl.appendChild(ovDailyDiv);
+        }
+        ovDailyDiv.textContent = (DAILY_TAG[glang()] || DAILY_TAG.en) + ": " + nameOf(WK.items[dIdx]);
+        ovDailyDiv.style.display = "";
+        items.push({ a: null, div: ovDailyDiv, x: dp.x, y: dp.y, n: Infinity, w: ovDailyDiv.offsetWidth, h: ovDailyDiv.offsetHeight });
+        dShown = true;
+      }
+    }
+    if (!dShown && ovDailyDiv) ovDailyDiv.style.display = "none";
     /* hide divs not in this layout (language/rule change) */
     var seen = {};
-    items.forEach(function(it){ seen[it.a.id] = true; });
+    items.forEach(function(it){ if (it.a) seen[it.a.id] = true; });
     Object.keys(ovDivs).forEach(function(id){ if (!seen[id]) ovDivs[id].style.display = "none"; });
     items.sort(function(p, q){ return q.n - p.n; });
     var placed = [];
@@ -2761,7 +2843,7 @@ window.LayerFSGuard = (function () {
   function fsgSync() {
     var on = fsOn();
     if (on) {
-      if (!fsgH && window.LayerFSGuard) { fsgH = window.LayerFSGuard.lock(rootEl, { onReset: function () { resetToRail(); } }); fsgFb = fsFallback; fsgOv = { h: null, b: null }; }
+      if (!fsgH && window.LayerFSGuard) { fsgH = window.LayerFSGuard.lock(rootEl, { onReset: function () { resetToOverview(); } }); fsgFb = fsFallback; fsgOv = { h: null, b: null }; }
       else if (fsgH) {
         if (fsFallback) fsgFb = true;
         var co = document.documentElement.style.overflow, cb = document.body ? document.body.style.overflow : '';
@@ -2940,7 +3022,11 @@ window.LayerFSGuard = (function () {
       if (!item) return false;
       state.lastKey = key;
       setMode("walk");
-      startWalk();
+      /* the walk now opens on the overview (2026-12-27); an explicit
+         focus request flies in to its molecule from there — the
+         stage-1 flight, same as tapping it */
+      var idx = WK.idxOf[key];
+      if (idx != null) selectItem(idx);
       return true;
     },
     /* diagnostics: counts and geometry used by the verification probes */
