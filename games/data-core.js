@@ -484,10 +484,10 @@ window.GAMES_CORE = [
   ],
   "metacritic": null,
   "rating": 4.0,
-  "ratingsCount": 36,
+  "ratingsCount": 37,
   "playtime": 0,
   "stores": [],
-  "added": 121,
+  "added": 122,
   "esrb": "Everyone",
   "website": "",
   "img": "img/g52438.jpg",
@@ -708,8 +708,8 @@ window.GAMES_CORE = [
    "Square"
   ],
   "metacritic": null,
-  "rating": 3.73,
-  "ratingsCount": 145,
+  "rating": 3.74,
+  "ratingsCount": 146,
   "playtime": 0,
   "stores": [],
   "added": 352,
@@ -1294,7 +1294,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 1740,
+  "added": 1741,
   "esrb": "Mature",
   "website": "https://slayersclub.bethesda.net/en",
   "img": "img/g52884.jpg",
@@ -1419,7 +1419,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 1251,
+  "added": 1252,
   "esrb": null,
   "website": "",
   "img": "img/g52800.jpg",
@@ -1537,7 +1537,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 5474,
+  "added": 5475,
   "esrb": "Mature",
   "website": "",
   "img": "img/g3449.jpg",
@@ -1777,7 +1777,7 @@ window.GAMES_CORE = [
   "ratingsCount": 199,
   "playtime": 0,
   "stores": [],
-  "added": 469,
+  "added": 470,
   "esrb": null,
   "website": "",
   "img": "img/g54403.jpg",
@@ -1963,7 +1963,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 11582,
+  "added": 11583,
   "esrb": "Mature",
   "website": "https://www.half-life.com/en/halflife",
   "img": "img/g18080.jpg",
@@ -2063,7 +2063,7 @@ window.GAMES_CORE = [
   "ratingsCount": 686,
   "playtime": 1,
   "stores": [],
-  "added": 1278,
+  "added": 1279,
   "esrb": null,
   "website": "http://www.blizzard.com/starcraft",
   "img": "img/g32716.jpg",
@@ -2427,7 +2427,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 93,
   "rating": 4.5,
-  "ratingsCount": 4131,
+  "ratingsCount": 4132,
   "playtime": 2,
   "stores": [
    {
@@ -2517,7 +2517,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 16206,
+  "added": 16205,
   "esrb": "Mature",
   "website": "http://www.half-life2.com",
   "img": "img/g13537.jpg",
@@ -2891,7 +2891,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 17912,
+  "added": 17911,
   "esrb": "Teen",
   "website": "http://www.whatistheorangebox.com/",
   "img": "img/g13536.jpg",
@@ -2989,7 +2989,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 14077,
+  "added": 14076,
   "esrb": "Mature",
   "website": "http://www.teamfortress.com/",
   "img": "img/g11859.jpg",
@@ -3160,7 +3160,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 89,
   "rating": 4.43,
-  "ratingsCount": 3001,
+  "ratingsCount": 3002,
   "playtime": 14,
   "stores": [
    {
@@ -3301,7 +3301,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 17555,
+  "added": 17554,
   "esrb": "Mature",
   "website": "http://www.l4d.com",
   "img": "img/g12020.jpg",
@@ -3353,7 +3353,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 83,
   "rating": 4.44,
-  "ratingsCount": 3184,
+  "ratingsCount": 3186,
   "playtime": 26,
   "stores": [
    {
@@ -3377,7 +3377,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 9104,
+  "added": 9105,
   "esrb": "Everyone 10+",
   "website": "https://classic.minecraft.net/",
   "img": "img/g22509.jpg",
@@ -3442,7 +3442,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 10327,
+  "added": 10326,
   "esrb": "Mature",
   "website": "http://fallout.bethsoft.com",
   "img": "img/g5563.jpg",
@@ -3536,7 +3536,7 @@ window.GAMES_CORE = [
     "slug": "epic-games"
    }
   ],
-  "added": 14191,
+  "added": 14192,
   "esrb": "Teen",
   "website": "http://playdead.com/limbo",
   "img": "img/g1030.jpg",
@@ -3599,7 +3599,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 9577,
+  "added": 9576,
   "esrb": "Mature",
   "website": "http://masseffect.bioware.com/",
   "img": "img/g4806.jpg",
@@ -3654,7 +3654,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 9797,
+  "added": 9798,
   "esrb": "Everyone 10+",
   "website": "http://www.civilization.com",
   "img": "img/g13633.jpg",
@@ -3776,7 +3776,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 21009,
+  "added": 21008,
   "esrb": "Everyone 10+",
   "website": "http://www.thinkwithportals.com/",
   "img": "img/g4200.jpg",
@@ -3862,7 +3862,7 @@ window.GAMES_CORE = [
     "slug": "playstation-store"
    }
   ],
-  "added": 13574,
+  "added": 13575,
   "esrb": "Teen",
   "website": "http://www.terraria.org/",
   "img": "img/g422.jpg",
@@ -3988,7 +3988,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 18403,
+  "added": 18402,
   "esrb": "Mature",
   "website": "http://blog.counter-strike.net/",
   "img": "img/g4291.jpg",
@@ -4050,7 +4050,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 10069,
+  "added": 10068,
   "esrb": "Mature",
   "website": "http://www.dishonored.com",
   "img": "img/g4248.jpg",
@@ -4115,7 +4115,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 10918,
+  "added": 10917,
   "esrb": "Mature",
   "website": "http://farcrygame.com",
   "img": "img/g4161.jpg",
@@ -4447,7 +4447,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 92,
   "rating": 4.47,
-  "ratingsCount": 7469,
+  "ratingsCount": 7470,
   "playtime": 74,
   "stores": [
    {
@@ -4878,7 +4878,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 92,
   "rating": 4.64,
-  "ratingsCount": 7303,
+  "ratingsCount": 7304,
   "playtime": 43,
   "stores": [
    {
@@ -4902,7 +4902,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 22417,
+  "added": 22416,
   "esrb": "Mature",
   "website": "https://thewitcher.com/en/witcher3",
   "img": "img/g3328.jpg",
@@ -4975,7 +4975,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 8645,
+  "added": 8646,
   "esrb": "Everyone 10+",
   "website": "http://undertale.com",
   "img": "img/g13627.jpg",
@@ -5049,7 +5049,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 14103,
+  "added": 14106,
   "esrb": "Mature",
   "website": "https://bethesda.net/game/doom",
   "img": "img/g2454.jpg",
@@ -5272,7 +5272,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 89,
   "rating": 4.39,
-  "ratingsCount": 2489,
+  "ratingsCount": 2490,
   "playtime": 13,
   "stores": [
    {
@@ -5304,7 +5304,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 11108,
+  "added": 11107,
   "esrb": "Everyone 10+",
   "website": "http://www.stardewvalley.net",
   "img": "img/g654.jpg",
@@ -5775,7 +5775,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 7986,
+  "added": 7985,
   "esrb": "Everyone 10+",
   "website": "http://innersloth.com/gameAmongUs.php",
   "img": "img/g356714.jpg",
@@ -5950,7 +5950,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 17101,
+  "added": 17100,
   "esrb": "Mature",
   "website": "https://www.rockstargames.com/reddeadredemption2/",
   "img": "img/g28.jpg",
@@ -6063,7 +6063,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 12058,
+  "added": 12057,
   "esrb": "Teen",
   "website": "https://www.ea.com/games/apex-legends",
   "img": "img/g290856.jpg",
@@ -6107,7 +6107,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 90,
   "rating": 4.38,
-  "ratingsCount": 2159,
+  "ratingsCount": 2160,
   "playtime": 16,
   "stores": [
    {
@@ -6123,7 +6123,7 @@ window.GAMES_CORE = [
     "slug": "playstation-store"
    }
   ],
-  "added": 8463,
+  "added": 8464,
   "esrb": "Mature",
   "website": "http://www.sekirothegame.com",
   "img": "img/g50734.jpg",
@@ -6494,7 +6494,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 8253,
+  "added": 8252,
   "esrb": "Mature",
   "website": "https://en.bandainamcoent.eu/elden-ring/elden-ring",
   "img": "img/g326243.jpg",
