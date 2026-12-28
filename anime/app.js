@@ -1,123 +1,11 @@
 "use strict";
 const W = window.ANIME_WORKS || [];
-let S = window.ANIME_SONGS || [];
+const S = window.ANIME_SONGS || [];
 const ST = window.ANIME_STUDY || { eras: [], lenses: [], lineage: { nodes: [], edges: [] } };
-let SD = window.ANIME_STUDIOS || [];
-let SDBID = {}, SDKEY = {};
-function rebuildStudioMaps() { SDBID = {}; SDKEY = {}; SD.forEach(s => { SDBID[s.id] = s; }); SD.forEach(s => { SDKEY[s.key] = s; }); }
-rebuildStudioMaps();
+const SD = window.ANIME_STUDIOS || [];
+const SDBID = {}; SD.forEach(s => { SDBID[s.id] = s; });
+const SDKEY = {}; SD.forEach(s => { SDKEY[s.key] = s; });
 const $ = s => document.querySelector(s);
-/* perf lane 2 (2026-12-25): overview / view / providers moved out of the
-   initial data file into data-detail-*.js chunks. They are fetched in the
-   background after the first render and merged into W in place; openWork
-   waits for the merge, so detail views always show complete data. */
-const DETAIL_CHUNKS = 5;
-let detailPromise = null, detailMerged = false;
-const chunkSettled = {}, chunkPromise = {}, chunkRange = {}, seenDetailParts = new Set();
-function mergeDetailParts() {
-  const byId = {};
-  for (const p of (window.ANIME_DETAIL_PARTS || [])) for (const id in p) byId[id] = p[id];
-  for (const w of W) {
-    const dd = byId[w.id];
-    if (!dd) continue;
-    if (dd.overview !== undefined) w.overview = dd.overview;
-    if (dd.view !== undefined) w.view = dd.view;
-    if (dd.providers !== undefined) w.providers = dd.providers;
-  }
-  /* mainfix (2026-12-26): detailMerged only once every chunk has settled,
-     so a partial (single-chunk) merge never masquerades as complete. */
-  detailMerged = Object.keys(chunkSettled).length >= DETAIL_CHUNKS;
-}
-function noteChunkRange(i) {
-  for (const p of (window.ANIME_DETAIL_PARTS || [])) {
-    if (seenDetailParts.has(p)) continue;
-    seenDetailParts.add(p);
-    let min = Infinity, max = -Infinity;
-    for (const id in p) { const n = parseInt(String(id).replace(/\D/g, ""), 10); if (!isNaN(n)) { if (n < min) min = n; if (n > max) max = n; } }
-    if (max >= min) chunkRange[i] = { min, max };
-  }
-}
-function loadDetailChunk(i) {
-  if (chunkSettled[i]) return Promise.resolve();
-  if (!chunkPromise[i]) {
-    chunkPromise[i] = new Promise(res => {
-      const sc = document.createElement("script");
-      sc.src = "data-detail-" + i + ".js";
-      sc.onload = sc.onerror = () => { chunkSettled[i] = true; noteChunkRange(i); mergeDetailParts(); res(); };
-      document.head.appendChild(sc);
-    });
-  }
-  return chunkPromise[i];
-}
-function ensureDetail() {
-  if (detailMerged) return Promise.resolve();
-  if (!detailPromise) {
-    const all = [];
-    for (let i = 1; i <= DETAIL_CHUNKS; i++) all.push(loadDetailChunk(i));
-    detailPromise = Promise.all(all).then(() => { mergeDetailParts(); detailMerged = true; });
-  }
-  return detailPromise;
-}
-/* Load only the chunk that holds one work's detail (found by probing the
-   id ranges of the chunks as they land), for the background today warm-up.
-   Falls back to the full ensureDetail() if the range walk cannot settle. */
-function ensureWorkDetail(id) {
-  if (detailMerged) return Promise.resolve();
-  const w = WBID[id];
-  if (w && w.view !== undefined) return Promise.resolve();
-  const n = parseInt(String(id).replace(/\D/g, ""), 10);
-  if (isNaN(n) || !DETAIL_CHUNKS) return ensureDetail();
-  const visited = new Set();
-  let next = Math.ceil(DETAIL_CHUNKS / 2);
-  const step = () => {
-    if (detailMerged || (w && w.view !== undefined)) return Promise.resolve();
-    if (next < 1 || next > DETAIL_CHUNKS || visited.has(next)) return ensureDetail();
-    visited.add(next);
-    const i = next;
-    return loadDetailChunk(i).then(() => {
-      if (w && w.view !== undefined) return;
-      const r = chunkRange[i];
-      if (r && n >= r.min && n <= r.max) return;
-      if (r && n < r.min) next = i - 1;
-      else if (r && n > r.max) next = i + 1;
-      else next = i + 1;
-      return step();
-    });
-  };
-  return step();
-}
-/* perf lane stage 3 (2026-12-25): songs/studios data (2.3MB) left the
-   startup path. Loaded in the background after first render (same
-   pattern as the detail chunks); anything that needs it waits for
-   the merge, so views and counts always show complete data. */
-let extraPromise = null, extraMerged = false;
-function mergeExtraParts() {
-  S = window.ANIME_SONGS || [];
-  SD = window.ANIME_STUDIOS || [];
-  rebuildStudioMaps();
-  extraMerged = true;
-  const c = $("#counts"); if (c) c.textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
-  if (curTab === "songs") renderSongs();
-  if (curTab === "studios") renderStudios();
-}
-function ensureExtra() {
-  if (extraMerged) return Promise.resolve();
-  if (!extraPromise) {
-    extraPromise = new Promise(res => {
-      let left = 2;
-      for (const src of ["songs-data.js", "studios-data.js"]) {
-        const sc = document.createElement("script");
-        sc.src = src;
-        sc.onload = sc.onerror = () => { if (--left === 0) { mergeExtraParts(); res(); } };
-        document.head.appendChild(sc);
-      }
-    });
-  }
-  return extraPromise;
-}
-
-function refreshViewTexts() { if (viewLang.today) { try { renderToday(); } catch (e) {} } if (viewLang.shelf) { try { renderShelf(); } catch (e) {} } }
-
 const WBID = {}; W.forEach(w => { WBID[w.id] = w; });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
@@ -126,7 +14,6 @@ let LANG = localStorage.getItem("studio-lang") || "ja";
 if (!LANGS.includes(LANG)) LANG = "ja";
 
 const I18N = {
-  title: { ja: "ANIME — アニメ図鑑 | STUDIO", en: "ANIME — The Anime Atlas | STUDIO", ko: "ANIME — 애니메이션 도감 | STUDIO", es: "ANIME — Atlas de anime | STUDIO", fr: "ANIME — Atlas de l'anime | STUDIO", zh: "ANIME — 动漫图鉴 | STUDIO", zht: "ANIME — 動漫圖鑑 | STUDIO", pt: "ANIME — Atlas de anime | STUDIO", de: "ANIME — Anime-Atlas | STUDIO", it: "ANIME — Atlante degli anime | STUDIO" },
   sig: { ja: "アニメは、手から手へ渡る絵である。", en: "Anime is a drawing passed from hand to hand.", ko: "애니메이션은 손에서 손으로 전해지는 그림이다.", es: "El anime es un dibujo que pasa de mano en mano.", fr: "L'anime est un dessin qui passe de main en main.", zh: "动画，是从一只手传到另一只手的画。", zht: "動畫，是從一隻手傳到另一隻手的畫。", pt: "O anime é um desenho passado de mão em mão.", de: "Anime ist eine Zeichnung, die von Hand zu Hand weitergegeben wird.", it: "L'anime è un disegno che passa di mano in mano." },
   sub: { ja: "1963年の『鉄腕アトム』から現在まで。日本アニメの作品と主題歌を、スタジオと人の系譜、そしてアニメ学の視点で辿る図鑑。", en: "From Astro Boy in 1963 to today — an atlas of Japanese anime and its theme songs, traced through studio lineages and the lens of anime studies.", ko: "1963년 『우주소년 아톰』부터 현재까지. 일본 애니메이션 작품과 주제가를 스튜디오와 사람의 계보, 그리고 애니메이션학의 시점으로 따라가는 도감.", es: "Desde Astro Boy en 1963 hasta hoy: un atlas del anime japonés y sus canciones, trazado por los linajes de estudios y la mirada de los estudios de anime.", fr: "D'Astro Boy en 1963 à aujourd'hui : un atlas de l'anime japonais et de ses chansons, retracé par les lignées de studios et le regard des études d'animation.", zh: "从1963年的《铁臂阿童木》到今天：通过工作室与人的谱系、以及动画学的视角，追溯日本动画作品与主题曲的图鉴。", zht: "從1963年的《原子小金剛》到今天：透過工作室與人的譜系、以及動畫學的視角，追溯日本動畫作品與主題曲的圖鑑。", pt: "De Astro Boy, em 1963, até hoje: um atlas do anime japonês e de suas canções, traçado pelas linhagens dos estúdios e pelo olhar dos estudos de anime.", de: "Von Astro Boy 1963 bis heute — ein Atlas des japanischen Anime und seiner Titelsongs, nachgezeichnet durch Studio-Genealogien und den Blick der Anime-Studien.", it: "Da Astro Boy del 1963 a oggi: un atlante dell'anime giapponese e delle sue sigle, tracciato attraverso le genealogie degli studi e lo sguardo degli studi sull'animazione." },
   counts: { ja: "作品 {w} 本 ／ 主題歌 {s} 曲", en: "{w} works / {s} songs", ko: "작품 {w}편 / 주제가 {s}곡", es: "{w} obras / {s} canciones", fr: "{w} œuvres / {s} chansons", zh: "作品 {w} 部 / 主题曲 {s} 首", zht: "作品 {w} 部 / 主題曲 {s} 首", pt: "{w} obras / {s} canções", de: "{w} Werke / {s} Songs", it: "{w} opere / {s} brani" },
@@ -216,14 +103,13 @@ const I18N = {
   rSeries: { ja: "シリーズ", en: "Series", ko: "시리즈", es: "Serie", fr: "Série", zh: "系列", zht: "系列", pt: "Série", de: "Reihe", it: "Serie" },
   rSeason: { ja: "シーズン", en: "Season", ko: "시즌", es: "Temporada", fr: "Saison", zh: "季", zht: "季", pt: "Temporada", de: "Staffel", it: "Stagione" },
   lBack: { ja: "戻る", en: "Back", ko: "뒤로", es: "Atrás", fr: "Retour", zh: "返回", zht: "返回", pt: "Voltar", de: "Zurück", it: "Indietro" },
-  lNoHit: { ja: "この条件の項目はまだありません。絞り込みを「すべて」に戻してみてください。", en: "Nothing matches this filter yet. Try setting the filter back to \u201cAll\u201d.", ko: "이 조건의 항목은 아직 없습니다. 필터를 \u201c전체\u201d로 되돌려 보세요.", es: "Aún no hay elementos con este filtro. Vuelve el filtro a \u00abTodo\u00bb.", fr: "Aucun élément pour ce filtre pour le moment. Remettez le filtre sur \u00ab Tout \u00bb.", zh: "这个筛选下还没有条目。把筛选改回\u201c全部\u201d试试。", zht: "這個篩選下還沒有條目。把篩選改回\u300c全部\u300d試試。", pt: "Ainda não há itens com este filtro. Volte o filtro para \u00abTudo\u00bb.", de: "Für diesen Filter gibt es noch keine Einträge. Stellen Sie den Filter auf \u201eAlle\u201c zurück.", it: "Nessun elemento con questo filtro, per ora. Riporta il filtro su \u00abTutte\u00bb." },
 };
 /* Global-readability: credits written in Japanese script are shown in their
    verified international (romaji / official English) form for Latin-script
    languages. Names grounded in TMDB person records / official studio names.
    ja/ko/zh/zht keep the original script (kanji is readable there). */
 const NAME_LATIN = ["en", "es", "fr", "pt", "de", "it"];
-const NAME_R = { "手塚治虫": "Osamu Tezuka", "出﨑統": "Osamu Dezaki", "大隅正秋": "Masaaki Osumi", "勝間田具治": "Tomoharu Katsumata", "松本零士": "Leiji Matsumoto", "高畑勲": "Isao Takahata", "黒田昌郎": "Yoshio Kuroda", "石黒昇": "Noboru Ishiguro", "高橋良輔": "Ryosuke Takahashi", "芦田豊雄": "Toyoo Ashida", "岡崎稔": "Minoru Okazaki", "こだま兼嗣": "Kenji Kodama", "西尾大介": "Daisuke Nishio", "阿部記之": "Noriyuki Abe", "佐藤順一": "Junichi Sato", "西沢信孝": "Nobutaka Nishizawa", "庵野秀明": "Hideaki Anno", "古橋一浩": "Kazuhiro Furuhashi", "日高政光": "Masamitsu Hidaka", "渡辺信一郎": "Shinichiro Watanabe", "中村隆太郎": "Ryutaro Nakamura", "宇田鋼之介": "Konosuke Uda", "角銅博之": "Hiroyuki Kakudou", "大地丙太郎": "Akitaro Daichi", "伊達勇登": "Hayato Date", "神山健治": "Kenji Kamiyama", "水島精二": "Seiji Mizushima", "谷口悟朗": "Goro Taniguchi", "石原立也": "Tatsuya Ishihara", "荒木哲郎": "Tetsuro Araki", "今石洋之": "Hiroyuki Imaishi", "武本康弘": "Yasuhiro Takemoto", "河森正治": "Shoji Kawamori", "長井龍雪": "Tatsuyuki Nagai", "山田尚子": "Naoko Yamada", "新房昭之": "Akiyuki Shinbo", "湯浅政明": "Masaaki Yuasa", "塩谷直義": "Naoyoshi Shiotani", "京極尚彦": "Takahiko Kyougoku", "水島努": "Tsutomu Mizushima", "夏目真悟": "Shingo Natsume", "渡邊政治": "Masaharu Watanabe", "小島正幸": "Masayuki Kojima", "石立太一": "Taichi Ishidate", "外崎春雄": "Haruo Sotozaki", "畠山守": "Mamoru Hatakeyama", "朴性厚": "Sunghoo Park", "岡本学": "Manabu Okamoto", "斎藤圭一郎": "Keiichiro Saito", "中山竜": "Ryu Nakayama", "足立慎吾": "Shingo Adachi", "平牧大輔": "Daisuke Hiramaki", "長沼範裕": "Norihiro Naganuma", "山代風我": "Fuga Yamashiro", "りんたろう": "Rintaro", "佐藤卓哉": "Takuya Sato", "浜崎博嗣": "Hiroshi Hamasaki", "宮崎駿": "Hayao Miyazaki", "手塚プロダクション": "Tezuka Productions", "虫プロダクション": "Mushi Production", "東映アニメーション": "Toei Animation", "東京ムービー新社": "Tokyo Movie Shinsha", "東京ムービー": "Tokyo Movie", "トムス・エンタテインメント": "TMS Entertainment", "タツノコプロ": "Tatsunoko Production", "日本アニメーション": "Nippon Animation", "ぴえろ": "Pierrot", "スタジオディーン": "Studio Deen", "京都アニメーション": "Kyoto Animation", "マッドハウス": "Madhouse", "スタジオジブリ": "Studio Ghibli", "オー・エル・エム": "OLM", "サイエンスSARU": "Science SARU", "キネマシトラス": "Kinema Citrus", "スタジオ地図": "Studio Chizu", "オフィス・アカデミー": "Office Academy", "浅香守生": "Morio Asaka", "池田正史": "Masashi Ikeda", "錦織博": "Hiroshi Nishikiori", "佐藤雄三": "Yuzo Sato", "入江泰浩": "Yasuhiro Irie", "岸誠二": "Seiji Kishi", "平池芳正": "Yoshimasa Hiraike", "座古明史": "Akifumi Zako", "さとうけいいち": "Keiichi Sato", "神志那弘志": "Hiroshi Kojina", "津田尚克": "Naokatsu Tsuda", "伊藤智彦": "Tomohiko Ito", "細田直人": "Naoto Hosoda", "高橋幸雄": "Yukio Takahashi", "いまざきいつき": "Itsuki Imazaki", "太田雅彦": "Masahiko Ota", "山本靖貴": "Yasutaka Yamamoto", "大沼心": "Shin Onuma", "いしづかあつこ": "Atsuko Ishizuka", "静野孔文": "Kobun Shizuno", "小野学": "Manabu Ono", "橋本裕之": "Hiroyuki Hashimoto", "満仲勧": "Susumu Mitsunaka", "山﨑みつえ": "Mitsue Yamazaki", "森脇真琴": "Makoto Moriwaki", "イシグロキョウヘイ": "Kyohei Ishiguro", "岡村天斎": "Tensai Okamura", "米たにヨシトモ": "Yoshitomo Yonetani", "藤原佳幸": "Yoshiyuki Fujiwara", "浅井義之": "Yoshiyuki Asai", "高橋丈夫": "Takeo Takahashi", "吉原達矢": "Tatsuya Yoshihara", "伊藤尚往": "Naoyuki Ito", "神戸守": "Mamoru Kanbe", "瀬下寛之": "Hiroyuki Seshita", "金崎貴臣": "Takaomi Kanasaki", "長崎健司": "Kenji Nagasaki", "黒柳トシマサ": "Toshimasa Kuroyanagi", "立川譲": "Yuzuru Tachikawa", "桜井弘明": "Hiroaki Sakurai", "鎌倉由実": "Yumi Kamakura", "安藤正臣": "Masaomi Ando", "吉成曜": "Yoh Yoshinari", "あおきえい": "Ei Aoki", "林祐一郎": "Yuichiro Hayashi", "板津匡覧": "Yoshimi Itazu", "神保昌登": "Masato Jinbo", "柳瀬雄之": "Takeyuki Yanase", "田口智久": "Tomohisa Taguchi", "加藤敏幸": "Toshiyuki Kato", "渡辺歩": "Ayumu Watanabe", "京極義昭": "Yoshiaki Kyogoku", "大橋誉志光": "Yoshimitsu Ohashi", "難波日登志": "Hitoshi Nanba", "及川啓": "Kei Oikawa", "中澤一登": "Kazuto Nakazawa", "小野勝巳": "Katsumi Ono", "内海紘子": "Hiroko Utsumi", "平野俊貴": "Toshiki Hirano", "山川吉樹": "Yoshiki Yamakawa", "草川啓造": "Keizo Kusakawa", "菊地康仁": "Yasuhito Kikuchi", "篠原俊哉": "Toshiya Shinohara", "増井壮一": "Soichi Masui", "境宗久": "Munehisa Sakai", "荒牧伸志": "Shinji Aramaki", "阿保孝雄": "Takao Abo", "月見里智弘": "Tomohiro Tsukimisato", "田村正文": "Masafumi Tamura", "今泉俊介": "Shunsuke Imaizumi", "山口ひかる": "Hikaru Yamaguchi", "木村寛": "Hiroshi Kimura", "籔田修平": "Shuhei Yabuta", "岸誠司": "Seishi Kishibe", "芦野芳晴": "Yoshiharu Ashino", "松見真一": "Shinichi Matsumi", "山本裕介": "Yusuke Yamamoto", "後藤圭二": "Keiji Gotou", "鏑木ひろ": "Hiro Kaburagi", "小林達夫": "Tatsuo Kobayashi", "小川優樹": "Yuki Ogawa", "須貝真也": "Shinya Sugai", "長山延好": "Nobuyoshi Nagayama", "村田雅彦": "Masahiko Murata", "木村展崇": "Nobukage Kimura", "板垣伸": "Shin Itagaki", "渡部高志": "Takashi Watanabe", "佐藤昌文": "Masafumi Sato", "古田丈司": "Joji Furuta", "初見浩一": "Koichi Hatsumi", "羽住英一郎": "Eiichiro Hasumi", "石平信司": "Shinji Ishihira", "米田和弘": "Kazuhiro Yoneda", "今千秋": "Chiaki Kon", "増田敏彦": "Toshihiko Masuda", "星野真": "Makoto Hoshino", "ヤマサキオサム": "Osamu Yamasaki", "井畑翔太": "Shota Ihata", "橘秀樹": "Hideki Tachibana", "桝田浩史": "Koji Masunari", "小林寛": "Hiroshi Kobayashi", "牧原亮太郎": "Ryotaro Makihara", "中西和也": "Kazuya Nakanishi", "篠原啓輔": "Keisuke Shinohara", "河合滋樹": "Shigeki Kawai", "渡邉徹明": "Tetsuaki Watanabe", "板村智幸": "Tomoyuki Itamura", "市川量也": "Kazuya Ichikawa", "河口俊夫": "Toshio Kawaguchi", "熊澤祐嗣": "Yuji Kumazawa", "川口敬一郎": "Keiichiro Kawaguchi", "出合小都美": "Kotomi Deai", "窪岡俊之": "Toshiyuki Kubooka", "渋谷亮介": "Ryosuke Shibuya", "倉谷涼一": "Ryoichi Kuraya", "久保田雄大": "Takehiro Kubota", "藤井慎吾": "Shingo Fujii", "たかたまさひろ": "Masahiro Takata", "秋田谷典昭": "Noriaki Akitaya", "湊未來": "Mirai Minato", "森大貴": "Hirotaka Mori", "八瀬祐樹": "Yuki Yase", "大庭秀昭": "Hideaki Oba", "山本蒼美": "Soubi Yamamoto", "松田清": "Kiyoshi Matsuda", "川越一生": "Kazuki Kawagoe", "矢野雄一郎": "Yuichiro Yano", "宮繁之": "Shigeyuki Miya", "神谷友美": "Tomomi Kamiya", "宮島善博": "Yoshihiro Miyajima", "玉村仁": "Jin Tamamura", "菱田正和": "Masakazu Hishida", "安藤真裕": "Masahiro Ando", "福田道生": "Michio Fukuda", "渡辺正樹": "Masaki Watanabe", "中山靖史": "Yasushi Nakayama", "田口清隆": "Kiyotaka Taguchi", "竹内哲也": "Tetsuya Takeuchi", "博史池畠": "Hiroshi Ikehata", "藤田陽一": "Yoichi Fujita", "柳沢テツヤ": "Tetsuya Yanagisawa", "飯野慎也": "Shinya Iino", "パッショーネ": "Passione", "ポリゴン・ピクチュアズ": "Polygon Pictures", "ライデンフィルム": "LIDENFILMS", "ジェノスタジオ": "Geno Studio", "エンカレッジフィルムズ": "Encourage Films", "スタジオコロリド": "Studio Colorido", "バイブリーアニメーションスタジオ": "Bibury Animation Studios", "ブレインズ・ベース": "Brain's Base", "アニメーションスタジオ・セブン": "Animation Studio Seven", "オレンジ": "Orange", "グラフィニカ": "Graphinica", "スタジオコメット": "Studio Comet", "スタジオフラッド": "Studio Flad", "スタジオ雲雀": "Studio Hibari", "セブン・アークス": "Seven Arcs", "Studio五組": "Studio Gokumi", "ぴえろプラス": "Pierrot Plus", "アクタス": "Actas", "オクルトノボル": "Okuruto Noboru", "クリエイターズインパック": "Creators in Pack", "シグナル・エムディ": "Signal.MD", "シンエイ動画": "Shin-Ei Animation", "スタジオヴォルン": "Studio VOLN", "ノーマッド": "Nomad", "ブリッジ": "Bridge", "プロダクションアイムズ": "Production IMS", "マジックバス": "Magic Bus", "旭プロダクション": "Asahi Production" };
+const NAME_R = { "手塚治虫": "Osamu Tezuka", "出﨑統": "Osamu Dezaki", "大隅正秋": "Masaaki Osumi", "勝間田具治": "Tomoharu Katsumata", "松本零士": "Leiji Matsumoto", "高畑勲": "Isao Takahata", "黒田昌郎": "Yoshio Kuroda", "石黒昇": "Noboru Ishiguro", "高橋良輔": "Ryosuke Takahashi", "芦田豊雄": "Toyoo Ashida", "岡崎稔": "Minoru Okazaki", "こだま兼嗣": "Kenji Kodama", "西尾大介": "Daisuke Nishio", "阿部記之": "Noriyuki Abe", "佐藤順一": "Junichi Sato", "西沢信孝": "Nobutaka Nishizawa", "庵野秀明": "Hideaki Anno", "古橋一浩": "Kazuhiro Furuhashi", "日高政光": "Masamitsu Hidaka", "渡辺信一郎": "Shinichiro Watanabe", "中村隆太郎": "Ryutaro Nakamura", "宇田鋼之介": "Konosuke Uda", "角銅博之": "Hiroyuki Kakudou", "大地丙太郎": "Akitaro Daichi", "伊達勇登": "Hayato Date", "神山健治": "Kenji Kamiyama", "水島精二": "Seiji Mizushima", "谷口悟朗": "Goro Taniguchi", "石原立也": "Tatsuya Ishihara", "荒木哲郎": "Tetsuro Araki", "今石洋之": "Hiroyuki Imaishi", "武本康弘": "Yasuhiro Takemoto", "河森正治": "Shoji Kawamori", "長井龍雪": "Tatsuyuki Nagai", "山田尚子": "Naoko Yamada", "新房昭之": "Akiyuki Shinbo", "湯浅政明": "Masaaki Yuasa", "塩谷直義": "Naoyoshi Shiotani", "京極尚彦": "Takahiko Kyougoku", "水島努": "Tsutomu Mizushima", "夏目真悟": "Shingo Natsume", "渡邊政治": "Masaharu Watanabe", "小島正幸": "Masayuki Kojima", "石立太一": "Taichi Ishidate", "外崎春雄": "Haruo Sotozaki", "畠山守": "Mamoru Hatakeyama", "朴性厚": "Sunghoo Park", "岡本学": "Manabu Okamoto", "斎藤圭一郎": "Keiichiro Saito", "中山竜": "Ryu Nakayama", "足立慎吾": "Shingo Adachi", "平牧大輔": "Daisuke Hiramaki", "長沼範裕": "Norihiro Naganuma", "山代風我": "Fuga Yamashiro", "りんたろう": "Rintaro", "佐藤卓哉": "Takuya Sato", "浜崎博嗣": "Hiroshi Hamasaki", "宮崎駿": "Hayao Miyazaki", "手塚プロダクション": "Tezuka Productions", "虫プロダクション": "Mushi Production", "東映アニメーション": "Toei Animation", "東京ムービー新社": "Tokyo Movie Shinsha", "東京ムービー": "Tokyo Movie", "トムス・エンタテインメント": "TMS Entertainment", "タツノコプロ": "Tatsunoko Production", "日本アニメーション": "Nippon Animation", "ぴえろ": "Pierrot", "スタジオディーン": "Studio Deen", "京都アニメーション": "Kyoto Animation", "マッドハウス": "Madhouse", "スタジオジブリ": "Studio Ghibli", "オー・エル・エム": "OLM", "サイエンスSARU": "Science SARU", "キネマシトラス": "Kinema Citrus", "スタジオ地図": "Studio Chizu", "オフィス・アカデミー": "Office Academy", "浅香守生": "Morio Asaka", "池田正史": "Masashi Ikeda", "錦織博": "Hiroshi Nishikiori", "佐藤雄三": "Yuzo Sato", "入江泰浩": "Yasuhiro Irie", "岸誠二": "Seiji Kishi", "平池芳正": "Yoshimasa Hiraike", "座古明史": "Akifumi Zako", "さとうけいいち": "Keiichi Sato", "神志那弘志": "Hiroshi Kojina", "津田尚克": "Naokatsu Tsuda", "伊藤智彦": "Tomohiko Ito", "細田直人": "Naoto Hosoda", "高橋幸雄": "Yukio Takahashi", "いまざきいつき": "Itsuki Imazaki", "太田雅彦": "Masahiko Ota", "山本靖貴": "Yasutaka Yamamoto", "大沼心": "Shin Onuma", "いしづかあつこ": "Atsuko Ishizuka", "静野孔文": "Kobun Shizuno", "小野学": "Manabu Ono", "橋本裕之": "Hiroyuki Hashimoto", "満仲勧": "Susumu Mitsunaka", "山﨑みつえ": "Mitsue Yamazaki", "森脇真琴": "Makoto Moriwaki", "イシグロキョウヘイ": "Kyohei Ishiguro", "岡村天斎": "Tensai Okamura", "米たにヨシトモ": "Yoshitomo Yonetani", "藤原佳幸": "Yoshiyuki Fujiwara", "浅井義之": "Yoshiyuki Asai", "高橋丈夫": "Takeo Takahashi", "吉原達矢": "Tatsuya Yoshihara", "伊藤尚往": "Naoyuki Ito", "神戸守": "Mamoru Kanbe", "瀬下寛之": "Hiroyuki Seshita", "金崎貴臣": "Takaomi Kanasaki", "長崎健司": "Kenji Nagasaki", "黒柳トシマサ": "Toshimasa Kuroyanagi", "立川譲": "Yuzuru Tachikawa", "桜井弘明": "Hiroaki Sakurai", "鎌倉由実": "Yumi Kamakura", "安藤正臣": "Masaomi Ando", "吉成曜": "Yoh Yoshinari", "あおきえい": "Ei Aoki", "林祐一郎": "Yuichiro Hayashi", "板津匡覧": "Yoshimi Itazu", "神保昌登": "Masato Jinbo", "柳瀬雄之": "Takeyuki Yanase", "田口智久": "Tomohisa Taguchi", "加藤敏幸": "Toshiyuki Kato", "渡辺歩": "Ayumu Watanabe", "京極義昭": "Yoshiaki Kyogoku", "大橋誉志光": "Yoshimitsu Ohashi", "難波日登志": "Hitoshi Nanba", "及川啓": "Kei Oikawa", "中澤一登": "Kazuto Nakazawa", "小野勝巳": "Katsumi Ono", "内海紘子": "Hiroko Utsumi", "平野俊貴": "Toshiki Hirano", "山川吉樹": "Yoshiki Yamakawa", "草川啓造": "Keizo Kusakawa", "菊地康仁": "Yasuhito Kikuchi", "篠原俊哉": "Toshiya Shinohara", "増井壮一": "Soichi Masui", "境宗久": "Munehisa Sakai", "荒牧伸志": "Shinji Aramaki", "阿保孝雄": "Takao Abo", "月見里智弘": "Tomohiro Tsukimisato", "田村正文": "Masafumi Tamura", "今泉俊介": "Shunsuke Imaizumi", "山口ひかる": "Hikaru Yamaguchi", "木村寛": "Hiroshi Kimura", "籔田修平": "Shuhei Yabuta", "岸誠司": "Seishi Kishibe", "芦野芳晴": "Yoshiharu Ashino", "松見真一": "Shinichi Matsumi", "山本裕介": "Yusuke Yamamoto", "後藤圭二": "Keiji Gotou", "鏑木ひろ": "Hiro Kaburagi", "小林達夫": "Tatsuo Kobayashi", "小川優樹": "Yuki Ogawa", "須貝真也": "Shinya Sugai", "長山延好": "Nobuyoshi Nagayama", "村田雅彦": "Masahiko Murata", "木村展崇": "Nobukage Kimura", "板垣伸": "Shin Itagaki", "渡部高志": "Takashi Watanabe", "佐藤昌文": "Masafumi Sato", "古田丈司": "Joji Furuta", "初見浩一": "Koichi Hatsumi", "羽住英一郎": "Eiichiro Hasumi", "石平信司": "Shinji Ishihira", "米田和弘": "Kazuhiro Yoneda", "今千秋": "Chiaki Kon", "増田敏彦": "Toshihiko Masuda", "星野真": "Makoto Hoshino", "ヤマサキオサム": "Osamu Yamasaki", "井畑翔太": "Shota Ihata", "橘秀樹": "Hideki Tachibana", "桝田浩史": "Koji Masunari", "小林寛": "Hiroshi Kobayashi", "牧原亮太郎": "Ryotaro Makihara", "中西和也": "Kazuya Nakanishi", "篠原啓輔": "Keisuke Shinohara", "河合滋樹": "Shigeki Kawai", "渡邉徹明": "Tetsuaki Watanabe", "板村智幸": "Tomoyuki Itamura", "市川量也": "Kazuya Ichikawa", "河口俊夫": "Toshio Kawaguchi", "熊澤祐嗣": "Yuji Kumazawa", "川口敬一郎": "Keiichiro Kawaguchi", "出合小都美": "Kotomi Deai", "窪岡俊之": "Toshiyuki Kubooka", "渋谷亮介": "Ryosuke Shibuya", "倉谷涼一": "Ryoichi Kuraya", "久保田雄大": "Takehiro Kubota", "藤井慎吾": "Shingo Fujii", "たかたまさひろ": "Masahiro Takata", "秋田谷典昭": "Noriaki Akitaya", "湊未來": "Mirai Minato", "森大貴": "Hirotaka Mori", "八瀬祐樹": "Yuki Yase", "大庭秀昭": "Hideaki Oba", "山本蒼美": "Soubi Yamamoto", "松田清": "Kiyoshi Matsuda", "川越一生": "Kazuki Kawagoe", "矢野雄一郎": "Yuichiro Yano", "宮繁之": "Shigeyuki Miya", "神谷友美": "Tomomi Kamiya", "宮島善博": "Yoshihiro Miyajima", "玉村仁": "Jin Tamamura", "菱田正和": "Masakazu Hishida", "安藤真裕": "Masahiro Ando", "福田道生": "Michio Fukuda", "渡辺正樹": "Masaki Watanabe", "中山靖史": "Yasushi Nakayama", "田口清隆": "Kiyotaka Taguchi", "竹内哲也": "Tetsuya Takeuchi", "博史池畠": "Hiroshi Ikehata", "藤田陽一": "Yoichi Fujita", "柳沢テツヤ": "Tetsuya Yanagisawa", "飯野慎也": "Shinya Iino", "パッショーネ": "Passione", "ポリゴン・ピクチュアズ": "Polygon Pictures", "ライデンフィルム": "LIDENFILMS", "ジェノスタジオ": "Geno Studio", "エンカレッジフィルムズ": "Encourage Films", "スタジオコロリド": "Studio Colorido", "バイブリーアニメーションスタジオ": "Bibury Animation Studios", "ブレインズ・ベース": "Brain's Base", "アニメーションスタジオ・セブン": "Animation Studio Seven", "オレンジ": "Orange", "グラフィニカ": "Graphinica", "スタジオコメット": "Studio Comet", "スタジオフラッド": "Studio Flad", "スタジオ雲雀": "Studio Hibari", "セブン・アークス": "Seven Arcs", "Studio五組": "Studio Gokumi", "ぴえろプラス": "Pierrot Plus", "アクタス": "Actas", "オクルトノボル": "Okuruto Noboru", "クリエイターズインパック": "Creators in Pack", "シグナル・エムディ": "Signal.MD", "シンエイ動画": "Shin-Ei Animation", "スタジオヴォルン": "Studio VOLN", "ノーマッド": "Nomad", "ブリッジ": "Bridge", "プロダクションアイムズ": "Production IMS", "マジックバス": "Magic Bus", "旭プロダクション": "Asahi Production", "カマナカノブハル": "Nobuharu Kamanaka", "肥塚正史": "Masashi Koizuka", "佐藤竜雄": "Tatsuo Sato" };
 const ARTIST_R = { "いきものがかり": "Ikimonogakari" };
 function nameA(s) { if (!s || LANG === "ja") return s; return ARTIST_R[s] || s; }
 function nameL(s) { if (!s || !NAME_LATIN.includes(LANG)) return s; return s.split(/(、|・)/).map(tok => NAME_R[tok.trim()] || tok).join(""); }
@@ -255,17 +141,11 @@ const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 let curTab = "today", workFilter = "all", workSort = "trend", songFilter = "all", studioFilter = "all", litNode = null;
-/* perf lane stage 3: per-view lazy DOM build (type B). viewLang[v] is
-   the language view v was last built in; render() builds only the
-   visible view and invalidates the rest for their next activation. */
-const VIEWFN = { today: () => { renderHome(); renderToday(); }, river: () => renderRiver(), shelf: () => { renderShelf(); if (!detailMerged) ensureDetail().then(refreshViewTexts); }, works: () => renderWorks(), songs: () => { renderSongs(); if (!extraMerged) ensureExtra(); }, lineage: () => renderLineage(), studios: () => { renderStudios(); if (!extraMerged) ensureExtra(); }, lenses: () => renderLenses() };
-const viewLang = {};
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
 function render() {
   document.documentElement.lang = LANG;
-  document.title = T("title");
   $("#lang-cur").textContent = LANG_NAMES[LANG];
   $("#sig").innerHTML = esc(T("sig")).replace("手から手へ", '<span class="hl">手から手へ</span>');
   if (LANG !== "ja") $("#sig").textContent = T("sig");
@@ -275,11 +155,9 @@ function render() {
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
   document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
-  for (const k in VIEWFN) if (k !== curTab) delete viewLang[k];
-  if (VIEWFN[curTab] && viewLang[curTab] !== LANG) { VIEWFN[curTab](); viewLang[curTab] = LANG; }
+  renderHome(); renderToday(); renderRiver(); renderShelf(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
-  if (wallSort) wallSort.refresh();
 }
 
 /* Walls show one representative per series (2026-12-23, at Ryuichi's word):
@@ -303,35 +181,6 @@ function wallReps(list) {
   return reps;
 }
 
-/* Poster wall user sort — shared PosterSort component (2026-12-25).
-   Display-side only: the default order below stays the stored rule;
-   PosterSort.sort() re-orders a copy for display when the user picks
-   another option, and returns the list unchanged for "pop". */
-let wallSort = null;
-function ensureWallSort() {
-  if (wallSort || !window.PosterSort) return wallSort;
-  const wall = $("#pwall");
-  if (!wall || !wall.parentNode) return null;
-  const bar = document.createElement("div");
-  bar.className = "psort-bar";
-  wall.parentNode.insertBefore(bar, wall);
-  wallSort = PosterSort.mount({
-    room: "anime",
-    lang: () => LANG,
-    options: [
-      { id: "pop" },
-      { id: "year-desc", key: r => r.year, type: "num", dir: -1 },
-      { id: "year-asc", key: r => r.year, type: "num", dir: 1 },
-      { id: "title", key: r => workTitle(r), type: "str" },
-      { id: "rating", key: r => r.rating, type: "num", dir: -1 }
-    ],
-    onChange: () => renderHome()
-  });
-  bar.appendChild(wallSort.el);
-  return wallSort;
-}
-document.addEventListener("DOMContentLoaded", () => { if (ensureWallSort()) renderHome(); });
-
 /* Poster wall under today's cards (today tab): FILM-style — posters only,
    no text blocks. Order = "trending now": popularity (refreshed daily)
    descending. Works without a popularity value go last, newest first; id
@@ -345,8 +194,7 @@ function renderHome() {
     if (b.year !== a.year) return b.year - a.year;
     return num(a.id) - num(b.id);
   });
-  const shown = ensureWallSort() ? wallSort.sort(items) : items;
-  $("#pwall").innerHTML = shown.map((w, idx) => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img ${idx < 12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${esc(w.img)}" alt=""></button>`).join("");
+  $("#pwall").innerHTML = items.map(w => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img loading="lazy" src="${esc(w.img)}" alt=""></button>`).join("");
   bindCards($("#pwall"));
 }
 
@@ -355,7 +203,7 @@ function renderToday() {
   $("#today-study-hd").textContent = T("todayStudy");
   if (W.length) {
     const w = W[dayIndex(W.length)];
-    $("#today-anime").innerHTML = `<div class="today-flex"><span class="afit"><img src="${esc(w.img)}" alt=""></span><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(nameL(w.studio)) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
+    $("#today-anime").innerHTML = `<div class="today-flex"><img src="${esc(w.img)}" alt=""><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(nameL(w.studio)) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
     $("#today-anime").querySelector("img").onclick = () => openWork(w.id);
     $("#today-anime").querySelector(".tt").style.cursor = "pointer";
     $("#today-anime").querySelector(".tt").onclick = () => openWork(w.id);
@@ -367,7 +215,7 @@ function renderToday() {
 }
 
 function wcard(w) {
-  return `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" decoding="async" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}<span class="tag ${w.mediaType}">${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}</span></span></button>`;
+  return `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}<span class="tag ${w.mediaType}">${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}</span></span></button>`;
 }
 
 function renderRiver() {
@@ -420,7 +268,7 @@ function renderShelf() {
         ? `<div class="dev-row"><span class="dev-pct">${esc(T("shelfDone"))}</span></div>`
         : `<p class="dev-hint">${esc(T("shelfRubHint"))}</p><div class="dev-row"><span class="dev-pct" data-pct="${e}">0%</span><button type="button" class="dev-btn" data-dev="${e}">${esc(T("shelfReveal"))}</button></div>`)
       + `</div></div>`
-      + `<div class="river-row">${items.map(w => `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" decoding="async" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}</span><span class="sl">${esc(oneLine(w))}</span></button>`).join("")}</div></div>`;
+      + `<div class="river-row">${items.map(w => `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}</span><span class="sl">${esc(oneLine(w))}</span></button>`).join("")}</div></div>`;
   }).join("");
   bindCards($("#shelf"));
   $("#shelf").querySelectorAll(".dev-title").forEach(el => el.onclick = () => openWork(el.dataset.wid));
@@ -521,7 +369,7 @@ function renderWorks() {
   });
   else if (workSort === "name") items.sort((a, b) => workTitle(a).localeCompare(workTitle(b), LANG) || (a.year - b.year) || (num(a.id) - num(b.id)));
   else items.sort((a, b) => (a.year - b.year) || (num(a.id) - num(b.id)));
-  $("#wall").innerHTML = items.length ? items.map(wcard).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
+  $("#wall").innerHTML = items.map(wcard).join("");
   bindCards($("#wall"));
 }
 
@@ -532,7 +380,7 @@ function renderSongs() {
   $("#song-filters").innerHTML = kinds.map(k => `<button data-f="${k}" class="${songFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(T("k" + k))}</button>`).join("");
   document.querySelectorAll("#song-filters button").forEach(b => b.onclick = () => { songFilter = b.dataset.f; renderSongs(); });
   const items = S.filter(s => songFilter === "all" || s.kind === songFilter);
-  $("#song-list").innerHTML = items.length ? items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(nameA(s.artist))} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
+  $("#song-list").innerHTML = items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(nameA(s.artist))} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("");
   document.querySelectorAll("#song-list .srow").forEach(b => b.onclick = () => openSong(b.dataset.sid));
 }
 
@@ -560,14 +408,13 @@ function renderStudios() {
   $("#studio-filters").innerHTML = ["all", ...kinds].map(k => `<button data-f="${k}" class="${studioFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(kindLabel(k))}</button>`).join("");
   document.querySelectorAll("#studio-filters button").forEach(b => b.onclick = () => { studioFilter = b.dataset.f; renderStudios(); });
   const items = SD.filter(s => studioFilter === "all" || s.kind === studioFilter);
-  $("#studio-list").innerHTML = items.length ? items.map(s => {
+  $("#studio-list").innerHTML = items.map(s => {
     const meta = [s.founded ? String(s.founded) : "", s.hq ? LT(s.hq) : "", T("wkUnit").replace("{n}", s.works.length)].filter(Boolean).join(" · ");
     return `<button class="scard" data-sid="${s.id}"><span><span class="snm">${esc(LT(s.name))}</span><br><span class="smeta">${esc(meta)}</span></span><span class="skind k-${s.kind}">${esc(kindLabel(s.kind))}</span></button>`;
-  }).join("") : `<div class="nohit" style="grid-column:1/-1;text-align:center;padding:28px 16px;opacity:.75;font-size:14px;line-height:1.7">${esc(T("lNoHit"))}</div>`;
+  }).join("");
   document.querySelectorAll("#studio-list .scard").forEach(b => b.onclick = () => openStudio(b.dataset.sid));
 }
 function openStudio(id) {
-  if (!extraMerged) { ensureExtra().then(() => openStudio(id)); return; }
   const s = SDBID[id]; if (!s) return;
   mhistNote("studio", id);
   const title = LT(s.name);
@@ -644,16 +491,12 @@ function mhistBack() {
   mhistSync();
 }
 function openWork(id) {
-  if (detailMerged) { openWorkFull(id); return; }
-  ensureDetail().then(() => openWorkFull(id));
-}
-function openWorkFull(id) {
   const w = W.find(x => x.id === id); if (!w) return;
   mhistNote("work", id);
   const _sh = $("#modal .sheet"); if (_sh) _sh.scrollTop = 0;
   const genres = (w.genres || []).map(g => (GENRES[g] && LT(GENRES[g])) || g).join(" / ");
   $("#modal-body").innerHTML = `
-    <div class="m-flex"><span class="afit"><img src="${esc(w.img)}" alt=""></span><div>
+    <div class="m-flex"><img src="${esc(w.img)}" alt=""><div>
       <div class="mt">${esc(workTitle(w))}</div>
       <div class="mo">${esc(w.originalTitle || "")}</div>
       <dl class="m-rows">
@@ -669,11 +512,10 @@ function openWorkFull(id) {
   document.querySelectorAll("#modal .studio-link").forEach(a => a.onclick = () => openStudio(a.dataset.studio));
 }
 function openSong(id) {
-  if (!extraMerged) { ensureExtra().then(() => openSong(id)); return; }
   const s = S.find(x => x.id === id); if (!s) return;
   mhistNote("song", id);
   $("#modal-body").innerHTML = `
-    <div class="m-flex"><span class="afit"><img src="${esc(s.img)}" alt=""></span><div>
+    <div class="m-flex"><img src="${esc(s.img)}" alt=""><div>
       <div class="mt">${esc(s.title)}</div>
       <div class="mo">${esc(nameA(s.artist))}</div>
       <dl class="m-rows">
@@ -700,15 +542,3 @@ document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.cla
 menu.querySelectorAll("button").forEach(b => b.onclick = () => { LANG = b.dataset.l; localStorage.setItem("studio-lang", LANG); menu.classList.remove("open"); render(); });
 
 render();
-
-/* perf mainfix (2026-12-26): the full background prefetch is gone. The
-   today card and the era shelf are the only startup surfaces that show
-   detail text, so the background warms ONLY the chunk holding today's
-   work (refreshViewTexts then re-renders today/shelf exactly as the old
-   full merge did). Everything else loads on demand: openWork waits for
-   the full detail merge, the shelf tab pulls the full merge, and the
-   songs/studios tabs pull ensureExtra (mergeExtraParts re-renders them
-   and updates the counts, same as the old background merge did). */
-function warmTodayDetail() { const w = W.length ? W[dayIndex(W.length)] : null; if (w) ensureWorkDetail(w.id).then(refreshViewTexts); }
-if ("requestIdleCallback" in window) requestIdleCallback(warmTodayDetail, { timeout: 2500 });
-else setTimeout(warmTodayDetail, 1200);

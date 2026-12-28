@@ -1420,7 +1420,8 @@ window.ANIME_STUDIOS = [
    "w298",
    "w314",
    "w339",
-   "w403"
+   "w403",
+   "w883"
   ]
  },
  {
@@ -1651,9 +1652,7 @@ window.ANIME_STUDIOS = [
    "it": "Studio storico fondato nel 1978. Oltre ad aver curato l’adattamento televisivo di opere popolari come “Rurouni Kenshin”, ha continuato per molti anni a produrre serie con costanza. In questo catalogo il suo nome compare tra le opere dell’epoca di “Dragon Ball”. Con una gestione che privilegia la continuità piuttosto che lo spettacolo, è una delle aziende che costituiscono le fondamenta del settore."
   },
   "works": [
-   "w32",
-   "w880",
-   "w881"
+   "w32"
   ]
  },
  {
@@ -10091,7 +10090,8 @@ window.ANIME_STUDIOS = [
    "w254",
    "w288",
    "w327",
-   "w329"
+   "w329",
+   "w882"
   ]
  },
  {
@@ -15958,7 +15958,8 @@ window.ANIME_STUDIOS = [
    "it": "In questo atlante, EOTA figura nei crediti come studio di animazione per opere come Mononoke the Movie: The Phantom in the Rain."
   },
   "works": [
-   "w412"
+   "w412",
+   "w884"
   ]
  },
  {
@@ -21773,6 +21774,40 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w430"
+  ]
+ },
+ {
+  "id": "nagomi",
+  "key": "NAGOMI",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NAGOMI",
+   "en": "NAGOMI",
+   "ko": "NAGOMI",
+   "es": "NAGOMI",
+   "fr": "NAGOMI",
+   "zh": "NAGOMI",
+   "zht": "NAGOMI",
+   "pt": "NAGOMI",
+   "de": "NAGOMI",
+   "it": "NAGOMI"
+  },
+  "view": {
+   "ja": "アニメーション制作会社。本図鑑では『スピリットサークル』（2026年）でEOTAとともにアニメーション制作を担った会社として収載する。",
+   "en": "An animation production company. In this atlas it is recorded as the company that handled the animation production of Spirit Circle (2026) together with EOTA.",
+   "ko": "애니메이션 제작 회사. 본 도감에서는 『스피릿 서클』(2026년)에서 EOTA와 함께 애니메이션 제작을 맡은 회사로 수록한다.",
+   "es": "Una compañía de producción de animación. En este atlas se registra como la compañía que se encargó de la producción de animación de Spirit Circle (2026) junto con EOTA.",
+   "fr": "Une société de production d'animation. Dans cet atlas, elle est enregistrée comme la société qui a assuré la production d'animation de Spirit Circle (2026) avec EOTA.",
+   "zh": "一家动画制作公司。在本图鉴中，它被收录为与EOTA共同担任《魂环》（2026年）动画制作的公司。",
+   "zht": "一家動畫製作公司。在本圖鑑中，它被收錄為與EOTA共同擔任《魂環》（2026年）動畫製作的公司。",
+   "pt": "Uma empresa de produção de animação. Neste atlas, ela é registrada como a empresa que cuidou da produção de animação de Spirit Circle (2026) junto com a EOTA.",
+   "de": "Eine Animationsproduktionsfirma. In diesem Atlas ist sie als die Firma verzeichnet, die gemeinsam mit EOTA die Animationsproduktion von Spirit Circle (2026) übernommen hat.",
+   "it": "Una società di produzione di animazione. In questo atlante è registrata come la società che ha curato la produzione di animazione di Spirit Circle (2026) insieme a EOTA."
+  },
+  "works": [
+   "w884"
   ]
  }
 ];
