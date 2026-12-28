@@ -639,6 +639,13 @@
  ],
  "11544": [
   {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w906",
+   "labelJa": "リロ・アンド・スティッチ",
+   "labelEn": "Lilo & Stitch"
+  },
+  {
    "room": "TRAVEL",
    "pair": "06",
    "href": "../travel/?card=US&sec=hawaii",
@@ -678,6 +685,13 @@
   }
  ],
  "508947": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w924",
+   "labelJa": "私ときどきレッサーパンダ",
+   "labelEn": "Turning Red"
+  },
   {
    "room": "TRAVEL",
    "pair": "06",
@@ -739,6 +753,13 @@
  ],
  "10693": [
   {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w892",
+   "labelJa": "ピーター・パン",
+   "labelEn": "Peter Pan"
+  },
+  {
    "room": "TRAVEL",
    "pair": "06",
    "href": "../travel/?card=GB",
@@ -788,6 +809,13 @@
   }
  ],
  "2062": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w909",
+   "labelJa": "レミーのおいしいレストラン",
+   "labelEn": "Ratatouille"
+  },
   {
    "room": "TRAVEL",
    "pair": "06",
@@ -909,6 +937,13 @@
  ],
  "10674": [
   {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w903",
+   "labelJa": "ムーラン",
+   "labelEn": "Mulan"
+  },
+  {
    "room": "TRAVEL",
    "pair": "06",
    "href": "../travel/?card=CN",
@@ -961,6 +996,13 @@
  ],
  "38757": [
   {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w912",
+   "labelJa": "塔の上のラプンツェル",
+   "labelEn": "Tangled"
+  },
+  {
    "room": "ART",
    "pair": "07",
    "href": "../art/?work=the-swing",
@@ -972,6 +1014,13 @@
   }
  ],
  "109445": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w915",
+   "labelJa": "アナと雪の女王",
+   "labelEn": "Frozen"
+  },
   {
    "room": "ART",
    "pair": "07",
@@ -1217,6 +1266,312 @@
    "noteJa": "映画の科学監修は重力物理学者キップ・ソーン。ブラックホール「ガルガンチュア」の姿は彼の計算で描かれ、ソーンはこの重力波観測を成し遂げたLIGOの中心人物でもある。",
    "noteEn": "The film's science adviser was gravitational physicist Kip Thorne: the black hole Gargantua was rendered from his calculations, and Thorne was a central figure of LIGO, which made the observation reported in this paper.",
    "source": "https://www.aps.org/apsnews/2025/01/interstellar-wins-best-visual-effects"
+  }
+ ],
+ "408": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w885",
+   "labelJa": "白雪姫",
+   "labelEn": "Snow White and the Seven Dwarfs"
+  }
+ ],
+ "10895": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w886",
+   "labelJa": "ピノキオ",
+   "labelEn": "Pinocchio"
+  }
+ ],
+ "756": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w887",
+   "labelJa": "ファンタジア",
+   "labelEn": "Fantasia"
+  }
+ ],
+ "11360": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w888",
+   "labelJa": "ダンボ",
+   "labelEn": "Dumbo"
+  }
+ ],
+ "3170": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w889",
+   "labelJa": "バンビ",
+   "labelEn": "Bambi"
+  }
+ ],
+ "11224": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w890",
+   "labelJa": "シンデレラ",
+   "labelEn": "Cinderella"
+  }
+ ],
+ "12092": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w891",
+   "labelJa": "ふしぎの国のアリス",
+   "labelEn": "Alice in Wonderland"
+  }
+ ],
+ "10340": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w893",
+   "labelJa": "わんわん物語",
+   "labelEn": "Lady and the Tramp"
+  }
+ ],
+ "10882": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w894",
+   "labelJa": "眠れる森の美女",
+   "labelEn": "Sleeping Beauty"
+  }
+ ],
+ "12230": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w895",
+   "labelJa": "101匹わんちゃん",
+   "labelEn": "One Hundred and One Dalmatians"
+  }
+ ],
+ "9325": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w896",
+   "labelJa": "ジャングル・ブック",
+   "labelEn": "The Jungle Book"
+  }
+ ],
+ "10144": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w897",
+   "labelJa": "リトル・マーメイド",
+   "labelEn": "The Little Mermaid"
+  }
+ ],
+ "10020": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w898",
+   "labelJa": "美女と野獣",
+   "labelEn": "Beauty and the Beast"
+  }
+ ],
+ "812": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w899",
+   "labelJa": "アラジン",
+   "labelEn": "Aladdin"
+  }
+ ],
+ "8587": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w900",
+   "labelJa": "ライオン・キング",
+   "labelEn": "The Lion King"
+  }
+ ],
+ "862": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w901",
+   "labelJa": "トイ・ストーリー",
+   "labelEn": "Toy Story"
+  }
+ ],
+ "10545": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w902",
+   "labelJa": "ノートルダムの鐘",
+   "labelEn": "The Hunchback of Notre Dame"
+  }
+ ],
+ "37135": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w904",
+   "labelJa": "ターザン",
+   "labelEn": "Tarzan"
+  }
+ ],
+ "585": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w905",
+   "labelJa": "モンスターズ・インク",
+   "labelEn": "Monsters, Inc."
+  }
+ ],
+ "12": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w907",
+   "labelJa": "ファインディング・ニモ",
+   "labelEn": "Finding Nemo"
+  }
+ ],
+ "9806": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w908",
+   "labelJa": "Mr.インクレディブル",
+   "labelEn": "The Incredibles"
+  }
+ ],
+ "10681": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w910",
+   "labelJa": "ウォーリー",
+   "labelEn": "WALL·E"
+  }
+ ],
+ "14160": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w911",
+   "labelJa": "カールじいさんの空飛ぶ家",
+   "labelEn": "Up"
+  }
+ ],
+ "10193": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w913",
+   "labelJa": "トイ・ストーリー3",
+   "labelEn": "Toy Story 3"
+  }
+ ],
+ "82690": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w914",
+   "labelJa": "シュガー・ラッシュ",
+   "labelEn": "Wreck-It Ralph"
+  }
+ ],
+ "177572": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w916",
+   "labelJa": "ベイマックス",
+   "labelEn": "Big Hero 6"
+  }
+ ],
+ "150540": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w917",
+   "labelJa": "インサイド・ヘッド",
+   "labelEn": "Inside Out"
+  }
+ ],
+ "269149": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w918",
+   "labelJa": "ズートピア",
+   "labelEn": "Zootopia"
+  }
+ ],
+ "277834": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w919",
+   "labelJa": "モアナと伝説の海",
+   "labelEn": "Moana"
+  }
+ ],
+ "354912": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w920",
+   "labelJa": "リメンバー・ミー",
+   "labelEn": "Coco"
+  }
+ ],
+ "301528": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w921",
+   "labelJa": "トイ・ストーリー4",
+   "labelEn": "Toy Story 4"
+  }
+ ],
+ "508442": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w922",
+   "labelJa": "ソウルフル・ワールド",
+   "labelEn": "Soul"
+  }
+ ],
+ "568124": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w923",
+   "labelJa": "ミラベルと魔法だらけの家",
+   "labelEn": "Encanto"
+  }
+ ],
+ "976573": [
+  {
+   "room": "ANIME",
+   "pair": "02",
+   "href": "../anime/?card=w925",
+   "labelJa": "マイ・エレメント",
+   "labelEn": "Elemental"
   }
  ]
 }
