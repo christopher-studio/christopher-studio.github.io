@@ -1494,13 +1494,14 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       guideSyms.forEach(function(sid){
         var gd = GUIDE[sid];
         html += '<div class="guideblock"><h2 class="sec" style="margin-top:10px">' + esc(symName(sid)) + '</h2>'
-          + '<p>' + esc(L(gd.intro)) + '</p>'
+          + '<p>' + esc(L(gd.intro)) + '</p>' + ILLUS_IMG("guide", sid)
           + '<div class="alert plain"><b>' + esc(t("guideWatchT")) + '</b><br>' + esc(L(gd.watch)) + '</div>'
           + '<h3 class="subh">' + esc(t("guideSignsT")) + '</h3><ul class="reasons">' + LA(gd.signs).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'
           + '<h3 class="subh">' + esc(t("guideConsultT")) + '</h3><p>' + esc(L(gd.consult)) + '</p>'
           + '<h3 class="subh">' + esc(t("guideSelfT")) + '</h3><ul class="reasons">' + LA(gd.selfcare).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
         var gres = (gd.resources || {})[COUNTRY] || (gd.resources || {}).OTHER || [];
         if(gres.length){ html += '<h3 class="subh">' + esc(t("guideResT")) + '</h3><ul class="reasons">' + gres.map(function(r){ return '<li><b>' + esc(LR(r.name)) + '</b> ' + esc(LR(r.contact)) + (r.note ? ' — ' + esc(LR(r.note)) : '') + '</li>'; }).join("") + '</ul>'; }
+        if(gd.srcs && gd.srcs.length){ html += '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + gd.srcs.map(function(x){ return esc(x); }).join(JSEP()) + (gd.verified ? '<br>' + esc(t("updated")) + '：' + esc(gd.verified) : '') + '</p>'; }
         html += '</div>';
       });
       state.sym.forEach(function(sid){
@@ -1931,7 +1932,8 @@ return '<div class="d-sec doscale"><h3>'+esc(t("scaleT"))+'</h3>'
 + row(38, "var(--ok)", "doseT") + row(68, "var(--warn)", "limitT") + row(100, "var(--ng)", "odT")
 + '<p class="src" style="margin:8px 0 0">'+esc(t("missedT"))+'</p></div>';
 }
-function PAIRMECH_HTML(pm){ return '<div class="pairmech"><b>'+esc(t("pairMechLbl"))+'</b>' + String.fromCharCode(0xFF1A) + esc(L(pm)) + '</div>'; }
+function ILLUS_IMG(kind, key){ var reg = window.__ILLUS__; if(!reg || !reg[kind]) return ""; var name = reg[kind][key]; if(!name) return ""; return '<img class="illusart" loading="lazy" alt="" src="illus-art/' + name + '.webp">'; }
+function PAIRMECH_HTML(pm, pk){ return '<div class="pairmech"><b>'+esc(t("pairMechLbl"))+'</b>' + String.fromCharCode(0xFF1A) + esc(L(pm)) + (pk ? ILLUS_IMG("pair", pk) : "") + '</div>'; }
     function redsHtml(reds){
 var out = "", lastSid = null;
 reds.forEach(function(r){
@@ -2005,13 +2007,13 @@ return out;
       /* 2.5 働きの図解 */
       h += '<div class="d-sec" id="d-mech"><h3>'+esc(t("mechFigT"))+'</h3>'
         + '<div class="mechfig">'+mechSvg(g)+'</div>'
-        + '<p style="margin:8px 0 0">'+esc(L(g.mech))+'</p>' + detailTermHtml(g) + steps3Html(g)
+        + '<p style="margin:8px 0 0">'+esc(L(g.mech))+'</p>' + detailTermHtml(g) + steps3Html(g) + ILLUS_IMG("mech", g.id)
         + '<p class="src" style="margin-bottom:0">'+esc(routeText(g))+'</p></div>';
 
       /* 3 用量 */
       var fq0 = freqExtract(L(g.dose));
       var lim0 = LIMITS[g.id] ? maxDays(L(LIMITS[g.id])) : "";
-      h += '<div class="d-sec" id="d-dose"><h3>'+esc(t("doseT"))+'</h3><p>'+esc(L(g.dose))+'</p>'
+      h += '<div class="d-sec" id="d-dose"><h3>'+esc(t("doseT"))+'</h3><p>'+esc(L(g.dose))+'</p>' + ILLUS_IMG("usage", g.id)
         + freqStripHtml(fq0.times, fq0.interval, fq0.timing, lim0, L(FORMHOW[FORMOF[g.id] || "oral"]))
         + '<div class="kv"><div class="cell"><b>'+esc(t("onsetL"))+'</b><span>'+esc(L(g.onset))+'</span></div>'
         + '<div class="cell"><b>'+esc(t("durL"))+'</b><span>'+esc(L(g.dur))+'</span></div></div>'
@@ -2046,11 +2048,11 @@ return out;
       (g.rules||[]).forEach(function(r){
         if(r.t!=="ing") return;
         var other = ingById(r.id);
-        inter.push({lv:r.lv, g:gradeFor(g, r), text:"【"+(other ? L(other.name) : r.id)+"】"+L(r), raw:r, pm:(PAIRMECH[[g.id, r.id].sort().join("+")]||null)});
+        inter.push({lv:r.lv, g:gradeFor(g, r), text:"【"+(other ? L(other.name) : r.id)+"】"+L(r), raw:r, pk:[g.id, r.id].sort().join("+"), pm:(PAIRMECH[[g.id, r.id].sort().join("+")]||null)});
       });
       h += '<div class="d-sec" id="d-inter"><h3>'+esc(t("interT"))+'</h3>';
       if(inter.length){
-        h += '<ul class="reasons" style="margin:0">'+inter.map(function(r){ return '<li class="'+r.lv+'"><span class="grade">'+esc(layLabel(r.raw))+'</span>'+esc(r.text)+(r.pm?PAIRMECH_HTML(r.pm):'')+'</li>'; }).join("")+'</ul>';
+        h += '<ul class="reasons" style="margin:0">'+inter.map(function(r){ return '<li class="'+r.lv+'"><span class="grade">'+esc(layLabel(r.raw))+'</span>'+esc(r.text)+(r.pm?PAIRMECH_HTML(r.pm, r.pk):'')+'</li>'; }).join("")+'</ul>';
       } else {
         h += '<p style="margin:0">'+esc(L({ja:"表示どおりの用量では、大きな飲み合わせの問題は登録されていません。", en:"No major interactions are listed for this ingredient at label doses.", ko:"표시 용량에서는 주요 병용 주의가 등록되어 있지 않습니다.", es:"No se enumeran interacciones importantes para este ingrediente a las dosis de la etiqueta.", fr:"Aucune interaction majeure n'est répertoriée pour cet ingrédient aux doses de l'étiquette.", zh:"在标签剂量下，该成分没有登记重大的相互作用问题。", zht:"在標籤劑量下，該成分沒有登記重大的交互作用問題。", pt:"Nenhuma interação importante está listada para este ingrediente nas doses da bula.", de:"Für diesen Wirkstoff sind bei Etikettendosen keine wesentlichen Wechselwirkungen verzeichnet.", it:"Per questo principio attivo non sono elencate interazioni importanti alle dosi dell'etichetta."}))+'</p>';
       }
@@ -2217,13 +2219,13 @@ return out;
       }
       h += '<div class="d-sec" id="dx-mech"><h3>'+esc(t("mechFigT"))+'</h3>'
         + '<div class="mechfig">'+mechSvg(x)+'</div>'
-        + (x.mech ? '<p style="margin:8px 0 0">'+esc(XS(x.mech))+'</p>' : '')
+        + (x.mech ? '<p style="margin:8px 0 0">'+esc(XS(x.mech))+'</p>' : '') + ILLUS_IMG("mech", x.id)
         + '<p class="src" style="margin-bottom:0">'+esc(routeText(x))+'</p></div>';
 
       /* 用量＋頻度と方法 */
       var fqx = freqExtract(x.dose || "");
       h += '<div class="d-sec" id="dx-dose"><h3>'+esc(t("doseT"))+'</h3>'
-        + (x.dose ? '<p>'+esc(XS(x.dose))+'</p>' : '<p>'+esc(t("labelCheck"))+'</p>')
+        + (x.dose ? '<p>'+esc(XS(x.dose))+'</p>' : '<p>'+esc(t("labelCheck"))+'</p>') + ILLUS_IMG("usage", x.id)
         + freqStripHtml(fqx.times, fqx.interval, fqx.timing, maxDays(x.limit || ""), L(FORMHOW[xFormOf(x)]))
         + (x.doseVer ? '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xDoseVerBadge(x.doseVer)+(x.doseSrc ? ' <span class="src">'+esc(XS(x.doseSrc))+'</span>' : '')+'</p>' : '')
         + (x.onset ? '<div class="kv"><div class="cell"><b>'+esc(t("onsetL"))+'</b><span>'+esc(XS(x.onset))+'</span></div></div>' : '')

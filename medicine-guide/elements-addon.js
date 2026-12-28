@@ -68,7 +68,7 @@
       if (d.lasa) { var p = (d.lasa.records || []).find(function (x) { return x.pair.indexOf(ingredientId) >= 0; });
         if (p) { var s3 = section(t.lasa); s3.appendChild(el('p', null, bl === 'ja' ? p.label_ja : p.label_en)); s3.appendChild(el('p', null, bl === 'ja' ? p.note_ja : p.note_en)); (p.sources || []).forEach(function (x) { srcLine(s3, x); }); container.appendChild(s3); } }
       if (d.forms) { var f = (d.forms.records || []).find(function (x) { return x.id === ingredientId; });
-        if (f) { var s4 = section(t.forms); f.forms.forEach(function (fm) { var p4 = el('p', null, fm.form + ' — ' + (bl === 'ja' ? fm.ease_ja : fm.ease_en)); s4.appendChild(p4); }); srcLine(s4, f.source); container.appendChild(s4); } }
+        if (f) { var s4 = section(t.forms); f.forms.forEach(function (fm) { var p4 = el('p', null, fm.form + ' — ' + (bl === 'ja' ? fm.ease_ja : fm.ease_en)); s4.appendChild(p4); var fi = (window.__ILLUS__ && window.__ILLUS__.form) ? window.__ILLUS__.form[fm.form] : null; if (fi) { var im4 = el('img', 'illusart'); im4.loading = 'lazy'; im4.alt = ''; im4.src = 'illus-art/' + fi + '.webp'; s4.appendChild(im4); } }); srcLine(s4, f.source); container.appendChild(s4); } }
     }
   };
 
