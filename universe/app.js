@@ -1130,11 +1130,16 @@ function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/i
 /* ---------- country dots mode (Natural Earth borders) ----------
    The land is a field of ~58k dots (Fibonacci sphere samples, each assigned
    to a country by point-in-polygon over Natural Earth 110m borders, baked
-   into country-data.js). Selecting a country: every other dot dims hard,
-   the country's dots grow and glow orange, a thin fill + outline of the
-   country's real shape is drawn under them (equirect canvas texture), and
-   the country name rides on a leader-line label. Tapping the dotted globe
-   identifies the country under the finger (nearest-dot reverse lookup). */
+   into country-data.js). Borders stay readable (2026-12-27): dots sitting
+   on a border (country-data.js bmask — a probe sample lands in a different
+   country) are not drawn, so every border is carved as a seam through the
+   dot field, and every country's real outline is stroked once into the
+   fill canvas under the dots (dotFill.userData.base). Selecting a country:
+   every other dot dims hard, the country's dots grow and glow orange, a
+   thin fill + outline of the country's real shape is drawn over the base
+   borders (equirect canvas texture), and the country name rides on a
+   leader-line label. Tapping the dotted globe identifies the country
+   under the finger (nearest-dot reverse lookup). */
 const DOT_LANGS=['ja','en','ko','es','fr','zh','zht','pt','de','it'];
 function CLANG(){ if(DOT_LANGS.includes(REQ_LANG))return REQ_LANG; return DOT_LANGS.includes(LANG)?LANG:'en'; }
 let dotMode=false, dotData=null, dotLoading=false, dotPts=null, dotFill=null, dotDark=null, dotSel=-1, dotPos=null, dotCty=null, spinTarget=null, cpOpenCont=null;
@@ -1152,13 +1157,16 @@ function dotMaterial(){ const m=new THREE.ShaderMaterial({transparent:true,depth
   pointMats.push(m); return m; }
 function buildDots(){ if(dotPts||!dotData)return; const D=dotData;
   const mask=b64ToU8(D.mask), idx=b64ToU8(D.idx), n=D.meta.n, land=D.meta.land;
-  const arr=new Float32Array(land*3), col=new Float32Array(land*3), siz=new Float32Array(land);
-  dotPos=new Float32Array(land*3); dotCty=new Uint16Array(land);
-  let k=0;
-  for(let i=0;i<n;i++){ if(!(mask[i>>3]&(1<<(i&7))))continue; const p=fibPoint(i,n), R=ER*1.03;
-    arr[k*3]=p[0]*R; arr[k*3+1]=p[1]*R; arr[k*3+2]=p[2]*R;
-    dotPos[k*3]=p[0]; dotPos[k*3+1]=p[1]; dotPos[k*3+2]=p[2];
-    dotCty[k]=idx[k]; col[k*3]=DOT_BASE.r; col[k*3+1]=DOT_BASE.g; col[k*3+2]=DOT_BASE.b; siz[k]=0.5; k++; }
+  const bmask=D.bmask?b64ToU8(D.bmask):null; /* border dots are omitted: the seam IS the border */
+  const isB=k=>!!(bmask&&(bmask[k>>3]&(1<<(k&7))));
+  let drawn=0; for(let k=0;k<land;k++) if(!isB(k)) drawn++;
+  const arr=new Float32Array(drawn*3), col=new Float32Array(drawn*3), siz=new Float32Array(drawn);
+  dotPos=new Float32Array(drawn*3); dotCty=new Uint16Array(drawn);
+  let k=0, j=0;
+  for(let i=0;i<n;i++){ if(!(mask[i>>3]&(1<<(i&7))))continue; if(isB(k)){ k++; continue; } const p=fibPoint(i,n), R=ER*1.03;
+    arr[j*3]=p[0]*R; arr[j*3+1]=p[1]*R; arr[j*3+2]=p[2]*R;
+    dotPos[j*3]=p[0]; dotPos[j*3+1]=p[1]; dotPos[j*3+2]=p[2];
+    dotCty[j]=idx[k]; col[j*3]=DOT_BASE.r; col[j*3+1]=DOT_BASE.g; col[j*3+2]=DOT_BASE.b; siz[j]=0.5; j++; k++; }
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
   dotPts=new THREE.Points(geo,dotMaterial()); dotPts.visible=dotMode; dotPts.renderOrder=3; earthSpin.add(dotPts);
@@ -1167,9 +1175,27 @@ function buildDots(){ if(dotPts||!dotData)return; const D=dotData;
   const cv=document.createElement('canvas'); cv.width=4096; cv.height=2048;
   const tex=new THREE.CanvasTexture(cv);
   dotFill=new THREE.Mesh(new THREE.SphereGeometry(ER*1.012,64,48),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
-  dotFill.visible=dotMode; dotFill.renderOrder=2; earthSpin.add(dotFill); dotFill.userData.cv=cv; dotFill.userData.tex=tex; }
+  dotFill.visible=dotMode; dotFill.renderOrder=2; earthSpin.add(dotFill); dotFill.userData.cv=cv; dotFill.userData.tex=tex;
+  /* base border layer: every country's real outline stroked ONCE into an
+     offscreen canvas (same equirect mapping as the selection fill).
+     drawCountryFill composites it under the selection, so borders are
+     visible with nothing selected and selection redraws stay cheap. */
+  const bcv=document.createElement('canvas'); bcv.width=4096; bcv.height=2048;
+  const bg=bcv.getContext('2d'), BW=bcv.width, BH=bcv.height;
+  const BX=lon=>(lon+180)/360*BW, BY=lat=>(90-lat)/180*BH;
+  bg.strokeStyle='rgba(8,13,26,0.92)'; bg.lineWidth=2.5; bg.lineJoin='round';
+  for(const c of D.countries){ const build=()=>{ bg.beginPath();
+      for(const poly of c.poly){ for(const ring of poly){ let prev=null;
+        for(let i=0;i<ring.length;i+=2){ let x=ring[i]; const y=ring[i+1];
+          if(prev!==null){ while(x-prev>180)x-=360; while(x-prev<-180)x+=360; } prev=x;
+          if(i===0)bg.moveTo(BX(x),BY(y)); else bg.lineTo(BX(x),BY(y)); }
+        bg.closePath(); } } };
+    for(const off of [-BW,0,BW]){ bg.save(); bg.translate(off,0); build(); bg.stroke(); bg.restore(); } }
+  dotFill.userData.base=bcv;
+  drawCountryFill(); }
 function drawCountryFill(){ if(!dotFill||!dotData)return; const cv=dotFill.userData.cv, g=cv.getContext('2d'), W=cv.width, H=cv.height;
   g.clearRect(0,0,W,H);
+  if(dotFill.userData.base) g.drawImage(dotFill.userData.base,0,0); /* all borders, under the selection */
   if(dotSel>=0){ const c=dotData.countries[dotSel];
     const X=lon=>(lon+180)/360*W, Y=lat=>(90-lat)/180*H;
     const build=()=>{ g.beginPath();
