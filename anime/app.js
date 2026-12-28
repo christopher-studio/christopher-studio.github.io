@@ -139,7 +139,7 @@ const workTitle = w => LT(w.title);
 const workOverview = w => LT(w.overview);
 const workView = w => LT(w.view);
 
-const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
+const ERAS = ["1930s", "1940s", "1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 let curTab = "today", workFilter = "all", workSort = "trend", songFilter = "all", studioFilter = "all", litNode = null;
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }

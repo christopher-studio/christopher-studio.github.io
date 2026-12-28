@@ -1094,5 +1094,456 @@ window.ANIME_CROSS_LINKS = {
    "ref": "gitanes",
    "note": "Lupin III's own preferred cigarette is the French brand Gitanes (MyAnimeList character profile)."
   }
+ ],
+ "w885": [
+  {
+   "room": "film",
+   "href": "../film/#a=bc",
+   "label": {
+    "ja": "白雪姫",
+    "en": "Snow White and the Seven Dwarfs"
+   },
+   "tmdb": 408
+  }
+ ],
+ "w886": [
+  {
+   "room": "film",
+   "href": "../film/#a=8en",
+   "label": {
+    "ja": "ピノキオ",
+    "en": "Pinocchio"
+   },
+   "tmdb": 10895
+  }
+ ],
+ "w887": [
+  {
+   "room": "film",
+   "href": "../film/#a=l0",
+   "label": {
+    "ja": "ファンタジア",
+    "en": "Fantasia"
+   },
+   "tmdb": 756
+  }
+ ],
+ "w888": [
+  {
+   "room": "film",
+   "href": "../film/#a=8rk",
+   "label": {
+    "ja": "ダンボ",
+    "en": "Dumbo"
+   },
+   "tmdb": 11360
+  }
+ ],
+ "w889": [
+  {
+   "room": "film",
+   "href": "../film/#a=2g2",
+   "label": {
+    "ja": "バンビ",
+    "en": "Bambi"
+   },
+   "tmdb": 3170
+  }
+ ],
+ "w890": [
+  {
+   "room": "film",
+   "href": "../film/#a=8ns",
+   "label": {
+    "ja": "シンデレラ",
+    "en": "Cinderella"
+   },
+   "tmdb": 11224
+  }
+ ],
+ "w891": [
+  {
+   "room": "film",
+   "href": "../film/#a=9bw",
+   "label": {
+    "ja": "ふしぎの国のアリス",
+    "en": "Alice in Wonderland"
+   },
+   "tmdb": 12092
+  }
+ ],
+ "w892": [
+  {
+   "room": "film",
+   "href": "../film/#a=891",
+   "label": {
+    "ja": "ピーター・パン",
+    "en": "Peter Pan"
+   },
+   "tmdb": 10693
+  }
+ ],
+ "w893": [
+  {
+   "room": "film",
+   "href": "../film/#a=7z8",
+   "label": {
+    "ja": "わんわん物語",
+    "en": "Lady and the Tramp"
+   },
+   "tmdb": 10340
+  }
+ ],
+ "w894": [
+  {
+   "room": "film",
+   "href": "../film/#a=8ea",
+   "label": {
+    "ja": "眠れる森の美女",
+    "en": "Sleeping Beauty"
+   },
+   "tmdb": 10882
+  }
+ ],
+ "w895": [
+  {
+   "room": "film",
+   "href": "../film/#a=9fq",
+   "label": {
+    "ja": "101匹わんちゃん",
+    "en": "One Hundred and One Dalmatians"
+   },
+   "tmdb": 12230
+  }
+ ],
+ "w896": [
+  {
+   "room": "film",
+   "href": "../film/#a=771",
+   "label": {
+    "ja": "ジャングル・ブック",
+    "en": "The Jungle Book"
+   },
+   "tmdb": 9325
+  }
+ ],
+ "w897": [
+  {
+   "room": "film",
+   "href": "../film/#a=7ts",
+   "label": {
+    "ja": "リトル・マーメイド",
+    "en": "The Little Mermaid"
+   },
+   "tmdb": 10144
+  }
+ ],
+ "w898": [
+  {
+   "room": "film",
+   "href": "../film/#a=7qc",
+   "label": {
+    "ja": "美女と野獣",
+    "en": "Beauty and the Beast"
+   },
+   "tmdb": 10020
+  }
+ ],
+ "w899": [
+  {
+   "room": "film",
+   "href": "../film/#a=mk",
+   "label": {
+    "ja": "アラジン",
+    "en": "Aladdin"
+   },
+   "tmdb": 812
+  }
+ ],
+ "w900": [
+  {
+   "room": "film",
+   "href": "../film/#a=6mj",
+   "label": {
+    "ja": "ライオン・キング",
+    "en": "The Lion King"
+   },
+   "tmdb": 8587
+  }
+ ],
+ "w901": [
+  {
+   "room": "film",
+   "href": "../film/#a=ny",
+   "label": {
+    "ja": "トイ・ストーリー",
+    "en": "Toy Story"
+   },
+   "tmdb": 862
+  }
+ ],
+ "w902": [
+  {
+   "room": "film",
+   "href": "../film/#a=84x",
+   "label": {
+    "ja": "ノートルダムの鐘",
+    "en": "The Hunchback of Notre Dame"
+   },
+   "tmdb": 10545
+  }
+ ],
+ "w903": [
+  {
+   "room": "film",
+   "href": "../film/#a=88i",
+   "label": {
+    "ja": "ムーラン",
+    "en": "Mulan"
+   },
+   "tmdb": 10674
+  }
+ ],
+ "w904": [
+  {
+   "room": "film",
+   "href": "../film/#a=snj",
+   "label": {
+    "ja": "ターザン",
+    "en": "Tarzan"
+   },
+   "tmdb": 37135
+  }
+ ],
+ "w905": [
+  {
+   "room": "film",
+   "href": "../film/#a=g9",
+   "label": {
+    "ja": "モンスターズ・インク",
+    "en": "Monsters, Inc."
+   },
+   "tmdb": 585
+  }
+ ],
+ "w906": [
+  {
+   "room": "film",
+   "href": "../film/#a=8wo",
+   "label": {
+    "ja": "リロ・アンド・スティッチ",
+    "en": "Lilo & Stitch"
+   },
+   "tmdb": 11544
+  }
+ ],
+ "w907": [
+  {
+   "room": "film",
+   "href": "../film/#a=c",
+   "label": {
+    "ja": "ファインディング・ニモ",
+    "en": "Finding Nemo"
+   },
+   "tmdb": 12
+  }
+ ],
+ "w908": [
+  {
+   "room": "film",
+   "href": "../film/#a=7ke",
+   "label": {
+    "ja": "Mr.インクレディブル",
+    "en": "The Incredibles"
+   },
+   "tmdb": 9806
+  }
+ ],
+ "w909": [
+  {
+   "room": "film",
+   "href": "../film/#a=1la",
+   "label": {
+    "ja": "レミーのおいしいレストラン",
+    "en": "Ratatouille"
+   },
+   "tmdb": 2062
+  }
+ ],
+ "w910": [
+  {
+   "room": "film",
+   "href": "../film/#a=88p",
+   "label": {
+    "ja": "ウォーリー",
+    "en": "WALL·E"
+   },
+   "tmdb": 10681
+  }
+ ],
+ "w911": [
+  {
+   "room": "film",
+   "href": "../film/#a=axc",
+   "label": {
+    "ja": "カールじいさんの空飛ぶ家",
+    "en": "Up"
+   },
+   "tmdb": 14160
+  }
+ ],
+ "w912": [
+  {
+   "room": "film",
+   "href": "../film/#a=twl",
+   "label": {
+    "ja": "塔の上のラプンツェル",
+    "en": "Tangled"
+   },
+   "tmdb": 38757
+  }
+ ],
+ "w913": [
+  {
+   "room": "film",
+   "href": "../film/#a=7v5",
+   "label": {
+    "ja": "トイ・ストーリー3",
+    "en": "Toy Story 3"
+   },
+   "tmdb": 10193
+  }
+ ],
+ "w914": [
+  {
+   "room": "film",
+   "href": "../film/#a=1rsy",
+   "label": {
+    "ja": "シュガー・ラッシュ",
+    "en": "Wreck-It Ralph"
+   },
+   "tmdb": 82690
+  }
+ ],
+ "w915": [
+  {
+   "room": "film",
+   "href": "../film/#a=2cg5",
+   "label": {
+    "ja": "アナと雪の女王",
+    "en": "Frozen"
+   },
+   "tmdb": 109445
+  }
+ ],
+ "w916": [
+  {
+   "room": "film",
+   "href": "../film/#a=3t0k",
+   "label": {
+    "ja": "ベイマックス",
+    "en": "Big Hero 6"
+   },
+   "tmdb": 177572
+  }
+ ],
+ "w917": [
+  {
+   "room": "film",
+   "href": "../film/#a=385o",
+   "label": {
+    "ja": "インサイド・ヘッド",
+    "en": "Inside Out"
+   },
+   "tmdb": 150540
+  }
+ ],
+ "w918": [
+  {
+   "room": "film",
+   "href": "../film/#a=5rod",
+   "label": {
+    "ja": "ズートピア",
+    "en": "Zootopia"
+   },
+   "tmdb": 269149
+  }
+ ],
+ "w919": [
+  {
+   "room": "film",
+   "href": "../film/#a=5ydm",
+   "label": {
+    "ja": "モアナと伝説の海",
+    "en": "Moana"
+   },
+   "tmdb": 277834
+  }
+ ],
+ "w920": [
+  {
+   "room": "film",
+   "href": "../film/#a=7luo",
+   "label": {
+    "ja": "リメンバー・ミー",
+    "en": "Coco"
+   },
+   "tmdb": 354912
+  }
+ ],
+ "w921": [
+  {
+   "room": "film",
+   "href": "../film/#a=6gns",
+   "label": {
+    "ja": "トイ・ストーリー4",
+    "en": "Toy Story 4"
+   },
+   "tmdb": 301528
+  }
+ ],
+ "w922": [
+  {
+   "room": "film",
+   "href": "../film/#a=awbe",
+   "label": {
+    "ja": "ソウルフル・ワールド",
+    "en": "Soul"
+   },
+   "tmdb": 508442
+  }
+ ],
+ "w923": [
+  {
+   "room": "film",
+   "href": "../film/#a=c6d8",
+   "label": {
+    "ja": "ミラベルと魔法だらけの家",
+    "en": "Encanto"
+   },
+   "tmdb": 568124
+  }
+ ],
+ "w924": [
+  {
+   "room": "film",
+   "href": "../film/#a=awpf",
+   "label": {
+    "ja": "私ときどきレッサーパンダ",
+    "en": "Turning Red"
+   },
+   "tmdb": 508947
+  }
+ ],
+ "w925": [
+  {
+   "room": "film",
+   "href": "../film/#a=kxj1",
+   "label": {
+    "ja": "マイ・エレメント",
+    "en": "Elemental"
+   },
+   "tmdb": 976573
+  }
  ]
 };
