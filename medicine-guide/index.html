@@ -247,6 +247,21 @@
       .commonbadge{ display:inline-block; font-size:.72rem; font-weight:800; border-radius:999px; padding:2px 8px; background:var(--accent); color:var(--accent-ink); white-space:nowrap; align-self:center; }
       .caresrc{ display:block; margin-top:3px; font-size:.76rem; color:var(--ink2); }
       .careart{ display:block; width:100%; max-width:420px; height:auto; border-radius:10px; margin-top:8px; }
+      /* selfcare list = 2-col grid at ALL widths (owner decision 2026-12-28).
+         Inside the grid only, images are cover-cropped to a square on the
+         display side; the source files are untouched. Per-image
+         object-position keeps each subject inside the crop window. */
+      .carelist{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+      .carelist li{ margin-top:0; display:flex; flex-direction:column; }
+      .carelist .carebadge{ align-self:flex-start; }
+      .carelist .caresrc{ margin-top:auto; padding-top:3px; }
+      .carelist .careart{ order:-1; width:100%; max-width:none; aspect-ratio:1/1; object-fit:cover; object-position:50% 50%; margin:0 0 8px; }
+      .carelist .careart[src$="selfcare-art/elevate-limb.webp"]{ object-position:30% 50%; }
+      .carelist .careart[src$="selfcare-art/valsalva-legs.webp"]{ object-position:70% 50%; }
+      .carelist .careart[src$="selfcare-art/screen-posture.webp"]{ object-position:40% 50%; }
+      .carelist .careart[src$="selfcare-art/eye-clean.webp"]{ object-position:50% 40%; }
+      .carelist .careart[src$="selfcare-art/foot-soak.webp"]{ object-position:50% 70%; }
+      .carelist .careart[src$="selfcare-art/foot-soak-pumice.webp"]{ object-position:50% 70%; }
       .dose-line{ margin-top:10px; font-size:.88rem; background:var(--surface2); border-radius:8px; padding:8px 10px; }
       .dose-line b{ font-size:.78rem; display:block; color:var(--ink2); }
       .detail-link{
