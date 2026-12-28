@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T11:43:35.389Z",
+ "generatedAt": "2026-12-28T11:39:46.550Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -148,7 +148,7 @@
     "ja": "英語圏チャートの今",
     "en": "Charting now in English-language charts"
    },
-   "startsAt": "2026-12-27T00:00:00Z",
+   "startsAt": "2026-12-28T00:00:00Z",
    "strength": 0.6,
    "decay": {
     "type": "exp",
