@@ -314,8 +314,6 @@
       bodyNote:{ja:"候補を表示する前に、この下の「危険なサイン」と「あなたの状態」の確認が安全判定に必要です。", en:"Before showing options, the danger-sign check and 'About you' below are needed for the safety judgement.", ko:"후보를 표시하기 전에 아래의 '위험 신호'와 '본인의 상태' 확인이 안전 판정에 필요합니다.", es:"Antes de mostrar las opciones, se necesita la revisión de señales de peligro y «Sobre ti» de abajo para el juicio de seguridad.", fr:"Avant d'afficher les options, la vérification des signes de danger et « À propos de vous » ci-dessous sont nécessaires pour le jugement de sécurité.", zh:"在显示候选之前，需要先完成下方的「危险信号」和「你的情况」确认，以进行安全判定。", zht:"在顯示候選之前，需要先完成下方的「危險信號」和「你的情況」確認，以進行安全判定。", pt:"Antes de mostrar as opções, a verificação de sinais de perigo e 'Sobre você' abaixo são necessárias para o julgamento de segurança.", de:"Bevor Optionen angezeigt werden, sind die Prüfung der Warnzeichen und 'Über Sie' unten für die Sicherheitsbewertung erforderlich.", it:"Prima di mostrare le opzioni, sono necessari il controllo dei segnali di pericolo e «Su di te» qui sotto per la valutazione di sicurezza."},
       bodyGo:{ja:"確認ステップへ進む", en:"Go to the check steps", ko:"확인 단계로 이동", es:"Ir a los pasos de revisión", fr:"Aller aux étapes de vérification", zh:"前往确认步骤", zht:"前往確認步驟", pt:"Ir para as etapas de verificação", de:"Zu den Prüfschritten", it:"Vai ai passaggi di controllo"},
       bodyListT:{ja:"部位リスト（文字から選ぶ）", en:"Body-part list (choose by name)", ko:"부위 목록 (글로 선택)", es:"Lista de partes del cuerpo (elegir por nombre)", fr:"Liste des parties du corps (choisir par nom)", zh:"部位列表（按名称选择）", zht:"部位列表（依名稱選擇）", pt:"Lista de partes do corpo (escolher pelo nome)", de:"Körperstellen-Liste (nach Name wählen)", it:"Elenco delle parti del corpo (scegli per nome)"},
-      bodyGenT:{ja:"場所では選べない症状", en:"Symptoms not tied to one place", ko:"장소로 고를 수 없는 증상", es:"Síntomas no ligados a un solo lugar", fr:"Symptômes non liés à un seul endroit", zh:"不局限于一个部位的症状", zht:"不侷限於一個部位的症狀", pt:"Sintomas não ligados a um só lugar", de:"Symptome ohne festen Ort", it:"Sintomi non legati a un solo punto"},
-      bodyGenH:{ja:"熱やだるさのように、場所が決まらない症状はこちらから選んでください。", en:"For symptoms without one place — like fever or tiredness — choose here.", ko:"열이나 나른함처럼 장소가 정해지지 않은 증상은 여기서 선택하세요.", es:"Para síntomas sin un lugar fijo, como fiebre o cansancio, elige aquí.", fr:"Pour les symptômes sans endroit précis — comme la fièvre ou la fatigue — choisissez ici.", zh:"对于发烧、乏力等没有固定部位的症状，请在这里选择。", zht:"對於發燒、乏力等沒有固定部位的症狀，請在這裡選擇。", pt:"Para sintomas sem um lugar definido — como febre ou cansaço — escolha aqui.", de:"Für Symptome ohne festen Ort – wie Fieber oder Müdigkeit – wählen Sie hier.", it:"Per sintomi senza un punto preciso, come febbre o stanchezza, scegli qui."},
       viewFront:{ja:"前面", en:"Front", ko:"앞면", es:"Frente", fr:"Avant", zh:"正面", zht:"正面", pt:"Frente", de:"Vorderseite", it:"Davanti"},
       viewBack:{ja:"背面", en:"Back", ko:"뒷면", es:"Espalda", fr:"Dos", zh:"背面", zht:"背面", pt:"Costas", de:"Rückseite", it:"Dietro"},
       viewingBack:{ja:"背中側を見ています", en:"You are looking at the back", ko:"등 쪽을 보고 있습니다", es:"Estás viendo la espalda", fr:"Vous regardez le dos", zh:"当前显示的是背面", zht:"目前顯示的是背面", pt:"Você está vendo as costas", de:"Sie sehen die Rückseite", it:"Stai guardando la schiena"},
@@ -330,6 +328,8 @@
       insideHide:{ja:"内側を隠す", en:"Hide inside view", ko:"안쪽 숨기기", es:"Ocultar la vista interior", fr:"Masquer la vue intérieure", zh:"隐藏内侧视图", zht:"隱藏內側視圖", pt:"Ocultar a vista interna", de:"Innenansicht ausblenden", it:"Nascondi la vista interna"},
       zoomBack:{ja:"もどる", en:"Back", ko:"뒤로", es:"Volver", fr:"Retour", zh:"返回", zht:"返回", pt:"Voltar", de:"Zurück", it:"Indietro"},
       zoomingLbl:{ja:"拡大表示中", en:"Zoomed in", ko:"확대 표시 중", es:"Vista ampliada", fr:"Vue agrandie", zh:"放大显示中", zht:"放大顯示中", pt:"Visualização ampliada", de:"Vergrößerte Ansicht", it:"Vista ingrandita"},
+      allSymsLbl:{ja:"すべての症状", en:"All symptoms", ko:"모든 증상", es:"Todos los síntomas", fr:"Tous les symptômes", zh:"全部症状", zht:"全部症狀", pt:"Todos os sintomas", de:"Alle Symptome", it:"Tutti i sintomi"},
+      narrowLbl:{ja:"場所をしぼる", en:"Narrow by spot", ko:"부위 좁히기", es:"Reducir por zona", fr:"Affiner par zone", zh:"按部位缩小", zht:"按部位縮小", pt:"Restringir por local", de:"Nach Stelle eingrenzen", it:"Restringi per punto"},
       seeSymBtn:{ja:"この場所の症状を見る", en:"See symptoms for this place", ko:"이 부위의 증상 보기", es:"Ver síntomas de este lugar", fr:"Voir les symptômes de cet endroit", zh:"查看这个部位的症状", zht:"查看這個部位的症狀", pt:"Ver sintomas deste lugar", de:"Symptome für diese Stelle ansehen", it:"Vedi i sintomi di questo punto"},
       noSelYet:{ja:"体をタップするか、下の部位リストから選んでください。", en:"Tap the body, or choose from the part list below.", ko:"몸을 누르거나 아래 부위 목록에서 선택하세요.", es:"Toca el cuerpo o elige de la lista de partes de abajo.", fr:"Touchez le corps, ou choisissez dans la liste des parties ci-dessous.", zh:"请点选身体，或从下方部位列表中选择。", zht:"請點選身體，或從下方部位列表中選擇。", pt:"Toque no corpo ou escolha na lista de partes abaixo.", de:"Tippen Sie auf den Körper oder wählen Sie aus der Liste unten.", it:"Tocca il corpo o scegli dall'elenco delle parti qui sotto."},
       bodyCaption:{ja:"体の場所から症状を探すための図です。実際の臓器の位置を正確に示すものではありません。痛む場所と原因の場所がずれることもあります。", en:"This picture helps you find symptoms by body place. It does not show exact organ positions, and the place that hurts is not always where the cause is.", ko:"신체 장소에서 증상을 찾기 위한 그림입니다. 실제 장기 위치를 정확히 나타내는 것은 아닙니다.", es:"Esta imagen te ayuda a encontrar síntomas por lugar del cuerpo. No muestra las posiciones exactas de los órganos, y el lugar que duele no siempre es donde está la causa.", fr:"Cette image vous aide à trouver les symptômes par endroit du corps. Elle ne montre pas les positions exactes des organes, et l'endroit qui fait mal n'est pas toujours celui de la cause.", zh:"这张图帮助您按身体部位查找症状。它并不精确显示器官位置，疼痛的部位也不一定是病因所在。", zht:"這張圖幫助您依身體部位查找症狀。它並不精確顯示器官位置，疼痛的部位也不一定是病因所在。", pt:"Esta imagem ajuda você a encontrar sintomas por lugar do corpo. Ela não mostra as posições exatas dos órgãos, e o lugar que dói nem sempre é onde está a causa.", de:"Dieses Bild hilft Ihnen, Symptome nach Körperstelle zu finden. Es zeigt keine exakten Organpositionen, und die schmerzende Stelle ist nicht immer der Ort der Ursache.", it:"Questa immagine ti aiuta a trovare i sintomi in base al punto del corpo. Non mostra le posizioni esatte degli organi, e il punto che fa male non è sempre quello della causa."},
@@ -642,7 +642,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
     /* ================= APP LOGIC ================= */
     var state = { sym:new Set(), age:"adult", cond:new Set(), med:new Set(), multiSym:false,
                   danger:new Set(), allergy:new Set(),
-                  mixIng:new Set(), mixMed:new Set(), libCat:"all", libQ:"", symQ:"", compare:new Set(), myMeds:new Set(), mineQ:"", bodyView:"front", bodyModel:"adult", bodySel:new Set(), bodyZoom:null, bodyZoomSide:"", bodyZoomFrom:"", bodyInside:false, childNote:false, libAvailOnly:false, libPop:"", mineForm:"" };
+                  mixIng:new Set(), mixMed:new Set(), libCat:"all", libQ:"", symQ:"", compare:new Set(), myMeds:new Set(), mineQ:"", bodyView:"front", bodyModel:"adult", bodySel:new Set(), bodyZoom:null, bodyZoomSide:"", bodyZoomFrom:"", bodyFilter:null, bodyInside:false, childNote:false, libAvailOnly:false, libPop:"", mineForm:"" };
     function $(id){ return document.getElementById(id); }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     function formulaHtml(f){ return esc(f).replace(/(\d+)/g, "<sub>$1</sub>"); }
@@ -949,7 +949,6 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       epigastrium:"abdomen", umbilicus:"abdomen", abright:"abdomen", ableft:"abdomen", abwhole:"abdomen",
       toes:"foot", sole:"foot", heel:"foot", ankle:"foot"};
     function subById(id){ for(var z in SUBS){ for(var i=0;i<SUBS[z].length;i++) if(SUBS[z][i].id===id) return SUBS[z][i]; } return null; }
-    var GENERAL_SYMS = ["fever","fatigue","nausea","sleepy","insomnia","appetite","hangover","musclepain","irritability","anxiety","commoncold","obesity","winterblues","daysleep","grief","forgetful","stress","adhd","asd","ld","tics","depression","ocd","eating","ptsd","heatstroke","hiccups","foodpoisoning","bruxism","tastesmell","longcovid","enuresis","stutter","presbyopia","hearingloss","dehydration","nightsweats","grayhair","palpitations","grogginess"];
     function organLayer(P){
       var sy = P.shoulderY, hy = P.hipY, hw = P.halfW;
       var chestTop = sy + 6, dia = sy + (hy - sy) * 0.55;
@@ -1119,14 +1118,54 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       });
       return notes;
     }
+    /* ---- one-tap body picker (2026-12-28) ----
+       Tapping a large region selects it at once: its full symptom list
+       lands in the panel immediately. The zoom view stays as a visual
+       aid only; its sub-areas become filter chips (state.bodyFilter)
+       on the landed list instead of a gate in front of it. */
+    function zoomParentKey(){
+      if(!state.bodyZoom || !state.bodyZoomFrom) return "";
+      return state.bodyZoomFrom + (state.bodyZoomSide ? ":"+state.bodyZoomSide : "");
+    }
+    function setBodyFilter(key){
+      state.bodyFilter = (key && state.bodyFilter !== key) ? key : null;
+      renderBodyAll();
+    }
+    function scrollBodyPanel(){
+      var bp = $("bodyPanel"); if(bp) bp.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
     function selectBodyKey(key){
       var id = key.split(":")[0];
+      var sub = subById(id);
+      if(sub && SUB_PARENT[id]){
+        /* sub-area tap (e.g. from the 3D figure): land on the parent
+           region with this sub-area as the active filter */
+        var parent = SUB_PARENT[id], preg = regById(parent);
+        if(preg && preg.zoom){
+          var pside = key.split(":")[1] || "";
+          state.bodyZoom = preg.zoom; state.bodyZoomFrom = parent; state.bodyZoomSide = pside;
+          state.bodySel.add(parent + (pside ? ":"+pside : ""));
+          state.bodyFilter = (state.bodyFilter === key) ? null : key;
+          renderBodyAll();
+          scrollBodyPanel();
+          return;
+        }
+      }
       var reg = regById(id);
-      if(reg && reg.zoom && !subById(id)){
+      if(reg && reg.zoom){
+        if(state.bodySel.has(key) && state.bodyZoom === reg.zoom && state.bodyZoomFrom === id){
+          /* second tap on the open region: deselect it and close the zoom */
+          state.bodySel.delete(key);
+          if(zoomParentKey() === key){ state.bodyFilter = null; state.bodyZoom = null; state.bodyZoomFrom = ""; state.bodyZoomSide = ""; }
+          renderBodyAll();
+          return;
+        }
         state.bodyZoom = reg.zoom; state.bodyZoomFrom = id;
         state.bodyZoomSide = key.split(":")[1] || "";
+        state.bodySel.add(key);
+        state.bodyFilter = null;
         renderBodyAll();
-        var z = $("bodyZoom"); if(z) z.scrollIntoView({behavior:"smooth", block:"nearest"});
+        scrollBodyPanel();
         return;
       }
       state.bodySel.has(key) ? state.bodySel.delete(key) : state.bodySel.add(key);
@@ -1179,14 +1218,13 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       if(region){
         var rid = region.split(":")[0], rreg = regById(rid);
         if(rreg){
-          if(rreg.zoom && !sub){ state.bodyZoom = rreg.zoom; state.bodyZoomFrom = rid; state.bodyZoomSide = region.split(":")[1] || ""; }
+          if(rreg.zoom && !sub){ state.bodyZoom = rreg.zoom; state.bodyZoomFrom = rid; state.bodyZoomSide = region.split(":")[1] || ""; state.bodySel.add(region); }
           else state.bodySel.add(region);
         }
       }
       if(sub){
         var sp = SUB_PARENT[sub.split(":")[0]];
-        if(sp){ state.bodyZoom = {face:"headface", hand:"hand", abdomen:"abdomen", foot:"foot"}[sp] || null; state.bodyZoomFrom = sp; state.bodyZoomSide = sub.split(":")[1] || ""; }
-        state.bodySel.add(sub);
+        if(sp){ state.bodyZoom = {face:"headface", hand:"hand", abdomen:"abdomen", foot:"foot"}[sp] || null; state.bodyZoomFrom = sp; state.bodyZoomSide = sub.split(":")[1] || ""; state.bodySel.add(sp + (sub.split(":")[1] ? ":"+sub.split(":")[1] : "")); state.bodyFilter = sub; }
       }
       setTimeout(function(){ var f = $("bodyFig"); if(f) f.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
     }
@@ -1218,7 +1256,20 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
         h += '<div class="bh-partname">'+esc(names.join(JSEP()))+'</div>';
         var onotes = []; state.bodySel.forEach(function(k){ var b = k.split(":")[0]; if(ORGNOTE[b] && onotes.indexOf(b) < 0) onotes.push(b); }); if(state.bodyZoomFrom && ORGNOTE[state.bodyZoomFrom] && onotes.indexOf(state.bodyZoomFrom) < 0) onotes.push(state.bodyZoomFrom); onotes.forEach(function(b){ h += '<div class="bh-note">'+esc(L(ORGNOTE[b]))+'</div>'; });
         var symset = [];
-        state.bodySel.forEach(function(k){ symsForKey(k).forEach(function(x){ if(symset.indexOf(x)<0) symset.push(x); }); });
+        var pk = zoomParentKey();
+        state.bodySel.forEach(function(k){
+          var src = (state.bodyFilter && k === pk) ? symsForKey(state.bodyFilter) : symsForKey(k);
+          src.forEach(function(x){ if(symset.indexOf(x)<0) symset.push(x); });
+        });
+        if(state.bodyZoom && pk && state.bodySel.has(pk)){
+          h += '<div class="bh-filter"><span class="bh-filter-lbl">'+esc(t("narrowLbl"))+'：'+esc(selKeyName(pk))+'</span><div class="chips">';
+          h += '<button type="button" class="chip" data-bfilter="" aria-pressed="'+(!state.bodyFilter)+'">'+esc(t("allSymsLbl"))+'</button>';
+          SUBS[state.bodyZoom].forEach(function(sb){
+            var fk = sb.id + (state.bodyZoomSide ? ":"+state.bodyZoomSide : "");
+            h += '<button type="button" class="chip" data-bfilter="'+esc(fk)+'" aria-pressed="'+(state.bodyFilter===fk)+'">'+esc(L(sb))+'</button>';
+          });
+          h += '</div></div>';
+        }
         h += '<div class="chips">';
         symset.forEach(function(sid){
           var on = state.sym.has(sid);
@@ -1235,6 +1286,9 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       box.querySelectorAll("[data-bsym]").forEach(function(b){ b.addEventListener("click", function(){
         pickSym(b.getAttribute("data-bsym"), true);
       }); });
+      box.querySelectorAll("[data-bfilter]").forEach(function(b){ b.addEventListener("click", function(){
+        setBodyFilter(b.getAttribute("data-bfilter") || null);
+      }); });
       var it = $("insideToggle"); if(it) it.addEventListener("click", function(){ state.bodyInside = !state.bodyInside; renderBodyFig(); renderBodyPanel(); });
       var go = $("bodyGoBtn"); if(go) go.addEventListener("click", function(){
         var el = document.querySelector('[data-i18n="d0t"]');
@@ -1248,7 +1302,12 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       state.bodySel.forEach(function(k){ h += '<span class="selchip">'+esc(selKeyName(k))+'<button type="button" data-bdel="'+esc(k)+'" aria-label="remove">×</button></span>'; });
       h += '</div></div>';
       box.innerHTML = h;
-      box.querySelectorAll("[data-bdel]").forEach(function(b){ b.addEventListener("click", function(){ state.bodySel.delete(b.getAttribute("data-bdel")); renderBodyAll(); }); });
+      box.querySelectorAll("[data-bdel]").forEach(function(b){ b.addEventListener("click", function(){
+        var k = b.getAttribute("data-bdel");
+        state.bodySel.delete(k);
+        if(k === zoomParentKey()){ state.bodyFilter = null; state.bodyZoom = null; state.bodyZoomFrom = ""; state.bodyZoomSide = ""; }
+        renderBodyAll();
+      }); });
     }
     function renderBodyZoom(){
       var box = $("bodyZoom"); if(!box) return;
@@ -1257,23 +1316,21 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       var title = z==="headface" ? (state.bodyZoomFrom==="head" ? L(regById("head")) : L(regById("face"))) : L(regById(parent));
       var h = '<div class="bh-zoom"><h4>'+esc(t("zoomingLbl"))+'：'+esc(title)+'</h4>';
       h += '<div class="chips" style="margin-top:10px">';
+      h += '<button type="button" class="chip" data-bsub="" aria-pressed="'+(!state.bodyFilter)+'">'+esc(t("allSymsLbl"))+'</button>';
       SUBS[z].forEach(function(sb){
         var key = sb.id + (state.bodyZoomSide ? ":"+state.bodyZoomSide : "");
-        h += '<button type="button" class="chip" data-bsub="'+esc(key)+'" aria-pressed="'+state.bodySel.has(key)+'">'+esc(L(sb))+'</button>';
+        h += '<button type="button" class="chip" data-bsub="'+esc(key)+'" aria-pressed="'+(state.bodyFilter===key)+'">'+esc(L(sb))+'</button>';
       });
       h += '</div><div style="margin-top:10px"><button type="button" class="ghostbtn" id="zoomBackBtn">'+esc(t("zoomBack"))+'</button></div></div>';
       box.innerHTML = h;
       box.querySelectorAll("[data-bsub]").forEach(function(b){ b.addEventListener("click", function(){
-        var key = b.getAttribute("data-bsub");
-        state.bodySel.has(key) ? state.bodySel.delete(key) : state.bodySel.add(key);
-        renderBodyAll();
+        setBodyFilter(b.getAttribute("data-bsub") || null);
       }); });
       box.querySelectorAll("[data-bsubshape]").forEach(function(g){ g.addEventListener("click", function(){
         var key = g.getAttribute("data-bsubshape") + (state.bodyZoomSide ? ":"+state.bodyZoomSide : "");
-        state.bodySel.has(key) ? state.bodySel.delete(key) : state.bodySel.add(key);
-        renderBodyAll();
+        setBodyFilter(key);
       }); });
-      $("zoomBackBtn").addEventListener("click", function(){ state.bodyZoom = null; renderBodyAll(); });
+      $("zoomBackBtn").addEventListener("click", function(){ state.bodyZoom = null; state.bodyZoomFrom = ""; state.bodyZoomSide = ""; state.bodyFilter = null; renderBodyAll(); });
     }
     var ZOOM_CFG = {
       headface: {
@@ -1360,28 +1417,14 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       box.innerHTML = h;
       box.querySelectorAll("[data-blname]").forEach(function(b){ b.addEventListener("click", function(){
         var r = regById(b.getAttribute("data-blname"));
-        if(r.zoom){ state.bodyZoom = r.zoom; state.bodyZoomSide = ""; state.bodyZoomFrom = r.id; renderBodyAll(); var z = $("bodyZoom"); if(z) z.scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
+        if(r.zoom){ selectBodyKey(r.id); return; }
         if(r.side) return;
         selectBodyKey(r.id);
       }); });
       box.querySelectorAll("[data-blside]").forEach(function(b){ b.addEventListener("click", function(){ selectBodyKey(b.getAttribute("data-blside")); }); });
     }
-    function renderBodyGeneral(){
-      var box = $("bodyGeneral"); if(!box) return;
-      box.innerHTML = "";
-      GENERAL_SYMS.forEach(function(sid){
-        var s = null; SYMPTOMS.forEach(function(x){ if(x.id===sid) s = x; }); if(!s) return;
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "chip tile";
-        b.setAttribute("aria-pressed", state.sym.has(sid) ? "true" : "false");
-        b.innerHTML = symIcon(sid)+'<span class="symlabel"></span>';
-        b.querySelector(".symlabel").textContent = L(s);
-        b.addEventListener("click", function(){ pickSym(sid, true); });
-        box.appendChild(b);
-      });
-    }
     function renderBodyAll(){
-      renderBodySwitch(); renderBodyFig(); renderBodyPanel(); renderBodyConfirm(); renderBodyZoom(); renderBodyList(); renderBodyGeneral();
+      renderBodySwitch(); renderBodyFig(); renderBodyPanel(); renderBodyConfirm(); renderBodyZoom(); renderBodyList();
       updateStepSums();
       var hb = $("heroBanner"); if(hb && !hb.innerHTML) hb.innerHTML = heroBannerSVG();
     }
@@ -1406,7 +1449,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
     function resetCheck(){
       state.sym.clear(); state.danger.clear(); state.cond.clear(); state.med.clear(); state.allergy.clear(); state.multiSym = false;
       state.age = "adult";
-      state.bodySel.clear(); state.bodyZoom = null; state.bodyInside = false;
+      state.bodySel.clear(); state.bodyZoom = null; state.bodyZoomFrom = ""; state.bodyZoomSide = ""; state.bodyFilter = null; state.bodyInside = false;
       state.symQ = ""; var ss = $("symSearch"); if(ss) ss.value = "";
       condQ = ""; var cq = $("condSearch"); if(cq) cq.value = "";
       $("results").innerHTML = "";
@@ -1435,17 +1478,17 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
     function pickSym(sid, ns){
       if(state.multiSym){
         state.sym.has(sid) ? state.sym.delete(sid) : state.sym.add(sid);
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         return;
       }
       if(state.sym.size === 1 && state.sym.has(sid)){
         state.sym.clear();
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         $("results").innerHTML = "";
         return;
       }
       state.sym = new Set([sid]);
-      buildChips(); renderBodyGeneral(); renderBodyPanel();
+      buildChips(); renderBodyPanel();
       if(ns) runCheckNS(); else runCheck();
     }
     function syncSymMode(){
@@ -1460,7 +1503,7 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       state.multiSym = !!on;
       if(!state.multiSym){
         if(state.sym.size > 1){ var first = state.sym.values().next().value; state.sym = new Set([first]); }
-        buildChips(); renderBodyGeneral(); renderBodyPanel();
+        buildChips(); renderBodyPanel();
         if(state.sym.size === 1) runCheckNS(); else $("results").innerHTML = "";
       }
       syncSymMode();
@@ -1814,31 +1857,95 @@ var TRAVEL_HEALTH = {"BR":{"vaccine":{"de":"Gelbfieberimpfung ist keine Einreise
       var base = bodyBaseSVG(P, "front");
       state.bodyModel = savedModel; state.bodyView = savedView;
       function TX(x){ return 118 + x*0.94; } function TY(y){ return 8 + y*0.94; }
+      function R1(v){ return Math.round(v*10)/10; }
+      function jit(i){ var v = Math.sin(i*12.9898)*43758.5453; return v - Math.floor(v); }
+      mechSvg._n = (mechSvg._n || 0) + 1;
+      var uid = "mf" + mechSvg._n;
       var s = '<svg viewBox="0 0 330 384" role="img" aria-label="'+esc(t("mechFigT"))+'">';
+      s += '<defs>'
+        + '<radialGradient id="'+uid+'h"><stop offset="0%" style="stop-color:var(--sig)" stop-opacity=".48"/><stop offset="55%" style="stop-color:var(--sig)" stop-opacity=".18"/><stop offset="100%" style="stop-color:var(--sig)" stop-opacity="0"/></radialGradient>'
+        + '<filter id="'+uid+'r" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>'
+        + '</defs>';
       s += '<g transform="translate(118 8) scale(0.94)">' + base + '</g>';
-      mf.pts.forEach(function(pt){
-        s += '<circle class="pulse" cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="16" fill="none" stroke="var(--sig)" stroke-width="2.6"/>';
-        s += '<circle cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="8.6" fill="var(--sig)" opacity=".92"/>';
-        s += '<circle cx="'+TX(pt[0])+'" cy="'+TY(pt[1])+'" r="3.4" fill="#fff"/>';
-      });
-      var first = mf.pts[0];
-      if(mode==="oral"){
-        var d = 'M52 58 C 96 40, 150 34, '+(TX(100)-4)+' '+(TY(44));
-        mf.pts.forEach(function(pt, i){ d += (i===0 ? ' L ' : ' L ') + TX(pt[0]) + ' ' + TY(pt[1]); });
-        s += '<path d="'+d+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>';
-        s += '<g transform="rotate(-28 46 54)"><rect x="27" y="45" width="38" height="17" rx="8.5" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><path d="M46 45h3.4v17H46z" fill="var(--pic2)"/><rect x="49.4" y="45" width="15.6" height="17" fill="var(--sig)" opacity=".85"/></g>';
-        s += '<circle cx="'+(TX(100)-4)+'" cy="'+TY(44)+'" r="4" fill="var(--pic2)"/>';
-      } else if(mode==="topical"){
-        var sx = TX(first[0])-58, sy = TY(first[1])-30;
-        s += '<path d="M'+sx+' '+sy+' L '+(TX(first[0])-12)+' '+(TY(first[1])-8)+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>';
-        s += '<path d="M'+(TX(first[0])-16)+' '+(TY(first[1])-14)+' l 12 3.4 -8.6 9z" fill="var(--pic2)"/>';
-        s += '<g transform="rotate(-24 '+sx+' '+sy+')"><rect x="'+(sx-19)+'" y="'+(sy-8)+'" width="38" height="16" rx="5" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><rect x="'+(sx-19)+'" y="'+(sy-8)+'" width="13" height="16" rx="5" fill="var(--pic2)"/></g>';
-      } else if(mode==="spray" || mode==="drop"){
-        var sx2 = TX(first[0])-40, sy2 = TY(first[1])-44;
-        s += '<path d="M'+sx2+' '+sy2+' L '+(TX(first[0])-8)+' '+(TY(first[1])-6)+'" fill="none" stroke="var(--pic2)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>';
-        s += '<circle cx="'+sx2+'" cy="'+sy2+'" r="3.4" fill="var(--pic2)"/><circle cx="'+(sx2+9)+'" cy="'+(sy2+7)+'" r="2.6" fill="var(--pic2)"/><circle cx="'+(sx2+17)+'" cy="'+(sy2+15)+'" r="2" fill="var(--pic2)"/>';
-        s += '<g transform="rotate(24 '+sx2+' '+sy2+')"><rect x="'+(sx2-8)+'" y="'+(sy2-26)+'" width="17" height="27" rx="4.4" fill="#ffffff" stroke="var(--pic)" stroke-width="2.2"/><rect x="'+(sx2-3.4)+'" y="'+(sy2-33)+'" width="8" height="8" rx="2" fill="var(--pic2)"/></g>';
+      function dot(x, y, r, op){
+        return '<circle cx="'+R1(x)+'" cy="'+R1(y)+'" r="'+R1(r)+'" fill="var(--pic2)" opacity="'+op+'"/>';
       }
+      /* paint-dab trail along a polyline (picture-book dotted route, no hard line) */
+      function trail(ptsArr, r0, r1, o0, o1){
+        var total = 0, segs = [], i, j;
+        for(i=0;i<ptsArr.length-1;i++){
+          var dx = ptsArr[i+1][0]-ptsArr[i][0], dy = ptsArr[i+1][1]-ptsArr[i][1];
+          var len = Math.sqrt(dx*dx+dy*dy); segs.push(len); total += len;
+        }
+        if(total < 8) return "";
+        var step = 10.5, out = "", di = 0;
+        for(var d = step*0.55; d < total - 3; d += step){
+          var acc = 0, px = ptsArr[0][0], py = ptsArr[0][1];
+          for(j=0;j<segs.length;j++){
+            if(d <= acc + segs[j]){ var f = segs[j] ? (d-acc)/segs[j] : 0; px = ptsArr[j][0] + (ptsArr[j+1][0]-ptsArr[j][0])*f; py = ptsArr[j][1] + (ptsArr[j+1][1]-ptsArr[j][1])*f; break; }
+            acc += segs[j];
+          }
+          var fr = d/total;
+          out += dot(px, py, (r0 + (r1-r0)*fr) * (0.85 + 0.3*jit(di)), Math.round((o0 + (o1-o0)*fr)*100)/100);
+          di++;
+        }
+        return out;
+      }
+      function cubic(p0, p1, p2, p3, n){
+        var out = [];
+        for(var i=0;i<=n;i++){
+          var u = i/n, v = 1-u;
+          out.push([v*v*v*p0[0] + 3*v*v*u*p1[0] + 3*v*u*u*p2[0] + u*u*u*p3[0],
+                    v*v*v*p0[1] + 3*v*v*u*p1[1] + 3*v*u*u*p2[1] + u*u*u*p3[1]]);
+        }
+        return out;
+      }
+      var first = mf.pts[0];
+      var FX = TX(first[0]), FY = TY(first[1]);
+      var ov = "";
+      if(mode==="oral"){
+        var mx = TX(100)-4, my = TY(44);
+        var chain = cubic([54,57],[96,40],[150,34],[mx,my], 14);
+        mf.pts.forEach(function(pt){ chain.push([TX(pt[0]), TY(pt[1])]); });
+        ov += '<g filter="url(#'+uid+'r)">'
+          + trail(chain, 3.1, 2.5, .78, .55)
+          + '<circle cx="'+mx+'" cy="'+my+'" r="4.6" fill="var(--pic2)" opacity=".85"/>'
+          + '</g>';
+        ov += '<image href="assets/mech-icon-capsule.webp" x="5" y="31" width="86" height="42" transform="rotate(-28 48 52)"/>';
+      } else if(mode==="topical"){
+        var tcx = Math.max(FX-60, 46), tcy = Math.max(FY-24, 34);
+        var tipX = tcx + 34.7, tipY = tcy - 15.5;
+        ov += '<g filter="url(#'+uid+'r)">'
+          + trail([[tipX, tipY],[FX-9, FY-6]], 2.2, 4.1, .55, .9)
+          + '</g>';
+        ov += '<image href="assets/mech-icon-tube.webp" x="'+R1(tcx-38)+'" y="'+R1(tcy-15)+'" width="76" height="30" transform="rotate(-24 '+R1(tcx)+' '+R1(tcy)+')"/>';
+      } else if(mode==="spray"){
+        var bcx = FX-46, bcy = FY-2, ntX = bcx+12.6, ntY = bcy-28.3;
+        var mist = "";
+        [[0,0],[0.3,2.2],[0.52,-2.6],[0.74,3.2],[0.93,-1.6]].forEach(function(mp, i){
+          var px = ntX + (FX-ntX)*mp[0], py = ntY + (FY-ntY)*mp[0];
+          var nx = -(FY-ntY), ny = (FX-ntX), nl = Math.sqrt(nx*nx+ny*ny)||1;
+          mist += dot(px + nx/nl*mp[1], py + ny/nl*mp[1], 3.1 - i*0.32, Math.round((.72 - i*.06)*100)/100);
+        });
+        ov += '<g filter="url(#'+uid+'r)">'+mist+'</g>';
+        ov += '<image href="assets/mech-icon-spray.webp" x="'+R1(bcx-9.4)+'" y="'+R1(bcy-31)+'" width="18.8" height="62" transform="rotate(24 '+R1(bcx)+' '+R1(bcy)+')"/>';
+      } else if(mode==="drop"){
+        var dcx = FX-48, dcy = FY-14;
+        var drX = dcx + 10.2, drY = dcy + 22.9;
+        ov += '<g filter="url(#'+uid+'r)">'
+          + '<path d="M '+R1(drX)+' '+R1(drY-6)+' C '+R1(drX+3.8)+' '+R1(drY-1)+', '+R1(drX+5.4)+' '+R1(drY+1.8)+', '+R1(drX+5.4)+' '+R1(drY+4.4)+' A 5.4 5.4 0 1 1 '+R1(drX-5.4)+' '+R1(drY+4.4)+' C '+R1(drX-5.4)+' '+R1(drY+1.8)+', '+R1(drX-3.8)+' '+R1(drY-1)+', '+R1(drX)+' '+R1(drY-6)+' Z" fill="var(--pic2)" opacity=".88"/>'
+          + '<circle cx="'+R1(drX-1.8)+'" cy="'+R1(drY+3.4)+'" r="1.6" fill="#fff7ea" opacity=".85"/>'
+          + dot(FX-13, FY-1, 2.1, .6)
+          + '</g>';
+        ov += '<image href="assets/mech-icon-dropper.webp" x="'+R1(dcx-9.2)+'" y="'+R1(dcy-25)+'" width="18.3" height="50" transform="rotate(-24 '+R1(dcx)+' '+R1(dcy)+')"/>';
+      }
+      s += ov;
+      mf.pts.forEach(function(pt){
+        var cx = TX(pt[0]), cy = TY(pt[1]);
+        s += '<circle class="pulse" cx="'+R1(cx)+'" cy="'+R1(cy)+'" r="16.5" fill="url(#'+uid+'h)"/>';
+        s += '<g filter="url(#'+uid+'r)"><circle cx="'+R1(cx)+'" cy="'+R1(cy)+'" r="8.4" fill="var(--sig)" opacity=".94"/></g>';
+        s += '<circle cx="'+R1(cx-2.6)+'" cy="'+R1(cy-2.6)+'" r="3.1" fill="#fff7ea" opacity=".92"/>';
+      });
       s += '</svg>';
       return s;
     }
