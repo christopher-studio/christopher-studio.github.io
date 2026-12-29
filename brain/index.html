@@ -1612,7 +1612,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       links.hidden = true;
     }
     if (window.__libLens) {
-      ["cf", "sc", "fl", "pc", "soc", "psych", "mem"].forEach(function (kind) {
+      ["cf", "sc", "fl", "pc", "soc", "psych", "mem", "ling"].forEach(function (kind) {
         var txt = window.__libLens(i, t, kind);
         if (!txt) return;
         var det = document.createElement("details");
@@ -1847,6 +1847,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "takeawayHead": {"ja":"持ち帰り","en":"Takeaway","ko":"핵심 한 줄","zh":"一句话要点","zht":"一句話要點","es":"La idea clave","fr":"À retenir","de":"Kernaussage","pt":"A ideia central","it":"Il punto chiave"},
   "cfHead": {"ja":"もし無かったら","en":"If it didn't exist","ko":"만약 없었다면","zh":"如果没有它","zht":"如果沒有它","es":"Si no existiera","fr":"Si ça n'existait pas","de":"Wenn es das nicht gäbe","pt":"Se não existisse","it":"Se non esistesse"},"socHead": {"ja":"社会学の視点","en":"A Sociology Lens","ko":"사회학의 시점","zh":"社会学的视角","zht":"社會學的視角","es":"Una mirada sociológica","fr":"Un regard sociologique","de":"Ein soziologischer Blick","pt":"Um olhar sociológico","it":"Uno sguardo sociologico"},"psychHead": {"ja":"心理学の視点","en":"A Psychology Lens","ko":"심리학의 시점","zh":"心理学视角","zht":"心理學視角","es":"Una mirada psicológica","fr":"Un regard psychologique","de":"Ein psychologischer Blick","pt":"Um olhar psicológico","it":"Uno sguardo psicologico"},"memHead": {"ja":"記憶の仕組みの視点","en":"A Lens of How Memory Works","ko":"기억의 구조라는 시점","zh":"记忆机制的视角","zht":"記憶機制的視角","es":"Una mirada a cómo funciona la memoria","fr":"Un regard sur le fonctionnement de la mémoire","de":"Ein Blick auf die Mechanik des Gedächtnisses","pt":"Um olhar sobre como a memória funciona","it":"Uno sguardo su come funziona la memoria"},
+  "lingHead": {"ja":"言語学の視点","en":"A Linguistics Lens","ko":"언어학의 시점","zh":"语言学视角","zht":"語言學視角","es":"Una mirada lingüística","fr":"Un regard linguistique","de":"Ein sprachwissenschaftlicher Blick","pt":"Um olhar linguístico","it":"Uno sguardo linguistico"},
   "scHead": {"ja":"体感換算","en":"In body scale","ko":"체감으로 바꾸면","zh":"换算成体感","zht":"換算成體感","es":"En escala humana","fr":"À échelle humaine","de":"Im Körpermaß","pt":"Em escala humana","it":"In scala umana"},
   "flHead": {"ja":"表と裏","en":"Two faces","ko":"두 얼굴","es":"Dos caras","fr":"Deux faces","zh":"两面","zht":"兩面","pt":"Duas faces","de":"Zwei Seiten","it":"Due facce"},
   "pcHead": {"de": "Als Wahrscheinlichkeitswolke sehen", "en": "Seeing it as a probability cloud", "es": "Verlo como una nube de probabilidad", "fr": "Le voir comme un nuage de probabilité", "it": "Vederla come una nube di probabilità", "ja": "確率の雲として見る", "ko": "확률의 구름으로 보기", "pt": "Vê-lo como uma nuvem de probabilidade", "zh": "看作概率云", "zht": "看作機率雲"},
@@ -4098,6 +4099,8 @@ function geoClassify(title, body, genreCode, idx) {
     if (lensSoc) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("socHead")) + '</summary><p class="bv-a-body">' + esc(lensSoc) + '</p></details>';
     var lensMem = (window.__libLens ? window.__libLens(i, t, "mem") : "");
     if (lensMem) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("memHead")) + '</summary><p class="bv-a-body">' + esc(lensMem) + '</p></details>';
+    var lensLing = (window.__libLens ? window.__libLens(i, t, "ling") : "");
+    if (lensLing) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("lingHead")) + '</summary><p class="bv-a-body">' + esc(lensLing) + '</p></details>';
     var lensPsych = (window.__libLens ? window.__libLens(i, t, "psych") : "");
     if (lensPsych) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("psychHead")) + '</summary><p class="bv-a-body">' + esc(lensPsych) + '</p></details>';
     html += '<h4 class="bv-conn-h">' + esc(fmt("connHead", adj[i].length)) + "</h4>";
