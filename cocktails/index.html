@@ -4618,5 +4618,37 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 
 </script>
+<script src="daily-spotlight.js?v=20261229"></script>
+<script>
+/* DAILY-SPOTLIGHT PLACEMENT GUARD (2026-12-29, DC-I11 sweep):
+   the 今日のカクテル card (#daily-spot) belongs immediately BEFORE the search section (#cksearch) — the always-visible top area above the view group, where the 2026-12-26 addition (commit a08a88e) placed it; the script reference was later lost in an index regeneration and is restored here together with this guard.
+   Placement is not left to that script's insertion alone: the
+   ?v=20261229 query busts the script's cache key (the root service
+   worker serves scripts stale-while-revalidate, so a stale copy
+   can survive on a device), and this guard runs at load and
+   watches DOM mutations for 30 s — whenever #daily-spot exists
+   anywhere other than its home it is moved back. No-op when the
+   card is already home or absent. */
+(function () {
+  'use strict';
+  function home() {
+    var el = document.getElementById('daily-spot');
+    var anchor = document.getElementById('cksearch');
+    if (!el || !anchor || !anchor.parentNode) return false;
+    if (el.parentNode === anchor.parentNode && el.nextSibling === anchor) return true;
+    anchor.parentNode.insertBefore(el, anchor);
+    return true;
+  }
+  if (home()) return;
+  var stopAt = Date.now() + 30000;
+  var mo = new MutationObserver(function () {
+    home();
+    if (Date.now() > stopAt) mo.disconnect();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 30000);
+  document.addEventListener('DOMContentLoaded', home);
+})();
+</script>
 </body>
 </html>
