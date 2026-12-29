@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T11:39:46.550Z",
+ "generatedAt": "2026-12-29T12:17:35.345Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -132,43 +132,6 @@
      "reason": {
       "ja": "南半球は真夏。クリスマスの信号の下にいる季節の層として、地球が最も熱かった時代のカードです。",
       "en": "Midsummer in the southern hemisphere — the season layer under the Christmas signal: Earth's hottest chapter."
-     }
-    }
-   ]
-  },
-  {
-   "id": "trend-music-en-2026w52",
-   "category": "music",
-   "layer": "lang",
-   "cc": [],
-   "lang": [
-    "en"
-   ],
-   "name": {
-    "ja": "英語圏チャートの今",
-    "en": "Charting now in English-language charts"
-   },
-   "startsAt": "2026-12-28T00:00:00Z",
-   "strength": 0.6,
-   "decay": {
-    "type": "exp",
-    "halfLifeDays": 3
-   },
-   "candidates": [
-    {
-     "room": "sound",
-     "href": "https://christopher-studio.github.io/sound/?card=song-43",
-     "img": "https://christopher-studio.github.io/sound/img/s41.jpg",
-     "title": {
-      "ja": "Mariah Carey",
-      "en": "Mariah Carey"
-     },
-     "aliases": [
-      "マライア・キャリー"
-     ],
-     "reason": {
-      "ja": "英語圏のチャートで今まさに季節の頂点にいる声です。SOUND のカードへ。",
-      "en": "The English-language chart signal points at the season's defining voice in SOUND."
      }
     }
    ]
