@@ -3,17 +3,41 @@ window.MATH_CORE = [
   "id": "m01",
   "title": {
    "ja": "ゼロの誕生",
-   "en": "The Birth of Zero"
+   "en": "The Birth of Zero",
+   "ko": "0의 탄생",
+   "zh": "零的诞生",
+   "zht": "零的誕生",
+   "es": "El nacimiento del cero",
+   "fr": "La naissance du zéro",
+   "de": "Die Geburt der Null",
+   "pt": "O nascimento do zero",
+   "it": "La nascita dello zero"
   },
   "branch": "number",
   "year": 628,
   "era": {
    "ja": "628年",
-   "en": "628 CE"
+   "en": "628 CE",
+   "ko": "628년",
+   "zh": "公元628年",
+   "zht": "公元628年",
+   "es": "628 d. C.",
+   "fr": "628 apr. J.-C.",
+   "de": "628 n. Chr.",
+   "pt": "628 d.C.",
+   "it": "628 d.C."
   },
   "place": {
    "ja": "インド",
-   "en": "India"
+   "en": "India",
+   "ko": "인도",
+   "zh": "印度",
+   "zht": "印度",
+   "es": "India",
+   "fr": "Inde",
+   "de": "Indien",
+   "pt": "Índia",
+   "it": "India"
   },
   "img": "img/m01.webp",
   "credit": "Image: Bakhshali manuscript.jpg — Public domain, National Geographic, via Wikimedia Commons",
@@ -23,17 +47,41 @@ window.MATH_CORE = [
   "id": "m02",
   "title": {
    "ja": "素数は無限に続く",
-   "en": "Primes Never End"
+   "en": "Primes Never End",
+   "ko": "소수는 끝없이 이어진다",
+   "zh": "素数无穷无尽",
+   "zht": "質數無窮無盡",
+   "es": "Los primos nunca terminan",
+   "fr": "Les nombres premiers ne finissent jamais",
+   "de": "Primzahlen enden nie",
+   "pt": "Os primos nunca acabam",
+   "it": "I numeri primi non finiscono mai"
   },
   "branch": "number",
   "year": -300,
   "era": {
    "ja": "紀元前300年頃",
-   "en": "c. 300 BCE"
+   "en": "c. 300 BCE",
+   "ko": "기원전 300년경",
+   "zh": "约公元前300年",
+   "zht": "約公元前300年",
+   "es": "h. 300 a. C.",
+   "fr": "v. 300 av. J.-C.",
+   "de": "um 300 v. Chr.",
+   "pt": "c. 300 a.C.",
+   "it": "300 a.C. circa"
   },
   "place": {
    "ja": "アレクサンドリア",
-   "en": "Alexandria"
+   "en": "Alexandria",
+   "ko": "알렉산드리아",
+   "zh": "亚历山大",
+   "zht": "亞歷山大",
+   "es": "Alejandría",
+   "fr": "Alexandrie",
+   "de": "Alexandria",
+   "pt": "Alexandria",
+   "it": "Alessandria"
   },
   "img": "img/m02.webp",
   "credit": "Image: P. Oxy. I 29.jpg — Public domain, Euclid, via Wikimedia Commons",
@@ -43,17 +91,41 @@ window.MATH_CORE = [
   "id": "m03",
   "title": {
    "ja": "円周率を追う",
-   "en": "Chasing Pi"
+   "en": "Chasing Pi",
+   "ko": "원주율을 쫓다",
+   "zh": "追寻圆周率",
+   "zht": "追尋圓周率",
+   "es": "Persiguiendo a pi",
+   "fr": "À la poursuite de pi",
+   "de": "Auf der Jagd nach Pi",
+   "pt": "Perseguindo o pi",
+   "it": "A caccia di pi greco"
   },
   "branch": "number",
   "year": -250,
   "era": {
    "ja": "紀元前250年頃",
-   "en": "c. 250 BCE"
+   "en": "c. 250 BCE",
+   "ko": "기원전 250년경",
+   "zh": "约公元前250年",
+   "zht": "約公元前250年",
+   "es": "h. 250 a. C.",
+   "fr": "v. 250 av. J.-C.",
+   "de": "um 250 v. Chr.",
+   "pt": "c. 250 a.C.",
+   "it": "250 a.C. circa"
   },
   "place": {
    "ja": "シラクサ",
-   "en": "Syracuse"
+   "en": "Syracuse",
+   "ko": "시라쿠사",
+   "zh": "锡拉库萨",
+   "zht": "敘拉古",
+   "es": "Siracusa",
+   "fr": "Syracuse",
+   "de": "Syrakus",
+   "pt": "Siracusa",
+   "it": "Siracusa"
   },
   "img": "img/m03.webp",
   "credit": "Image: Domenico-Fetti Archimedes 1620.jpg — Public domain, Domenico Fetti, via Wikimedia Commons",
@@ -63,17 +135,41 @@ window.MATH_CORE = [
   "id": "m04",
   "title": {
    "ja": "フィボナッチ数と黄金比",
-   "en": "Fibonacci Numbers and the Golden Ratio"
+   "en": "Fibonacci Numbers and the Golden Ratio",
+   "ko": "피보나치 수와 황금비",
+   "zh": "斐波那契数与黄金比",
+   "zht": "費波那契數與黃金比",
+   "es": "Los números de Fibonacci y la razón áurea",
+   "fr": "Les nombres de Fibonacci et le nombre d'or",
+   "de": "Fibonacci-Zahlen und der Goldene Schnitt",
+   "pt": "Os números de Fibonacci e a razão áurea",
+   "it": "I numeri di Fibonacci e la sezione aurea"
   },
   "branch": "number",
   "year": 1202,
   "era": {
    "ja": "1202年",
-   "en": "1202 CE"
+   "en": "1202 CE",
+   "ko": "1202년",
+   "zh": "公元1202年",
+   "zht": "公元1202年",
+   "es": "1202 d. C.",
+   "fr": "1202 apr. J.-C.",
+   "de": "1202 n. Chr.",
+   "pt": "1202 d.C.",
+   "it": "1202 d.C."
   },
   "place": {
    "ja": "ピサ（イタリア）",
-   "en": "Pisa, Italy"
+   "en": "Pisa, Italy",
+   "ko": "이탈리아 피사",
+   "zh": "意大利比萨",
+   "zht": "義大利比薩",
+   "es": "Pisa, Italia",
+   "fr": "Pise, Italie",
+   "de": "Pisa, Italien",
+   "pt": "Pisa, Itália",
+   "it": "Pisa, Italia"
   },
   "img": "img/m04.webp",
   "credit": "Image: Liber abbaci magliab f124r.jpg — Public domain, See Commons file page, via Wikimedia Commons",
@@ -83,17 +179,41 @@ window.MATH_CORE = [
   "id": "m05",
   "title": {
    "ja": "素数定理",
-   "en": "The Prime Number Theorem"
+   "en": "The Prime Number Theorem",
+   "ko": "소수 정리",
+   "zh": "素数定理",
+   "zht": "質數定理",
+   "es": "El teorema de los números primos",
+   "fr": "Le théorème des nombres premiers",
+   "de": "Der Primzahlsatz",
+   "pt": "O teorema dos números primos",
+   "it": "Il teorema dei numeri primi"
   },
   "branch": "number",
   "year": 1896,
   "era": {
    "ja": "1896年",
-   "en": "1896 CE"
+   "en": "1896 CE",
+   "ko": "1896년",
+   "zh": "公元1896年",
+   "zht": "公元1896年",
+   "es": "1896 d. C.",
+   "fr": "1896 apr. J.-C.",
+   "de": "1896 n. Chr.",
+   "pt": "1896 d.C.",
+   "it": "1896 d.C."
   },
   "place": {
    "ja": "フランス／ベルギー",
-   "en": "France / Belgium"
+   "en": "France / Belgium",
+   "ko": "프랑스 / 벨기에",
+   "zh": "法国 / 比利时",
+   "zht": "法國 / 比利時",
+   "es": "Francia / Bélgica",
+   "fr": "France / Belgique",
+   "de": "Frankreich / Belgien",
+   "pt": "França / Bélgica",
+   "it": "Francia / Belgio"
   },
   "img": "img/m05.webp",
   "credit": "Image: Ulam Spiral from 1 to 3976036.png — CC BY-SA 4.0, Vukan J, via Wikimedia Commons",
@@ -103,17 +223,41 @@ window.MATH_CORE = [
   "id": "m06",
   "title": {
    "ja": "最大の素数を探す",
-   "en": "Hunting the Largest Prime"
+   "en": "Hunting the Largest Prime",
+   "ko": "가장 큰 소수를 찾아서",
+   "zh": "寻找最大的素数",
+   "zht": "尋找最大的質數",
+   "es": "En busca del primo más grande",
+   "fr": "À la recherche du plus grand nombre premier",
+   "de": "Auf der Jagd nach der größten Primzahl",
+   "pt": "Em busca do maior primo",
+   "it": "A caccia del numero primo più grande"
   },
   "branch": "number",
   "year": 2024,
   "era": {
    "ja": "2024年",
-   "en": "2024 CE"
+   "en": "2024 CE",
+   "ko": "2024년",
+   "zh": "公元2024年",
+   "zht": "公元2024年",
+   "es": "2024 d. C.",
+   "fr": "2024 apr. J.-C.",
+   "de": "2024 n. Chr.",
+   "pt": "2024 d.C.",
+   "it": "2024 d.C."
   },
   "place": {
    "ja": "分散計算プロジェクト（世界各地）",
-   "en": "Distributed computing project, worldwide"
+   "en": "Distributed computing project, worldwide",
+   "ko": "분산 컴퓨팅 프로젝트 (전 세계)",
+   "zh": "分布式计算项目（全球）",
+   "zht": "分散式計算項目（全球）",
+   "es": "Proyecto de computación distribuida, en todo el mundo",
+   "fr": "Projet de calcul distribué, dans le monde entier",
+   "de": "Projekt für verteiltes Rechnen, weltweit",
+   "pt": "Projeto de computação distribuída, em todo o mundo",
+   "it": "Progetto di calcolo distribuito, in tutto il mondo"
   },
   "img": "img/m06.webp",
   "credit": "Image: MarinMersenneDuflos.jpg — Public domain, Claude Duflos, via Wikimedia Commons",
@@ -123,17 +267,41 @@ window.MATH_CORE = [
   "id": "m07",
   "title": {
    "ja": "ラマヌジャンと1729",
-   "en": "Ramanujan and 1729"
+   "en": "Ramanujan and 1729",
+   "ko": "라마누잔과 1729",
+   "zh": "拉马努金与1729",
+   "zht": "拉馬努金與1729",
+   "es": "Ramanujan y 1729",
+   "fr": "Ramanujan et 1729",
+   "de": "Ramanujan und 1729",
+   "pt": "Ramanujan e 1729",
+   "it": "Ramanujan e 1729"
   },
   "branch": "number",
   "year": 1917,
   "era": {
    "ja": "1917年頃",
-   "en": "c. 1917"
+   "en": "c. 1917",
+   "ko": "1917년경",
+   "zh": "约1917年",
+   "zht": "約1917年",
+   "es": "h. 1917",
+   "fr": "v. 1917",
+   "de": "um 1917",
+   "pt": "c. 1917",
+   "it": "1917 circa"
   },
   "place": {
    "ja": "ロンドン（パットニー）",
-   "en": "London (Putney)"
+   "en": "London (Putney)",
+   "ko": "런던 (퍼트니)",
+   "zh": "伦敦（帕特尼）",
+   "zht": "倫敦（帕特尼）",
+   "es": "Londres (Putney)",
+   "fr": "Londres (Putney)",
+   "de": "London (Putney)",
+   "pt": "Londres (Putney)",
+   "it": "Londra (Putney)"
   },
   "img": "img/m07.webp",
   "credit": "Image: Srinivasa Ramanujan - OPC - 2 (cleaned).jpg — Public domain, Konrad Jacobs, via Wikimedia Commons",
@@ -143,17 +311,41 @@ window.MATH_CORE = [
   "id": "m08",
   "title": {
    "ja": "リーマン予想",
-   "en": "The Riemann Hypothesis"
+   "en": "The Riemann Hypothesis",
+   "ko": "리만 가설",
+   "zh": "黎曼猜想",
+   "zht": "黎曼猜想",
+   "es": "La hipótesis de Riemann",
+   "fr": "L'hypothèse de Riemann",
+   "de": "Die Riemannsche Vermutung",
+   "pt": "A hipótese de Riemann",
+   "it": "L'ipotesi di Riemann"
   },
   "branch": "number",
   "year": 1859,
   "era": {
    "ja": "1859年",
-   "en": "1859 CE"
+   "en": "1859 CE",
+   "ko": "1859년",
+   "zh": "公元1859年",
+   "zht": "公元1859年",
+   "es": "1859 d. C.",
+   "fr": "1859 apr. J.-C.",
+   "de": "1859 n. Chr.",
+   "pt": "1859 d.C.",
+   "it": "1859 d.C."
   },
   "place": {
    "ja": "ゲッティンゲン（ドイツ）",
-   "en": "Göttingen, Germany"
+   "en": "Göttingen, Germany",
+   "ko": "독일 괴팅겐",
+   "zh": "德国哥廷根",
+   "zht": "德國哥廷根",
+   "es": "Gotinga, Alemania",
+   "fr": "Göttingen, Allemagne",
+   "de": "Göttingen, Deutschland",
+   "pt": "Göttingen, Alemanha",
+   "it": "Gottinga, Germania"
   },
   "img": "img/m08.webp",
   "credit": "Image: Portrait of Bernhard Riemann (1826-1866), Mathematician (2551069295).jpg — No restrictions, Smithsonian Institution from United States, via Wikimedia Commons",
@@ -163,17 +355,41 @@ window.MATH_CORE = [
   "id": "m09",
   "title": {
    "ja": "代数の誕生",
-   "en": "The Birth of Algebra"
+   "en": "The Birth of Algebra",
+   "ko": "대수학의 탄생",
+   "zh": "代数的诞生",
+   "zht": "代數的誕生",
+   "es": "El nacimiento del álgebra",
+   "fr": "La naissance de l'algèbre",
+   "de": "Die Geburt der Algebra",
+   "pt": "O nascimento da álgebra",
+   "it": "La nascita dell'algebra"
   },
   "branch": "algebra",
   "year": 820,
   "era": {
    "ja": "820年頃",
-   "en": "c. 820 CE"
+   "en": "c. 820 CE",
+   "ko": "820년경",
+   "zh": "约公元820年",
+   "zht": "約公元820年",
+   "es": "h. 820 d. C.",
+   "fr": "v. 820 apr. J.-C.",
+   "de": "um 820 n. Chr.",
+   "pt": "c. 820 d.C.",
+   "it": "820 d.C. circa"
   },
   "place": {
    "ja": "バグダード",
-   "en": "Baghdad"
+   "en": "Baghdad",
+   "ko": "바그다드",
+   "zh": "巴格达",
+   "zht": "巴格達",
+   "es": "Bagdad",
+   "fr": "Bagdad",
+   "de": "Bagdad",
+   "pt": "Bagdá",
+   "it": "Baghdad"
   },
   "img": "img/m09.webp",
   "credit": "Image: Bodleian MS. Huntington 214 roll332 frame36.jpg — Public domain, Muḥammad ibn Musa al-Khwarizmi, via Wikimedia Commons",
@@ -183,17 +399,41 @@ window.MATH_CORE = [
   "id": "m10",
   "title": {
    "ja": "三次方程式の決闘",
-   "en": "The Cubic Duel"
+   "en": "The Cubic Duel",
+   "ko": "3차 방정식의 결투",
+   "zh": "三次方程的决斗",
+   "zht": "三次方程式的決鬥",
+   "es": "El duelo de la cúbica",
+   "fr": "Le duel des équations cubiques",
+   "de": "Das Duell um die kubische Gleichung",
+   "pt": "O duelo da cúbica",
+   "it": "Il duello della cubica"
   },
   "branch": "algebra",
   "year": 1545,
   "era": {
    "ja": "1545年",
-   "en": "1545 CE"
+   "en": "1545 CE",
+   "ko": "1545년",
+   "zh": "公元1545年",
+   "zht": "公元1545年",
+   "es": "1545 d. C.",
+   "fr": "1545 apr. J.-C.",
+   "de": "1545 n. Chr.",
+   "pt": "1545 d.C.",
+   "it": "1545 d.C."
   },
   "place": {
    "ja": "イタリア（ミラノ／ヴェネツィア）",
-   "en": "Italy (Milan / Venice)"
+   "en": "Italy (Milan / Venice)",
+   "ko": "이탈리아 (밀라노 / 베네치아)",
+   "zh": "意大利（米兰 / 威尼斯）",
+   "zht": "義大利（米蘭 / 威尼斯）",
+   "es": "Italia (Milán / Venecia)",
+   "fr": "Italie (Milan / Venise)",
+   "de": "Italien (Mailand / Venedig)",
+   "pt": "Itália (Milão / Veneza)",
+   "it": "Italia (Milano / Venezia)"
   },
   "img": "img/m10.webp",
   "credit": "Image: Girolamo Cardano.jpg — CC BY-SA 3.0, Yazhang, via Wikimedia Commons",
@@ -203,17 +443,41 @@ window.MATH_CORE = [
   "id": "m11",
   "title": {
    "ja": "虚数は実在するか",
-   "en": "Do Imaginary Numbers Exist?"
+   "en": "Do Imaginary Numbers Exist?",
+   "ko": "허수는 실재하는가?",
+   "zh": "虚数真的存在吗？",
+   "zht": "虛數真的存在嗎？",
+   "es": "¿Existen los números imaginarios?",
+   "fr": "Les nombres imaginaires existent-ils ?",
+   "de": "Gibt es imaginäre Zahlen wirklich?",
+   "pt": "Os números imaginários existem?",
+   "it": "I numeri immaginari esistono?"
   },
   "branch": "algebra",
   "year": 1572,
   "era": {
    "ja": "1572年",
-   "en": "1572 CE"
+   "en": "1572 CE",
+   "ko": "1572년",
+   "zh": "公元1572年",
+   "zht": "公元1572年",
+   "es": "1572 d. C.",
+   "fr": "1572 apr. J.-C.",
+   "de": "1572 n. Chr.",
+   "pt": "1572 d.C.",
+   "it": "1572 d.C."
   },
   "place": {
    "ja": "イタリア（ボローニャ）",
-   "en": "Italy (Bologna)"
+   "en": "Italy (Bologna)",
+   "ko": "이탈리아 (볼로냐)",
+   "zh": "意大利（博洛尼亚）",
+   "zht": "義大利（波隆那）",
+   "es": "Italia (Bolonia)",
+   "fr": "Italie (Bologne)",
+   "de": "Italien (Bologna)",
+   "pt": "Itália (Bolonha)",
+   "it": "Italia (Bologna)"
   },
   "img": "img/m11.webp",
   "credit": "Image: Argand.png — CC BY-SA 3.0, Ekul81, via Wikimedia Commons",
@@ -223,17 +487,41 @@ window.MATH_CORE = [
   "id": "m12",
   "title": {
    "ja": "ガロアと群論の夜",
-   "en": "Galois and the Night Before"
+   "en": "Galois and the Night Before",
+   "ko": "갈루아와 결투 전날 밤",
+   "zh": "伽罗瓦与决斗前夜",
+   "zht": "伽羅瓦與決鬥前夜",
+   "es": "Galois y la noche anterior",
+   "fr": "Galois et la nuit d'avant",
+   "de": "Galois und die Nacht davor",
+   "pt": "Galois e a noite anterior",
+   "it": "Galois e la notte prima"
   },
   "branch": "algebra",
   "year": 1832,
   "era": {
    "ja": "1832年",
-   "en": "1832 CE"
+   "en": "1832 CE",
+   "ko": "1832년",
+   "zh": "公元1832年",
+   "zht": "公元1832年",
+   "es": "1832 d. C.",
+   "fr": "1832 apr. J.-C.",
+   "de": "1832 n. Chr.",
+   "pt": "1832 d.C.",
+   "it": "1832 d.C."
   },
   "place": {
    "ja": "パリ",
-   "en": "Paris"
+   "en": "Paris",
+   "ko": "파리",
+   "zh": "巴黎",
+   "zht": "巴黎",
+   "es": "París",
+   "fr": "Paris",
+   "de": "Paris",
+   "pt": "Paris",
+   "it": "Parigi"
   },
   "img": "img/m12.webp",
   "credit": "Image: Évariste Galois par son frère.jpg — Public domain, Alfred Galois, via Wikimedia Commons",
@@ -243,17 +531,41 @@ window.MATH_CORE = [
   "id": "m13",
   "title": {
    "ja": "対数が世界を縮めた",
-   "en": "Logarithms Shrunk the World"
+   "en": "Logarithms Shrunk the World",
+   "ko": "로그가 세계를 줄였다",
+   "zh": "对数缩小了世界",
+   "zht": "對數縮小了世界",
+   "es": "Los logaritmos encogieron el mundo",
+   "fr": "Les logarithmes ont rétréci le monde",
+   "de": "Logarithmen ließen die Welt schrumpfen",
+   "pt": "Os logaritmos encolheram o mundo",
+   "it": "I logaritmi hanno rimpicciolito il mondo"
   },
   "branch": "algebra",
   "year": 1614,
   "era": {
    "ja": "1614年",
-   "en": "1614 CE"
+   "en": "1614 CE",
+   "ko": "1614년",
+   "zh": "公元1614年",
+   "zht": "公元1614年",
+   "es": "1614 d. C.",
+   "fr": "1614 apr. J.-C.",
+   "de": "1614 n. Chr.",
+   "pt": "1614 d.C.",
+   "it": "1614 d.C."
   },
   "place": {
    "ja": "スコットランド（エディンバラ）",
-   "en": "Scotland (Edinburgh)"
+   "en": "Scotland (Edinburgh)",
+   "ko": "스코틀랜드 (에든버러)",
+   "zh": "苏格兰（爱丁堡）",
+   "zht": "蘇格蘭（愛丁堡）",
+   "es": "Escocia (Edimburgo)",
+   "fr": "Écosse (Édimbourg)",
+   "de": "Schottland (Edinburgh)",
+   "pt": "Escócia (Edimburgo)",
+   "it": "Scozia (Edimburgo)"
   },
   "img": "img/m13.webp",
   "credit": "Image: Napier's Bones circa 1700, Computer History Museum.jpg — CC BY-SA 4.0, The wub, via Wikimedia Commons",
@@ -263,17 +575,41 @@ window.MATH_CORE = [
   "id": "m14",
   "title": {
    "ja": "ネーターの環",
-   "en": "Noether's Rings and Symmetry"
+   "en": "Noether's Rings and Symmetry",
+   "ko": "뇌터의 환과 대칭",
+   "zh": "诺特的环与对称",
+   "zht": "諾特的環與對稱",
+   "es": "Los anillos y la simetría de Noether",
+   "fr": "Les anneaux et la symétrie de Noether",
+   "de": "Noethers Ringe und Symmetrie",
+   "pt": "Os anéis e a simetria de Noether",
+   "it": "Gli anelli e la simmetria di Noether"
   },
   "branch": "algebra",
   "year": 1918,
   "era": {
    "ja": "1918年",
-   "en": "1918 CE"
+   "en": "1918 CE",
+   "ko": "1918년",
+   "zh": "公元1918年",
+   "zht": "公元1918年",
+   "es": "1918 d. C.",
+   "fr": "1918 apr. J.-C.",
+   "de": "1918 n. Chr.",
+   "pt": "1918 d.C.",
+   "it": "1918 d.C."
   },
   "place": {
    "ja": "ゲッティンゲン（ドイツ）",
-   "en": "Göttingen, Germany"
+   "en": "Göttingen, Germany",
+   "ko": "독일 괴팅겐",
+   "zh": "德国哥廷根",
+   "zht": "德國哥廷根",
+   "es": "Gotinga, Alemania",
+   "fr": "Göttingen, Allemagne",
+   "de": "Göttingen, Deutschland",
+   "pt": "Göttingen, Alemanha",
+   "it": "Gottinga, Germania"
   },
   "img": "img/m14.webp",
   "credit": "Image: Emmy Noether.jpg — Public domain, Unknown author Unknown author Publisher: Mathematical Association of America [3] , Brooklyn Museum [4] , Agnes Scott College [5] , [6], via Wikimedia Commons",
@@ -283,17 +619,41 @@ window.MATH_CORE = [
   "id": "m15",
   "title": {
    "ja": "ピタゴラスの定理",
-   "en": "The Pythagorean Theorem"
+   "en": "The Pythagorean Theorem",
+   "ko": "피타고라스 정리",
+   "zh": "勾股定理（毕达哥拉斯定理）",
+   "zht": "畢氏定理",
+   "es": "El teorema de Pitágoras",
+   "fr": "Le théorème de Pythagore",
+   "de": "Der Satz des Pythagoras",
+   "pt": "O teorema de Pitágoras",
+   "it": "Il teorema di Pitagora"
   },
   "branch": "geometry",
   "year": -540,
   "era": {
    "ja": "紀元前6世紀頃",
-   "en": "c. 6th century BCE"
+   "en": "c. 6th century BCE",
+   "ko": "기원전 6세기경",
+   "zh": "约公元前6世纪",
+   "zht": "約公元前6世紀",
+   "es": "h. siglo VI a. C.",
+   "fr": "v. VIe siècle av. J.-C.",
+   "de": "um das 6. Jh. v. Chr.",
+   "pt": "c. século VI a.C.",
+   "it": "VI secolo a.C. circa"
   },
   "place": {
    "ja": "ギリシャ世界（サモス／南イタリア）",
-   "en": "Greek world (Samos / southern Italy)"
+   "en": "Greek world (Samos / southern Italy)",
+   "ko": "그리스 세계 (사모스 / 이탈리아 남부)",
+   "zh": "希腊世界（萨摩斯 / 意大利南部）",
+   "zht": "希臘世界（薩摩斯 / 義大利南部）",
+   "es": "Mundo griego (Samos / sur de Italia)",
+   "fr": "Monde grec (Samos / Italie du Sud)",
+   "de": "Griechische Welt (Samos / Süditalien)",
+   "pt": "Mundo grego (Samos / sul da Itália)",
+   "it": "Mondo greco (Samo / Italia meridionale)"
   },
   "img": "img/m15.webp",
   "credit": "Image: Bust of Pythagoras at the Capitoline Museum.jpg — CC BY-SA 4.0, Cmick25, via Wikimedia Commons",
@@ -303,17 +663,41 @@ window.MATH_CORE = [
   "id": "m16",
   "title": {
    "ja": "『原論』— 幾何学の建て方",
-   "en": "Euclid's Elements"
+   "en": "Euclid's Elements",
+   "ko": "유클리드의 『원론』",
+   "zh": "欧几里得的《几何原本》",
+   "zht": "歐幾里得的《幾何原本》",
+   "es": "Los Elementos de Euclides",
+   "fr": "Les Éléments d'Euclide",
+   "de": "Euklids Elemente",
+   "pt": "Os Elementos de Euclides",
+   "it": "Gli Elementi di Euclide"
   },
   "branch": "geometry",
   "year": -300,
   "era": {
    "ja": "紀元前300年頃",
-   "en": "c. 300 BCE"
+   "en": "c. 300 BCE",
+   "ko": "기원전 300년경",
+   "zh": "约公元前300年",
+   "zht": "約公元前300年",
+   "es": "h. 300 a. C.",
+   "fr": "v. 300 av. J.-C.",
+   "de": "um 300 v. Chr.",
+   "pt": "c. 300 a.C.",
+   "it": "300 a.C. circa"
   },
   "place": {
    "ja": "アレクサンドリア",
-   "en": "Alexandria"
+   "en": "Alexandria",
+   "ko": "알렉산드리아",
+   "zh": "亚历山大",
+   "zht": "亞歷山大",
+   "es": "Alejandría",
+   "fr": "Alexandrie",
+   "de": "Alexandria",
+   "pt": "Alexandria",
+   "it": "Alessandria"
   },
   "img": "img/m16.webp",
   "credit": "Image: Euclidi Megaren (Euclide) - Studiolo di Federico da Montefeltro.jpg — Public domain, Justus van Gent / Pedro Berruguete, via Wikimedia Commons",
@@ -323,17 +707,41 @@ window.MATH_CORE = [
   "id": "m17",
   "title": {
    "ja": "地球を測った影",
-   "en": "Measuring the Earth with a Shadow"
+   "en": "Measuring the Earth with a Shadow",
+   "ko": "그림자로 지구를 재다",
+   "zh": "用影子测量地球",
+   "zht": "用影子測量地球",
+   "es": "Medir la Tierra con una sombra",
+   "fr": "Mesurer la Terre avec une ombre",
+   "de": "Die Erde mit einem Schatten messen",
+   "pt": "Medir a Terra com uma sombra",
+   "it": "Misurare la Terra con un'ombra"
   },
   "branch": "geometry",
   "year": -240,
   "era": {
    "ja": "紀元前240年頃",
-   "en": "c. 240 BCE"
+   "en": "c. 240 BCE",
+   "ko": "기원전 240년경",
+   "zh": "约公元前240年",
+   "zht": "約公元前240年",
+   "es": "h. 240 a. C.",
+   "fr": "v. 240 av. J.-C.",
+   "de": "um 240 v. Chr.",
+   "pt": "c. 240 a.C.",
+   "it": "240 a.C. circa"
   },
   "place": {
    "ja": "シエネとアレクサンドリア、エジプト",
-   "en": "Syene and Alexandria, Egypt"
+   "en": "Syene and Alexandria, Egypt",
+   "ko": "이집트 시에네와 알렉산드리아",
+   "zh": "埃及的赛伊尼与亚历山大",
+   "zht": "埃及的賽伊尼與亞歷山大",
+   "es": "Siena y Alejandría, Egipto",
+   "fr": "Syène et Alexandrie, Égypte",
+   "de": "Syene und Alexandria, Ägypten",
+   "pt": "Siena e Alexandria, Egito",
+   "it": "Siene e Alessandria, Egitto"
   },
   "img": "img/m17.webp",
   "credit": "Image: Portrait of Eratosthenes.png — Public domain, See Commons file page, via Wikimedia Commons",
@@ -343,17 +751,41 @@ window.MATH_CORE = [
   "id": "m18",
   "title": {
    "ja": "座標という革命",
-   "en": "The Coordinate Revolution"
+   "en": "The Coordinate Revolution",
+   "ko": "좌표라는 혁명",
+   "zh": "坐标的革命",
+   "zht": "坐標的革命",
+   "es": "La revolución de las coordenadas",
+   "fr": "La révolution des coordonnées",
+   "de": "Die Revolution der Koordinaten",
+   "pt": "A revolução das coordenadas",
+   "it": "La rivoluzione delle coordinate"
   },
   "branch": "geometry",
   "year": 1637,
   "era": {
    "ja": "1637年",
-   "en": "1637"
+   "en": "1637",
+   "ko": "1637년",
+   "zh": "1637年",
+   "zht": "1637年",
+   "es": "1637",
+   "fr": "1637",
+   "de": "1637",
+   "pt": "1637",
+   "it": "1637"
   },
   "place": {
    "ja": "オランダ・ライデン（刊行地）",
-   "en": "Leiden, Netherlands (place of publication)"
+   "en": "Leiden, Netherlands (place of publication)",
+   "ko": "네덜란드 레이던 (출판지)",
+   "zh": "荷兰莱顿（出版地）",
+   "zht": "荷蘭萊頓（出版地）",
+   "es": "Leiden, Países Bajos (lugar de publicación)",
+   "fr": "Leyde, Pays-Bas (lieu de publication)",
+   "de": "Leiden, Niederlande (Erscheinungsort)",
+   "pt": "Leiden, Países Baixos (local de publicação)",
+   "it": "Leida, Paesi Bassi (luogo di pubblicazione)"
   },
   "img": "img/m18.webp",
   "credit": "Image: Frans Hals - Portret van René Descartes.jpg — Public domain, After Frans Hals, via Wikimedia Commons",
@@ -363,17 +795,41 @@ window.MATH_CORE = [
   "id": "m19",
   "title": {
    "ja": "平行線が曲がる",
-   "en": "When Parallels Bend"
+   "en": "When Parallels Bend",
+   "ko": "평행선이 휘어질 때",
+   "zh": "当平行线弯曲时",
+   "zht": "當平行線彎曲時",
+   "es": "Cuando las paralelas se curvan",
+   "fr": "Quand les parallèles se courbent",
+   "de": "Wenn Parallelen sich biegen",
+   "pt": "Quando as paralelas se curvam",
+   "it": "Quando le parallele si piegano"
   },
   "branch": "geometry",
   "year": 1829,
   "era": {
    "ja": "1829年",
-   "en": "1829"
+   "en": "1829",
+   "ko": "1829년",
+   "zh": "1829年",
+   "zht": "1829年",
+   "es": "1829",
+   "fr": "1829",
+   "de": "1829",
+   "pt": "1829",
+   "it": "1829"
   },
   "place": {
    "ja": "ロシア・カザンほか",
-   "en": "Kazan, Russia, and elsewhere"
+   "en": "Kazan, Russia, and elsewhere",
+   "ko": "러시아 카잔 등지",
+   "zh": "俄罗斯喀山及其他地方",
+   "zht": "俄羅斯喀山及其他地方",
+   "es": "Kazán, Rusia, y otros lugares",
+   "fr": "Kazan, Russie, et ailleurs",
+   "de": "Kasan, Russland, und anderswo",
+   "pt": "Cazã, Rússia, e outros lugares",
+   "it": "Kazan', Russia, e altrove"
   },
   "img": "img/m19.webp",
   "credit": "Image: Nikolai Lobachevsky.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
@@ -383,17 +839,41 @@ window.MATH_CORE = [
   "id": "m20",
   "title": {
    "ja": "正十七角形とガウス",
-   "en": "Gauss and the 17-gon"
+   "en": "Gauss and the 17-gon",
+   "ko": "가우스와 정십칠각형",
+   "zh": "高斯与正十七边形",
+   "zht": "高斯與正十七邊形",
+   "es": "Gauss y el heptadecágono",
+   "fr": "Gauss et l'heptadécagone",
+   "de": "Gauß und das 17-Eck",
+   "pt": "Gauss e o heptadecágono",
+   "it": "Gauss e l'eptadecagono"
   },
   "branch": "geometry",
   "year": 1796,
   "era": {
    "ja": "1796年",
-   "en": "1796"
+   "en": "1796",
+   "ko": "1796년",
+   "zh": "1796年",
+   "zht": "1796年",
+   "es": "1796",
+   "fr": "1796",
+   "de": "1796",
+   "pt": "1796",
+   "it": "1796"
   },
   "place": {
    "ja": "ドイツ・ゲッティンゲン",
-   "en": "Göttingen, Germany"
+   "en": "Göttingen, Germany",
+   "ko": "독일 괴팅겐",
+   "zh": "德国哥廷根",
+   "zht": "德國哥廷根",
+   "es": "Gotinga, Alemania",
+   "fr": "Göttingen, Allemagne",
+   "de": "Göttingen, Deutschland",
+   "pt": "Göttingen, Alemanha",
+   "it": "Gottinga, Germania"
   },
   "img": "img/m20.webp",
   "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
@@ -403,17 +883,41 @@ window.MATH_CORE = [
   "id": "m21",
   "title": {
    "ja": "メビウスの帯",
-   "en": "The Möbius Strip"
+   "en": "The Möbius Strip",
+   "ko": "뫼비우스의 띠",
+   "zh": "莫比乌斯带",
+   "zht": "莫比烏斯帶",
+   "es": "La cinta de Möbius",
+   "fr": "Le ruban de Möbius",
+   "de": "Das Möbiusband",
+   "pt": "A fita de Möbius",
+   "it": "Il nastro di Möbius"
   },
   "branch": "geometry",
   "year": 1858,
   "era": {
    "ja": "1858年",
-   "en": "1858"
+   "en": "1858",
+   "ko": "1858년",
+   "zh": "1858年",
+   "zht": "1858年",
+   "es": "1858",
+   "fr": "1858",
+   "de": "1858",
+   "pt": "1858",
+   "it": "1858"
   },
   "place": {
    "ja": "ドイツ・ライプツィヒ",
-   "en": "Leipzig, Germany"
+   "en": "Leipzig, Germany",
+   "ko": "독일 라이프치히",
+   "zh": "德国莱比锡",
+   "zht": "德國萊比錫",
+   "es": "Leipzig, Alemania",
+   "fr": "Leipzig, Allemagne",
+   "de": "Leipzig, Deutschland",
+   "pt": "Leipzig, Alemanha",
+   "it": "Lipsia, Germania"
   },
   "img": "img/m21.webp",
   "credit": "Image: Möbius strip.jpg — CC BY-SA 3.0, David Benbennick, via Wikimedia Commons",
@@ -423,17 +927,41 @@ window.MATH_CORE = [
   "id": "m22",
   "title": {
    "ja": "フラクタル",
-   "en": "Fractals"
+   "en": "Fractals",
+   "ko": "프랙탈",
+   "zh": "分形",
+   "zht": "碎形",
+   "es": "Fractales",
+   "fr": "Les fractales",
+   "de": "Fraktale",
+   "pt": "Fractais",
+   "it": "Frattali"
   },
   "branch": "geometry",
   "year": 1975,
   "era": {
    "ja": "1975年",
-   "en": "1975"
+   "en": "1975",
+   "ko": "1975년",
+   "zh": "1975年",
+   "zht": "1975年",
+   "es": "1975",
+   "fr": "1975",
+   "de": "1975",
+   "pt": "1975",
+   "it": "1975"
   },
   "place": {
    "ja": "アメリカ・IBM（マンデルブロの勤務先）",
-   "en": "IBM, United States (Mandelbrot's employer)"
+   "en": "IBM, United States (Mandelbrot's employer)",
+   "ko": "미국 IBM (망델브로의 근무지)",
+   "zh": "美国IBM（曼德博的雇主）",
+   "zht": "美國IBM（曼德博的任職機構）",
+   "es": "IBM, Estados Unidos (empleador de Mandelbrot)",
+   "fr": "IBM, États-Unis (employeur de Mandelbrot)",
+   "de": "IBM, USA (Mandelbrots Arbeitgeber)",
+   "pt": "IBM, Estados Unidos (empregador de Mandelbrot)",
+   "it": "IBM, Stati Uniti (datore di lavoro di Mandelbrot)"
   },
   "img": "img/m22.webp",
   "credit": "Image: Mandelbrot Set Image 03.png — CC0, Aokoroko, via Wikimedia Commons",
@@ -443,17 +971,41 @@ window.MATH_CORE = [
   "id": "m23",
   "title": {
    "ja": "ケーニヒスベルクの橋",
-   "en": "The Bridges of Königsberg"
+   "en": "The Bridges of Königsberg",
+   "ko": "쾨니히스베르크의 다리",
+   "zh": "哥尼斯堡的桥",
+   "zht": "哥尼斯堡的橋",
+   "es": "Los puentes de Königsberg",
+   "fr": "Les ponts de Königsberg",
+   "de": "Die Brücken von Königsberg",
+   "pt": "As pontes de Königsberg",
+   "it": "I ponti di Königsberg"
   },
   "branch": "geometry",
   "year": 1736,
   "era": {
    "ja": "1736年",
-   "en": "1736"
+   "en": "1736",
+   "ko": "1736년",
+   "zh": "1736年",
+   "zht": "1736年",
+   "es": "1736",
+   "fr": "1736",
+   "de": "1736",
+   "pt": "1736",
+   "it": "1736"
   },
   "place": {
    "ja": "ケーニヒスベルク（現ロシア・カリーニングラード）",
-   "en": "Königsberg (now Kaliningrad, Russia)"
+   "en": "Königsberg (now Kaliningrad, Russia)",
+   "ko": "쾨니히스베르크 (현 러시아 칼리닌그라드)",
+   "zh": "哥尼斯堡（今俄罗斯加里宁格勒）",
+   "zht": "哥尼斯堡（今俄羅斯加里寧格勒）",
+   "es": "Königsberg (hoy Kaliningrado, Rusia)",
+   "fr": "Königsberg (aujourd'hui Kaliningrad, Russie)",
+   "de": "Königsberg (heute Kaliningrad, Russland)",
+   "pt": "Königsberg (hoje Kaliningrado, Rússia)",
+   "it": "Königsberg (oggi Kaliningrad, Russia)"
   },
   "img": "img/m23.webp",
   "credit": "Image: Konigsberg bridges.png — CC BY-SA 3.0, Bogdan Giuşcă, via Wikimedia Commons",
@@ -463,17 +1015,41 @@ window.MATH_CORE = [
   "id": "m24",
   "title": {
    "ja": "黄金比と美 — 検証",
-   "en": "The Golden Ratio and Beauty, Checked"
+   "en": "The Golden Ratio and Beauty, Checked",
+   "ko": "황금비와 아름다움 — 검증",
+   "zh": "黄金比与美——检验",
+   "zht": "黃金比與美——檢驗",
+   "es": "La razón áurea y la belleza, a examen",
+   "fr": "Le nombre d'or et la beauté, vérifiés",
+   "de": "Goldener Schnitt und Schönheit — geprüft",
+   "pt": "A razão áurea e a beleza, verificadas",
+   "it": "La sezione aurea e la bellezza, verificate"
   },
   "branch": "geometry",
   "year": 1854,
   "era": {
    "ja": "1854年",
-   "en": "1854"
+   "en": "1854",
+   "ko": "1854년",
+   "zh": "1854年",
+   "zht": "1854年",
+   "es": "1854",
+   "fr": "1854",
+   "de": "1854",
+   "pt": "1854",
+   "it": "1854"
   },
   "place": {
    "ja": "ドイツ（ツァイジングの著作）",
-   "en": "Germany (Zeising's book)"
+   "en": "Germany (Zeising's book)",
+   "ko": "독일 (차이징의 책)",
+   "zh": "德国（蔡辛的书）",
+   "zht": "德國（蔡辛的書）",
+   "es": "Alemania (el libro de Zeising)",
+   "fr": "Allemagne (le livre de Zeising)",
+   "de": "Deutschland (Zeisings Buch)",
+   "pt": "Alemanha (o livro de Zeising)",
+   "it": "Germania (il libro di Zeising)"
   },
   "img": "img/m24.webp",
   "credit": "Image: Parthenon from west.jpg — Public domain, User:Mountain, via Wikimedia Commons",
@@ -483,17 +1059,41 @@ window.MATH_CORE = [
   "id": "m25",
   "title": {
    "ja": "微積分の発明",
-   "en": "The Invention of Calculus"
+   "en": "The Invention of Calculus",
+   "ko": "미적분학의 발명",
+   "zh": "微积分的发明",
+   "zht": "微積分的發明",
+   "es": "La invención del cálculo",
+   "fr": "L'invention du calcul différentiel",
+   "de": "Die Erfindung der Infinitesimalrechnung",
+   "pt": "A invenção do cálculo",
+   "it": "L'invenzione del calcolo infinitesimale"
   },
   "branch": "analysis",
   "year": 1684,
   "era": {
    "ja": "1684年（ライプニッツの発表）",
-   "en": "1684 (Leibniz's publication)"
+   "en": "1684 (Leibniz's publication)",
+   "ko": "1684년 (라이프니츠의 발표)",
+   "zh": "1684年（莱布尼茨发表）",
+   "zht": "1684年（萊布尼茨發表）",
+   "es": "1684 (publicación de Leibniz)",
+   "fr": "1684 (publication de Leibniz)",
+   "de": "1684 (Leibniz' Veröffentlichung)",
+   "pt": "1684 (publicação de Leibniz)",
+   "it": "1684 (pubblicazione di Leibniz)"
   },
   "place": {
    "ja": "イギリスとドイツ",
-   "en": "England and Germany"
+   "en": "England and Germany",
+   "ko": "잉글랜드와 독일",
+   "zh": "英格兰与德国",
+   "zht": "英格蘭與德國",
+   "es": "Inglaterra y Alemania",
+   "fr": "Angleterre et Allemagne",
+   "de": "England und Deutschland",
+   "pt": "Inglaterra e Alemanha",
+   "it": "Inghilterra e Germania"
   },
   "img": "img/m25.webp",
   "credit": "Image: GodfreyKneller-IsaacNewton-1689.jpg — Public domain, Godfrey Kneller, via Wikimedia Commons",
@@ -503,17 +1103,41 @@ window.MATH_CORE = [
   "id": "m26",
   "title": {
    "ja": "オイラーの等式",
-   "en": "Euler's Identity"
+   "en": "Euler's Identity",
+   "ko": "오일러의 등식",
+   "zh": "欧拉恒等式",
+   "zht": "歐拉恆等式",
+   "es": "La identidad de Euler",
+   "fr": "L'identité d'Euler",
+   "de": "Die Eulersche Identität",
+   "pt": "A identidade de Euler",
+   "it": "L'identità di Eulero"
   },
   "branch": "analysis",
   "year": 1748,
   "era": {
    "ja": "1748年",
-   "en": "1748"
+   "en": "1748",
+   "ko": "1748년",
+   "zh": "1748年",
+   "zht": "1748年",
+   "es": "1748",
+   "fr": "1748",
+   "de": "1748",
+   "pt": "1748",
+   "it": "1748"
   },
   "place": {
    "ja": "ローザンヌ（『無限解析入門』の刊行地）",
-   "en": "Lausanne (place of publication of the Introductio)"
+   "en": "Lausanne (place of publication of the Introductio)",
+   "ko": "로잔 (『입문』의 출판지)",
+   "zh": "洛桑（《无穷分析引论》的出版地）",
+   "zht": "洛桑（《無窮分析引論》的出版地）",
+   "es": "Lausana (lugar de publicación de la Introductio)",
+   "fr": "Lausanne (lieu de publication de l'Introductio)",
+   "de": "Lausanne (Erscheinungsort der Introductio)",
+   "pt": "Lausanne (local de publicação da Introductio)",
+   "it": "Losanna (luogo di pubblicazione dell'Introductio)"
   },
   "img": "img/m26.webp",
   "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
@@ -523,17 +1147,41 @@ window.MATH_CORE = [
   "id": "m27",
   "title": {
    "ja": "フーリエ変換",
-   "en": "The Fourier Transform"
+   "en": "The Fourier Transform",
+   "ko": "푸리에 변환",
+   "zh": "傅里叶变换",
+   "zht": "傅立葉變換",
+   "es": "La transformada de Fourier",
+   "fr": "La transformée de Fourier",
+   "de": "Die Fourier-Transformation",
+   "pt": "A transformada de Fourier",
+   "it": "La trasformata di Fourier"
   },
   "branch": "analysis",
   "year": 1822,
   "era": {
    "ja": "1822年",
-   "en": "1822"
+   "en": "1822",
+   "ko": "1822년",
+   "zh": "1822年",
+   "zht": "1822年",
+   "es": "1822",
+   "fr": "1822",
+   "de": "1822",
+   "pt": "1822",
+   "it": "1822"
   },
   "place": {
    "ja": "フランス・パリ",
-   "en": "Paris, France"
+   "en": "Paris, France",
+   "ko": "프랑스 파리",
+   "zh": "法国巴黎",
+   "zht": "法國巴黎",
+   "es": "París, Francia",
+   "fr": "Paris, France",
+   "de": "Paris, Frankreich",
+   "pt": "Paris, França",
+   "it": "Parigi, Francia"
   },
   "img": "img/m27.webp",
   "credit": "Image: Joseph Fourier.jpg — Public domain, Amédée Félix Barthélemy Geille / After Julien-Léopold Boilly, via Wikimedia Commons",
@@ -543,17 +1191,41 @@ window.MATH_CORE = [
   "id": "m28",
   "title": {
    "ja": "無限を数える",
-   "en": "Counting Infinities"
+   "en": "Counting Infinities",
+   "ko": "무한을 세다",
+   "zh": "数清无穷",
+   "zht": "數清無窮",
+   "es": "Contar infinitos",
+   "fr": "Compter les infinis",
+   "de": "Unendlichkeiten zählen",
+   "pt": "Contar infinitos",
+   "it": "Contare gli infiniti"
   },
   "branch": "analysis",
   "year": 1891,
   "era": {
    "ja": "1891年（対角線論法）",
-   "en": "1891 (the diagonal argument)"
+   "en": "1891 (the diagonal argument)",
+   "ko": "1891년 (대각선 논법)",
+   "zh": "1891年（对角线论证）",
+   "zht": "1891年（對角線論證）",
+   "es": "1891 (el argumento diagonal)",
+   "fr": "1891 (l'argument diagonal)",
+   "de": "1891 (das Diagonalargument)",
+   "pt": "1891 (o argumento diagonal)",
+   "it": "1891 (l'argomento diagonale)"
   },
   "place": {
    "ja": "ドイツ・ハレ",
-   "en": "Halle, Germany"
+   "en": "Halle, Germany",
+   "ko": "독일 할레",
+   "zh": "德国哈雷",
+   "zht": "德國哈雷",
+   "es": "Halle, Alemania",
+   "fr": "Halle, Allemagne",
+   "de": "Halle, Deutschland",
+   "pt": "Halle, Alemanha",
+   "it": "Halle, Germania"
   },
   "img": "img/m28.webp",
   "credit": "Image: George Cantor (Kunstbibliothek Berlin) - crop.jpg — Public domain, Ferdinand Anders-Paltzow / Otto Zeth, via Wikimedia Commons",
@@ -563,17 +1235,41 @@ window.MATH_CORE = [
   "id": "m29",
   "title": {
    "ja": "ヒルベルトの23問題",
-   "en": "Hilbert's 23 Problems"
+   "en": "Hilbert's 23 Problems",
+   "ko": "힐베르트의 23개 문제",
+   "zh": "希尔伯特的23个问题",
+   "zht": "希爾伯特的23個問題",
+   "es": "Los 23 problemas de Hilbert",
+   "fr": "Les 23 problèmes de Hilbert",
+   "de": "Hilberts 23 Probleme",
+   "pt": "Os 23 problemas de Hilbert",
+   "it": "I 23 problemi di Hilbert"
   },
   "branch": "analysis",
   "year": 1900,
   "era": {
    "ja": "1900年",
-   "en": "1900"
+   "en": "1900",
+   "ko": "1900년",
+   "zh": "1900年",
+   "zht": "1900年",
+   "es": "1900",
+   "fr": "1900",
+   "de": "1900",
+   "pt": "1900",
+   "it": "1900"
   },
   "place": {
    "ja": "フランス・パリ（国際数学者会議）",
-   "en": "Paris, France (International Congress of Mathematicians)"
+   "en": "Paris, France (International Congress of Mathematicians)",
+   "ko": "프랑스 파리 (국제수학자대회)",
+   "zh": "法国巴黎（国际数学家大会）",
+   "zht": "法國巴黎（國際數學家大會）",
+   "es": "París, Francia (Congreso Internacional de Matemáticos)",
+   "fr": "Paris, France (Congrès international des mathématiciens)",
+   "de": "Paris, Frankreich (Internationaler Mathematikerkongress)",
+   "pt": "Paris, França (Congresso Internacional de Matemáticos)",
+   "it": "Parigi, Francia (Congresso internazionale dei matematici)"
   },
   "img": "img/m29.webp",
   "credit": "Image: Hilbert.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
@@ -583,17 +1279,41 @@ window.MATH_CORE = [
   "id": "m30",
   "title": {
    "ja": "ゲーデルの不完全性定理",
-   "en": "Gödel's Incompleteness Theorems"
+   "en": "Gödel's Incompleteness Theorems",
+   "ko": "괴델의 불완전성 정리",
+   "zh": "哥德尔不完备性定理",
+   "zht": "哥德爾不完備性定理",
+   "es": "Los teoremas de incompletitud de Gödel",
+   "fr": "Les théorèmes d'incomplétude de Gödel",
+   "de": "Gödels Unvollständigkeitssätze",
+   "pt": "Os teoremas da incompletude de Gödel",
+   "it": "I teoremi di incompletezza di Gödel"
   },
   "branch": "analysis",
   "year": 1931,
   "era": {
    "ja": "1931年",
-   "en": "1931"
+   "en": "1931",
+   "ko": "1931년",
+   "zh": "1931年",
+   "zht": "1931年",
+   "es": "1931",
+   "fr": "1931",
+   "de": "1931",
+   "pt": "1931",
+   "it": "1931"
   },
   "place": {
    "ja": "オーストリア・ウィーン",
-   "en": "Vienna, Austria"
+   "en": "Vienna, Austria",
+   "ko": "오스트리아 빈",
+   "zh": "奥地利维也纳",
+   "zht": "奧地利維也納",
+   "es": "Viena, Austria",
+   "fr": "Vienne, Autriche",
+   "de": "Wien, Österreich",
+   "pt": "Viena, Áustria",
+   "it": "Vienna, Austria"
   },
   "img": "img/m30.webp",
   "credit": "Image: Young Kurt Gödel as a student in 1925.jpg — Public domain, Unknown author Unknown author, via Wikimedia Commons",
@@ -603,17 +1323,41 @@ window.MATH_CORE = [
   "id": "m31",
   "title": {
    "ja": "ポアンカレ予想とペレルマン",
-   "en": "Poincaré and Perelman"
+   "en": "Poincaré and Perelman",
+   "ko": "푸앵카레와 페렐만",
+   "zh": "庞加莱与佩雷尔曼",
+   "zht": "龐加萊與佩雷爾曼",
+   "es": "Poincaré y Perelmán",
+   "fr": "Poincaré et Perelman",
+   "de": "Poincaré und Perelman",
+   "pt": "Poincaré e Perelman",
+   "it": "Poincaré e Perel'man"
   },
   "branch": "analysis",
   "year": 1904,
   "era": {
    "ja": "1904年（提起）",
-   "en": "1904 (posed)"
+   "en": "1904 (posed)",
+   "ko": "1904년 (제기)",
+   "zh": "1904年（提出）",
+   "zht": "1904年（提出）",
+   "es": "1904 (planteado)",
+   "fr": "1904 (posé)",
+   "de": "1904 (aufgestellt)",
+   "pt": "1904 (proposto)",
+   "it": "1904 (formulata)"
   },
   "place": {
    "ja": "フランス（提起）／ロシア（解決）",
-   "en": "France (posed) / Russia (solved)"
+   "en": "France (posed) / Russia (solved)",
+   "ko": "프랑스 (제기) / 러시아 (해결)",
+   "zh": "法国（提出）/ 俄罗斯（解决）",
+   "zht": "法國（提出）/ 俄羅斯（解決）",
+   "es": "Francia (planteado) / Rusia (resuelto)",
+   "fr": "France (posé) / Russie (résolu)",
+   "de": "Frankreich (aufgestellt) / Russland (gelöst)",
+   "pt": "França (proposto) / Rússia (resolvido)",
+   "it": "Francia (formulata) / Russia (risolta)"
   },
   "img": "img/m31.webp",
   "credit": "Image: Grigori Perelman, 1993 (re-scanned) (cropped).jpg — CC BY-SA 4.0, George Bergman, via Wikimedia Commons",
@@ -623,17 +1367,41 @@ window.MATH_CORE = [
   "id": "m32",
   "title": {
    "ja": "フェルマーの最終定理",
-   "en": "Fermat's Last Theorem"
+   "en": "Fermat's Last Theorem",
+   "ko": "페르마의 마지막 정리",
+   "zh": "费马大定理",
+   "zht": "費馬最後定理",
+   "es": "El último teorema de Fermat",
+   "fr": "Le dernier théorème de Fermat",
+   "de": "Fermats letzter Satz",
+   "pt": "O último teorema de Fermat",
+   "it": "L'ultimo teorema di Fermat"
   },
   "branch": "analysis",
   "year": 1637,
   "era": {
    "ja": "1637年頃",
-   "en": "c. 1637"
+   "en": "c. 1637",
+   "ko": "1637년경",
+   "zh": "约1637年",
+   "zht": "約1637年",
+   "es": "h. 1637",
+   "fr": "v. 1637",
+   "de": "um 1637",
+   "pt": "c. 1637",
+   "it": "1637 circa"
   },
   "place": {
    "ja": "フランス",
-   "en": "France"
+   "en": "France",
+   "ko": "프랑스",
+   "zh": "法国",
+   "zht": "法國",
+   "es": "Francia",
+   "fr": "France",
+   "de": "Frankreich",
+   "pt": "França",
+   "it": "Francia"
   },
   "img": "img/m32.webp",
   "credit": "Image: Andrew wiles1-3.jpg — Attribution, \"copyright C. J. Mozzochi, Princeton N.J\", via Wikimedia Commons",
@@ -643,17 +1411,41 @@ window.MATH_CORE = [
   "id": "m33",
   "title": {
    "ja": "確率の誕生",
-   "en": "The Birth of Probability"
+   "en": "The Birth of Probability",
+   "ko": "확률의 탄생",
+   "zh": "概率的诞生",
+   "zht": "機率的誕生",
+   "es": "El nacimiento de la probabilidad",
+   "fr": "La naissance des probabilités",
+   "de": "Die Geburt der Wahrscheinlichkeit",
+   "pt": "O nascimento da probabilidade",
+   "it": "La nascita della probabilità"
   },
   "branch": "probability",
   "year": 1654,
   "era": {
    "ja": "1654年",
-   "en": "1654"
+   "en": "1654",
+   "ko": "1654년",
+   "zh": "1654年",
+   "zht": "1654年",
+   "es": "1654",
+   "fr": "1654",
+   "de": "1654",
+   "pt": "1654",
+   "it": "1654"
   },
   "place": {
    "ja": "フランス",
-   "en": "France"
+   "en": "France",
+   "ko": "프랑스",
+   "zh": "法国",
+   "zht": "法國",
+   "es": "Francia",
+   "fr": "France",
+   "de": "Frankreich",
+   "pt": "França",
+   "it": "Francia"
   },
   "img": "img/m33.webp",
   "credit": "Image: Blaise Pascal Versailles.JPG — Public domain, unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691 [réf. nécessaire] ., via Wikimedia Commons",
@@ -663,17 +1455,41 @@ window.MATH_CORE = [
   "id": "m34",
   "title": {
    "ja": "ベイズの定理",
-   "en": "Bayes' Theorem"
+   "en": "Bayes' Theorem",
+   "ko": "베이즈 정리",
+   "zh": "贝叶斯定理",
+   "zht": "貝氏定理",
+   "es": "El teorema de Bayes",
+   "fr": "Le théorème de Bayes",
+   "de": "Der Satz von Bayes",
+   "pt": "O teorema de Bayes",
+   "it": "Il teorema di Bayes"
   },
   "branch": "probability",
   "year": 1763,
   "era": {
    "ja": "1763年（死後発表）",
-   "en": "1763 (published posthumously)"
+   "en": "1763 (published posthumously)",
+   "ko": "1763년 (사후 발표)",
+   "zh": "1763年（身后发表）",
+   "zht": "1763年（身後發表）",
+   "es": "1763 (publicado póstumamente)",
+   "fr": "1763 (publié à titre posthume)",
+   "de": "1763 (postum veröffentlicht)",
+   "pt": "1763 (publicado postumamente)",
+   "it": "1763 (pubblicato postumo)"
   },
   "place": {
    "ja": "イングランド",
-   "en": "England"
+   "en": "England",
+   "ko": "잉글랜드",
+   "zh": "英格兰",
+   "zht": "英格蘭",
+   "es": "Inglaterra",
+   "fr": "Angleterre",
+   "de": "England",
+   "pt": "Inglaterra",
+   "it": "Inghilterra"
   },
   "img": "img/m34.webp",
   "credit": "Image: ThomasBayes.png — CC BY-SA 4.0, Mark Riehl, via Wikimedia Commons",
@@ -683,17 +1499,41 @@ window.MATH_CORE = [
   "id": "m35",
   "title": {
    "ja": "正規分布の山",
-   "en": "The Bell Curve of Nature"
+   "en": "The Bell Curve of Nature",
+   "ko": "자연의 종 모양 곡선",
+   "zh": "自然的钟形曲线",
+   "zht": "自然的鐘形曲線",
+   "es": "La curva de campana de la naturaleza",
+   "fr": "La courbe en cloche de la nature",
+   "de": "Die Glockenkurve der Natur",
+   "pt": "A curva em sino da natureza",
+   "it": "La curva a campana della natura"
   },
   "branch": "probability",
   "year": 1738,
   "era": {
    "ja": "1738年",
-   "en": "1738"
+   "en": "1738",
+   "ko": "1738년",
+   "zh": "1738年",
+   "zht": "1738年",
+   "es": "1738",
+   "fr": "1738",
+   "de": "1738",
+   "pt": "1738",
+   "it": "1738"
   },
   "place": {
    "ja": "イングランド／ドイツ",
-   "en": "England / Germany"
+   "en": "England / Germany",
+   "ko": "잉글랜드 / 독일",
+   "zh": "英格兰 / 德国",
+   "zht": "英格蘭 / 德國",
+   "es": "Inglaterra / Alemania",
+   "fr": "Angleterre / Allemagne",
+   "de": "England / Deutschland",
+   "pt": "Inglaterra / Alemanha",
+   "it": "Inghilterra / Germania"
   },
   "img": "img/m35.webp",
   "credit": "Image: Carl Friedrich Gauß (10 DM).jpg — CC BY-SA 3.0, Deutsche Bundesbank, via Wikimedia Commons",
@@ -703,17 +1543,41 @@ window.MATH_CORE = [
   "id": "m36",
   "title": {
    "ja": "モンティ・ホール問題",
-   "en": "The Monty Hall Problem"
+   "en": "The Monty Hall Problem",
+   "ko": "몬티 홀 문제",
+   "zh": "蒙提霍尔问题",
+   "zht": "蒙提霍爾問題",
+   "es": "El problema de Monty Hall",
+   "fr": "Le problème de Monty Hall",
+   "de": "Das Monty-Hall-Problem",
+   "pt": "O problema de Monty Hall",
+   "it": "Il problema di Monty Hall"
   },
   "branch": "probability",
   "year": 1990,
   "era": {
    "ja": "1990年",
-   "en": "1990"
+   "en": "1990",
+   "ko": "1990년",
+   "zh": "1990年",
+   "zht": "1990年",
+   "es": "1990",
+   "fr": "1990",
+   "de": "1990",
+   "pt": "1990",
+   "it": "1990"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m36.webp",
   "credit": "Image: Domestic goat portrait.jpg — CC BY-SA 3.0, Von.grzanka, via Wikimedia Commons",
@@ -723,17 +1587,41 @@ window.MATH_CORE = [
   "id": "m37",
   "title": {
    "ja": "ゲーム理論とナッシュ均衡",
-   "en": "Game Theory and Nash Equilibrium"
+   "en": "Game Theory and Nash Equilibrium",
+   "ko": "게임 이론과 내시 균형",
+   "zh": "博弈论与纳什均衡",
+   "zht": "賽局理論與納許均衡",
+   "es": "Teoría de juegos y el equilibrio de Nash",
+   "fr": "La théorie des jeux et l'équilibre de Nash",
+   "de": "Spieltheorie und das Nash-Gleichgewicht",
+   "pt": "Teoria dos jogos e o equilíbrio de Nash",
+   "it": "Teoria dei giochi ed equilibrio di Nash"
   },
   "branch": "probability",
   "year": 1950,
   "era": {
    "ja": "1950年",
-   "en": "1950"
+   "en": "1950",
+   "ko": "1950년",
+   "zh": "1950年",
+   "zht": "1950年",
+   "es": "1950",
+   "fr": "1950",
+   "de": "1950",
+   "pt": "1950",
+   "it": "1950"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m37.webp",
   "credit": "Image: John Forbes Nash, Jr..jpg — CC BY-SA 3.0, Economicforum, via Wikimedia Commons",
@@ -743,17 +1631,41 @@ window.MATH_CORE = [
   "id": "m38",
   "title": {
    "ja": "カオスと蝶",
-   "en": "Chaos and the Butterfly"
+   "en": "Chaos and the Butterfly",
+   "ko": "카오스와 나비",
+   "zh": "混沌与蝴蝶",
+   "zht": "混沌與蝴蝶",
+   "es": "El caos y la mariposa",
+   "fr": "Le chaos et le papillon",
+   "de": "Chaos und der Schmetterling",
+   "pt": "O caos e a borboleta",
+   "it": "Il caos e la farfalla"
   },
   "branch": "probability",
   "year": 1963,
   "era": {
    "ja": "1963年",
-   "en": "1963"
+   "en": "1963",
+   "ko": "1963년",
+   "zh": "1963年",
+   "zht": "1963年",
+   "es": "1963",
+   "fr": "1963",
+   "de": "1963",
+   "pt": "1963",
+   "it": "1963"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m38.webp",
   "credit": "Image: Lorenz attractor.png — CC BY-SA 2.5, See Commons file page, via Wikimedia Commons",
@@ -763,17 +1675,41 @@ window.MATH_CORE = [
   "id": "m39",
   "title": {
    "ja": "チューリング機械",
-   "en": "The Turing Machine"
+   "en": "The Turing Machine",
+   "ko": "튜링 기계",
+   "zh": "图灵机",
+   "zht": "圖靈機",
+   "es": "La máquina de Turing",
+   "fr": "La machine de Turing",
+   "de": "Die Turingmaschine",
+   "pt": "A máquina de Turing",
+   "it": "La macchina di Turing"
   },
   "branch": "discrete",
   "year": 1936,
   "era": {
    "ja": "1936年",
-   "en": "1936"
+   "en": "1936",
+   "ko": "1936년",
+   "zh": "1936年",
+   "zht": "1936年",
+   "es": "1936",
+   "fr": "1936",
+   "de": "1936",
+   "pt": "1936",
+   "it": "1936"
   },
   "place": {
    "ja": "イングランド",
-   "en": "England"
+   "en": "England",
+   "ko": "잉글랜드",
+   "zh": "英格兰",
+   "zht": "英格蘭",
+   "es": "Inglaterra",
+   "fr": "Angleterre",
+   "de": "England",
+   "pt": "Inglaterra",
+   "it": "Inghilterra"
   },
   "img": "img/m39.webp",
   "credit": "Image: Alan Turing (1951).jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
@@ -783,17 +1719,41 @@ window.MATH_CORE = [
   "id": "m40",
   "title": {
    "ja": "情報の量を測る",
-   "en": "Measuring Information"
+   "en": "Measuring Information",
+   "ko": "정보의 양을 재다",
+   "zh": "测量信息",
+   "zht": "測量資訊",
+   "es": "Medir la información",
+   "fr": "Mesurer l'information",
+   "de": "Information messen",
+   "pt": "Medir a informação",
+   "it": "Misurare l'informazione"
   },
   "branch": "discrete",
   "year": 1948,
   "era": {
    "ja": "1948年",
-   "en": "1948"
+   "en": "1948",
+   "ko": "1948년",
+   "zh": "1948年",
+   "zht": "1948年",
+   "es": "1948",
+   "fr": "1948",
+   "de": "1948",
+   "pt": "1948",
+   "it": "1948"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m40.webp",
   "credit": "Image: Claude Shannon 1958 MIT portrait cropped.jpg — Public domain, MIT Photo Service, digitized by the MIT Museum, via Wikimedia Commons",
@@ -803,17 +1763,41 @@ window.MATH_CORE = [
   "id": "m41",
   "title": {
    "ja": "RSA暗号",
-   "en": "RSA Encryption"
+   "en": "RSA Encryption",
+   "ko": "RSA 암호",
+   "zh": "RSA加密",
+   "zht": "RSA加密",
+   "es": "El cifrado RSA",
+   "fr": "Le chiffrement RSA",
+   "de": "Die RSA-Verschlüsselung",
+   "pt": "A criptografia RSA",
+   "it": "La crittografia RSA"
   },
   "branch": "discrete",
   "year": 1977,
   "era": {
    "ja": "1977年",
-   "en": "1977"
+   "en": "1977",
+   "ko": "1977년",
+   "zh": "1977年",
+   "zht": "1977年",
+   "es": "1977",
+   "fr": "1977",
+   "de": "1977",
+   "pt": "1977",
+   "it": "1977"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m41.webp",
   "credit": "Image: EnigmaMachine.jpg — Public domain, Karsten Sperling , http://spiff.de/photo, via Wikimedia Commons",
@@ -823,17 +1807,41 @@ window.MATH_CORE = [
   "id": "m42",
   "title": {
    "ja": "四色定理",
-   "en": "The Four-Color Theorem"
+   "en": "The Four-Color Theorem",
+   "ko": "4색 정리",
+   "zh": "四色定理",
+   "zht": "四色定理",
+   "es": "El teorema de los cuatro colores",
+   "fr": "Le théorème des quatre couleurs",
+   "de": "Der Vierfarbensatz",
+   "pt": "O teorema das quatro cores",
+   "it": "Il teorema dei quattro colori"
   },
   "branch": "discrete",
   "year": 1852,
   "era": {
    "ja": "1852年（提起）",
-   "en": "1852 (posed)"
+   "en": "1852 (posed)",
+   "ko": "1852년 (제기)",
+   "zh": "1852年（提出）",
+   "zht": "1852年（提出）",
+   "es": "1852 (planteado)",
+   "fr": "1852 (posé)",
+   "de": "1852 (aufgestellt)",
+   "pt": "1852 (proposto)",
+   "it": "1852 (formulato)"
   },
   "place": {
    "ja": "イングランド",
-   "en": "England"
+   "en": "England",
+   "ko": "잉글랜드",
+   "zh": "英格兰",
+   "zht": "英格蘭",
+   "es": "Inglaterra",
+   "fr": "Angleterre",
+   "de": "England",
+   "pt": "Inglaterra",
+   "it": "Inghilterra"
   },
   "img": "img/m42.webp",
   "credit": "Image: Four color theorem map of Germany 1.png — CC0, Tomwsulcer, via Wikimedia Commons",
@@ -843,17 +1851,41 @@ window.MATH_CORE = [
   "id": "m43",
   "title": {
    "ja": "ブラック–ショールズ式",
-   "en": "The Black–Scholes Equation"
+   "en": "The Black–Scholes Equation",
+   "ko": "블랙–숄즈 방정식",
+   "zh": "布莱克–斯科尔斯方程",
+   "zht": "布萊克–斯科爾斯方程式",
+   "es": "La ecuación de Black–Scholes",
+   "fr": "L'équation de Black–Scholes",
+   "de": "Die Black–Scholes-Gleichung",
+   "pt": "A equação de Black–Scholes",
+   "it": "L'equazione di Black–Scholes"
   },
   "branch": "discrete",
   "year": 1973,
   "era": {
    "ja": "1973年",
-   "en": "1973"
+   "en": "1973",
+   "ko": "1973년",
+   "zh": "1973年",
+   "zht": "1973年",
+   "es": "1973",
+   "fr": "1973",
+   "de": "1973",
+   "pt": "1973",
+   "it": "1973"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m43.webp",
   "credit": "Image: NEW YORK STOCK EXCHANGE 20240521.jpg — CC BY-SA 4.0, 颐园居, via Wikimedia Commons",
@@ -863,17 +1895,41 @@ window.MATH_CORE = [
   "id": "m44",
   "title": {
    "ja": "誤り訂正符号",
-   "en": "Error-Correcting Codes"
+   "en": "Error-Correcting Codes",
+   "ko": "오류 정정 부호",
+   "zh": "纠错码",
+   "zht": "錯誤更正碼",
+   "es": "Códigos correctores de errores",
+   "fr": "Les codes correcteurs d'erreurs",
+   "de": "Fehlerkorrigierende Codes",
+   "pt": "Códigos corretores de erros",
+   "it": "Codici di correzione degli errori"
   },
   "branch": "discrete",
   "year": 1950,
   "era": {
    "ja": "1950年",
-   "en": "1950"
+   "en": "1950",
+   "ko": "1950년",
+   "zh": "1950年",
+   "zht": "1950年",
+   "es": "1950",
+   "fr": "1950",
+   "de": "1950",
+   "pt": "1950",
+   "it": "1950"
   },
   "place": {
    "ja": "アメリカ合衆国",
-   "en": "United States"
+   "en": "United States",
+   "ko": "미국",
+   "zh": "美国",
+   "zht": "美國",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "Vereinigte Staaten",
+   "pt": "Estados Unidos",
+   "it": "Stati Uniti"
   },
   "img": "img/m44.webp",
   "credit": "Image: QR codes at Ding Darling Refuge.jpg — Public domain, U.S. Fish and Wildlife Service Headquarters, via Wikimedia Commons",
@@ -883,17 +1939,41 @@ window.MATH_CORE = [
   "id": "m45",
   "title": {
    "ja": "ヒュパティア",
-   "en": "Hypatia of Alexandria"
+   "en": "Hypatia of Alexandria",
+   "ko": "알렉산드리아의 히파티아",
+   "zh": "亚历山大的希帕提娅",
+   "zht": "亞歷山大的希帕提亞",
+   "es": "Hipatia de Alejandría",
+   "fr": "Hypatie d'Alexandrie",
+   "de": "Hypatia von Alexandria",
+   "pt": "Hipátia de Alexandria",
+   "it": "Ipazia di Alessandria"
   },
   "branch": "people",
   "year": 370,
   "era": {
    "ja": "370年頃–415年",
-   "en": "c. 370–415"
+   "en": "c. 370–415",
+   "ko": "370–415년경",
+   "zh": "约370–415年",
+   "zht": "約370–415年",
+   "es": "h. 370–415",
+   "fr": "v. 370–415",
+   "de": "um 370–415",
+   "pt": "c. 370–415",
+   "it": "370–415 circa"
   },
   "place": {
    "ja": "エジプト・アレクサンドリア",
-   "en": "Alexandria, Egypt"
+   "en": "Alexandria, Egypt",
+   "ko": "이집트 알렉산드리아",
+   "zh": "埃及亚历山大",
+   "zht": "埃及亞歷山大",
+   "es": "Alejandría, Egipto",
+   "fr": "Alexandrie, Égypte",
+   "de": "Alexandria, Ägypten",
+   "pt": "Alexandria, Egito",
+   "it": "Alessandria, Egitto"
   },
   "img": "img/m45.webp",
   "credit": "Image: Hypatia (Charles William Mitchell).jpg — Public domain, Charles William Mitchell, via Wikimedia Commons",
@@ -903,17 +1983,41 @@ window.MATH_CORE = [
   "id": "m46",
   "title": {
    "ja": "マリアム・ミルザハニ",
-   "en": "Maryam Mirzakhani"
+   "en": "Maryam Mirzakhani",
+   "ko": "마리암 미르자하니",
+   "zh": "玛丽亚姆·米尔扎哈尼",
+   "zht": "瑪麗亞姆·米爾扎哈尼",
+   "es": "Maryam Mirzakhani",
+   "fr": "Maryam Mirzakhani",
+   "de": "Maryam Mirzakhani",
+   "pt": "Maryam Mirzakhani",
+   "it": "Maryam Mirzakhani"
   },
   "branch": "people",
   "year": 2014,
   "era": {
    "ja": "1977–2017年",
-   "en": "1977–2017"
+   "en": "1977–2017",
+   "ko": "1977–2017년",
+   "zh": "1977–2017年",
+   "zht": "1977–2017年",
+   "es": "1977–2017",
+   "fr": "1977–2017",
+   "de": "1977–2017",
+   "pt": "1977–2017",
+   "it": "1977–2017"
   },
   "place": {
    "ja": "イラン／アメリカ合衆国",
-   "en": "Iran / United States"
+   "en": "Iran / United States",
+   "ko": "이란 / 미국",
+   "zh": "伊朗 / 美国",
+   "zht": "伊朗 / 美國",
+   "es": "Irán / Estados Unidos",
+   "fr": "Iran / États-Unis",
+   "de": "Iran / Vereinigte Staaten",
+   "pt": "Irã / Estados Unidos",
+   "it": "Iran / Stati Uniti"
   },
   "img": "img/m46.webp",
   "credit": "Image: Remise de la médaille Fields à Maryam Mirzakhani.jpg — CC BY-SA 3.0, Florian Caullery, via Wikimedia Commons",
@@ -923,17 +2027,41 @@ window.MATH_CORE = [
   "id": "m47",
   "title": {
    "ja": "関孝和と和算",
-   "en": "Seki Takakazu and Wasan"
+   "en": "Seki Takakazu and Wasan",
+   "ko": "세키 다카카즈와 와산",
+   "zh": "关孝和与和算",
+   "zht": "關孝和與和算",
+   "es": "Seki Takakazu y el wasan",
+   "fr": "Seki Takakazu et le wasan",
+   "de": "Seki Takakazu und das Wasan",
+   "pt": "Seki Takakazu e o wasan",
+   "it": "Seki Takakazu e il wasan"
   },
   "branch": "people",
   "year": 1642,
   "era": {
    "ja": "1642年頃–1708年",
-   "en": "c. 1642–1708"
+   "en": "c. 1642–1708",
+   "ko": "1642–1708년경",
+   "zh": "约1642–1708年",
+   "zht": "約1642–1708年",
+   "es": "h. 1642–1708",
+   "fr": "v. 1642–1708",
+   "de": "um 1642–1708",
+   "pt": "c. 1642–1708",
+   "it": "1642–1708 circa"
   },
   "place": {
    "ja": "日本",
-   "en": "Japan"
+   "en": "Japan",
+   "ko": "일본",
+   "zh": "日本",
+   "zht": "日本",
+   "es": "Japón",
+   "fr": "Japon",
+   "de": "Japan",
+   "pt": "Japão",
+   "it": "Giappone"
   },
   "img": "img/m47.webp",
   "credit": "Image: Seki Kowa.jpg — Public domain, Ichinoseki City Museum, via Wikimedia Commons",
@@ -943,17 +2071,41 @@ window.MATH_CORE = [
   "id": "m48",
   "title": {
    "ja": "フィールズ賞",
-   "en": "The Fields Medal"
+   "en": "The Fields Medal",
+   "ko": "필즈상",
+   "zh": "菲尔兹奖",
+   "zht": "菲爾茲獎",
+   "es": "La medalla Fields",
+   "fr": "La médaille Fields",
+   "de": "Die Fields-Medaille",
+   "pt": "A medalha Fields",
+   "it": "La medaglia Fields"
   },
   "branch": "people",
   "year": 1936,
   "era": {
    "ja": "1936年開始",
-   "en": "Since 1936"
+   "en": "Since 1936",
+   "ko": "1936년 시작",
+   "zh": "始于1936年",
+   "zht": "始於1936年",
+   "es": "Desde 1936",
+   "fr": "Depuis 1936",
+   "de": "Seit 1936",
+   "pt": "Desde 1936",
+   "it": "Dal 1936"
   },
   "place": {
    "ja": "ノルウェー・オスロ（初授与）",
-   "en": "Oslo, Norway (first awarded)"
+   "en": "Oslo, Norway (first awarded)",
+   "ko": "노르웨이 오슬로 (첫 시상)",
+   "zh": "挪威奥斯陆（首次颁发）",
+   "zht": "挪威奧斯陸（首次頒發）",
+   "es": "Oslo, Noruega (primera entrega)",
+   "fr": "Oslo, Norvège (première remise)",
+   "de": "Oslo, Norwegen (erste Verleihung)",
+   "pt": "Oslo, Noruega (primeira entrega)",
+   "it": "Oslo, Norvegia (prima assegnazione)"
   },
   "img": "img/m48.webp",
   "credit": "Image: FieldsMedalFront.jpg — Public domain, Stefan Zachow for the International Mathematical Union ; retouched by King of Hearts, via Wikimedia Commons",
@@ -963,17 +2115,41 @@ window.MATH_CORE = [
   "id": "m49",
   "title": {
    "ja": "ガウス",
-   "en": "Carl Friedrich Gauss"
+   "en": "Carl Friedrich Gauss",
+   "ko": "카를 프리드리히 가우스",
+   "zh": "卡尔·弗里德里希·高斯",
+   "zht": "卡爾·弗里德里希·高斯",
+   "es": "Carl Friedrich Gauss",
+   "fr": "Carl Friedrich Gauss",
+   "de": "Carl Friedrich Gauß",
+   "pt": "Carl Friedrich Gauss",
+   "it": "Carl Friedrich Gauss"
   },
   "branch": "people",
   "year": 1777,
   "era": {
    "ja": "1777–1855年",
-   "en": "1777–1855"
+   "en": "1777–1855",
+   "ko": "1777–1855년",
+   "zh": "1777–1855年",
+   "zht": "1777–1855年",
+   "es": "1777–1855",
+   "fr": "1777–1855",
+   "de": "1777–1855",
+   "pt": "1777–1855",
+   "it": "1777–1855"
   },
   "place": {
    "ja": "ゲッティンゲン（ドイツ）",
-   "en": "Göttingen, Germany"
+   "en": "Göttingen, Germany",
+   "ko": "독일 괴팅겐",
+   "zh": "德国哥廷根",
+   "zht": "德國哥廷根",
+   "es": "Gotinga, Alemania",
+   "fr": "Göttingen, Allemagne",
+   "de": "Göttingen, Deutschland",
+   "pt": "Göttingen, Alemanha",
+   "it": "Gottinga, Germania"
   },
   "img": "img/m49.webp",
   "credit": "Image: Carl Friedrich Gauss 1840 by Jensen.jpg — Public domain, Christian Albrecht Jensen, via Wikimedia Commons",
@@ -983,17 +2159,41 @@ window.MATH_CORE = [
   "id": "m50",
   "title": {
    "ja": "オイラー",
-   "en": "Leonhard Euler"
+   "en": "Leonhard Euler",
+   "ko": "레온하르트 오일러",
+   "zh": "莱昂哈德·欧拉",
+   "zht": "萊昂哈德·歐拉",
+   "es": "Leonhard Euler",
+   "fr": "Leonhard Euler",
+   "de": "Leonhard Euler",
+   "pt": "Leonhard Euler",
+   "it": "Leonhard Euler"
   },
   "branch": "people",
   "year": 1707,
   "era": {
    "ja": "1707–1783年",
-   "en": "1707–1783"
+   "en": "1707–1783",
+   "ko": "1707–1783년",
+   "zh": "1707–1783年",
+   "zht": "1707–1783年",
+   "es": "1707–1783",
+   "fr": "1707–1783",
+   "de": "1707–1783",
+   "pt": "1707–1783",
+   "it": "1707–1783"
   },
   "place": {
    "ja": "バーゼル→サンクトペテルブルク→ベルリン",
-   "en": "Basel → St Petersburg → Berlin"
+   "en": "Basel → St Petersburg → Berlin",
+   "ko": "바젤 → 상트페테르부르크 → 베를린",
+   "zh": "巴塞尔 → 圣彼得堡 → 柏林",
+   "zht": "巴塞爾 → 聖彼得堡 → 柏林",
+   "es": "Basilea → San Petersburgo → Berlín",
+   "fr": "Bâle → Saint-Pétersbourg → Berlin",
+   "de": "Basel → St. Petersburg → Berlin",
+   "pt": "Basileia → São Petersburgo → Berlim",
+   "it": "Basilea → San Pietroburgo → Berlino"
   },
   "img": "img/m50.webp",
   "credit": "Image: Leonhard Euler - Jakob Emanuel Handmann (Kunstmuseum Basel).jpg — Public domain, Jakob Emanuel Handmann, via Wikimedia Commons",
@@ -1003,17 +2203,41 @@ window.MATH_CORE = [
   "id": "m51",
   "title": {
    "ja": "カントール",
-   "en": "Georg Cantor"
+   "en": "Georg Cantor",
+   "ko": "게오르크 칸토어",
+   "zh": "格奥尔格·康托尔",
+   "zht": "格奧爾格·康托爾",
+   "es": "Georg Cantor",
+   "fr": "Georg Cantor",
+   "de": "Georg Cantor",
+   "pt": "Georg Cantor",
+   "it": "Georg Cantor"
   },
   "branch": "people",
   "year": 1845,
   "era": {
    "ja": "1845–1918年",
-   "en": "1845–1918"
+   "en": "1845–1918",
+   "ko": "1845–1918년",
+   "zh": "1845–1918年",
+   "zht": "1845–1918年",
+   "es": "1845–1918",
+   "fr": "1845–1918",
+   "de": "1845–1918",
+   "pt": "1845–1918",
+   "it": "1845–1918"
   },
   "place": {
    "ja": "ハレ（ドイツ）",
-   "en": "Halle, Germany"
+   "en": "Halle, Germany",
+   "ko": "독일 할레",
+   "zh": "德国哈雷",
+   "zht": "德國哈雷",
+   "es": "Halle, Alemania",
+   "fr": "Halle, Allemagne",
+   "de": "Halle, Deutschland",
+   "pt": "Halle, Alemanha",
+   "it": "Halle, Germania"
   },
   "img": "img/m51.webp",
   "credit": "Image: Georg Cantor (Porträt).jpg — Public domain, via Wikimedia Commons",
@@ -1023,17 +2247,41 @@ window.MATH_CORE = [
   "id": "m52",
   "title": {
    "ja": "ヒルベルト",
-   "en": "David Hilbert"
+   "en": "David Hilbert",
+   "ko": "다비트 힐베르트",
+   "zh": "大卫·希尔伯特",
+   "zht": "大衛·希爾伯特",
+   "es": "David Hilbert",
+   "fr": "David Hilbert",
+   "de": "David Hilbert",
+   "pt": "David Hilbert",
+   "it": "David Hilbert"
   },
   "branch": "people",
   "year": 1862,
   "era": {
    "ja": "1862–1943年",
-   "en": "1862–1943"
+   "en": "1862–1943",
+   "ko": "1862–1943년",
+   "zh": "1862–1943年",
+   "zht": "1862–1943年",
+   "es": "1862–1943",
+   "fr": "1862–1943",
+   "de": "1862–1943",
+   "pt": "1862–1943",
+   "it": "1862–1943"
   },
   "place": {
    "ja": "ゲッティンゲン（ドイツ）",
-   "en": "Göttingen, Germany"
+   "en": "Göttingen, Germany",
+   "ko": "독일 괴팅겐",
+   "zh": "德国哥廷根",
+   "zht": "德國哥廷根",
+   "es": "Gotinga, Alemania",
+   "fr": "Göttingen, Allemagne",
+   "de": "Göttingen, Deutschland",
+   "pt": "Göttingen, Alemanha",
+   "it": "Gottinga, Germania"
   },
   "img": "img/m52.webp",
   "credit": "Image: Hilbert.jpg — Public domain, via Wikimedia Commons",
@@ -1043,17 +2291,41 @@ window.MATH_CORE = [
   "id": "m53",
   "title": {
    "ja": "チューリング",
-   "en": "Alan Turing"
+   "en": "Alan Turing",
+   "ko": "앨런 튜링",
+   "zh": "艾伦·图灵",
+   "zht": "艾倫·圖靈",
+   "es": "Alan Turing",
+   "fr": "Alan Turing",
+   "de": "Alan Turing",
+   "pt": "Alan Turing",
+   "it": "Alan Turing"
   },
   "branch": "people",
   "year": 1912,
   "era": {
    "ja": "1912–1954年",
-   "en": "1912–1954"
+   "en": "1912–1954",
+   "ko": "1912–1954년",
+   "zh": "1912–1954年",
+   "zht": "1912–1954年",
+   "es": "1912–1954",
+   "fr": "1912–1954",
+   "de": "1912–1954",
+   "pt": "1912–1954",
+   "it": "1912–1954"
   },
   "place": {
    "ja": "ケンブリッジ／ブレッチリー・パーク（イギリス）",
-   "en": "Cambridge / Bletchley Park, Britain"
+   "en": "Cambridge / Bletchley Park, Britain",
+   "ko": "영국 케임브리지 / 블레츨리 파크",
+   "zh": "英国剑桥 / 布莱切利园",
+   "zht": "英國劍橋 / 布萊切利園",
+   "es": "Cambridge / Bletchley Park, Gran Bretaña",
+   "fr": "Cambridge / Bletchley Park, Grande-Bretagne",
+   "de": "Cambridge / Bletchley Park, Großbritannien",
+   "pt": "Cambridge / Bletchley Park, Grã-Bretanha",
+   "it": "Cambridge / Bletchley Park, Gran Bretagna"
   },
   "img": "img/m53.webp",
   "credit": "Image: Alan turing header.jpg — Public domain, Elliott & Fry, via Wikimedia Commons",
@@ -1063,17 +2335,41 @@ window.MATH_CORE = [
   "id": "m54",
   "title": {
    "ja": "フォン・ノイマン",
-   "en": "John von Neumann"
+   "en": "John von Neumann",
+   "ko": "존 폰 노이만",
+   "zh": "约翰·冯·诺伊曼",
+   "zht": "約翰·馮·諾伊曼",
+   "es": "John von Neumann",
+   "fr": "John von Neumann",
+   "de": "John von Neumann",
+   "pt": "John von Neumann",
+   "it": "John von Neumann"
   },
   "branch": "people",
   "year": 1903,
   "era": {
    "ja": "1903–1957年",
-   "en": "1903–1957"
+   "en": "1903–1957",
+   "ko": "1903–1957년",
+   "zh": "1903–1957年",
+   "zht": "1903–1957年",
+   "es": "1903–1957",
+   "fr": "1903–1957",
+   "de": "1903–1957",
+   "pt": "1903–1957",
+   "it": "1903–1957"
   },
   "place": {
    "ja": "ブダペスト→プリンストン（アメリカ）",
-   "en": "Budapest → Princeton, USA"
+   "en": "Budapest → Princeton, USA",
+   "ko": "부다페스트 → 미국 프린스턴",
+   "zh": "布达佩斯 → 美国普林斯顿",
+   "zht": "布達佩斯 → 美國普林斯頓",
+   "es": "Budapest → Princeton, EE. UU.",
+   "fr": "Budapest → Princeton, États-Unis",
+   "de": "Budapest → Princeton, USA",
+   "pt": "Budapeste → Princeton, EUA",
+   "it": "Budapest → Princeton, USA"
   },
   "img": "img/m54.webp",
   "credit": "Image: JohnvonNeumann-LosAlamos.gif — Attribution, LANL, via Wikimedia Commons",
@@ -1083,17 +2379,41 @@ window.MATH_CORE = [
   "id": "m55",
   "title": {
    "ja": "グロタンディーク",
-   "en": "Alexander Grothendieck"
+   "en": "Alexander Grothendieck",
+   "ko": "알렉산더 그로텐디크",
+   "zh": "亚历山大·格罗滕迪克",
+   "zht": "亞歷山大·格羅滕迪克",
+   "es": "Alexander Grothendieck",
+   "fr": "Alexander Grothendieck",
+   "de": "Alexander Grothendieck",
+   "pt": "Alexander Grothendieck",
+   "it": "Alexander Grothendieck"
   },
   "branch": "people",
   "year": 1928,
   "era": {
    "ja": "1928–2014年",
-   "en": "1928–2014"
+   "en": "1928–2014",
+   "ko": "1928–2014년",
+   "zh": "1928–2014年",
+   "zht": "1928–2014年",
+   "es": "1928–2014",
+   "fr": "1928–2014",
+   "de": "1928–2014",
+   "pt": "1928–2014",
+   "it": "1928–2014"
   },
   "place": {
    "ja": "パリ／IHÉS（フランス）",
-   "en": "Paris / IHÉS, France"
+   "en": "Paris / IHÉS, France",
+   "ko": "프랑스 파리 / IHÉS",
+   "zh": "法国巴黎 / IHÉS",
+   "zht": "法國巴黎 / IHÉS",
+   "es": "París / IHÉS, Francia",
+   "fr": "Paris / IHÉS, France",
+   "de": "Paris / IHÉS, Frankreich",
+   "pt": "Paris / IHÉS, França",
+   "it": "Parigi / IHÉS, Francia"
   },
   "img": "img/m55.webp",
   "credit": "Image: Alexander Grothendieck.jpg — CC BY-SA 2.0 de, Konrad Jacobs, Erlangen, Copyright by MFO, via Wikimedia Commons",
@@ -1103,17 +2423,41 @@ window.MATH_CORE = [
   "id": "m56",
   "title": {
    "ja": "ゲーデル",
-   "en": "Kurt Gödel"
+   "en": "Kurt Gödel",
+   "ko": "쿠르트 괴델",
+   "zh": "库尔特·哥德尔",
+   "zht": "庫爾特·哥德爾",
+   "es": "Kurt Gödel",
+   "fr": "Kurt Gödel",
+   "de": "Kurt Gödel",
+   "pt": "Kurt Gödel",
+   "it": "Kurt Gödel"
   },
   "branch": "people",
   "year": 1906,
   "era": {
    "ja": "1906–1978年",
-   "en": "1906–1978"
+   "en": "1906–1978",
+   "ko": "1906–1978년",
+   "zh": "1906–1978年",
+   "zht": "1906–1978年",
+   "es": "1906–1978",
+   "fr": "1906–1978",
+   "de": "1906–1978",
+   "pt": "1906–1978",
+   "it": "1906–1978"
   },
   "place": {
    "ja": "ウィーン→プリンストン（アメリカ）",
-   "en": "Vienna → Princeton, USA"
+   "en": "Vienna → Princeton, USA",
+   "ko": "빈 → 미국 프린스턴",
+   "zh": "维也纳 → 美国普林斯顿",
+   "zht": "維也納 → 美國普林斯頓",
+   "es": "Viena → Princeton, EE. UU.",
+   "fr": "Vienne → Princeton, États-Unis",
+   "de": "Wien → Princeton, USA",
+   "pt": "Viena → Princeton, EUA",
+   "it": "Vienna → Princeton, USA"
   },
   "img": "img/m56.webp",
   "credit": "Image: Kurt gödel.jpg — Public domain, via Wikimedia Commons",
@@ -1123,16 +2467,40 @@ window.MATH_CORE = [
   "id": "m57",
   "title": {
    "en": "P versus NP Problem",
+   "ko": "P 대 NP 문제",
+   "zh": "P与NP问题",
+   "zht": "P與NP問題",
+   "es": "El problema P frente a NP",
+   "fr": "Le problème P versus NP",
+   "de": "Das P-gegen-NP-Problem",
+   "pt": "O problema P versus NP",
+   "it": "Il problema P contro NP",
    "ja": "P対NP問題"
   },
   "branch": "discrete",
   "year": 1971,
   "era": {
    "en": "1971",
+   "ko": "1971년",
+   "zh": "1971年",
+   "zht": "1971年",
+   "es": "1971",
+   "fr": "1971",
+   "de": "1971",
+   "pt": "1971",
+   "it": "1971",
    "ja": "1971年"
   },
   "place": {
    "en": "Toronto, Canada (Cook's university)",
+   "ko": "캐나다 토론토 (쿡의 대학)",
+   "zh": "加拿大多伦多（库克的大学）",
+   "zht": "加拿大多倫多（庫克的大學）",
+   "es": "Toronto, Canadá (la universidad de Cook)",
+   "fr": "Toronto, Canada (l'université de Cook)",
+   "de": "Toronto, Kanada (Cooks Universität)",
+   "pt": "Toronto, Canadá (a universidade de Cook)",
+   "it": "Toronto, Canada (l'università di Cook)",
    "ja": "カナダ・トロント（クックの所属先）"
   },
   "img": "img/m57.webp",
@@ -1143,16 +2511,40 @@ window.MATH_CORE = [
   "id": "m58",
   "title": {
    "en": "The Hodge Conjecture",
+   "ko": "호지 추측",
+   "zh": "霍奇猜想",
+   "zht": "霍奇猜想",
+   "es": "La conjetura de Hodge",
+   "fr": "La conjecture de Hodge",
+   "de": "Die Hodge-Vermutung",
+   "pt": "A conjectura de Hodge",
+   "it": "La congettura di Hodge",
    "ja": "ホッジ予想"
   },
   "branch": "geometry",
   "year": 1950,
   "era": {
    "en": "1950",
+   "ko": "1950년",
+   "zh": "1950年",
+   "zht": "1950年",
+   "es": "1950",
+   "fr": "1950",
+   "de": "1950",
+   "pt": "1950",
+   "it": "1950",
    "ja": "1950年"
   },
   "place": {
    "en": "Cambridge, Massachusetts, USA (International Congress of Mathematicians)",
+   "ko": "미국 매사추세츠 케임브리지 (국제수학자대회)",
+   "zh": "美国马萨诸塞州剑桥（国际数学家大会）",
+   "zht": "美國麻薩諸塞州劍橋（國際數學家大會）",
+   "es": "Cambridge, Massachusetts, EE. UU. (Congreso Internacional de Matemáticos)",
+   "fr": "Cambridge, Massachusetts, États-Unis (Congrès international des mathématiciens)",
+   "de": "Cambridge, Massachusetts, USA (Internationaler Mathematikerkongress)",
+   "pt": "Cambridge, Massachusetts, EUA (Congresso Internacional de Matemáticos)",
+   "it": "Cambridge, Massachusetts, USA (Congresso internazionale dei matematici)",
    "ja": "アメリカ・ケンブリッジ（国際数学者会議）"
   },
   "img": "img/m58.webp",
@@ -1163,16 +2555,40 @@ window.MATH_CORE = [
   "id": "m59",
   "title": {
    "en": "The Birch and Swinnerton-Dyer Conjecture",
+   "ko": "버치–스위너턴다이어 추측",
+   "zh": "伯奇与斯温纳顿-戴尔猜想",
+   "zht": "伯奇與斯溫納頓-戴爾猜想",
+   "es": "La conjetura de Birch y Swinnerton-Dyer",
+   "fr": "La conjecture de Birch et Swinnerton-Dyer",
+   "de": "Die Vermutung von Birch und Swinnerton-Dyer",
+   "pt": "A conjectura de Birch e Swinnerton-Dyer",
+   "it": "La congettura di Birch e Swinnerton-Dyer",
    "ja": "バーチ＝スウィンナートン・ダイアー予想"
   },
   "branch": "number",
   "year": 1960,
   "era": {
    "en": "Early 1960s",
+   "ko": "1960년대 초반",
+   "zh": "20世纪60年代初",
+   "zht": "1960年代初",
+   "es": "Principios de los años 1960",
+   "fr": "Début des années 1960",
+   "de": "Frühe 1960er Jahre",
+   "pt": "Início dos anos 1960",
+   "it": "Inizio degli anni Sessanta",
    "ja": "1960年代前半"
   },
   "place": {
    "en": "University of Cambridge, England",
+   "ko": "영국 케임브리지 대학교",
+   "zh": "英国剑桥大学",
+   "zht": "英國劍橋大學",
+   "es": "Universidad de Cambridge, Inglaterra",
+   "fr": "Université de Cambridge, Angleterre",
+   "de": "University of Cambridge, England",
+   "pt": "Universidade de Cambridge, Inglaterra",
+   "it": "Università di Cambridge, Inghilterra",
    "ja": "イギリス・ケンブリッジ大学"
   },
   "img": "img/m59.webp",
@@ -1183,16 +2599,40 @@ window.MATH_CORE = [
   "id": "m60",
   "title": {
    "en": "Yang–Mills Theory and the Mass Gap",
+   "ko": "양–밀스 이론과 질량 간극",
+   "zh": "杨–米尔斯理论与质量间隙",
+   "zht": "楊–米爾斯理論與質量間隙",
+   "es": "La teoría de Yang–Mills y el salto de masa",
+   "fr": "La théorie de Yang–Mills et le saut de masse",
+   "de": "Yang–Mills-Theorie und die Massenlücke",
+   "pt": "A teoria de Yang–Mills e o hiato de massa",
+   "it": "La teoria di Yang–Mills e il gap di massa",
    "ja": "ヤン＝ミルズ理論と質量ギャップ"
   },
   "branch": "geometry",
   "year": 1954,
   "era": {
    "en": "1954",
+   "ko": "1954년",
+   "zh": "1954年",
+   "zht": "1954年",
+   "es": "1954",
+   "fr": "1954",
+   "de": "1954",
+   "pt": "1954",
+   "it": "1954",
    "ja": "1954年"
   },
   "place": {
    "en": "Brookhaven National Laboratory, USA (Yang)",
+   "ko": "미국 브룩헤이븐 국립연구소 (양)",
+   "zh": "美国布鲁克海文国家实验室（杨振宁）",
+   "zht": "美國布魯克海文國家實驗室（楊振寧）",
+   "es": "Laboratorio Nacional de Brookhaven, EE. UU. (Yang)",
+   "fr": "Laboratoire national de Brookhaven, États-Unis (Yang)",
+   "de": "Brookhaven National Laboratory, USA (Yang)",
+   "pt": "Laboratório Nacional de Brookhaven, EUA (Yang)",
+   "it": "Brookhaven National Laboratory, USA (Yang)",
    "ja": "アメリカ・ブルックヘブン国立研究所（ヤン）"
   },
   "img": "img/m60.webp",
@@ -1203,16 +2643,40 @@ window.MATH_CORE = [
   "id": "m61",
   "title": {
    "en": "Navier–Stokes Existence and Smoothness",
+   "ko": "나비에–스토크스 존재성과 매끄러움",
+   "zh": "纳维–斯托克斯存在性与光滑性",
+   "zht": "納維–斯托克斯存在性與光滑性",
+   "es": "Existencia y suavidad de Navier–Stokes",
+   "fr": "Existence et régularité de Navier–Stokes",
+   "de": "Navier–Stokes: Existenz und Glattheit",
+   "pt": "Existência e suavidade de Navier–Stokes",
+   "it": "Esistenza e regolarità di Navier–Stokes",
    "ja": "ナビエ＝ストークス方程式"
   },
   "branch": "analysis",
   "year": 1822,
   "era": {
    "en": "1822",
+   "ko": "1822년",
+   "zh": "1822年",
+   "zht": "1822年",
+   "es": "1822",
+   "fr": "1822",
+   "de": "1822",
+   "pt": "1822",
+   "it": "1822",
    "ja": "1822年"
   },
   "place": {
    "en": "France (Navier) / England (Stokes)",
+   "ko": "프랑스 (나비에) / 잉글랜드 (스토크스)",
+   "zh": "法国（纳维）/ 英格兰（斯托克斯）",
+   "zht": "法國（納維）/ 英格蘭（斯托克斯）",
+   "es": "Francia (Navier) / Inglaterra (Stokes)",
+   "fr": "France (Navier) / Angleterre (Stokes)",
+   "de": "Frankreich (Navier) / England (Stokes)",
+   "pt": "França (Navier) / Inglaterra (Stokes)",
+   "it": "Francia (Navier) / Inghilterra (Stokes)",
    "ja": "フランス（ナビエ）／イギリス（ストークス）"
   },
   "img": "img/m61.webp",
@@ -1223,16 +2687,40 @@ window.MATH_CORE = [
   "id": "m62",
   "title": {
    "en": "The Collatz Conjecture",
+   "ko": "콜라츠 추측",
+   "zh": "科拉茨猜想",
+   "zht": "科拉茨猜想",
+   "es": "La conjetura de Collatz",
+   "fr": "La conjecture de Collatz",
+   "de": "Die Collatz-Vermutung",
+   "pt": "A conjectura de Collatz",
+   "it": "La congettura di Collatz",
    "ja": "コラッツ予想"
   },
   "branch": "number",
   "year": 1937,
   "era": {
    "en": "1937",
+   "ko": "1937년",
+   "zh": "1937年",
+   "zht": "1937年",
+   "es": "1937",
+   "fr": "1937",
+   "de": "1937",
+   "pt": "1937",
+   "it": "1937",
    "ja": "1937年"
   },
   "place": {
    "en": "Germany",
+   "ko": "독일",
+   "zh": "德国",
+   "zht": "德國",
+   "es": "Alemania",
+   "fr": "Allemagne",
+   "de": "Deutschland",
+   "pt": "Alemanha",
+   "it": "Germania",
    "ja": "ドイツ"
   },
   "img": "img/m62.webp",
@@ -1243,16 +2731,40 @@ window.MATH_CORE = [
   "id": "m63",
   "title": {
    "en": "Goldbach's Conjecture",
+   "ko": "골드바흐 추측",
+   "zh": "哥德巴赫猜想",
+   "zht": "哥德巴赫猜想",
+   "es": "La conjetura de Goldbach",
+   "fr": "La conjecture de Goldbach",
+   "de": "Die Goldbachsche Vermutung",
+   "pt": "A conjectura de Goldbach",
+   "it": "La congettura di Goldbach",
    "ja": "ゴールドバッハ予想"
   },
   "branch": "number",
   "year": 1742,
   "era": {
    "en": "1742",
+   "ko": "1742년",
+   "zh": "1742年",
+   "zht": "1742年",
+   "es": "1742",
+   "fr": "1742",
+   "de": "1742",
+   "pt": "1742",
+   "it": "1742",
    "ja": "1742年"
   },
   "place": {
    "en": "Moscow (letter to Euler)",
+   "ko": "모스크바 (오일러에게 보낸 편지)",
+   "zh": "莫斯科（致欧拉的信）",
+   "zht": "莫斯科（致歐拉的信）",
+   "es": "Moscú (carta a Euler)",
+   "fr": "Moscou (lettre à Euler)",
+   "de": "Moskau (Brief an Euler)",
+   "pt": "Moscou (carta a Euler)",
+   "it": "Mosca (lettera a Eulero)",
    "ja": "モスクワ（オイラーへの手紙）"
   },
   "img": "img/m63.webp",
@@ -1263,16 +2775,40 @@ window.MATH_CORE = [
   "id": "m64",
   "title": {
    "en": "The Twin Prime Conjecture",
+   "ko": "쌍둥이 소수 추측",
+   "zh": "孪生素数猜想",
+   "zht": "孿生質數猜想",
+   "es": "La conjetura de los primos gemelos",
+   "fr": "La conjecture des nombres premiers jumeaux",
+   "de": "Die Primzahlzwillings-Vermutung",
+   "pt": "A conjectura dos primos gêmeos",
+   "it": "La congettura dei numeri primi gemelli",
    "ja": "双子素数予想"
   },
   "branch": "number",
   "year": 1849,
   "era": {
    "en": "1849",
+   "ko": "1849년",
+   "zh": "1849年",
+   "zht": "1849年",
+   "es": "1849",
+   "fr": "1849",
+   "de": "1849",
+   "pt": "1849",
+   "it": "1849",
    "ja": "1849年"
   },
   "place": {
    "en": "France",
+   "ko": "프랑스",
+   "zh": "法国",
+   "zht": "法國",
+   "es": "Francia",
+   "fr": "France",
+   "de": "Frankreich",
+   "pt": "França",
+   "it": "Francia",
    "ja": "フランス"
   },
   "img": "img/m64.webp",
@@ -1283,16 +2819,40 @@ window.MATH_CORE = [
   "id": "m65",
   "title": {
    "en": "Topology: Seeing by Holes",
+   "ko": "위상수학: 구멍으로 보다",
+   "zh": "拓扑学：以孔洞看形状",
+   "zht": "拓撲學：以孔洞看形狀",
+   "es": "Topología: ver por los agujeros",
+   "fr": "La topologie : voir par les trous",
+   "de": "Topologie: Sehen nach Löchern",
+   "pt": "Topologia: ver pelos buracos",
+   "it": "Topologia: vedere dai buchi",
    "ja": "トポロジーという見方"
   },
   "branch": "geometry",
   "year": 1750,
   "era": {
    "en": "1750",
+   "ko": "1750년",
+   "zh": "1750年",
+   "zht": "1750年",
+   "es": "1750",
+   "fr": "1750",
+   "de": "1750",
+   "pt": "1750",
+   "it": "1750",
    "ja": "1750年"
   },
   "place": {
    "en": "Berlin (Euler's letter)",
+   "ko": "베를린 (오일러의 편지)",
+   "zh": "柏林（欧拉的信）",
+   "zht": "柏林（歐拉的信）",
+   "es": "Berlín (carta de Euler)",
+   "fr": "Berlin (lettre d'Euler)",
+   "de": "Berlin (Eulers Brief)",
+   "pt": "Berlim (carta de Euler)",
+   "it": "Berlino (lettera di Eulero)",
    "ja": "ベルリン（オイラーの手紙）"
   },
   "img": "img/m65.webp",
