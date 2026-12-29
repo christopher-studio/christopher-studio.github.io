@@ -533,10 +533,41 @@ function trackForeground(p) {
    requests (font CSS, cache-busted polls): the stored copy found
    is the same one either way, only the common path gets cheap. */
 function matchStored(req) {
-  return caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return caches.match(req, { ignoreSearch: true });
+  /* Cache-scoped match (nav-freeze fix, 2026-12-29): a global
+     caches.match() searches EVERY cache in the origin, including
+     the cross-origin media cache whose limit is 100,000 entries —
+     so each of the dozens of requests behind one page move paid a
+     multi-cache scan before it could be served, which is a large
+     part of why a tap sat frozen on the current page. Every byte
+     this worker stores lands in exactly one cache, chosen by
+     origin (same-origin -> CORE, cross-origin -> XDOM; the put
+     paths above and below are the only writers), so the match now
+     opens that one cache and looks there only. The ignoreSearch
+     fallback keeps its original job — the few query-carrying
+     requests (font CSS, cache-busted polls) — and runs only for
+     those: a query-less miss is a real miss and goes to the
+     network instead of scanning the whole library to prove it. */
+  var url;
+  try { url = new URL(typeof req === "string" ? req : req.url); } catch (e) { url = null; }
+  var name = (url && url.origin === self.location.origin) ? CORE : XDOM;
+  return openCacheMemo(name).then(function (c) {
+    return c.match(req).then(function (hit) {
+      if (hit) return hit;
+      if (url && url.search) return c.match(req, { ignoreSearch: true });
+      return undefined;
+    });
   });
+}
+
+/* The opened Cache objects are memoised for the worker's lifetime:
+   caches.open() itself is not free, and matchStored sits on the
+   path of every request the worker serves. A new worker (update,
+   restart) starts with an empty memo, so a replaced cache is
+   never held past its worker. */
+var __cacheMemo = {};
+function openCacheMemo(name) {
+  if (!__cacheMemo[name]) __cacheMemo[name] = caches.open(name);
+  return __cacheMemo[name];
 }
 
 function networkFirst(ev, req) {
