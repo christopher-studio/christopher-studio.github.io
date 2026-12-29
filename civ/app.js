@@ -77,8 +77,22 @@ function renderChips(){
   };
   mk("all", T.all);
   STAGES.forEach(function(s){ mk(s[0], lang==="ja"? s[1] : s[2]); });
+  renderStageSummary();
 }
 document.getElementById("q").addEventListener("input", function(e){ curQ = e.target.value.trim().toLowerCase(); renderWall(); renderTree(); });
+// filter fold (2026-12-29): stage chips start folded behind a one-line summary row.
+var stageOpen = false;
+var stageToggleEl = document.getElementById("stageToggle");
+function renderStageSummary(){
+  var cnt = curStage === "all" ? NODES.length : NODES.filter(function(n){ return n.stage === curStage; }).length;
+  var label = curStage === "all" ? T.all : stageName[curStage];
+  document.getElementById("stageSummary").innerHTML = esc(T.stage) + ": " + (curStage !== "all" ? sdot(curStage) : "") + esc(label) + " (" + cnt + ")";
+}
+stageToggleEl.addEventListener("click", function(){
+  stageOpen = !stageOpen;
+  chipsBox.style.display = stageOpen ? "flex" : "none";
+  stageToggleEl.setAttribute("aria-expanded", stageOpen ? "true" : "false");
+});
 function matchQ(n){
   if (!curQ) return true;
   return (n.ja + " " + n.en + " " + n.tagJa + " " + n.tagEn).toLowerCase().indexOf(curQ) >= 0;
