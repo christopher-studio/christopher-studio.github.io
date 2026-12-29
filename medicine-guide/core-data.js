@@ -2183,6 +2183,8 @@ return out;
       if(lens9 && (lens9.etym || lens9.adme)) h += '<div class="d-sec"><h3>'+esc(t("viewpointT"))+'</h3><p>'+esc(L(lens9.etym || lens9.adme))+'</p></div>';
       var soc9 = (window.__SOCLENS__ || {})["i:" + g.id];
       if(soc9 && soc9.soc) h += '<div class="d-sec soc-lens"><h3>'+esc(ST("stSoc"))+'</h3><p>'+esc(L(soc9.soc))+'</p></div>';
+      var epi9 = (window.__EPILENS__ || {})["i:" + g.id];
+      if(epi9 && epi9.epi) h += '<div class="d-sec epi-lens"><h3>'+esc(ST("stEpi"))+'</h3><p>'+esc(L(epi9.epi))+'</p></div>';
 
       /* 10 買える商品 */
       h += '<div class="d-sec" id="d-prod"><h3>'+esc(t("availT"))+'</h3>';
@@ -2857,7 +2859,7 @@ return out;
     var extraMerged = { detail: false, guide: false, supp: false, qbank: false, ing: false, core: false, selfcare: false, harmred: false };
     var extraPromise = {};
     var EXTRA_FILES = {
-      detail: ["lens.js", "lawlens.js", "soclens.js", "flipside-data.js", "pkgimg.js"],
+      detail: ["lens.js", "lawlens.js", "soclens.js", "epilens.js", "flipside-data.js", "pkgimg.js"],
       guide: ["guide.js"],
       supp: ["supp.js", "suppimg.js"],
       qbank: ["qbank-i18n.js"],
@@ -3543,7 +3545,7 @@ return out;
       stMech:{ja:"どう効くか",en:"How it works",ko:"어떻게 작용하나요",es:"Cómo actúa",fr:"Comment ça agit",zh:"作用方式",zht:"作用方式",pt:"Como funciona",de:"So wirkt es",it:"Come funziona"},
       stNote:{ja:"注意ポイント",en:"Watch out for",ko:"주의 포인트",es:"Precauciones",fr:"Points de vigilance",zh:"注意事项",zht:"注意事項",pt:"Pontos de atenção",de:"Vorsicht bei",it:"Attenzione a"},
       stAdme:{ja:"体の中の旅（吸収から排泄まで）",en:"Journey through the body (absorption to excretion)",ko:"몸속 여행 (흡수부터 배설까지)",es:"El viaje por el cuerpo (de la absorción a la excreción)",fr:"Le voyage dans le corps (de l'absorption à l'excrétion)",zh:"体内之旅（从吸收到排泄）",zht:"體內之旅（從吸收到排泄）",pt:"A viagem pelo corpo (da absorção à excreção)",de:"Die Reise durch den Körper (von der Aufnahme bis zur Ausscheidung)",it:"Il viaggio nel corpo (dall'assorbimento all'escrezione)"},
-      stSoc:{"ja": "社会学の視点", "en": "A Sociology Lens", "ko": "사회학의 시점", "zh": "社会学的视角", "zht": "社會學的視角", "es": "Una mirada sociológica", "fr": "Un regard sociologique", "de": "Ein soziologischer Blick", "pt": "Um olhar sociológico", "it": "Uno sguardo sociologico"}, stLaw:{ja:"法学の視点",en:"A legal perspective",ko:"법학의 관점",es:"Perspectiva jurídica",fr:"Perspective juridique",zh:"法学视角",zht:"法學視角",pt:"Perspectiva jurídica",de:"Juristische Perspektive",it:"Prospettiva giuridica"},
+      stSoc:{"ja": "社会学の視点", "en": "A Sociology Lens", "ko": "사회학의 시점", "zh": "社会学的视角", "zht": "社會學的視角", "es": "Una mirada sociológica", "fr": "Un regard sociologique", "de": "Ein soziologischer Blick", "pt": "Um olhar sociológico", "it": "Uno sguardo sociologico"}, stEpi:{"ja": "疫学の視点", "en": "An Epidemiology Lens", "ko": "역학의 시점", "zh": "流行病学视角", "zht": "流行病學視角", "es": "Una mirada epidemiológica", "fr": "Un regard épidémiologique", "de": "Ein epidemiologischer Blick", "pt": "Um olhar epidemiológico", "it": "Uno sguardo epidemiologico"}, stLaw:{ja:"法学の視点",en:"A legal perspective",ko:"법학의 관점",es:"Perspectiva jurídica",fr:"Perspective juridique",zh:"法学视角",zht:"法學視角",pt:"Perspectiva jurídica",de:"Juristische Perspektive",it:"Prospettiva giuridica"},
       stEtym:{ja:"名前の由来",en:"Where the name comes from",ko:"이름의 유래",es:"Origen del nombre",fr:"Origine du nom",zh:"名称的由来",zht:"名稱的由來",pt:"Origem do nome",de:"Woher der Name kommt",it:"Origine del nome"},
       stChain:{ja:"構造から性質へ（3段のつながり）",en:"From structure to property (the 3-step chain)",ko:"구조에서 성질로 (3단계 연결)",zh:"从结构到性质（三步链条）",zht:"從結構到性質（三步鏈條）",es:"De la estructura a la propiedad (la cadena en 3 pasos)",fr:"De la structure à la propriété (la chaîne en 3 étapes)",de:"Von der Struktur zur Eigenschaft (die 3-Schritte-Kette)",pt:"Da estrutura à propriedade (a cadeia em 3 passos)",it:"Dalla struttura alla proprietà (la catena in 3 passi)"},
       stTerm:{ja:"作用点・標的（専門用語）",en:"Site / target of action (specialist term)",ko:"작용점·표적(전문 용어)",es:"Sitio / diana de acción (término especializado)",fr:"Site / cible d'action (terme spécialisé)",zh:"作用点／靶点（专业术语）",zht:"作用點／靶點（專業術語）",pt:"Local / alvo de ação (termo especializado)",de:"Wirkort / Ziel (Fachbegriff)",it:"Sito / bersaglio d'azione (termine specialistico)"},
@@ -3655,6 +3657,10 @@ return out;
       var d = (window.__SOCLENS__ || {})[key]; if(!d || !d.soc) return "";
       return '<div class="st-sec st-lens st-soc"><span class="st-lbl">' + esc(ST("stSoc")) + '</span><p>' + esc(L(d.soc)) + '</p></div>';
     }
+    function studyEpiHtml(key){
+      var d = (window.__EPILENS__ || {})[key]; if(!d || !d.epi) return "";
+      return '<div class="st-sec st-lens st-epi"><span class="st-lbl">' + esc(ST("stEpi")) + '</span><p>' + esc(L(d.epi)) + '</p></div>';
+    }
     var PD_LINE_44 = {"prodrug":{"ja":"プロドラッグ（体内で「{of}」に変わって効く）","en":"Prodrug (becomes {of} in the body, which does the work)","ko":"프로드러그(체내에서 '{of}'(으)로 바뀌어 작용)","es":"Profármaco (se convierte en {of} en el cuerpo, que es el que actúa)","fr":"Prodrogue (devient {of} dans le corps, qui est le principe actif)","zh":"前药（在体内转化为“{of}”后起效）","zht":"前藥（在體內轉化為「{of}」後起效）","pt":"Pró-fármaco (converte-se em {of} no corpo, que é quem atua)","de":"Prodrug (wird im Körper zu {of}, das dann wirkt)","it":"Profarmaco (si converte in {of} nel corpo, che è il principio attivo)"},"metabolite":{"ja":"「{of}」の活性代謝物（親化合物が体内で変わった姿）","en":"The active metabolite of {of} (what the parent compound becomes in the body)","ko":"'{of}'의 활성 대사체(모화합물이 체내에서 바뀐 형태)","es":"El metabolito activo de {of} (la forma en que se convierte el compuesto original en el cuerpo)","fr":"Le métabolite actif de {of} (la forme que prend le composé parent dans le corps)","zh":"“{of}”的活性代谢物（母体化合物在体内的转化形态）","zht":"「{of}」的活性代謝物（母體化合物在體內的轉化形態）","pt":"O metabolito ativo de {of} (a forma que o composto original assume no corpo)","de":"Der aktive Metabolit von {of} (die Form, die die Ausgangsverbindung im Körper annimmt)","it":"Il metabolita attivo di {of} (la forma che il composto originale assume nel corpo)"},"hasmetabolite":{"ja":"活性代謝物「{of}」を持つ（効きの一部は代謝物が担う）","en":"Has the active metabolite {of} (part of the effect comes from the metabolite)","ko":"활성 대사체 '{of}'을(를) 가집니다(효과의 일부는 대사체가 담당)","es":"Tiene el metabolito activo {of} (parte del efecto proviene del metabolito)","fr":"Possède le métabolite actif {of} (une partie de l'effet vient du métabolite)","zh":"具有活性代谢物“{of}”（部分效果由代谢物承担）","zht":"具有活性代謝物「{of}」（部分效果由代謝物承擔）","pt":"Possui o metabolito ativo {of} (parte do efeito vem do metabolito)","de":"Hat den aktiven Metaboliten {of} (ein Teil der Wirkung stammt vom Metaboliten)","it":"Ha il metabolita attivo {of} (parte dell'effetto deriva dal metabolita)"},"toxic":{"ja":"毒性代謝物「{of}」を生じる（過量で問題になる）","en":"Forms the toxic metabolite {of} (a problem in overdose)","ko":"독성 대사체 '{of}'을(를) 생성합니다(과량 시 문제가 됨)","es":"Forma el metabolito tóxico {of} (un problema en sobredosis)","fr":"Forme le métabolite toxique {of} (un problème en cas de surdosage)","zh":"会生成毒性代谢物“{of}”（过量时出问题）","zht":"會生成毒性代謝物「{of}」（過量時出問題）","pt":"Forma o metabolito tóxico {of} (um problema em sobredose)","de":"Bildet den toxischen Metaboliten {of} (ein Problem bei Überdosierung)","it":"Forma il metabolita tossico {of} (un problema in caso di sovradosaggio)"},"prohormone":{"ja":"プロホルモン（体内で活性型「{of}」に変わる）","en":"Prohormone (converted in the body to the active form, {of})","ko":"프로호르몬(체내에서 활성형 '{of}'(으)로 바뀜)","es":"Prohormona (se convierte en el cuerpo en la forma activa, {of})","fr":"Prohormone (convertie dans le corps en forme active, {of})","zh":"激素原（在体内转化为活性型“{of}”）","zht":"激素原（在體內轉化為活性型「{of}」）","pt":"Pró-hormônio (convertido no corpo na forma ativa, {of})","de":"Prohormon (wird im Körper in die aktive Form {of} umgewandelt)","it":"Pro-ormone (convertito nel corpo nella forma attiva, {of})"}};
     function studyTermHtml(g){
       var h = "";
@@ -3679,7 +3685,7 @@ return out;
         + '<div class="cell"><b>' + esc(t("durL")) + '</b><span>' + esc(L(g.dur)) + '</span></div></div></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("avoidT")) + '</span>' + li(LA(g.avoid)) + '</div>'
         + studyTrapBlock(studyTrapsIng(g))
-        + studyLensHtml(key) + studyLawHtml(key) + studySocHtml(key) + studyFlipHtml(key)
+        + studyLensHtml(key) + studyLawHtml(key) + studySocHtml(key) + studyEpiHtml(key) + studyFlipHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>'
         + (g.pop ? '<p><b>' + t("popT") + '</b><br>' + esc(L(g.pop)) + '</p>' : '')
         + (g.long ? '<p><b>' + t("longT") + '</b><br>' + esc(L(g.long)) + '</p>' : '')
@@ -3701,7 +3707,7 @@ return out;
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + (x.dose ? studyDoseHtml(XS(x.dose)) : esc(t("labelCheck"))) + '</div></div>'
         + (caut.length ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span>' + li(caut) + '</div>' : '')
         + studyTrapBlock(studyTrapsX(x))
-        + studyLensHtml(key) + studyLawHtml(key) + studySocHtml(key) + studyFlipHtml(key)
+        + studyLensHtml(key) + studyLawHtml(key) + studySocHtml(key) + studyEpiHtml(key) + studyFlipHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>';
       if(x.pop){
         var rows = [["pregnancy", "popPregL"], ["lactation", "popLactL"], ["child", "popChildL"], ["elderly", "popEldL"]];
