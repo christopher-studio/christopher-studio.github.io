@@ -1337,7 +1337,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1425,7 +1433,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1508,7 +1524,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1592,7 +1616,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1686,7 +1718,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1795,7 +1835,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1898,7 +1946,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -1989,7 +2045,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -2074,7 +2138,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -2158,7 +2230,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本（写真・ブログ発祥）／英語圏でミーム化",
-     "en": "Japan (photo/blog origin), meme-ified in the English-speaking internet"
+     "en": "Japan (photo/blog origin), meme-ified in the English-speaking internet",
+     "ko": "일본 (사진·블로그 발상), 영어권에서 밈화",
+     "es": "Japón (origen: foto/blog), convertido en meme en el internet anglófono",
+     "fr": "Japon (origine photo/blog), devenu un mème sur l'internet anglophone",
+     "zh": "日本（源自照片/博客）／在英语圈被迷因化",
+     "zht": "日本（源自照片/部落格）／在英語圈被迷因化",
+     "pt": "Japão (origem: foto/blog), transformado em meme na internet anglófona",
+     "de": "Japan (Foto-/Blog-Ursprung), im englischsprachigen Internet zum Meme geworden",
+     "it": "Giappone (origine foto/blog), diventato meme nell'internet anglofono"
     }
    },
    "origin": {
@@ -2242,7 +2322,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（英語圏）",
-     "en": "United States (English-speaking internet)"
+     "en": "United States (English-speaking internet)",
+     "ko": "미국 (영어권)",
+     "es": "Estados Unidos (internet anglófono)",
+     "fr": "États-Unis (internet anglophone)",
+     "zh": "美国（英语圈）",
+     "zht": "美國（英語圈）",
+     "pt": "Estados Unidos (internet anglófona)",
+     "de": "Vereinigte Staaten (englischsprachiges Internet)",
+     "it": "Stati Uniti (internet anglofono)"
     }
    },
    "origin": {
@@ -2336,7 +2424,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン（撮影地）",
-     "en": "Spain (photographed in Girona, Catalonia)"
+     "en": "Spain (photographed in Girona, Catalonia)",
+     "ko": "스페인 (촬영지: 카탈루냐 지로나)",
+     "es": "España (fotografiado en Gerona, Cataluña)",
+     "fr": "Espagne (photographié à Gérone, Catalogne)",
+     "zh": "西班牙（拍摄地：加泰罗尼亚赫罗纳）",
+     "zht": "西班牙（拍攝地：加泰隆尼亞赫羅納）",
+     "pt": "Espanha (fotografado em Girona, Catalunha)",
+     "de": "Spanien (fotografiert in Girona, Katalonien)",
+     "it": "Spagna (fotografato a Girona, Catalogna)"
     }
    },
    "origin": {
@@ -2420,7 +2516,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（アリゾナ州）",
-     "en": "United States (Morristown, Arizona)"
+     "en": "United States (Morristown, Arizona)",
+     "ko": "미국 (애리조나주 모리스타운)",
+     "es": "Estados Unidos (Morristown, Arizona)",
+     "fr": "États-Unis (Morristown, Arizona)",
+     "zh": "美国（亚利桑那州莫里斯敦）",
+     "zht": "美國（亞利桑那州莫里斯敦）",
+     "pt": "Estados Unidos (Morristown, Arizona)",
+     "de": "Vereinigte Staaten (Morristown, Arizona)",
+     "it": "Stati Uniti (Morristown, Arizona)"
     }
    },
    "origin": {
@@ -2504,7 +2608,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（フロリダ州）",
-     "en": "United States (Jacksonville, Florida)"
+     "en": "United States (Jacksonville, Florida)",
+     "ko": "미국 (플로리다주 잭슨빌)",
+     "es": "Estados Unidos (Jacksonville, Florida)",
+     "fr": "États-Unis (Jacksonville, Floride)",
+     "zh": "美国（佛罗里达州杰克逊维尔）",
+     "zht": "美國（佛羅里達州傑克遜維爾）",
+     "pt": "Estados Unidos (Jacksonville, Flórida)",
+     "de": "Vereinigte Staaten (Jacksonville, Florida)",
+     "it": "Stati Uniti (Jacksonville, Florida)"
     }
    },
    "origin": {
@@ -2588,7 +2700,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（4chan発）／楽曲はイギリス",
-     "en": "United States (4chan) / song from the United Kingdom"
+     "en": "United States (4chan) / song from the United Kingdom",
+     "ko": "미국 (4chan 발상) / 노래는 영국",
+     "es": "Estados Unidos (4chan) / canción del Reino Unido",
+     "fr": "États-Unis (4chan) / chanson du Royaume-Uni",
+     "zh": "美国（源自4chan）／歌曲来自英国",
+     "zht": "美國（源自4chan）／歌曲來自英國",
+     "pt": "Estados Unidos (4chan) / música do Reino Unido",
+     "de": "Vereinigte Staaten (4chan) / Song aus dem Vereinigten Königreich",
+     "it": "Stati Uniti (4chan) / canzone dal Regno Unito"
     }
    },
    "origin": {
@@ -2672,7 +2792,15 @@ window.NETCULT = {
     "code": "jp-us",
     "label": {
      "ja": "日本×アメリカ（日米合作）",
-     "en": "Japan x United States (cross-cultural collaboration by accident)"
+     "en": "Japan x United States (cross-cultural collaboration by accident)",
+     "ko": "일본 × 미국 (우연한 일미 합작)",
+     "es": "Japón × Estados Unidos (colaboración intercultural accidental)",
+     "fr": "Japon × États-Unis (collaboration interculturelle accidentelle)",
+     "zh": "日本×美国（意外的日美合作）",
+     "zht": "日本×美國（意外的日美合作）",
+     "pt": "Japão × Estados Unidos (colaboração intercultural acidental)",
+     "de": "Japan × Vereinigte Staaten (zufällige japanisch-amerikanische Zusammenarbeit)",
+     "it": "Giappone × Stati Uniti (collaborazione interculturale accidentale)"
     }
    },
    "origin": {
@@ -2756,7 +2884,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（楽曲・初出）／形式はオーストラリアの模倣者が確立",
-     "en": "United States (song and first video); format locked in by Australian imitators"
+     "en": "United States (song and first video); format locked in by Australian imitators",
+     "ko": "미국 (노래와 첫 영상); 형식은 호주 모방자들이 확립",
+     "es": "Estados Unidos (canción y primer vídeo); formato consolidado por imitadores australianos",
+     "fr": "États-Unis (chanson et première vidéo) ; format fixé par des imitateurs australiens",
+     "zh": "美国（歌曲与首支视频）；形式由澳大利亚模仿者确立",
+     "zht": "美國（歌曲與首支影片）；形式由澳洲模仿者確立",
+     "pt": "Estados Unidos (música e primeiro vídeo); formato consolidado por imitadores australianos",
+     "de": "Vereinigte Staaten (Song und erstes Video); Format von australischen Nachahmern etabliert",
+     "it": "Stati Uniti (canzone e primo video); formato consolidato da imitatori australiani"
     }
    },
    "origin": {
@@ -2847,7 +2983,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "アメリカ（番組）×カナダ（猫）",
-     "en": "United States (TV still) x Canada (cat from Ottawa, Ontario)"
+     "en": "United States (TV still) x Canada (cat from Ottawa, Ontario)",
+     "ko": "미국 (TV 장면) × 캐나다 (온타리오주 오타와 출신 고양이)",
+     "es": "Estados Unidos (fotograma de TV) × Canadá (gato de Ottawa, Ontario)",
+     "fr": "États-Unis (image TV) × Canada (chat d'Ottawa, Ontario)",
+     "zh": "美国（电视画面）×加拿大（来自安大略省渥太华的猫）",
+     "zht": "美國（電視畫面）×加拿大（來自安大略省渥太華的貓）",
+     "pt": "Estados Unidos (quadro de TV) × Canadá (gato de Ottawa, Ontário)",
+     "de": "Vereinigte Staaten (TV-Standbild) × Kanada (Katze aus Ottawa, Ontario)",
+     "it": "Stati Uniti (fotogramma TV) × Canada (gatto di Ottawa, Ontario)"
     }
    },
    "origin": {
@@ -2931,7 +3075,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国・英語吹替）",
-     "en": "Anglophone (US, English dub)"
+     "en": "Anglophone (US, English dub)",
+     "ko": "영어권 (미국, 영어 더빙)",
+     "es": "Anglófono (EE. UU., doblaje en inglés)",
+     "fr": "Anglophone (États-Unis, doublage anglais)",
+     "zh": "英语圈（美国，英语配音）",
+     "zht": "英語圈（美國，英語配音）",
+     "pt": "Anglófono (EUA, dublagem em inglês)",
+     "de": "Englischsprachig (USA, englische Synchronisation)",
+     "it": "Anglofono (USA, doppiaggio in inglese)"
     }
    },
    "origin": {
@@ -3041,7 +3193,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（Tumblr発）",
-     "en": "Anglophone (Tumblr origin)"
+     "en": "Anglophone (Tumblr origin)",
+     "ko": "영어권 (Tumblr 발상)",
+     "es": "Anglófono (origen en Tumblr)",
+     "fr": "Anglophone (origine Tumblr)",
+     "zh": "英语圈（源自Tumblr）",
+     "zht": "英語圈（源自Tumblr）",
+     "pt": "Anglófono (origem no Tumblr)",
+     "de": "Englischsprachig (Tumblr-Ursprung)",
+     "it": "Anglofono (origine Tumblr)"
     }
    },
    "origin": {
@@ -3135,7 +3295,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国アニメ／Reddit）",
-     "en": "Anglophone (US animation / Reddit)"
+     "en": "Anglophone (US animation / Reddit)",
+     "ko": "영어권 (미국 애니메이션 / Reddit)",
+     "es": "Anglófono (animación de EE. UU. / Reddit)",
+     "fr": "Anglophone (animation américaine / Reddit)",
+     "zh": "英语圈（美国动画／Reddit）",
+     "zht": "英語圈（美國動畫／Reddit）",
+     "pt": "Anglófono (animação dos EUA / Reddit)",
+     "de": "Englischsprachig (US-Animation / Reddit)",
+     "it": "Anglofono (animazione USA / Reddit)"
     }
    },
    "origin": {
@@ -3229,7 +3397,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国映画発、ネット政治言説へ）",
-     "en": "Anglophone (US film, then online political discourse)"
+     "en": "Anglophone (US film, then online political discourse)",
+     "ko": "영어권 (미국 영화 발상, 이후 온라인 정치 담론으로)",
+     "es": "Anglófono (película de EE. UU., luego discurso político en línea)",
+     "fr": "Anglophone (film américain, puis discours politique en ligne)",
+     "zh": "英语圈（源自美国电影，后进入网络政治话语）",
+     "zht": "英語圈（源自美國電影，後進入網路政治話語）",
+     "pt": "Anglófono (filme dos EUA, depois discurso político online)",
+     "de": "Englischsprachig (US-Film, dann politischer Online-Diskurs)",
+     "it": "Anglofono (film USA, poi discorso politico online)"
     }
    },
    "origin": {
@@ -3324,7 +3500,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国映画マーケティング発）",
-     "en": "Anglophone (US film marketing)"
+     "en": "Anglophone (US film marketing)",
+     "ko": "영어권 (미국 영화 마케팅 발상)",
+     "es": "Anglófono (marketing de una película de EE. UU.)",
+     "fr": "Anglophone (marketing d'un film américain)",
+     "zh": "英语圈（源自美国电影营销）",
+     "zht": "英語圈（源自美國電影行銷）",
+     "pt": "Anglófono (marketing de filme dos EUA)",
+     "de": "Englischsprachig (US-Filmmarketing)",
+     "it": "Anglofono (marketing di un film USA)"
     }
    },
    "origin": {
@@ -3410,7 +3594,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏中心（原作はドイツ映画）",
-     "en": "Anglophone-led (source film is German)"
+     "en": "Anglophone-led (source film is German)",
+     "ko": "영어권 중심 (원작 영화는 독일 영화)",
+     "es": "Liderado por el mundo anglófono (la película original es alemana)",
+     "fr": "Mené par le monde anglophone (le film source est allemand)",
+     "zh": "英语圈主导（原作电影为德国电影）",
+     "zht": "英語圈主導（原作電影為德國電影）",
+     "pt": "Liderado pelo mundo anglófono (o filme de origem é alemão)",
+     "de": "Englischsprachig geprägt (Quellfilm ist deutsch)",
+     "it": "A guida anglofona (il film di origine è tedesco)"
     }
    },
    "origin": {
@@ -3502,7 +3694,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（原作は日本のゲーム）",
-     "en": "Anglophone (source game is Japanese)"
+     "en": "Anglophone (source game is Japanese)",
+     "ko": "영어권 (원작 게임은 일본 게임)",
+     "es": "Anglófono (el juego de origen es japonés)",
+     "fr": "Anglophone (le jeu source est japonais)",
+     "zh": "英语圈（原作游戏为日本游戏）",
+     "zht": "英語圈（原作遊戲為日本遊戲）",
+     "pt": "Anglófono (o jogo de origem é japonês)",
+     "de": "Englischsprachig (Quellspiel ist japanisch)",
+     "it": "Anglofono (il gioco di origine è giapponese)"
     }
    },
    "origin": {
@@ -3597,7 +3797,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国）",
-     "en": "Anglophone (United States)"
+     "en": "Anglophone (United States)",
+     "ko": "영어권 (미국)",
+     "es": "Anglófono (Estados Unidos)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "Anglófono (Estados Unidos)",
+     "de": "Englischsprachig (Vereinigte Staaten)",
+     "it": "Anglofono (Stati Uniti)"
     }
    },
    "origin": {
@@ -3673,7 +3881,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（4chan発、TikTokで拡散）",
-     "en": "Anglophone (4chan origin, TikTok spread)"
+     "en": "Anglophone (4chan origin, TikTok spread)",
+     "ko": "영어권 (4chan 발상, TikTok 확산)",
+     "es": "Anglófono (origen en 4chan, difusión en TikTok)",
+     "fr": "Anglophone (origine 4chan, diffusion sur TikTok)",
+     "zh": "英语圈（源自4chan，在TikTok扩散）",
+     "zht": "英語圈（源自4chan，在TikTok擴散）",
+     "pt": "Anglófono (origem no 4chan, difusão no TikTok)",
+     "de": "Englischsprachig (4chan-Ursprung, Verbreitung über TikTok)",
+     "it": "Anglofono (origine 4chan, diffusione su TikTok)"
     }
    },
    "origin": {
@@ -3757,7 +3973,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（米国YouTube／TikTok）",
-     "en": "Anglophone (US YouTube / TikTok)"
+     "en": "Anglophone (US YouTube / TikTok)",
+     "ko": "영어권 (미국 YouTube / TikTok)",
+     "es": "Anglófono (YouTube / TikTok de EE. UU.)",
+     "fr": "Anglophone (YouTube / TikTok américains)",
+     "zh": "英语圈（美国YouTube／TikTok）",
+     "zht": "英語圈（美國YouTube／TikTok）",
+     "pt": "Anglófono (YouTube / TikTok dos EUA)",
+     "de": "Englischsprachig (US-YouTube / TikTok)",
+     "it": "Anglofono (YouTube / TikTok USA)"
     }
    },
    "origin": {
@@ -3848,7 +4072,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking internet"
+     "en": "Chinese-speaking internet",
+     "ko": "중국어권 인터넷",
+     "es": "Internet de habla china",
+     "fr": "Internet sinophone",
+     "zh": "中文互联网",
+     "zht": "中文網際網路",
+     "pt": "Internet de língua chinesa",
+     "de": "Chinesischsprachiges Internet",
+     "it": "Internet di lingua cinese"
     }
    },
    "origin": {
@@ -3932,7 +4164,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking internet"
+     "en": "Chinese-speaking internet",
+     "ko": "중국어권 인터넷",
+     "es": "Internet de habla china",
+     "fr": "Internet sinophone",
+     "zh": "中文互联网",
+     "zht": "中文網際網路",
+     "pt": "Internet de língua chinesa",
+     "de": "Chinesischsprachiges Internet",
+     "it": "Internet di lingua cinese"
     }
    },
    "origin": {
@@ -4017,7 +4257,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking internet"
+     "en": "Korean-speaking internet",
+     "ko": "한국어권 인터넷",
+     "es": "Internet de habla coreana",
+     "fr": "Internet coréanophone",
+     "zh": "韩语互联网",
+     "zht": "韓語網際網路",
+     "pt": "Internet de língua coreana",
+     "de": "Koreanischsprachiges Internet",
+     "it": "Internet di lingua coreana"
     }
    },
    "origin": {
@@ -4103,7 +4351,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking internet"
+     "en": "Korean-speaking internet",
+     "ko": "한국어권 인터넷",
+     "es": "Internet de habla coreana",
+     "fr": "Internet coréanophone",
+     "zh": "韩语互联网",
+     "zht": "韓語網際網路",
+     "pt": "Internet de língua coreana",
+     "de": "Koreanischsprachiges Internet",
+     "it": "Internet di lingua coreana"
     }
    },
    "origin": {
@@ -4188,7 +4444,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国",
-     "en": "South Korea"
+     "en": "South Korea",
+     "ko": "한국",
+     "es": "Corea del Sur",
+     "fr": "Corée du Sud",
+     "zh": "韩国",
+     "zht": "韓國",
+     "pt": "Coreia do Sul",
+     "de": "Südkorea",
+     "it": "Corea del Sud"
     }
    },
    "origin": {
@@ -4280,7 +4544,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン",
-     "en": "Spain"
+     "en": "Spain",
+     "ko": "스페인",
+     "es": "España",
+     "fr": "Espagne",
+     "zh": "西班牙",
+     "zht": "西班牙",
+     "pt": "Espanha",
+     "de": "Spanien",
+     "it": "Spagna"
     }
    },
    "origin": {
@@ -4364,7 +4636,15 @@ window.NETCULT = {
     "code": "pt",
     "label": {
      "ja": "ブラジル",
-     "en": "Brazil"
+     "en": "Brazil",
+     "ko": "브라질",
+     "es": "Brasil",
+     "fr": "Brésil",
+     "zh": "巴西",
+     "zht": "巴西",
+     "pt": "Brasil",
+     "de": "Brasilien",
+     "it": "Brasile"
     }
    },
    "origin": {
@@ -4440,7 +4720,15 @@ window.NETCULT = {
     "code": "ru",
     "label": {
      "ja": "ロシア語圏（発祥の彫刻はオランダ）",
-     "en": "Russian-speaking internet (sculpture from the Netherlands)"
+     "en": "Russian-speaking internet (sculpture from the Netherlands)",
+     "ko": "러시아어권 인터넷 (발상의 조각은 네덜란드)",
+     "es": "Internet de habla rusa (escultura de los Países Bajos)",
+     "fr": "Internet russophone (sculpture des Pays-Bas)",
+     "zh": "俄语互联网（源头雕塑来自荷兰）",
+     "zht": "俄語網際網路（源頭雕塑來自荷蘭）",
+     "pt": "Internet de língua russa (escultura dos Países Baixos)",
+     "de": "Russischsprachiges Internet (Skulptur aus den Niederlanden)",
+     "it": "Internet di lingua russa (scultura dai Paesi Bassi)"
     }
    },
    "origin": {
@@ -4525,7 +4813,15 @@ window.NETCULT = {
     "code": "ru",
     "label": {
      "ja": "ロシア語圏（ルネット）",
-     "en": "Russian-speaking internet (Runet)"
+     "en": "Russian-speaking internet (Runet)",
+     "ko": "러시아어권 인터넷 (루넷)",
+     "es": "Internet de habla rusa (Runet)",
+     "fr": "Internet russophone (Runet)",
+     "zh": "俄语互联网（Runet）",
+     "zht": "俄語網際網路（Runet）",
+     "pt": "Internet de língua russa (Runet)",
+     "de": "Russischsprachiges Internet (Runet)",
+     "it": "Internet di lingua russa (Runet)"
     }
    },
    "origin": {
@@ -4617,7 +4913,15 @@ window.NETCULT = {
     "code": "ge",
     "label": {
      "ja": "ジョージア（クリエイター在住）",
-     "en": "Georgia (creator based)"
+     "en": "Georgia (creator based)",
+     "ko": "조지아 (크리에이터 거주)",
+     "es": "Georgia (donde vive el creador)",
+     "fr": "Géorgie (où vit le créateur)",
+     "zh": "格鲁吉亚（创作者所在地）",
+     "zht": "喬治亞（創作者所在地）",
+     "pt": "Geórgia (onde vive o criador)",
+     "de": "Georgien (Wohnort des Creators)",
+     "it": "Georgia (dove vive il creatore)"
     }
    },
    "origin": {
@@ -4701,7 +5005,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -4777,7 +5089,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -4853,7 +5173,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -4929,7 +5257,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5005,7 +5341,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5081,7 +5425,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5157,7 +5509,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5233,7 +5593,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5309,7 +5677,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5386,7 +5762,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -5463,7 +5847,15 @@ window.NETCULT = {
     "code": "in",
     "label": {
      "ja": "インド",
-     "en": "India"
+     "en": "India",
+     "ko": "인도",
+     "es": "India",
+     "fr": "Inde",
+     "zh": "印度",
+     "zht": "印度",
+     "pt": "Índia",
+     "de": "Indien",
+     "it": "India"
     }
    },
    "origin": {
@@ -5539,7 +5931,15 @@ window.NETCULT = {
     "code": "pk",
     "label": {
      "ja": "パキスタン",
-     "en": "Pakistan"
+     "en": "Pakistan",
+     "ko": "파키스탄",
+     "es": "Pakistán",
+     "fr": "Pakistan",
+     "zh": "巴基斯坦",
+     "zht": "巴基斯坦",
+     "pt": "Paquistão",
+     "de": "Pakistan",
+     "it": "Pakistan"
     }
    },
    "origin": {
@@ -5616,7 +6016,15 @@ window.NETCULT = {
     "code": "in",
     "label": {
      "ja": "インド",
-     "en": "India"
+     "en": "India",
+     "ko": "인도",
+     "es": "India",
+     "fr": "Inde",
+     "zh": "印度",
+     "zht": "印度",
+     "pt": "Índia",
+     "de": "Indien",
+     "it": "India"
     }
    },
    "origin": {
@@ -5701,7 +6109,15 @@ window.NETCULT = {
     "code": "id",
     "label": {
      "ja": "インドネシア",
-     "en": "Indonesia"
+     "en": "Indonesia",
+     "ko": "인도네시아",
+     "es": "Indonesia",
+     "fr": "Indonésie",
+     "zh": "印度尼西亚",
+     "zht": "印尼",
+     "pt": "Indonésia",
+     "de": "Indonesien",
+     "it": "Indonesia"
     }
    },
    "origin": {
@@ -5777,7 +6193,15 @@ window.NETCULT = {
     "code": "th",
     "label": {
      "ja": "タイ",
-     "en": "Thailand"
+     "en": "Thailand",
+     "ko": "태국",
+     "es": "Tailandia",
+     "fr": "Thaïlande",
+     "zh": "泰国",
+     "zht": "泰國",
+     "pt": "Tailândia",
+     "de": "Thailand",
+     "it": "Thailandia"
     }
    },
    "origin": {
@@ -5854,7 +6278,15 @@ window.NETCULT = {
     "code": "vi",
     "label": {
      "ja": "ベトナム",
-     "en": "Vietnam"
+     "en": "Vietnam",
+     "ko": "베트남",
+     "es": "Vietnam",
+     "fr": "Viêt Nam",
+     "zh": "越南",
+     "zht": "越南",
+     "pt": "Vietnã",
+     "de": "Vietnam",
+     "it": "Vietnam"
     }
    },
    "origin": {
@@ -5931,7 +6363,15 @@ window.NETCULT = {
     "code": "id",
     "label": {
      "ja": "インドネシア",
-     "en": "Indonesia"
+     "en": "Indonesia",
+     "ko": "인도네시아",
+     "es": "Indonesia",
+     "fr": "Indonésie",
+     "zh": "印度尼西亚",
+     "zht": "印尼",
+     "pt": "Indonésia",
+     "de": "Indonesien",
+     "it": "Indonesia"
     }
    },
    "origin": {
@@ -6008,7 +6448,15 @@ window.NETCULT = {
     "code": "id",
     "label": {
      "ja": "インドネシア",
-     "en": "Indonesia"
+     "en": "Indonesia",
+     "ko": "인도네시아",
+     "es": "Indonesia",
+     "fr": "Indonésie",
+     "zh": "印度尼西亚",
+     "zht": "印尼",
+     "pt": "Indonésia",
+     "de": "Indonesien",
+     "it": "Indonesia"
     }
    },
    "origin": {
@@ -6084,7 +6532,15 @@ window.NETCULT = {
     "code": "id",
     "label": {
      "ja": "インドネシア",
-     "en": "Indonesia"
+     "en": "Indonesia",
+     "ko": "인도네시아",
+     "es": "Indonesia",
+     "fr": "Indonésie",
+     "zh": "印度尼西亚",
+     "zht": "印尼",
+     "pt": "Indonésia",
+     "de": "Indonesien",
+     "it": "Indonesia"
     }
    },
    "origin": {
@@ -6160,7 +6616,15 @@ window.NETCULT = {
     "code": "id",
     "label": {
      "ja": "インドネシア",
-     "en": "Indonesia"
+     "en": "Indonesia",
+     "ko": "인도네시아",
+     "es": "Indonesia",
+     "fr": "Indonésie",
+     "zh": "印度尼西亚",
+     "zht": "印尼",
+     "pt": "Indonésia",
+     "de": "Indonesien",
+     "it": "Indonesia"
     }
    },
    "origin": {
@@ -6237,7 +6701,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン語圏",
-     "en": "Spanish-speaking"
+     "en": "Spanish-speaking",
+     "ko": "스페인어권",
+     "es": "Hispanohablante",
+     "fr": "Hispanophone",
+     "zh": "西班牙语圈",
+     "zht": "西班牙語圈",
+     "pt": "Hispanófono",
+     "de": "Spanischsprachig",
+     "it": "Ispanofono"
     }
    },
    "origin": {
@@ -6313,7 +6785,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン",
-     "en": "Spain"
+     "en": "Spain",
+     "ko": "스페인",
+     "es": "España",
+     "fr": "Espagne",
+     "zh": "西班牙",
+     "zht": "西班牙",
+     "pt": "Espanha",
+     "de": "Spanien",
+     "it": "Spagna"
     }
    },
    "origin": {
@@ -6390,7 +6870,15 @@ window.NETCULT = {
     "code": "mx",
     "label": {
      "ja": "メキシコ",
-     "en": "Mexico"
+     "en": "Mexico",
+     "ko": "멕시코",
+     "es": "México",
+     "fr": "Mexique",
+     "zh": "墨西哥",
+     "zht": "墨西哥",
+     "pt": "México",
+     "de": "Mexiko",
+     "it": "Messico"
     }
    },
    "origin": {
@@ -6467,7 +6955,15 @@ window.NETCULT = {
     "code": "mx",
     "label": {
      "ja": "メキシコ",
-     "en": "Mexico"
+     "en": "Mexico",
+     "ko": "멕시코",
+     "es": "México",
+     "fr": "Mexique",
+     "zh": "墨西哥",
+     "zht": "墨西哥",
+     "pt": "México",
+     "de": "Mexiko",
+     "it": "Messico"
     }
    },
    "origin": {
@@ -6545,7 +7041,15 @@ window.NETCULT = {
     "code": "ar",
     "label": {
      "ja": "アルゼンチン",
-     "en": "Argentina"
+     "en": "Argentina",
+     "ko": "아르헨티나",
+     "es": "Argentina",
+     "fr": "Argentine",
+     "zh": "阿根廷",
+     "zht": "阿根廷",
+     "pt": "Argentina",
+     "de": "Argentinien",
+     "it": "Argentina"
     }
    },
    "origin": {
@@ -6622,7 +7126,15 @@ window.NETCULT = {
     "code": "cl",
     "label": {
      "ja": "チリ",
-     "en": "Chile"
+     "en": "Chile",
+     "ko": "칠레",
+     "es": "Chile",
+     "fr": "Chili",
+     "zh": "智利",
+     "zht": "智利",
+     "pt": "Chile",
+     "de": "Chile",
+     "it": "Cile"
     }
    },
    "origin": {
@@ -6700,7 +7212,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン語圏",
-     "en": "Spanish-speaking"
+     "en": "Spanish-speaking",
+     "ko": "스페인어권",
+     "es": "Hispanohablante",
+     "fr": "Hispanophone",
+     "zh": "西班牙语圈",
+     "zht": "西班牙語圈",
+     "pt": "Hispanófono",
+     "de": "Spanischsprachig",
+     "it": "Ispanofono"
     }
    },
    "origin": {
@@ -6777,7 +7297,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン語圏",
-     "en": "Spanish-speaking"
+     "en": "Spanish-speaking",
+     "ko": "스페인어권",
+     "es": "Hispanohablante",
+     "fr": "Hispanophone",
+     "zh": "西班牙语圈",
+     "zht": "西班牙語圈",
+     "pt": "Hispanófono",
+     "de": "Spanischsprachig",
+     "it": "Ispanofono"
     }
    },
    "origin": {
@@ -6854,7 +7382,15 @@ window.NETCULT = {
     "code": "co",
     "label": {
      "ja": "コロンビア",
-     "en": "Colombia"
+     "en": "Colombia",
+     "ko": "콜롬비아",
+     "es": "Colombia",
+     "fr": "Colombie",
+     "zh": "哥伦比亚",
+     "zht": "哥倫比亞",
+     "pt": "Colômbia",
+     "de": "Kolumbien",
+     "it": "Colombia"
     }
    },
    "origin": {
@@ -6931,7 +7467,15 @@ window.NETCULT = {
     "code": "es",
     "label": {
      "ja": "スペイン語圏",
-     "en": "Spanish-speaking"
+     "en": "Spanish-speaking",
+     "ko": "스페인어권",
+     "es": "Hispanohablante",
+     "fr": "Hispanophone",
+     "zh": "西班牙语圈",
+     "zht": "西班牙語圈",
+     "pt": "Hispanófono",
+     "de": "Spanischsprachig",
+     "it": "Ispanofono"
     }
    },
    "origin": {
@@ -7008,7 +7552,15 @@ window.NETCULT = {
     "code": "pl",
     "label": {
      "ja": "ポーランド",
-     "en": "Poland"
+     "en": "Poland",
+     "ko": "폴란드",
+     "es": "Polonia",
+     "fr": "Pologne",
+     "zh": "波兰",
+     "zht": "波蘭",
+     "pt": "Polônia",
+     "de": "Polen",
+     "it": "Polonia"
     }
    },
    "origin": {
@@ -7084,7 +7636,15 @@ window.NETCULT = {
     "code": "pl",
     "label": {
      "ja": "ポーランド",
-     "en": "Poland"
+     "en": "Poland",
+     "ko": "폴란드",
+     "es": "Polonia",
+     "fr": "Pologne",
+     "zh": "波兰",
+     "zht": "波蘭",
+     "pt": "Polônia",
+     "de": "Polen",
+     "it": "Polonia"
     }
    },
    "origin": {
@@ -7161,7 +7721,15 @@ window.NETCULT = {
     "code": "pl",
     "label": {
      "ja": "ポーランド",
-     "en": "Poland"
+     "en": "Poland",
+     "ko": "폴란드",
+     "es": "Polonia",
+     "fr": "Pologne",
+     "zh": "波兰",
+     "zht": "波蘭",
+     "pt": "Polônia",
+     "de": "Polen",
+     "it": "Polonia"
     }
    },
    "origin": {
@@ -7238,7 +7806,15 @@ window.NETCULT = {
     "code": "de",
     "label": {
      "ja": "ドイツ",
-     "en": "Germany"
+     "en": "Germany",
+     "ko": "독일",
+     "es": "Alemania",
+     "fr": "Allemagne",
+     "zh": "德国",
+     "zht": "德國",
+     "pt": "Alemanha",
+     "de": "Deutschland",
+     "it": "Germania"
     }
    },
    "origin": {
@@ -7315,7 +7891,15 @@ window.NETCULT = {
     "code": "de",
     "label": {
      "ja": "ドイツ",
-     "en": "Germany"
+     "en": "Germany",
+     "ko": "독일",
+     "es": "Alemania",
+     "fr": "Allemagne",
+     "zh": "德国",
+     "zht": "德國",
+     "pt": "Alemanha",
+     "de": "Deutschland",
+     "it": "Germania"
     }
    },
    "origin": {
@@ -7393,7 +7977,15 @@ window.NETCULT = {
     "code": "de",
     "label": {
      "ja": "ドイツ",
-     "en": "Germany"
+     "en": "Germany",
+     "ko": "독일",
+     "es": "Alemania",
+     "fr": "Allemagne",
+     "zh": "德国",
+     "zht": "德國",
+     "pt": "Alemanha",
+     "de": "Deutschland",
+     "it": "Germania"
     }
    },
    "origin": {
@@ -7470,7 +8062,15 @@ window.NETCULT = {
     "code": "ru",
     "label": {
      "ja": "ロシア語圏",
-     "en": "Russian-speaking"
+     "en": "Russian-speaking",
+     "ko": "러시아어권",
+     "es": "De habla rusa",
+     "fr": "Russophone",
+     "zh": "俄语圈",
+     "zht": "俄語圈",
+     "pt": "De língua russa",
+     "de": "Russischsprachig",
+     "it": "Di lingua russa"
     }
    },
    "origin": {
@@ -7547,7 +8147,15 @@ window.NETCULT = {
     "code": "pl",
     "label": {
      "ja": "ポーランド",
-     "en": "Poland"
+     "en": "Poland",
+     "ko": "폴란드",
+     "es": "Polonia",
+     "fr": "Pologne",
+     "zh": "波兰",
+     "zht": "波蘭",
+     "pt": "Polônia",
+     "de": "Polen",
+     "it": "Polonia"
     }
    },
    "origin": {
@@ -7625,7 +8233,15 @@ window.NETCULT = {
     "code": "pt",
     "label": {
      "ja": "ポルトガル",
-     "en": "Portugal"
+     "en": "Portugal",
+     "ko": "포르투갈",
+     "es": "Portugal",
+     "fr": "Portugal",
+     "zh": "葡萄牙",
+     "zht": "葡萄牙",
+     "pt": "Portugal",
+     "de": "Portugal",
+     "it": "Portogallo"
     }
    },
    "origin": {
@@ -7702,7 +8318,15 @@ window.NETCULT = {
     "code": "de",
     "label": {
      "ja": "ドイツ語圏",
-     "en": "German-speaking"
+     "en": "German-speaking",
+     "ko": "독일어권",
+     "es": "De habla alemana",
+     "fr": "Germanophone",
+     "zh": "德语圈",
+     "zht": "德語圈",
+     "pt": "De língua alemã",
+     "de": "Deutschsprachig",
+     "it": "Di lingua tedesca"
     }
    },
    "origin": {
@@ -7780,7 +8404,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -7857,7 +8489,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -7934,7 +8574,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8011,7 +8659,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8087,7 +8743,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8164,7 +8828,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8240,7 +8912,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8325,7 +9005,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8410,7 +9098,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8486,7 +9182,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -8562,7 +9266,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -8638,7 +9350,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（イギリス）",
-     "en": "English-speaking (UK)"
+     "en": "English-speaking (UK)",
+     "ko": "영어권 (영국)",
+     "es": "De habla inglesa (Reino Unido)",
+     "fr": "Anglophone (Royaume-Uni)",
+     "zh": "英语圈（英国）",
+     "zht": "英語圈（英國）",
+     "pt": "De língua inglesa (Reino Unido)",
+     "de": "Englischsprachig (Vereinigtes Königreich)",
+     "it": "Di lingua inglese (Regno Unito)"
     }
    },
    "origin": {
@@ -8714,7 +9434,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -8790,7 +9518,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -8866,7 +9602,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -8942,7 +9686,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9018,7 +9770,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9094,7 +9854,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9170,7 +9938,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（カナダ）",
-     "en": "English-speaking (Canada)"
+     "en": "English-speaking (Canada)",
+     "ko": "영어권 (캐나다)",
+     "es": "De habla inglesa (Canadá)",
+     "fr": "Anglophone (Canada)",
+     "zh": "英语圈（加拿大）",
+     "zht": "英語圈（加拿大）",
+     "pt": "De língua inglesa (Canadá)",
+     "de": "Englischsprachig (Kanada)",
+     "it": "Di lingua inglese (Canada)"
     }
    },
    "origin": {
@@ -9254,7 +10030,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9330,7 +10114,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（イギリス）",
-     "en": "English-speaking (UK)"
+     "en": "English-speaking (UK)",
+     "ko": "영어권 (영국)",
+     "es": "De habla inglesa (Reino Unido)",
+     "fr": "Anglophone (Royaume-Uni)",
+     "zh": "英语圈（英国）",
+     "zht": "英語圈（英國）",
+     "pt": "De língua inglesa (Reino Unido)",
+     "de": "Englischsprachig (Vereinigtes Königreich)",
+     "it": "Di lingua inglese (Regno Unito)"
     }
    },
    "origin": {
@@ -9406,7 +10198,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9482,7 +10282,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9558,7 +10366,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9635,7 +10451,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（イギリス発祥／オーストラリアで命名・拡大）",
-     "en": "English-speaking (UK origin, named and scaled in Australia)"
+     "en": "English-speaking (UK origin, named and scaled in Australia)",
+     "ko": "영어권 (영국 발상 / 호주에서 명명·확대)",
+     "es": "De habla inglesa (origen en el Reino Unido, nombrado y escalado en Australia)",
+     "fr": "Anglophone (origine au Royaume-Uni, nommé et amplifié en Australie)",
+     "zh": "英语圈（源自英国，在澳大利亚被命名并扩大）",
+     "zht": "英語圈（源自英國，在澳洲被命名並擴大）",
+     "pt": "De língua inglesa (origem no Reino Unido, nomeado e ampliado na Austrália)",
+     "de": "Englischsprachig (Ursprung im Vereinigten Königreich, in Australien benannt und skaliert)",
+     "it": "Di lingua inglese (origine nel Regno Unito, nominato e ampliato in Australia)"
     }
    },
    "origin": {
@@ -9711,7 +10535,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9796,7 +10628,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏SNS（発案者はカザフスタンのテコンドー指導者）",
-     "en": "English-language SNS (originator: Kazakh taekwondo instructor)"
+     "en": "English-language SNS (originator: Kazakh taekwondo instructor)",
+     "ko": "영어권 SNS (발안자는 카자흐스탄 태권도 지도자)",
+     "es": "Redes sociales en inglés (creador: instructor kazajo de taekwondo)",
+     "fr": "Réseaux sociaux en anglais (à l'origine : un instructeur kazakh de taekwondo)",
+     "zh": "英语社交网络（发起人是哈萨克斯坦跆拳道教练）",
+     "zht": "英語社群網路（發起人是哈薩克跆拳道教練）",
+     "pt": "Redes sociais em inglês (criador: instrutor cazaque de taekwondo)",
+     "de": "Englischsprachige soziale Netzwerke (Urheber: kasachischer Taekwondo-Trainer)",
+     "it": "Social network in inglese (ideatore: istruttore kazako di taekwondo)"
     }
    },
    "origin": {
@@ -9872,7 +10712,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -9948,7 +10796,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -10024,7 +10880,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10100,7 +10964,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10177,7 +11049,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10253,7 +11133,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10329,7 +11217,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10405,7 +11301,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10481,7 +11385,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10558,7 +11470,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10634,7 +11554,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10711,7 +11639,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -10787,7 +11723,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -10865,7 +11809,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -10943,7 +11895,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11020,7 +11980,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11098,7 +12066,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11175,7 +12151,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11253,7 +12237,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11331,7 +12323,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11409,7 +12409,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11487,7 +12495,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -11564,7 +12580,15 @@ window.NETCULT = {
     "code": "tr",
     "label": {
      "ja": "トルコ",
-     "en": "Türkiye"
+     "en": "Türkiye",
+     "ko": "튀르키예",
+     "es": "Turquía",
+     "fr": "Turquie",
+     "zh": "土耳其",
+     "zht": "土耳其",
+     "pt": "Turquia",
+     "de": "Türkei",
+     "it": "Turchia"
     }
    },
    "origin": {
@@ -11641,7 +12665,15 @@ window.NETCULT = {
     "code": "ar",
     "label": {
      "ja": "アラビア語圏",
-     "en": "Arabic-speaking world"
+     "en": "Arabic-speaking world",
+     "ko": "아라비아어권",
+     "es": "Mundo arabófono",
+     "fr": "Monde arabophone",
+     "zh": "阿拉伯语圈",
+     "zht": "阿拉伯語圈",
+     "pt": "Mundo de língua árabe",
+     "de": "Arabischsprachige Welt",
+     "it": "Mondo di lingua araba"
     }
    },
    "origin": {
@@ -11718,7 +12750,15 @@ window.NETCULT = {
     "code": "ar",
     "label": {
      "ja": "アラビア語圏",
-     "en": "Arabic-speaking world"
+     "en": "Arabic-speaking world",
+     "ko": "아라비아어권",
+     "es": "Mundo arabófono",
+     "fr": "Monde arabophone",
+     "zh": "阿拉伯语圈",
+     "zht": "阿拉伯語圈",
+     "pt": "Mundo de língua árabe",
+     "de": "Arabischsprachige Welt",
+     "it": "Mondo di lingua araba"
     }
    },
    "origin": {
@@ -11795,7 +12835,15 @@ window.NETCULT = {
     "code": "fa",
     "label": {
      "ja": "ペルシア語圏",
-     "en": "Persian-speaking world"
+     "en": "Persian-speaking world",
+     "ko": "페르시아어권",
+     "es": "Mundo de habla persa",
+     "fr": "Monde persanophone",
+     "zh": "波斯语圈",
+     "zht": "波斯語圈",
+     "pt": "Mundo de língua persa",
+     "de": "Persischsprachige Welt",
+     "it": "Mondo di lingua persiana"
     }
    },
    "origin": {
@@ -11873,7 +12921,15 @@ window.NETCULT = {
     "code": "tr",
     "label": {
      "ja": "トルコ",
-     "en": "Türkiye"
+     "en": "Türkiye",
+     "ko": "튀르키예",
+     "es": "Turquía",
+     "fr": "Turquie",
+     "zh": "土耳其",
+     "zht": "土耳其",
+     "pt": "Turquia",
+     "de": "Türkei",
+     "it": "Turchia"
     }
    },
    "origin": {
@@ -11950,7 +13006,15 @@ window.NETCULT = {
     "code": "tr",
     "label": {
      "ja": "トルコ",
-     "en": "Türkiye"
+     "en": "Türkiye",
+     "ko": "튀르키예",
+     "es": "Turquía",
+     "fr": "Turquie",
+     "zh": "土耳其",
+     "zht": "土耳其",
+     "pt": "Turquia",
+     "de": "Türkei",
+     "it": "Turchia"
     }
    },
    "origin": {
@@ -12027,7 +13091,15 @@ window.NETCULT = {
     "code": "tr",
     "label": {
      "ja": "トルコ",
-     "en": "Türkiye"
+     "en": "Türkiye",
+     "ko": "튀르키예",
+     "es": "Turquía",
+     "fr": "Turquie",
+     "zh": "土耳其",
+     "zht": "土耳其",
+     "pt": "Turquia",
+     "de": "Türkei",
+     "it": "Turchia"
     }
    },
    "origin": {
@@ -12104,7 +13176,15 @@ window.NETCULT = {
     "code": "ar",
     "label": {
      "ja": "アラビア語圏",
-     "en": "Arabic-speaking world"
+     "en": "Arabic-speaking world",
+     "ko": "아라비아어권",
+     "es": "Mundo arabófono",
+     "fr": "Monde arabophone",
+     "zh": "阿拉伯语圈",
+     "zht": "阿拉伯語圈",
+     "pt": "Mundo de língua árabe",
+     "de": "Arabischsprachige Welt",
+     "it": "Mondo di lingua araba"
     }
    },
    "origin": {
@@ -12181,7 +13261,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12272,7 +13360,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12355,7 +13451,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12442,7 +13546,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12524,7 +13636,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12606,7 +13726,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12696,7 +13824,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12784,7 +13920,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -12867,7 +14011,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -12944,7 +14096,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13020,7 +14180,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13097,7 +14265,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13174,7 +14350,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13251,7 +14435,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13328,7 +14520,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13405,7 +14605,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13482,7 +14690,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13559,7 +14775,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -13635,7 +14859,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -13722,7 +14954,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -13813,7 +15053,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -13903,7 +15151,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -13993,7 +15249,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14083,7 +15347,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14173,7 +15445,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14264,7 +15544,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14355,7 +15643,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14442,7 +15738,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14528,7 +15832,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14614,7 +15926,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14700,7 +16020,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14786,7 +16114,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14872,7 +16208,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -14955,7 +16299,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15045,7 +16397,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15132,7 +16492,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15214,7 +16582,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15297,7 +16673,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15387,7 +16771,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏",
-     "en": "Anglophone"
+     "en": "Anglophone",
+     "ko": "영어권",
+     "es": "Anglófono",
+     "fr": "Anglophone",
+     "zh": "英语圈",
+     "zht": "英語圈",
+     "pt": "Anglófono",
+     "de": "Englischsprachig",
+     "it": "Anglofono"
     }
    },
    "origin": {
@@ -15473,7 +16865,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -15549,7 +16949,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -15626,7 +17034,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -15702,7 +17118,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -15778,7 +17202,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -15854,7 +17286,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（カナダ／アメリカ）",
-     "en": "English-speaking (Canada/US)"
+     "en": "English-speaking (Canada/US)",
+     "ko": "영어권 (캐나다/미국)",
+     "es": "De habla inglesa (Canadá/EE. UU.)",
+     "fr": "Anglophone (Canada/États-Unis)",
+     "zh": "英语圈（加拿大／美国）",
+     "zht": "英語圈（加拿大／美國）",
+     "pt": "De língua inglesa (Canadá/EUA)",
+     "de": "Englischsprachig (Kanada/USA)",
+     "it": "Di lingua inglese (Canada/USA)"
     }
    },
    "origin": {
@@ -15930,7 +17370,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -16006,7 +17454,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -16090,7 +17546,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -16166,7 +17630,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -16242,7 +17714,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16319,7 +17799,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16397,7 +17885,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16474,7 +17970,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16551,7 +18055,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16627,7 +18139,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16704,7 +18224,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16782,7 +18310,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16858,7 +18394,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -16935,7 +18479,15 @@ window.NETCULT = {
     "code": "zh",
     "label": {
      "ja": "中国語圏",
-     "en": "Chinese-speaking"
+     "en": "Chinese-speaking",
+     "ko": "중국어권",
+     "es": "De habla china",
+     "fr": "Sinophone",
+     "zh": "中文圈",
+     "zht": "中文圈",
+     "pt": "De língua chinesa",
+     "de": "Chinesischsprachig",
+     "it": "Di lingua cinese"
     }
    },
    "origin": {
@@ -17012,7 +18564,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17088,7 +18648,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17164,7 +18732,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17240,7 +18816,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17316,7 +18900,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17392,7 +18984,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17468,7 +19068,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17544,7 +19152,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17621,7 +19237,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17705,7 +19329,15 @@ window.NETCULT = {
     "code": "ko",
     "label": {
      "ja": "韓国語圏",
-     "en": "Korean-speaking"
+     "en": "Korean-speaking",
+     "ko": "한국어권",
+     "es": "De habla coreana",
+     "fr": "Coréanophone",
+     "zh": "韩语圈",
+     "zht": "韓語圈",
+     "pt": "De língua coreana",
+     "de": "Koreanischsprachig",
+     "it": "Di lingua coreana"
     }
    },
    "origin": {
@@ -17782,7 +19414,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -17859,7 +19499,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -17937,7 +19585,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18014,7 +19670,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18092,7 +19756,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18169,7 +19841,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18246,7 +19926,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18324,7 +20012,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18401,7 +20097,15 @@ window.NETCULT = {
     "code": "fr",
     "label": {
      "ja": "フランス語圏",
-     "en": "French-speaking"
+     "en": "French-speaking",
+     "ko": "프랑스어권",
+     "es": "De habla francesa",
+     "fr": "Francophone",
+     "zh": "法语圈",
+     "zht": "法語圈",
+     "pt": "De língua francesa",
+     "de": "Französischsprachig",
+     "it": "Di lingua francese"
     }
    },
    "origin": {
@@ -18477,7 +20181,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -18565,7 +20277,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -18652,7 +20372,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -18738,7 +20466,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -18825,7 +20561,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -18913,7 +20657,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -19000,7 +20752,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -19086,7 +20846,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（イギリス／ニュージーランド制作映画）",
-     "en": "English-speaking (UK / NZ production)"
+     "en": "English-speaking (UK / NZ production)",
+     "ko": "영어권 (영국/뉴질랜드 제작 영화)",
+     "es": "De habla inglesa (producción del Reino Unido / Nueva Zelanda)",
+     "fr": "Anglophone (production Royaume-Uni / Nouvelle-Zélande)",
+     "zh": "英语圈（英国／新西兰制作的电影）",
+     "zht": "英語圈（英國／紐西蘭製作的電影）",
+     "pt": "De língua inglesa (produção do Reino Unido / Nova Zelândia)",
+     "de": "Englischsprachig (Produktion aus dem Vereinigten Königreich / Neuseeland)",
+     "it": "Di lingua inglese (produzione Regno Unito / Nuova Zelanda)"
     }
    },
    "origin": {
@@ -19172,7 +20940,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -19259,7 +21035,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）／日本発ゲームの英語テキスト",
-     "en": "English-speaking (US) / English text in a Japanese game"
+     "en": "English-speaking (US) / English text in a Japanese game",
+     "ko": "영어권 (미국) / 일본 게임 내 영어 텍스트",
+     "es": "De habla inglesa (EE. UU.) / texto en inglés en un juego japonés",
+     "fr": "Anglophone (États-Unis) / texte anglais dans un jeu japonais",
+     "zh": "英语圈（美国）／日本游戏中的英文文本",
+     "zht": "英語圈（美國）／日本遊戲中的英文文本",
+     "pt": "De língua inglesa (EUA) / texto em inglês em um jogo japonês",
+     "de": "Englischsprachig (USA) / englischer Text in einem japanischen Spiel",
+     "it": "Di lingua inglese (USA) / testo in inglese in un gioco giapponese"
     }
    },
    "origin": {
@@ -19345,7 +21129,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19432,7 +21224,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19519,7 +21319,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19606,7 +21414,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19692,7 +21508,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19778,7 +21602,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19865,7 +21697,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -19951,7 +21791,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -20028,7 +21876,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -20115,7 +21971,15 @@ window.NETCULT = {
     "code": "ja",
     "label": {
      "ja": "日本",
-     "en": "Japan"
+     "en": "Japan",
+     "ko": "일본",
+     "es": "Japón",
+     "fr": "Japon",
+     "zh": "日本",
+     "zht": "日本",
+     "pt": "Japão",
+     "de": "Japan",
+     "it": "Giappone"
     }
    },
    "origin": {
@@ -20202,7 +22066,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20279,7 +22151,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20356,7 +22236,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20433,7 +22321,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20510,7 +22406,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20587,7 +22491,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20664,7 +22576,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20741,7 +22661,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20818,7 +22746,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
@@ -20895,7 +22831,15 @@ window.NETCULT = {
     "code": "en",
     "label": {
      "ja": "英語圏（アメリカ）",
-     "en": "English-speaking (US)"
+     "en": "English-speaking (US)",
+     "ko": "영어권 (미국)",
+     "es": "De habla inglesa (EE. UU.)",
+     "fr": "Anglophone (États-Unis)",
+     "zh": "英语圈（美国）",
+     "zht": "英語圈（美國）",
+     "pt": "De língua inglesa (EUA)",
+     "de": "Englischsprachig (USA)",
+     "it": "Di lingua inglese (USA)"
     }
    },
    "origin": {
