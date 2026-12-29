@@ -706,6 +706,10 @@
             </details>
           </div>
         </details>
+        <script>
+        /* dangerFold first-open (2026-12-29, Ryuichi order): first visit on this browser opens the danger-signs fold; from the second visit on it starts closed (tap to open). Dedicated key only; no other fold is affected. */
+        (function(){ try{ var k="medDangerSeenV1"; if(!localStorage.getItem(k)){ var d=document.getElementById("dangerFold"); if(d) d.open=true; localStorage.setItem(k,"1"); } }catch(e){} })();
+        </script>
 
         <div id="emergBar45"></div>
         <h2 class="sec"><span class="n">1</span><span id="s1tSpan" data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
