@@ -40,7 +40,12 @@
   .searchwrap{max-width:1100px;margin:10px auto 0;padding:0 16px}
   .searchwrap input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);
     background:var(--panel);color:var(--text);font-size:16px}
-  .filters{max-width:1100px;margin:12px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:8px}
+  .filters{max-width:1100px;margin:8px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:8px}
+  .filterbar{max-width:1100px;margin:12px auto 0;padding:0 16px}
+  .ftoggle{display:flex;align-items:center;gap:10px;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 16px;font-size:14px;cursor:pointer;text-align:left}
+  .ftoggle .fsum{flex:1;line-height:1.5}
+  .ftoggle .fcaret{flex:none;color:var(--muted);transition:transform .2s ease}
+  .ftoggle[aria-expanded="true"] .fcaret{transform:rotate(180deg)}
   .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .flabel{font-size:12px;color:var(--muted);min-width:52px}
   .fchip{background:var(--chip);border:1px solid var(--line);color:var(--text);border-radius:999px;
@@ -139,7 +144,8 @@
   <section class="study" id="study" style="display:none"></section>
 </div>
 <div class="searchwrap"><input id="search" type="search" autocomplete="off"></div>
-<div class="filters">
+<div class="filterbar"><button class="ftoggle" id="filterToggle" aria-expanded="false" aria-controls="filtersBox"><span class="fsum" id="filterSummary"></span><svg class="fcaret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+<div class="filters" id="filtersBox" style="display:none">
   <div class="frow" id="eraRow"><span class="flabel" data-i18n="eraLabel"></span></div>
   <div class="frow" id="catRow"><span class="flabel" data-i18n="catLabel"></span></div>
   <div class="frow" id="culRow"><span class="flabel" data-i18n="culLabel"></span></div>
@@ -351,6 +357,22 @@ function closeDetail(){
   document.getElementById('sheet').classList.remove('open');
   try{ history.replaceState(null,' ','#'); }catch(e){}
 }
+var FILTER_LABEL = {ja:'\u7d5e\u308a\u8fbc\u307f', en:'Filters'};
+function filterLabel(){ return FILTER_LABEL[state.lang] || FILTER_LABEL.en; }
+function selectedLabel(key){
+  if(key==='era') return L(D.eraLabel[state.era]);
+  if(key==='cat') return L(D.catLabel[state.cat]);
+  if(key==='cul'){ for(var i=0;i<RECORDS.length;i++){ if(RECORDS[i].originCulture.code===state.cul) return L(RECORDS[i].originCulture.label); } return state.cul; }
+  if(key==='country') return L(D.countryLabel[state.country]||{ja:state.country,en:state.country});
+  if(key==='langS') return L(D.sphereLabel[state.langS]||{ja:state.langS,en:state.langS});
+  return '';
+}
+function renderFilterSummary(){
+  var el=document.getElementById('filterSummary'); if(!el) return;
+  var parts=[];
+  ['era','cat','cul','country','langS'].forEach(function(k){ if(state[k]!=='all') parts.push(selectedLabel(k)); });
+  el.textContent = filterLabel() + (parts.length? '\uff1a'+parts.join(' \u30fb ') : '') + '\u3000' + t('showing') + ' ' + filtered().length + ' / ' + RECORDS.length;
+}
 function renderFilters(){
   var eraCounts={}, catCounts={}, culCounts={}, culs={}, culOrder=[];
   RECORDS.forEach(function(r){
@@ -372,6 +394,7 @@ function renderFilters(){
   chipRow('countryRow','country', ctryOrder.map(function(k){return {id:k,label:(D.countryLabel[k]||{ja:k,en:k})};}), ctryCounts);
   var sphOrder = Object.keys(sphCounts).sort(function(a,b){ return sphCounts[b]-sphCounts[a] || (a<b?-1:1); });
   chipRow('langRow','langS', sphOrder.map(function(k){return {id:k,label:(D.sphereLabel[k]||{ja:k,en:k})};}), sphCounts);
+  renderFilterSummary();
 }
 function renderAll(){ renderChrome(); renderStudy(); renderFilters(); renderWall(); renderWorks(); }
 var studyOpen=false;
@@ -380,7 +403,13 @@ document.getElementById('studyBtn').addEventListener('click',function(){
   document.getElementById('study').style.display = studyOpen? 'block':'none';
   this.setAttribute('aria-expanded', studyOpen? 'true':'false');
 });
-document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); });
+var filtersOpen=false;
+document.getElementById('filterToggle').addEventListener('click',function(){
+  filtersOpen=!filtersOpen;
+  document.getElementById('filtersBox').style.display = filtersOpen? 'flex':'none';
+  this.setAttribute('aria-expanded', filtersOpen? 'true':'false');
+});
+document.getElementById('search').addEventListener('input',function(e){ state.q=e.target.value; renderWall(); renderFilterSummary(); });
 document.getElementById('scrim').addEventListener('click', closeDetail);
 renderAll();
 /* 着地：#<slug> で開いたらそのレコードの詳細が見えている状態で着地する */
