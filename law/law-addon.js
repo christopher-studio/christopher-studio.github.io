@@ -36,11 +36,13 @@
   band.id = "lbBand";
   band.setAttribute("aria-label", "Foundations of law");
 
+  var LANGS10 = ["ja", "en", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
   function lang() {
     var sel = document.getElementById("langSel");
-    var l = ((sel && sel.value) || localStorage.getItem("law-lang") || document.documentElement.lang || "ja").toLowerCase();
-    return l === "ja" ? "ja" : "en";
+    var l = ((sel && sel.value) || localStorage.getItem("law-lang") || localStorage.getItem("studio-lang") || document.documentElement.lang || "ja").toLowerCase();
+    return LANGS10.indexOf(l) >= 0 ? l : "en";
   }
+  function tx(o, L) { return (o && (o[L] || o.en || o.ja)) || ""; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -51,11 +53,11 @@
     var L = lang();
     var h = '<button class="lb-head" id="lbHead" aria-expanded="false">' +
       '<span class="lb-kick">JURISPRUDENCE</span>' +
-      '<span class="lb-title">' + esc(S.title[L]) + "</span>" +
-      '<span class="lb-lead">' + esc(S.lead[L]) + "</span>" +
+      '<span class="lb-title">' + esc(tx(S.title, L)) + "</span>" +
+      '<span class="lb-lead">' + esc(tx(S.lead, L)) + "</span>" +
       '<span class="lb-arrow">▾</span></button><div class="lb-body"><div class="lb-grid">';
     S.items.forEach(function (it, ix) {
-      h += '<article class="lb-card"><h3><span class="lb-no">' + (ix + 1) + "</span>" + esc(it.term[L]) + "</h3><p>" + esc(it.body[L]) + "</p></article>";
+      h += '<article class="lb-card"><h3><span class="lb-no">' + (ix + 1) + "</span>" + esc(tx(it.term, L)) + "</h3><p>" + esc(tx(it.body, L)) + "</p></article>";
     });
     h += "</div></div>";
     band.innerHTML = h;

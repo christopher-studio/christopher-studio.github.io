@@ -12,7 +12,7 @@
   var LANGS = ['ja', 'en', 'ko', 'es', 'fr', 'zh', 'zht', 'pt', 'de', 'it'];
   function lang() {
     var v = null;
-    try { v = localStorage.getItem('law-lang'); } catch (e) {}
+    try { v = localStorage.getItem('law-lang') || localStorage.getItem('studio-lang'); } catch (e) {}
     return LANGS.indexOf(v) >= 0 ? v : 'ja';
   }
   function tx(o, L) { return (o && (o[L] || o.en || o.ja)) || ''; }

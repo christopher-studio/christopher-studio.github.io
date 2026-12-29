@@ -11,7 +11,7 @@
   var lastId = null;
   function lang() {
     var sel = document.getElementById("langSel");
-    var l = ((sel && sel.value) || localStorage.getItem("law-lang") || document.documentElement.lang || "ja").toLowerCase();
+    var l = ((sel && sel.value) || (localStorage.getItem("law-lang") || localStorage.getItem("studio-lang")) || document.documentElement.lang || "ja").toLowerCase();
     return HEAD[l] ? l : "en";
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
