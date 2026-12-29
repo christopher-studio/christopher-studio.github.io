@@ -52,6 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}
 .num{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.wrap{padding:16px 14px 56px}}
+.wrap{padding-top:62px}/* clearance for the fixed studio-lang / back pills (LANG-SNIPPET) */
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ td,th{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left;vertic
 <p class="found" data-t="common.foundNote"></p>
 </div>
 <script src="../search/search-index-1.js"></script><script src="../search/search-index-2.js"></script><script>
-var DICT={"common":{"back":{"ja":"STUDIO へ戻る","en":"Back to STUDIO","ko":"STUDIO로 돌아가기","es":"Volver a STUDIO","fr":"Retour à STUDIO","zh":"返回 STUDIO","zht":"返回 STUDIO","pt":"Voltar ao STUDIO","de":"Zurück zu STUDIO","it":"Torna a STUDIO"},"foundNote":{"ja":"このページは、ポータルの機材に隠れた入口から見つけたページです。","en":"You found this page through a hidden entrance in the portal’s studio gear.","ko":"이 페이지는 포털의 스튜디오 장비에 숨은 입구로 찾은 페이지입니다.","es":"Encontraste esta página por una entrada oculta en el equipo del estudio del portal.","fr":"Vous avez trouvé cette page par une entrée cachée dans le matériel du studio du portail.","zh":"你是通过门户录音棚设备中的隐藏入口找到这个页面的。","zht":"你是透過入口錄音棚設備中的隱藏入口找到這個頁面的。","pt":"Você encontrou esta página por uma entrada oculta no equipamento do estúdio do portal.","de":"Du hast diese Seite über einen versteckten Eingang in der Studioausrüstung des Portals gefunden.","it":"Hai trovato questa pagina da un ingresso nascosto nell’attrezzatura dello studio del portale."}},"__titleEn":"One random card","random":{"title":{"ja":"ランダムで1件","en":"One random card","ko":"무작위 1장","es":"Una tarjeta al azar","fr":"Une carte au hasard","zh":"随机一张","zht":"隨機一張","pt":"Um cartão aleatório","de":"Eine zufällige Karte","it":"Una scheda a caso"},"lede":{"ja":"チューニングダイヤルを回したら、部屋のカードから1件だけ届きました。","en":"You turned the tuning dial — here is one card from across the rooms.","ko":"튜닝 다이얼을 돌렸더니 방의 카드 중 1장이 도착했습니다.","es":"Giraste el dial de sintonía: aquí hay una tarjeta de las salas.","fr":"Vous avez tourné le cadran — voici une carte tirée des salles.","zh":"你转动了调谐旋钮——这是来自房间的一张卡片。","zht":"你轉動了調諧旋鈕——這是來自房間的一張卡片。","pt":"Você girou o dial de sintonia — aqui está um cartão das salas.","de":"Du hast am Abstimmrad gedreht — hier ist eine Karte aus den Räumen.","it":"Hai girato la manopola di sintonia: ecco una scheda dalle stanze."},"again":{"ja":"もう1件","en":"Another one","ko":"다른 것","es":"Otra más","fr":"Une autre","zh":"再来一张","zht":"再來一張","pt":"Outra","de":"Noch eine","it":"Un’altra"},"open":{"ja":"この部屋を開く","en":"Open this room","ko":"이 방 열기","es":"Abrir esta sala","fr":"Ouvrir cette salle","zh":"打开这个房间","zht":"打開這個房間","pt":"Abrir esta sala","de":"Diesen Raum öffnen","it":"Apri questa stanza"},"fromWord":{"ja":"のカード","en":"card","ko":"카드","es":"tarjeta","fr":"carte","zh":"的卡片","zht":"的卡片","pt":"cartão","de":"Karte","it":"scheda"}}};
+var DICT={"common":{"back":{"ja":"STUDIO へ戻る","en":"Back to STUDIO","ko":"STUDIO로 돌아가기","es":"Volver a STUDIO","fr":"Retour à STUDIO","zh":"返回 STUDIO","zht":"返回 STUDIO","pt":"Voltar ao STUDIO","de":"Zurück zu STUDIO","it":"Torna a STUDIO"},"foundNote":{"ja":"このページは、ポータルの機材に隠れた入口から見つけたページです。","en":"You found this page through a hidden entrance in the portal’s studio gear.","ko":"이 페이지는 포털의 스튜디오 장비에 숨은 입구로 찾은 페이지입니다.","es":"Encontraste esta página por una entrada oculta en el equipo del estudio del portal.","fr":"Vous avez trouvé cette page par une entrée cachée dans le matériel du studio du portail.","zh":"你是通过门户工作室设备中的隐藏入口找到这个页面的。","zht":"你是透過入口工作室設備中的隱藏入口找到這個頁面的。","pt":"Você encontrou esta página por uma entrada oculta no equipamento do estúdio do portal.","de":"Du hast diese Seite über einen versteckten Eingang in der Studioausrüstung des Portals gefunden.","it":"Hai trovato questa pagina da un ingresso nascosto nell’attrezzatura dello studio del portale."}},"__titleEn":"One random card","random":{"title":{"ja":"ランダムで1件","en":"One random card","ko":"무작위 1장","es":"Una tarjeta al azar","fr":"Une carte au hasard","zh":"随机一张","zht":"隨機一張","pt":"Um cartão aleatório","de":"Eine zufällige Karte","it":"Una scheda a caso"},"lede":{"ja":"チューニングダイヤルを回したら、部屋のカードから1件だけ届きました。","en":"You turned the tuning dial — here is one card from across the rooms.","ko":"튜닝 다이얼을 돌렸더니 방의 카드 중 1장이 도착했습니다.","es":"Giraste el dial de sintonía: aquí hay una tarjeta de las salas.","fr":"Vous avez tourné le cadran — voici une carte tirée des salles.","zh":"你转动了调谐旋钮——这是来自房间的一张卡片。","zht":"你轉動了調諧旋鈕——這是來自房間的一張卡片。","pt":"Você girou o dial de sintonia — aqui está um cartão das salas.","de":"Du hast am Abstimmrad gedreht — hier ist eine Karte aus den Räumen.","it":"Hai girato la manopola di sintonia: ecco una scheda dalle stanze."},"again":{"ja":"もう1件","en":"Another one","ko":"다른 것","es":"Otra más","fr":"Une autre","zh":"再来一张","zht":"再來一張","pt":"Outra","de":"Noch eine","it":"Un’altra"},"open":{"ja":"この部屋を開く","en":"Open this room","ko":"이 방 열기","es":"Abrir esta sala","fr":"Ouvrir cette salle","zh":"打开这个房间","zht":"打開這個房間","pt":"Abrir esta sala","de":"Diesen Raum öffnen","it":"Apri questa stanza"},"fromWord":{"ja":"のカード","en":"card","ko":"카드","es":"tarjeta","fr":"carte","zh":"的卡片","zht":"的卡片","pt":"cartão","de":"Karte","it":"scheda"}}};
 
 var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 function curLang(){try{var l=localStorage.getItem("studio-lang");if(LANGS.indexOf(l)>=0)return l;}catch(e){}return "ja";}
@@ -74,8 +75,11 @@ var ROOMS=[{"k":"film","url":"film/","en":"FILM","ja":"映画"},{"k":"anime","ur
 var ROOMMAP={};ROOMS.forEach(function(r){ROOMMAP[r.k]=r;});
 function roomLabel(k){var r=ROOMMAP[k];return r?r.en+" · "+r.ja:k;}
 var DATA=window.__STUDIO_SEARCH__||[];var cur=null;
+function resolveField(v){ if(v==null)return ""; if(typeof v==="object"){ var l=curLang(); if(typeof v[l]==="string"&&v[l])return v[l]; if(typeof v.en==="string"&&v.en)return v.en; if(typeof v.ja==="string"&&v.ja)return v.ja; for(var k in v){if(typeof v[k]==="string"&&v[k])return v[k];} return ""; } return String(v); }
+function cleanMeta(v){ var s=resolveField(v); if(s.indexOf("[object Object]")<0)return s; return s.replace(/\[object Object\]/g,"").replace(/^[\s·,]+/,"").replace(/[\s·,]+$/,"").replace(/\s{2,}/g," ").trim(); }
 function show(){ if(!cur)return; var r=ROOMMAP[cur.r]||{en:cur.r,ja:""};
-  document.getElementById("out").innerHTML='<div class="card"><div class="rlabel">'+esc(r.en)+" · "+esc(r.ja)+" "+esc(T(DICT.random.fromWord))+'</div><div class="big">'+esc(cur.t)+'</div>'+(cur.e&&cur.e!==cur.t?'<div class="e" style="color:var(--dim)">'+esc(cur.e)+'</div>':'')+(cur.s?'<div class="s mono" style="color:var(--dim)">'+esc(cur.s)+'</div>':'')+'</div>';
+  var ct=resolveField(cur.t),ce=resolveField(cur.e),cs=cleanMeta(cur.s);
+  document.getElementById("out").innerHTML='<div class="card"><div class="rlabel">'+esc(r.en)+" · "+esc(r.ja)+" "+esc(T(DICT.random.fromWord))+'</div><div class="big">'+esc(ct)+'</div>'+(ce&&ce!==ct?'<div class="e" style="color:var(--dim)">'+esc(ce)+'</div>':'')+(cs?'<div class="s mono" style="color:var(--dim)">'+esc(cs)+'</div>':'')+'</div>';
   document.getElementById("open").setAttribute("href","../"+cur.u);
 }
 function pick(){ if(!DATA.length)return; cur=DATA[Math.floor(Math.random()*DATA.length)]; show(); }
@@ -142,5 +146,282 @@ applyStatic();pick();render();
 })();
 </script>
 <!-- /PTR-SNIPPET v1.3 -->
+<!-- LANG-SNIPPET v2 (v1 2026-12-05, Ryuichi order; geo v2 2026-12-19): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered.
+     - GEO v2 (2026-12-19, Ryuichi order): the portal's clock asks the
+       browser for a location (with permission) and reverse-geocodes it;
+       window.__studioApplyGeo then stores {cc, lang, city, tz, ts} under
+       localStorage "studio-geo" — on this device only. The coordinates
+       themselves are never stored, and nothing is sent anywhere new.
+       While localStorage "studio-lang-auto" is present, the current
+       studio-lang value is location-derived (or the untouched default)
+       and follows the reader when they move. Picking a language by hand
+       — this pill, or a room's own selector — clears the flag and the
+       choice is never overridden. Rooms read "studio-geo" for their own
+       location-derived defaults (medicine country, film availability
+       country, photo-coach language). -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span class="sl-back-name">STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var GEOKEY="studio-geo", AUTOKEY="studio-lang-auto";
+  var CCLANG={JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",MC:"fr",DE:"de",AT:"de",LI:"de",CH:"de",IT:"it",SM:"it",VA:"it",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",UY:"es",PY:"es",BO:"es",EC:"es",GT:"es",CU:"es",DO:"es",HN:"es",SV:"es",NI:"es",CR:"es",PA:"es",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",CV:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"};
+  function ccToLang(cc){
+    if(cc&&CCLANG[cc])return CCLANG[cc];
+    try{
+      var full=navigator.language||"", p=full.split("-")[0];
+      if(p==="zh")return (/-(TW|HK|MO)/i.test(full)||/Hant/i.test(full))?"zht":"zh";
+      if(p&&(isMenu(p)||EXTRA[p]))return p;
+    }catch(e){}
+    return "en";
+  }
+  function readGeo(){
+    try{var g=JSON.parse(localStorage.getItem(GEOKEY)||"null");if(g&&typeof g==="object"&&g.cc)return g;}catch(e){}
+    return null;
+  }
+  function geoLang(){
+    var g=readGeo();if(!g)return null;
+    if(g.lang&&(isMenu(g.lang)||EXTRA[g.lang]))return g.lang;
+    if(g.cc)return ccToLang(g.cc);
+    return null;
+  }
+  function clearAuto(){try{localStorage.removeItem(AUTOKEY);}catch(e){}}
+  function isAuto(){try{return !!localStorage.getItem(AUTOKEY);}catch(e){return false;}}
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"zht",n:"繁體中文",s:"ZHT"},{c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"},
+    {c:"it",n:"Italiano",s:"IT"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    var gl=geoLang();
+    if(gl){
+      try{localStorage.setItem(KEY,gl);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      return gl;
+    }
+    try{localStorage.setItem(KEY,"ja");localStorage.setItem(AUTOKEY,"1");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    clearAuto();
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l])){
+        if(l!==geoLang())clearAuto();
+        apply(l);
+      }
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue])){
+      if(e.newValue!==geoLang())clearAuto();
+      apply(e.newValue);
+    }
+    if(e.key===GEOKEY&&e.newValue&&isAuto()){
+      var gl=geoLang();
+      if(gl&&gl!==stored()){
+        try{localStorage.setItem(KEY,gl);}catch(err){}
+        apply(gl);
+      }
+    }
+  });
+  window.__studioGeo=readGeo;
+  window.__studioApplyGeo=function(g){
+    if(!g||!g.cc)return readGeo();
+    var cc=String(g.cc).toUpperCase();
+    var rec={cc:cc,lang:ccToLang(cc),city:g.city||"",tz:g.tz||"",ts:Date.now()};
+    try{localStorage.setItem(GEOKEY,JSON.stringify(rec));}catch(e){}
+    if(isAuto()||!stored()){
+      try{localStorage.setItem(KEY,rec.lang);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      if(rec.lang!==lastApplied)apply(rec.lang);
+    }
+    return rec;
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v2 -->
 </body>
 </html>
