@@ -12,7 +12,12 @@ window.EARTH_DATA = {
     "ja": "水素とヘリウムだけの宇宙",
     "ko": "수소와 헬륨만 존재했던 우주",
     "es": "Un universo solo de hidrógeno y helio",
-    "fr": "Un univers composé uniquement d'hydrogène et d'hélium"
+    "fr": "Un univers composé uniquement d'hydrogène et d'hélium",
+    "zh": "只有氢和氦的宇宙",
+    "zht": "只有氫和氦的宇宙",
+    "pt": "Um universo só de hidrogênio e hélio",
+    "de": "Ein Universum nur aus Wasserstoff und Helium",
+    "it": "Un universo di solo idrogeno ed elio"
    },
    "def": {
     "en": "Just after the universe began, the only elements that existed were hydrogen and helium. There was no carbon, no oxygen and no iron anywhere yet.",
@@ -76,11 +81,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "炭素も鉄もない宇宙から、なぜ体が生まれたのか",
-    "en": "How did a universe with no carbon or iron ever make a body?"
+    "en": "How did a universe with no carbon or iron ever make a body?",
+    "ko": "탄소도 철도 없던 우주에서 어떻게 몸이 생겨났을까?",
+    "es": "¿Cómo pudo un universo sin carbono ni hierro dar origen a un cuerpo?",
+    "fr": "Comment un univers sans carbone ni fer a-t-il pu donner naissance à un corps ?",
+    "zh": "没有碳也没有铁的宇宙，是如何造出身体的？",
+    "zht": "沒有碳也沒有鐵的宇宙，是如何造出身體的？",
+    "pt": "Como um universo sem carbono nem ferro pôde criar um corpo?",
+    "de": "Wie konnte ein Universum ohne Kohlenstoff und Eisen einen Körper hervorbringen?",
+    "it": "Come ha potuto un universo senza carbonio né ferro dare origine a un corpo?"
    },
    "key": {
     "ja": "水素 約75%（質量比）",
-    "en": "Hydrogen about 75% by mass"
+    "en": "Hydrogen about 75% by mass",
+    "ko": "수소 약 75%(질량 기준)",
+    "es": "Hidrógeno: alrededor del 75 % en masa",
+    "fr": "Hydrogène : environ 75 % en masse",
+    "zh": "氢约占75%（按质量）",
+    "zht": "氫約佔75%（按質量）",
+    "pt": "Hidrogênio: cerca de 75% em massa",
+    "de": "Wasserstoff: etwa 75 % der Masse",
+    "it": "Idrogeno: circa il 75% in massa"
    },
    "take": {
     "ja": "宇宙の材料表は、最初の数分で水素とヘリウムだけに決まった。",
@@ -236,7 +257,12 @@ window.EARTH_DATA = {
     "ja": "最初の星と核融合",
     "ko": "최초의 별과 핵융합",
     "es": "Las primeras estrellas y la fusión nuclear",
-    "fr": "Les premières étoiles et la fusion nucléaire"
+    "fr": "Les premières étoiles et la fusion nucléaire",
+    "zh": "最初的恒星与核聚变",
+    "zht": "最初的恆星與核融合",
+    "pt": "As primeiras estrelas e a fusão nuclear",
+    "de": "Die ersten Sterne und die Kernfusion",
+    "it": "Le prime stelle e la fusione nucleare"
    },
    "def": {
     "en": "The first stars formed when hydrogen and helium gas gathered under gravity. In their cores, nuclear fusion converting hydrogen into helium ignited for the first time.",
@@ -297,11 +323,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "重力に潰れるガスの塊が、なぜ光り出したのか",
-    "en": "Why did gas collapsing under gravity begin to shine?"
+    "en": "Why did gas collapsing under gravity begin to shine?",
+    "ko": "중력에 짓눌린 가스가 왜 빛나기 시작했을까?",
+    "es": "¿Por qué el gas que colapsaba por la gravedad empezó a brillar?",
+    "fr": "Pourquoi le gaz qui s'effondrait sous la gravité s'est-il mis à briller ?",
+    "zh": "在引力下坍缩的气体，为什么开始发光？",
+    "zht": "在重力下塌縮的氣體，為什麼開始發光？",
+    "pt": "Por que o gás que colapsava sob a gravidade começou a brilhar?",
+    "de": "Warum begann Gas, das unter der Schwerkraft kollabierte, zu leuchten?",
+    "it": "Perché il gas che collassava sotto la gravità cominciò a brillare?"
    },
    "key": {
     "ja": "核融合が始まる中心温度 約1,500万K",
-    "en": "Core temperature for fusion: about 15 million K"
+    "en": "Core temperature for fusion: about 15 million K",
+    "ko": "핵융합이 시작되는 중심 온도 약 1,500만 K",
+    "es": "Temperatura central para la fusión: unos 15 millones de K",
+    "fr": "Température au centre pour la fusion : environ 15 millions de K",
+    "zh": "聚变所需的中心温度：约1,500万K",
+    "zht": "核融合所需的中心溫度：約1,500萬K",
+    "pt": "Temperatura central para a fusão: cerca de 15 milhões de K",
+    "de": "Kerntemperatur für die Fusion: etwa 15 Millionen K",
+    "it": "Temperatura centrale per la fusione: circa 15 milioni di K"
    },
    "take": {
     "ja": "星とは、重力と核融合がせめぎ合って形を保つ巨大な炉である。",
@@ -464,7 +506,12 @@ window.EARTH_DATA = {
     "ja": "炭素・酸素・鉄の誕生",
     "ko": "탄소, 산소, 철의 탄생",
     "es": "El nacimiento del carbono, el oxígeno y el hierro",
-    "fr": "La naissance du carbone, de l'oxygène et du fer"
+    "fr": "La naissance du carbone, de l'oxygène et du fer",
+    "zh": "碳、氧和铁的诞生",
+    "zht": "碳、氧和鐵的誕生",
+    "pt": "O nascimento do carbono, do oxigênio e do ferro",
+    "de": "Die Geburt von Kohlenstoff, Sauerstoff und Eisen",
+    "it": "La nascita del carbonio, dell'ossigeno e del ferro"
    },
    "def": {
     "en": "Elements such as carbon, oxygen and iron, produced as fusion advanced inside stars. The materials essential to life, rock and blood were made in stellar interiors.",
@@ -525,11 +572,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "血液の中の鉄は、死んだ星の中心で作られた",
-    "en": "The iron in your blood was made in the heart of a dead star."
+    "en": "The iron in your blood was made in the heart of a dead star.",
+    "ko": "당신의 혈액 속 철은 죽은 별의 중심에서 만들어졌다",
+    "es": "El hierro de tu sangre se creó en el corazón de una estrella muerta.",
+    "fr": "Le fer de votre sang a été créé au cœur d'une étoile morte.",
+    "zh": "你血液中的铁，是在一颗死去恒星的中心造出来的。",
+    "zht": "你血液中的鐵，是在一顆死去恆星的中心造出來的。",
+    "pt": "O ferro do seu sangue foi criado no coração de uma estrela morta.",
+    "de": "Das Eisen in deinem Blut entstand im Herzen eines toten Sterns.",
+    "it": "Il ferro nel tuo sangue è stato creato nel cuore di una stella morta."
    },
    "key": {
     "ja": "核融合の終点は鉄（原子番号26）",
-    "en": "Fusion ends at iron (atomic number 26)"
+    "en": "Fusion ends at iron (atomic number 26)",
+    "ko": "핵융합의 종착점은 철(원자 번호 26)",
+    "es": "La fusión termina en el hierro (número atómico 26)",
+    "fr": "La fusion s'arrête au fer (numéro atomique 26)",
+    "zh": "核聚变止于铁（原子序数26）",
+    "zht": "核融合止於鐵（原子序數26）",
+    "pt": "A fusão termina no ferro (número atômico 26)",
+    "de": "Die Fusion endet beim Eisen (Ordnungszahl 26)",
+    "it": "La fusione si ferma al ferro (numero atomico 26)"
    },
    "take": {
     "ja": "私たちの体と足元の大地は、死んだ星の灰でできている。",
@@ -692,7 +755,12 @@ window.EARTH_DATA = {
     "ja": "超新星と金・ウラン",
     "ko": "초신성, 금과 우라늄",
     "es": "Supernovas, oro y uranio",
-    "fr": "Supernovae, or et uranium"
+    "fr": "Supernovae, or et uranium",
+    "zh": "超新星、金与铀",
+    "zht": "超新星、金與鈾",
+    "pt": "Supernovas, ouro e urânio",
+    "de": "Supernovae, Gold und Uran",
+    "it": "Supernove, oro e uranio"
    },
    "def": {
     "en": "The heaviest elements, such as gold and uranium, made in the explosive deaths of stars and in mergers of neutron stars. These are elements that ordinary stellar fusion cannot produce.",
@@ -749,11 +817,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "指輪の金は、星どうしの衝突でしか作れない",
-    "en": "The gold in a ring can only be made when stars collide."
+    "en": "The gold in a ring can only be made when stars collide.",
+    "ko": "반지의 금은 별들이 충돌할 때만 만들어질 수 있다",
+    "es": "El oro de un anillo solo puede crearse cuando las estrellas chocan.",
+    "fr": "L'or d'une bague ne peut se former que lorsque des étoiles entrent en collision.",
+    "zh": "戒指里的金，只有恒星相撞时才能造出来。",
+    "zht": "戒指裡的金，只有恆星相撞時才能造出來。",
+    "pt": "O ouro de um anel só pode ser criado quando estrelas colidem.",
+    "de": "Das Gold in einem Ring kann nur entstehen, wenn Sterne kollidieren.",
+    "it": "L'oro di un anello può crearsi solo quando le stelle si scontrano."
    },
    "key": {
     "ja": "金の原子番号 79",
-    "en": "Atomic number of gold: 79"
+    "en": "Atomic number of gold: 79",
+    "ko": "금의 원자 번호: 79",
+    "es": "Número atómico del oro: 79",
+    "fr": "Numéro atomique de l'or : 79",
+    "zh": "金的原子序数：79",
+    "zht": "金的原子序數：79",
+    "pt": "Número atômico do ouro: 79",
+    "de": "Ordnungszahl von Gold: 79",
+    "it": "Numero atomico dell'oro: 79"
    },
    "take": {
     "ja": "最も重い元素は、宇宙で最も激しい最期にしか生まれない。",
@@ -909,7 +993,12 @@ window.EARTH_DATA = {
     "ja": "太陽系と地球の材料",
     "ko": "태양계와 지구의 물질",
     "es": "El material del sistema solar y de la Tierra",
-    "fr": "La matière du système solaire et de la Terre"
+    "fr": "La matière du système solaire et de la Terre",
+    "zh": "太阳系与地球的物质",
+    "zht": "太陽系與地球的物質",
+    "pt": "O material do Sistema Solar e da Terra",
+    "de": "Das Material des Sonnensystems und der Erde",
+    "it": "Il materiale del Sistema solare e della Terra"
    },
    "def": {
     "en": "The event in which a cloud of gas and dust containing the ash of stars gathered to form the Sun and planets. Earth is the planet that accumulated from that material 4.54 billion years ago.",
@@ -966,11 +1055,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "地球の年齢は、隕石を測って初めて分かった",
-    "en": "Earth's age was first learned by measuring meteorites."
+    "en": "Earth's age was first learned by measuring meteorites.",
+    "ko": "지구의 나이는 운석을 측정하고서야 알게 되었다",
+    "es": "La edad de la Tierra se conoció midiendo meteoritos.",
+    "fr": "L'âge de la Terre n'a été connu qu'en mesurant des météorites.",
+    "zh": "地球的年龄，是通过测量陨石才得知的。",
+    "zht": "地球的年齡，是透過測量隕石才得知的。",
+    "pt": "A idade da Terra só foi conhecida ao medir meteoritos.",
+    "de": "Das Alter der Erde erfuhr man erst durch die Messung von Meteoriten.",
+    "it": "L'età della Terra si è scoperta solo misurando i meteoriti."
    },
    "key": {
     "ja": "地球の質量 5.97×10²⁴ kg",
-    "en": "Mass of Earth: 5.97×10²⁴ kg"
+    "en": "Mass of Earth: 5.97×10²⁴ kg",
+    "ko": "지구의 질량: 5.97×10²⁴ kg",
+    "es": "Masa de la Tierra: 5,97×10²⁴ kg",
+    "fr": "Masse de la Terre : 5,97×10²⁴ kg",
+    "zh": "地球质量：5.97×10²⁴ kg",
+    "zht": "地球質量：5.97×10²⁴ kg",
+    "pt": "Massa da Terra: 5,97×10²⁴ kg",
+    "de": "Masse der Erde: 5,97×10²⁴ kg",
+    "it": "Massa della Terra: 5,97×10²⁴ kg"
    },
    "take": {
     "ja": "地球を読むことは、太陽系の材料帳を読むことでもある。",
@@ -1139,7 +1244,13 @@ window.EARTH_DATA = {
     "en": "The Hadean",
     "ja": "冥王代",
     "ko": "하데스기",
-    "es": "El Hádico"
+    "es": "El Hádico",
+    "fr": "L'Hadéen",
+    "zh": "冥古宙",
+    "zht": "冥古宙",
+    "pt": "O Hadeano",
+    "de": "Das Hadaikum",
+    "it": "L'Adeano"
    },
    "def": {
     "en": "The first era of Earth's history, from the planet's formation until about 4 billion years ago. The surface was covered in molten rock, with no stable crust or ocean yet — the planet itself had only just been born.",
@@ -1194,11 +1305,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "岩石がほぼ残っていない時代を、どう読むのか",
-    "en": "How do we read an era from which almost no rock survives?"
+    "en": "How do we read an era from which almost no rock survives?",
+    "ko": "암석이 거의 남아 있지 않은 시대를 어떻게 읽을 수 있을까?",
+    "es": "¿Cómo leer una era de la que casi no sobrevive ninguna roca?",
+    "fr": "Comment lire une ère dont presque aucune roche ne subsiste ?",
+    "zh": "一个几乎没有岩石留存的时代，我们如何解读？",
+    "zht": "一個幾乎沒有岩石留存的時代，我們如何解讀？",
+    "pt": "Como ler uma era da qual quase nenhuma rocha sobreviveu?",
+    "de": "Wie liest man eine Ära, von der fast kein Gestein überdauert hat?",
+    "it": "Come si legge un'era di cui non sopravvive quasi nessuna roccia?"
    },
    "key": {
     "ja": "地球の始まり 45億6,700万年前（ICS）",
-    "en": "Beginning of Earth: 4,567 million years ago (ICS)"
+    "en": "Beginning of Earth: 4,567 million years ago (ICS)",
+    "ko": "지구의 시작: 45억 6,700만 년 전(ICS)",
+    "es": "Comienzo de la Tierra: hace 4.567 millones de años (ICS)",
+    "fr": "Début de la Terre : il y a 4 567 millions d'années (ICS)",
+    "zh": "地球的开端：45.67亿年前（ICS）",
+    "zht": "地球的開端：45.67億年前（ICS）",
+    "pt": "Início da Terra: há 4.567 milhões de anos (ICS)",
+    "de": "Beginn der Erde: vor 4.567 Millionen Jahren (ICS)",
+    "it": "Inizio della Terra: 4.567 milioni di anni fa (ICS)"
    },
    "take": {
     "ja": "証拠が乏しい場所ほど、推論の作法が問われる時代だ。",
@@ -1359,7 +1486,12 @@ window.EARTH_DATA = {
     "ja": "マグマと岩",
     "ko": "마그마와 암석",
     "es": "Magma y roca",
-    "fr": "Magma et roche"
+    "fr": "Magma et roche",
+    "zh": "岩浆与岩石",
+    "zht": "岩漿與岩石",
+    "pt": "Magma e rocha",
+    "de": "Magma und Gestein",
+    "it": "Magma e roccia"
    },
    "def": {
     "en": "Rock is what magma, molten rock, becomes when it cools and solidifies, and accumulations of rock form the crust. This is the beginning of solid land.",
@@ -1420,11 +1552,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "一粒の小さな鉱物が、44億年前の水を語る理由",
-    "en": "How a single mineral grain can speak of water 4.4 billion years ago."
+    "en": "How a single mineral grain can speak of water 4.4 billion years ago.",
+    "ko": "작은 광물 한 알이 44억 년 전의 물을 말해 주는 이유",
+    "es": "Cómo un solo grano de mineral puede hablar del agua de hace 4.400 millones de años.",
+    "fr": "Comment un seul grain de minéral peut parler de l'eau d'il y a 4,4 milliards d'années.",
+    "zh": "一粒小小的矿物，如何诉说44亿年前的水。",
+    "zht": "一粒小小的礦物，如何訴說44億年前的水。",
+    "pt": "Como um único grão de mineral pode falar da água de 4,4 bilhões de anos atrás.",
+    "de": "Wie ein einziges Mineralkorn vom Wasser vor 4,4 Milliarden Jahren erzählen kann.",
+    "it": "Come un singolo grano di minerale può parlare dell'acqua di 4,4 miliardi di anni fa."
    },
    "key": {
     "ja": "溶岩の温度 約700〜1,200℃",
-    "en": "Lava temperature: about 700–1,200 °C"
+    "en": "Lava temperature: about 700–1,200 °C",
+    "ko": "용암 온도: 약 700~1,200°C",
+    "es": "Temperatura de la lava: unos 700–1.200 °C",
+    "fr": "Température de la lave : environ 700–1 200 °C",
+    "zh": "熔岩温度：约700–1,200°C",
+    "zht": "熔岩溫度：約700–1,200°C",
+    "pt": "Temperatura da lava: cerca de 700–1.200 °C",
+    "de": "Lavatemperatur: etwa 700–1.200 °C",
+    "it": "Temperatura della lava: circa 700–1.200 °C"
    },
    "take": {
     "ja": "岩石は地球の歴史を記録した文書で、鉱物はその最も古いページだ。",
@@ -1580,7 +1728,12 @@ window.EARTH_DATA = {
     "ja": "水と海",
     "ko": "물과 바다",
     "es": "El agua y los océanos",
-    "fr": "L'eau et les océans"
+    "fr": "L'eau et les océans",
+    "zh": "水与海洋",
+    "zht": "水與海洋",
+    "pt": "A água e os oceanos",
+    "de": "Wasser und die Ozeane",
+    "it": "L'acqua e gli oceani"
    },
    "def": {
     "en": "The event in which water that had gathered on Earth pooled as liquid on the surface and formed the oceans. Water is the compound of hydrogen and oxygen made inside stars.",
@@ -1641,11 +1794,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "一杯の水は、宇宙の二つの時代を結んでいる",
-    "en": "A glass of water joins two eras of the universe."
+    "en": "A glass of water joins two eras of the universe.",
+    "ko": "물 한 잔이 우주의 두 시대를 잇는다",
+    "es": "Un vaso de agua une dos eras del universo.",
+    "fr": "Un verre d'eau relie deux ères de l'univers.",
+    "zh": "一杯水，连接着宇宙的两个时代。",
+    "zht": "一杯水，連結著宇宙的兩個時代。",
+    "pt": "Um copo de água liga duas eras do universo.",
+    "de": "Ein Glas Wasser verbindet zwei Zeitalter des Universums.",
+    "it": "Un bicchiere d'acqua collega due ere dell'universo."
    },
    "key": {
     "ja": "海の水量 約13億3,800万 km³",
-    "en": "Ocean water volume: about 1,338 million km³"
+    "en": "Ocean water volume: about 1,338 million km³",
+    "ko": "바다의 물의 양: 약 13억 3,800만 km³",
+    "es": "Volumen de agua oceánica: unos 1.338 millones de km³",
+    "fr": "Volume d'eau des océans : environ 1 338 millions de km³",
+    "zh": "海水体积：约13.38亿 km³",
+    "zht": "海水體積：約13.38億 km³",
+    "pt": "Volume de água dos oceanos: cerca de 1.338 milhões de km³",
+    "de": "Wasservolumen der Ozeane: etwa 1.338 Millionen km³",
+    "it": "Volume d'acqua degli oceani: circa 1.338 milioni di km³"
    },
    "take": {
     "ja": "水の水素はビッグバンから、酸素は星の中からやって来た。",
@@ -1801,7 +1970,12 @@ window.EARTH_DATA = {
     "ja": "有機分子",
     "ko": "유기 분자",
     "es": "Moléculas orgánicas",
-    "fr": "Molécules organiques"
+    "fr": "Molécules organiques",
+    "zh": "有机分子",
+    "zht": "有機分子",
+    "pt": "Moléculas orgânicas",
+    "de": "Organische Moleküle",
+    "it": "Molecole organiche"
    },
    "def": {
     "en": "Molecules built on a carbon skeleton that serve as the materials of life, such as amino acids. They are known to form through chemical reactions alone, without any life present.",
@@ -1866,11 +2040,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "生命の材料は、生命なしで生まれていたという事実",
-    "en": "Life's building blocks were made without any life at all."
+    "en": "Life's building blocks were made without any life at all.",
+    "ko": "생명의 재료는 생명 없이도 만들어졌다",
+    "es": "Los componentes de la vida se crearon sin vida alguna.",
+    "fr": "Les briques de la vie ont été fabriquées sans aucune vie.",
+    "zh": "生命的原料，是在没有任何生命的情况下产生的。",
+    "zht": "生命的原料，是在沒有任何生命的情況下產生的。",
+    "pt": "Os blocos de construção da vida foram feitos sem vida alguma.",
+    "de": "Die Bausteine des Lebens entstanden ganz ohne Leben.",
+    "it": "I mattoni della vita furono creati senza alcuna vita."
    },
    "key": {
     "ja": "マーチソン隕石のアミノ酸 18種以上",
-    "en": "At least 18 amino acids in the Murchison meteorite"
+    "en": "At least 18 amino acids in the Murchison meteorite",
+    "ko": "머치슨 운석의 아미노산 18종 이상",
+    "es": "Al menos 18 aminoácidos en el meteorito Murchison",
+    "fr": "Au moins 18 acides aminés dans la météorite de Murchison",
+    "zh": "默奇森陨石中至少有18种氨基酸",
+    "zht": "默奇森隕石中至少有18種氨基酸",
+    "pt": "Pelo menos 18 aminoácidos no meteorito Murchison",
+    "de": "Mindestens 18 Aminosäuren im Murchison-Meteoriten",
+    "it": "Almeno 18 amminoacidi nel meteorite Murchison"
    },
    "take": {
     "ja": "問いは「材料ができたか」から「どう組み上がったか」へ移った。",
@@ -2025,7 +2215,13 @@ window.EARTH_DATA = {
     "en": "The Archean",
     "ja": "太古代",
     "ko": "원생대",
-    "es": "El Arqueano"
+    "es": "El Arqueano",
+    "fr": "L'Archéen",
+    "zh": "太古宙",
+    "zht": "太古宙",
+    "pt": "O Arqueano",
+    "de": "Das Archaikum",
+    "it": "L'Archeano"
    },
    "def": {
     "en": "The era from 4 billion to 2.5 billion years ago. The cores of the continents first formed, and the first life appeared in the oceans — the time when Earth began to become a living planet.",
@@ -2082,11 +2278,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "酸素のない海で、生命はどうやって始まったか",
-    "en": "How did life begin in an ocean with no oxygen?"
+    "en": "How did life begin in an ocean with no oxygen?",
+    "ko": "산소가 없는 바다에서 생명은 어떻게 시작됐을까?",
+    "es": "¿Cómo comenzó la vida en un océano sin oxígeno?",
+    "fr": "Comment la vie a-t-elle commencé dans un océan sans oxygène ?",
+    "zh": "在没有氧气的海洋里，生命是如何开始的？",
+    "zht": "在沒有氧氣的海洋裡，生命是如何開始的？",
+    "pt": "Como a vida começou em um oceano sem oxigênio?",
+    "de": "Wie begann das Leben in einem Ozean ohne Sauerstoff?",
+    "it": "Come è iniziata la vita in un oceano senza ossigeno?"
    },
    "key": {
     "ja": "太古代の長さ 約15億年（4,031〜2,500 Ma）",
-    "en": "Length of the Archean: about 1.5 billion years (4,031–2,500 Ma)"
+    "en": "Length of the Archean: about 1.5 billion years (4,031–2,500 Ma)",
+    "ko": "시생대의 길이: 약 15억 년(4,031–2,500 Ma)",
+    "es": "Duración del Arqueano: unos 1.500 millones de años (4.031–2.500 Ma)",
+    "fr": "Durée de l'Archéen : environ 1,5 milliard d'années (4 031–2 500 Ma)",
+    "zh": "太古宙的时长：约15亿年（4,031–2,500 Ma）",
+    "zht": "太古宙的時長：約15億年（4,031–2,500 Ma）",
+    "pt": "Duração do Arqueano: cerca de 1,5 bilhão de anos (4.031–2.500 Ma)",
+    "de": "Dauer des Archaikums: etwa 1,5 Milliarden Jahre (4.031–2.500 Ma)",
+    "it": "Durata dell'Archeano: circa 1,5 miliardi di anni (4.031–2.500 Ma)"
    },
    "take": {
     "ja": "生命の誕生は、一つの化石ではなく証拠の重なりで描かれる。",
@@ -2257,7 +2469,12 @@ window.EARTH_DATA = {
     "ja": "細胞",
     "ko": "세포",
     "es": "La célula",
-    "fr": "La cellule"
+    "fr": "La cellule",
+    "zh": "细胞",
+    "zht": "細胞",
+    "pt": "A célula",
+    "de": "Die Zelle",
+    "it": "La cellula"
    },
    "def": {
     "en": "The smallest unit of life, enclosed in a lipid membrane, carrying out chemical reactions inside and capable of self-replication. All living things today are made of cells.",
@@ -2319,11 +2536,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "全ての生物は、たった一つの祖先の子孫だった",
-    "en": "Every living thing descends from a single common ancestor."
+    "en": "Every living thing descends from a single common ancestor.",
+    "ko": "모든 생물은 단 하나의 공통 조상의 후손이다",
+    "es": "Todo ser vivo desciende de un único ancestro común.",
+    "fr": "Tout être vivant descend d'un seul ancêtre commun.",
+    "zh": "所有生物都是同一个共同祖先的后代。",
+    "zht": "所有生物都是同一個共同祖先的後代。",
+    "pt": "Todo ser vivo descende de um único ancestral comum.",
+    "de": "Jedes Lebewesen stammt von einem einzigen gemeinsamen Vorfahren ab.",
+    "it": "Ogni essere vivente discende da un unico antenato comune."
    },
    "key": {
     "ja": "細菌の大きさ 約1〜5 μm",
-    "en": "Size of bacteria: about 1–5 μm"
+    "en": "Size of bacteria: about 1–5 μm",
+    "ko": "세균의 크기: 약 1~5 μm",
+    "es": "Tamaño de las bacterias: unos 1–5 μm",
+    "fr": "Taille des bactéries : environ 1–5 μm",
+    "zh": "细菌大小：约1–5 μm",
+    "zht": "細菌大小：約1–5 μm",
+    "pt": "Tamanho das bactérias: cerca de 1–5 μm",
+    "de": "Größe von Bakterien: etwa 1–5 μm",
+    "it": "Dimensioni dei batteri: circa 1–5 μm"
    },
    "take": {
     "ja": "膜・代謝・遺伝の三つがそろい、物質の変化は進化する変化になった。",
@@ -2479,7 +2712,12 @@ window.EARTH_DATA = {
     "ja": "大気と酸素",
     "ko": "대기와 산소",
     "es": "La atmósfera y el oxígeno",
-    "fr": "L'atmosphère et l'oxygène"
+    "fr": "L'atmosphère et l'oxygène",
+    "zh": "大气与氧气",
+    "zht": "大氣與氧氣",
+    "pt": "A atmosfera e o oxigênio",
+    "de": "Die Atmosphäre und der Sauerstoff",
+    "it": "L'atmosfera e l'ossigeno"
    },
    "def": {
     "en": "The layer of gas surrounding Earth, and the appearance of oxygen, which transformed its composition. The oxygen that now makes up about one fifth of the atmosphere was produced by life.",
@@ -2536,11 +2774,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "酸素は最初、生命にとって猛毒だったという逆転",
-    "en": "Oxygen was, at first, a deadly poison to life itself."
+    "en": "Oxygen was, at first, a deadly poison to life itself.",
+    "ko": "산소는 처음에 생명 자체에게 치명적인 독이었다",
+    "es": "El oxígeno fue, al principio, un veneno mortal para la propia vida.",
+    "fr": "L'oxygène fut d'abord un poison mortel pour la vie elle-même.",
+    "zh": "氧气起初对生命本身是致命的毒药。",
+    "zht": "氧氣起初對生命本身是致命的毒藥。",
+    "pt": "O oxigênio foi, no início, um veneno mortal para a própria vida.",
+    "de": "Sauerstoff war anfangs ein tödliches Gift für das Leben selbst.",
+    "it": "L'ossigeno fu, all'inizio, un veleno mortale per la vita stessa."
    },
    "key": {
     "ja": "大酸化で酸素は現在の約1%水準へ",
-    "en": "In the Great Oxidation, oxygen rose to about 1% of present levels"
+    "en": "In the Great Oxidation, oxygen rose to about 1% of present levels",
+    "ko": "대산화 사건으로 산소는 현재 수준의 약 1%까지 상승",
+    "es": "En la Gran Oxidación, el oxígeno subió a cerca del 1 % de los niveles actuales",
+    "fr": "Lors de la Grande Oxydation, l'oxygène est monté à environ 1 % des niveaux actuels",
+    "zh": "大氧化事件中，氧气升至现今水平的约1%",
+    "zht": "大氧化事件中，氧氣升至現今水平的約1%",
+    "pt": "Na Grande Oxidação, o oxigênio subiu para cerca de 1% dos níveis atuais",
+    "de": "Bei der Großen Oxidation stieg der Sauerstoff auf etwa 1 % des heutigen Niveaus",
+    "it": "Nella Grande Ossidazione, l'ossigeno salì a circa l'1% dei livelli attuali"
    },
    "take": {
     "ja": "大気の酸素は地質の力ではなく、生物の営みの産物である。",
@@ -2695,7 +2949,13 @@ window.EARTH_DATA = {
     "en": "The Great Oxidation Event",
     "ja": "大酸化イベント",
     "ko": "대산소화 사건",
-    "es": "El Gran Evento de Oxidación"
+    "es": "El Gran Evento de Oxidación",
+    "fr": "Le Grand Événement d'Oxydation",
+    "zh": "大氧化事件",
+    "zht": "大氧化事件",
+    "pt": "O Grande Evento de Oxidação",
+    "de": "Das Große Sauerstoffereignis",
+    "it": "Il Grande Evento di Ossidazione"
    },
    "def": {
     "en": "A turning point around 2.4 billion years ago, when oxygen released by photosynthetic organisms first began to fill the atmosphere. The composition of Earth's air changed fundamentally, remaking the conditions for all later evolution.",
@@ -2752,11 +3012,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "生命の老廃物が、空気そのものを作り替えた",
-    "en": "Life's own waste product remade the air itself."
+    "en": "Life's own waste product remade the air itself.",
+    "ko": "생명의 노폐물이 공기 자체를 바꿔 놓았다",
+    "es": "El producto de desecho de la propia vida rehízo el aire mismo.",
+    "fr": "Les déchets de la vie elle-même ont refait l'air lui-même.",
+    "zh": "生命自己的废物，改造了空气本身。",
+    "zht": "生命自己的廢物，改造了空氣本身。",
+    "pt": "O resíduo da própria vida refez o próprio ar.",
+    "de": "Das Abfallprodukt des Lebens selbst formte die Luft um.",
+    "it": "Il prodotto di scarto della vita stessa rimodellò l'aria stessa."
    },
    "key": {
     "ja": "酸素は現在の約1%水準まで上昇（約6億年かけて）",
-    "en": "Oxygen rose to about 1% of present levels over about 600 million years"
+    "en": "Oxygen rose to about 1% of present levels over about 600 million years",
+    "ko": "산소는 약 6억 년에 걸쳐 현재 수준의 약 1%까지 상승",
+    "es": "El oxígeno subió a cerca del 1 % de los niveles actuales a lo largo de unos 600 millones de años",
+    "fr": "L'oxygène est monté à environ 1 % des niveaux actuels en quelque 600 millions d'années",
+    "zh": "氧气在约6亿年间升至现今水平的约1%",
+    "zht": "氧氣在約6億年間升至現今水平的約1%",
+    "pt": "O oxigênio subiu para cerca de 1% dos níveis atuais ao longo de cerca de 600 milhões de anos",
+    "de": "Der Sauerstoff stieg über etwa 600 Millionen Jahre auf rund 1 % des heutigen Niveaus",
+    "it": "L'ossigeno salì a circa l'1% dei livelli attuali nell'arco di circa 600 milioni di anni"
    },
    "take": {
     "ja": "環境は生命の背景ではなく、生命と環境は互いを作り合う。",
@@ -2913,7 +3189,12 @@ window.EARTH_DATA = {
     "ja": "多細胞",
     "ko": "다세포 생명",
     "es": "Vida multicelular",
-    "fr": "Vie multicellulaire"
+    "fr": "Vie multicellulaire",
+    "zh": "多细胞生命",
+    "zht": "多細胞生命",
+    "pt": "Vida multicelular",
+    "de": "Mehrzelliges Leben",
+    "it": "Vita multicellulare"
    },
    "def": {
     "en": "A way of living in which many cells gather, divide labour and function as one body. It rests on cells adhering to one another, communicating and differentiating.",
@@ -2974,11 +3255,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "細胞が集まって「体」になるという進化の発明",
-    "en": "The invention of cells gathering to become a body."
+    "en": "The invention of cells gathering to become a body.",
+    "ko": "세포가 모여 '몸'이 되는 발명",
+    "es": "La invención de las células que se reúnen para formar un cuerpo.",
+    "fr": "L'invention des cellules qui se rassemblent pour devenir un corps.",
+    "zh": "细胞聚集成为“身体”的发明。",
+    "zht": "細胞聚集成為「身體」的發明。",
+    "pt": "A invenção das células que se juntam para formar um corpo.",
+    "de": "Die Erfindung, dass Zellen sich zu einem Körper zusammenfinden.",
+    "it": "L'invenzione delle cellule che si uniscono a formare un corpo."
    },
    "key": {
     "ja": "ディッキンソニアの最大体長 約1.4 m",
-    "en": "Maximum length of Dickinsonia: about 1.4 m"
+    "en": "Maximum length of Dickinsonia: about 1.4 m",
+    "ko": "디킨소니아의 최대 길이: 약 1.4 m",
+    "es": "Longitud máxima de Dickinsonia: unos 1,4 m",
+    "fr": "Longueur maximale de Dickinsonia : environ 1,4 m",
+    "zh": "狄更逊水母的最大体长：约1.4 m",
+    "zht": "狄更遜水母的最大體長：約1.4 m",
+    "pt": "Comprimento máximo de Dickinsonia: cerca de 1,4 m",
+    "de": "Maximale Länge von Dickinsonia: etwa 1,4 m",
+    "it": "Lunghezza massima di Dickinsonia: circa 1,4 m"
    },
    "take": {
     "ja": "多細胞化は、進化の階層が一段上がる転換だった。",
@@ -3133,7 +3430,13 @@ window.EARTH_DATA = {
     "en": "Snowball Earth",
     "ja": "雪玉地球",
     "ko": "눈덩이 지구",
-    "es": "Tierra Bola de Nieve"
+    "es": "Tierra Bola de Nieve",
+    "fr": "La Terre boule de neige",
+    "zh": "雪球地球",
+    "zht": "雪球地球",
+    "pt": "Terra Bola de Neve",
+    "de": "Die Schneeballerde",
+    "it": "La Terra palla di neve"
    },
    "def": {
     "en": "A period of global freezing thought to have begun around 717 million years ago, when the whole Earth froze over. Even the equatorial oceans are believed to have been covered in ice, making the planet look like a white snowball.",
@@ -3190,11 +3493,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "地球全体が凍りつくという、気候の転換点の話",
-    "en": "A tipping point where the whole planet froze."
+    "en": "A tipping point where the whole planet froze.",
+    "ko": "행성 전체가 얼어붙은 전환점",
+    "es": "Un punto de inflexión en el que todo el planeta se congeló.",
+    "fr": "Un point de bascule où la planète entière a gelé.",
+    "zh": "整个星球冻结的转折点。",
+    "zht": "整個星球凍結的轉折點。",
+    "pt": "Um ponto de virada em que o planeta inteiro congelou.",
+    "de": "Ein Wendepunkt, an dem der ganze Planet gefror.",
+    "it": "Un punto di svolta in cui l'intero pianeta si congelò."
    },
    "key": {
     "ja": "スターチアン氷河期の長さ 約5,700万年",
-    "en": "Length of the Sturtian glaciation: about 57 million years"
+    "en": "Length of the Sturtian glaciation: about 57 million years",
+    "ko": "스터티안 빙하기의 길이: 약 5,700만 년",
+    "es": "Duración de la glaciación Sturtiana: unos 57 millones de años",
+    "fr": "Durée de la glaciation sturtienne : environ 57 millions d'années",
+    "zh": "斯图特冰期的时长：约5,700万年",
+    "zht": "斯圖特冰期的時長：約5,700萬年",
+    "pt": "Duração da glaciação Sturtiana: cerca de 57 milhões de anos",
+    "de": "Dauer der Sturtischen Eiszeit: etwa 57 Millionen Jahre",
+    "it": "Durata della glaciazione sturtiana: circa 57 milioni di anni"
    },
    "take": {
     "ja": "気候は少しずつではなく、境界を越えると一気に跳ぶことがある。",
@@ -3346,7 +3665,13 @@ window.EARTH_DATA = {
     "en": "The Cambrian Explosion",
     "ja": "カンブリア爆発",
     "ko": "캄브리아기 대폭발",
-    "es": "La explosión cámbrica"
+    "es": "La explosión cámbrica",
+    "fr": "L'explosion cambrienne",
+    "zh": "寒武纪大爆发",
+    "zht": "寒武紀大爆發",
+    "pt": "A explosão cambriana",
+    "de": "Die Kambrische Explosion",
+    "it": "L'esplosione cambriana"
    },
    "def": {
     "en": "An event at the start of the Cambrian Period, 541 million years ago, in which the basic body plans of animals appeared together within a geologically short time. Trilobites and the ancestors of nearly all major animal groups living today made their appearance.",
@@ -3400,11 +3725,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "動物の体の基本設計が、一斉に出そろった時代",
-    "en": "When the basic body plans of animals appeared together."
+    "en": "When the basic body plans of animals appeared together.",
+    "ko": "동물의 기본 체형이 한꺼번에 등장했을 때",
+    "es": "Cuando los planos corporales básicos de los animales aparecieron a la vez.",
+    "fr": "Quand les plans corporels de base des animaux sont apparus ensemble.",
+    "zh": "动物基本体型同时出现的时刻。",
+    "zht": "動物基本體型同時出現的時刻。",
+    "pt": "Quando os planos corporais básicos dos animais surgiram juntos.",
+    "de": "Als die grundlegenden Baupläne der Tiere gemeinsam auftraten.",
+    "it": "Quando i piani corporei di base degli animali apparvero insieme."
    },
    "key": {
     "ja": "カンブリア紀の始まり 5億3,880万年前（ICS）",
-    "en": "Start of the Cambrian: 538.8 million years ago (ICS)"
+    "en": "Start of the Cambrian: 538.8 million years ago (ICS)",
+    "ko": "캄브리아기의 시작: 5억 3,880만 년 전(ICS)",
+    "es": "Inicio del Cámbrico: hace 538,8 millones de años (ICS)",
+    "fr": "Début du Cambrien : il y a 538,8 millions d'années (ICS)",
+    "zh": "寒武纪的开端：5.388亿年前（ICS）",
+    "zht": "寒武紀的開端：5.388億年前（ICS）",
+    "pt": "Início do Cambriano: há 538,8 milhões de anos (ICS)",
+    "de": "Beginn des Kambriums: vor 538,8 Millionen Jahren (ICS)",
+    "it": "Inizio del Cambriano: 538,8 milioni di anni fa (ICS)"
    },
    "take": {
     "ja": "後の進化は、この時代に出そろった設計の組み替えとして進んだ。",
@@ -3571,7 +3912,12 @@ window.EARTH_DATA = {
     "ja": "骨と殻",
     "ko": "뼈와 껍질",
     "es": "Huesos y conchas",
-    "fr": "Os et coquilles"
+    "fr": "Os et coquilles",
+    "zh": "骨骼与外壳",
+    "zht": "骨骼與外殼",
+    "pt": "Ossos e conchas",
+    "de": "Knochen und Schalen",
+    "it": "Ossa e conchiglie"
    },
    "def": {
     "en": "The process by which organisms build minerals such as calcium carbonate and calcium phosphate in their bodies and use them as shells and bones. It is called biomineralisation.",
@@ -3632,11 +3978,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "生物が鉱物を体に取り込んだ、最初の記録の話",
-    "en": "The first record of life building minerals into its body."
+    "en": "The first record of life building minerals into its body.",
+    "ko": "생명이 광물을 몸에 받아들인 최초의 기록",
+    "es": "El primer registro de la vida incorporando minerales a su cuerpo.",
+    "fr": "La première trace de la vie intégrant des minéraux à son corps.",
+    "zh": "生命将矿物纳入身体的最初记录。",
+    "zht": "生命將礦物納入身體的最初記錄。",
+    "pt": "O primeiro registro da vida incorporando minerais ao corpo.",
+    "de": "Der erste Nachweis, dass Leben Mineralien in seinen Körper einbaute.",
+    "it": "La prima testimonianza della vita che incorpora minerali nel proprio corpo."
    },
    "key": {
     "ja": "骨の約60%は無機質（ハイドロキシアパタイト）",
-    "en": "About 60% of bone is inorganic mineral (hydroxyapatite)"
+    "en": "About 60% of bone is inorganic mineral (hydroxyapatite)",
+    "ko": "뼈의 약 60%는 무기질(하이드록시아파타이트)",
+    "es": "Cerca del 60 % del hueso es mineral inorgánico (hidroxiapatita)",
+    "fr": "Environ 60 % de l'os est un minéral inorganique (hydroxyapatite)",
+    "zh": "骨骼约60%是无机矿物（羟基磷灰石）",
+    "zht": "骨骼約60%是無機礦物（羥基磷灰石）",
+    "pt": "Cerca de 60% do osso é mineral inorgânico (hidroxiapatita)",
+    "de": "Etwa 60 % des Knochens sind anorganisches Mineral (Hydroxylapatit)",
+    "it": "Circa il 60% dell'osso è minerale inorganico (idrossiapatite)"
    },
    "take": {
     "ja": "硬い部分の発明で、進化の歴史は初めて連続して読めるようになった。",
@@ -3813,7 +4175,12 @@ window.EARTH_DATA = {
     "ja": "陸の植物と土",
     "ko": "육상 식물과 토양",
     "es": "Plantas terrestres y suelo",
-    "fr": "Plantes terrestres et sol"
+    "fr": "Plantes terrestres et sol",
+    "zh": "陆地植物与土壤",
+    "zht": "陸地植物與土壤",
+    "pt": "Plantas terrestres e solo",
+    "de": "Landpflanzen und Boden",
+    "it": "Piante terrestri e suolo"
    },
    "def": {
     "en": "The event in which plants moved from the sea onto land, and their roots and symbiotic fungi broke down rock to create soil. Soil is a layer formed by the mixing of rock and life.",
@@ -3874,11 +4241,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "土は生命が作った、地球にしかない層だった",
-    "en": "Soil is a layer made by life, found nowhere but Earth."
+    "en": "Soil is a layer made by life, found nowhere but Earth.",
+    "ko": "토양은 생명이 만든, 지구에만 있는 층이다",
+    "es": "El suelo es una capa creada por la vida, que no existe en ningún otro lugar más que en la Tierra.",
+    "fr": "Le sol est une couche créée par la vie, qui n'existe nulle part ailleurs que sur Terre.",
+    "zh": "土壤是生命创造的、只有地球上才有的层。",
+    "zht": "土壤是生命創造的、只有地球上才有的層。",
+    "pt": "O solo é uma camada feita pela vida, encontrada em nenhum lugar além da Terra.",
+    "de": "Boden ist eine vom Leben geschaffene Schicht, die es nur auf der Erde gibt.",
+    "it": "Il suolo è uno strato creato dalla vita, che si trova solo sulla Terra."
    },
    "key": {
     "ja": "最古の陸上植物の痕跡は胞子 約4億7,000万年前",
-    "en": "Oldest land-plant traces are spores, about 470 million years ago"
+    "en": "Oldest land-plant traces are spores, about 470 million years ago",
+    "ko": "가장 오래된 육상 식물 흔적은 포자로, 약 4억 7,000만 년 전",
+    "es": "Los rastros más antiguos de plantas terrestres son esporas, de hace unos 470 millones de años",
+    "fr": "Les plus anciennes traces de plantes terrestres sont des spores, vieilles d'environ 470 millions d'années",
+    "zh": "最古老的陆地植物痕迹是孢子，约4.7亿年前",
+    "zht": "最古老的陸地植物痕跡是孢子，約4.7億年前",
+    "pt": "Os vestígios mais antigos de plantas terrestres são esporos, de cerca de 470 milhões de anos atrás",
+    "de": "Die ältesten Spuren von Landpflanzen sind Sporen, etwa 470 Millionen Jahre alt",
+    "it": "Le tracce più antiche di piante terrestri sono spore, di circa 470 milioni di anni fa"
    },
    "take": {
     "ja": "土は砕けた岩ではなく、生命活動が作り出した地球固有の層だ。",
@@ -4033,7 +4416,13 @@ window.EARTH_DATA = {
     "en": "Life Moves onto Land",
     "ja": "植物の上陸",
     "ko": "생명의 육상 진출",
-    "es": "La vida se desplaza a la tierra firme"
+    "es": "La vida se desplaza a la tierra firme",
+    "fr": "La vie gagne la terre ferme",
+    "zh": "生命登陆",
+    "zht": "生命登陸",
+    "pt": "A vida se move para a terra",
+    "de": "Das Leben erobert das Land",
+    "it": "La vita si sposta sulla terraferma"
    },
    "def": {
     "en": "The long process, beginning around 470 million years ago, by which plants, fungi and arthropods moved from the sea and the water's edge onto land. It was the transformation that covered the surface of the continents — once bare, dry rock — with soil and green.",
@@ -4086,11 +4475,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "土は生命の背景ではなく、生命が作った産物だった",
-    "en": "Soil is not life's backdrop; it is something life created."
+    "en": "Soil is not life's backdrop; it is something life created.",
+    "ko": "토양은 생명의 배경이 아니라, 생명이 만든 것이다",
+    "es": "El suelo no es el telón de fondo de la vida; es algo que la vida creó.",
+    "fr": "Le sol n'est pas le décor de la vie ; c'est quelque chose que la vie a créé.",
+    "zh": "土壤不是生命的背景，而是生命创造的东西。",
+    "zht": "土壤不是生命的背景，而是生命創造的東西。",
+    "pt": "O solo não é o cenário da vida; é algo que a vida criou.",
+    "de": "Boden ist nicht die Kulisse des Lebens; er ist etwas, das das Leben geschaffen hat.",
+    "it": "Il suolo non è lo sfondo della vita; è qualcosa che la vita ha creato."
    },
    "key": {
     "ja": "最古の胞子 約4億7,000万年前",
-    "en": "Oldest spores: about 470 million years ago"
+    "en": "Oldest spores: about 470 million years ago",
+    "ko": "가장 오래된 포자: 약 4억 7,000만 년 전",
+    "es": "Esporas más antiguas: de hace unos 470 millones de años",
+    "fr": "Plus anciennes spores : vieilles d'environ 470 millions d'années",
+    "zh": "最古老的孢子：约4.7亿年前",
+    "zht": "最古老的孢子：約4.7億年前",
+    "pt": "Esporos mais antigos: de cerca de 470 milhões de anos atrás",
+    "de": "Älteste Sporen: etwa 470 Millionen Jahre alt",
+    "it": "Spore più antiche: di circa 470 milioni di anni fa"
    },
    "take": {
     "ja": "環境は与えられた条件ではなく、生命が編集していくものだ。",
@@ -4242,7 +4647,13 @@ window.EARTH_DATA = {
     "en": "The Giant Insects of the Carboniferous",
     "ja": "石炭紀の巨大昆虫",
     "ko": "석탄기의 거대 곤충",
-    "es": "Los insectos gigantes del Carbonífero"
+    "es": "Los insectos gigantes del Carbonífero",
+    "fr": "Les insectes géants du Carbonifère",
+    "zh": "石炭纪的巨型昆虫",
+    "zht": "石炭紀的巨型昆蟲",
+    "pt": "Os insetos gigantes do Carbonífero",
+    "de": "Die Rieseninsekten des Karbons",
+    "it": "Gli insetti giganti del Carbonifero"
    },
    "def": {
     "en": "The world of the Carboniferous Period, centred around 320 million years ago. Oxygen in the atmosphere is estimated to have reached about 35%, giant insects and arthropods ruled the skies and forests, and fallen forests eventually became coal.",
@@ -4300,11 +4711,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "翼幅70センチのトンボが飛べる、空気の濃さの話",
-    "en": "Air dense enough for a dragonfly with a 70-centimetre wingspan."
+    "en": "Air dense enough for a dragonfly with a 70-centimetre wingspan.",
+    "ko": "날개폭 70cm의 잠자리가 날 수 있을 만큼 짙은 공기",
+    "es": "Un aire lo bastante denso para una libélula con 70 centímetros de envergadura.",
+    "fr": "Un air assez dense pour une libellule de 70 centimètres d'envergure.",
+    "zh": "浓到能让翼展70厘米的蜻蜓飞翔的空气。",
+    "zht": "濃到能讓翼展70公分的蜻蜓飛翔的空氣。",
+    "pt": "Ar denso o bastante para uma libélula com 70 centímetros de envergadura.",
+    "de": "Luft, dicht genug für eine Libelle mit 70 Zentimetern Flügelspannweite.",
+    "it": "Aria abbastanza densa per una libellula con 70 centimetri di apertura alare."
    },
    "key": {
     "ja": "大気酸素のピーク 約35%",
-    "en": "Peak atmospheric oxygen: about 35%"
+    "en": "Peak atmospheric oxygen: about 35%",
+    "ko": "대기 산소 최고치: 약 35%",
+    "es": "Oxígeno atmosférico máximo: alrededor del 35 %",
+    "fr": "Oxygène atmosphérique maximal : environ 35 %",
+    "zh": "大气氧气峰值：约35%",
+    "zht": "大氣氧氣峰值：約35%",
+    "pt": "Pico de oxigênio atmosférico: cerca de 35%",
+    "de": "Maximaler Luftsauerstoff: etwa 35 %",
+    "it": "Picco di ossigeno atmosferico: circa il 35%"
    },
    "take": {
     "ja": "生物の形は、その時代の環境の記録でもある。",
@@ -4470,7 +4897,13 @@ window.EARTH_DATA = {
     "en": "The Great Dying",
     "ja": "ペルム紀末の大絶滅",
     "ko": "대멸종",
-    "es": "La Gran Extinción"
+    "es": "La Gran Extinción",
+    "fr": "La grande extinction",
+    "zh": "大灭绝",
+    "zht": "大滅絕",
+    "pt": "A Grande Extinção",
+    "de": "Das große Sterben",
+    "it": "La grande estinzione"
    },
    "def": {
     "en": "The largest mass extinction in Earth's history, at the end of the Permian Period 252 million years ago. More than 80% of marine species, and many land vertebrates, are estimated to have disappeared — an event known as the Great Dying.",
@@ -4526,11 +4959,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "地球史最大の絶滅は、一つの原因ではなかった",
-    "en": "The greatest extinction had no single cause."
+    "en": "The greatest extinction had no single cause.",
+    "ko": "최대의 멸종에는 단일 원인이 없었다",
+    "es": "La mayor extinción no tuvo una sola causa.",
+    "fr": "La plus grande extinction n'a pas eu une cause unique.",
+    "zh": "最大的灭绝没有单一原因。",
+    "zht": "最大的滅絕沒有單一原因。",
+    "pt": "A maior extinção não teve uma causa única.",
+    "de": "Das größte Aussterben hatte keine einzige Ursache.",
+    "it": "La più grande estinzione non ebbe una sola causa."
    },
    "key": {
     "ja": "海の種の約81%が絶滅",
-    "en": "About 81% of marine species went extinct"
+    "en": "About 81% of marine species went extinct",
+    "ko": "해양 생물 종의 약 81%가 멸종",
+    "es": "Alrededor del 81 % de las especies marinas se extinguió",
+    "fr": "Environ 81 % des espèces marines ont disparu",
+    "zh": "约81%的海洋物种灭绝",
+    "zht": "約81%的海洋物種滅絕",
+    "pt": "Cerca de 81% das espécies marinhas foram extintas",
+    "de": "Etwa 81 % der Meeresarten starben aus",
+    "it": "Circa l'81% delle specie marine si estinse"
    },
    "take": {
     "ja": "最大の危機は、同時に大きな組み替えの始まりでもあった。",
@@ -4696,7 +5145,13 @@ window.EARTH_DATA = {
     "en": "The Age of Dinosaurs",
     "ja": "恐竜の時代",
     "ko": "공룡의 시대",
-    "es": "La era de los dinosaurios"
+    "es": "La era de los dinosaurios",
+    "fr": "L'ère des dinosaures",
+    "zh": "恐龙时代",
+    "zht": "恐龍時代",
+    "pt": "A era dos dinossauros",
+    "de": "Das Zeitalter der Dinosaurier",
+    "it": "L'era dei dinosauri"
    },
    "def": {
     "en": "The Mesozoic era of the dinosaurs, from their appearance around 240 million years ago until most of them went extinct 66 million years ago. Dinosaurs took the leading role on land, while flowering plants and early mammals and birds also appeared during this long age.",
@@ -4748,11 +5203,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "恐竜の1億7000万年と、人類の時間の短さ",
-    "en": "170 million years of dinosaurs, against the brevity of humans."
+    "en": "170 million years of dinosaurs, against the brevity of humans.",
+    "ko": "공룡의 1억 7,000만 년, 그리고 인류의 짧음",
+    "es": "170 millones de años de dinosaurios, frente a la brevedad de los humanos.",
+    "fr": "170 millions d'années de dinosaures, face à la brièveté des humains.",
+    "zh": "恐龙的1.7亿年，与人类的短暂相对照。",
+    "zht": "恐龍的1.7億年，與人類的短暫相對照。",
+    "pt": "170 milhões de anos de dinossauros, diante da brevidade dos humanos.",
+    "de": "170 Millionen Jahre Dinosaurier, gegen die Kürze des Menschen.",
+    "it": "170 milioni di anni di dinosauri, contro la brevità degli esseri umani."
    },
    "key": {
     "ja": "恐竜の時代の長さ 約1億7,400万年",
-    "en": "Length of the age of dinosaurs: about 174 million years"
+    "en": "Length of the age of dinosaurs: about 174 million years",
+    "ko": "공룡 시대의 길이: 약 1억 7,400만 년",
+    "es": "Duración de la era de los dinosaurios: unos 174 millones de años",
+    "fr": "Durée de l'ère des dinosaures : environ 174 millions d'années",
+    "zh": "恐龙时代的时长：约1.74亿年",
+    "zht": "恐龍時代的時長：約1.74億年",
+    "pt": "Duração da era dos dinossauros: cerca de 174 milhões de anos",
+    "de": "Dauer des Dinosaurier-Zeitalters: etwa 174 Millionen Jahre",
+    "it": "Durata dell'era dei dinosauri: circa 174 milioni di anni"
    },
    "take": {
     "ja": "恐竜の時代の長さは、深時間を測るものさしでもある。",
@@ -4904,7 +5375,13 @@ window.EARTH_DATA = {
     "en": "The Asteroid and the End of the Dinosaurs",
     "ja": "隕石と恐竜の終わり",
     "ko": "소행성과 공룡의 멸종",
-    "es": "El asteroide y el fin de los dinosaurios"
+    "es": "El asteroide y el fin de los dinosaurios",
+    "fr": "L'astéroïde et la fin des dinosaures",
+    "zh": "小行星与恐龙的终结",
+    "zht": "小行星與恐龍的終結",
+    "pt": "O asteroide e o fim dos dinossauros",
+    "de": "Der Asteroid und das Ende der Dinosaurier",
+    "it": "L'asteroide e la fine dei dinosauri"
    },
    "def": {
     "en": "The K-Pg extinction 66 million years ago, when an asteroid about 10 kilometres across struck the Earth and many organisms, including the non-avian dinosaurs, went extinct. It marks the boundary between the end of the Mesozoic and the beginning of the Cenozoic.",
@@ -4960,11 +5437,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "直径10キロの岩が、進化の向きを変えた日",
-    "en": "The day a 10-kilometre rock changed evolution's direction."
+    "en": "The day a 10-kilometre rock changed evolution's direction.",
+    "ko": "지름 10km의 바위가 진화의 방향을 바꾼 날",
+    "es": "El día en que una roca de 10 kilómetros cambió la dirección de la evolución.",
+    "fr": "Le jour où un rocher de 10 kilomètres a changé le cours de l'évolution.",
+    "zh": "一块10公里的岩石改变进化方向的那一天。",
+    "zht": "一塊10公里的岩石改變進化方向的那一天。",
+    "pt": "O dia em que uma rocha de 10 quilômetros mudou a direção da evolução.",
+    "de": "Der Tag, an dem ein 10 Kilometer großer Fels die Richtung der Evolution änderte.",
+    "it": "Il giorno in cui una roccia di 10 chilometri cambiò la direzione dell'evoluzione."
    },
    "key": {
     "ja": "クレーター直径 約180 km",
-    "en": "Crater diameter: about 180 km"
+    "en": "Crater diameter: about 180 km",
+    "ko": "크레이터 지름: 약 180 km",
+    "es": "Diámetro del cráter: unos 180 km",
+    "fr": "Diamètre du cratère : environ 180 km",
+    "zh": "陨石坑直径：约180 km",
+    "zht": "隕石坑直徑：約180 km",
+    "pt": "Diâmetro da cratera: cerca de 180 km",
+    "de": "Kraterdurchmesser: etwa 180 km",
+    "it": "Diametro del cratere: circa 180 km"
    },
    "take": {
     "ja": "生き残りは優劣ではなく、その災害をしのげる形かどうかで決まった。",
@@ -5134,7 +5627,13 @@ window.EARTH_DATA = {
     "en": "The Emergence of Humanity",
     "ja": "人類の登場",
     "ko": "인류의 등장",
-    "es": "El surgimiento de la humanidad"
+    "es": "El surgimiento de la humanidad",
+    "fr": "L'émergence de l'humanité",
+    "zh": "人类的出现",
+    "zht": "人類的出現",
+    "pt": "O surgimento da humanidade",
+    "de": "Das Auftreten der Menschheit",
+    "it": "L'emergere dell'umanità"
    },
    "def": {
     "en": "The beginning, around 2.8 million years ago, when the genus Homo is thought to have appeared in Africa. Upon a lineage of bipedal walkers, our own genus emerged, known for its large brain and use of stone tools.",
@@ -5186,11 +5685,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "深時間で見ると、人類の時代は始まったばかりだった",
-    "en": "The human era has, in deep time, only just begun."
+    "en": "The human era has, in deep time, only just begun.",
+    "ko": "인류의 시대는 깊은 시간으로 보면 이제 막 시작됐다",
+    "es": "La era humana, en el tiempo profundo, apenas acaba de comenzar.",
+    "fr": "L'ère humaine, à l'échelle du temps profond, vient à peine de commencer.",
+    "zh": "以深时间来看，人类的时代才刚刚开始。",
+    "zht": "以深時間來看，人類的時代才剛剛開始。",
+    "pt": "A era humana, no tempo profundo, mal começou.",
+    "de": "Das Zeitalter des Menschen hat in der Tiefenzeit gerade erst begonnen.",
+    "it": "L'era umana, nel tempo profondo, è appena cominciata."
    },
    "key": {
     "ja": "ヒト属の最古の化石 約280万年前",
-    "en": "Oldest fossil of genus Homo: about 2.8 million years ago"
+    "en": "Oldest fossil of genus Homo: about 2.8 million years ago",
+    "ko": "호모 속의 가장 오래된 화석: 약 280만 년 전",
+    "es": "Fósil más antiguo del género Homo: de hace unos 2,8 millones de años",
+    "fr": "Plus ancien fossile du genre Homo : vieux d'environ 2,8 millions d'années",
+    "zh": "人属最古老的化石：约280万年前",
+    "zht": "人屬最古老的化石：約280萬年前",
+    "pt": "Fóssil mais antigo do gênero Homo: de cerca de 2,8 milhões de anos atrás",
+    "de": "Ältestes Fossil der Gattung Homo: etwa 2,8 Millionen Jahre alt",
+    "it": "Fossile più antico del genere Homo: di circa 2,8 milioni di anni fa"
    },
    "take": {
     "ja": "人類は地球史の外から来た存在ではなく、その最新の産物だ。",
@@ -5346,7 +5861,13 @@ window.EARTH_DATA = {
     "en": "Mammals and the Ice Ages",
     "ja": "哺乳類の時代と氷期",
     "ko": "포유류와 빙하기",
-    "es": "Mamíferos y las edades del hielo"
+    "es": "Mamíferos y las edades del hielo",
+    "fr": "Les mammifères et les âges glaciaires",
+    "zh": "哺乳动物与冰河时代",
+    "zht": "哺乳動物與冰河時代",
+    "pt": "Mamíferos e as eras glaciais",
+    "de": "Säugetiere und die Eiszeiten",
+    "it": "I mammiferi e le ere glaciali"
    },
    "def": {
     "en": "The Quaternary Period, from 2.58 million years ago to the present. In this cold era of repeating glacial and interglacial periods, mammals diversified and humanity appeared.",
@@ -5402,11 +5923,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "私たちは今、氷期の合間の間氷期に生きている",
-    "en": "We are living, right now, inside an interglacial."
+    "en": "We are living, right now, inside an interglacial.",
+    "ko": "우리는 지금, 간빙기 한가운데 살고 있다",
+    "es": "Estamos viviendo, ahora mismo, dentro de un interglaciar.",
+    "fr": "Nous vivons, en ce moment même, dans un interglaciaire.",
+    "zh": "我们此刻正生活在一个间冰期之中。",
+    "zht": "我們此刻正生活在一個間冰期之中。",
+    "pt": "Estamos vivendo, agora mesmo, dentro de um interglacial.",
+    "de": "Wir leben gerade jetzt in einer Zwischeneiszeit.",
+    "it": "Stiamo vivendo, proprio ora, dentro un interglaciale."
    },
    "key": {
     "ja": "最終氷期最盛期の海面は現在より約120 m低い",
-    "en": "Sea level at the Last Glacial Maximum: about 120 m below present"
+    "en": "Sea level at the Last Glacial Maximum: about 120 m below present",
+    "ko": "마지막 빙기 최성기의 해수면은 현재보다 약 120 m 낮았다",
+    "es": "Nivel del mar en el Último Máximo Glacial: unos 120 m por debajo del actual",
+    "fr": "Niveau de la mer au dernier maximum glaciaire : environ 120 m sous le niveau actuel",
+    "zh": "末次冰盛期的海平面：比现今低约120 m",
+    "zht": "末次冰盛期的海平面：比現今低約120 m",
+    "pt": "Nível do mar no Último Máximo Glacial: cerca de 120 m abaixo do atual",
+    "de": "Meeresspiegel im Letzten Glazialen Maximum: etwa 120 m unter dem heutigen",
+    "it": "Livello del mare nell'ultimo massimo glaciale: circa 120 m sotto quello attuale"
    },
    "take": {
     "ja": "第四紀は現在を深時間の中に置き直すための基準の時代だ。",
@@ -5577,7 +6114,12 @@ window.EARTH_DATA = {
     "ja": "人体の元素",
     "ko": "인체의 구성 원소",
     "es": "Los elementos del cuerpo humano",
-    "fr": "Les éléments du corps humain"
+    "fr": "Les éléments du corps humain",
+    "zh": "人体的元素",
+    "zht": "人體的元素",
+    "pt": "Os elementos do corpo humano",
+    "de": "Die Elemente des menschlichen Körpers",
+    "it": "Gli elementi del corpo umano"
    },
    "def": {
     "en": "The roster of elements that make up the body of Homo sapiens. Oxygen, carbon, hydrogen and nitrogen account for most of body weight, followed by calcium, phosphorus and others. Every one of them is a product of this chain.",
@@ -5638,11 +6180,27 @@ window.EARTH_DATA = {
    ],
    "hook": {
     "ja": "あなたの体は、138億年の連鎖の最新の一コマ",
-    "en": "Your body is the latest frame in a 13.8-billion-year chain."
+    "en": "Your body is the latest frame in a 13.8-billion-year chain.",
+    "ko": "당신의 몸은 138억 년 사슬의 가장 최근 장면이다",
+    "es": "Tu cuerpo es el fotograma más reciente de una cadena de 13.800 millones de años.",
+    "fr": "Votre corps est l'image la plus récente d'une chaîne de 13,8 milliards d'années.",
+    "zh": "你的身体是138亿年链条中最新的一帧。",
+    "zht": "你的身體是138億年鏈條中最新的一幀。",
+    "pt": "Seu corpo é o quadro mais recente de uma cadeia de 13,8 bilhões de anos.",
+    "de": "Dein Körper ist das jüngste Bild einer 13,8 Milliarden Jahre langen Kette.",
+    "it": "Il tuo corpo è il fotogramma più recente di una catena di 13,8 miliardi di anni."
    },
    "key": {
     "ja": "人体の酸素 約65%（質量比）",
-    "en": "Oxygen in the human body: about 65% by mass"
+    "en": "Oxygen in the human body: about 65% by mass",
+    "ko": "인체의 산소: 질량 기준 약 65%",
+    "es": "Oxígeno en el cuerpo humano: alrededor del 65 % en masa",
+    "fr": "Oxygène dans le corps humain : environ 65 % en masse",
+    "zh": "人体中的氧：按质量约65%",
+    "zht": "人體中的氧：按質量約65%",
+    "pt": "Oxigênio no corpo humano: cerca de 65% em massa",
+    "de": "Sauerstoff im menschlichen Körper: etwa 65 % der Masse",
+    "it": "Ossigeno nel corpo umano: circa il 65% in massa"
    },
    "take": {
     "ja": "「星の塵でできている」は比喩ではなく、元素レベルの事実だ。",
