@@ -65,7 +65,7 @@
     var d = new Date();
     var dstr = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     var sub = p.names && p.names[lg] && p.names[lg] !== p.name ? p.names[lg] : (lg === "ja" && p.name_ja ? p.name_ja : "");
-    var meta = [sub, p.maker].filter(Boolean).join(" · ");
+    var meta = [sub, (typeof p.maker==="object"&&p.maker?(p.maker[lg]||p.maker.en||p.maker.ja||""):p.maker)].filter(Boolean).join(" · ");
     sec.innerHTML = '<button type="button" class="ds-card" data-open="' + esc(p.id) + '">' +
       '<span class="ds-lab">' + esc(STR.lab[lg]) + '</span><span class="ds-date">' + esc(dstr) + "</span>" +
       '<span class="ds-title">' + esc(p.name || "") + "</span>" +

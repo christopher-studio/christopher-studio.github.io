@@ -747,7 +747,7 @@ function baseMatch(b){
 function qMatch(b){
   if(!state.q)return true;
   var q=state.q.toLowerCase();
-  var hay=(b.name+" "+(b.name_ja||"")+" "+(b.maker||"")).toLowerCase();
+  var hay=(b.name+" "+(b.name_ja||"")+" "+(T(b.maker)||"")).toLowerCase();
   return hay.indexOf(q)>=0;
 }
 function capMatchRec(b){
@@ -772,7 +772,7 @@ function packHTML(b,i){
     +'<span class="nm">'+esc(brandName(b))+'</span>'
     +(sub?'<span class="nmj">'+esc(sub)+'</span>':"")
     +(head?'<span class="famline">'+esc(U("familyIs"))+': '+esc(brandName(head))+'</span>':"")
-    +'<span class="mk" data-nav="maker" data-nk="'+esc(b.maker_key)+'">'+esc(b.maker||"")+'</span>'
+    +'<span class="mk" data-nav="maker" data-nk="'+esc(b.maker_key)+'">'+esc(T(b.maker)||"")+'</span>'
     +(specLine(b)?'<span class="sp">'+esc(specLine(b))+'</span>':"")
     +(hasCapsule(b)?'<span class="capmark">'+esc(U("fCapsule"))+(b.capsule.n>0?" ×"+b.capsule.n:"")+'</span>':"")
     +(b.status==="phaseout"?'<span class="capmark">'+esc(U("phaseout"))+'</span>':"")
@@ -795,7 +795,7 @@ function ensureWallSort(){
     options:[
       {id:"default"},
       {id:"name",key:function(r){return brandName(r);},type:"str"},
-      {id:"maker",key:function(r){return r.maker||"";},type:"str",label:{ja:"メーカー順",en:"Maker",ko:"제조사순",es:"Fabricante",fr:"Fabricant",zh:"制造商",zht:"製造商",pt:"Fabricante",de:"Hersteller",it:"Produttore"}},
+      {id:"maker",key:function(r){return T(r.maker)||"";},type:"str",label:{ja:"メーカー順",en:"Maker",ko:"제조사순",es:"Fabricante",fr:"Fabricant",zh:"制造商",zht:"製造商",pt:"Fabricante",de:"Hersteller",it:"Produttore"}},
       {id:"price-jp-desc",key:function(r){var pp=(r.price||[]).filter(function(x){return x.cc==="JP";})[0];if(!pp)return null;var n=parseFloat(String(pp.v).replace(/[^0-9.]/g,""));return isNaN(n)?null:n;},type:"num",dir:-1,label:{ja:"日本価格が高い順",en:"Price (JP) — high first",ko:"일본 가격 높은 순",es:"Precio (JP) más alto primero",fr:"Prix (JP) décroissant",zh:"日本价格从高到低",zht:"日本價格從高到低",pt:"Preço (JP) maior primeiro",de:"Preis (JP) absteigend",it:"Prezzo (JP) decrescente"}},
       {id:"tar-desc",key:function(r){var sp=(r.specs||[]).filter(function(x){return x.k==="tar";})[0];if(!sp)return null;var n=parseFloat(String(sp.v));return isNaN(n)?null:n;},type:"num",dir:-1,label:{ja:"タール量が多い順",en:"Tar — high first",ko:"타르 함량 높은 순",es:"Alquitrán más alto primero",fr:"Goudrons décroissants",zh:"焦油量从高到低",zht:"焦油量從高到低",pt:"Alcatrão maior primeiro",de:"Teer absteigend",it:"Catrame decrescente"}}
     ],
@@ -841,7 +841,7 @@ function renderWall(){
       var head=brandById(b.family);
       var cnt=list.filter(function(x){return x.family===b.family;}).length;
       html+='<div class="ghead"><span class="gn">'+esc(head?brandName(head):b.family.toUpperCase())+'</span>'
-        +'<span class="gm">'+esc(b.maker||"")+'</span><span class="gc">'+cnt+" "+esc(U("cProducts"))+'</span></div>';
+        +'<span class="gm">'+esc(T(b.maker)||"")+'</span><span class="gc">'+cnt+" "+esc(U("cProducts"))+'</span></div>';
     }
     html+=packHTML(b,i);
   });
@@ -905,7 +905,7 @@ function renderChips(){
   var forms=[{v:"all",t:U("all")}].concat(formsWithBrands.map(function(f){return{v:f,t:formName(f)};}));
   chipRow(document.getElementById("chipsForm"),forms,state.form,function(v){state.form=v;renderChips();renderWall();});
   var makers={},order=[];
-  D.brands.forEach(function(b){if(!makers[b.maker_key]){makers[b.maker_key]=b.maker;order.push(b.maker_key);}});
+  D.brands.forEach(function(b){if(!makers[b.maker_key]){makers[b.maker_key]=T(b.maker);order.push(b.maker_key);}});
   var mk=[{v:"all",t:U("all")}].concat(order.map(function(k){return{v:k,t:makers[k]};}));
   chipRow(document.getElementById("chipsMaker"),mk,state.maker,function(v){state.maker=v;renderChips();renderWall();});
   var ccs={},corder=[];
@@ -983,7 +983,7 @@ function renderVitrine(brand,swap){
     +'<div class="vit-main"><div class="vit-im">'+imgHTML(brand)+'</div><div class="vit-info">'
     +'<div class="vit-name">'+esc(brandName(brand))+'</div>'
     +(sub?'<div class="vit-namej">'+esc(sub)+'</div>':"")
-    +'<div class="vit-maker">'+esc(brand.maker||"")+'</div>'
+    +'<div class="vit-maker">'+esc(T(brand.maker)||"")+'</div>'
     +'<div class="vit-read">'+reads.join("")+'</div>'
     +(lens0?'<div class="vit-lens"><span class="lg">lens</span>'+esc(T(lens0.title))+'</div>':"")
     +'<div class="vit-actions"><button class="vbtn brass" data-open="'+esc(brand.id)+'">'+esc(U("ux_open"))+'</button>'
@@ -1015,7 +1015,7 @@ function renderCmpTray(){
   }
   var html='<table class="cmp">'
     +row(U("ux_col_name"),function(b){var s=brandSub(b);return '<span class="cnm2">'+esc(brandName(b))+'</span>'+(s?'<br>'+esc(s):"");})
-    +row(U("fMaker"),function(b){return esc(b.maker||"");})
+    +row(U("fMaker"),function(b){return esc(T(b.maker)||"");})
     +row(U("fForm"),function(b){return esc(formName(b.form));})
     +row(U("spec_tar"),function(b){return esc(specVal(b,"tar")||U("ux_notpub"));})
     +row(U("spec_nicotine"),function(b){return esc(specVal(b,"nicotine")||U("ux_notpub"));})
@@ -1145,7 +1145,7 @@ function fillDetail(b){
     '<div class="dhero"><div class="im">'+imgHTML(b)+'</div><div>'
     +'<div class="dname">'+esc(brandName(b))+'</div>'
     +(sub?'<div class="dnamej">'+esc(sub)+'</div>':"")
-    +'<button class="dmaker" data-nav="maker" data-nk="'+esc(b.maker_key)+'">'+esc(b.maker||"")+'</button>'
+    +'<button class="dmaker" data-nav="maker" data-nk="'+esc(b.maker_key)+'">'+esc(T(b.maker)||"")+'</button>'
     +(head?'<div style="margin-top:8px"><button class="fbrand" data-open="'+esc(head.id)+'">'+esc(U("familyIs"))+': '+esc(brandName(head))+'</button></div>':"")
     +(b.maker_note?'<div style="font-size:12px;color:var(--mut);line-height:1.7;margin-top:4px">'+esc(T(b.maker_note))+'</div>':"")
     +'<button class="dform" data-nav="form" data-nk="'+esc(b.form)+'">'+esc(formName(b.form))+'</button>'
@@ -1648,7 +1648,7 @@ function designHistoryHTML(){
     var tl=evs.map(function(e){
       return '<div class="rev"><span class="ry">'+e.y+'</span><span class="rs">'+esc(e.s)+'</span></div>';
     }).join("");
-    return '<details class="dhist"><summary><span class="dhn">'+esc(brandName(b))+'</span><span class="dhm">'+esc(b.maker||"")+'</span></summary><div class="dhbody">'
+    return '<details class="dhist"><summary><span class="dhn">'+esc(brandName(b))+'</span><span class="dhm">'+esc(T(b.maker)||"")+'</span></summary><div class="dhbody">'
       +'<div class="dhim">'+imgHTML(b)+'</div>'
       +'<div class="dhtl">'+tl+'</div>'
       +'<p class="dhfull">'+esc(T(b.design))+'</p>'
