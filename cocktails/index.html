@@ -4620,5 +4620,71 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script>LayerAppInstall.mount({});</script>
 <script src="daily-spotlight.js"></script>
 <script src="screen-links.js"></script>
+<!-- DETAIL HERO PHOTO + CHROME CLEARANCE (2026-12-28): restores the 2025-12-25 decision
+     "detail hero large photo" (cocktails-making-hybrid) on the current live base, and clears
+     DC-A1 overlaps of the fixed studio chrome over the view tabs / detail card landings. -->
+<style id="ck-hero-css">
+.cardhero{margin:0 0 16px;position:relative;border-radius:14px;overflow:hidden;background:#171310}
+.cardhero .herobg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(22px) brightness(.5);transform:scale(1.3)}
+.cardhero .heroimg{position:relative;display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:62vh}
+.cardhero .heromake{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--acc);color:#171310;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.cardhero .heromake .en{display:block;font-size:9px;letter-spacing:.18em;font-weight:600}
+@media (min-width:900px){
+.card.hero-on{display:grid;grid-template-columns:minmax(280px,380px) 1fr;column-gap:22px;align-items:start}
+.card.hero-on>.cardhero{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);margin-bottom:0}
+}
+.cardwrap{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 250px)}
+section.shelf{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 250px)}
+.coll-head{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 250px)}
+@media (max-width:899px){
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+}
+@media (min-width:900px){
+.cardwrap{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 200px)}
+section.shelf{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 200px)}
+.coll-head{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 200px)}
+}
+</style>
+<script>
+(function(){
+  if (typeof renderCard !== 'function' || typeof DRINK_IMG_OK === 'undefined' || typeof byId === 'undefined') return;
+  function heroPid(d){
+    if (DRINK_IMG_OK[d.id]) return d.id;
+    if (d.id.indexOf('--') > 0){
+      var p = byId[d.id.split('--')[0]];
+      if (p && DRINK_IMG_OK[p.id] && p.glass===d.glass && p.col===d.col && p.ice===d.ice && (p.foam||0)===(d.foam||0) && (p.gar||[]).join()===(d.gar||[]).join() && (p.rim||'')===(d.rim||'') && (p.straw||0)===(d.straw||0) && (p.float||'')===(d.float||'')) return p.id;
+    }
+    return null;
+  }
+  var _rc = renderCard;
+  renderCard = function(d, wrap){
+    _rc(d, wrap);
+    try {
+      var card = wrap.querySelector('.card');
+      if (!card || card.querySelector('.cardhero')) return;
+      var pid = heroPid(d);
+      if (!pid) return;
+      var src = 'img-drinks/' + pid + '.webp';
+      var fig = document.createElement('figure');
+      fig.className = 'cardhero';
+      fig.innerHTML = '<span class="herobg" aria-hidden="true"></span>'
+        + '<img class="heroimg" alt="">'
+        + '<button type="button" class="heromake" data-make="' + d.id + '"></button>';
+      fig.querySelector('.herobg').style.backgroundImage = 'url("' + src + '")';
+      var img = fig.querySelector('.heroimg');
+      img.src = src;
+      img.alt = d.name || '';
+      img.setAttribute('data-did', pid);
+      img.onerror = function(){ fig.remove(); card.classList.remove('hero-on'); };
+      var mk = fig.querySelector('.heromake');
+      mk.innerHTML = (typeof t === 'function' && t('makeIt')) || '作ってみる<span class="en">MAKE IT</span>';
+      mk.addEventListener('click', function(){ if (typeof openMaking === 'function') openMaking(d.id); });
+      card.insertBefore(fig, card.firstChild);
+      card.classList.add('hero-on');
+    } catch(e) {}
+  };
+})();
+</script>
+
 </body>
 </html>
