@@ -1253,7 +1253,41 @@
     <script src="flipside.js"></script>
 <script src="map3d-ids.js"></script>
 <script src="core-data.js"></script>
-<script src="daily-spotlight.js"></script>
+<script src="daily-spotlight.js?v=20261229"></script>
+<script>
+/* DAILY-SPOTLIGHT PLACEMENT GUARD (2026-12-29): the 今日の成分 card
+   (#dailySpotlight) belongs ONLY as the first block of the 学ぶ view
+   (#view-study) — owner decision 2026-12-28. A stale cached copy of
+   daily-spotlight.js (the pre-2026-12-28 build inserted the card
+   right after the tab bar, so it showed on the symptom-check view)
+   can survive on a device through the service worker's
+   stale-while-revalidate, so placement is not left to that script
+   alone: the ?v=20261229 query above busts the script's cache key,
+   and this guard runs at load and watches DOM mutations for 30 s —
+   whenever #dailySpotlight exists outside #view-study it is moved
+   to the top of #view-study. No-op when the card is already home
+   or absent. */
+(function () {
+  'use strict';
+  function home() {
+    var el = document.getElementById('dailySpotlight');
+    var study = document.getElementById('view-study');
+    if (!el || !study) return false;
+    if (study.contains(el)) return true;
+    study.insertBefore(el, study.firstChild);
+    return true;
+  }
+  if (home()) return;
+  var stopAt = Date.now() + 30000;
+  var mo = new MutationObserver(function () {
+    home();
+    if (Date.now() > stopAt) mo.disconnect();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 30000);
+  document.addEventListener('DOMContentLoaded', home);
+})();
+</script>
 
   
 <!-- STUDIO-BACK-BTN v1 (2026-12-19, Ryuichi directive — standing rule in
