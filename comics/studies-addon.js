@@ -1,8 +1,9 @@
 /* studies-addon.js — COMICS「漫画学の基礎」アドオン (2026-12-26, name-discipline-audit)
  * 正本データ・既存UIには触れず、モードバーの直下に畳める基礎概念バンドを1つ追加する。
  * データ: studies-data.js (COMICS_STUDIES)。言語は localStorage "studio-lang" に追随し、
- * <html lang> の変化で再描画する（elements-addon と同じ作法）。本文は ja/en、
- * 他言語は en を表示し remainder-burndown 管理（翻訳経路へ接続）。 */
+ * <html lang> の変化で再描画する（elements-addon と同じ作法）。本文は全10言語、
+ * studio-lang の言語をそのまま使い、無い場合のみ en にフォールバックする
+ * （2026-12-29 U10 i18n 修正：従来は ja 以外すべて en に潰していた）。 */
 (function () {
   "use strict";
   var S = window.COMICS_STUDIES;
@@ -39,9 +40,10 @@
   band.className = "mst-band";
   band.id = "mstBand";
 
+  var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
   function lang() {
     var l = (localStorage.getItem("studio-lang") || document.documentElement.lang || "ja").toLowerCase();
-    return l === "ja" ? "ja" : "en";
+    return LANGS.indexOf(l) >= 0 ? l : "en";
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
