@@ -2957,6 +2957,7 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="tile-sub" data-i18n="roomArcade">THE GAME ROOM · <span lang="ja">遊戯室</span></span>
+            <span class="lai-guide lai-badge"><img class="lai-badge-ic" src="arcade/icon-180.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='apple-touch-icon.png'"><span class="lai-badge-tx" data-lai-badge data-i18n="appBadge" data-i18n-full>Can be added as an app</span></span>
           </div>
         </div>
       </div>
@@ -3893,6 +3894,7 @@ body.sq .roomplate{padding-left:calc(6.4% + 8px)}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="tile-sub" data-i18n="roomTravel">THE TRAVEL DESK · <span lang="ja">旅カード</span></span>
+            <span class="lai-guide lai-badge"><img class="lai-badge-ic" src="apple-touch-icon.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='apple-touch-icon.png'"><span class="lai-badge-tx" data-lai-badge data-i18n="appBadge" data-i18n-full>Can be added as an app</span></span>
           </div>
         </div>
       </div>
@@ -3929,6 +3931,7 @@ body.sq .roomplate{padding-left:calc(6.4% + 8px)}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="tile-sub" data-i18n="roomGames">THE GAME INDEX · <span lang="ja">ゲーム図鑑</span></span>
+            <span class="lai-guide lai-badge"><img class="lai-badge-ic" src="apple-touch-icon.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='apple-touch-icon.png'"><span class="lai-badge-tx" data-lai-badge data-i18n="appBadge" data-i18n-full>Can be added as an app</span></span>
           </div>
         </div>
       </div>
@@ -4011,6 +4014,7 @@ body.sq .roomplate{padding-left:calc(6.4% + 8px)}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="tile-sub" data-i18n="roomMath">THE MATH ROOM · <span lang="ja">数学</span></span>
+            <span class="lai-guide lai-badge"><img class="lai-badge-ic" src="apple-touch-icon.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='apple-touch-icon.png'"><span class="lai-badge-tx" data-lai-badge data-i18n="appBadge" data-i18n-full>Can be added as an app</span></span>
           </div>
         </div>
       </div>
@@ -6349,5 +6353,74 @@ footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
 }
 /* ===== PORTAL-FIX 2026-12-26 F1-F3 END ===== */
 </style>
+<!-- PORTAL OVERLAP FIX 2026-12-28: the portal carried the account
+     snippet's html.studio-chrome-hidden CSS rule but never the driver,
+     so the fixed top-left cluster (language pill + account button)
+     stayed over scrolled body text (the room list) permanently.
+     Adopt the STUDIO chrome auto-hide block — the v2 block every
+     room page carries (source of record: CHROME-HIDE-SNIPPET.html) —
+     so scrolling down slides the cluster away and the content owns
+     the viewport. No visual change at rest.
+     PORTAL VARIANT (one branch differs from canonical v2): scrolling
+     back up does NOT restore the cluster; it returns only near the
+     top (y<48). Measured reason: with the canonical scroll-up
+     restore, stopping mid-page after an upward scroll parks the
+     cluster over whatever text sits at the top of the viewport —
+     the exact overlap this fix removes (room-list lines measured
+     57x18px under the language pill, 40x18px under the account
+     button at scrollY=470). With this variant, no resting scroll
+     state leaves body text beneath the cluster. -->
+<!-- STUDIO-CHROME-HIDE v2 -->
+<style>
+#studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
+html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+</style>
+<script>
+(function(){
+  if(window.__studioChromeHide) return; window.__studioChromeHide=true;
+  var lastY=0, hidden=false;
+  function setH(h){
+    if(h===hidden) return; hidden=h;
+    document.documentElement.classList.toggle('studio-chrome-hidden',h);
+  }
+  function bgmBusy(){
+    var p=document.getElementById('bgmPanel');
+    return !!(p && !p.hidden);
+  }
+  function acctBusy(){
+    var p=document.getElementById('studio-acct-panel');
+    return !!(p && !p.hidden);
+  }
+  function langBusy(){
+    var m=document.getElementById('studio-lang-menu');
+    return !!(m && m.classList.contains('open'));
+  }
+  function busy(){ return bgmBusy()||acctBusy()||langBusy(); }
+  function inOverlay(t){
+    if(!t || !t.closest) return false;
+    return !!t.closest('#studio-acct-panel,#bgmPanel,#studio-lang-menu');
+  }
+  function onScroll(e){
+    var t=e.target, y;
+    if(t && t!==document && t!==window && t!==document.documentElement && t!==document.body && inOverlay(t)) return;
+    if(!t || t===document || t===window || t===document.documentElement || t===document.body){
+      y=window.scrollY||document.documentElement.scrollTop||0;
+    } else {
+      y=t.scrollTop||0;
+    }
+    if(busy()){ setH(false); lastY=y; return; }
+    if(y<48) setH(false);
+    else if(y>lastY+6 && y>140) setH(true);
+    /* PORTAL VARIANT: no scroll-up restore — the cluster returns
+       only near the top (y<48, handled above), so no resting scroll
+       state leaves body text beneath it. */
+    lastY=y;
+  }
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- /STUDIO-CHROME-HIDE v2 -->
 </body>
 </html>
