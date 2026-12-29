@@ -593,7 +593,7 @@
 .act45{border:2px solid var(--accent);font-size:1.02rem;line-height:1.6}
 .conf45{margin:6px 0 0}
 .phrase45{font-size:1.05rem;font-weight:700;margin:4px 0;line-height:1.6}
-.sf45{padding:12px 14px;margin-bottom:12px}
+.sf45{padding:12px 14px;margin-bottom:12px;margin-top:0}
 .memo45-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .memo45-row b{min-width:7em;flex-shrink:0}
 .pkggrid45{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
@@ -695,12 +695,16 @@
             </div>
           </details>
         </div>
-        <h2 class="sec"><span class="n">!</span><span data-i18n="d0t">先に確認：危険なサイン</span></h2>
-        <p class="hint" data-i18n="d0h">次のサインが1つでもあれば、市販薬で様子を見ず、すぐ受診するか救急に連絡してください。</p>
-        <div class="chips" id="dangerChips"></div>
-        <details class="srcfold">
-          <summary data-i18n="srcT">出典</summary>
-          <p class="src" data-i18n="srcDanger">出典：NHS（英国）の救急案内、厚生労働省の救急相談案内（#7119／#8000）</p>
+        <details class="xfold foldplain" id="dangerFold">
+          <summary><span class="n">!</span><span class="ftitle" data-i18n="d0t">先に確認：危険なサイン</span></summary>
+          <div class="foldbody">
+            <p class="hint" data-i18n="d0h">次のサインが1つでもあれば、市販薬で様子を見ず、すぐ受診するか救急に連絡してください。</p>
+            <div class="chips" id="dangerChips"></div>
+            <details class="srcfold">
+              <summary data-i18n="srcT">出典</summary>
+              <p class="src" data-i18n="srcDanger">出典：NHS（英国）の救急案内、厚生労働省の救急相談案内（#7119／#8000）</p>
+            </details>
+          </div>
         </details>
 
         <div id="emergBar45"></div>
@@ -3096,9 +3100,13 @@ function sfAvoidList45(def){
 }
 function renderStateFirst45(){
   var box = $("stateFirst45"); if(!box) return;
-  var h = '<div class="card sf45"><b>' + esc(m45("sfT")) + '</b><p class="hint" style="margin:4px 0 8px">' + esc(m45("sfH")) + '</p><div class="chips">';
+  var prevFold45 = $("stateFold45");
+  var wasOpen45 = !!(prevFold45 && prevFold45.open);
+  var selDef45 = null; SF_DEFS.forEach(function(d){ if(d.id === sfSel45) selDef45 = d; });
+  var sumTxt45 = selDef45 ? m45(selDef45.lbl) : (typeof t === "function" ? t("selNone") : "");
+  var h = '<details class="xfold foldplain card sf45" id="stateFold45"' + (wasOpen45 ? ' open' : '') + '><summary><span class="ftitle">' + esc(m45("sfT")) + '</span><span class="selsum" id="stateSum45">' + esc(sumTxt45) + '</span></summary><div class="foldbody"><p class="hint" style="margin:4px 0 8px">' + esc(m45("sfH")) + '</p><div class="chips">';
   SF_DEFS.forEach(function(d){ h += '<button type="button" class="chip" data-sf45="' + d.id + '" aria-pressed="' + (sfSel45 === d.id) + '">' + esc(m45(d.lbl)) + '</button>'; });
-  h += '</div><div id="sfPanel45"></div></div>';
+  h += '</div><div id="sfPanel45"></div></div></details>';
   box.innerHTML = h;
   box.querySelectorAll("[data-sf45]").forEach(function(b){ b.addEventListener("click", function(){
     sfSel45 = sfSel45 === b.getAttribute("data-sf45") ? null : b.getAttribute("data-sf45");
