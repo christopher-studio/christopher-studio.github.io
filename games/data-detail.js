@@ -80,6 +80,7 @@ window.GAMES_DETAIL = {
    "g52512",
    "g52438"
   ],
+  "arcade": "pacman",
   "music": {
    "composer": "Toshio Kai, Shigeichi Ishimura",
    "track": "Start Music",
