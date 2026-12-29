@@ -1612,7 +1612,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       links.hidden = true;
     }
     if (window.__libLens) {
-      ["cf", "sc", "fl", "pc"].forEach(function (kind) {
+      ["cf", "sc", "fl", "pc", "soc"].forEach(function (kind) {
         var txt = window.__libLens(i, t, kind);
         if (!txt) return;
         var det = document.createElement("details");
@@ -1846,7 +1846,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "legend": {"ja":"棚 — タップでフォーカス","en":"Shelves — tap to focus","ko":"선반 — 탭하여 포커스","zh":"架子 — 点击以聚焦","zht":"書架 — 點擊以聚焦","es":"Estantes — Toca para enfocar","fr":"Rayons — Taper pour faire le focus","de":"Regal — zum Fokussieren tippen","pt":"Estantes — Toque para focar","it":"Scaffale — Tocca per mettere a fuoco"},
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "takeawayHead": {"ja":"持ち帰り","en":"Takeaway","ko":"핵심 한 줄","zh":"一句话要点","zht":"一句話要點","es":"La idea clave","fr":"À retenir","de":"Kernaussage","pt":"A ideia central","it":"Il punto chiave"},
-  "cfHead": {"ja":"もし無かったら","en":"If it didn't exist","ko":"만약 없었다면","zh":"如果没有它","zht":"如果沒有它","es":"Si no existiera","fr":"Si ça n'existait pas","de":"Wenn es das nicht gäbe","pt":"Se não existisse","it":"Se non esistesse"},
+  "cfHead": {"ja":"もし無かったら","en":"If it didn't exist","ko":"만약 없었다면","zh":"如果没有它","zht":"如果沒有它","es":"Si no existiera","fr":"Si ça n'existait pas","de":"Wenn es das nicht gäbe","pt":"Se não existisse","it":"Se non esistesse"},"socHead": {"ja":"社会学の視点","en":"A Sociology Lens","ko":"사회학의 시점","zh":"社会学的视角","zht":"社會學的視角","es":"Una mirada sociológica","fr":"Un regard sociologique","de":"Ein soziologischer Blick","pt":"Um olhar sociológico","it":"Uno sguardo sociologico"},
   "scHead": {"ja":"体感換算","en":"In body scale","ko":"체감으로 바꾸면","zh":"换算成体感","zht":"換算成體感","es":"En escala humana","fr":"À échelle humaine","de":"Im Körpermaß","pt":"Em escala humana","it":"In scala umana"},
   "flHead": {"ja":"表と裏","en":"Two faces","ko":"두 얼굴","es":"Dos caras","fr":"Deux faces","zh":"两面","zht":"兩面","pt":"Duas faces","de":"Zwei Seiten","it":"Due facce"},
   "pcHead": {"de": "Als Wahrscheinlichkeitswolke sehen", "en": "Seeing it as a probability cloud", "es": "Verlo como una nube de probabilidad", "fr": "Le voir comme un nuage de probabilité", "it": "Vederla come una nube di probabilità", "ja": "確率の雲として見る", "ko": "확률의 구름으로 보기", "pt": "Vê-lo como uma nuvem de probabilidade", "zh": "看作概率云", "zht": "看作機率雲"},
@@ -4094,6 +4094,8 @@ function geoClassify(title, body, genreCode, idx) {
     if (lensFl) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("flHead")) + '</summary><p class="bv-a-body">' + esc(lensFl) + '</p><p class="bv-lens-note">' + esc(L("flNote")) + '</p></details>';
     var lensPc = (window.__libLens ? window.__libLens(i, t, "pc") : "");
     if (lensPc) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("pcHead")) + '</summary><p class="bv-a-body">' + esc(lensPc) + '</p><p class="bv-lens-note">' + esc(L("pcNote")) + '</p></details>';
+    var lensSoc = (window.__libLens ? window.__libLens(i, t, "soc") : "");
+    if (lensSoc) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("socHead")) + '</summary><p class="bv-a-body">' + esc(lensSoc) + '</p></details>';
     html += '<h4 class="bv-conn-h">' + esc(fmt("connHead", adj[i].length)) + "</h4>";
     if (adj[i].length) {
       adj[i].slice().sort(function (a, b) { return deg[b.to] - deg[a.to]; }).forEach(function (nb) {
