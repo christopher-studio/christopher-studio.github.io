@@ -2829,7 +2829,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 4582,
+  "added": 4583,
   "esrb": "Mature",
   "website": "https://www.activision.com/games/call-of-duty/call-of-duty-modern-warfare-remastered",
   "img": "img/g4535.jpg",
@@ -3301,7 +3301,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 17554,
+  "added": 17555,
   "esrb": "Mature",
   "website": "http://www.l4d.com",
   "img": "img/g12020.jpg",
@@ -3377,7 +3377,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 9105,
+  "added": 9106,
   "esrb": "Everyone 10+",
   "website": "https://classic.minecraft.net/",
   "img": "img/g22509.jpg",
@@ -4902,7 +4902,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 22416,
+  "added": 22417,
   "esrb": "Mature",
   "website": "https://thewitcher.com/en/witcher3",
   "img": "img/g3328.jpg",
@@ -5353,7 +5353,7 @@ window.GAMES_CORE = [
     "slug": "playstation-store"
    }
   ],
-  "added": 9721,
+  "added": 9722,
   "esrb": "Teen",
   "website": "https://www.unchartedthegame.com/en-us/games/uncharted-4/",
   "img": "img/g2462.jpg",
@@ -5424,7 +5424,7 @@ window.GAMES_CORE = [
     "slug": "epic-games"
    }
   ],
-  "added": 5398,
+  "added": 5399,
   "esrb": "Teen",
   "website": "https://www.epicgames.com/fortnite",
   "img": "img/g47137.jpg",
@@ -5470,7 +5470,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 88,
   "rating": 4.4,
-  "ratingsCount": 2787,
+  "ratingsCount": 2789,
   "playtime": 7,
   "stores": [
    {
@@ -5494,7 +5494,7 @@ window.GAMES_CORE = [
     "slug": "playstation-store"
    }
   ],
-  "added": 11992,
+  "added": 11994,
   "esrb": "Everyone 10+",
   "website": "http://hollowknight.com",
   "img": "img/g9767.jpg",
@@ -5889,7 +5889,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 10598,
+  "added": 10599,
   "esrb": "Teen",
   "website": "https://insomniac.games/game/spider-man-ps4/",
   "img": "img/g58134.jpg",
@@ -6241,7 +6241,7 @@ window.GAMES_CORE = [
     "slug": "gog"
    }
   ],
-  "added": 14107,
+  "added": 14108,
   "esrb": "Mature",
   "website": "https://www.cyberpunk.net/",
   "img": "img/g41494.jpg",
@@ -6378,7 +6378,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 9227,
+  "added": 9226,
   "esrb": "Teen",
   "website": "https://www.supergiantgames.com/games/hades/",
   "img": "img/g274755.jpg",
