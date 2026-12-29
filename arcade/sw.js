@@ -45,7 +45,7 @@
    twice. Online-only features stay online-only: cross-origin
    traffic (PeerJS versus, Firebase) is passed through untouched,
    exactly as before. */
-var CACHE = "arcade-pwa-v4-offlineall-bn809h2";
+var CACHE = "arcade-pwa-v4-offlineall-bn814";
 var CORE = ["./space-6.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 var PRECACHE_URLS = [
  "./",
@@ -227,6 +227,7 @@ var PRECACHE_URLS = [
  "./assets/games/357-node-guess.js",
  "./assets/games/36-gomoku-fishing.js",
  "./assets/games/372-yoibarai.js",
+ "./assets/games/374-hacklab.js",
  "./assets/games/41-holdem.js",
  "./assets/games/43-holdem-mp.js",
  "./assets/games/48-craps.js",
