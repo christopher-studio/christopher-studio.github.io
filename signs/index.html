@@ -2045,10 +2045,10 @@ function cardHTML(s, idx){
   if (s.lens) h += rowHTML(window.__sgT?window.__sgT("lens"):"LENS","視点", s.lens);
   if (s.origin) h += rowHTML(window.__sgT?window.__sgT("origin"):"ORIGIN","\u5f62\u306e\u7531\u6765", s.origin);
   if (s.deaf) h += rowHTML(window.__sgT?window.__sgT("deafView"):"DEAF VIEW","\u308d\u3046\u8005\u306e\u8996\u70b9", s.deaf);
-  if (s.fig && s.fig.brows) h += rowHTML(window.__sgT?window.__sgT("faceGrammar"):"FACE GRAMMAR","\u8868\u60c5\u306e\u6587\u6cd5", ["The face is grammar here: brows furrowed and a slight head tilt are what make this a wh-question. The hands alone, with a flat face, would say a different sentence.","\u3053\u3053\u3067\u306f\u8868\u60c5\u304c\u6587\u6cd5\u3067\u3059\u3002\u7709\u3092\u5bc4\u305b\u3001\u5c11\u3057\u9996\u3092\u50be\u3051\u308b\u3053\u3068\u3067\u7591\u554f\u6587\u306b\u306a\u308a\u307e\u3059\u3002\u624b\u3060\u3051\u3067\u8868\u60c5\u304c\u7121\u3044\u3068\u3001\u5225\u306e\u6587\u306b\u306a\u308a\u307e\u3059\u3002"]);
+  if (s.fig && s.fig.brows) h += rowHTML(window.__sgT?window.__sgT("faceGrammar"):"FACE GRAMMAR","\u8868\u60c5\u306e\u6587\u6cd5", (window.__sgFaceNote ? (window.__sgFaceNote() || ["The face is grammar here: brows furrowed and a slight head tilt are what make this a wh-question. The hands alone, with a flat face, would say a different sentence.","\u3053\u3053\u3067\u306f\u8868\u60c5\u304c\u6587\u6cd5\u3067\u3059\u3002\u7709\u3092\u5bc4\u305b\u3001\u5c11\u3057\u9996\u3092\u50be\u3051\u308b\u3053\u3068\u3067\u7591\u554f\u6587\u306b\u306a\u308a\u307e\u3059\u3002\u624b\u3060\u3051\u3067\u8868\u60c5\u304c\u7121\u3044\u3068\u3001\u5225\u306e\u6587\u306b\u306a\u308a\u307e\u3059\u3002"]) : ["The face is grammar here: brows furrowed and a slight head tilt are what make this a wh-question. The hands alone, with a flat face, would say a different sentence.","\u3053\u3053\u3067\u306f\u8868\u60c5\u304c\u6587\u6cd5\u3067\u3059\u3002\u7709\u3092\u5bc4\u305b\u3001\u5c11\u3057\u9996\u3092\u50be\u3051\u308b\u3053\u3068\u3067\u7591\u554f\u6587\u306b\u306a\u308a\u307e\u3059\u3002\u624b\u3060\u3051\u3067\u8868\u60c5\u304c\u7121\u3044\u3068\u3001\u5225\u306e\u6587\u306b\u306a\u308a\u307e\u3059\u3002"]));
   h += '</div>';
   if (s.note) h += '<p class="note">'+esc(s.note[0])+(s.note[1]?'<span class="ja" lang="ja">'+esc(s.note[1])+'</span>':'')+'</p>';
-  if (s.today) h += '<p class="note">TODAY AROUND THE WORLD — this word is used about '+Number(s.today.perDay).toLocaleString("en-US")+' times a day (estimate: '+esc(s.today.basis)+').<span class="ja" lang="ja">今日も世界で、この言葉は1日に約'+Number(s.today.perDay).toLocaleString("en-US")+'回使われています（推定）。</span></p>';
+  if (s.today){ var __tl = window.__sgTodayLine ? window.__sgTodayLine(s.today.perDay, s.today.basis) : null; h += '<p class="note">' + (__tl ? esc(__tl) : 'TODAY AROUND THE WORLD — this word is used about '+Number(s.today.perDay).toLocaleString("en-US")+' times a day (estimate: '+esc(s.today.basis)+').<span class="ja" lang="ja">今日も世界で、この言葉は1日に約'+Number(s.today.perDay).toLocaleString("en-US")+'回使われています（推定）。</span>') + '</p>'; }
   if (window.__STUDIO_REPORT_BTN__) h += '<div class="studio-rpt-wrap">' + window.__STUDIO_REPORT_BTN__('HANDS', s.gloss, s.en) + '</div>';
   h += '</article>';
   return h;
@@ -3308,8 +3308,18 @@ window.__SIGNS_I18N__ = {};
     if (!window.__STUDIO_DICT__.origin) window.__STUDIO_DICT__.origin = {"en": "ORIGIN", "ja": "形の由来", "ko": "형태의 유래", "es": "ORIGEN", "fr": "ORIGINE", "zh": "形状由来", "pt": "ORIGEM", "de": "URSPRUNG", "zht": "形狀由來", "it": "ORIGINE"};
     if (!window.__STUDIO_DICT__.deafView) window.__STUDIO_DICT__.deafView = {"en": "DEAF VIEW", "ja": "ろう者の視点", "ko": "농인의 시각", "es": "MIRADA SORDA", "fr": "REGARD SOURD", "zh": "聋人视角", "pt": "OLHAR SURDO", "de": "DEAF-PERSPEKTIVE", "zht": "聾人視角", "it": "SGUARDO SORDO"};
     if (!window.__STUDIO_DICT__.faceGrammar) window.__STUDIO_DICT__.faceGrammar = {en:'FACE GRAMMAR', ja:'\u8868\u60c5\u306e\u6587\u6cd5', ko:'\uD45C\uC815 \uBB38\uBC95', es:'GRAM\u00c1TICA FACIAL', fr:'GRAMMAIRE DU VISAGE', zh:'\u9762\u90E8\u8BED\u6CD5', pt:'GRAM\u00c1TICA FACIAL', de:'GESICHTSGRAMMATIK', zht:'\u9762\u90E8\u8A9E\u6CD5', it:'GRAMMATICA FACCIALE'};
+    /* DC-B8 fix D2 (2026-12-29): zht/it completion — the lens row label
+       existed only in en/ja; the today-line and the face-grammar note were
+       hard-coded en/ja pairs. zht/it values added here; the helpers after
+       this block return a translation only for zht/it so every other
+       language keeps its exact previous rendering. */
+    if (window.__STUDIO_DICT__.lens){ if(!window.__STUDIO_DICT__.lens.zht) window.__STUDIO_DICT__.lens.zht='視角筆記'; if(!window.__STUDIO_DICT__.lens.it) window.__STUDIO_DICT__.lens.it='LETTURA DEL SEGNO'; }
+    if (!window.__STUDIO_DICT__.todayLine) window.__STUDIO_DICT__.todayLine = {en:'TODAY AROUND THE WORLD — this word is used about {n} times a day (estimate: {basis}).', ja:'今日も世界で、この言葉は1日に約{n}回使われています（推定）。', zht:'今日在世界各地——這個詞一天大約被使用 {n} 次（估計：{basis}）。', it:'OGGI NEL MONDO — questa parola viene usata circa {n} volte al giorno (stima: {basis}).'};
+    if (!window.__STUDIO_DICT__.faceNote) window.__STUDIO_DICT__.faceNote = {en:'The face is grammar here: brows furrowed and a slight head tilt are what make this a wh-question. The hands alone, with a flat face, would say a different sentence.', ja:'ここでは表情が文法です。眉を寄せ、少し首を傾けることで疑問文になります。手だけで表情が無いと、別の文になります。', zht:'在這裡，表情就是語法：眉毛皺起、頭微微傾斜，才讓它成為疑問句。只有手而臉上沒有表情，說的會是另一句話。', it:'Qui il viso è grammatica: le sopracciglia aggrottate e una leggera inclinazione della testa sono ciò che ne fa una domanda wh. Le sole mani, con un viso piatto, direbbero un\'altra frase.'};
   }
-  function T(){ return window.__SIGNS_I18N__[cur] || null; }
+
+  window.__sgTodayLine = function(n, basis){ var d = window.__STUDIO_DICT__ && window.__STUDIO_DICT__.todayLine; var t = d && d[cur]; if (!t || (cur !== 'zht' && cur !== 'it')) return null; return t.split('{n}').join(Number(n).toLocaleString('en-US')).split('{basis}').join(basis); };
+  window.__sgFaceNote = function(){ var d = window.__STUDIO_DICT__ && window.__STUDIO_DICT__.faceNote; var t = d && d[cur]; if (!t || (cur !== 'zht' && cur !== 'it')) return null; return [t, '']; };  function T(){ return window.__SIGNS_I18N__[cur] || null; }
   function ui(k){ var t=T(); if(t && t.ui && t.ui[k]) return t.ui[k]; var d=window.__STUDIO_DICT__; return d && d[k] ? (d[k][cur] || d[k].en) : k; }
   window.__sgT = function(k){ return ui(k); };
   window.__sgFmt = function(k, a, b){ return ui(k).split('{0}').join(a).split('{1}').join(b); };
@@ -3392,7 +3402,7 @@ window.__SIGNS_I18N__ = {};
         s.hand = [tr.hand, '']; s.place = [tr.place, '']; s.move = [tr.move, ''];
         s.cap = tr.cap ? [tr.cap, ''] : o.cap;
         s.note = tr.note ? [tr.note, ''] : o.note;
-        s.lens = tr.lens ? [tr.lens, ''] : o.lens; s.origin = o.origin; s.deaf = o.deaf;
+        s.lens = tr.lens ? [tr.lens, ''] : o.lens; s.origin = tr.origin ? [tr.origin, ''] : o.origin; s.deaf = tr.deaf ? [tr.deaf, ''] : o.deaf;
         s.ja = tr.ja || o.ja;
       } else if (cur === 'ja') {
         /* ja/en used to restore the bilingual [en, ja] pairs, which left
@@ -6725,7 +6735,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script>(function(){var b=document.getElementById("aboutFold");if(b){b.addEventListener("click",function(){var h=document.getElementById("dictHead");var f=h.classList.toggle("folded");b.setAttribute("aria-expanded",String(!f));});}var ts=document.getElementById("todaySign");if(ts){var head=ts.querySelector(".ts-head");if(head){head.setAttribute("role","button");head.setAttribute("tabindex","0");head.setAttribute("aria-expanded","false");var tg=function(){var c=ts.classList.toggle("clp");head.setAttribute("aria-expanded",String(!c));};head.addEventListener("click",tg);head.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});}}})();</script>
   <script src="signs-dual.js" defer></script>
 <link rel="stylesheet" href="elements-addon.css">
-<script src="elements-addon.js"></script><script src="soc-lens-data.js"></script><script src="soc-lens-addon.js"></script>
+<script src="elements-addon.js"></script>
 <script src="hands-works-data.js"></script>
 <script src="hands-works.js"></script>
 <script>
