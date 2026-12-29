@@ -50,6 +50,7 @@ const L = (o, f) => { if (!o) return ""; if (LANG === "ja") return o[f] || ""; c
 const LA = (o, f) => { if (!o) return []; if (LANG === "ja") return o[f] || []; const s = LSFX[LANG]; return (s && o[f + s]) || o[f + "En"] || o[f] || []; };
 
 let curTab = "scenes", query = "", sceneFilter = 0, subFilter = "";
+let chipsOpen = false; /* filter fold (2026-12-29): scene chips start folded behind a summary row */
 let todayPick = null; /* daily spotlight pick, set in render() (2026-12-26) */
 
 function fld(label, val, cls) {
@@ -101,7 +102,16 @@ function renderScenes() {
   } else if (sceneFilter > 0) {
     head = `<span class="afit entbanner-wrap"><img class="entbanner" src="img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt=""></span>`;
   }
-  return `<div class="chips">${chips}</div>${subs}${head}` +
+  const selName = sceneFilter === 0 ? t("all") : (L(D.rules.find(r => r.scene === sceneFilter), "sceneName") || "");
+  const selCnt = sceneFilter === 0 ? D.rules.length : D.rules.filter(r => r.scene === sceneFilter).length;
+  let fsum = `${esc(t("t_scenes"))}: ${esc(selName)} (${selCnt})`;
+  if (subFilter) {
+    const subName = L(D.rules.find(r => r.sub === subFilter), "sub") || subFilter;
+    const subCnt = D.rules.filter(r => r.scene === 12 && r.sub === subFilter).length;
+    fsum += ` · ${esc(subName)} (${subCnt})`;
+  }
+  return `<button type="button" class="ffold" id="sceneFold" aria-expanded="${chipsOpen}"><span class="ffold-sum">${fsum}</span><span class="ffold-car"></span></button>` +
+    `<div class="ffold-body"${chipsOpen ? "" : ' style="display:none"'}><div class="chips">${chips}</div>${subs}</div>${head}` +
     (list.length ? list.map(ruleCard).join("") : `<p class="empty">—</p>`);
 }
 function renderCountries() {
@@ -174,6 +184,8 @@ function render() {
   $("#main").innerHTML = `<section class="view on">${VIEWS[curTab]()}</section>`;
   document.querySelectorAll("[data-scene]").forEach(b => b.addEventListener("click", () => { sceneFilter = +b.dataset.scene; subFilter = ""; render(); }));
   document.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => { subFilter = b.dataset.sub; render(); }));
+  const sf = document.getElementById("sceneFold");
+  if (sf) sf.addEventListener("click", () => { chipsOpen = !chipsOpen; render(); });
 }
 /* Daily spotlight landing (2026-12-26, STUDIO A/B/C rollout C): tapping
    the #today card lands on that rule's detail — switch to the scenes

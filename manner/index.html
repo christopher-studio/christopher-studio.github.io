@@ -56,6 +56,9 @@ section.view.on{display:block; animation:fadein .45s ease}
 h2.sec{font-size:19px; margin:26px 0 4px; color:var(--navy)}
 .secsub{color:var(--ink2); font-size:13px; line-height:1.85; margin:0 0 14px; font-family:sans-serif}
 .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; font-family:sans-serif}
+.ffold{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border:1px solid var(--shade); background:var(--paper); border-radius:12px; padding:9px 14px; font-size:13.5px; color:var(--ink2); font-family:sans-serif; margin:0 0 8px; cursor:pointer; text-align:left}
+.ffold-car{flex:0 0 auto; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .18s ease; margin-right:4px}
+.ffold[aria-expanded="true"] .ffold-car{transform:rotate(225deg)}
 .fchip{border:1px solid var(--shade); background:var(--paper); border-radius:999px; padding:6px 13px; font-size:12.5px; color:var(--ink2)}
 .fchip[aria-pressed="true"]{border-color:var(--gold); color:var(--navy); background:#f3ecd9}
 details.rule{border:1px solid var(--shade); background:var(--paper); border-radius:var(--radius); margin-bottom:12px; overflow:hidden}
