@@ -254,8 +254,12 @@ window.Body3DViewer = (function () {
   var PACK_PREFIX = FEM ? 'body3d-fem-data-' : 'body3d-uni-data-';
   var GEO_VAR = FEM ? 'BODY3D_FEM_GEO' : 'BODY3D_UNI_GEO';
   var UID_PREFIX = FEM ? 'fem:' : 'ct:';
-  var SYS_ROUGH = { skin: 0.55, bone: 0.5, muscle: 0.42, organ: 0.38, vessel: 0.35, nerve: 0.45, lymph: 0.4, joint: 0.5 };
-  var SYS_CC = { skin: 0.25, bone: 0.15, muscle: 0.5, organ: 0.55, vessel: 0.5, nerve: 0.3, lymph: 0.4, joint: 0.2 };
+  /* P4 photoreal (2026-12-29), values from real references (see production-notes.md): bone is matte/porous (rough .84, almost no clearcoat), cartilage duller than wet organ, muscle satin, organs/vessels wettest. */
+  var SYS_ROUGH = { skin: 0.46, bone: 0.84, muscle: 0.52, organ: 0.34, vessel: 0.32, nerve: 0.5, lymph: 0.42, joint: 0.62 };
+  var SYS_CC = { skin: 0.22, bone: 0.03, muscle: 0.38, organ: 0.6, vessel: 0.55, nerve: 0.22, lymph: 0.4, joint: 0.08 };
+  /* P4: per-system env reflection (dry bone reflects least) + warm fresnel translucency tint (subsurface bleed of real tissue under a key light). */
+  var SYS_ENV = { skin: 0.55, bone: 0.32, muscle: 0.5, organ: 0.65, vessel: 0.6, nerve: 0.45, lymph: 0.5, joint: 0.35 };
+  var SYS_SSS = { skin: [0.30, 0.08, 0.045], bone: [0.05, 0.04, 0.02], muscle: [0.32, 0.05, 0.055], organ: [0.28, 0.05, 0.05], vessel: [0.27, 0.045, 0.045], nerve: [0.11, 0.09, 0.03], lymph: [0.08, 0.13, 0.05], joint: [0.07, 0.06, 0.035] };
 
   function boot() {
     var app = document.getElementById('app');
@@ -337,6 +341,9 @@ window.Body3DViewer = (function () {
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
+    /* P4 photoreal (2026-12-29): ACES filmic tonemapping so tissue highlights roll off like atlas photography instead of clipping flat. */
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
     stageEl.insertBefore(renderer.domElement, stageEl.firstChild);
     var canvas = renderer.domElement;
     canvas.className = 'b3-canvas';
@@ -515,15 +522,20 @@ window.Body3DViewer = (function () {
       var mat = new THREE.MeshPhysicalMaterial({
         vertexColors: true, roughness: sysRough(sysid), metalness: 0.0,
         clearcoat: sysCc(sysid), clearcoatRoughness: 0.38,
-        envMap: envTex, envMapIntensity: 0.6,
+        envMap: envTex, envMapIntensity: (SYS_ENV[sysid] || 0.55),
         side: sysid === 'skin' ? THREE.DoubleSide : THREE.FrontSide
       });
       mat.userData.uGate = { value: 1 };
+      var sss = SYS_SSS[sysid] || [0.1, 0.05, 0.03];
+      mat.userData.uSss = { value: new THREE.Vector3(sss[0], sss[1], sss[2]) };
       mat.onBeforeCompile = function (sh) {
         sh.uniforms.uExplode = U.uExplode;
         sh.uniforms.uMixA = U.uMixA;
         sh.uniforms.uMixB = U.uMixB;
         sh.uniforms.uGate = mat.userData.uGate;
+        sh.uniforms.uSss = mat.userData.uSss;
+        sh.fragmentShader = 'uniform vec3 uSss;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n totalEmissiveRadiance += uSss * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0) * 0.55;');
         sh.vertexShader = 'attribute vec3 aOff;\nattribute vec3 aOffB;\nuniform float uExplode;\nuniform float uMixA;\nuniform float uMixB;\nuniform float uGate;\n' +
           sh.vertexShader.replace('#include <begin_vertex>',
             '#include <begin_vertex>\ntransformed += (aOff * uMixA + aOffB * uMixB) * (uExplode * uGate);');
