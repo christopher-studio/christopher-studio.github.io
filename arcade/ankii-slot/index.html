@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>太古決戦 アンキィ覚醒 | ANKY AWAKENING</title>
+<style id="ankii-boot-style">
+#ankii-boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(1200px 700px at 50% -10%,#2a2118 0%,#14100c 45%,#070608 100%);color:#eee7d6;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;transition:opacity .45s ease,visibility .45s}
+#ankii-boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#ankii-boot .bt{font-weight:900;letter-spacing:.06em;font-size:22px;color:#ffd94d;text-shadow:0 2px 12px rgba(255,190,60,.35)}
+#ankii-boot .bs{font-size:11px;letter-spacing:.28em;color:#d8c491}
+#ankii-boot .spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(217,164,65,.25);border-top-color:#d9a441;animation:ankii-spin 0.9s linear infinite}
+@keyframes ankii-spin{to{transform:rotate(360deg)}}
+#ankii-boot .bl{font-size:13px;color:#9b937c;letter-spacing:.12em}
+#ankiiBootBack,#ankiiBack{display:inline-block;background:rgba(0,0,0,.5);color:#8fd0ff;border:1px solid #3d5875;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;text-decoration:none}
+#ankiiArcadeBar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1240px;margin:0 auto;padding:10px 10px 0}
+#ankiiWallet{display:inline-block;background:rgba(0,0,0,.5);color:#ffd94d;border:1px solid #8a5f1c;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700}
+#ankiiWallet b{font-variant-numeric:tabular-nums}
+</style>
+
 <style>
 :root{
   --gold:#d9a441; --gold-hi:#ffe9a8; --gold-dk:#8a5f1c;
@@ -268,6 +282,14 @@ body.power-off.freeze-lock .reelarea{filter:brightness(.62) saturate(.85);}
 </style>
 </head>
 <body>
+<div id="ankii-boot" role="status" aria-label="読み込み中">
+  <div class="bt">太古決戦 アンキィ覚醒</div>
+  <div class="bs">ANKY AWAKENING</div>
+  <div class="spin" aria-hidden="true"></div>
+  <div class="bl">読み込み中…</div>
+  <a id="ankiiBootBack" href="https://christopher-studio.github.io/arcade/">ARCADEへ戻る</a>
+</div>
+
 
 <div class="layout">
   <!-- left side : data counter -->
@@ -2334,6 +2356,7 @@ function setSceneAT(){ curScene = ''; updateHUD(); }
 
 /* ---------- controls ---------- */
 function lend(n){
+  if (window.ANKII_ARCADE && !ANKII_ARCADE.chargeLend(n)) { flashMsg('コインが足りません', 't-red'); return; }
   AU.init(); S.credit += n; uiInvested += n; AU.sfx('coin');
   flashMsg(`貸出 +${n}枚`, 't-white'); updateHUD();
 }
@@ -2382,6 +2405,7 @@ $('btnCash').onclick = () => {
   $('cMaxAt').textContent = fmt(maxAt); $('cPt').innerHTML = '<b>' + fmt(pt) + '</b>';
   $('cComment').textContent = net >= 1000 ? '大爆発！ 店の金庫が悲鳴を上げています。' : net > 0 ? '勝ち逃げ成功。店長が渋い顔をしています。' : net === 0 ? 'とんとん。勝負は次回へ。' : '店の勝ち。…店長メモを読み直して出直しましょう。';
   $('modalCash').classList.add('on');
+  if (window.ANKII_ARCADE) ANKII_ARCADE.settleCredit(S.credit);
   // next session setup
   base = { games: S.games, atCount: S.atCount };
   sessionMaxAT = 0; uiInvested = 100; S.credit = 100;
@@ -3930,5 +3954,7 @@ setMsg('叩け！発掘開始！', 't-white', '扉→7→決戦！');
 })();
 </script>
 
+<script>(function(){var b=document.getElementById('ankii-boot');if(!b)return;requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('done');setTimeout(function(){if(b.parentNode)b.remove();},600);});});})();</script>
+<script src="./ankii-arcade.js"></script>
 </body>
 </html>
