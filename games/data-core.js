@@ -268,7 +268,7 @@ window.GAMES_CORE = [
     "slug": "apple-appstore"
    }
   ],
-  "added": 846,
+  "added": 847,
   "esrb": "Everyone",
   "website": "https://pacman.com/en/",
   "img": "img/g24881.jpg",
@@ -663,7 +663,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 782,
+  "added": 783,
   "esrb": "Everyone",
   "website": "",
   "img": "img/g24072.jpg",
@@ -2879,7 +2879,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 90,
   "rating": 4.48,
-  "ratingsCount": 5072,
+  "ratingsCount": 5073,
   "playtime": 4,
   "stores": [
    {
@@ -2891,7 +2891,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 17911,
+  "added": 17912,
   "esrb": "Teen",
   "website": "http://www.whatistheorangebox.com/",
   "img": "img/g13536.jpg",
@@ -3377,7 +3377,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 9106,
+  "added": 9107,
   "esrb": "Everyone 10+",
   "website": "https://classic.minecraft.net/",
   "img": "img/g22509.jpg",
@@ -4447,7 +4447,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 92,
   "rating": 4.47,
-  "ratingsCount": 7470,
+  "ratingsCount": 7471,
   "playtime": 74,
   "stores": [
    {
@@ -4471,7 +4471,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 22798,
+  "added": 22799,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/V/",
   "img": "img/g3498.jpg",
@@ -4512,7 +4512,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 95,
   "rating": 4.53,
-  "ratingsCount": 3430,
+  "ratingsCount": 3431,
   "playtime": 15,
   "stores": [
    {
@@ -4520,7 +4520,7 @@ window.GAMES_CORE = [
     "slug": "playstation-store"
    }
   ],
-  "added": 7403,
+  "added": 7404,
   "esrb": "Mature",
   "website": "http://www.thelastofus.playstation.com/",
   "img": "img/g3990.jpg",
@@ -5304,7 +5304,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 11107,
+  "added": 11108,
   "esrb": "Everyone 10+",
   "website": "http://www.stardewvalley.net",
   "img": "img/g654.jpg",
@@ -5950,7 +5950,7 @@ window.GAMES_CORE = [
     "slug": "xbox-store"
    }
   ],
-  "added": 17100,
+  "added": 17101,
   "esrb": "Mature",
   "website": "https://www.rockstargames.com/reddeadredemption2/",
   "img": "img/g28.jpg",
