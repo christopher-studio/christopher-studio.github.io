@@ -10192,6 +10192,7 @@ var PRECACHE_FULL_URLS = [
  "/icon-192.png",
  "/icon-512.png",
  "/index.html",
+ "/portal-rest.html",
  "/journal/",
  "/journal/index.html",
   "/law/img/create-derivative.jpg",
