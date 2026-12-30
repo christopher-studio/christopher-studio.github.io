@@ -2935,7 +2935,7 @@ return out;
       var subs = harmredSubs();
       var h = '<div class="hrnote" role="note">' + esc(t("hrNote")) + "</div>";
       subs.forEach(function(s){
-        h += '<button type="button" class="hrrow" data-hr="' + esc(s.id) + '"><span class="hrrow-t">' + esc(L(s.name)) + '</span><span class="hrrow-c">' + esc(L(s.cls)) + '</span><span class="hrrow-a" aria-hidden="true">›</span></button>';
+        h += '<button type="button" class="hrrow" data-hr="' + esc(s.id) + '"><img class="hrthumb" src="assets/hr-' + esc(s.id) + '.webp?v=20261230" alt="" loading="lazy"><span class="hrrow-t">' + esc(L(s.name)) + '</span><span class="hrrow-c">' + esc(L(s.cls)) + '</span><span class="hrrow-a" aria-hidden="true">›</span></button>';
       });
       var meta = (HARMRED && HARMRED.meta) || {};
       if (meta.verified) h += '<div class="hrmeta">' + esc(t("hrVerifiedT")) + ": " + esc(meta.verified) + "</div>";
@@ -2954,7 +2954,7 @@ return out;
       if (!s || !el) return;
       harmredOpenId = id;
       var h = '<button type="button" class="hrback" id="hrBack">‹ ' + esc(t("hrBackT")) + "</button>";
-      h += '<div class="hrname">' + esc(L(s.name)) + '</div><div class="hrcls">' + esc(L(s.cls)) + "</div>";
+      h += '<div class="hrname">' + esc(L(s.name)) + '</div><div class="hrcls">' + esc(L(s.cls)) + '</div><img class="hrhero" src="assets/hr-' + esc(id) + '.webp?v=20261230" alt="">';
       h += hrSection("hrMechT", s, "mech");
       h += hrSection("hrProfileT", s, "profile");
       h += hrSection("hrRiskT", s, "risks");
