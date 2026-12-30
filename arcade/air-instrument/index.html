@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>空中楽器 AIR INSTRUMENT | ARCADE</title>
+<!--
+  ARCADE exhibit: 空中楽器 (Air Instrument) — J-2 (2026-12-30, retro-wiring).
+  Canonical implementation: the air-instrument module of the Camera Physics
+  Lab (Muse Space "kamerawu-li-rabo", build 2026.12.30-r21, string model).
+  The instrument script below is that module, re-hosted verbatim; the only
+  host differences are the page scaffolding, the camera start (front camera
+  for a face-the-screen exhibit) and a hand-only CPLB shim carrying the
+  lab's own foundation configuration (MediaPipe tasks-vision 0.10.14,
+  hand_landmarker float16, GPU->CPU staged fallback). Behaviour changes
+  belong in the lab first; this page follows.
+  Origin: topic #3490, from an Instagram reel study (reel-check-dhhucjob).
+-->
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#131a22; --line:#2b3947; --ink:#e8edf2;
+    --dim:#9fb0c1; --accent:#ffd97a; --cyan:#6fd8e7;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+  .back{display:inline-block;color:var(--dim);text-decoration:none;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .back:hover{color:var(--ink);border-color:var(--cyan)}
+  h1{font-size:30px;margin:18px 0 2px;letter-spacing:.04em}
+  h1 .en{display:block;font-size:12.5px;letter-spacing:.34em;color:var(--cyan);font-weight:600;margin-top:4px}
+  .lead{color:var(--dim);font-size:14.5px;margin:10px 0 18px;max-width:720px}
+  #stage{position:relative;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #airCanvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;pointer-events:none}
+  .cam-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+  #camStatus{color:var(--dim);font-size:13px}
+  .btn{appearance:none;background:#1b2632;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-size:14px;cursor:pointer;min-height:44px}
+  .btn:hover{border-color:var(--cyan)}
+  .btn.primary{background:#274b63;border-color:#3d7296;font-weight:700}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px}
+  .panel h3{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:var(--ink)}
+  #airPanel .air-note{font-family:var(--mono);font-size:20px;color:var(--accent)}
+  #airPanel .air-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  #airPanel select{width:auto;min-height:44px;background:#1b2632;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  #airStatus{color:var(--accent);font-size:13.5px}
+  .howto{margin-top:22px}
+  .howto h3{font-size:16px;margin:0 0 8px}
+  .howto li{font-size:14px;color:var(--dim);margin:5px 0}
+  .howto li b{color:var(--ink)}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12.5px}
+  footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← ARCADE ロビーへ戻る / Back to the ARCADE lobby</a>
+  <h1>空中楽器<span class="en">AIR INSTRUMENT</span></h1>
+  <p class="lead">楽器は実在しません。カメラに手をかざすと両手の骨格（片手21点・両手で42点）が検出され、親指の先と他の指先の間に4本の光の弦が張られます。もう片方の手の指先で弦を横切ると、弦をはじいた音が鳴ります。音程は弦の長さで決まる、テルミン型の弦楽器です。<br>
+  The instrument does not exist. Hold your hands up to the camera: the skeleton of each hand (21 landmarks, 42 for two hands) is tracked, and four glowing strings stretch from the thumb tip to each fingertip. Cross a string with a fingertip of the other hand and it sounds — a theremin-style string instrument whose pitch follows the length of each string.</p>
+
+  <div id="stage">
+    <video id="cam" playsinline muted autoplay></video>
+    <canvas id="airCanvas"></canvas>
+  </div>
+  <div class="cam-row">
+    <button class="btn" id="camStartBtn" type="button">カメラを開始 / Start camera</button>
+    <span id="camStatus">映像は端末の中だけで処理され、サーバーには送信されません。/ Video is processed on-device only.</span>
+  </div>
+
+  <section class="panel" id="airPanel">
+    <h3>空中楽器 — 手の骨格で弾く弦</h3>
+    <div class="air-row">
+      <button class="btn primary" id="airStartBtn" type="button">空中楽器を開始</button>
+      <label style="font-size:13px;color:#9fb0c1">音色
+        <select id="airInst">
+          <option value="string">弦（物理モデル）</option>
+          <option value="musicbox">オルゴール</option>
+          <option value="synth">シンセ</option>
+        </select>
+      </label>
+      <button class="btn" id="airOctDown" type="button">音域 −</button>
+      <span id="airOctLabel" style="font-size:13.5px">標準音域</span>
+      <button class="btn" id="airOctUp" type="button">音域 ＋</button>
+    </div>
+    <p style="margin:6px 0">最後にはじいた弦：<span class="air-note" id="airNote">—</span></p>
+    <p class="status" id="airStatus">まだ開始していません。「空中楽器を開始」を押すとカメラと手の骨格モデルを読み込みます。</p>
+  </section>
+
+  <section class="howto">
+    <h3>弾き方 / How to play</h3>
+    <ul>
+      <li><b>弦を持つ手：</b>画面の左側に出した手を開くと、親指先と人差し指・中指・薬指・小指の各指先の間に弦が張られます。弦を持つ手は水色、はじく手は黄色で骨格が描かれます。</li>
+      <li><b>はじく：</b>もう片方の手の指先で弦を横切るように動かすと、その弦がはじかれて鳴り、弦が波打って震えます。速く横切るほど大きな音になります。片手だけでも、弦の端点ではない指先で弦を横切れば鳴ります。</li>
+      <li><b>音程：</b>弦の長さで決まります。指を広げて弦を長くすると低い音、指先同士を近づけて短くすると高い音。各弦のそばに今の音程が表示されます。</li>
+      <li><b>うまく検出できないときは：</b>手のひら全体が画面に入るようにし、明るい場所で、背景と手の色が離れていると安定します。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>正本はカメラ物理ラボ（Muse スペース）の空中楽器モジュールです。本ページは ARCADE の展示として、そのモジュールを再ホストしたものです。手の骨格の教材としての解説は HANDS（手話辞典）の「空中楽器」節にもあります。<br>
+    Canonical implementation: the air-instrument module of the Camera Physics Lab (Muse Space). This page re-hosts that module as an ARCADE exhibit. See also the air-instrument section of HANDS, the sign-language dictionary room.</p>
+    <p><a href="../">ARCADE ロビーへ戻る / Back to the ARCADE lobby</a></p>
+  </footer>
+</div>
+
+<script>
+/* Camera host for this exhibit page: starts the front camera into #cam.
+   The canonical air module clicks #camStartBtn itself when the camera is
+   not running yet (the same arrangement as the lab's stage). */
+(function () {
+  'use strict';
+  var video = document.getElementById('cam');
+  var btn = document.getElementById('camStartBtn');
+  var status = document.getElementById('camStatus');
+  var starting = false;
+  btn.addEventListener('click', function () {
+    if (video.srcObject || starting) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.textContent = 'このブラウザではカメラを使えません。/ Camera is not available in this browser.';
+      return;
+    }
+    starting = true;
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false
+    }).then(function (stream) {
+      video.srcObject = stream;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { });
+      status.textContent = 'カメラを開始しました。/ Camera started.';
+      starting = false;
+    }).catch(function () {
+      status.textContent = 'カメラを開始できませんでした。ブラウザの許可を確認してください。/ Could not start the camera — check the browser permission.';
+      starting = false;
+    });
+  });
+})();
+</script>
+<script>
+/* CPLB shim (hand only) for this exhibit host.
+   Ported from the Camera Physics Lab's own foundation (body.js): same
+   MediaPipe tasks-vision version, same hand_landmarker model, same
+   confidences, same GPU->CPU staged fallback and timestamp discipline.
+   Exposes exactly the surface the canonical air module consumes:
+   loadBody('hand'), bodyRuntimeState(), detectBody('hand', video, ts),
+   fallbackToCpu('hand'). */
+window.CPLB = (function () {
+  'use strict';
+  var MP_VERSION = '0.10.14';
+  var MP_WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + MP_VERSION + '/wasm';
+  var MP_BUNDLE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + MP_VERSION + '/vision_bundle.mjs';
+  var HAND_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+  var rt = {
+    vision: null, visionPromise: null,
+    hand: null, handDelegate: null, handState: 'idle', handError: null, lastTs: 0
+  };
+  function ensureVision() {
+    if (rt.vision) return Promise.resolve(rt.vision);
+    if (rt.visionPromise) return rt.visionPromise;
+    rt.visionPromise = (async function () {
+      var mod = await import(MP_BUNDLE);
+      rt.vision = await mod.FilesetResolver.forVisionTasks(MP_WASM);
+      return rt.vision;
+    })();
+    rt.visionPromise.catch(function () { rt.visionPromise = null; });
+    return rt.visionPromise;
+  }
+  async function createHand(delegate) {
+    var vision = await ensureVision();
+    var mod = await import(MP_BUNDLE);
+    return mod.HandLandmarker.createFromOptions(vision, {
+      modelAssetPath: HAND_MODEL,
+      runningMode: 'VIDEO',
+      delegate: delegate,
+      numHands: 2,
+      minHandDetectionConfidence: 0.4,
+      minHandPresenceConfidence: 0.4,
+      minTrackingConfidence: 0.4
+    });
+  }
+  async function loadBody(kind) {
+    if (kind !== 'hand') return null;
+    if (rt.hand) return rt.hand;
+    if (rt.handState === 'loading') return null;
+    rt.handState = 'loading'; rt.handError = null;
+    for (var i = 0; i < 2; i++) {
+      var delegate = i === 0 ? 'GPU' : 'CPU';
+      try {
+        var lm = await createHand(delegate);
+        rt.hand = lm; rt.handDelegate = delegate; rt.handState = 'ready';
+        return lm;
+      } catch (e) {
+        rt.handError = (e && e.message) || String(e);
+      }
+    }
+    rt.handState = 'failed';
+    return null;
+  }
+  async function fallbackToCpu(kind) {
+    if (kind !== 'hand' || rt.handDelegate !== 'GPU') return false;
+    try { if (rt.hand && rt.hand.close) rt.hand.close(); } catch (e) { }
+    rt.hand = null; rt.handState = 'loading';
+    try {
+      rt.hand = await createHand('CPU');
+      rt.handDelegate = 'CPU'; rt.handState = 'ready';
+      return true;
+    } catch (e) {
+      rt.handError = (e && e.message) || String(e);
+      rt.handState = 'failed';
+      return false;
+    }
+  }
+  function detectBody(kind, video, tsMs) {
+    if (kind !== 'hand') return null;
+    var lm = rt.hand;
+    if (!lm || !video || video.readyState < 2 || !video.videoWidth) return null;
+    var ts = Math.floor(tsMs);
+    if (ts <= rt.lastTs) ts = rt.lastTs + 1;
+    rt.lastTs = ts;
+    try {
+      return lm.detectForVideo(video, ts);
+    } catch (e) {
+      rt.handError = (e && e.message) || String(e);
+      return null;
+    }
+  }
+  function bodyRuntimeState() {
+    return {
+      handState: rt.handState, handDelegate: rt.handDelegate, handError: rt.handError,
+      faceState: 'idle', poseState: 'idle', faceDelegate: null, poseDelegate: null, faceError: null, poseError: null
+    };
+  }
+  return { loadBody: loadBody, bodyRuntimeState: bodyRuntimeState, detectBody: detectBody, fallbackToCpu: fallbackToCpu };
+})();
+</script>
+<script>
+/* ===== Canonical air-instrument module (verbatim from the Camera Physics
+   Lab template, build 2026.12.30-r21) ===== */
+(function () {
+  'use strict';
+  var HAND_CONNECTIONS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+  var FINGERTIPS = [4, 8, 12, 16, 20];
+  var NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  var SOLFA = { C: 'ド', D: 'レ', E: 'ミ', F: 'ファ', G: 'ソ', A: 'ラ', B: 'シ' };
+  /* strings: thumb tip (4) to each other fingertip, with display colours */
+  var STRING_DEFS = [
+    { a: 4, b: 8,  name: '第1弦', color: '#6fd8e7' },
+    { a: 4, b: 12, name: '第2弦', color: '#6ee7a0' },
+    { a: 4, b: 16, name: '第3弦', color: '#ffd97a' },
+    { a: 4, b: 20, name: '第4弦', color: '#ff9ecf' }
+  ];
+  var REF_LEN = 150;   // stage px of string length that sounds REF_FREQ
+  var REF_FREQ = 440;  // Hz (A4) at REF_LEN, before the range shift
+
+  var video = document.getElementById('cam');
+  var stage = document.getElementById('stage');
+  var cv = document.getElementById('airCanvas');
+  var ctx = cv.getContext('2d');
+  var startBtn = document.getElementById('airStartBtn');
+  var statusEl = document.getElementById('airStatus');
+  var noteEl = document.getElementById('airNote');
+  var instSel = document.getElementById('airInst');
+  var octLabel = document.getElementById('airOctLabel');
+
+  var running = false, rafId = 0, handReady = false, handLoading = null;
+  var lastDetectAt = 0, emptyStreak = 0, cpuFallbackTried = false;
+  var rangeShift = 0;        // -2..+2 octaves applied to the reference pitch
+  var audioCtx = null, master = null;
+  var lastHands = [];        // latest results: [{landmarks, label}]
+  var strings = [];          // current strings: [{a:{x,y}, b:{x,y}, def, len, freq, midi}]
+  var stringVib = {};        // string index -> {t0, amp, vel} vibration state
+  var fingerState = {};      // "handRole-tipIdx" -> {x, y, t}
+  var crossState = {};       // "handRole-tipIdx|stringIdx" -> {d, t} signed distance to the string line
+  var stringLastHit = {};    // string index -> timestamp of last pluck
+  var lastStatusText = '';
+
+  function setStatus(s) {
+    if (s === lastStatusText) return;
+    lastStatusText = s;
+    statusEl.textContent = s;
+  }
+  function noteName(midi) { return NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1); }
+  function solfa(midi) {
+    var n = NOTE_NAMES[midi % 12];
+    if (n.length === 2) return n; // sharps shown as C# etc.
+    return SOLFA[n] + (Math.floor(midi / 12) - 1);
+  }
+  function freqToMidi(f) { return 69 + 12 * Math.log2(f / 440); }
+  /* String physics: frequency is inversely proportional to length.
+   * lenPx is the on-screen string length; the reference calibration maps
+   * REF_LEN px to REF_FREQ Hz, shifted by the selected range. The result
+   * is clamped to a playable band (about E2..E6). */
+  function stringFreq(lenPx) {
+    if (!(lenPx > 8)) return 0;
+    var f = REF_FREQ * Math.pow(2, rangeShift) * REF_LEN / lenPx;
+    return Math.max(82.4, Math.min(1318.5, f));
+  }
+
+  /* ---------- audio ---------- */
+  function ensureAudio() {
+    if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    master = audioCtx.createGain();
+    master.gain.value = 0.55;
+    master.connect(audioCtx.destination);
+  }
+  /* Pluck synthesis. Default timbre is a Karplus-Strong physical string
+   * model: a one-period noise burst excites a feedback delay loop tuned
+   * to 1/f with a lowpass in the loop, so the tone decays like a real
+   * string. The other timbres reuse the same pluck envelope on
+   * oscillators. Falls back to the oscillator pluck if KS setup fails. */
+  function playPluck(f, velocity, stringIdx, def) {
+    if (!audioCtx || !master || !(f > 0)) return;
+    var t = audioCtx.currentTime;
+    var vel = Math.max(0.25, Math.min(1, velocity || 0.7));
+    var kind = instSel.value;
+    var midi = Math.round(freqToMidi(f));
+    var played = false;
+    if (kind === 'string') {
+      try {
+        var sr = audioCtx.sampleRate;
+        var period = Math.max(2, Math.round(sr / f));
+        var buf = audioCtx.createBuffer(1, period, sr);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < period; i++) data[i] = Math.random() * 2 - 1;
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        var delay = audioCtx.createDelay(1.0);
+        delay.delayTime.value = period / sr;
+        var flt = audioCtx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.value = 4200;
+        flt.Q.value = 0.4;
+        var fb = audioCtx.createGain();
+        fb.gain.value = 0.965; // decay: higher pitch rings a little shorter via the loop filter
+        var out = audioCtx.createGain();
+        out.gain.setValueAtTime(vel * 0.9, t);
+        out.gain.setValueAtTime(vel * 0.9, t + 1.1);
+        out.gain.exponentialRampToValueAtTime(0.0008, t + 2.0);
+        src.connect(delay);
+        delay.connect(flt); flt.connect(fb); fb.connect(delay);
+        delay.connect(out); out.connect(master);
+        src.start(t); src.stop(t + period / sr + 0.02);
+        setTimeout(function () {
+          try { src.disconnect(); delay.disconnect(); flt.disconnect(); fb.disconnect(); out.disconnect(); } catch (e) { }
+        }, 2300);
+        played = true;
+      } catch (e) { played = false; }
+    }
+    if (!played) {
+      var g = audioCtx.createGain();
+      g.connect(master);
+      function osc(type, fr, peak, dur, dest) {
+        var o = audioCtx.createOscillator();
+        o.type = type; o.frequency.value = fr;
+        var og = audioCtx.createGain();
+        og.gain.setValueAtTime(0, t);
+        og.gain.linearRampToValueAtTime(peak, t + 0.006);
+        og.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        o.connect(og); og.connect(dest || g);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      if (kind === 'musicbox') {
+        g.gain.value = vel;
+        osc('sine', f, 0.55, 2.2);
+        osc('sine', f * 3, 0.16, 1.1);
+        osc('sine', f * 5, 0.06, 0.5);
+      } else if (kind === 'synth') {
+        var sflt = audioCtx.createBiquadFilter();
+        sflt.type = 'lowpass';
+        sflt.frequency.setValueAtTime(900 + vel * 2600, t);
+        sflt.frequency.exponentialRampToValueAtTime(300, t + 0.45);
+        sflt.connect(g);
+        g.gain.value = vel * 0.8;
+        osc('sawtooth', f, 0.5, 0.55, sflt);
+      } else { // KS fallback: plucked-string oscillator stack
+        g.gain.value = vel;
+        osc('triangle', f, 0.6, 1.6);
+        osc('sine', f * 2, 0.22, 0.9);
+        osc('sine', f, 0.18, 2.0);
+      }
+    }
+    stringVib[stringIdx] = { t0: performance.now(), amp: 5 + vel * 13, vel: vel };
+    stringLastHit[stringIdx] = performance.now();
+    noteEl.textContent = def.name + ' ' + noteName(midi) + '（' + solfa(midi) + '） ' + Math.round(f) + ' Hz';
+  }
+
+  /* ---------- string geometry (CSS px, stage space) ---------- */
+  /* Hands sorted left-to-right on screen: index 0 = string hand (holds the
+   * strings), index 1 = plucking hand. With one hand it holds the strings
+   * and its own non-endpoint fingertips can still pluck. */
+  function sortedHands() {
+    var tr = coverTransform();
+    var arr = lastHands.map(function (hd, i) {
+      var wrist = hd.landmarks && hd.landmarks[0] ? toStage(hd.landmarks[0], tr) : { x: 0, y: 0 };
+      return { landmarks: hd.landmarks, label: hd.label, wristX: wrist.x, src: i };
+    });
+    arr.sort(function (a, b) { return a.wristX - b.wristX; });
+    return arr;
+  }
+  function computeStrings(handsSorted) {
+    var out = [];
+    if (!handsSorted.length || !handsSorted[0].landmarks) { strings = out; return out; }
+    var tr = coverTransform();
+    var lms = handsSorted[0].landmarks;
+    for (var i = 0; i < STRING_DEFS.length; i++) {
+      var def = STRING_DEFS[i];
+      var a = toStage(lms[def.a], tr), b = toStage(lms[def.b], tr);
+      var len = Math.hypot(b.x - a.x, b.y - a.y);
+      var f = stringFreq(len);
+      out.push({ a: a, b: b, def: def, len: len, freq: f, midi: f > 0 ? Math.round(freqToMidi(f)) : 0 });
+    }
+    strings = out;
+    return out;
+  }
+  /* signed distance from point p to the line through a-b, plus the
+   * projection parameter t along the segment (0 at a, 1 at b) */
+  function lineDist(p, a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var L2 = dx * dx + dy * dy;
+    if (L2 < 1e-6) return { d: 0, t: 0 };
+    var L = Math.sqrt(L2);
+    return { d: (dx * (p.y - a.y) - dy * (p.x - a.x)) / L, t: ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2 };
+  }
+
+  /* ---------- video cover transform ---------- */
+  function coverTransform() {
+    var vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var s = Math.max(W / vw, H / vh);
+    return { s: s, ox: (W - vw * s) / 2, oy: (H - vh * s) / 2 };
+  }
+  function toStage(lm, tr) {
+    return { x: lm.x * (video.videoWidth || 640) * tr.s + tr.ox, y: lm.y * (video.videoHeight || 480) * tr.s + tr.oy };
+  }
+
+  /* ---------- drawing ---------- */
+  function sizeCanvas() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(handsSorted) {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var now = performance.now();
+    ctx.clearRect(0, 0, W, H);
+    var tr = coverTransform();
+    // strings (drawn under the skeletons, over the camera picture)
+    var si, s;
+    for (si = 0; si < strings.length; si++) {
+      s = strings[si];
+      var vib = stringVib[si];
+      var age = vib ? (now - vib.t0) / 1000 : 99;
+      var amp = vib && age < 1.6 ? vib.amp * Math.exp(-age * 3.2) : 0;
+      var dx = s.b.x - s.a.x, dy = s.b.y - s.a.y;
+      var sl = Math.hypot(dx, dy) || 1;
+      var nx = -dy / sl, ny = dx / sl; // unit normal
+      // glow pass
+      ctx.strokeStyle = s.def.color;
+      ctx.globalAlpha = amp > 0.3 ? 0.35 : 0.22;
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(s.a.x, s.a.y); ctx.lineTo(s.b.x, s.b.y); ctx.stroke();
+      ctx.globalAlpha = 1;
+      // the string itself: straight when at rest, a decaying standing wave
+      // (fundamental shape sin(pi*t)) while it rings after a pluck
+      ctx.strokeStyle = s.def.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      var SEG = 24;
+      for (var q = 0; q <= SEG; q++) {
+        var tt = q / SEG;
+        var off = amp > 0.05 ? Math.sin(Math.PI * tt) * amp * Math.sin(age * 46 + tt * 2.5) : 0;
+        var px = s.a.x + dx * tt + nx * off, py = s.a.y + dy * tt + ny * off;
+        if (q === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // pitch label at the midpoint, offset along the normal
+      if (s.freq > 0 && sl > 34) {
+        var mx = (s.a.x + s.b.x) / 2 + nx * 14, my = (s.a.y + s.b.y) / 2 + ny * 14;
+        ctx.font = '600 11.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(4,14,20,0.72)';
+        var label = noteName(s.midi) + ' ' + Math.round(s.freq) + 'Hz';
+        var tw = ctx.measureText(label).width;
+        ctx.fillRect(mx - tw / 2 - 5, my - 9, tw + 10, 17);
+        ctx.fillStyle = s.def.color;
+        ctx.fillText(label, mx, my + 3.5);
+      }
+    }
+    // hands: string hand in cyan, plucking hand in amber
+    var totalPts = 0;
+    for (var h = 0; h < handsSorted.length; h++) {
+      var lms = handsSorted[h].landmarks;
+      if (!lms) continue;
+      totalPts += lms.length;
+      var pts = lms.map(function (lm) { return toStage(lm, tr); });
+      var isStringHand = h === 0;
+      ctx.strokeStyle = isStringHand ? 'rgba(111,216,231,0.9)' : 'rgba(255,217,122,0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var c = 0; c < HAND_CONNECTIONS.length; c++) {
+        var a2 = pts[HAND_CONNECTIONS[c][0]], b2 = pts[HAND_CONNECTIONS[c][1]];
+        ctx.moveTo(a2.x, a2.y); ctx.lineTo(b2.x, b2.y);
+      }
+      ctx.stroke();
+      for (var p = 0; p < pts.length; p++) {
+        var isTip = FINGERTIPS.indexOf(p) >= 0;
+        ctx.beginPath();
+        ctx.arc(pts[p].x, pts[p].y, isTip ? 5 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = isTip ? (isStringHand ? '#d9f6ff' : '#ffd97a') : '#e8edf2';
+        ctx.fill();
+      }
+    }
+    return totalPts;
+  }
+
+  /* ---------- pluck detection: a fingertip crossing a string ---------- */
+  /* For every fingertip and every string we track the signed distance to
+   * the string's line. A pluck fires when the sign flips while the
+   * fingertip's projection lies on the segment and the fingertip is moving
+   * fast enough — i.e. the fingertip actually crossed the string, rather
+   * than resting on it or jittering near it. A string's own two endpoint
+   * fingertips never pluck that string. Per-string cooldown stops the
+   * string hand's own motion from retriggering a ringing string. */
+  function processHands(handsSorted) {
+    var tr = coverTransform();
+    var now = performance.now();
+    if (!strings.length) { fingerState = {}; crossState = {}; return; }
+    for (var h = 0; h < handsSorted.length; h++) {
+      var lms = handsSorted[h].landmarks;
+      if (!lms) continue;
+      for (var f = 0; f < FINGERTIPS.length; f++) {
+        var tipIdx = FINGERTIPS[f];
+        var id = h + '-' + tipIdx;
+        var pt = toStage(lms[tipIdx], tr);
+        var st = fingerState[id];
+        if (!st) { fingerState[id] = { x: pt.x, y: pt.y, t: now }; continue; }
+        var dt = Math.max(1, now - st.t) / 1000;
+        var speed = Math.hypot(pt.x - st.x, pt.y - st.y) / dt; // px per second
+        for (var si = 0; si < strings.length; si++) {
+          var s = strings[si];
+          if (h === 0 && (tipIdx === s.def.a || tipIdx === s.def.b)) continue; // own endpoints
+          var cid = id + '|' + si;
+          var cur = lineDist(pt, s.a, s.b);
+          var prev = crossState[cid];
+          crossState[cid] = { d: cur.d, t: cur.t };
+          if (!prev) continue;
+          var flipped = (prev.d > 0 && cur.d <= 0) || (prev.d < 0 && cur.d >= 0);
+          if (flipped && cur.t > -0.05 && cur.t < 1.05 && prev.t > -0.05 && prev.t < 1.05
+              && speed > 90 && now - (stringLastHit[si] || 0) > 150) {
+            playPluck(s.freq, Math.min(1, 0.3 + speed / 1100), si, s.def);
+          }
+        }
+        st.x = pt.x; st.y = pt.y; st.t = now;
+      }
+    }
+    if (lastHands.length === 0) { fingerState = {}; crossState = {}; }
+  }
+
+  /* ---------- hand landmarks: the lab's shared tracking foundation ----------
+   * r20: the air instrument no longer loads a second MediaPipe runtime
+   * of its own. It reads hand landmarks from the same tasks-vision Hand
+   * Landmarker the body modules use (window.CPLB) — one MediaPipe
+   * runtime for the whole lab, and the base the tracking-foundation
+   * module extends with face + pose. Detection is synchronous and
+   * capped at ~30 fps (the r19 light policy). */
+  function ensureHandSource() {
+    if (handReady) return Promise.resolve(true);
+    if (handLoading) return handLoading;
+    handLoading = new Promise(function (resolve) {
+      if (!window.CPLB) return resolve(false);
+      CPLB.loadBody('hand');
+      var tries = 0;
+      (function poll() {
+        var st = CPLB.bodyRuntimeState();
+        if (st.handState === 'ready') { handReady = true; return resolve(true); }
+        if (st.handState === 'failed') return resolve(false);
+        if (++tries > 120) return resolve(false);
+        setTimeout(poll, 250);
+      })();
+    });
+    return handLoading;
+  }
+  function detectHands(now) {
+    if (!handReady || now - lastDetectAt < 33) return;
+    lastDetectAt = now;
+    var res = null;
+    try { res = CPLB.detectBody('hand', video, now); } catch (e) { res = null; }
+    lastHands = [];
+    if (res && res.landmarks) {
+      for (var i = 0; i < res.landmarks.length; i++) {
+        var label = '';
+        try {
+          var hh = res.handedness || res.handednesses;
+          var c0 = hh && hh[i] && hh[i][0];
+          label = (c0 && (c0.categoryName || c0.displayName)) || '';
+        } catch (e) { }
+        lastHands.push({ landmarks: res.landmarks[i], label: label });
+      }
+    }
+    /* watchdog: a GPU delegate that silently returns nothing falls back
+     * to CPU once — the same recovery the body modules use */
+    if (lastHands.length) emptyStreak = 0;
+    else if (++emptyStreak > 120 && !cpuFallbackTried) {
+      cpuFallbackTried = true;
+      emptyStreak = 0;
+      CPLB.fallbackToCpu('hand');
+    }
+  }
+
+  function waitForCamera() {
+    return new Promise(function (resolve) {
+      var tries = 0;
+      (function poll() {
+        if (video.srcObject && video.readyState >= 2) return resolve(true);
+        if (++tries > 40) return resolve(false);
+        setTimeout(poll, 250);
+      })();
+    });
+  }
+
+  function frameLoop() {
+    if (!running) return;
+    sizeCanvas();
+    if (video.readyState >= 2) detectHands(performance.now());
+    var handsSorted = sortedHands();
+    computeStrings(handsSorted);
+    var pts = draw(handsSorted);
+    processHands(handsSorted);
+    if (lastHands.length >= 2) {
+      setStatus('手の骨格を検出中：2手・' + pts + '点。左側の手に4本の弦が張られています。右手の指先で弦を横切ると鳴ります。指の開き具合で音程が変わります。');
+    } else if (lastHands.length === 1) {
+      setStatus('手の骨格を検出中：1手・' + pts + '点。親指と各指先の間に4本の弦が張られています。もう片方の手を出すか、弦の端点でない指先で弦を横切ると鳴ります。');
+    } else {
+      setStatus('カメラに手をかざしてください。両手の骨格（片手21点・両手で42点）を検出します。');
+    }
+    rafId = requestAnimationFrame(frameLoop);
+  }
+
+  function start() {
+    ensureAudio();
+    setStatus('手の骨格モデルを読み込み中です…');
+    startBtn.disabled = true;
+    var camBtn = document.getElementById('camStartBtn');
+    if (!video.srcObject && camBtn) camBtn.click();
+    Promise.all([ensureHandSource(), waitForCamera()]).then(function (res) {
+      startBtn.disabled = false;
+      if (!res[0]) {
+        window.__cplAirActive = false;
+        setStatus('手の骨格モデルを読み込めませんでした。通信環境を確認して、もう一度お試しください。');
+        return;
+      }
+      if (!res[1]) {
+        window.__cplAirActive = false;
+        setStatus('カメラが開始できませんでした。先に「カメラを開始」を押して許可してください。');
+        return;
+      }
+      running = true;
+      window.__cplAirActive = true;
+      startBtn.textContent = '空中楽器を停止';
+      window.scrollTo(0, 0);
+      frameLoop();
+    }).catch(function () {
+      startBtn.disabled = false;
+      handLoading = null;
+      window.__cplAirActive = false;
+      setStatus('手の骨格モデルを読み込めませんでした。通信環境を確認して、もう一度お試しください。');
+    });
+  }
+  function stop() {
+    running = false;
+    window.__cplAirActive = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    lastHands = [];
+    strings = [];
+    stringVib = {};
+    fingerState = {};
+    crossState = {};
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    startBtn.textContent = '空中楽器を開始';
+    setStatus('停止しました。');
+  }
+  startBtn.addEventListener('click', function () { running ? stop() : start(); });
+  var RANGE_LABELS = { '-2': '低い音域（−2オクターブ）', '-1': 'やや低い音域（−1オクターブ）', '0': '標準音域', '1': 'やや高い音域（＋1オクターブ）', '2': '高い音域（＋2オクターブ）' };
+  function rangeLabel() { octLabel.textContent = RANGE_LABELS[String(rangeShift)] || '標準音域'; }
+  document.getElementById('airOctDown').addEventListener('click', function () {
+    if (rangeShift > -2) { rangeShift -= 1; rangeLabel(); }
+  });
+  document.getElementById('airOctUp').addEventListener('click', function () {
+    if (rangeShift < 2) { rangeShift += 1; rangeLabel(); }
+  });
+  rangeLabel();
+
+  // one-tap entry from the module jump row
+  var jumpBtns = document.getElementById('jumpBtns');
+  if (jumpBtns) {
+    var jb = document.createElement('button');
+    jb.className = 'btn';
+    jb.type = 'button';
+    jb.textContent = '空中楽器';
+    jb.addEventListener('click', function () {
+      document.getElementById('airPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!running) start();
+    });
+    jumpBtns.appendChild(jb);
+  }
+})();
+</script>
+</body>
+</html>
