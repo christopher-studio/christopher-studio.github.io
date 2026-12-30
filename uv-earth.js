@@ -62,10 +62,19 @@
   function arm() {
     if (armed || dead) return;
     armed = true;
+    /* BN-819: the Earth stack (three.min.js parse, canonical map
+       derivation, texture upload) must not compete with the portal's
+       own startup. Boot only after window load, on a long idle
+       timeout; the flat pictogram is the designed base state and
+       stays in place until the swap, exactly as before. */
+    var begin = function () {
     var ric = window.requestIdleCallback
-      ? function (f) { requestIdleCallback(f, { timeout: 3000 }); }
+      ? function (f) { requestIdleCallback(f, { timeout: 8000 }); }
       : function (f) { setTimeout(f, 1000); };
     ric(function () { if (window.THREE) { inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }); } else { inject('universe/three.min.js', function (ok) { ok ? inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }) : fail(); }); } });
+    };
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin);
   }
   function inject(src, cb) {
     var s = document.createElement('script');
