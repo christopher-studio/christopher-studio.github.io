@@ -178,7 +178,7 @@ function buildWall(i){
       '<div class="vw-count">' + esc(countLabel(rec.vols.length, effTotal)) + '</div><div class="vw-grid">';
     rec.vols.forEach(function(v){
       html += '<button type="button" class="vw-tile" data-vw-vol="' + v.n + '">';
-      if (v.cov) html += '<img class="vw-cov" loading="lazy" alt="" src="img/vol/' + i + '-v' + v.n + '.jpg">';
+      if (v.cov) html += '<img class="vw-cov" loading="lazy" alt="" src="https://christopher-studio-assets.pages.dev/comics/img/vol/' + i + '-v' + v.n + '.jpg">';
       else html += '<span class="vw-spine" style="background:' + esc((w && w.c) || "#7a6a52") + '">' + v.n + '</span>';
       html += '<span class="vw-cap">' + esc(volLabel(v.n)) + '</span>';
       if (v.d) html += '<span class="vw-sub">' + esc(fmtDate(v.d)) + '</span>';
@@ -206,7 +206,7 @@ function buildWall(i){
     html += '<div class="vw-sec"><h4 class="vw-h">' + esc(t("books")) + '</h4><div class="vw-row">';
     rec.books.forEach(function(b, k){
       html += '<button type="button" class="vw-tile wide" data-vw-book="' + k + '">';
-      if (b.cov) html += '<img class="vw-cov" loading="lazy" alt="" src="img/vol/' + i + '-b' + k + '.jpg">';
+      if (b.cov) html += '<img class="vw-cov" loading="lazy" alt="" src="https://christopher-studio-assets.pages.dev/comics/img/vol/' + i + '-b' + k + '.jpg">';
       else html += '<span class="vw-spine" style="background:#5c5344;font-size:11px;padding:6px;line-height:1.4">' + esc(b.t) + '</span>';
       html += '<span class="vw-cap"><span class="vw-kind">' + esc(t(b.k || "other")) + '</span><br>' + esc(b.t) + '</span></button>';
     });
@@ -254,7 +254,7 @@ function openVolDet(modal, i, n){
   el.className = "vw-det";
   var h = '<div class="vw-det-head"><button type="button" class="vw-det-back">← ' + esc(t("back")) + '</button>' +
     '<button type="button" class="vw-det-x" aria-label="Close">×</button></div><div class="vw-det-top">';
-  if (v.cov) h += '<img alt="" src="img/vol/' + i + '-v' + v.n + '.jpg">';
+  if (v.cov) h += '<img alt="" src="https://christopher-studio-assets.pages.dev/comics/img/vol/' + i + '-v' + v.n + '.jpg">';
   else h += '<span class="vw-det-spine" style="background:' + esc((w && w.c) || "#7a6a52") + '">' + v.n + '</span>';
   h += '<div><h3>' + esc(titleOf(w)) + ' ' + esc(volLabel(v.n)) + '</h3>';
   if (v.sub) h += '<div class="vw-det-sub">「' + esc(v.sub) + '」</div>';
@@ -275,7 +275,7 @@ function openVolDet(modal, i, n){
       h += '<button type="button" class="vw-model" data-mi="' + v.mod.i + '">';
       var mrec = V[String(v.mod.i)], mvol = null;
       if (v.mod.n && mrec && mrec.vols) mrec.vols.forEach(function(x){ if (x.n === v.mod.n) mvol = x; });
-      if (mvol && mvol.cov) h += '<img alt="" src="img/vol/' + v.mod.i + '-v' + v.mod.n + '.jpg">';
+      if (mvol && mvol.cov) h += '<img alt="" src="https://christopher-studio-assets.pages.dev/comics/img/vol/' + v.mod.i + '-v' + v.mod.n + '.jpg">';
       h += '<span>' + esc(titleOf(mw)) + (v.mod.n ? ' ' + esc(volLabel(v.mod.n)) : '') + '</span></button>';
       if (v.mod.mag) h += '<div class="vw-det-meta">' + esc(t("magNote")) + '</div>';
       h += '</div>';
@@ -319,7 +319,7 @@ function openBookDet(modal, i, k){
   el.className = "vw-det";
   var h = '<div class="vw-det-head"><button type="button" class="vw-det-back">← ' + esc(t("back")) + '</button>' +
     '<button type="button" class="vw-det-x" aria-label="Close">×</button></div><div class="vw-det-top">';
-  if (b.cov) h += '<img alt="" src="img/vol/' + i + '-b' + k + '.jpg">';
+  if (b.cov) h += '<img alt="" src="https://christopher-studio-assets.pages.dev/comics/img/vol/' + i + '-b' + k + '.jpg">';
   else h += '<span class="vw-det-spine" style="background:#5c5344;font-size:13px;padding:8px;line-height:1.4">' + esc(b.t) + '</span>';
   h += '<div><h3>' + esc(b.t) + '</h3><div class="vw-det-meta"><span class="vw-kind">' + esc(t(b.k || "other")) + '</span><br>';
   if (b.d) h += esc(t("release")) + ': ' + esc(fmtDate(b.d)) + '<br>';
