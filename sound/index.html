@@ -1559,7 +1559,7 @@ else init();
 <script>
 (function(){
   var SURFACE='__SURFACE__', TITLE='__TITLE__';
-  function bottomBarClearance(){
+  function bottomBarClearanceRaw(){
     var extra=0, els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
@@ -1575,6 +1575,20 @@ else init();
     }
     return extra;
   }
+  var __bbcCache={v:null, t:0, dirty:true};
+  try{
+    new MutationObserver(function(){ __bbcCache.dirty=true; }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+    window.addEventListener('resize',function(){ __bbcCache.dirty=true; });
+  }catch(e){}
+  function bottomBarClearance(){
+    var now=Date.now();
+    if(__bbcCache.v===null || __bbcCache.dirty || now-__bbcCache.t<3500){
+      __bbcCache.v=bottomBarClearanceRaw();
+      __bbcCache.t=now; __bbcCache.dirty=false;
+    }
+    return __bbcCache.v;
+  }
+
   function build(){
     if(!window.__STUDIO_REPORT_BTN__) return false;
     if(document.getElementById('studio-rpt-foot')) return true;
