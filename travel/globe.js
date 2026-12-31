@@ -539,7 +539,10 @@
     '.tg-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#F2ECDD;background:rgba(6,26,32,.4)}' +
     '.tg-load[hidden]{display:none}' +
     '@media (max-width:640px){.tg-panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:44vh;border-radius:16px 16px 0 0}.tg-chip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 104px)}.tg-foot{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 54px)}}' +
-    'button#globeLink{cursor:pointer;font:inherit}';
+    'button#globeLink{cursor:pointer;font:inherit}' +
+    '#tglobe,#tglobe *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    '#tglobe img{-webkit-user-drag:none}' +
+    '#tglobe input,#tglobe textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
   document.head.appendChild(st);
 
   /* ---------- entry ---------- */
