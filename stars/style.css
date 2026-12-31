@@ -14,13 +14,13 @@ body{background:
   radial-gradient(900px 420px at 5% 0%, #1b1038 0%, transparent 55%),
   var(--bg);}
 a{color:var(--ring)}
-.studio-pill{position:fixed;top:10px;left:12px;z-index:60;background:rgba(16,20,42,.88);
+.studio-pill{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:100002;display:inline-flex;align-items:center;min-height:38px;background:rgba(16,20,42,.88);
   border:1px solid var(--border);color:var(--text);text-decoration:none;
   padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:600;}
-.lang-wrap{position:fixed;top:10px;right:12px;z-index:60}
-.lang-wrap select{background:rgba(16,20,42,.88);color:var(--text);border:1px solid var(--border);
+.lang-wrap{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:100003}
+.lang-wrap select{background:rgba(16,20,42,.88);color:var(--text);border:1px solid var(--border);min-height:38px;
   border-radius:999px;padding:6px 10px;font-size:13px;max-width:44vw}
-.masthead{padding:64px 16px 6px;text-align:center}
+.masthead{padding:calc(64px + env(safe-area-inset-top,0px)) 16px 6px;text-align:center}
 .wordmark{margin:0;font-size:clamp(44px,11vw,84px);font-weight:800;letter-spacing:.08em;
   display:flex;justify-content:center;align-items:center;line-height:1;color:var(--text)}
 .wm-o{display:inline-flex;width:.92em;height:.92em;margin:0 .015em;animation:oring 7s ease-in-out infinite}
