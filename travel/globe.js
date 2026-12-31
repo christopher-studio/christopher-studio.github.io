@@ -147,7 +147,7 @@
       document.head.appendChild(s);
     });
   }
-  var THREE_SOURCES = ['../art/three.min.js', '../shared/three.min.js', '../universe/three.min.js'];
+  var THREE_SOURCES = ['../shared/three.min.js'];
   function loadThreeVerified() {
     if (threeUsable()) return Promise.resolve(true);
     var chain = Promise.resolve(false);
