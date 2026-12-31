@@ -71,7 +71,7 @@
     var ric = window.requestIdleCallback
       ? function (f) { requestIdleCallback(f, { timeout: 8000 }); }
       : function (f) { setTimeout(f, 1000); };
-    ric(function () { if (window.THREE) { inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }); } else { inject('universe/three.min.js', function (ok) { ok ? inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }) : fail(); }); } });
+    ric(function () { if (window.THREE) { inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }); } else { inject('shared/three.min.js', function (ok) { ok ? inject('shared/earth-canonical.js', function (ok2) { ok2 ? init() : fail(); }) : fail(); }); } });
     };
     if (document.readyState === 'complete') begin();
     else window.addEventListener('load', begin);
