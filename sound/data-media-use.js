@@ -2045,5 +2045,17 @@ window.SOUND_MEDIA_USE = {
    "source": "オリコンニュース",
    "sourceUrl": "https://www.oricon.co.jp/news/2497592/full/"
   }
+ ],
+ "326": [
+  {
+   "kind": "film",
+   "work": "Spider-Man: Brand New Day",
+   "workJa": "スパイダーマン：ブランド・ニュー・デイ",
+   "year": 2026,
+   "filmTmdbId": 969681,
+   "note": "映画『スパイダーマン：ブランド・ニュー・デイ』日本版主題歌。FILM 室への収載候補（TMDB movie 969681）と相互参照。",
+   "source": "日刊スポーツ",
+   "sourceUrl": "https://www.nikkansports.com/entertainment/news/202612300001463.html"
+  }
  ]
 };
