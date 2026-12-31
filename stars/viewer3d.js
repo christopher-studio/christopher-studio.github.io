@@ -901,11 +901,11 @@ function buildObject(ref){
   if(ref.kind==='body'){
     var id=ref.id;
     if(id==='venus'){
-      var vg=loadGLB('glb/venus.glb');
+      var vg=loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/venus.glb');
       vg.add(atmoShell(1.66, 0xe8cc85, 0.55, 3.0));
       return vg;
     }
-    if(id==='pluto') return loadGLB('glb/pluto.glb');
+    if(id==='pluto') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/pluto.glb');
     if(id==='sun') return texSphere('tex/sun.jpg', {emissive:true, selfBump:0.25, atmo:{r:1.22, color:0xff8f3d, s:0.85, p:2.6}});
     if(id==='moon'){
       var now=new Date(), mm=A.moonRaDec(now), sr=A.sunRaDec(now);
@@ -943,11 +943,11 @@ function buildObject(ref){
       atmo:{r:1.05, color:0x5f7dff, s:0.45, p:3.4}});
   }
   if(ref.kind==='sat'){
-    if(ref.id==='iss') return loadGLB('glb/iss.glb');
-    if(ref.id==='hst') return loadGLB('glb/hubble.glb');
-    if(ref.id==='jwst') return loadGLB('glb/jwst.glb');
-    if(ref.id==='css') return loadGLB('glb/tiangong.glb', tiangongModel);
-    if(ref.id==='starlink') return loadGLB('glb/starlink.glb', starlinkModel);
+    if(ref.id==='iss') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/iss.glb');
+    if(ref.id==='hst') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/hubble.glb');
+    if(ref.id==='jwst') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/jwst.glb');
+    if(ref.id==='css') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/tiangong.glb', tiangongModel);
+    if(ref.id==='starlink') return loadGLB('https://christopher-studio-assets.pages.dev/stars/glb/starlink.glb', starlinkModel);
   }
   if(ref.kind==='dso'){
     var d=(window.COSMOS_CONTENT.dsos||[]).filter(function(x){return x.id===ref.id;})[0];
