@@ -57,13 +57,8 @@ function fld(label, val, cls) {
   if (!val) return "";
   return `<div class="fld ${cls || ""}"><h5>${esc(label)}</h5><p>${esc(val)}</p></div>`;
 }
-function ruleCard(r) {
-  return `<details class="rule" data-rid="${esc(r.id)}">
-   <summary><span class="ttl">${esc(L(r, "title"))}</span>
-   <span class="meta"><span class="tag scene">${esc(L(r, "sceneName"))}</span>${r.sub ? `<span class="tag sub">${esc(L(r, "sub"))}</span>` : ""}
-   ${r.scope ? `<span class="tag">${esc(L(r, "scope"))}</span>` : ""}${r.grade ? `<span class="tag">${esc(L(r, "grade"))}</span>` : ""}</span>
-</summary>
-   <div class="body">
+function ruleBody(r) {
+  return `
     <span class="cnc" style="display:block">${esc(L(r, "conclusion"))}</span>
     <span class="fig"><span class="figp do"><img src="https://christopher-studio-assets.pages.dev/manner/img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="https://christopher-studio-assets.pages.dev/manner/img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span>
     ${fld(t("how"), L(r, "how"))}${fld(t("why"), L(r, "why"))}${fld(t("dont"), L(r, "dont"), "dont")}
@@ -71,8 +66,30 @@ function ruleCard(r) {
     ${fld(t("view"), L(r, "view"))}
     ${window.__flipMannerHtml ? window.__flipMannerHtml(r) : ""}
     <div class="fld"><h5>${esc(t("source"))} / ${esc(t("verify"))}</h5><p class="src">${esc(L(r, "source"))} ／ ${esc(L(r, "verify"))}</p></div>
-   </div></details>`;
+   `;
 }
+function ruleCard(r) {
+  /* speed overhaul 2026-12-31: the detail body is built on first open
+     (see the toggle listener below) instead of for all 293 rules during
+     the initial render. The body markup is byte-identical — only its
+     construction timing moved. */
+  return `<details class="rule" data-rid="${esc(r.id)}">
+   <summary><span class="ttl">${esc(L(r, "title"))}</span>
+   <span class="meta"><span class="tag scene">${esc(L(r, "sceneName"))}</span>${r.sub ? `<span class="tag sub">${esc(L(r, "sub"))}</span>` : ""}
+   ${r.scope ? `<span class="tag">${esc(L(r, "scope"))}</span>` : ""}${r.grade ? `<span class="tag">${esc(L(r, "grade"))}</span>` : ""}</span>
+</summary>
+   <div class="body" data-lazybody="1"></div></details>`;
+}
+document.addEventListener("toggle", function (e) {
+  const det = e.target;
+  if (!det || !det.open || !det.classList || !det.classList.contains("rule")) return;
+  const body = det.querySelector(".body[data-lazybody]");
+  if (!body) return;
+  const r = (window.MANNER_DATA.rules || []).find(x => x.id === det.getAttribute("data-rid"));
+  if (!r) return;
+  body.removeAttribute("data-lazybody");
+  body.innerHTML = ruleBody(r);
+}, true);
 function matchQ(r) {
   if (!query) return true;
   const q = query.toLowerCase();

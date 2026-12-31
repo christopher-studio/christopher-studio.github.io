@@ -1284,6 +1284,7 @@ function doCopyCode(){
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(st.code).then(done).catch(function(){ fallbackCopy(st.code); done(); });
   else { fallbackCopy(st.code); done(); }
 }
+var __pbMemo={key:null,left:10};
 function placeBtn(){
   var btn=el("studio-acct-btn"), panel=el("studio-acct-panel");
   if(!btn||!panel) return;
@@ -1295,16 +1296,29 @@ function placeBtn(){
   else if(anchor==="disc"){ right=70; left=null; }
   else if(anchor==="disc2"){ right=70; left=null; top=106; }
   else {
-    var cand=[el("studio-lang-btn"),el("studio-back-btn")], maxR=0;
-    for(var i=0;i<cand.length;i++){ var c=cand[i]; if(c){ var r=c.getBoundingClientRect(); if(r.width&&r.right>maxR) maxR=r.right; } }
-    left=maxR?Math.round(maxR+8):10;
+    /* speed overhaul 2026-12-31: getBoundingClientRect() on this page
+       forces a full layout of the whole wall, and the lang-button
+       MutationObserver fires placeBtn repeatedly during boot — the
+       measured edge only changes with viewport width or the buttons'
+       labels, so memoise on exactly those inputs. */
+    var lb=el("studio-lang-btn"), bb=el("studio-back-btn");
+    var mkey=window.innerWidth+"|"+anchor+"|"+(lb?lb.textContent:"")+"|"+(bb?bb.textContent:"");
+    if(__pbMemo.key===mkey){ left=__pbMemo.left; }
+    else {
+      var cand=[lb,bb], maxR=0;
+      for(var i=0;i<cand.length;i++){ var c=cand[i]; if(c){ var r=c.getBoundingClientRect(); if(r.width&&r.right>maxR) maxR=r.right; } }
+      left=maxR?Math.round(maxR+8):10;
+      __pbMemo={key:mkey,left:left};
+    }
   }
-  btn.style.top="calc(env(safe-area-inset-top, 0px) + "+top+"px)";
-  if(left!==null){ btn.style.left="calc(env(safe-area-inset-left, 0px) + "+left+"px)"; btn.style.right="auto"; }
-  else { btn.style.right="calc(env(safe-area-inset-right, 0px) + "+right+"px)"; btn.style.left="auto"; }
-  panel.style.top="calc(env(safe-area-inset-top, 0px) + "+(top+48)+"px)";
-  if(left!==null){ var vw=window.innerWidth||390; var pw2=Math.min(348,Math.max(200,vw-20)); var pl=Math.max(10,Math.min(left,vw-pw2-10)); panel.style.left="calc(env(safe-area-inset-left, 0px) + "+pl+"px)"; panel.style.right="auto"; }
-  else { panel.style.right="calc(env(safe-area-inset-right, 0px) + 12px)"; panel.style.left="auto"; }
+  var bt="calc(env(safe-area-inset-top, 0px) + "+top+"px)";
+  if(btn.style.top!==bt) btn.style.top=bt;
+  if(left!==null){ var bl="calc(env(safe-area-inset-left, 0px) + "+left+"px)"; if(btn.style.left!==bl) btn.style.left=bl; if(btn.style.right!=="auto") btn.style.right="auto"; }
+  else { var br="calc(env(safe-area-inset-right, 0px) + "+right+"px)"; if(btn.style.right!==br) btn.style.right=br; if(btn.style.left!=="auto") btn.style.left="auto"; }
+  var pt="calc(env(safe-area-inset-top, 0px) + "+(top+48)+"px)";
+  if(panel.style.top!==pt) panel.style.top=pt;
+  if(left!==null){ var vw=window.innerWidth||390; var pw2=Math.min(348,Math.max(200,vw-20)); var pl=Math.max(10,Math.min(left,vw-pw2-10)); var pll="calc(env(safe-area-inset-left, 0px) + "+pl+"px)"; if(panel.style.left!==pll) panel.style.left=pll; if(panel.style.right!=="auto") panel.style.right="auto"; }
+  else { if(panel.style.right!=="calc(env(safe-area-inset-right, 0px) + 12px)") panel.style.right="calc(env(safe-area-inset-right, 0px) + 12px)"; if(panel.style.left!=="auto") panel.style.left="auto"; }
 }
 function renderAcct(){
   refreshSt();
@@ -1376,7 +1390,7 @@ function init(){
   window.addEventListener("resize",function(){ if(resizeT) clearTimeout(resizeT); resizeT=setTimeout(placeBtn,120); });
   try{
     var lb2=el("studio-lang-btn");
-    if(lb2&&window.MutationObserver){ var mo=new MutationObserver(function(){ placeBtn(); }); mo.observe(lb2,{childList:true,subtree:true,characterData:true,attributes:true}); }
+    if(lb2&&window.MutationObserver){ var mo=new MutationObserver(function(){ if(mo._s) return; mo._s=1; requestAnimationFrame(function(){ mo._s=0; placeBtn(); }); }); mo.observe(lb2,{childList:true,subtree:true,characterData:true,attributes:true}); }
   }catch(e){}
   observeLocal();
   refreshSt();
@@ -1461,7 +1475,7 @@ else init();
 <script>
 (function(){
   var SURFACE='__SURFACE__', TITLE='__TITLE__';
-  function bottomBarClearance(){
+  function bottomBarClearanceRaw(){
     var extra=0, els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
@@ -1477,6 +1491,20 @@ else init();
     }
     return extra;
   }
+  var __bbcCache={v:null, t:0, dirty:true};
+  try{
+    new MutationObserver(function(){ __bbcCache.dirty=true; }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+    window.addEventListener('resize',function(){ __bbcCache.dirty=true; });
+  }catch(e){}
+  function bottomBarClearance(){
+    var now=Date.now();
+    if(__bbcCache.v===null || __bbcCache.dirty || now-__bbcCache.t<3500){
+      __bbcCache.v=bottomBarClearanceRaw();
+      __bbcCache.t=now; __bbcCache.dirty=false;
+    }
+    return __bbcCache.v;
+  }
+
   function build(){
     if(!window.__STUDIO_REPORT_BTN__) return false;
     if(document.getElementById('studio-rpt-foot')) return true;
