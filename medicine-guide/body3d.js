@@ -428,6 +428,7 @@ window.Body3DViewer = (function () {
       fragmentShader: [
         'varying float vSid;',
         'void main() {',
+        '  if (vSid < -0.5) discard;',
         '  float id = vSid + 1.0;',
         '  float r = mod(id, 256.0);',
         '  float g = mod(floor(id / 256.0), 256.0);',
@@ -735,6 +736,11 @@ window.Body3DViewer = (function () {
       mesh.userData.sys = sysid;
       if (sysid === 'skin') mesh.renderOrder = 10;
       scene.add(mesh);
+      /* a chunk streaming in for the non-current LOD (or an OFF system)
+         starts invisible; swapLod / the chip handler own its visibility
+         once it becomes current (owner directive 2026-12-30: an OFF
+         system must neither show nor be pickable while hi data loads). */
+      mesh.visible = (lod === meshes[sysid].cur) && !!sysVisible[sysid];
       meshes[sysid][lod].push(mesh);
       paintSystem(sysid);
       return mesh;
@@ -1451,6 +1457,24 @@ window.Body3DViewer = (function () {
           }
         });
       }
+      /* pick consistency (owner directive 2026-12-30): only structures
+         visible in the current view may be picked. Hide every in-scene
+         mesh that is not the current LOD of an ON system (streaming hi
+         chunks, OFF systems) for the pick render; alpha-hidden
+         structures are excluded by the id shader's discard. */
+      var pickHidden = [];
+      Object.keys(meshes).forEach(function (s2) {
+        var st2 = meshes[s2];
+        if (!st2) return;
+        ['lo', 'hi'].forEach(function (l2) {
+          (st2[l2] || []).forEach(function (m) {
+            if (m.parent && m.visible && (l2 !== st2.cur || !sysVisible[s2])) {
+              m.visible = false;
+              pickHidden.push(m);
+            }
+          });
+        });
+      });
       scene.overrideMaterial = idMat;
       renderer.setRenderTarget(pickRT);
       renderer.render(scene, camera);
@@ -1458,6 +1482,7 @@ window.Body3DViewer = (function () {
       renderer.setRenderTarget(null);
       scene.overrideMaterial = null;
       gated.forEach(function (m) { m.visible = true; });
+      pickHidden.forEach(function (m) { m.visible = true; });
       requestRender();
       var sid = pickBuf[0] + pickBuf[1] * 256 + pickBuf[2] * 65536 - 1;
       if (sid >= 0 && bySid[sid]) select(bySid[sid], false);
