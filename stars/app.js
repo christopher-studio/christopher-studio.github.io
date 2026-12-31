@@ -312,7 +312,7 @@ langSel.addEventListener('change', function(){
 /* ---------- sky computation ---------- */
 var A=window.ASTRO;
 var starPos=new Float32Array(SKY.stars.length*2); /* alt, az per star */
-var bodyPosCache={}, dsoPosCache={}, satPosCache={};
+var bodyPosCache={}, dsoPosCache={}, satPosCache={}, linePosCache={};
 var skyDirty=true, lastCompute=0, lastSatCompute=0;
 var sunAltNow=-90;
 function computeSky(now){
@@ -342,6 +342,19 @@ function computeSky(now){
     var pp=A.precess(c.anchorRa/15, c.anchorDec, now);
     var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
     c._alt=aa.alt; c._az=aa.az;
+    /* figure-line points ride the same recompute cadence as the stars
+       (they were re-precessed per point per frame in drawSky before
+       2026-12-31 — the sky does not move measurably inside 20 s) */
+    var segs=(SKY.lines||{})[c.abbr];
+    if(segs){
+      linePosCache[c.abbr]=segs.map(function(seg){
+        return seg.map(function(p){
+          var lp=A.precess(mod360(p[0])/15, p[1], now);
+          var la=A.altAz(lp.ra, lp.dec, now, OBS.lat, OBS.lon);
+          return [la.alt, la.az];
+        });
+      });
+    }
   });
   /* Milky Way spine + dust: equatorial coords are fixed (galactic frame),
      only the alt-az changes, so it rides on the same recompute cadence */
@@ -554,11 +567,33 @@ function drawSky(){
   view.az=mod360(view.az+daz*0.18);
   view.alt+=(targetView.alt-view.alt)*0.18;
   if(view.alt>89) view.alt=89; if(view.alt<-89) view.alt=-89;
+  /* change-driven redraw (2026-12-31 speed overhaul): the painted sky is a
+     pure function of (view, lastCompute, lastSatCompute, canvas size, gl3,
+     lang). When none of those moved since the last painted frame, a repaint
+     produces the identical frame — skip it and keep the rAF loop cheap.
+     Satellite positions step every 600 ms and the sky every 20 s, so an
+     idle view repaints at most ~1.7 times/s instead of 60 times/s. */
+  var staticKey=view.az.toFixed(3)+'|'+view.alt.toFixed(3)+'|'+view.fov.toFixed(2)+'|'+lastCompute+'|'+W+'x'+H+'|'+lang;
+  var satKey=staticKey+'|'+lastSatCompute+'|'+(gl3?1:0);
+  if(satKey===drawSky._satKey){ requestAnimationFrame(drawSky); return; }
   var f=vec(view.alt, view.az);
   var r=[f[1], -f[0], 0]; var rl=Math.hypot(r[0],r[1]);
   if(rl<1e-4){ r=[1,0,0]; } else { r=[r[0]/rl, r[1]/rl, 0]; }
   var u=[r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]];
   var basis={f:f, r:r, u:u, cx:W/2, cy:H/2, scale:(H/2)/Math.tan(view.fov*Math.PI/360)};
+  if(!gl3 && drawSky._cache && drawSky._staticKey===staticKey){
+    /* only satellite positions stepped since the last painted frame:
+       repaint = cached static layer + satellites + cardinal points.
+       The static layer (gradient, Milky Way, ground, stars, figures,
+       DSOs, bodies) is by far the expensive part and is unchanged. */
+    ctx.drawImage(drawSky._cache, 0, 0);
+    hitTargets=drawSky._staticHits.slice();
+    drawSatellites(basis, W, H);
+    drawCardinals(basis, W, H);
+    drawSky._satKey=satKey;
+    requestAnimationFrame(drawSky);
+    return;
+  }
   /* background: a dome, not a backdrop — the shading is anchored to altitude
      (zenith / mid-sky / horizon projected at the view azimuth), so the colours
      travel with the view and the sky reads as a sphere around the observer */
@@ -720,7 +755,8 @@ function drawSky(){
     var strong=c._alt>0;
     ctx.strokeStyle=strong? 'rgba(232,179,75,0.55)' : 'rgba(232,179,75,0.13)';
     ctx.lineWidth=Math.max(1, W/640);
-    lines.forEach(function(seg){
+    lines.forEach(function(seg, segIdx){
+      var cseg=(linePosCache[c.abbr]||[])[segIdx]; if(!cseg) return;
       ctx.beginPath(); var started=false, prevAlt=99, prevAz=0, prevPr=null;
       function crossPt(alt1, az1, alt2, az2){
         /* point where the segment crosses alt=-0.5 (the skyline cut).
@@ -738,9 +774,8 @@ function drawSky(){
         var dAz=((az2-az1+540)%360)-180;
         return project(alt1+(alt2-alt1)*f, az1+dAz*f, basis);
       }
-      seg.forEach(function(p){
-        var pp=A.precess(mod360(p[0])/15, p[1], now);
-        var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
+      cseg.forEach(function(cpt){
+        var aa={alt:cpt[0], az:cpt[1]};
         var pr=project(aa.alt, aa.az, basis);
         if(!pr){ started=false; prevAlt=aa.alt; prevAz=aa.az; prevPr=null; return; }
         /* figure lines stop at the skyline instead of crossing the ground */
@@ -825,7 +860,26 @@ function drawSky(){
     ctx.fillText(L(bodiesById[id].names), pr[0], pr[1]-rad-6);
     hitTargets.push({x:pr[0], y:pr[1], r:Math.max(20, rad+8), ref:{kind:'body', id:id}});
   });
-  /* satellites */
+  /* capture the static layer (everything above this point) so frames
+     where only satellite positions stepped can repaint from the bitmap */
+  if(!gl3){
+    if(!drawSky._cache) drawSky._cache=document.createElement('canvas');
+    if(drawSky._cache.width!==W || drawSky._cache.height!==H){ drawSky._cache.width=W; drawSky._cache.height=H; }
+    var cctx=drawSky._cache.getContext('2d');
+    cctx.clearRect(0, 0, W, H);
+    cctx.drawImage(canvas, 0, 0);
+    drawSky._staticKey=staticKey;
+    drawSky._staticHits=hitTargets.slice();
+  }
+  drawSatellites(basis, W, H);
+  drawCardinals(basis, W, H);
+  drawSky._satKey=satKey;
+  if(gl3) renderSky3D(basis);
+  requestAnimationFrame(drawSky);
+}
+function drawSatellites(basis, W, H){
+  var cwPxS=canvas.clientWidth||W, dprSS=W/cwPxS;
+  var fSmallS=Math.round(Math.max(10, Math.min(13, cwPxS/38))*dprSS);
   Object.keys(satPosCache).forEach(function(id){
     if(id==='jwst') return;
     var sp=satPosCache[id]; if(!sp || sp.alt<0) return;
@@ -836,21 +890,22 @@ function drawSky(){
       var sz=Math.max(3.5, W/170); ctx.fillRect(-sz, -sz*0.36, sz*2, sz*0.72);
       ctx.restore();
     }
-    ctx.font=fSmall+'px sans-serif'; ctx.fillStyle='rgba(190,255,215,0.9)';
+    ctx.font=fSmallS+'px sans-serif'; ctx.fillStyle='rgba(190,255,215,0.9)';
     ctx.textAlign='left';
     var sOff=gl3? Math.max(10, (H/2)*0.030/Math.tan(view.fov*Math.PI/360)) : 8;
     ctx.fillText(satsById[id]? shortSatName(id): id, pr[0]+sOff, pr[1]+3);
     hitTargets.push({x:pr[0], y:pr[1], r:gl3? Math.max(24, sOff) : 20, ref:{kind:'sat', id:id}});
   });
-  /* cardinal points */
-  ctx.font='700 '+fCard+'px sans-serif'; ctx.textAlign='center';
+}
+function drawCardinals(basis, W, H){
+  var cwPxC=canvas.clientWidth||W, dprSC=W/cwPxC;
+  var fCardC=Math.round(Math.max(13, Math.min(19, cwPxC/30))*dprSC);
+  ctx.font='700 '+fCardC+'px sans-serif'; ctx.textAlign='center';
   [['dirN',0],['dirE',90],['dirS',180],['dirW',270]].forEach(function(cd){
     var pr=project(7.5, cd[1], basis); if(!pr) return; /* floats above the skyline */
     ctx.fillStyle='rgba(127,212,255,0.95)';
     ctx.fillText(t(cd[0]), pr[0], Math.min(pr[1]-8, H-10));
   });
-  if(gl3) renderSky3D(basis);
-  requestAnimationFrame(drawSky);
 }
 function shortSatName(id){ return {iss:'ISS', css:'CSS', hst:'Hubble', starlink:'Starlink'}[id]||id; }
 

@@ -101,7 +101,14 @@
 <script src="i18n.js"></script>
 <script src="data-sky.js"></script>
 <script src="content-data.js"></script>
-<script src="const-content.js"></script>
+<script>/* const-content.js (408 KB of constellation names/myths in 10 languages)
+   is detail-view data only and every read in app.js is guarded
+   (window.CONST_CONTENT || {}). Load it off the critical path so first
+   paint and interactivity do not wait for its parse. */
+window.addEventListener('load', function(){
+  var loadCC=function(){ var s=document.createElement('script'); s.src='const-content.js'; document.body.appendChild(s); };
+  if(window.requestIdleCallback) requestIdleCallback(loadCC, {timeout: 2500}); else setTimeout(loadCC, 800);
+});</script>
 <script src="astro.js"></script>
 <script src="tle-fallback.js"></script>
 <script src="satellite.min.js"></script>
