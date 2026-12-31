@@ -1079,7 +1079,8 @@ window.ANIME_STUDIOS = [
    "w74",
    "w75",
    "w232",
-   "w319"
+   "w319",
+   "w926"
   ]
  },
  {
@@ -12805,21 +12806,7 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w406",
-   "w414",
-   "w901",
-   "w905",
-   "w907",
-   "w908",
-   "w909",
-   "w910",
-   "w911",
-   "w913",
-   "w917",
-   "w920",
-   "w921",
-   "w922",
-   "w924",
-   "w925"
+   "w414"
   ]
  },
  {
@@ -21822,77 +21809,6 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w884"
-  ]
- },
- {
-  "id": "walt-disney-animation-studios",
-  "key": "Walt Disney Animation Studios",
-  "kind": "studio",
-  "founded": 1923,
-  "hq": {
-   "ja": "アメリカ、カリフォルニア州バーバンク",
-   "en": "Burbank, California, United States",
-   "ko": "미국 캘리포니아주 버뱅크",
-   "es": "Burbank, California, Estados Unidos",
-   "fr": "Burbank, Californie, États-Unis",
-   "zh": "美国加利福尼亚州伯班克",
-   "zht": "美國加利福尼亞州伯班克",
-   "pt": "Burbank, Califórnia, Estados Unidos",
-   "de": "Burbank, Kalifornien, Vereinigte Staaten",
-   "it": "Burbank, California, Stati Uniti"
-  },
-  "name": {
-   "ja": "ウォルト・ディズニー・アニメーション・スタジオ",
-   "en": "Walt Disney Animation Studios",
-   "ko": "Walt Disney Animation Studios",
-   "es": "Walt Disney Animation Studios",
-   "fr": "Walt Disney Animation Studios",
-   "zh": "华特迪士尼动画工作室",
-   "zht": "華特迪士尼動畫工作室",
-   "pt": "Walt Disney Animation Studios",
-   "de": "Walt Disney Animation Studios",
-   "it": "Walt Disney Animation Studios"
-  },
-  "view": {
-   "ja": "1923年、ウォルト・ディズニーとロイ・ディズニーがロサンゼルスに設立したスタジオを起源とし、長編アニメーションの文法そのものを作ってきた制作集団。通史は時代区分でたどることができる。1930年代、短編の実験（『蒸気船ウィリー』1928年、『花と木』1932年、『三匹の子ぶた』1933年）で音と色と性格描写の基礎を築き、1937年に世界初の長編カラーアニメーション『白雪姫』を完成させ、長編という形式自体を成立させた。1940年代は『ピノキオ』『ファンタジア』『ダンボ』『バンビ』で表現の頂点と実験を重ねたが、戦争と興行の困難でパッケージ作品の時代に入る。1950年代の銀の時代には『シンデレラ』で復活し、『眠れる森の美女』まで様式美の完成を進めた。1960年代はゼロックス技法で線の時代に移り、ウォルトの死（1966年）を越えて受け継がれた。1980年代末、『リトル・マーメイド』（1989年）がブロードウェイ・ミュージカルの文法を持ち込んでルネサンス期を開き、『美女と野獣』『アラジン』『ライオン・キング』が手描き長編の頂点を作った。2000年代には手描きの低迷と体制の再編を経て、2006年のピクサー買収とジョン・ラセターの就任を境に立て直しが進み、『ラプンツェル』でCGへ移行、『アナと雪の女王』で再び世界の中心に戻った。手描きからCGへ技術が変わっても、物語と音楽と演技を中心に置く設計は一貫している。",
-   "en": "A production group originating in the studio Walt Disney and Roy Disney founded in Los Angeles in 1923, which built the very grammar of the animated feature. Its history can be traced by era. In the 1930s, through short-film experiments (Steamboat Willie, 1928; Flowers and Trees, 1932; Three Little Pigs, 1933) it laid the foundations of sound, color and characterization, and in 1937 completed Snow White and the Seven Dwarfs, the world's first full-length color animated feature, establishing the feature form itself. In the 1940s, Pinocchio, Fantasia, Dumbo and Bambi stacked expressive summits and experiments, but war and box-office difficulty led into the package-film era. In the Silver Age of the 1950s it revived with Cinderella and advanced stylistic beauty to completion through Sleeping Beauty. In the 1960s it moved into the age of the line with xerography and was carried on beyond Walt's death (1966). At the end of the 1980s, The Little Mermaid (1989) brought in the grammar of the Broadway musical and opened the Renaissance, and Beauty and the Beast, Aladdin and The Lion King made the summit of the hand-drawn feature. In the 2000s, after a hand-drawn downturn and reorganization, recovery advanced around the 2006 acquisition of Pixar and John Lasseter's appointment; it transitioned to CG with Tangled and returned to the world's center with Frozen. Even as the technique changed from hand drawing to CG, its design of centering story, music and performance has remained consistent.",
-   "ko": "1923년 월트 디즈니와 로이 디즈니가 로스앤젤레스에 설립한 스튜디오를 기원으로, 장편 애니메이션의 문법 그 자체를 만들어 온 제작 집단. 통사는 시대 구분으로 따라갈 수 있다. 1930년대, 단편 실험(『증기선 윌리』 1928년, 『꽃과 나무』 1932년, 『아기 돼지 삼형제』 1933년)으로 소리와 색과 성격 묘사의 기초를 쌓고, 1937년에 세계 최초의 장편 컬러 애니메이션 『백설공주』를 완성해 장편이라는 형식 자체를 성립시켰다. 1940년대에는 『피노키오』 『환타지아』 『덤보』 『밤비』로 표현의 정점과 실험을 거듭했지만, 전쟁과 흥행의 어려움으로 패키지 작품의 시대에 들어갔다. 1950년대의 은의 시대에는 『신데렐라』로 부활하고, 『잠자는 숲속의 미녀』까지 양식미의 완성을 진행했다. 1960년대는 제록스 기법으로 선의 시대에 들어갔고, 월트의 죽음(1966년)을 넘어 이어졌다. 1980년대 말 『인어공주』(1989년)가 브로드웨이 뮤지컬의 문법을 도입해 르네상스를 열고, 『미녀와 야수』 『알라딘』 『라이온 킹』이 손그림 장편의 정점을 만들었다. 2000년대에는 손그림의 침체와 체제 재편을 거쳐, 2006년의 픽사 인수와 존 라세터의 취임을 경계로 재건이 진행되어, 『라푼젤』로 CG에 이행하고 『겨울왕국』으로 다시 세계의 중심으로 돌아왔다. 손그림에서 CG로 기술이 바뀌어도 이야기와 음악과 연기를 중심에 두는 설계는 일관된다.",
-   "es": "Un grupo de producción originado en el estudio que Walt Disney y Roy Disney fundaron en Los Ángeles en 1923, que construyó la gramática misma del largometraje de animación. Su historia puede recorrerse por eras. En los años 30, con experimentos en cortometrajes (Steamboat Willie, 1928; Flores y árboles, 1932; Los tres cerditos, 1933) sentó las bases del sonido, el color y la caracterización, y en 1937 completó Blancanieves y los siete enanitos, el primer largometraje de animación en color del mundo, estableciendo la propia forma del largometraje. En los años 40, Pinocho, Fantasía, Dumbo y Bambi acumularon cimas expresivas y experimentos, pero la guerra y la dificultad en taquilla llevaron a la era de las películas paquete. En la Edad de Plata de los años 50 revivió con La Cenicienta y avanzó la belleza estilística hasta completarla con La bella durmiente. En los años 60 pasó a la era de la línea con la xerografía y continuó más allá de la muerte de Walt (1966). A finales de los 80, La sirenita (1989) incorporó la gramática del musical de Broadway y abrió el Renacimiento, y La bella y la bestia, Aladdín y El rey león hicieron la cima del largometraje dibujado a mano. En los años 2000, tras un declive del dibujo a mano y una reorganización, la recuperación avanzó en torno a la adquisición de Pixar en 2006 y el nombramiento de John Lasseter; pasó al CG con Enredados y volvió al centro del mundo con Frozen. Aunque la técnica cambió del dibujo a mano al CG, su diseño de centrar historia, música e interpretación ha permanecido constante.",
-   "fr": "Un groupe de production issu du studio que Walt Disney et Roy Disney fondèrent à Los Angeles en 1923, qui construisit la grammaire même du long métrage d'animation. Son histoire se parcourt par ères. Dans les années 30, par des expériences en courts métrages (Steamboat Willie, 1928 ; Flowers and Trees, 1932 ; Les Trois Petits Cochons, 1933), il posa les fondations du son, de la couleur et de la caractérisation, et en 1937 acheva Blanche-Neige et les Sept Nains, le premier long métrage d'animation en couleur au monde, établissant la forme même du long métrage. Dans les années 40, Pinocchio, Fantasia, Dumbo et Bambi accumulèrent sommets expressifs et expériences, mais la guerre et les difficultés au box-office menèrent à l'ère des films à sketches. Dans l'Âge d'argent des années 50, il revint avec Cendrillon et avança la beauté stylistique jusqu'à son achèvement avec La Belle au bois dormant. Dans les années 60, il passa à l'ère de la ligne avec la xérographie et se poursuivit au-delà de la mort de Walt (1966). À la fin des années 80, La Petite Sirène (1989) apporta la grammaire de la comédie musicale de Broadway et ouvrit la Renaissance, et La Belle et la Bête, Aladdin et Le Roi lion firent le sommet du long métrage dessiné à la main. Dans les années 2000, après un déclin du dessin à la main et une réorganisation, le redressement avança autour de l'acquisition de Pixar en 2006 et de la nomination de John Lasseter ; il passa au CG avec Raiponce et revint au centre du monde avec La Reine des neiges. Même si la technique passa du dessin à la main au CG, son design consistant à centrer récit, musique et interprétation est resté constant.",
-   "zh": "源于沃尔特·迪士尼与罗伊·迪士尼1923年在洛杉矶创立的工作室，构建了动画长篇文法本身的制作团体。其通史可按时代划分追溯。1930年代，通过短片实验（《汽船威利号》1928年、《花与树》1932年、《三只小猪》1933年）奠定了声音、色彩与性格刻画的基础，并于1937年完成世界第一部长篇彩色动画《白雪公主》，使长篇这一形式本身得以成立。1940年代，《木偶奇遇记》《幻想曲》《小飞象》《小鹿斑比》叠加了表现的顶峰与实验，但战争与票房困境使其进入了合辑作品的时代。1950年代的白银时代以《灰姑娘》复兴，并推进样式美至《睡美人》而完成。1960年代以静电复印技术进入线条的时代，并跨越沃尔特之死（1966年）延续下来。1980年代末，《小美人鱼》（1989年）引入百老汇音乐剧的文法，开启文艺复兴，《美女与野兽》《阿拉丁》《狮子王》造就了手绘长篇的顶峰。2000年代，在经历手绘低迷与体制重组后，以2006年收购皮克斯与约翰·拉塞特就任为界推进重建，以《魔发奇缘》转向CG，并以《冰雪奇缘》重回世界中心。即便技术从手绘变为CG，其以故事、音乐与表演为中心的设计始终一贯。",
-   "zht": "源於沃爾特·迪士尼與羅伊·迪士尼1923年在洛杉磯創立的工作室，構建了動畫長篇文法本身的製作團體。其通史可按時代劃分追溯。1930年代，透過短片實驗（《汽船威利號》1928年、《花與樹》1932年、《三隻小豬》1933年）奠定了聲音、色彩與性格刻畫的基礎，並於1937年完成世界第一部長篇彩色動畫《白雪公主》，使長篇這一形式本身得以成立。1940年代，《木偶奇遇記》《幻想曲》《小飛象》《小鹿斑比》疊加了表現的頂峰與實驗，但戰爭與票房困境使其進入了合輯作品的時代。1950年代的白銀時代以《灰姑娘》復興，並推進樣式美至《睡美人》而完成。1960年代以靜電複印技術進入線條的時代，並跨越沃爾特之死（1966年）延續下來。1980年代末，《小美人魚》（1989年）引入百老匯音樂劇的文法，開啟文藝復興，《美女與野獸》《阿拉丁》《獅子王》造就了手繪長篇的頂峰。2000年代，在經歷手繪低迷與體制重組後，以2006年收購皮克斯與約翰·拉塞特就任為界推進重建，以《魔髮奇緣》轉向CG，並以《冰雪奇緣》重回世界中心。即便技術從手繪變為CG，其以故事、音樂與表演為中心的設計始終一貫。",
-   "pt": "Um grupo de produção originado no estúdio que Walt Disney e Roy Disney fundaram em Los Angeles em 1923, que construiu a própria gramática do longa-metragem de animação. Sua história pode ser percorrida por eras. Nos anos 30, com experimentos em curtas (Steamboat Willie, 1928; Flowers and Trees, 1932; Os Três Porquinhos, 1933), lançou as bases do som, da cor e da caracterização, e em 1937 completou Branca de Neve e os Sete Anões, o primeiro longa-metragem de animação em cores do mundo, estabelecendo a própria forma do longa. Nos anos 40, Pinóquio, Fantasia, Dumbo e Bambi acumularam cumes expressivos e experimentos, mas a guerra e a dificuldade de bilheteria levaram à era dos filmes-pacote. Na Era de Prata dos anos 50, reviveu com Cinderela e avançou a beleza estilística até completá-la com A Bela Adormecida. Nos anos 60, passou à era da linha com a xerografia e continuou além da morte de Walt (1966). No fim dos anos 80, A Pequena Sereia (1989) incorporou a gramática do musical da Broadway e abriu a Renascença, e A Bela e a Fera, Aladdin e O Rei Leão fizeram o cume do longa desenhado à mão. Nos anos 2000, após um declínio do desenho à mão e uma reorganização, a recuperação avançou em torno da aquisição da Pixar em 2006 e da nomeação de John Lasseter; passou ao CG com Enrolados e voltou ao centro do mundo com Frozen. Mesmo com a técnica mudando do desenho à mão para o CG, seu desenho de centrar história, música e atuação permaneceu constante.",
-   "de": "Eine Produktionsgruppe, die aus dem 1923 von Walt Disney und Roy Disney in Los Angeles gegründeten Studio hervorging und die Grammatik des Animationsspielfilms selbst schuf. Ihre Geschichte lässt sich nach Epochen verfolgen. In den 1930ern legte sie mit Kurzfilm-Experimenten (Steamboat Willie, 1928; Flowers and Trees, 1932; Die drei kleinen Schweinchen, 1933) die Grundlagen von Ton, Farbe und Charakterisierung und vollendete 1937 mit Schneewittchen den weltweit ersten abendfüllenden Farbanimationsfilm, womit sie die Spielfilmform selbst etablierte. In den 1940ern häuften Pinocchio, Fantasia, Dumbo und Bambi expressive Gipfel und Experimente, doch Krieg und Kassenschwierigkeiten führten in die Ära der Paketfilme. Im Silbernen Zeitalter der 1950er lebte sie mit Cinderella wieder auf und trieb die stilistische Schönheit bis Dornröschen zur Vollendung. In den 1960ern wechselte sie mit der Xerografie ins Zeitalter der Linie und wurde über Walts Tod (1966) hinaus fortgeführt. Ende der 1980er brachte Arielle (1989) die Grammatik des Broadway-Musicals ein und eröffnete die Renaissance, und Die Schöne und das Biest, Aladdin und Der König der Löwen bildeten den Gipfel des handgezeichneten Spielfilms. In den 2000ern schritt nach einem Abschwung der Handzeichnung und einer Umorganisation die Erholung um die Pixar-Übernahme 2006 und John Lasseters Ernennung voran; mit Rapunzel wechselte sie zum CG und kehrte mit Die Eiskönigin ins Zentrum der Welt zurück. Auch wenn die Technik von der Handzeichnung zum CG wechselte, blieb ihr Design, Geschichte, Musik und Spiel ins Zentrum zu stellen, konstant.",
-   "it": "Un gruppo di produzione originato dallo studio che Walt Disney e Roy Disney fondarono a Los Angeles nel 1923, che costruì la grammatica stessa del lungometraggio d'animazione. La sua storia si percorre per ere. Negli anni '30, con esperimenti in cortometraggi (Steamboat Willie, 1928; Fiori e alberi, 1932; I tre porcellini, 1933) pose le fondamenta di suono, colore e caratterizzazione, e nel 1937 completò Biancaneve e i sette nani, il primo lungometraggio d'animazione a colori del mondo, stabilendo la forma stessa del lungometraggio. Negli anni '40, Pinocchio, Fantasia, Dumbo e Bambi accumularono vertici espressivi ed esperimenti, ma la guerra e le difficoltà al botteghino condussero all'era dei film a episodi. Nell'Età d'argento degli anni '50 rinacque con Cenerentola e avanzò la bellezza stilistica fino a completarla con La bella addormentata. Negli anni '60 passò all'era della linea con la xerografia e proseguì oltre la morte di Walt (1966). Alla fine degli anni '80, La sirenetta (1989) introdusse la grammatica del musical di Broadway e aprì il Rinascimento, e La bella e la bestia, Aladdin e Il re leone fecero il vertice del lungometraggio disegnato a mano. Negli anni 2000, dopo un declino del disegno a mano e una riorganizzazione, la ripresa avanzò attorno all'acquisizione di Pixar nel 2006 e alla nomina di John Lasseter; passò al CG con Rapunzel e tornò al centro del mondo con Frozen. Anche se la tecnica cambiò dal disegno a mano al CG, il suo disegno di centrare storia, musica e interpretazione è rimasto costante."
-  },
-  "works": [
-   "w885",
-   "w886",
-   "w887",
-   "w888",
-   "w889",
-   "w890",
-   "w891",
-   "w892",
-   "w893",
-   "w894",
-   "w895",
-   "w896",
-   "w897",
-   "w898",
-   "w899",
-   "w900",
-   "w902",
-   "w903",
-   "w904",
-   "w906",
-   "w912",
-   "w914",
-   "w915",
-   "w916",
-   "w918",
-   "w919",
-   "w923"
   ]
  }
 ];
