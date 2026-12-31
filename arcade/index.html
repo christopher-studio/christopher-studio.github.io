@@ -7075,5 +7075,246 @@ t=0 0\r
 `),panel=null,bodyEl=null,progEl=null,backBtn=null,fileEl=null;function roomName(key){return t()["r_"+key]||key}function fmtSize(p){var s=t();return p.size?p.size.w+" x "+p.size.h+" x "+p.size.d+" mm ("+p.size.kind+")":s.noMeasure}function fmtDist(p){var s=t();return p.distance?p.distance.value+" mm ("+p.distance.kind+")":s.noMeasure}function render(){if(panel){var s=t();if(progEl.textContent=s.count.replace("{n}",String(count())),backBtn.textContent=s.back,backBtn.style.display=S.view==="detail"?"":"none",bodyEl.innerHTML="",S.view==="detail"&&S.detail&&S.items[S.detail])return renderDetail(S.items[S.detail]);renderList()}}function renderList(){var s=t(),h=document.createElement("div");h.className="bn810-sec",h.textContent=s.importTitle,bodyEl.appendChild(h);var ta=document.createElement("textarea");ta.className="bn810-ta",ta.id="bn810Paste",ta.setAttribute("placeholder",s.pastePh),bodyEl.appendChild(ta);var row=document.createElement("div");row.className="bn810-row";var ib=document.createElement("button");ib.type="button",ib.textContent=s.importBtn,ib.addEventListener("click",function(){importData(ta.value)}),row.appendChild(ib);var fb=document.createElement("button");if(fb.type="button",fb.textContent=s.fileBtn,fb.addEventListener("click",function(){fileEl&&fileEl.click()}),row.appendChild(fb),bodyEl.appendChild(row),S.lastImport){var st=document.createElement("div");st.className="bn810-note",st.id="bn810ImportStats";var li=S.lastImport;st.textContent=li.reasons.indexOf("parse")>=0?s.stParse:li.added+li.duplicates+li.rejected===0?s.stNone:s.stAdded.replace("{a}",li.added).replace("{d}",li.duplicates).replace("{r}",li.rejected).replace("{u}",li.unidentified),bodyEl.appendChild(st)}var qh=document.createElement("div");qh.className="bn810-sec",qh.textContent=s.quests,bodyEl.appendChild(qh);var qp=questProgress(),qg=document.createElement("div");qg.className="bn810-quests",ROOMS.forEach(function(r){var q=qp[r];if(!(!q.count&&r==="other")){var d=document.createElement("div");d.className="bn810-q",d.setAttribute("data-room",r);var b=document.createElement("b");b.textContent=roomName(r),d.appendChild(b);var l1=document.createElement("div");l1.textContent=s.count.replace("{n}",String(q.count)),d.appendChild(l1);var l2=document.createElement("div");l2.textContent=s.shelf.replace("{n}",String(q.shelf))+" · "+(q.next?s.nextIn.replace("{n}",String(q.next)):s.shelfMax),d.appendChild(l2),qg.appendChild(d)}}),bodyEl.appendChild(qg);var ph=document.createElement("div");if(ph.className="bn810-sec",ph.textContent=s.plates,bodyEl.appendChild(ph),!count()){var e=document.createElement("div");e.className="bn810-note",e.textContent=s.empty,bodyEl.appendChild(e);return}var grid=document.createElement("div");grid.className="bn810-grid";var ids=S.order.slice().reverse().slice(0,S.shown);if(ids.forEach(function(id){var it=S.items[id],p=plateData(it),b=document.createElement("button");if(b.type="button",b.className="bn810-plate",b.setAttribute("data-id",id),p.hasThumb){var im=document.createElement("img");im.src=it.imageThumb,im.alt="",b.appendChild(im)}var nm=document.createElement("span");nm.className="bn810-pn",nm.textContent=p.name,b.appendChild(nm);var mm=document.createElement("span");mm.className="bn810-pm",mm.textContent=roomName(p.room)+" · "+fmtSize(p),b.appendChild(mm),b.addEventListener("click",function(){S.detail=id,S.view="detail",render()}),grid.appendChild(b)}),bodyEl.appendChild(grid),count()>S.shown){var mr=document.createElement("div");mr.className="bn810-row";var mb=document.createElement("button");mb.type="button",mb.textContent=s.showMore,mb.addEventListener("click",function(){S.shown+=PAGE,render()}),mr.appendChild(mb),bodyEl.appendChild(mr)}}function renderDetail(it){var s=t(),p=plateData(it),wrap=document.createElement("div");wrap.className="bn810-card";var h=document.createElement("h3");h.textContent=p.name,wrap.appendChild(h);var sub=document.createElement("div");if(sub.className="bn810-sub",sub.textContent=p.id+" · "+roomName(p.room),wrap.appendChild(sub),p.hasThumb){var im=document.createElement("img");im.src=it.imageThumb,im.alt="",wrap.appendChild(im)}function sec(k,v){var d=document.createElement("div");d.className="bn810-k",d.textContent=k,wrap.appendChild(d);var pp=document.createElement("p");pp.textContent=v,wrap.appendChild(pp)}!it.identified&&p.candidates.length&&sec(s.candidates,p.candidates.join(" / ")),sec(s.size,fmtSize(p)),sec(s.distance,fmtDist(p)),sec(s.confidence,p.confidence===null?s.noMeasure:String(Math.round(p.confidence*100))+"%"),sec(s.route,p.route||s.noMeasure),sec(s.collected,String(p.at).slice(0,19).replace("T"," "));var row=document.createElement("div");row.className="bn810-row";var rb=document.createElement("button");rb.type="button",rb.textContent=s.remove,rb.addEventListener("click",function(){removeItem(it.id)}),row.appendChild(rb),wrap.appendChild(row),bodyEl.appendChild(wrap)}function removeItem(id){return S.items[id]?(delete S.items[id],S.order=S.order.filter(function(x){return x!==id}),save(),S.detail===id&&(S.detail=null,S.view="list"),render(),!0):!1}function open(){build(),panel.classList.add("open"),render()}function close(){panel&&panel.classList.remove("open")}function build(){if(!panel){var st=document.createElement("style");st.id="bn810-style",st.textContent=CSS,document.head.appendChild(st),panel=document.createElement("section"),panel.id="bn810Panel",panel.setAttribute("role","dialog"),panel.setAttribute("aria-modal","false");var head=document.createElement("div");head.className="bn810-head";var b=document.createElement("b");b.textContent=t().title,head.appendChild(b),progEl=document.createElement("span"),progEl.className="bn810-prog",head.appendChild(progEl);var x=document.createElement("button");x.type="button",x.className="bn810-x",x.textContent="×",x.setAttribute("aria-label","close"),x.addEventListener("click",close),head.appendChild(x),panel.appendChild(head);var sign=document.createElement("div");sign.className="bn810-sign",sign.textContent=t().sign,panel.appendChild(sign),bodyEl=document.createElement("div"),bodyEl.id="bn810Body",panel.appendChild(bodyEl),fileEl=document.createElement("input"),fileEl.type="file",fileEl.accept=".json,application/json",fileEl.style.display="none",fileEl.addEventListener("change",function(){var f=fileEl.files&&fileEl.files[0];if(f){var rd=new FileReader;rd.onload=function(){importData(String(rd.result||""))},rd.readAsText(f),fileEl.value=""}}),panel.appendChild(fileEl);var foot=document.createElement("div");foot.className="bn810-foot",backBtn=document.createElement("button"),backBtn.type="button",backBtn.addEventListener("click",function(){S.view="list",S.detail=null,render()}),foot.appendChild(backBtn);var exitBtn=document.createElement("button");exitBtn.type="button",exitBtn.textContent=t().exit,exitBtn.addEventListener("click",close),foot.appendChild(exitBtn),panel.appendChild(foot),document.body.appendChild(panel)}}function arm(){var home=document.getElementById("homeView");if(!(!home||document.getElementById("bn810Entry"))){var b=document.createElement("button");b.type="button",b.id="bn810Entry",b.textContent=t().enter,b.addEventListener("click",open);var grid=document.getElementById("tileGrid");grid&&grid.parentNode===home?home.insertBefore(b,grid):home.insertBefore(b,home.firstChild)}}window.__bn810={marker:VERSION,state:function(){return{count:count(),open:!!(panel&&panel.classList.contains("open")),view:S.view,storeBytes:storeBytes(),lastImport:S.lastImport,quests:questProgress()}},open,close,importData,importText:function(txt){return importData(txt)},exhibits:function(){return S.order.map(function(id){return S.items[id]})},plate:function(id){return S.items[id]?plateData(S.items[id]):null},remove:removeItem,renderedPlates:function(){return Array.prototype.map.call(bodyEl?bodyEl.querySelectorAll(".bn810-plate"):[],function(el){return el.getAttribute("data-id")})}};try{document.readyState==="loading"?document.addEventListener("DOMContentLoaded",arm):arm(),setInterval(arm,1500)}catch{}})();
 
 /* markers: bn810-handoff-20261228 */</script>
-<script>(function(){function c(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}window.addEventListener("pagehide",c);document.addEventListener("visibilitychange",function(){if(document.hidden)c()});})();</script></body>
+<script>(function(){function c(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}window.addEventListener("pagehide",c);document.addEventListener("visibilitychange",function(){if(document.hidden)c()});})();</script><script>
+/* studio-cache-care for ARCADE (2026-12-31, cache-care unification lane).
+   The module below is a byte-identical copy of the studio-cache-care
+   module appended to shared/nav-warm.js (the build published to the
+   portal and every STUDIO room on 2026-12-31) — same code, same
+   budgets (arcade: 15000 ms), same guards. It is inlined here instead
+   of loading shared/nav-warm.js because this lobby is a single-file
+   build that never loads that file, and loading it would also switch
+   on nav-warm's press/idle warming (including an idle prefetch of the
+   4.69 MB ankii-slot document), a behaviour change beyond this fix.
+   The module is fully self-contained: it touches only Cache Storage,
+   service-worker registrations and its own guard keys, and never the
+   arcade worker's code, cache names or precache lists.
+   KEEP IN SYNC with the copy in shared/nav-warm.js.
+   Source module for the src tree: packages/src-module/396-studio-cache-care.js
+   in the arcade-cache-care-2026-12-31 lane folder. */
+(function () {
+  "use strict";
+  try {
+    var LS_KEY = "studio-cache-recovery-v1";
+    var DAY = 24 * 60 * 60 * 1000;
+    var GRACE = 2500;
+    var BUDGETS = {
+      portal: 15000, universe: 20000, earth: 20000, stars: 12000,
+      tobacco: 12000, "photo-wall": 12000, arcade: 15000
+    };
+    var DEFAULT_BUDGET = 9000;
+
+    var seg = (location.pathname.split("/").filter(Boolean)[0] || "").replace(/\.html$/, "");
+    var ROOM = seg || "portal";
+
+    /* ---------------- shared text (10 studio languages) ---------------- */
+    var TXT = {
+      btn: {
+        en: "Clear cache and reload", ja: "キャッシュを削除して再読み込み",
+        ko: "캐시를 지우고 새로고침", es: "Borrar la caché y recargar",
+        fr: "Vider le cache et recharger", zh: "清除缓存并重新加载",
+        zht: "清除快取並重新載入", pt: "Limpar o cache e recarregar",
+        de: "Cache leeren und neu laden", it: "Svuota la cache e ricarica"
+      },
+      note: {
+        en: "For when the page looks wrong. Only the cache is cleared — saves and settings are not deleted.",
+        ja: "表示がおかしいときに押してください。消えるのはキャッシュだけです。セーブデータや設定は消えません。",
+        ko: "화면이 이상하게 보일 때 눌러 주세요. 지워지는 것은 캐시뿐이며, 저장 데이터와 설정은 지워지지 않습니다.",
+        es: "Pulsa esto si la página se ve mal. Solo se borra la caché; tus partidas y ajustes no se eliminan.",
+        fr: "À utiliser si la page s'affiche mal. Seul le cache est effacé — vos sauvegardes et réglages restent.",
+        zh: "页面显示异常时请点这里。只会清除缓存，不会删除存档和设置。",
+        zht: "頁面顯示異常時請點這裡。只會清除快取，不會刪除存檔和設定。",
+        pt: "Toque aqui se a página parecer errada. Só o cache é apagado — seus dados salvos e configurações ficam.",
+        de: "Tippe hier, wenn die Seite falsch aussieht. Nur der Cache wird gelöscht — Spielstände und Einstellungen bleiben.",
+        it: "Tocca qui se la pagina sembra sbagliata. Viene cancellata solo la cache — salvataggi e impostazioni restano."
+      },
+      busy: {
+        en: "Clearing…", ja: "削除中…", ko: "지우는 중…", es: "Borrando…",
+        fr: "Effacement…", zh: "清除中…", zht: "清除中…", pt: "Limpando…",
+        de: "Wird geleert…", it: "Cancellazione…"
+      }
+    };
+    function lang() { try { return localStorage.getItem("studio-lang") || "ja"; } catch (e) { return "ja"; } }
+    function t(k) { var e = TXT[k]; if (!e) return ""; return e[lang()] || e.en || ""; }
+
+    /* ---------------- cache wipes (shared by button + recovery) ---------------- */
+    function urlInRoom(u) {
+      var p;
+      try { p = new URL(u).pathname; } catch (e) { return false; }
+      if (ROOM === "portal") {
+        return p === "/" || p === "/index.html" || p === "/portal-rest.html" || p.indexOf("/portal-late/") === 0;
+      }
+      return p.indexOf("/" + ROOM + "/") === 0 || p === "/" + ROOM;
+    }
+    function wipeRoom() {
+      if (!window.caches || !caches.keys) return Promise.resolve(0);
+      return caches.keys().then(function (names) {
+        var n = 0;
+        return Promise.all(names.map(function (name) {
+          return caches.open(name).then(function (cache) {
+            return cache.keys().then(function (reqs) {
+              return Promise.all(reqs.map(function (req) {
+                if (urlInRoom(req.url)) { n++; return cache.delete(req).catch(function () {}); }
+                return null;
+              }));
+            });
+          }).catch(function () {});
+        })).then(function () { return n; });
+      }).catch(function () { return 0; });
+    }
+    function wipeAll() {
+      var jobs = [];
+      if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister().catch(function () {}); }));
+        }).catch(function () {}));
+      }
+      if (window.caches && caches.keys) {
+        jobs.push(caches.keys().then(function (names) {
+          return Promise.all(names.map(function (n) { return caches.delete(n).catch(function () { return false; }); }));
+        }).catch(function () {}));
+      }
+      return Promise.all(jobs);
+    }
+    function reloadSoon(ms) {
+      var done = false;
+      function go() { if (done) return; done = true; try { location.reload(); } catch (e) { location.href = location.href; } }
+      setTimeout(go, 4000); /* never trap the page, even if a promise hangs */
+      setTimeout(go, ms);
+      return go;
+    }
+
+    /* ---------------- 1) the footer button ---------------- */
+    var btnEl = null, noteEl = null, busy = false;
+    function renderText() {
+      if (btnEl && !busy) btnEl.textContent = t("btn");
+      if (noteEl) noteEl.textContent = t("note");
+    }
+    function injectStyle() {
+      if (document.getElementById("studio-cache-care-style")) return;
+      var st = document.createElement("style");
+      st.id = "studio-cache-care-style";
+      st.textContent =
+        ".studio-cache-care{margin:14px auto 6px;padding:8px 12px;text-align:center;" +
+        "font-size:12px;line-height:1.5;opacity:.85}" +
+        ".studio-cache-care .scc-btn{appearance:none;-webkit-appearance:none;background:none;border:0;" +
+        "padding:4px 6px;cursor:pointer;font:inherit;font-weight:700;color:inherit;" +
+        "text-decoration:underline;text-underline-offset:3px}" +
+        ".studio-cache-care .scc-btn:disabled{opacity:.5;cursor:default;text-decoration:none}" +
+        ".studio-cache-care .scc-btn:active{opacity:.65}" +
+        ".studio-cache-care .scc-note{display:block;margin-top:1px;font-size:11px;opacity:.75}";
+      (document.head || document.documentElement).appendChild(st);
+    }
+    function buildStrip() {
+      var el = document.createElement("div");
+      el.className = "studio-cache-care";
+      el.id = "studioCacheCare";
+      btnEl = document.createElement("button");
+      btnEl.type = "button";
+      btnEl.className = "scc-btn";
+      noteEl = document.createElement("span");
+      noteEl.className = "scc-note";
+      el.appendChild(btnEl);
+      el.appendChild(noteEl);
+      btnEl.addEventListener("click", function () {
+        if (busy) return; busy = true;
+        btnEl.disabled = true; btnEl.textContent = t("busy");
+        var go = reloadSoon(60);
+        wipeAll().then(go, go);
+      });
+      renderText();
+      return el;
+    }
+    function lastFooter() {
+      var f = document.querySelectorAll("footer");
+      return f.length ? f[f.length - 1] : null;
+    }
+    function place() {
+      var el = document.getElementById("studioCacheCare");
+      if (!el) {
+        injectStyle();
+        el = buildStrip();
+        var host = lastFooter();
+        if (host) host.appendChild(el); else document.body.appendChild(el);
+        return !!host;
+      }
+      /* built as a body-end fallback, but a footer showed up later: move in */
+      if (el.parentElement && el.parentElement.tagName !== "FOOTER") {
+        var f = lastFooter();
+        if (f) { f.appendChild(el); return true; }
+      }
+      return el.parentElement && el.parentElement.tagName === "FOOTER";
+    }
+    function mountButton() {
+      if (!document.body) { setTimeout(mountButton, 100); return; }
+      if (place()) return;
+      if (!("MutationObserver" in window)) return;
+      var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 15000);
+    }
+    document.addEventListener("studio-lang-change", renderText);
+    mountButton();
+
+    /* ---------------- 2) guarded auto-recovery ---------------- */
+    var loadFired = document.readyState === "complete";
+    var painted = false;
+    function armPaint() {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { painted = true; }); });
+    }
+    if (loadFired) armPaint();
+    else window.addEventListener("load", function () { loadFired = true; armPaint(); });
+    function hasContent() {
+      var b = document.body;
+      if (!b) return false;
+      var txt = (b.innerText || "").trim();
+      if (txt.length >= 40) return true;
+      var m = b.querySelector("canvas, svg, img, video");
+      if (!m) return false;
+      var r = m.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    function isReady() { return loadFired && painted && hasContent(); }
+    /* exposed for the site's own checks and the verification rig */
+    window.__studioCacheCare = { room: ROOM, isReady: isReady, wipeRoom: wipeRoom, wipeAll: wipeAll };
+
+    function lastRecovery() {
+      try { var m = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); return m[ROOM] || 0; }
+      catch (e) { return 0; }
+    }
+    function sessionRecovered() {
+      try { return !!sessionStorage.getItem("scc-recovered:" + ROOM); } catch (e) { return false; }
+    }
+    function markRecovery() {
+      try {
+        var m = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+        m[ROOM] = Date.now();
+        localStorage.setItem(LS_KEY, JSON.stringify(m));
+      } catch (e) {}
+      try { sessionStorage.setItem("scc-recovered:" + ROOM, "1"); } catch (e) {}
+    }
+    function fireRecovery() {
+      markRecovery();
+      var go = reloadSoon(60);
+      wipeRoom().then(go, go);
+    }
+    (function armWatchdog() {
+      if (sessionRecovered()) return;              /* never twice in one session */
+      if (Date.now() - lastRecovery() < DAY) return; /* at most once per room per day */
+      var budget = BUDGETS[ROOM] || DEFAULT_BUDGET;
+      var started = performance.now();
+      var graced = false;
+      var iv = setInterval(function () {
+        if (isReady()) { clearInterval(iv); return; }
+        if (performance.now() - started < budget) return;
+        if (document.visibilityState !== "visible") return; /* wait for a visible tick */
+        if (navigator.onLine === false) { clearInterval(iv); return; }
+        if (!graced) { graced = true; budget += GRACE; return; } /* one grace pass: "merely slow" gets its chance */
+        clearInterval(iv);
+        fireRecovery();
+      }, 500);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
 </html>
