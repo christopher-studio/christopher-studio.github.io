@@ -1,0 +1,282 @@
+{
+ "generated": "gen-room-registry.cjs from index.html a.card + probe-card-unify ART (real stock only)",
+ "rule": "New room flow: register the room here FIRST (href, name, discipline, viewpoint, title art, search builder, universe id, app target), then gen-art-table.cjs + apply-door-cards.cjs, then check-room-registry.cjs must pass before publish. A room missing from this registry is invisible to the daily audit, the ART gate and the search-group gate.",
+ "rooms": [
+  {
+   "id": "arcade",
+   "href": "arcade/",
+   "name": "ARCADE",
+   "discipline": "Games",
+   "viewpoint": "the game collection — a planet of games; look for the real mechanism under each machine's play",
+   "art": {
+    "selector": ".mot-coin",
+    "note": "ARCADE: the C carries the coin flip"
+   },
+   "search_group": "arcade",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "arcade",
+   "app": null
+  },
+  {
+   "id": "brain",
+   "href": "brain/",
+   "name": "BRAIN",
+   "discipline": "Map of Knowledge",
+   "viewpoint": "the knowledge library — every card is one idea connected to the next; follow the links and the shelf becomes a brain",
+   "art": {
+    "selector": ".mot-book",
+    "note": "BRAIN: the letters are books on the shelf"
+   },
+   "search_group": "brain",
+   "search_builder": "studio-portal-src/gen-portal-index.cjs",
+   "universe_id": "brain",
+   "app": null
+  },
+  {
+   "id": "cocktails",
+   "href": "cocktails/",
+   "name": "COCKTAILS",
+   "discipline": "Bar Culture",
+   "viewpoint": "the back bar — classic cocktails read as structures: spirit, citrus, sweet, and the hand that balances them",
+   "art": {
+    "selector": ".ck-citrus",
+    "note": "COCKTAILS: O = citrus slice, I = cocktail pick"
+   },
+   "search_group": "cocktails",
+   "search_builder": "studio-portal-src/gen-portal-index.cjs",
+   "universe_id": "cocktails",
+   "app": "cocktails"
+  },
+  {
+   "id": "film",
+   "href": "film/",
+   "name": "FILM",
+   "discipline": "Film Studies",
+   "viewpoint": "the Christopher Studio film index — every film filed by lineage, masterpieces and recommendations, each with a lens for how to watch it",
+   "art": {
+    "selector": ".mot-reel",
+    "note": "FILM: the film band + reel stand in the title"
+   },
+   "search_group": "film",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "film",
+   "app": null
+  },
+  {
+   "id": "signs",
+   "href": "signs/",
+   "name": "HANDS",
+   "discipline": "Sign Language",
+   "viewpoint": "the sign language streaming platform — signs taught by handshape, place and movement, the way the body remembers them",
+   "art": {
+    "selector": ".hs-art svg",
+    "note": "HANDS: the hand itself spells the letter"
+   },
+   "search_group": "hands",
+   "search_builder": "studio-portal-src/gen-portal-index.cjs",
+   "universe_id": "hands",
+   "app": "hands"
+  },
+  {
+   "id": "medicine-guide",
+   "href": "medicine-guide/",
+   "name": "MEDICINE",
+   "discipline": "Pharmacy",
+   "viewpoint": "the over-the-counter medicine guide — medicines read by symptom and ingredient, and by how each one works in the body",
+   "art": {
+    "selector": ".mot-cross",
+    "note": "MEDICINE: the cross tile + blister tablets in the title art"
+   },
+   "search_group": "medicine",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "medicine",
+   "app": "medicine"
+  },
+  {
+   "id": "photo-wall",
+   "href": "photo-wall/",
+   "name": "ALL THE PHOTOS",
+   "discipline": "Photography",
+   "viewpoint": "the Christopher Studio photo wall — a wall of photographs; look for the light, and the moment each frame kept",
+   "art": {
+    "selector": ".ph-lens",
+    "note": "PHOTOS: both O letters are camera lenses"
+   },
+   "search_group": "photos",
+   "search_builder": "studio-portal-src/gen-portal-index.cjs",
+   "universe_id": "photos",
+   "app": null
+  },
+  {
+   "id": "papers",
+   "href": "papers/",
+   "name": "PAPERS",
+   "discipline": "Academic Papers",
+   "viewpoint": "the world's papers in plain words — research retold so the idea, not the jargon, is what you take home",
+   "art": {
+    "selector": ".pp-curl",
+    "note": "PAPERS: the dog-eared sheet in the title art"
+   },
+   "search_group": "papers",
+   "search_builder": "studio-portal-src/gen-portal-index.cjs",
+   "universe_id": "papers",
+   "app": null
+  },
+  {
+   "id": "tobacco",
+   "href": "tobacco/",
+   "name": "TOBACCO",
+   "discipline": "Tobacco Culture",
+   "viewpoint": "the tobacco atlas — the world's tobacco filed by brand, form and country, in real package designs checked against makers and government records",
+   "art": {
+    "selector": ".tb-lit",
+    "note": "TOBACCO: O = the lit tobacco cross-section"
+   },
+   "search_group": "tobacco",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "tobacco",
+   "app": null
+  },
+  {
+   "id": "free-atlas",
+   "href": "free-atlas/",
+   "name": "FREE ATLAS",
+   "discipline": "Uncanny Geography",
+   "viewpoint": "what free really costs — the receipts issued in another currency",
+   "art": {
+    "selector": ".fa-eye",
+    "note": "FREE ATLAS: A = the watching eye, $ stamped"
+   },
+   "search_group": "free",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "atlas",
+   "app": null
+  },
+  {
+   "id": "sound",
+   "href": "sound/",
+   "name": "SOUND",
+   "discipline": "Musicology",
+   "viewpoint": "the singers' atlas — the world's great singers traced through history, lineage and vocal range, with a gallery of real album jackets",
+   "art": {
+    "selector": ".sd-cone",
+    "note": "SOUND: O = speaker cone, N = waveform bars"
+   },
+   "search_group": "sound",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "sound",
+   "app": null
+  },
+  {
+   "id": "manner",
+   "href": "manner/",
+   "name": "MANNER",
+   "discipline": "Etiquette & Protocol",
+   "viewpoint": "the world's manners atlas — rules and etiquette by scene and country, always with the reason why",
+   "art": {
+    "selector": ".mn-napkin",
+    "note": "MANNER: A = napkin folded in a triangle"
+   },
+   "search_group": "manner",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "manner",
+   "app": null
+  },
+  {
+   "id": "anime",
+   "href": "anime/",
+   "name": "ANIME",
+   "discipline": "Anime Studies",
+   "viewpoint": "the anime atlas — a century of Japanese animation and its theme songs, traced through works, studios, lineages and anime studies",
+   "art": null,
+   "search_group": "anime",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "anime",
+   "app": null
+  },
+  {
+   "id": "stars",
+   "href": "stars/",
+   "name": "COSMOS",
+   "discipline": "Astronomy",
+   "viewpoint": "the universe atlas — tonight's real sky computed for where you stand: all 88 constellations, the Sun, Moon and planets, famous deep-sky objects, and the satellites passing overhead, each with its astronomy view",
+   "art": null,
+   "search_group": "stars",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "cosmos",
+   "app": null
+  },
+  {
+   "id": "vocab",
+   "href": "vocab/",
+   "name": "VOCAB",
+   "discipline": "Linguistics",
+   "viewpoint": "the all-language word book — 4,906 words harvested from every STUDIO room, each with its recorded name in up to 10 languages, flashcards and a long-press learn-language view",
+   "art": null,
+   "search_group": null,
+   "search_builder": null,
+   "universe_id": "vocab",
+   "app": "vocab"
+  },
+  {
+   "id": "art",
+   "href": "art/",
+   "name": "ART",
+   "discipline": "Art History",
+   "viewpoint": "the world art atlas — the Mona Lisa, The Thinker, the Great Wave and masterpieces from every era and region, each read through art history, chemistry, mathematics, law and more",
+   "art": null,
+   "search_group": "art",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "art",
+   "app": null
+  },
+  {
+   "id": "comics",
+   "href": "comics/",
+   "name": "COMICS",
+   "discipline": "Publishing History",
+   "viewpoint": "the cover room — the world's manga and comics shelved face-out by their covers; tap a cover and read it with a manga-studies view",
+   "art": null,
+   "search_group": "comics",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "comics",
+   "app": null
+  },
+  {
+   "id": "law",
+   "href": "law/",
+   "name": "LAW",
+   "discipline": "Jurisprudence",
+   "viewpoint": "the plain-words six codes — everyday scenes from shopping to SNS, each with the real statute text, a legal-studies view and how other countries handle the same moment",
+   "art": null,
+   "search_group": "law",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "law",
+   "app": null
+  },
+  {
+   "id": "civ",
+   "href": "civ/",
+   "name": "CIV",
+   "discipline": "Civilization History",
+   "viewpoint": "the civilization roadmap — a tech tree of 136 technologies from fire to spacecraft, each with a practical how-to card and a history-of-science view",
+   "art": null,
+   "search_group": "civ",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "civ",
+   "app": null
+  },
+  {
+   "id": "earth",
+   "href": "earth/",
+   "name": "EARTH",
+   "discipline": "Earth Sciences",
+   "viewpoint": "Earth and Life — 26 cards tracing how matter changed from the Big Bang to the elements of the human body, and what the Earth looked like in every era",
+   "art": null,
+   "search_group": "earth",
+   "search_builder": "studio-review-apply-2026-12-21/portal/work/portal-index-ext.cjs",
+   "universe_id": "earth",
+   "app": null
+  }
+ ]
+}
