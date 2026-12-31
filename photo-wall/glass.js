@@ -258,18 +258,37 @@
   }
 
   var rafId = null;
+  /* PW-SPEED 2026-12-31: pause off-screen items. it.near is driven by an
+     IntersectionObserver (rootMargin 300px) in attachBehind; without IO
+     support it stays undefined and the item is always treated as near
+     (pre-patch behaviour). The rAF spindle stops when nothing is near
+     and is restarted by kick() from the IO callback / scroll / resize. */
+  function anyNear(){
+    for (var i = 0; i < items.length; i++) if (items[i].near !== false) return true;
+    return false;
+  }
   function loop(){
     rafId = null;
     var dirty = false;
     items.forEach(function(it){
       if (!it.el.isConnected) return;
+      if (it.near === false) return;
       var sig = signature(it);
       if (sig !== it.sig){ it.sig = sig; renderItem(it); dirty = true; }
     });
-    if (items.length) rafId = requestAnimationFrame(loop);
+    if (items.length && anyNear()) rafId = requestAnimationFrame(loop);
   }
   function kick(){
-    if (rafId == null && items.length) rafId = requestAnimationFrame(loop);
+    if (rafId == null && items.length && anyNear()) rafId = requestAnimationFrame(loop);
+  }
+  var glassIO = null;
+  if ('IntersectionObserver' in window){
+    glassIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        items.forEach(function(it){ if (it.el === en.target) it.near = en.isIntersecting; });
+      });
+      kick();
+    }, { rootMargin: '300px' });
   }
 
   function attachBehind(el, opts){
@@ -290,6 +309,7 @@
       comp: comp, compCtx: comp.getContext('2d'),
       opts: opts || {}, tex: null, sig: '', srcs: null });
     collectSources(items[items.length - 1]);
+    if (glassIO) glassIO.observe(el);
     kick();
     return true;
   }
