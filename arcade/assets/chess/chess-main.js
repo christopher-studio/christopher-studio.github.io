@@ -1032,7 +1032,7 @@ let boardViewMode = "2d"; // "2d" | "3d" — shared by quiz + versus toggles, re
 try { if (window.localStorage.getItem(LS_VIEW) === "3d") boardViewMode = "3d"; } catch (e) {}
 const boardViewRegistry = []; // every live board view, kept in sync
 
-const CHESS3D_BASE = "assets/chess/assets/chess3d/";
+const CHESS3D_BASE = "https://christopher-studio-assets.pages.dev/arcade/assets/chess/assets/chess3d/";
 const CHESS3D_KEYS = ["wK", "wQ", "wR", "wB", "wN", "wP", "bK", "bQ", "bR", "bB", "bN", "bP"];
 let chess3dTemplates = null; // { board: Object3D, pieces: { wK: Object3D, ... } }
 let chess3dPromise = null;
