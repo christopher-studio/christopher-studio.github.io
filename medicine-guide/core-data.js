@@ -2066,6 +2066,28 @@ return out;
       }).join("");
       return '<div class="d-sec"><h3>' + esc(t("clsT")) + '</h3><div class="clsbox">' + rows + '</div><p class="src" style="margin-top:6px">' + esc(t("clsNote")) + '</p></div>';
     }
+    /* country/lang-switch overlay refresh (2026-12-30): the detail and
+       compare overlays render country-dependent content (availability,
+       classification, products for the selected country, support contacts,
+       emergency number) but were never re-rendered on a country change,
+       so an open detail kept showing the previous country. Track what is
+       open and re-render it from the country/language change handlers. */
+    var openDetailRef = null;
+    function refreshOpenDetail(){
+      var ov = $("detailOverlay");
+      if(openDetailRef && ov && ov.classList.contains("open")){
+        var keepTop = ov.scrollTop;
+        if(openDetailRef.kind === "x"){ var ox = xById(openDetailRef.id); if(ox) openXDetail(ox); }
+        else openDetail(openDetailRef.id);
+        ov.scrollTop = keepTop;
+      }
+      var co = $("cmpOverlay");
+      if(co && co.classList.contains("open") && state.compare && state.compare.size >= 2){
+        var keepCmpTop = co.scrollTop;
+        openCompare();
+        co.scrollTop = keepCmpTop;
+      }
+    }
  function openDetail(id){
       if (!extraMerged.detail || !extraMerged.ing || !extraMerged.core) { Promise.all([ensureExtra("detail"), ensureExtra("ing"), ensureExtra("core")]).then(function(){ openDetail(id); }); return; }
       var g = ingById(id);
@@ -2241,10 +2263,12 @@ return out;
       $("detailOverlay").classList.add("open");
       $("detailOverlay").scrollTop = 0;
       document.body.style.overflow = "hidden";
+      openDetailRef = {kind:"ing", id:id};
     }
     function closeDetail(){
       $("detailOverlay").classList.remove("open");
       document.body.style.overflow = "";
+      openDetailRef = null;
     }
     function bindDetailButtons(root){
       root.querySelectorAll("[data-detail]").forEach(function(b){
@@ -2426,6 +2450,7 @@ return out;
       $("detailOverlay").classList.add("open");
       $("detailOverlay").scrollTop = 0;
       document.body.style.overflow = "hidden";
+      openDetailRef = {kind:"x", id:x.id};
     }
 
     /* ---------- interaction check ---------- */
@@ -3062,7 +3087,9 @@ return out;
       n.classList.remove("hidden");
       if($("results").innerHTML && state.sym.size) runCheck();
       renderLib();
+      renderMine();
       applyI18n();
+      refreshOpenDetail();
     });
     $("langSel").addEventListener("change", function(e){
       LANG = e.target.value;
@@ -3082,6 +3109,7 @@ return out;
       if(quizState.list.length && quizState.idx < quizState.list.length) startQuiz();
       else renderQuiz();
       renderMine();
+      refreshOpenDetail();
       var cn = $("countryNotice");
       if(cn && !cn.classList.contains("hidden")) cn.textContent = t("countryChanged").split("{COUNTRY}").join(L(COUNTRIES[COUNTRY]));
     });
