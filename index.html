@@ -2256,8 +2256,9 @@ function willPlay(){
     var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
     if(standalone)return true;
     if(!localStorage.getItem("ldg-seen"))return true;
-    var ref=document.referrer||"";
-    if(ref){var u=new URL(ref);if(u.origin===location.origin&&u.pathname!==location.pathname)return true;}
+    /* 2026-12-30 owner directive: no door performance when returning
+       from a room — the referrer branch is removed. Mirrors
+       LayerDoorGate.shouldPlay (shared/door-gate.js) exactly. */
   }catch(e){return false;}
   return false;
 }
@@ -2301,8 +2302,9 @@ window.__portalRestP.catch(function () {});
       var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
       if(standalone)return true;
       if(!localStorage.getItem("ldg-seen"))return true;
-      var ref=document.referrer||"";
-      if(ref){var u=new URL(ref);if(u.origin===location.origin&&u.pathname!==location.pathname)return true;}
+      /* 2026-12-30 owner directive: no door performance when returning
+         from a room — the referrer branch is removed. Mirrors
+         LayerDoorGate.shouldPlay (shared/door-gate.js) exactly. */
     }catch(e){return false;}
     return false;
   }
@@ -2438,8 +2440,9 @@ window.__portalRestP.catch(function () {});
     var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
     if(standalone)return true;
     if(!localStorage.getItem("ldg-seen"))return true;
-    var ref=document.referrer||"";
-    if(ref){var u=new URL(ref);if(u.origin===location.origin&&u.pathname!==location.pathname)return true;}
+    /* 2026-12-30 owner directive: no door performance when returning
+       from a room — the referrer branch is removed. Mirrors
+       LayerDoorGate.shouldPlay (shared/door-gate.js) exactly. */
   }catch(e){return false;}
   return false;
 }
