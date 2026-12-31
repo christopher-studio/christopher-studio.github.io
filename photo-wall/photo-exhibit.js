@@ -146,6 +146,12 @@
     /* walk overlay (R2, rebuilt 2026-12-22 as a first-person gallery) */
     ".px-walk{position:fixed;inset:0;z-index:1000100;background:#14100d;color:#f3efe3;display:flex;flex-direction:column}",
     ".px-walk[hidden]{display:none}",
+    /* v17 (2026-12-30): inside the walk, drags and long presses are
+       camera controls, never text gestures — no text selection and
+       no iOS long-press callout (コピー/調べる/翻訳) anywhere in the
+       overlay (Ryuichi's on-device report, ALL THE PHOTOS room 9) */
+    ".px-walk,.px-walk *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
+    ".px-walk img{-webkit-user-drag:none}",
     ".px-wtop{position:absolute;top:0;left:0;right:0;z-index:5500;display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 16px calc(20px + env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(20,16,13,.94) 52%,rgba(20,16,13,0))}",
     ".px-wstop{font-size:12px;font-weight:700;letter-spacing:.22em;white-space:nowrap}",
     ".px-wname{min-width:0;font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
