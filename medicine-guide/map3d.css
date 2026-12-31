@@ -419,3 +419,12 @@
    (grid-scan verified: zero page-chrome points above the frame),
    the offsets only ate into the drawing area, and both are gone.
    The detail overlay keeps its own base padding inside the frame. */
+
+
+/* 2026-12-31: the walk viewport and the detail 3D view are drag
+   surfaces — no text selection and no iOS long-press callout
+   (normal display too, not only fullscreen). Form fields keep
+   normal text behaviour. */
+#m3-walk-viewport,#m3-walk-viewport *,#m3-detail-view,#m3-detail-view *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#m3-walk-viewport img,#m3-detail-view img{-webkit-user-drag:none}
+#m3-walk-viewport input,#m3-walk-viewport textarea,#m3-detail-view input,#m3-detail-view textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
