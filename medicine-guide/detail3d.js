@@ -472,16 +472,17 @@ window.LayerFSGuard = (function () {
       var gloss = new THREE.Color(info.c);
       gloss.convertSRGBToLinear();
       var mat = new THREE.MeshPhysicalMaterial({
-        color: gloss, roughness: 0.34, metalness: 0.0,
-        clearcoat: 0.45, clearcoatRoughness: 0.25, envMapIntensity: 0.80,
+        color: gloss, roughness: 0.30, metalness: 0.0,
+        clearcoat: 0.55, clearcoatRoughness: 0.22, envMapIntensity: 0.85,
         bumpMap: bumpTex || null, bumpScale: 0.012,
         toneMapped: false
       });
       mats[e] = mat;
       return mat;
     }
+    /* P4 photoreal (2026-12-29): matte grey bond rods as in real model kits, not chrome. */
     var stickMat = new THREE.MeshStandardMaterial({
-      color: 0xb9c0c8, metalness: 0.95, roughness: 0.26, envMapIntensity: 0.6,
+      color: 0x9aa1a8, metalness: 0.15, roughness: 0.42, envMapIntensity: 0.6,
       bumpMap: bumpTex || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();

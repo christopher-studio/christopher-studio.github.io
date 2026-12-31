@@ -743,8 +743,9 @@ window.LayerFSGuard = (function () {
       mats[e] = { mat: mat, gloss: gloss, matte: matte };
       return mats[e];
     }
+    /* P4 photoreal (2026-12-29): bonds in real ball-and-stick kits / standard renders are matte grey rods, not chrome — metalness removed (see production-notes.md). */
     var stickMat = new THREE.MeshStandardMaterial({
-      color: 0xb9c0c8, metalness: 0.65, roughness: 0.52, envMapIntensity: 0.6,
+      color: 0x9aa1a8, metalness: 0.15, roughness: 0.45, envMapIntensity: 0.6,
       bumpMap: GL.bumpTex || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();
@@ -788,13 +789,13 @@ window.LayerFSGuard = (function () {
     Object.keys(view.mats).forEach(function(e){
       var rec = view.mats[e];
       rec.mat.color.copy(rec.matte).lerp(rec.gloss, dev);
-      rec.mat.roughness = 0.82 - 0.48 * dev;
-      rec.mat.clearcoat = 0.45 * dev;
+      rec.mat.roughness = 0.82 - 0.54 * dev;
+      rec.mat.clearcoat = 0.55 * dev;
       rec.mat.clearcoatRoughness = 0.35 - 0.10 * dev;
       rec.mat.envMapIntensity = 0.30 + 0.50 * dev;
     });
-    view.stickMat.roughness = 0.52 - 0.26 * dev;
-    view.stickMat.metalness = 0.65 + 0.30 * dev;
+    view.stickMat.roughness = 0.45 - 0.10 * dev;
+    view.stickMat.metalness = 0.15;
     view.stickMat.envMapIntensity = 0.25 + 0.35 * dev;
   }
   function fitCamera(view, aspect){
@@ -1654,7 +1655,7 @@ window.LayerFSGuard = (function () {
     var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12, 1, true);
     var atomMats = {};
     var stickMat = new THREE.MeshStandardMaterial({
-      color: 0xb9c0c8, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.6,
+      color: 0x9aa1a8, metalness: 0.15, roughness: 0.42, envMapIntensity: 0.6,
       bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();
