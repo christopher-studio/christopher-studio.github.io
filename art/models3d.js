@@ -2,7 +2,7 @@
    h/w/d in metres as baked into each GLB (base at y=0, centred). yaw: extra Y rotation (deg) so the front faces the corridor. */
 window.ART_MODELS = {
  "venus-willendorf": {
-  "f": "models/venus-willendorf.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/venus-willendorf.glb",
   "mode": "pedestal",
   "yaw": 0,
   "h": 0.111,
@@ -12,7 +12,7 @@ window.ART_MODELS = {
   "bytes": 720796
  },
  "great-pyramid": {
-  "f": "models/great-pyramid.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/great-pyramid.glb",
   "mode": "plinth",
   "yaw": 0,
   "h": 1.0,
@@ -22,7 +22,7 @@ window.ART_MODELS = {
   "bytes": 1332
  },
  "nefertiti": {
-  "f": "models/nefertiti.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/nefertiti.glb",
   "mode": "pedestal",
   "yaw": 0,
   "h": 0.49,
@@ -32,7 +32,7 @@ window.ART_MODELS = {
   "bytes": 1080792
  },
  "discobolus": {
-  "f": "models/discobolus.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/discobolus.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 1.56,
@@ -42,7 +42,7 @@ window.ART_MODELS = {
   "bytes": 1260696
  },
  "terracotta-army": {
-  "f": "models/terracotta-army.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/terracotta-army.glb",
   "mode": "floor",
   "yaw": 180,
   "h": 1.8,
@@ -52,7 +52,7 @@ window.ART_MODELS = {
   "bytes": 1080768
  },
  "nike-samothrace": {
-  "f": "models/nike-samothrace.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/nike-samothrace.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 2.9,
@@ -62,7 +62,7 @@ window.ART_MODELS = {
   "bytes": 1440784
  },
  "venus-de-milo": {
-  "f": "models/venus-de-milo.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/venus-de-milo.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 2.02,
@@ -72,7 +72,7 @@ window.ART_MODELS = {
   "bytes": 1440272
  },
  "laocoon": {
-  "f": "models/laocoon.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/laocoon.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 2.42,
@@ -82,7 +82,7 @@ window.ART_MODELS = {
   "bytes": 1620024
  },
  "colosseum": {
-  "f": "models/colosseum.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/colosseum.glb",
   "mode": "plinth",
   "yaw": 0,
   "h": 0.485,
@@ -92,7 +92,7 @@ window.ART_MODELS = {
   "bytes": 1074632
  },
  "hagia-sophia": {
-  "f": "models/hagia-sophia.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/hagia-sophia.glb",
   "mode": "plinth",
   "yaw": 0,
   "h": 0.64,
@@ -102,7 +102,7 @@ window.ART_MODELS = {
   "bytes": 1073432
  },
  "lewis-chessmen": {
-  "f": "models/lewis-chessmen.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/lewis-chessmen.glb",
   "mode": "pedestal",
   "yaw": 0,
   "h": 0.102,
@@ -112,7 +112,7 @@ window.ART_MODELS = {
   "bytes": 1080800
  },
  "moai": {
-  "f": "models/moai.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/moai.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 2.8,
@@ -122,7 +122,7 @@ window.ART_MODELS = {
   "bytes": 275664
  },
  "kamakura-daibutsu": {
-  "f": "models/kamakura-daibutsu.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/kamakura-daibutsu.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 2.6,
@@ -132,7 +132,7 @@ window.ART_MODELS = {
   "bytes": 1260788
  },
  "pieta": {
-  "f": "models/pieta.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/pieta.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 0.953,
@@ -142,7 +142,7 @@ window.ART_MODELS = {
   "bytes": 1438576
  },
  "david": {
-  "f": "models/david.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/david.glb",
   "mode": "floor",
   "yaw": 180,
   "h": 3.3,
@@ -152,7 +152,7 @@ window.ART_MODELS = {
   "bytes": 1620696
  },
  "the-thinker": {
-  "f": "models/the-thinker.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/the-thinker.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 1.86,
@@ -162,7 +162,7 @@ window.ART_MODELS = {
   "bytes": 1260476
  },
  "statue-of-liberty": {
-  "f": "models/statue-of-liberty.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/statue-of-liberty.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 3.3,
@@ -172,7 +172,7 @@ window.ART_MODELS = {
   "bytes": 1620792
  },
  "barcelona-chair": {
-  "f": "models/barcelona-chair.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/barcelona-chair.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 0.75,
@@ -182,7 +182,7 @@ window.ART_MODELS = {
   "bytes": 14524
  },
  "cloud-gate": {
-  "f": "models/cloud-gate.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/cloud-gate.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 0.846,
@@ -192,7 +192,7 @@ window.ART_MODELS = {
   "bytes": 900772
  },
  "burj-khalifa": {
-  "f": "models/burj-khalifa.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/burj-khalifa.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 3.3,
@@ -202,7 +202,7 @@ window.ART_MODELS = {
   "bytes": 726788
  },
  "unique-forms": {
-  "f": "models/unique-forms.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/unique-forms.glb",
   "mode": "floor",
   "yaw": 0,
   "h": 1.264,
@@ -212,7 +212,7 @@ window.ART_MODELS = {
   "bytes": 1080840
  },
  "rosetta-stone": {
-  "f": "models/rosetta-stone.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/rosetta-stone.glb",
   "mode": "plinth",
   "yaw": 0,
   "h": 1.123,
@@ -222,7 +222,7 @@ window.ART_MODELS = {
   "bytes": 3224804
  },
  "benin-bronzes": {
-  "f": "models/benin-bronzes.glb",
+  "f": "https://christopher-studio-assets.pages.dev/art/models/benin-bronzes.glb",
   "mode": "pedestal",
   "yaw": 0,
   "h": 0.4,
