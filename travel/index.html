@@ -222,7 +222,7 @@ function sitesGrid(sites, cc) {
   if (!sites || !sites.length) return "";
   var h = '<div class="sites">';
   sites.forEach(function (s) {
-    h += '<a class="site" href="../art/?heritage=' + s.id + '" data-origin data-cc="' + cc + '"><div class="afit"><img loading="lazy" src="../art/' + esc(s.img) + '" alt=""></div><div class="sn">' + esc(L(s.name)) + '</div><div class="sy">' + s.year + '</div></a>';
+    h += '<a class="site" href="../art/?heritage=' + s.id + '" data-origin data-cc="' + cc + '"><div class="afit"><img loading="lazy" src="https://christopher-studio-assets.pages.dev/art/' + esc(s.img) + '" alt=""></div><div class="sn">' + esc(L(s.name)) + '</div><div class="sy">' + s.year + '</div></a>';
   });
   return h + '</div>';
 }
@@ -318,7 +318,7 @@ function buildDetail(c) {
   var h = "";
   /* hero */
   if (c.heritage.hero) {
-    h += '<div class="hero"><div class="afit"><img src="' + (c.heritage.hero.indexOf("img/") === 0 ? esc(c.heritage.hero) : "../art/" + esc(c.heritage.hero)) + '" alt=""></div></div>' +
+    h += '<div class="hero"><div class="afit"><img src="' + (c.heritage.hero.indexOf("img/") === 0 ? esc(c.heritage.hero) : "https://christopher-studio-assets.pages.dev/art/" + esc(c.heritage.hero)) + '" alt=""></div></div>' +
       '<div class="herocap">' + esc(c.heritage.sites.length ? L(c.heritage.sites[0].name) : L(c.name)) + (c.heritage.illustration ? ' · illustration' : '') + '</div>';
   }
   /* emergency — always visible */
@@ -419,7 +419,7 @@ function buildRegion(c, r) {
   var t = T();
   var h = "";
   var hero = r.hero || c.heritage.hero;
-  if (hero) h += '<div class="hero"><div class="afit"><img loading="lazy" src="' + (hero.indexOf("img/") === 0 ? esc(hero) : "../art/" + esc(hero)) + '" alt=""></div></div>';
+  if (hero) h += '<div class="hero"><div class="afit"><img loading="lazy" src="' + (hero.indexOf("img/") === 0 ? esc(hero) : "https://christopher-studio-assets.pages.dev/art/" + esc(hero)) + '" alt=""></div></div>';
   h += '<p class="src">' + esc(L(c.name)) + ' · ' + esc(L(r.name)) + '</p>';
   /* inherited basics */
   h += '<div class="kv">' +
