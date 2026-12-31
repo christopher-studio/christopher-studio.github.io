@@ -37,7 +37,14 @@ window.LayerFSGuard = (function () {
     st.id = STYLE_ID;
     st.textContent =
       'html.fsg-on, html.fsg-on body { overscroll-behavior: none !important; }' +
-      '.fsg-root, .fsg-root * { touch-action: none !important; }';
+      '.fsg-root, .fsg-root * { touch-action: none !important; }' +
+      /* v1.1 (2026-12-30): inside a fullscreen layer, drags and long
+         presses are camera controls, never text gestures — suppress
+         text selection and the iOS long-press callout at the root.
+         Form fields keep normal text behaviour. */
+      '.fsg-root, .fsg-root * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }' +
+      '.fsg-root img { -webkit-user-drag: none !important; }' +
+      '.fsg-root input, .fsg-root textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }';
     (document.head || document.documentElement).appendChild(st);
   }
 

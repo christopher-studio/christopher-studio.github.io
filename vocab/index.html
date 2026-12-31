@@ -211,6 +211,13 @@
 <div id="dualToast" hidden></div>
 
 <main id="mapView" hidden></main>
+<style>
+/* 2026-12-30: the 3D map is an immersive view — drags / long presses
+   are camera controls, never text gestures: no text selection and
+   no iOS long-press callout inside the map. */
+#mapView,#mapView *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mapView img{-webkit-user-drag:none}
+</style>
 
 <script src="i18n.js"></script>
 <!-- C-01 static API separation (2026-12-28): data.js (3.19MB, parser-blocking)

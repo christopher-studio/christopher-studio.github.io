@@ -743,6 +743,13 @@ function el(tag, cls, text) {
 var css = [
 ".am-wrap{position:fixed;inset:0;z-index:900;background:#14100d;color:#f3efe3;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}",
 ".am-wrap[hidden]{display:none}",
+/* 2026-12-30: same rule as the Photo Museum walk — inside the museum
+   overlay, drags and long presses are camera controls, never text
+   gestures: no text selection, no iOS long-press callout. Form
+   fields (if any) keep normal text behaviour. */
+".am-wrap,.am-wrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
+".am-wrap img{-webkit-user-drag:none}",
+".am-wrap input,.am-wrap textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}",
 ".am-wrap{box-sizing:border-box;height:100svh;height:100dvh;touch-action:none;overscroll-behavior:none}",
 ".am-wrap.am-fs-fake{position:fixed;inset:0;z-index:1000100;width:var(--am-vvw,100dvw);height:var(--am-vvh,100dvh);background:#14100d}",
 "html.am-fs-lock,html.am-fs-lock body{overflow:hidden!important}",
