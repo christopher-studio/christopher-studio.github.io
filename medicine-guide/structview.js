@@ -67,7 +67,10 @@
     + '.sv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}'
     + '.sv-hint{font-size:.74rem;color:var(--ink2)}'
     + '.sv-reset{flex:0 0 auto;font:inherit;font-size:.78rem;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:32px}'
-    + '.sv-reset[hidden]{display:none}';
+    + '.sv-reset[hidden]{display:none}'
+    + '.sv-2dmove,.sv-2dmove *,.sv-3dmount,.sv-3dmount *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
+    + '.sv-2dmove img,.sv-3dmount img{-webkit-user-drag:none}'
+    + '.sv-2dmove input,.sv-2dmove textarea,.sv-3dmount input,.sv-3dmount textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
   var styleEl = document.createElement('style');
   styleEl.id = 'sv-style-v1';
   styleEl.textContent = css;
