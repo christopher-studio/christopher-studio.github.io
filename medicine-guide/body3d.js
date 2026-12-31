@@ -85,24 +85,7 @@ window.Body3DViewer = (function () {
       'Cobertura: todo o corpo (corpos de referência masculinos adultos). O atlas e a TC real vêm de pessoas diferentes, por isso as estruturas da TC foram registadas no corpo do atlas por marcos anatómicos (posição dos órgãos com poucos centímetros de diferença). Com a TC real ligada, as estruturas do atlas sobrepostas ficam ocultas a favor da TC. Os nomes da Z-Anatomy estão em inglês.',
       'Abdeckung: der ganze Körper (erwachsene männliche Referenzkörper). Atlas und echtes CT stammen von verschiedenen Personen; die CT-Strukturen wurden daher über anatomische Landmarken in den Atlas-Körper registriert (Organpositionen auf wenige Zentimeter genau). Bei eingeschaltetem echtem CT werden überlappende Atlas-Strukturen zugunsten des CT ausgeblendet. Z-Anatomy-Namen sind auf Englisch.',
       'Copertura: tutto il corpo (corpi di riferimento maschili adulti). Atlante e TC reale provengono da persone diverse, quindi le strutture della TC sono registrate nel corpo dell’atlante tramite punti di riferimento anatomici (posizione degli organi entro pochi centimetri). Con la TC reale attiva, le strutture dell’atlante sovrapposte sono nascoste a favore della TC. I nomi Z-Anatomy sono in inglese.'),
-    srcNames: { bp3d: 'BodyParts3D 4.0 (DBCLS)', zanatomy: 'Z-Anatomy', totalseg: 'TotalSegmentator (real CT)' },
-    /* ---- explode viewer (2026-12-28): breadcrumb drill-down, parts
-       panel, leader-line labels, per-structure hide, detail levels ---- */
-    crumbBody: L10('全身', 'Whole body', '전신', 'Cuerpo entero', 'Corps entier', '全身', '全身', 'Corpo inteiro', 'Ganzer Körper', 'Corpo intero'),
-    parts: L10('パーツ一覧', 'Parts', '구조 목록', 'Partes', 'Parties', '部件列表', '部件列表', 'Partes', 'Teile', 'Parti'),
-    partsFilterPh: L10('名前で絞り込み', 'Filter by name', '이름으로 좁히기', 'Filtrar por nombre', 'Filtrer par nom', '按名称筛选', '按名稱篩選', 'Filtrar por nome', 'Nach Name filtern', 'Filtra per nome'),
-    partsCount: L10('{n} 件', '{n} parts', '{n}개', '{n} partes', '{n} pièces', '{n} 个', '{n} 個', '{n} partes', '{n} Teile', '{n} parti'),
-    partsMore: L10('もっと見る', 'Show more', '더 보기', 'Mostrar más', 'Voir plus', '显示更多', '顯示更多', 'Mostrar mais', 'Mehr anzeigen', 'Mostra altro'),
-    labels: L10('ラベル', 'Labels', '라벨', 'Etiquetas', 'Étiquettes', '标签', '標籤', 'Rótulos', 'Beschriftungen', 'Etichette'),
-    level: L10('表示レベル', 'Detail level', '세부 수준', 'Nivel de detalle', 'Niveau de détail', '显示级别', '顯示級別', 'Nível de detalhe', 'Detailstufe', 'Livello di dettaglio'),
-    levelBasic: L10('簡易', 'Basic', '간편', 'Básico', 'Simple', '简易', '簡易', 'Básico', 'Einfach', 'Base'),
-    levelStd: L10('標準', 'Standard', '표준', 'Estándar', 'Standard', '标准', '標準', 'Padrão', 'Standard', 'Standard'),
-    levelAdv: L10('詳細', 'Detailed', '상세', 'Detallado', 'Détaillé', '详细', '詳細', 'Detalhado', 'Detailliert', 'Dettagliato'),
-    hide: L10('この構造を隠す', 'Hide this structure', '이 구조 숨기기', 'Ocultar esta estructura', 'Masquer cette structure', '隐藏此结构', '隱藏此結構', 'Ocultar esta estrutura', 'Diese Struktur ausblenden', 'Nascondi questa struttura'),
-    hideBtn: L10('隠す', 'Hide', '숨기기', 'Ocultar', 'Masquer', '隐藏', '隱藏', 'Ocultar', 'Ausblenden', 'Nascondi'),
-    showBtn: L10('出す', 'Show', '표시', 'Mostrar', 'Afficher', '显示', '顯示', 'Mostrar', 'Einblenden', 'Mostra'),
-    hiddenLine: L10('隠している構造 {n} 件', '{n} hidden structures', '숨긴 구조 {n}개', '{n} estructuras ocultas', '{n} structures masquées', '已隐藏 {n} 个结构', '已隱藏 {n} 個結構', '{n} estruturas ocultas', '{n} ausgeblendete Strukturen', '{n} strutture nascoste'),
-    showAll: L10('全部出す', 'Show all', '모두 표시', 'Mostrar todo', 'Tout afficher', '全部显示', '全部顯示', 'Mostrar tudo', 'Alle einblenden', 'Mostra tutto')
+    srcNames: { bp3d: 'BodyParts3D 4.0 (DBCLS)', zanatomy: 'Z-Anatomy', totalseg: 'TotalSegmentator (real CT)' }
   };
 
   /* ---- female model (real CT, s0790) overrides ----
@@ -246,7 +229,7 @@ window.Body3DViewer = (function () {
     return tex;
   }
 
-  var ASSET = 'https://christopher-studio-assets.pages.dev/medicine-guide/body3d-assets/';
+  var ASSET = 'body3d-assets/';
   /* dataset switch: only the meta file/var and the pack prefix/var differ */
   var FEM = MODEL === 'female';
   var META_FILE = FEM ? 'body3d-fem-meta.js' : 'body3d-unified-meta.js';
@@ -254,12 +237,8 @@ window.Body3DViewer = (function () {
   var PACK_PREFIX = FEM ? 'body3d-fem-data-' : 'body3d-uni-data-';
   var GEO_VAR = FEM ? 'BODY3D_FEM_GEO' : 'BODY3D_UNI_GEO';
   var UID_PREFIX = FEM ? 'fem:' : 'ct:';
-  /* P4 photoreal (2026-12-29), values from real references (see production-notes.md): bone is matte/porous (rough .84, almost no clearcoat), cartilage duller than wet organ, muscle satin, organs/vessels wettest. */
-  var SYS_ROUGH = { skin: 0.46, bone: 0.84, muscle: 0.52, organ: 0.34, vessel: 0.32, nerve: 0.5, lymph: 0.42, joint: 0.62 };
-  var SYS_CC = { skin: 0.22, bone: 0.03, muscle: 0.38, organ: 0.6, vessel: 0.55, nerve: 0.22, lymph: 0.4, joint: 0.08 };
-  /* P4: per-system env reflection (dry bone reflects least) + warm fresnel translucency tint (subsurface bleed of real tissue under a key light). */
-  var SYS_ENV = { skin: 0.55, bone: 0.32, muscle: 0.5, organ: 0.65, vessel: 0.6, nerve: 0.45, lymph: 0.5, joint: 0.35 };
-  var SYS_SSS = { skin: [0.30, 0.08, 0.045], bone: [0.05, 0.04, 0.02], muscle: [0.32, 0.05, 0.055], organ: [0.28, 0.05, 0.05], vessel: [0.27, 0.045, 0.045], nerve: [0.11, 0.09, 0.03], lymph: [0.08, 0.13, 0.05], joint: [0.07, 0.06, 0.035] };
+  var SYS_ROUGH = { skin: 0.55, bone: 0.5, muscle: 0.42, organ: 0.38, vessel: 0.35, nerve: 0.45, lymph: 0.4, joint: 0.5 };
+  var SYS_CC = { skin: 0.25, bone: 0.15, muscle: 0.5, organ: 0.55, vessel: 0.5, nerve: 0.3, lymph: 0.4, joint: 0.2 };
 
   function boot() {
     var app = document.getElementById('app');
@@ -281,12 +260,9 @@ window.Body3DViewer = (function () {
       '<button type="button" id="b3fs" class="b3-tool">' + pick(UI.fullscreen) + '</button>' +
       '<button type="button" id="b3fsclose" class="b3-tool b3-fsonly">' + pick(UI.close) + '</button>' +
       '</div>' +
-      '<svg id="b3lsvg" class="b3-lsvg" aria-hidden="true"></svg>' +
-      '<div id="b3lchips"></div>' +
       '<div id="b3hint" class="b3-hint">' + pick(UI.hint) + '</div>' +
       '</div>' +
       '<div id="b3dock">' +
-      '<div class="b3-crumbs" id="b3crumbs" aria-label="breadcrumb"></div>' +
       '<div class="b3-sysrow"><span class="b3-syslbl" id="b3syslbl">' + pick(UI.systems) + '</span><span id="b3chips"></span>' +
       '<span class="b3-count" id="b3count"></span></div>' +
       '<div class="b3-ctlrow">' +
@@ -298,17 +274,9 @@ window.Body3DViewer = (function () {
       '<button type="button" class="b3-mode" data-m="system">' + pick(UI.modeSystem) + '</button>' +
       '</span>' +
       '<button type="button" class="b3-chip b3-onlysys" id="b3onlysys" aria-pressed="false">' + pick(UI.onlySys) + '</button>' +
-      '<button type="button" class="b3-chip" id="b3partsbtn" aria-pressed="false">' + pick(UI.parts) + '</button>' +
-      '<button type="button" class="b3-chip" id="b3labelbtn" aria-pressed="false">' + pick(UI.labels) + '</button>' +
-      '<span class="b3-modes" id="b3levels" role="group" aria-label="' + pick(UI.level) + '">' +
-      '<button type="button" class="b3-mode" data-lv="basic">' + pick(UI.levelBasic) + '</button>' +
-      '<button type="button" class="b3-mode on" data-lv="std">' + pick(UI.levelStd) + '</button>' +
-      '<button type="button" class="b3-mode" data-lv="adv">' + pick(UI.levelAdv) + '</button>' +
-      '</span>' +
       '<label class="b3-ctl"><span id="b3opalbl">' + pick(UI.opacity) + '</span>' +
       '<input type="range" id="b3opa" min="5" max="100" value="100"></label>' +
       '</div>' +
-      '<div id="b3parts" class="b3-parts" hidden></div>' +
       '</div>' +
       '<div id="b3picked" class="b3-picked"></div>' +
       '<div id="b3searchwrap">' +
@@ -329,21 +297,11 @@ window.Body3DViewer = (function () {
     var opaEl = document.getElementById('b3opa');
     var opaLbl = document.getElementById('b3opalbl');
     var onlySysEl = document.getElementById('b3onlysys');
-    var crumbsEl = document.getElementById('b3crumbs');
-    var partsEl = document.getElementById('b3parts');
-    var partsBtn = document.getElementById('b3partsbtn');
-    var labelBtn = document.getElementById('b3labelbtn');
-    var levelsEl = document.getElementById('b3levels');
-    var lsvg = document.getElementById('b3lsvg');
-    var lchips = document.getElementById('b3lchips');
 
     /* ---------- three setup ---------- */
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
-    /* P4 photoreal (2026-12-29): ACES filmic tonemapping so tissue highlights roll off like atlas photography instead of clipping flat. */
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
     stageEl.insertBefore(renderer.domElement, stageEl.firstChild);
     var canvas = renderer.domElement;
     canvas.className = 'b3-canvas';
@@ -367,33 +325,6 @@ window.Body3DViewer = (function () {
       uMixA: { value: 1 },
       uMixB: { value: 1 }
     };
-    /* Explode is driven by a spring (Layer Library motion/spring.js,
-       window.LayerSpring.Spring — semi-implicit Euler, sub-stepped) so
-       the slider's 0..1 target is followed with smooth, slightly
-       under-damped motion instead of jumping instantly. If the library
-       file failed to load, an identical local integrator is used. */
-    function FallbackSpring(v0, k, c) {
-      this.x = v0 || 0; this.v = 0; this.target = this.x;
-      this.k = k; this.c = c; this.m = 1;
-    }
-    FallbackSpring.prototype.set = function (t) { this.target = t; };
-    FallbackSpring.prototype.jump = function (v) { this.x = v; this.v = 0; this.target = v; };
-    FallbackSpring.prototype.update = function (dt) {
-      dt = Math.min(dt, 1 / 20);
-      var steps = Math.max(1, Math.ceil(dt / 0.004)), h = dt / steps, i;
-      for (i = 0; i < steps; i++) {
-        var f = -this.k * (this.x - this.target) - this.c * this.v;
-        this.v += (f / this.m) * h;
-        this.x += this.v * h;
-      }
-      return this.x;
-    };
-    Object.defineProperty(FallbackSpring.prototype, 'settled', {
-      get: function () { return Math.abs(this.x - this.target) < 0.0015 && Math.abs(this.v) < 0.0015; }
-    });
-    var explodeSpring = (window.LayerSpring && window.LayerSpring.Spring)
-      ? new window.LayerSpring.Spring(0, { stiffness: 120, damping: 17, mass: 1 })
-      : new FallbackSpring(0, 120, 17);
     var idMat = new THREE.ShaderMaterial({
       uniforms: { uExplode: U.uExplode, uMixA: U.uMixA, uMixB: U.uMixB },
       vertexShader: [
@@ -432,15 +363,6 @@ window.Body3DViewer = (function () {
     var selected = null, soloKey = null, ghost = false;
     var ctOn = true;
     var explode = 0, explodeMode = 'all', onlySys = false;
-    /* explode-viewer state: per-structure hide set, breadcrumb drill
-       target system, leader-line labels, detail level (LOD policy),
-       parts panel, and per-structure mean baked offsets (filled when
-       each system's lo geometry is built — derived from the pack's own
-       aOff/aOffB vertex attributes, never invented). */
-    var hiddenSet = {}, drillSys = null, labelsOn = false, level = 'std';
-    var structOff = {};
-    var partsOpen = false, partsShown = 250, partsFilter = '';
-    var labelSet = [];
     var framedExtent = 0;
     var bodyBB = null, home = null, cam = null;
     var defsLoaded = false, defsLoading = false;
@@ -522,56 +444,35 @@ window.Body3DViewer = (function () {
       var mat = new THREE.MeshPhysicalMaterial({
         vertexColors: true, roughness: sysRough(sysid), metalness: 0.0,
         clearcoat: sysCc(sysid), clearcoatRoughness: 0.38,
-        envMap: envTex, envMapIntensity: (SYS_ENV[sysid] || 0.55),
+        envMap: envTex, envMapIntensity: 0.6,
         side: sysid === 'skin' ? THREE.DoubleSide : THREE.FrontSide
       });
       mat.userData.uGate = { value: 1 };
-      var sss = SYS_SSS[sysid] || [0.1, 0.05, 0.03];
-      mat.userData.uSss = { value: new THREE.Vector3(sss[0], sss[1], sss[2]) };
       mat.onBeforeCompile = function (sh) {
         sh.uniforms.uExplode = U.uExplode;
         sh.uniforms.uMixA = U.uMixA;
         sh.uniforms.uMixB = U.uMixB;
         sh.uniforms.uGate = mat.userData.uGate;
-        sh.uniforms.uSss = mat.userData.uSss;
-        sh.fragmentShader = 'uniform vec3 uSss;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
-          '#include <emissivemap_fragment>\n totalEmissiveRadiance += uSss * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0) * 0.55;');
         sh.vertexShader = 'attribute vec3 aOff;\nattribute vec3 aOffB;\nuniform float uExplode;\nuniform float uMixA;\nuniform float uMixB;\nuniform float uGate;\n' +
           sh.vertexShader.replace('#include <begin_vertex>',
             '#include <begin_vertex>\ntransformed += (aOff * uMixA + aOffB * uMixB) * (uExplode * uGate);');
+        // Hidden structures are painted with vertex alpha 0 (paintSystem),
+        // but in the default state (opacity 1, no solo/ghost, CT on) the
+        // material is opaque (transparent=false), so the GPU ignored the
+        // alpha and "hidden" atlas structures rendered anyway -- the
+        // doubled-bones defect. Discard alpha-0 fragments explicitly so
+        // hiding works in every material state. Legitimate fades never go
+        // below 0.05 (opacity slider min 5%, ghost 0.35), so the 0.01
+        // threshold only ever catches intentionally hidden structures.
+        sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>',
+          '#include <color_fragment>\n if (diffuseColor.a < 0.01) discard;');
         mat.userData.shader = sh;
       };
       return mat;
     }
-    /* Mean baked explode offset per structure, averaged over the
-       structure's own vertices in the lo geometry (e.r gives the vertex
-       range). Used only to place leader-line label anchors at the
-       structure's displaced centroid — the mesh displacement itself
-       stays in the shader, untouched. */
-    function computeOffs(sysid, lod, chunkIdx, geo) {
-      if (lod !== 'lo') return;
-      var offA = geo.getAttribute('aOff').array;
-      var offB = geo.getAttribute('aOffB').array;
-      (sysStructs[sysid] || []).forEach(function (uid) {
-        if (structOff[uid]) return;
-        var e = meta.structures[uid];
-        var r = e.r && e.r[lod];
-        if (!r || r[0] !== chunkIdx || !r[2]) return;
-        var sx = 0, sy = 0, sz = 0, tx = 0, ty = 0, tz = 0, v;
-        for (v = r[1]; v < r[1] + r[2]; v++) {
-          sx += offA[v * 3]; sy += offA[v * 3 + 1]; sz += offA[v * 3 + 2];
-          tx += offB[v * 3]; ty += offB[v * 3 + 1]; tz += offB[v * 3 + 2];
-        }
-        structOff[uid] = {
-          a: [sx / r[2], sy / r[2], sz / r[2]],
-          b: [tx / r[2], ty / r[2], tz / r[2]]
-        };
-      });
-    }
     function addChunkMesh(sysid, lod, chunkIdx, packed) {
       var geo = buildGeometry(sysid, packed);
       paintBaseColors(sysid, lod, chunkIdx, geo);
-      computeOffs(sysid, lod, chunkIdx, geo);
       var mesh = new THREE.Mesh(geo, materialFor(sysid));
       mesh.userData.sys = sysid;
       if (sysid === 'skin') mesh.renderOrder = 10;
@@ -627,7 +528,7 @@ window.Body3DViewer = (function () {
         var pk = mesh.geometry.getAttribute('aSidPick');
         var a0 = sysOpacity[sysid];
         var hide = false, fade = false;
-        if (isCtHidden(uid) || isSuppressed(uid) || hiddenSet[uid]) hide = true;
+        if (isCtHidden(uid) || isSuppressed(uid)) hide = true;
         else if (soloKey && uid !== soloKey) hide = true;
         else if (ghost && selected && uid !== selected) fade = true;
         var v;
@@ -683,7 +584,6 @@ window.Body3DViewer = (function () {
       else if (explodeMode === 'region') { U.uMixA.value = 0.3; U.uMixB.value = 1; }
       else { U.uMixA.value = 1; U.uMixB.value = 0.25; }
       Object.keys(meshes).forEach(updateGate);
-      if (labelsOn) updateLabelPos();
     }
 
     /* ---------- LOD ---------- */
@@ -693,11 +593,8 @@ window.Body3DViewer = (function () {
       var now = performance.now();
       if (now - lodTimer < 350) return;
       lodTimer = now;
-      /* detail level policy: basic pins the light (lo) tier, standard
-         keeps the original auto thresholds, detailed pulls the hi tier
-         in much earlier. */
-      var wantHi = level === 'basic' ? false : cam.radius < (level === 'adv' ? 1500 : 780);
-      var wantLo = level === 'basic' ? true : cam.radius > 1080;
+      var wantHi = cam.radius < 780;
+      var wantLo = cam.radius > 1080;
       Object.keys(meshes).forEach(function (sysid) {
         var st = meshes[sysid];
         if (!sysVisible[sysid] && sysid !== 'skin') return;
@@ -828,9 +725,6 @@ window.Body3DViewer = (function () {
       }
       paintAll();
       renderPicked();
-      renderCrumbs();
-      renderParts();
-      refreshLabels();
       if (uid && frame) frameStructure(uid);
       if (uid) lodTimer = 0;
     }
@@ -955,7 +849,6 @@ window.Body3DViewer = (function () {
         '<div class="b3-pbtns">' +
         '<button type="button" class="b3-btn" id="b3solo">' + pick(UI.solo) + '</button>' +
         '<button type="button" class="b3-btn" id="b3ghost">' + pick(UI.ghost) + '</button>' +
-        '<button type="button" class="b3-btn" id="b3hide">' + pick(UI.hide) + '</button>' +
         '<button type="button" class="b3-btn" id="b3clear2">' + pick(UI.clearSel) + '</button>' +
         (counter ? '<button type="button" class="b3-btn" id="b3counter">' + pick(UI.viewCounter) + '</button>' : '') +
         (sl ? '<a class="b3-btn" href="atlas.html?depth=' + ((sl.depthMin + sl.depthMax) / 2).toFixed(1) + '">' + pick(UI.viewSlicesBtn) + '</a>' : '') +
@@ -970,9 +863,6 @@ window.Body3DViewer = (function () {
       });
       document.getElementById('b3ghost').addEventListener('click', function () {
         ghost = !ghost; paintAll();
-      });
-      document.getElementById('b3hide').addEventListener('click', function () {
-        hideStruct(selected);
       });
       if (counter) {
         document.getElementById('b3counter').addEventListener('click', function () {
@@ -1015,11 +905,7 @@ window.Body3DViewer = (function () {
           b.setAttribute('aria-pressed', sysVisible[id]);
           var st = meshes[id];
           if (st && st[st.cur]) st[st.cur].forEach(function (m) { m.visible = sysVisible[id]; });
-          drillSys = null;
           updateOpaLabel();
-          renderCrumbs();
-          renderParts();
-          refreshLabels();
           requestRender();
         });
       });
@@ -1028,7 +914,6 @@ window.Body3DViewer = (function () {
         ctOn = !ctOn;
         this.setAttribute('aria-pressed', ctOn);
         paintAll();
-        refreshLabels();
       });
       updateOpaLabel();
     }
@@ -1050,7 +935,7 @@ window.Body3DViewer = (function () {
     });
     explodeEl.addEventListener('input', function () {
       explode = explodeEl.value / 100;
-      explodeSpring.set(explode);
+      U.uExplode.value = explode * EXPLODE_MAX;
       lastInteract = performance.now();
       requestRender();
     });
@@ -1135,10 +1020,6 @@ window.Body3DViewer = (function () {
         cam.phi = camAnim.from.phi + (camAnim.to.phi - camAnim.from.phi) * e2;
         if (p >= 1) camAnim = null; else moving = true;
       }
-      if (!explodeSpring.settled) {
-        U.uExplode.value = explodeSpring.update(dt / 1000) * EXPLODE_MAX;
-        moving = true;
-      }
       if (Math.abs(vel.theta) > 0.00002 || Math.abs(vel.phi) > 0.00002) {
         cam.theta += vel.theta; cam.phi += vel.phi;
         cam.phi = Math.max(0.08, Math.min(Math.PI - 0.08, cam.phi));
@@ -1148,7 +1029,6 @@ window.Body3DViewer = (function () {
       applyCam();
       maybeLod();
       renderer.render(scene, camera);
-      if (labelsOn) updateLabelPos();
       fpsCount++;
       if (t - lastFrameT >= 1000) { fpsShown = fpsCount; fpsCount = 0; lastFrameT = t; }
       if (!moving && !camAnim && !pointers.size && selected) stopLoop();
@@ -1164,7 +1044,6 @@ window.Body3DViewer = (function () {
       if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
       applyCam();
       if (cam) renderer.render(scene, camera);
-      if (labelsOn && meta) updateLabelPos();
     }
     function requestRender() { startLoop(); }
     document.addEventListener('visibilitychange', function () {
@@ -1294,409 +1173,12 @@ window.Body3DViewer = (function () {
       if (sid >= 0 && bySid[sid]) select(bySid[sid], false);
     }
 
-    /* ---------- explode viewer: hide / breadcrumb / parts / labels ---------- */
-    function hideStruct(uid) {
-      if (!uid || hiddenSet[uid]) return;
-      hiddenSet[uid] = true;
-      if (selected === uid) select(null, false);
-      paintAll();
-      renderCrumbs();
-      renderParts();
-      refreshLabels();
-      requestRender();
-    }
-    function showStruct(uid) {
-      if (!hiddenSet[uid]) return;
-      delete hiddenSet[uid];
-      paintAll();
-      renderParts();
-      refreshLabels();
-      requestRender();
-    }
-    function parentUidOf(e) {
-      if (!e || !e.parentFma) return null;
-      var found = null;
-      Object.keys(meta.structures).forEach(function (f) {
-        if (!found && meta.structures[f].fma === e.parentFma) found = f;
-      });
-      return found;
-    }
-    function frameSystem(sys) {
-      var min = [1e18, 1e18, 1e18], max = [-1e18, -1e18, -1e18], any = false;
-      (sysStructs[sys] || []).forEach(function (uid) {
-        var bb = meta.structures[uid].bb;
-        if (!bb) return;
-        any = true;
-        for (var i = 0; i < 3; i++) {
-          if (bb[0][i] < min[i]) min[i] = bb[0][i];
-          if (bb[1][i] > max[i]) max[i] = bb[1][i];
-        }
-      });
-      if (!any) return;
-      var ext = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2], 30);
-      framedExtent = ext;
-      animateCam(new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2),
-        Math.max(ext * 1.9, 80), cam.theta, cam.phi);
-    }
-    function applySysVisibility() {
-      Object.keys(meshes).forEach(function (s2) {
-        var st = meshes[s2];
-        if (st && st[st.cur]) st[st.cur].forEach(function (m) { m.visible = sysVisible[s2]; });
-      });
-    }
-    function drillTo(sys) {
-      if (!meta) return;
-      drillSys = sys;
-      partsShown = 250;
-      if (!sys) {
-        Object.keys(sysVisible).forEach(function (s2) { sysVisible[s2] = true; });
-        applySysVisibility();
-        buildChips();
-        renderCrumbs();
-        renderParts();
-        refreshLabels();
-        animateCam(home.target.clone(), home.radius, home.theta, home.phi);
-        return;
-      }
-      Object.keys(sysVisible).forEach(function (s2) { sysVisible[s2] = (s2 === sys); });
-      applySysVisibility();
-      buildChips();
-      if (!partsOpen) toggleParts(true);
-      renderCrumbs();
-      renderParts();
-      refreshLabels();
-      frameSystem(sys);
-      requestRender();
-    }
-    function renderCrumbs() {
-      if (!meta || !crumbsEl) return;
-      var path = [{ k: 'body', label: pick(UI.crumbBody) }];
-      var sys = selected ? meta.structures[selected].sys : drillSys;
-      if (sys && sysById[sys]) {
-        path.push({ k: 'sys', sys: sys, label: pick(sysById[sys].names) + ' (' + sysById[sys].count + ')' });
-      }
-      if (selected) {
-        var e = meta.structures[selected];
-        var pn = parentName(e);
-        if (pn) path.push({ k: 'parent', label: pn });
-        path.push({ k: 'struct', label: structName(e) });
-      }
-      crumbsEl.innerHTML = path.map(function (c, i) {
-        var last = i === path.length - 1;
-        if (last) return (i ? '<span class="b3-csep">›</span>' : '') +
-          '<span class="b3-crumb on" aria-current="page">' + escapeHtml(c.label) + '</span>';
-        return (i ? '<span class="b3-csep">›</span>' : '') +
-          '<button type="button" class="b3-crumb" data-k="' + c.k + '"' +
-          (c.sys ? ' data-sys="' + c.sys + '"' : '') + '>' + escapeHtml(c.label) + '</button>';
-      }).join('');
-      crumbsEl.querySelectorAll('[data-k]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = b.getAttribute('data-k');
-          if (k === 'body') {
-            if (selected) select(null, false);
-            drillTo(null);
-          } else if (k === 'sys') {
-            drillTo(b.getAttribute('data-sys'));
-          } else if (k === 'parent' && selected) {
-            var pu = parentUidOf(meta.structures[selected]);
-            if (pu) select(pu, true);
-          }
-        });
-      });
-    }
-    function partsContext() {
-      if (drillSys) return { sys: drillSys, list: sysStructs[drillSys] || [] };
-      if (selected) {
-        var s2 = meta.structures[selected].sys;
-        return { sys: s2, list: sysStructs[s2] || [] };
-      }
-      return { sys: null, list: null };
-    }
-    function toggleParts(open) {
-      partsOpen = open == null ? !partsOpen : !!open;
-      partsBtn.setAttribute('aria-pressed', partsOpen);
-      partsEl.hidden = !partsOpen;
-      if (partsOpen) renderParts();
-    }
-    function renderParts(refocus) {
-      if (!meta || !partsOpen) return;
-      var ctx = partsContext();
-      var hiddenCount = Object.keys(hiddenSet).length;
-      var h = '';
-      if (!ctx.list) {
-        h += '<div class="b3-partshead"><span class="b3-partstitle">' + pick(UI.systems) + '</span></div>';
-        h += '<div class="b3-partslist">' + meta.systems.map(function (s2) {
-          return '<button type="button" class="b3-prow" data-drill="' + s2.id + '">' +
-            '<span class="b3-dot" style="background:' + s2.color + '"></span>' +
-            '<span class="b3-pname2">' + escapeHtml(pick(s2.names)) + '</span>' +
-            '<span class="b3-pcnt">' + s2.count + '</span></button>';
-        }).join('') + '</div>';
-      } else {
-        var list = ctx.list.slice().sort(function (a, b) {
-          if (a === selected) return -1;
-          if (b === selected) return 1;
-          return (meta.structures[b].tris || 0) - (meta.structures[a].tris || 0);
-        });
-        var q = partsFilter.trim().toLowerCase();
-        if (q) {
-          list = list.filter(function (uid) {
-            var e = meta.structures[uid];
-            return structName(e).toLowerCase().indexOf(q) >= 0 ||
-              (e.en && e.en.toLowerCase().indexOf(q) >= 0) ||
-              uid.toLowerCase().indexOf(q) >= 0;
-          });
-        }
-        h += '<div class="b3-partshead"><span class="b3-partstitle">' +
-          '<span class="b3-dot" style="background:' + sysById[ctx.sys].color + '"></span>' +
-          escapeHtml(pick(sysById[ctx.sys].names)) + ' ・ ' +
-          pick(UI.partsCount).replace('{n}', list.length) + '</span>' +
-          '<input id="b3pfilter" class="b3-pfilter" type="search" placeholder="' +
-          pick(UI.partsFilterPh) + '" value="' + escapeHtml(partsFilter) + '"></div>';
-        if (hiddenCount) {
-          h += '<div class="b3-phidden">' + pick(UI.hiddenLine).replace('{n}', hiddenCount) +
-            ' <button type="button" class="b3-btn b3-mini" id="b3showall">' + pick(UI.showAll) + '</button></div>';
-        }
-        h += '<div class="b3-partslist">';
-        list.slice(0, partsShown).forEach(function (uid) {
-          var e = meta.structures[uid];
-          var hid = !!hiddenSet[uid];
-          h += '<div class="b3-prow' + (uid === selected ? ' on' : '') + (hid ? ' hid' : '') + '">' +
-            '<button type="button" class="b3-pick" data-k="' + escapeHtml(uid) + '">' +
-            '<span class="b3-dot" style="background:' + sysById[e.sys].color + '"></span>' +
-            '<span class="b3-pname2">' + escapeHtml(structName(e)) + '</span></button>' +
-            '<button type="button" class="b3-eye" data-eye="' + escapeHtml(uid) + '">' +
-            (hid ? pick(UI.showBtn) : pick(UI.hideBtn)) + '</button></div>';
-        });
-        h += '</div>';
-        if (list.length > partsShown) {
-          h += '<button type="button" class="b3-btn" id="b3pmore">' +
-            pick(UI.partsMore) + ' (' + (list.length - partsShown) + ')</button>';
-        }
-      }
-      partsEl.innerHTML = h;
-      partsEl.querySelectorAll('[data-drill]').forEach(function (b) {
-        b.addEventListener('click', function () { drillTo(b.getAttribute('data-drill')); });
-      });
-      partsEl.querySelectorAll('[data-k]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var uid = b.getAttribute('data-k');
-          if (hiddenSet[uid]) showStruct(uid);
-          select(uid, true);
-        });
-      });
-      partsEl.querySelectorAll('[data-eye]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var uid = b.getAttribute('data-eye');
-          if (hiddenSet[uid]) showStruct(uid); else hideStruct(uid);
-        });
-      });
-      var sa = document.getElementById('b3showall');
-      if (sa) sa.addEventListener('click', function () {
-        hiddenSet = {};
-        paintAll();
-        renderParts();
-        refreshLabels();
-        requestRender();
-      });
-      var pm = document.getElementById('b3pmore');
-      if (pm) pm.addEventListener('click', function () {
-        partsShown += 250;
-        renderParts();
-      });
-      var pf = document.getElementById('b3pfilter');
-      if (pf) {
-        pf.addEventListener('input', function () {
-          partsFilter = pf.value;
-          partsShown = 250;
-          renderParts(true);
-        });
-        if (refocus) {
-          pf.focus();
-          try { pf.setSelectionRange(pf.value.length, pf.value.length); } catch (e2) {}
-        }
-      }
-    }
-    function labelCap() { return level === 'basic' ? 8 : level === 'adv' ? 20 : 14; }
-    function computeLabelSet() {
-      var out = [];
-      function push(uid) {
-        if (!uid || hiddenSet[uid] || out.indexOf(uid) >= 0) return;
-        var e = meta.structures[uid];
-        if (!e || !sysVisible[e.sys] || isSuppressed(uid) || isCtHidden(uid)) return;
-        out.push(uid);
-      }
-      function byTris(list) {
-        return list.slice().sort(function (a, b) {
-          return (meta.structures[b].tris || 0) - (meta.structures[a].tris || 0);
-        });
-      }
-      var cap = labelCap(), i;
-      if (selected) {
-        push(selected);
-        var ctx = byTris(partsContext().list || []);
-        for (i = 0; i < ctx.length && out.length < cap; i++) push(ctx[i]);
-      } else if (drillSys) {
-        var dl = byTris(sysStructs[drillSys] || []);
-        for (i = 0; i < dl.length && out.length < cap; i++) push(dl[i]);
-      } else {
-        meta.systems.forEach(function (s2) {
-          if (!sysVisible[s2.id]) return;
-          var sl = byTris(sysStructs[s2.id] || []);
-          for (var k = 0; k < sl.length && k < 2 && out.length < cap; k++) push(sl[k]);
-        });
-      }
-      return out;
-    }
-    function refreshLabels() {
-      if (!meta) return;
-      labelSet = labelsOn ? computeLabelSet() : [];
-      buildLabelDom();
-      updateLabelPos();
-    }
-    function buildLabelDom() {
-      var NS = 'http://www.w3.org/2000/svg';
-      while (lsvg.firstChild) lsvg.removeChild(lsvg.firstChild);
-      while (lchips.firstChild) lchips.removeChild(lchips.firstChild);
-      labelSet.forEach(function (uid) {
-        var ln = document.createElementNS(NS, 'line');
-        ln.setAttribute('class', 'b3-lline');
-        lsvg.appendChild(ln);
-        var dot = document.createElementNS(NS, 'circle');
-        dot.setAttribute('class', 'b3-ldot');
-        dot.setAttribute('r', '3');
-        lsvg.appendChild(dot);
-        var chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'b3-lchip';
-        chip.textContent = structName(meta.structures[uid]);
-        chip.setAttribute('data-k', uid);
-        chip.addEventListener('click', function () { select(uid, true); });
-        lchips.appendChild(chip);
-      });
-    }
-    var _v3 = null;
-    function displacedC(uid) {
-      var e = meta.structures[uid];
-      var c = e.c, o = structOff[uid];
-      if (!o) return c;
-      var gate = 1;
-      if (onlySys) {
-        var ss = selected && meta.structures[selected] ? meta.structures[selected].sys : null;
-        gate = (!ss || ss === e.sys) ? 1 : 0;
-      }
-      var k = U.uExplode.value * gate;
-      return [
-        c[0] + (o.a[0] * U.uMixA.value + o.b[0] * U.uMixB.value) * k,
-        c[1] + (o.a[1] * U.uMixA.value + o.b[1] * U.uMixB.value) * k,
-        c[2] + (o.a[2] * U.uMixA.value + o.b[2] * U.uMixB.value) * k
-      ];
-    }
-    function updateLabelPos() {
-      if (!labelSet.length || !cam) return;
-      var w = stageEl.clientWidth, hgt = stageEl.clientHeight;
-      if (!w || !hgt) return;
-      if (!_v3) _v3 = new THREE.Vector3();
-      var items = [];
-      labelSet.forEach(function (uid, i) {
-        var dc = displacedC(uid);
-        _v3.set(dc[0], dc[1], dc[2]).project(camera);
-        if (_v3.z > 1 || _v3.z < -1) return;
-        var x = (_v3.x * 0.5 + 0.5) * w, y = (-_v3.y * 0.5 + 0.5) * hgt;
-        if (x < -60 || x > w + 60 || y < -30 || y > hgt + 30) return;
-        items.push({ i: i, x: x, y: y, ly: y, side: x < w / 2 ? -1 : 1 });
-      });
-      /* de-overlap per side column: forward pass enforces the minimum
-         gap, backward pass pulls the column back inside the stage,
-         forward pass again restores gaps (columns are at most
-         labelCap/2 tall, far below the stage height, so this settles).
-         The gap is measured from a real chip: chip height is ~27px
-         (0.72rem font at the page's 1.65 line-height + padding +
-         border), so a fixed small gap would still overlap. */
-      var chipH = 24;
-      if (lchips.children.length && lchips.children[0].offsetHeight) {
-        chipH = lchips.children[0].offsetHeight;
-      }
-      var labelGap = chipH + 5;
-      [-1, 1].forEach(function (side) {
-        var col = items.filter(function (it) { return it.side === side; })
-          .sort(function (a, b) { return a.y - b.y; });
-        var gap = labelGap, prev = -1e9, i, lim;
-        col.forEach(function (it) {
-          it.ly = Math.max(it.y, prev + gap);
-          prev = it.ly;
-        });
-        lim = hgt - 14;
-        for (i = col.length - 1; i >= 0; i--) {
-          if (col[i].ly > lim) col[i].ly = lim;
-          lim = col[i].ly - gap;
-        }
-        prev = 10 - gap;
-        col.forEach(function (it) {
-          it.ly = Math.max(it.ly, prev + gap);
-          prev = it.ly;
-        });
-      });
-      var lines = lsvg.querySelectorAll('line');
-      var dots = lsvg.querySelectorAll('circle');
-      var chips = lchips.children;
-      var a;
-      for (a = 0; a < lines.length; a++) {
-        lines[a].style.display = 'none';
-        dots[a].style.display = 'none';
-        if (chips[a]) chips[a].style.display = 'none';
-      }
-      items.forEach(function (it) {
-        var ln = lines[it.i], dt = dots[it.i], chip = chips[it.i];
-        if (!ln || !chip) return;
-        chip.style.display = 'block';
-        var cw = chip.offsetWidth || 90, chh = chip.offsetHeight || 20;
-        var cx = it.side < 0 ? Math.max(4, it.x - 26 - cw) : Math.min(w - cw - 4, it.x + 26);
-        var cy = Math.max(4, Math.min(hgt - chh - 4, it.ly - chh / 2));
-        chip.style.left = cx + 'px';
-        chip.style.top = cy + 'px';
-        ln.style.display = '';
-        dt.style.display = '';
-        ln.setAttribute('x1', it.x); ln.setAttribute('y1', it.y);
-        ln.setAttribute('x2', it.side < 0 ? cx + cw : cx); ln.setAttribute('y2', cy + chh / 2);
-        dt.setAttribute('cx', it.x); dt.setAttribute('cy', it.y);
-      });
-    }
-    partsBtn.addEventListener('click', function () { toggleParts(); });
-    labelBtn.addEventListener('click', function () {
-      labelsOn = !labelsOn;
-      labelBtn.setAttribute('aria-pressed', labelsOn);
-      refreshLabels();
-      requestRender();
-    });
-    levelsEl.querySelectorAll('[data-lv]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        level = b.getAttribute('data-lv');
-        levelsEl.querySelectorAll('[data-lv]').forEach(function (x) {
-          x.classList.toggle('on', x === b);
-        });
-        lodTimer = 0;
-        refreshLabels();
-        startLoop();
-        requestRender();
-      });
-    });
-
     /* ---------- reset / fullscreen ---------- */
     function resetView() {
       soloKey = null; ghost = false;
-      explode = 0; explodeEl.value = 0;
-      explodeSpring.jump(0); U.uExplode.value = 0;
+      explode = 0; explodeEl.value = 0; U.uExplode.value = 0;
       framedExtent = 0;
-      /* full tool reset: hidden structures come back, the drill-down
-         is left, and every system is visible again. */
-      hiddenSet = {};
-      drillSys = null;
-      Object.keys(sysVisible).forEach(function (s2) { sysVisible[s2] = true; });
-      buildChips();
       paintAll();
-      renderCrumbs();
-      renderParts();
-      refreshLabels();
       animateCam(home.target.clone(), home.radius, home.theta, home.phi);
     }
     document.getElementById('b3reset').addEventListener('click', resetView);
@@ -1761,15 +1243,8 @@ window.Body3DViewer = (function () {
       });
       onlySysEl.textContent = pick(UI.onlySys);
       document.querySelector('.b3-sellbl').textContent = pick(UI.searchLbl);
-      partsBtn.textContent = pick(UI.parts);
-      labelBtn.textContent = pick(UI.labels);
-      levelsEl.setAttribute('aria-label', pick(UI.level));
-      levelsEl.querySelectorAll('[data-lv]').forEach(function (b) {
-        var lv = b.getAttribute('data-lv');
-        b.textContent = pick(lv === 'basic' ? UI.levelBasic : lv === 'adv' ? UI.levelAdv : UI.levelStd);
-      });
       if (meta) {
-        buildChips(); renderPicked(); renderCrumbs(); renderParts(); refreshLabels();
+        buildChips(); renderPicked();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
       }
     };
@@ -1803,7 +1278,7 @@ window.Body3DViewer = (function () {
           radius: (bodyBB[1][1] - bodyBB[0][1]) * 1.72, theta: 0, phi: 1.42
         };
         cam = { target: home.target.clone(), radius: home.radius, theta: home.theta, phi: home.phi };
-        buildChips(); renderPicked(); renderCrumbs();
+        buildChips(); renderPicked();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
         var queue = meta.systems.map(function (s2) { return s2.id; });
         queue.sort(function (a, b) { return (a === 'skin' ? 1 : 0) - (b === 'skin' ? 1 : 0); });
@@ -1838,7 +1313,7 @@ window.Body3DViewer = (function () {
       select: select,
       setExplode: function (v) {
         explode = v; explodeEl.value = Math.round(v * 100);
-        explodeSpring.set(v); requestRender();
+        U.uExplode.value = v * EXPLODE_MAX; requestRender();
       },
       setMode: function (m) {
         explodeMode = m; applyExplodeMix(); requestRender();
@@ -1848,26 +1323,6 @@ window.Body3DViewer = (function () {
         ctOn = !!on; buildChips(); paintAll();
       },
       resetView: resetView,
-      drillTo: drillTo,
-      hideStruct: hideStruct,
-      showStruct: showStruct,
-      setLabels: function (on) {
-        labelsOn = !!on;
-        labelBtn.setAttribute('aria-pressed', labelsOn);
-        refreshLabels();
-        requestRender();
-      },
-      setLevel: function (lv) {
-        if (['basic', 'std', 'adv'].indexOf(lv) < 0) return;
-        level = lv;
-        levelsEl.querySelectorAll('[data-lv]').forEach(function (x) {
-          x.classList.toggle('on', x.getAttribute('data-lv') === lv);
-        });
-        lodTimer = 0;
-        refreshLabels();
-        startLoop();
-      },
-      toggleParts: toggleParts,
       openFs: openFs, closeFs: closeFs,
       fps: function () { return fpsShown; },
       cam: function () {
@@ -1887,9 +1342,7 @@ window.Body3DViewer = (function () {
       },
       state: function () {
         return { selected: selected, soloKey: soloKey, ghost: ghost, explode: explode,
-          explodeCur: explodeSpring.x, mode: explodeMode, onlySys: onlySys, ctOn: ctOn, inFs: inFs,
-          hidden: Object.keys(hiddenSet).length, drillSys: drillSys,
-          labelsOn: labelsOn, labelCount: labelSet.length, level: level, partsOpen: partsOpen };
+          mode: explodeMode, onlySys: onlySys, ctOn: ctOn, inFs: inFs };
       },
       loaded: function () { return loadEl.style.display === 'none'; }
     };
