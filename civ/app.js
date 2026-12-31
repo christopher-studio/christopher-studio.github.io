@@ -106,7 +106,7 @@ function matchStage(n){ return curStage === "all" || n.stage === curStage; }
 function tileHTML(n){
   var st = has(n.id) ? (readSet.has(n.id) ? "read" : (isUnlocked(n) ? "open" : "lock")) : "soon";
   var art = has(n.id)
-    ? '<img loading="lazy" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plate&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
+    ? '<img loading="lazy" src="https://christopher-studio-assets.pages.dev/civ/img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plate&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
     : '<div class="plate">' + esc(nm(n).charAt(0)) + '</div>';
   var badge = '<span class="badge">' + sdot(n.stage) + esc(stageName[n.stage]) + '</span>';
   var lock = st === "lock" ? '<span class="lock">' + esc(T.lgLock) + '</span>' : (st === "soon" ? '<span class="lock">' + esc(T.lgSoon) + '</span>' : '');
@@ -180,7 +180,7 @@ var stack = [];
 function tierName(t){ return t==="product" ? T.tProduct : t==="mechanism" ? T.tMechanism : T.tPrinciple; }
 function detailHTML(n){
   var c = C[n.id];
-  var hero = c ? '<span class="afit civ-hero"><img class="heroimg" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'"></span>'
+  var hero = c ? '<span class="afit civ-hero"><img class="heroimg" src="https://christopher-studio-assets.pages.dev/civ/img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'"></span>'
                : '<div class="plateHero">' + esc(nm(n).charAt(0)) + '</div>';
   var meta = '<span>' + esc(T.stage) + ': ' + esc(stageName[n.stage]) + '</span><span>' + esc(T.branch) + ': ' + esc(branchName[n.branch]) + '</span><span>' + esc(T.tier) + ': ' + esc(tierName(n.tier)) + '</span><span>' + esc(T.diff) + ' ' + "★".repeat(n.diff) + '</span>';
   var h = '<div class="topbar"><button data-act="back"' + (stack.length ? '' : ' style="visibility:hidden" aria-hidden="true" tabindex="-1"') + '>' + esc(stack.length ? T.back : T.close) + '</button><span class="ttl">CIVILIZATION ROADMAP</span><button data-act="close">' + esc(T.close) + '</button></div>' +

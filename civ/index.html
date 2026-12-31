@@ -211,7 +211,7 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
   var stNm=st?(((window.CIV_STAGE_I18N||{})[lang]||{})[st[0]]||(lang==='ja'?st[1]:st[2])):null;
   box.querySelector('.dsub').textContent=(stNm?(stNm+' ・ '):'')+(tg||'');
   var ph=box.querySelector('.dph');
-  if(C[rec.id]){ var im=document.createElement('img'); im.src='img/'+rec.id+'.jpg'; im.alt=nm; im.onerror=function(){ ph.textContent=nm.charAt(0); }; ph.appendChild(im); }
+  if(C[rec.id]){ var im=document.createElement('img'); im.src='https://christopher-studio-assets.pages.dev/civ/img/'+rec.id+'.jpg'; im.alt=nm; im.onerror=function(){ ph.textContent=nm.charAt(0); }; ph.appendChild(im); }
   else ph.textContent=nm.charAt(0);
   box.hidden=false;
   box.addEventListener('click',function(){
