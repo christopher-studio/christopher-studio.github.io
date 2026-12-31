@@ -80,7 +80,6 @@ window.GAMES_DETAIL = {
    "g52512",
    "g52438"
   ],
-  "arcade": "pacman",
   "music": {
    "composer": "Toshio Kai, Shigeichi Ishimura",
    "track": "Start Music",
@@ -415,7 +414,37 @@ window.GAMES_DETAIL = {
   "adaptations": [],
   "study": [
    "serious-games"
-  ]
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 as 'Micropolis' (EA release, 2008)",
+    "ja": "「Micropolis」としてGNU GPL v3（EAが2008年に公開）"
+   },
+   "scope": {
+    "en": "The complete source of the original SimCity, released by EA in 2008 for the OLPC project under GPLv3 — with one famous condition: the GPL grant does not include the name 'SimCity', so the open version is called Micropolis. The simulation code is the 1989 original, ported and cleaned by Don Hopkins.",
+    "ja": "原典シムシティのソース一式。2008年にEAがOLPC計画のためにGPLv3で公開した——ただし有名な条件が一つ：GPLの許諾には「SimCity」の名称が含まれず、オープン版はMicropolisと名乗る。シミュレーションコードは1989年の原典で、ドン・ホプキンスが移植と整理を担った。"
+   },
+   "repo": "https://github.com/SimHacker/micropolis",
+   "fragment": {
+    "title": {
+     "en": "The name that isn't in the licence",
+     "ja": "ライセンスに含まれない名前"
+    },
+    "body": {
+     "en": "Micropolis is a licensing parable: EA freed the code but kept the trademark, so the free game needed a new name — the same name Maxis used internally before release. The tile-based cellular simulation underneath, where every map cell updates from its neighbours, remains a model of readable systems code.",
+     "ja": "Micropolisはライセンスの寓話だ。EAはコードを解放したが商標は保持したため、フリー版には新しい名前が必要だった——Maxisが発売前に内部で使っていた名前でもある。その下にあるタイル単位のセル型シミュレーションは、各マスが隣接セルから更新される、可読なシステムコードの手本であり続けている。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://www.micropolisweb.com/",
+    "note": {
+     "en": "Micropolis — the published code itself — running in the browser. Verified reachable 2026-12-30.",
+     "ja": "公開コードそのものであるMicropolisがブラウザで動作する。2026-12-30に到達確認済み。"
+    }
+   }
+  }
  },
  "g57277": {
   "summary": {
@@ -641,7 +670,37 @@ window.GAMES_DETAIL = {
     "inFilm": false
    }
   ],
-  "study": []
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (re-licensed 1999; first released 1997 under the Doom Source License)",
+    "ja": "GNU GPL v2（1999年に再ライセンス。当初は1997年にDoom Source Licenseで公開）"
+   },
+   "scope": {
+    "en": "The complete DOS DOOM source, first released by id Software on 23 December 1997 under a restrictive licence and re-released under GPL in 1999. Game data (the IWAD) is not included: the shareware WAD is freely redistributable, the registered game remains commercial. Appendix: the SNES version's source was released separately by its porter Randy Linden under GPLv3 in 2020 — console DOOM, squeezed into a Super FX cartridge, is its own rabbit hole.",
+    "ja": "DOS版DOOMのソース一式。1997年12月23日にid Softwareが制限付きライセンスで初公開し、1999年にGPLへ再ライセンスした。ゲームデータ（IWAD）は含まれない：シェアウェアWADは再配布可能、登録版は商業のまま。付記：SNES版のソースは移植者ランディ・リンデンが2020年にGPLv3で別途公開した——Super FXカートリッジに押し込まれたコンソール版DOOMは、それ自体が深い穴である。"
+   },
+   "repo": "https://github.com/id-Software/DOOM",
+   "fragment": {
+    "title": {
+     "en": "The source that taught a generation",
+     "ja": "一世代を教えたソース"
+    },
+    "body": {
+     "en": "DOOM's code — BSP rendering, the WAD file format, a demo-recording system that doubles as a determinism check — became the most-read game source in history: thousands of ports ('does it run DOOM?') all descend from this 1997 release. The WAD split, engine here and data there, is the architectural decision that made the porting culture possible.",
+     "ja": "DOOMのコード——BSP描画、WADファイル形式、決定性チェックを兼ねるデモ録画システム——は史上最も読まれたゲームソースになった。何千もの移植（「DOOMは動くか？」）は全てこの1997年の公開の子孫である。エンジンとデータを分けるWADの分離こそ、移植文化を可能にしたアーキテクチャ判断だった。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://silentspacemarine.com/",
+    "note": {
+     "en": "The shareware episode running in the browser on a WebAssembly port of the official DOOM code line — the shareware WAD is freely redistributable. Verified reachable 2026-12-30.",
+     "ja": "シェアウェア版エピソードが、公式DOOMコード系統のWebAssembly移植でブラウザ動作する——シェアウェアWADは再配布可能。2026-12-30に到達確認済み。"
+    }
+   }
+  }
  },
  "g27022": {
   "summary": {
@@ -982,7 +1041,36 @@ window.GAMES_DETAIL = {
    "note": "Bailey was Valve's lead composer/sound designer for Half-Life."
   },
   "adaptations": [],
-  "study": []
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "Valve SDK licence (custom, non-commercial mod terms)",
+    "ja": "Valve SDKライセンス（独自条件、非商用MOD条件）"
+   },
+   "scope": {
+    "en": "Partial release: Valve publishes the game code — the server and client DLL logic (monsters, weapons, rules) from the Half-Life SDK — but not the GoldSrc engine itself, which remains closed. The licence permits non-commercial mods for Half-Life owners, not open-source redistribution.",
+    "ja": "部分公開：Valveが公開しているのはHalf-Life SDKのゲームコード——サーバ／クライアントDLLのロジック（モンスター、武器、ルール）——であり、GoldSrcエンジン自体は非公開のまま。ライセンスはHalf-Life所有者による非商用MODを許すもので、オープンソース式の再配布ではない。"
+   },
+   "repo": "https://github.com/ValveSoftware/halflife",
+   "fragment": {
+    "title": {
+     "en": "The game half of GoldSrc",
+     "ja": "GoldSrcのゲーム側半分"
+    },
+    "body": {
+     "en": "What you can read is the behavioural layer: the AI schedules that make scientists cower and soldiers flank, the weapon code, the trigger logic behind the set pieces. What you cannot is the renderer and engine core — Half-Life is a window that opens exactly halfway, which is itself the lesson of this entry.",
+     "ja": "読めるのは振る舞いの層だ。科学者を怯えさせ、兵士に側面攻撃をさせるAIスケジュール、武器のコード、演出の背後のトリガーロジック。読めないのはレンダラとエンジン核——Half-Lifeはちょうど半分だけ開く窓であり、それ自体がこの項目の教訓である。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "No legal browser play route exists for Half-Life: the engine is closed and the game data is commercial, so no play link is listed.",
+     "ja": "Half-Lifeには合法的なブラウザプレイ導線が存在しない。エンジンは非公開でゲームデータは商業のため、導線は載せない。"
+    }
+   }
+  }
  },
  "g57607": {
   "summary": {
@@ -1313,7 +1401,36 @@ window.GAMES_DETAIL = {
    "note": ""
   },
   "adaptations": [],
-  "study": []
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "Source SDK licence (custom, non-commercial mod terms)",
+    "ja": "Source SDKライセンス（独自条件、非商用MOD条件）"
+   },
+   "scope": {
+    "en": "Partial release: the Source SDK 2013 contains Half-Life 2's game code (server and client logic) under Valve's SDK licence, but the Source engine itself ships only as binaries. As with Half-Life 1, the grant is for making mods, not open-source redistribution.",
+    "ja": "部分公開：Source SDK 2013にはHalf-Life 2のゲームコード（サーバ／クライアントのロジック）がValveのSDKライセンスで含まれるが、Sourceエンジン自体はバイナリのみの配布。初代と同様、許諾はMOD制作のためであり、オープンソース式の再配布ではない。"
+   },
+   "repo": "https://github.com/ValveSoftware/source-sdk-2013",
+   "fragment": {
+    "title": {
+     "en": "Game code without the engine",
+     "ja": "エンジンのないゲームコード"
+    },
+    "body": {
+     "en": "The SDK's split is the story of modern modding: Valve gives you everything that makes Half-Life 2 itself — NPC logic, vehicles, the gravity gun's game-side behaviour — while the engine stays a black box with an API. A generation of total conversions was built inside exactly that boundary.",
+     "ja": "SDKの分離は現代MODの物語だ。ValveはHalf-Life 2そのものを形作る全て——NPCロジック、乗り物、グラビティガンのゲーム側挙動——を渡し、エンジンはAPIを持つブラックボックスのままにする。一世代のトータルコンバージョンが、まさにその境界の内側で作られた。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "No legal browser play route: the engine is closed-source and the game is commercial, so no play link is listed.",
+     "ja": "合法的なブラウザプレイ導線はない。エンジンは非公開でゲームは商業のため、導線は載せない。"
+    }
+   }
+  }
  },
  "g56184": {
   "summary": {
@@ -1605,7 +1722,36 @@ window.GAMES_DETAIL = {
    "mda",
    "player-studies",
    "serious-games"
-  ]
+  ],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "MIT License (for the two official libraries only)",
+    "ja": "MITライセンス（公式ライブラリ2点のみ）"
+   },
+   "scope": {
+    "en": "Partial release of a special kind: Minecraft itself is closed source, but Mojang has open-sourced two of its real components — Brigadier, the command parser/dispatcher used by the game's command system, and DataFixerUpper, the data-migration library that upgrades old world saves. Both are MIT-licensed and genuinely used in the shipped game; everything else about Minecraft's code is unpublished.",
+    "ja": "特殊な部分公開：Minecraft本体は非公開だが、Mojangはその実部品2点をオープンソース化している——ゲームのコマンドシステムが使うコマンド解析／ディスパッチライブラリBrigadierと、旧ワールドセーブを移行するデータ変換ライブラリDataFixerUpper。どちらもMITライセンスで、出荷ゲームで実際に使われている。Minecraftのコードのそれ以外は未公開。"
+   },
+   "repo": "https://github.com/Mojang/brigadier",
+   "fragment": {
+    "title": {
+     "en": "Brigadier — the command tree",
+     "ja": "Brigadier —— コマンドツリー"
+    },
+    "body": {
+     "en": "Brigadier models commands as a tree of literal and argument nodes that parses, executes and — crucially — suggests completions as you type, which is why Minecraft's command line feels alive. It is a small, complete, production-grade parser library you can read in an afternoon, extracted from the biggest game in the world. DataFixerUpper, its sibling, applies the same rigour to migrating saved data between game versions.",
+     "ja": "Brigadierはコマンドをリテラルと引数のノードの木としてモデル化し、解析・実行し、そして決定的に、入力中の補完候補を提示する——Minecraftのコマンドラインが生きているように感じる理由。小さく、完全で、製品水準のパーサライブラリを午後いっぱいで読める、世界最大のゲームから抽出された部品。兄弟分のDataFixerUpperは、同じ厳密さをゲーム版間のセーブデータ移行に適用する。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Minecraft is a commercial, closed-source game; the published libraries are developer tools, not a playable route, so no play link is listed.",
+     "ja": "Minecraftは商業・非公開のゲームであり、公開ライブラリは開発者向け部品で遊べる導線ではないため、リンクは載せない。"
+    }
+   }
+  }
  },
  "g5538": {
   "summary": {
@@ -2622,7 +2768,36 @@ window.GAMES_DETAIL = {
    "note": "Track 1 of the Official Soundtrack, composed by Valve sound director Mike Morasky and performed by the Valve Studio Orchestra."
   },
   "adaptations": [],
-  "study": []
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "Source SDK licence (custom, non-commercial mod terms)",
+    "ja": "Source SDKライセンス（独自条件、非商用MOD条件）"
+   },
+   "scope": {
+    "en": "Partial release with a twist: in February 2025 Valve added Team Fortress 2's full game code — client and server — to the Source SDK 2013, so modders can build complete TF2-based games. The Source engine itself remains binary-only, and the licence is the SDK's non-commercial mod terms, not an open-source licence.",
+    "ja": "ひねりのある部分公開：2025年2月にValveはTeam Fortress 2のゲームコード全量（クライアントとサーバ）をSource SDK 2013へ追加し、MOD作者がTF2ベースの完全なゲームを作れるようにした。Sourceエンジン自体はバイナリのみのままで、ライセンスはSDKの非商用MOD条件であり、オープンソースライセンスではない。"
+   },
+   "repo": "https://github.com/ValveSoftware/source-sdk-2013",
+   "fragment": {
+    "title": {
+     "en": "A live game's code, handed over",
+     "ja": "現役ゲームのコードの引き渡し"
+    },
+    "body": {
+     "en": "TF2's 2025 code drop is unusual because the game is still running: Valve published the logic of a live service game — classes, weapons, game modes, the bot brains — while keeping the engine and the servers. It is the largest 'partial' in this atlas, and its boundary is drawn at the engine, exactly as with Half-Life 2.",
+     "ja": "TF2の2025年のコード公開が異例なのは、ゲームが現役だからだ。Valveはライブサービスゲームのロジック——クラス、武器、ゲームモード、ボットの頭脳——を公開し、エンジンとサーバは保持した。本図鑑で最大の「部分公開」であり、その境界はHalf-Life 2と全く同じくエンジンに引かれている。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Team Fortress 2 itself is free-to-play on Steam, but there is no browser play route and the published code requires the desktop SDK — so no play link is listed here.",
+     "ja": "Team Fortress 2自体はSteamで基本無料だが、ブラウザプレイ導線はなく、公開コードはデスクトップSDKを要するため、ここに導線は載せない。"
+    }
+   }
+  }
  },
  "g3272": {
   "summary": {
@@ -3526,5 +3701,2798 @@ window.GAMES_DETAIL = {
    }
   ],
   "study": []
+ },
+ "g58172": {
+  "summary": {
+   "en": "Two spaceships duel around a central star on MIT's PDP-1 — the first influential computer game, written in 1962 by Steve Russell and fellow hackers at MIT's Tech Model Railroad Club circle.",
+   "ja": "MITのPDP-1上で、中央の恒星の周りを2機の宇宙船が撃ち合う、1962年にスティーブ・ラッセルらMITのハッカーたちが作った、影響力を持った最初のコンピュータゲーム。"
+  },
+  "lens": {
+   "en": "A founding document of computing culture: real-time graphics, direct interactive control and a physics simulation (the star's gravity) running on a machine with 9K of memory. It spread from lab to lab with the PDP-1 itself, seeding hacker culture's idea that programs are shared and improved communally.",
+   "ja": "計算機文化の原点文書。9Kワードのメモリ上で、リアルタイム描画、直接操作、そして恒星の重力まで含む物理シミュレーションを回した。本体PDP-1と一緒に研究室から研究室へ広まり、「プログラムは共有し、みんなで改良する」というハッカー文化の原型をまいた。"
+  },
+  "fame": {
+   "en": "It defined what a computer game could be, inspired Nolan Bushnell's Computer Space and, through it, the arcade industry; its original code is preserved as a public-domain artifact.",
+   "ja": "「コンピュータゲームとは何か」を定義し、ノーラン・ブッシュネルの『コンピュータースペース』、ひいてはアーケード産業の源流になった。原典コードはパブリックドメインの文化財として保存されている。"
+  },
+  "memes": [],
+  "related": [
+   "g52444",
+   "g52394"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Spacewar!",
+   "note": "No composed music: the 1962 original makes do with the PDP-1's own noises. No composer credit exists."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Public domain (preserved by the Computer History Museum)",
+    "ja": "パブリックドメイン（Computer History Museum が保存）"
+   },
+   "scope": {
+    "en": "The complete original PDP-1 assembly source survives and is preserved as a public-domain historical artifact. It is the entire game — there was never a separate 'engine' or hidden data side.",
+    "ja": "PDP-1用アセンブリの原典ソース一式が現存し、パブリックドメインの歴史資料として保存されている。これがゲームの全てであり、別途エンジンや非公開データが存在したことはない。"
+   },
+   "repo": "https://www.masswerk.at/spacewar/",
+   "fragment": {
+    "title": {
+     "en": "The original code, still running",
+     "ja": "今も動く原典コードそのもの"
+    },
+    "body": {
+     "en": "The famous artifact here is not one function but the whole listing: a complete real-time game in PDP-1 assembly, including the gravity well that bends every shot. Because the code is public domain, emulators run the actual 1962 program rather than a remake.",
+     "ja": "ここで有名なのは特定の関数ではなく、リスト全体だ。弾道を曲げる重力井戸まで含む、完全なリアルタイムゲームがPDP-1アセンブリで書かれている。パブリックドメインのため、エミュレータはリメイクではなく1962年の実プログラムそのものを実行する。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://www.masswerk.at/spacewar/",
+    "note": {
+     "en": "The original 1962 code running on a PDP-1 emulator in the browser (masswerk). Verified reachable 2026-12-30.",
+     "ja": "ブラウザ上のPDP-1エミュレータで1962年の原典コードそのものが動作する（masswerk）。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g56681": {
+  "summary": {
+   "en": "A text simulation of the 1848 wagon journey west, written in BASIC in 1971 by Don Rawitsch and two fellow student teachers in Minnesota — the ancestor of the famous classroom game.",
+   "ja": "1848年の西部への幌馬車の旅をテキストで再現したシミュレーション。1971年にミネソタの教育実習生ドン・ラウィッチら3名がBASICで書いた、後の教室ゲームの祖先。"
+  },
+  "lens": {
+   "en": "An early serious game: a resource-management model of history — food, oxen, ammunition, disease — built for teaching, a decade before 'edutainment' had a name. Its publication as a magazine type-in listing also makes it a document of 1970s software sharing culture.",
+   "ja": "初期のシリアスゲーム。食料・牛・弾薬・病気という資源管理の形で歴史をモデル化した教育用ソフトで、「エデュテインメント」という言葉より10年早い。雑誌の打ち込みリストとして公開された点も、1970年代のソフト共有文化の記録になっている。"
+  },
+  "fame": {
+   "en": "The 1971 original was printed in full in Creative Computing magazine (May 1978); the later MECC versions became a rite of passage for a generation of American schoolchildren, and 'You have died of dysentery' entered the language.",
+   "ja": "1971年の原典は1978年5月号の『Creative Computing』誌に全リストが掲載された。後のMECC版はアメリカの学童の通過儀礼となり、「赤痢で死にました」は流行語になった。"
+  },
+  "memes": [],
+  "related": [
+   "g54172"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/The_Oregon_Trail_(1971_video_game)",
+   "note": "The 1971 original is a text-only teletype game with no music and no composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "serious-games"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "No formal licence — full BASIC listing published by the authors' side in Creative Computing (May 1978); reuse terms are not formally stated",
+    "ja": "正式なライセンス文なし — 作者側が1978年に『Creative Computing』誌へBASIC全リストを掲載。再利用条件は明文化されていない"
+   },
+   "scope": {
+    "en": "The complete 1971 BASIC source was published as a magazine type-in listing, so the whole game is readable. Because no modern licence statement exists, this atlas describes the code but does not reprint it beyond fair quotation.",
+    "ja": "1971年のBASICソース一式が雑誌の打ち込みリストとして公開され、ゲーム全体が読める状態にある。ただし現代的なライセンス文が存在しないため、本図鑑ではコードの解説に留め、引用範囲を超えた転載はしない。"
+   },
+   "fragment": {
+    "title": {
+     "en": "A whole game as a magazine listing",
+     "ja": "雑誌リストとしてのゲーム全体"
+    },
+    "body": {
+     "en": "The notable fragment is the form itself: a complete simulation — hunting sub-game, river crossings, random misfortunes — expressed in a few hundred lines of HP Time-Shared BASIC, printed for readers to type in by hand.",
+     "ja": "注目すべき断片はその「形」そのものだ。ハンティングのサブゲーム、川渡り、ランダムな災難まで含む完全なシミュレーションが、数百行のHP Time-Shared BASICで書かれ、読者が手で打ち込む前提で印刷された。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "No official browser port of the 1971 original was verified. Later commercial versions exist, but they are different code and are not linked here as 'the published code you can play'.",
+     "ja": "1971年原典の公式ブラウザ移植は確認できなかった。後の商業版は存在するがコードが別物であり、「公開コードが遊べる導線」としてはここに載せない。"
+    }
+   }
+  }
+ },
+ "g54997": {
+  "summary": {
+   "en": "Will Crowther's 1976 cave-exploration text game, expanded by Don Woods in 1977: the first text adventure, navigated entirely by typed two-word commands like GO NORTH and GET LAMP.",
+   "ja": "ウィル・クロウザーが1976年に作り、1977年にドン・ウッズが拡張した洞窟探検テキストゲーム。GO NORTH、GET LAMPのような2語コマンドだけで進む、最初のテキストアドベンチャー。"
+  },
+  "lens": {
+   "en": "The birth of interactive fiction and of the parser: a world modelled as rooms, objects and rules in data tables, interpreted by a small engine — a design that separates world data from code decades before data-driven design became doctrine. Crowther, a caver, modelled the map on Kentucky's real Mammoth Cave system.",
+   "ja": "インタラクティブフィクションとパーサの誕生。部屋・物・規則をデータテーブルとしてモデル化し、小さなエンジンが解釈する構造は、データ駆動設計が教義になる数十年前に「世界のデータ」と「コード」を分離していた。洞窟探検家だったクロウザーは、ケンタッキー州の実在のマンモス・ケーブをモデルにした。"
+  },
+  "fame": {
+   "en": "It consumed so much time on the early ARPANET that workplaces banned it; it directly inspired Zork and the founding of Infocom. Eric S. Raymond's Open Adventure (2017), made with Don Woods's cooperation, is the definitive modern edition of the source.",
+   "ja": "初期のARPANETで人々の時間を溶かし、職場で禁止令が出るほどだった。『ゾーク』とインフォコム創業の直接のきっかけでもある。ドン・ウッズ本人の協力を得たエリック・レイモンドの『Open Adventure』（2017）が、原典の決定版的な現代版。"
+  },
+  "memes": [],
+  "related": [
+   "g24072"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Colossal_Cave_Adventure",
+   "note": "A pure text game: no music, no composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "BSD 2-Clause (Open Adventure edition); the original circulated as public domain",
+    "ja": "BSD 2-Clause（Open Adventure版）。原典はパブリックドメインとして流通した"
+   },
+   "scope": {
+    "en": "The complete game — engine and cave data — is public. Open Adventure is Eric S. Raymond's forward-port of the final Crowther/Woods version (Adventure 2.5, 430 points), released in 2017 with the authors' blessing.",
+    "ja": "エンジンと洞窟データを含むゲーム全体が公開されている。Open Adventureは、クロウザー／ウッズ最終版（Adventure 2.5、430点満点）をエリック・レイモンドが現代化したもので、作者の承認を得て2017年に公開された。"
+   },
+   "repo": "https://gitlab.com/esr/open-adventure",
+   "fragment": {
+    "title": {
+     "en": "The world as data tables",
+     "ja": "データテーブルとしての世界"
+    },
+    "body": {
+     "en": "The landmark design is the split between a tiny verb-noun parser and large data tables describing rooms, travel connections and object behaviour. Later adventure engines — Infocom's Z-machine above all — industrialised exactly this architecture.",
+     "ja": "画期的なのは、小さな動詞＋名詞パーサと、部屋・移動接続・物の振る舞いを記述する巨大なデータテーブルへの分離だ。後のアドベンチャーエンジン、とりわけインフォコムのZ-machineは、まさにこの構造を工業化したものだった。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://www.boringbydesign.ca/adventure/",
+    "note": {
+     "en": "A JavaScript port of Open Adventure — the published code itself — playable in the browser. Verified reachable 2026-12-30.",
+     "ja": "公開コードそのものであるOpen AdventureのJavaScript移植がブラウザで遊べる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g55107": {
+  "summary": {
+   "en": "Michael Toy, Glenn Wichman and Ken Arnold's 1980 Unix dungeon crawler: randomly generated ASCII floors, permadeath, and one goal — the Amulet of Yendor. It named an entire genre: the roguelike.",
+   "ja": "マイケル・トイ、グレン・ウィッチマン、ケン・アーノルドが1980年にUnix向けに作ったダンジョン探索。ランダム生成のASCIIフロア、永久の死、そして目標はイェンダーのアミュレットただ一つ。「ローグライク」というジャンル名の由来。"
+  },
+  "lens": {
+   "en": "Procedural generation as design philosophy: the dungeon, items and even the identities of potions and scrolls are re-rolled every run, so knowledge lives in the player's head, not in a walkthrough. A foundational case study for generative systems and for difficulty through information scarcity.",
+   "ja": "設計思想としての手続き生成。ダンジョンもアイテムも、薬や巻物の正体まで毎回振り直されるため、知識は攻略本ではなくプレイヤーの頭の中に蓄積される。生成システムと「情報の欠乏による難しさ」の基礎的なケーススタディ。"
+  },
+  "fame": {
+   "en": "Passed hand to hand across university Unix systems, it defined a genre that now includes everything from NetHack to Hades; the restored original source is maintained by the roguelike preservation community.",
+   "ja": "大学のUnixシステムを人づてに広まり、後の『ネットハック』から『ハデス』までを含むジャンルを定義した。復元された原典ソースはローグライク保存コミュニティが維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g31819",
+   "g32613",
+   "g22512"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Rogue_(video_game)",
+   "note": "Terminal beeps only: no composed music and no composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "BSD-style licence",
+    "ja": "BSD系ライセンス"
+   },
+   "scope": {
+    "en": "The complete original source is available under a BSD-style licence; the preserved 5.4.4 line is the standard reference version, kept available through the roguelike restoration community.",
+    "ja": "原典ソース一式がBSD系ライセンスで入手可能。保存版5.4.4系統が標準的な参照版で、ローグライク復元コミュニティを通じて入手できる。"
+   },
+   "repo": "https://github.com/mikeyk730/Rogue-Collection",
+   "fragment": {
+    "title": {
+     "en": "The dungeon that rebuilds itself",
+     "ja": "毎回組み直されるダンジョン"
+    },
+    "body": {
+     "en": "The famous mechanism is the generator: rooms placed on a 3x3 grid, joined by corridors, with stairs, traps and treasure scattered by dice rolls — a few pages of C that produce a new game every run. Unidentified items complete the design: a red potion is never the same potion twice.",
+     "ja": "有名な仕組みは生成器だ。3x3の格子に部屋を置き、通路でつなぎ、階段・罠・宝をサイコロで散らす——数ページのC言語が、実行のたびに新しいゲームを生む。未鑑定アイテムの仕組みが設計を完成させている。赤い薬は二度と同じ薬ではない。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://fredygames.com/games/rogue/",
+    "note": {
+     "en": "Rogue 5.4.4 compiled from the preserved source to run in the browser. Verified reachable 2026-12-30.",
+     "ja": "保存された原典ソース（Rogue 5.4.4）をコンパイルしたブラウザ版。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g53811": {
+  "summary": {
+   "en": "David Braben and Ian Bell's 1984 space-trading game for the BBC Micro: an open universe of eight galaxies and 2,048 planets, wireframe 3D combat, and no set ending — a generation ahead of its hardware.",
+   "ja": "デイヴィッド・ブレイベンとイアン・ベルが1984年にBBC Micro向けに作った宇宙交易ゲーム。8つの銀河と2,048の惑星からなる開かれた宇宙、ワイヤーフレーム3D戦闘、そして決まった結末のなさ——ハードウェアより一世代先を行っていた。"
+  },
+  "lens": {
+   "en": "A masterclass in procedural generation and compression: entire galaxies are expanded from a short seed by a Fibonacci-style pseudo-random generator, so 2,048 described worlds fit in 32K. Also a landmark of simulation economics — prices, politics and piracy as interacting systems.",
+   "ja": "手続き生成と圧縮の教科書。短いシードからフィボナッチ式の疑似乱数生成で銀河全体を展開し、2,048の惑星の記述を32Kに収めた。価格・政治・海賊が相互作用するシステムとしてのシミュレーション経済学の金字塔でもある。"
+  },
+  "fame": {
+   "en": "It made the open-world space game a genre and influenced everything from Wing Commander to EVE Online. Co-author Ian Bell published the original source on his own site; heavily commented disassembly projects document every byte.",
+   "ja": "オープンワールド宇宙ゲームをジャンルとして成立させ、『ウィングコマンダー』から『EVE Online』まで影響を与えた。共同作者イアン・ベルが自身のサイトで原典ソースを公開し、詳細な注釈付き逆アセンブルプロジェクトが全バイトを文書化している。"
+  },
+  "memes": [],
+  "related": [
+   "g520304",
+   "g29742"
+  ],
+  "music": {
+   "composer": "Johann Strauss II",
+   "track": "The Blue Danube (docking sequence)",
+   "source": "https://en.wikipedia.org/wiki/Elite_(video_game)",
+   "note": "With a docking computer fitted, the game plays Strauss's Blue Danube as you dock — a nod to 2001: A Space Odyssey. The rest of the soundscape is procedural effects."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "No formal licence statement — source published personally by co-author Ian Bell; treat as all-rights-reserved for reuse",
+    "ja": "正式なライセンス文なし — 共同作者イアン・ベル本人が公開。再利用については権利留保として扱うこと"
+   },
+   "scope": {
+    "en": "Ian Bell published the original BBC Micro source on his own site, and the bbcelite projects document it exhaustively — but deliberately ship no licence file. This atlas therefore links and describes the code only; it does not reprint it.",
+    "ja": "イアン・ベルが自身のサイトでBBC Micro版の原典ソースを公開し、bbceliteプロジェクトが徹底的に文書化している。ただしライセンスファイルは意図的に置かれていない。そのため本図鑑ではリンクと解説に留め、転載はしない。"
+   },
+   "repo": "https://github.com/markmoxon/elite-source-code-bbc-micro-disc",
+   "fragment": {
+    "title": {
+     "en": "Galaxies from a seed",
+     "ja": "シードから生まれる銀河"
+    },
+    "body": {
+     "en": "The legendary fragment is the galaxy generator: a twisted Fibonacci sequence over a few seed bytes produces each planet's name, position, economy, government and tech level on demand. Nothing is stored — the universe is a function. (Described, not reprinted: the source carries no reuse licence.)",
+     "ja": "伝説の断片は銀河生成器だ。数バイトのシードに対するねじれたフィボナッチ数列が、惑星の名前・位置・経済・政体・技術レベルをその場で生成する。何も保存されていない——宇宙は関数なのだ。（再利用ライセンスがないため転載せず、解説のみとする。）"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "No browser port of the published source was verified as a play link. The original runs under BBC Micro emulators, but with no reuse licence on the source this atlas does not present a play route as an official-code route.",
+     "ja": "公開ソースのブラウザ移植で確認できた遊べる導線はない。原典はBBC Microエミュレータで動作するが、ソースに再利用ライセンスがないため、本図鑑では公式コードの導線として提示しない。"
+    }
+   }
+  }
+ },
+ "g31819": {
+  "summary": {
+   "en": "The 1987 successor to Hack, built by the volunteer DevTeam over the internet: a roguelike of unmatched systemic depth, where almost every object interacts with almost every other — still updated decades later.",
+   "ja": "1987年、『ハック』の後継としてボランティアのDevTeamがインターネット越しに作った作品。ほぼ全ての物がほぼ全ての物と相互作用する、比類のないシステム的深さのローグライクで、数十年経った今も更新が続く。"
+  },
+  "lens": {
+   "en": "Emergence as content: NetHack's hundreds of special-case interactions ('The DevTeam has thought of everything') form a living textbook of simulation design — and its development, coordinated by email and newsgroups, is an early monument of open-source collaboration.",
+   "ja": "コンテンツとしての創発。何百もの特殊ケース相互作用（「DevTeamは全てを考えた」）がシミュレーション設計の生きた教科書になっている。メールとニュースグループで調整されたその開発過程自体、オープンソース協働の初期の記念碑だ。"
+  },
+  "fame": {
+   "en": "One of the most influential games ever made: it defined the depth bar for roguelikes, and its spoilers, in-jokes and impossible deaths ('killed by a newt') are folklore. Source was public from the start.",
+   "ja": "史上最も影響力のあるゲームの一つ。ローグライクの深さの基準を定め、攻略情報や内輪ネタ、ありえない死に様（「イモリに殺された」）は伝説になった。ソースは当初から公開されていた。"
+  },
+  "memes": [],
+  "related": [
+   "g55107",
+   "g32613",
+   "g22512"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/NetHack",
+   "note": "No composed score: the classic game is text and optional sound effects. No composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "NetHack General Public License (NGPL)",
+    "ja": "NetHack General Public License（NGPL）"
+   },
+   "scope": {
+    "en": "The complete game has been developed in the open from the beginning under the NetHack General Public License. The code is the game — decades of accumulated interaction rules, monsters and special levels.",
+    "ja": "ゲーム全体が当初からNetHack General Public Licenseの下で公開開発されている。コードがゲームそのものであり、数十年分の相互作用ルール、モンスター、特殊階層が蓄積されている。"
+   },
+   "repo": "https://github.com/NetHack/NetHack",
+   "fragment": {
+    "title": {
+     "en": "'The DevTeam has thought of everything'",
+     "ja": "「DevTeamは全てを考えた」"
+    },
+    "body": {
+     "en": "The famous 'fragment' is the interaction matrix itself: dip a long sword in a fountain and it may become Excalibur; eat a floating eye and gain telepathy; a cockatrice corpse is a weapon, a hazard and a punchline. Each behaviour is a small, deliberate piece of code, and the source is where the folklore lives.",
+     "ja": "有名な「断片」は相互作用のマトリクスそのものだ。長剣を泉に浸せばエクスカリバーになりうるし、フローティング・アイを食べればテレパシーを得る。コカトリスの死体は武器であり、危険物であり、オチでもある。各挙動は意図的に書かれた小さなコードであり、伝説はソースの中に住んでいる。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://alt.org/nethack/",
+    "note": {
+     "en": "Play the official game in the browser via the alt.org public NetHack server's web interface. Verified reachable 2026-12-30.",
+     "ja": "公式ゲームをalt.orgの公開NetHackサーバーのWebインターフェース経由でブラウザプレイできる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g45957": {
+  "summary": {
+   "en": "Jordan Mechner's 1989 cinematic platformer for the Apple II: a prince with fluid, rotoscoped movement crosses trap-filled palaces within a strict 60-minute limit.",
+   "ja": "ジョーダン・メクナーが1989年にApple II向けに作ったシネマティック・プラットフォームゲーム。ロトスコープによる滑らかな動きの王子が、60分の制限時間内に罠だらけの宮殿を進む。"
+  },
+  "lens": {
+   "en": "Rotoscoping as data: Mechner filmed his brother running and jumping, traced the frames, and turned human motion into animation data — an early, rigorous example of motion capture thinking. The 6502 assembly that plays it back is a study in doing character animation on hardware with no sprites to spare.",
+   "ja": "データとしてのロトスコープ。メクナーは弟が走り跳ぶ姿を撮影してフレームをなぞり、人間の動きをアニメーションデータに変えた——モーションキャプチャ的発想の早期の厳密な実践だ。それを再生する6502アセンブリは、スプライトに余裕のないハードでキャラクターアニメーションを行う研究材料でもある。"
+  },
+  "fame": {
+   "en": "It founded the cinematic platformer and sold millions across ports. The Apple II source was thought lost for 22 years until the original floppies were found in Mechner's father's closet; he published it on GitHub in 2012.",
+   "ja": "シネマティック・プラットフォームゲームという分野を開き、移植を含め大ヒットした。Apple IIのソースは22年間失われたと思われていたが、メクナーの実家のクローゼットから元フロッピーが発見され、2012年に本人がGitHubで公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g1030"
+  ],
+  "music": {
+   "composer": "Francis Mechner",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)",
+   "note": "Music composed by Francis Mechner, the creator's father. No single signature track title is documented for the Apple II original."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Repository terms set by Jordan Mechner (non-commercial)",
+    "ja": "ジョーダン・メクナー本人が定めたリポジトリ条件（非商用）"
+   },
+   "scope": {
+    "en": "The complete Apple II (6502 assembly) source of the 1989 original, published by Mechner himself in 2012 under the repository's own non-commercial terms. It includes the animation data derived from his rotoscope footage.",
+    "ja": "1989年原典のApple II版（6502アセンブリ）ソース一式を、2012年にメクナー本人がリポジトリ独自の非商用条件で公開。ロトスコープ映像から作られたアニメーションデータも含まれる。"
+   },
+   "repo": "https://github.com/jmechner/Prince-of-Persia-Apple-II",
+   "fragment": {
+    "title": {
+     "en": "A brother's run, as data",
+     "ja": "弟の走りをデータに"
+    },
+    "body": {
+     "en": "The celebrated artifact is the movement data: frame-by-frame poses traced from video of David Mechner sprinting and leaping in white clothes, encoded as compact tables that the animation code sequences into runs, jumps and sword fights — the reason the Prince still moves like a person.",
+     "ja": "名高い成果物は動きのデータだ。白い服で疾走し跳躍するデイヴィッド・メクナーの映像からなぞられたコマごとのポーズが、コンパクトなテーブルとして符号化され、アニメーションコードがそれを走り・跳躍・剣戟へとつなぐ——王子が今も人のように動く理由である。"
+    }
+   },
+   "play": {
+    "kind": "reimplementation",
+    "note": {
+     "en": "Playable routes (such as SDLPoP) are clean-room reimplementations, NOT built from Mechner's published Apple II source — so no play link is presented as an official-code route. The published source itself is linked under Source above.",
+     "ja": "遊べる導線（SDLPoP等）はクリーンルーム再実装であり、メクナーが公開したApple IIソースから作られたものではない。そのため公式コードの導線としてはリンクを載せない。公開ソース自体は上の「公開先」から辿れる。"
+    }
+   }
+  }
+ },
+ "g32613": {
+  "summary": {
+   "en": "A Tolkien-inspired roguelike descended from UMoria: descend 100 floors of a procedurally generated dungeon to face Morgoth himself. Developed in the open since its first release, it became the trunk of the roguelike family tree.",
+   "ja": "UMoriaの系譜を引く、トールキン題材のローグライク。手続き生成のダンジョンを100階層降り、モルゴスその人に挑む。初公開以来オープンに開発され、ローグライク家系図の幹になった。"
+  },
+  "lens": {
+   "en": "A case study in long-lived open-source stewardship: hundreds of contributors, countless variants (ZAngband, ToME and more), and a full relicensing to GPL in 2006-07 that required tracking down every contributor — governance as much as code.",
+   "ja": "長命なオープンソース運営のケーススタディ。何百人もの貢献者、無数の変種（ZAngband、ToME等）を生み、2006〜07年には全貢献者の同意を取り付けてGPLへ再ライセンスした——コードと同じくらいガバナンスの物語でもある。"
+  },
+  "fame": {
+   "en": "Angband's variant explosion shaped the genre for a decade, and its town-and-dungeon loop influenced Diablo. The project still releases new versions today.",
+   "ja": "Angbandの変種爆発は10年にわたりジャンルを形作り、「町とダンジョン」のループは『ディアブロ』にも影響した。プロジェクトは今も新版を出し続けている。"
+  },
+  "memes": [],
+  "related": [
+   "g55107",
+   "g31819"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Angband_(video_game)",
+   "note": "The classic game has no composed score; sound is effects only. No composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (relicensed 2006-07 with all contributors' consent)",
+    "ja": "GNU GPL v2（2006〜07年に全貢献者の同意を得て再ライセンス）"
+   },
+   "scope": {
+    "en": "The complete game, developed in the open from the start and relicensed to GPLv2 once every contributor had agreed. The repository is the living game, not an archive dump.",
+    "ja": "ゲーム全体が当初から公開開発され、全貢献者の同意を経てGPLv2へ移行した。リポジトリはアーカイブの投げ捨てではなく、今も生きているゲームそのもの。"
+   },
+   "repo": "https://github.com/angband/angband",
+   "fragment": {
+    "title": {
+     "en": "The trunk of the family tree",
+     "ja": "家系図の幹"
+    },
+    "body": {
+     "en": "Angband's code is famous less for one function than for its role as a substrate: its dungeon generation, monster AI and item systems were copied, forked and mutated into dozens of variants, making the repository a fossil record of roguelike evolution.",
+     "ja": "Angbandのコードが有名なのは特定の関数よりも、その「基質」としての役割ゆえだ。ダンジョン生成、モンスターAI、アイテムシステムがコピー・分岐・変異して数十の変種を生み、このリポジトリはローグライク進化の化石記録になっている。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://angband.live/",
+    "note": {
+     "en": "Angband and its variants playable in the browser on angband.live, with live spectating. Verified reachable 2026-12-30.",
+     "ja": "angband.liveでAngbandと変種がブラウザで遊べ、観戦もできる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g35710": {
+  "summary": {
+   "en": "John Carmack's 1990 top-down dungeon shooter for Softdisk: a wizard blasting through the catacombs of Kieralon — and the direct ancestor of Catacomb 3-D and id Software's FPS revolution.",
+   "ja": "ジョン・カーマックが1990年にSoftdisk向けに作った見下ろし型ダンジョンシューター。魔法使いがキエラロンの地下墓地を撃ち進む——『Catacomb 3-D』とid SoftwareのFPS革命の直接の祖先。"
+  },
+  "lens": {
+   "en": "A bridge artifact in graphics history: the last step before texture mapping, where Carmack's team polished 2D tile scrolling and sprite combat to their limit just before rotating the camera into first person.",
+   "ja": "グラフィックス史の橋渡しとなる成果物。テクスチャマッピング前夜の作品で、カーマックたちは2Dタイルスクロールとスプライト戦闘を極限まで磨いた直後、カメラを一人称へと回転させた。"
+  },
+  "fame": {
+   "en": "Made by the future founders of id Software while at Softdisk; its sequels' technology became the foundation of Wolfenstein 3D. Flat Rock Software released the Catacomb series source under GPL in 2014.",
+   "ja": "後のid Software創業者たちがSoftdisk在籍時に制作。続編の技術が『ウルフェンシュタイン3D』の土台になった。Catacombシリーズのソースは2014年にFlat Rock SoftwareがGPLで公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g39725",
+   "g4005",
+   "g52884"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Catacomb_(video_game)",
+   "note": "No documented composer credit for the 1990 original; sound is minimal PC-speaker effects."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Flat Rock Software release, 2014)",
+    "ja": "GNU GPL v2（Flat Rock Softwareが2014年に公開）"
+   },
+   "scope": {
+    "en": "The complete source of the Catacomb series was released by Flat Rock Software under GPLv2 in June 2014, covering this game and its sequels.",
+    "ja": "Catacombシリーズのソース一式は、2014年6月にFlat Rock SoftwareがGPLv2で公開した。本作と続編群が対象に含まれる。"
+   },
+   "repo": "https://github.com/CatacombGames/CatacombAbyss",
+   "fragment": {
+    "title": {
+     "en": "The eve of the FPS",
+     "ja": "FPS前夜"
+    },
+    "body": {
+     "en": "The historical weight is in what the code is about to become: the same team's tile-and-sprite engine thinking, one design decision away from the raycasters. Read alongside Catacomb 3-D, it shows the exact moment 2D dungeon crawling turned into the first-person shooter.",
+     "ja": "歴史的な重みは、このコードが「何になろうとしているか」にある。同じチームのタイル＋スプライトエンジンの思考は、設計判断ひとつでレイキャスターへ届くところにいた。『Catacomb 3-D』と並べて読むと、2Dダンジョン探索が一人称シューターに変わる正確な瞬間が見える。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of the published source are desktop-focused; no browser port was verified, so no play link is listed.",
+     "ja": "公開ソースの移植はデスクトップ中心で、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g39725": {
+  "summary": {
+   "en": "id Software's 1991 first-person dungeon crawler: texture-mapped walls, a wizard's hand casting bolts in view — the technical dress rehearsal for Wolfenstein 3D, published through Softdisk's Gamer's Edge.",
+   "ja": "id Softwareが1991年に出した一人称ダンジョン探索。テクスチャマッピングされた壁、視界に映る魔法使いの手から放たれる魔法——『ウルフェンシュタイン3D』の技術的な予行演習で、SoftdiskのGamer's Edgeから刊行された。"
+  },
+  "lens": {
+   "en": "Texture mapping arrives in the home: mapping images onto raycast walls on a 286-class PC required rethinking rendering as incremental column drawing — the core trick that made early-90s FPS possible on modest hardware.",
+   "ja": "テクスチャマッピングの家庭への到来。286級PCでレイキャストした壁に画像を貼るには、描画を「列ごとの増分描画」として考え直す必要があった——90年代初頭のFPSを控えめなハードで可能にした核心の工夫。"
+  },
+  "fame": {
+   "en": "Together with Hovertank 3D it proved id's engine could do textured first-person worlds months before Wolfenstein 3D made them famous. Source released under GPL by Flat Rock Software in 2014.",
+   "ja": "『Hovertank 3D』と並び、idのエンジンがテクスチャ付き一人称世界を描けることを、『ウルフェンシュタイン3D』の数か月前に証明した。ソースは2014年にFlat Rock SoftwareがGPLで公開。"
+  },
+  "memes": [],
+  "related": [
+   "g35710",
+   "g4005",
+   "g52884"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Catacomb_3-D",
+   "note": "No clearly documented composer credit for the original release; sound design is minimal."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Flat Rock Software release, 2014)",
+    "ja": "GNU GPL v2（Flat Rock Softwareが2014年に公開）"
+   },
+   "scope": {
+    "en": "The complete Catacomb 3-D source, released with the rest of the Catacomb series by Flat Rock Software under GPLv2 in 2014.",
+    "ja": "Catacomb 3-Dのソース一式。2014年にシリーズ一括でFlat Rock SoftwareがGPLv2公開したものに含まれる。"
+   },
+   "repo": "https://github.com/CatacombGames/Catacomb3D",
+   "fragment": {
+    "title": {
+     "en": "Walls learn to wear pictures",
+     "ja": "壁が絵をまとう"
+    },
+    "body": {
+     "en": "The notable step beyond Hovertank 3D is in the renderer: vertical wall slices sampled from texture bitmaps instead of flat colours. That single change — texture-mapped raycasting running at playable speed — is the hinge between the 2D era and the FPS era.",
+     "ja": "『Hovertank 3D』を超えた一歩はレンダラにある。壁の縦スライスを単色でなくテクスチャ画像からサンプリングする。その一点——実用速度で動くテクスチャマッピング付きレイキャスティング——が、2D時代とFPS時代の蝶番になった。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of the published source are desktop-focused; no browser port was verified, so no play link is listed.",
+     "ja": "公開ソースの移植はデスクトップ中心で、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g4005": {
+  "summary": {
+   "en": "id Software's 1992 breakthrough: B.J. Blazkowicz escapes a Nazi castle in smooth first-person, texture-mapped corridors — the game that created the FPS genre and the shareware boom.",
+   "ja": "id Softwareの1992年の突破口。B.J.ブラスコヴィッチがナチスの城を一人称で脱出する。テクスチャマッピングの回廊を滑らかに進む感覚が、FPSというジャンルとシェアウェアブームを生んだ。"
+  },
+  "lens": {
+   "en": "Raycasting as applied mathematics: casting one ray per screen column against a grid map turns trigonometry into architecture at 70 frames per second on a 386. It is also the canonical case of shareware economics — the first episode free, the rest by mail order.",
+   "ja": "応用数学としてのレイキャスティング。画面の列ごとに1本の光線をグリッドマップへ投げることで、386上で三角関数が建築に変わる。シェアウェア経済の教科書的事例でもある——第1話は無料、続きは通販。"
+  },
+  "fame": {
+   "en": "It sold the FPS to the world, was banned in Germany for its Nazi imagery, and its engine licensed a wave of imitators. id released the source in 1995; it later moved under the GPL.",
+   "ja": "FPSを世界に売り込み、ナチスの図像ゆえにドイツで販売禁止にもなった。エンジンは多くの模倣作にライセンスされた。idは1995年にソースを公開し、後にGPLへ移行した。"
+  },
+  "memes": [],
+  "related": [
+   "g52884",
+   "g39725",
+   "g54491"
+  ],
+  "music": {
+   "composer": "Bobby Prince",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Wolfenstein_3D",
+   "note": "Score by Bobby Prince. No single canonical track title; the title theme adapts the Horst-Wessel-Lied, a historical Nazi anthem used as the enemy's music."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (source first released 1995, later placed under GPL)",
+    "ja": "GNU GPL v2（ソースは1995年に初公開、後にGPL化）"
+   },
+   "scope": {
+    "en": "The complete game and engine source, including Spear of Destiny, first released by id Software in July 1995 and later relicensed under GPLv2. Game data is separate: the shareware episode's data is freely redistributable, the registered episodes remain commercial.",
+    "ja": "『Spear of Destiny』を含むゲームとエンジンのソース一式。1995年7月にid Softwareが初公開し、後にGPLv2へ再ライセンスされた。ゲームデータは別扱いで、シェアウェア版エピソードのデータは再配布可能、登録版エピソードは商業のまま。"
+   },
+   "repo": "https://github.com/id-Software/wolf3d",
+   "fragment": {
+    "title": {
+     "en": "One ray per column",
+     "ja": "1列に1本の光線"
+    },
+    "body": {
+     "en": "The famous core is the raycaster: for each vertical column of the screen, walk a ray through the 64x64 grid until it hits a wall, then draw that column scaled by distance. Simple grid traversal (a DDA) plus fisheye correction made textured 3D a commodity — and the code became the reference implementation everyone learned from.",
+     "ja": "有名な核心はレイキャスターだ。画面の縦列ごとに、64x64グリッド内を光線が壁に当たるまで進め、距離で割り付けた列を描く。単純なグリッド走査（DDA）と魚眼補正の組み合わせがテクスチャ3Dを日用品に変え、このコードは皆が学ぶ標準実装になった。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://titogamer.com/arcade/wolfenstein-3d/",
+    "note": {
+     "en": "The official shareware v1.4 episode running in the browser on a GPL port of the original engine. Shareware data is freely redistributable; the full game remains commercial. Verified reachable 2026-12-30.",
+     "ja": "公式シェアウェアv1.4のエピソードが、原典エンジンのGPL移植でブラウザ動作する。シェアウェアデータは再配布可能で、完全版は商業のまま。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g520304": {
+  "summary": {
+   "en": "Toys for Bob's 1992 space epic: explore a living galaxy, negotiate with a dozen unforgettable alien species, and fight real-time ship duels — routinely named among the greatest games ever made.",
+   "ja": "Toys for Bobの1992年の宇宙叙事詩。生きた銀河を探索し、忘れがたい異星種族たちと交渉し、リアルタイムの艦船決闘を戦う——史上最高のゲームの一つに数えられ続ける。"
+  },
+  "lens": {
+   "en": "Systems-driven storytelling: a galaxy simulated as factions, resources and a ticking doomsday clock, with dialogue trees that reward curiosity over combat. Its open-source afterlife as The Ur-Quan Masters is a landmark of community preservation done with the creators' blessing.",
+   "ja": "システム駆動の物語。勢力・資源・刻々と進む破滅の時計としてシミュレートされた銀河と、戦闘より好奇心に報いる対話ツリー。『The Ur-Quan Masters』としてのオープンソースの余生は、制作者の祝福を受けたコミュニティ保存の金字塔だ。"
+  },
+  "fame": {
+   "en": "The 3DO version's source was released under GPL in 2002 and became The Ur-Quan Masters, a free, definitive edition maintained ever since — the model example of a source release done right.",
+   "ja": "3DO版のソースが2002年にGPLで公開され、『The Ur-Quan Masters』となった。無料の決定版として今も維持され続ける、ソース公開の模範例。"
+  },
+  "memes": [],
+  "related": [
+   "g53811",
+   "g4806"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Star_Control_II",
+   "note": "Music was crowdsourced through a contest and written in tracker (MOD) format by several composers, including Riku Nuottajärvi and Dan Nicholson; no single composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Code: GNU GPL v2 · Content: CC BY-NC-SA 2.5 (The Ur-Quan Masters)",
+    "ja": "コード：GNU GPL v2／コンテンツ：CC BY-NC-SA 2.5（The Ur-Quan Masters）"
+   },
+   "scope": {
+    "en": "The 3DO version's source was released by Toys for Bob in 2002 and developed openly as The Ur-Quan Masters: game code under GPLv2, the 3DO content (including the voice acting) under CC BY-NC-SA. The complete game is legally free.",
+    "ja": "3DO版のソースを2002年にToys for Bobが公開し、『The Ur-Quan Masters』として公開開発されている。ゲームコードはGPLv2、音声を含む3DO版コンテンツはCC BY-NC-SA。ゲーム全体が合法的に無料で入手できる。"
+   },
+   "repo": "https://sourceforge.net/projects/sc2/",
+   "fragment": {
+    "title": {
+     "en": "A galaxy in one codebase",
+     "ja": "1つのコードベースの中の銀河"
+    },
+    "body": {
+     "en": "What the source shows is how much was hand-built: the star map, the melee engine, the conversation system and the resource simulation are one integrated program, and the Ur-Quan Masters port keeps the original game's logic intact while replacing only the platform layer.",
+     "ja": "ソースが示すのは、手作りの度合いだ。星図、決闘エンジン、会話システム、資源シミュレーションが一つの統合プログラムであり、Ur-Quan Masters移植は原典のロジックをそのままに、プラットフォーム層だけを差し替えている。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://sc2.sourceforge.net/",
+    "note": {
+     "en": "The Ur-Quan Masters — the official-code port — is distributed free in full from the project site (code GPL, content CC BY-NC-SA). Site existence confirmed via the project's Wikipedia entry and download pages, 2026-12-30 (the site blocks automated fetchers).",
+     "ja": "公式コード移植『The Ur-Quan Masters』がプロジェクトサイトから完全版を無料配布している（コードはGPL、コンテンツはCC BY-NC-SA）。サイトの実在はWikipediaとダウンロードページで2026-12-30に確認（自動取得はサイト側で遮断される）。"
+    }
+   }
+  }
+ },
+ "g19166": {
+  "summary": {
+   "en": "Looking Glass's 1994 first-person immersive sim: wake on Citadel Station, fight the rogue AI SHODAN through a seamless 3D world of leaning, climbing and cyberspace — the blueprint for a genre.",
+   "ja": "Looking Glassの1994年の一人称没入シム。シタデル・ステーションで目覚め、暴走AI「SHODAN」と戦う。身体を傾け、よじ登り、サイバースペースへ潜る継ぎ目のない3D世界——ジャンルの設計図。"
+  },
+  "lens": {
+   "en": "The immersive sim's founding text: simulation-first design where physics, lighting and systems interact without scripting, and narrative is delivered through logs and environment. Its engine's true-3D slopes and bridges were years ahead of DOOM's.",
+   "ja": "没入シムの原典。物理・照明・システムがスクリプトなしに相互作用するシミュレーション第一の設計と、ログと環境で語る物語手法。そのエンジンの本物の3D斜面と橋は、DOOMより何年も先を行っていた。"
+  },
+  "fame": {
+   "en": "A slow seller that became one of the most cited influences in game design — Deus Ex, BioShock and Prey descend from it. Nightdive Studios released the Mac version's source under GPL in 2018.",
+   "ja": "売れ行きは緩やかだったが、ゲームデザインで最も引用される影響源の一つになった——『デウスエクス』『バイオショック』『Prey』がその子孫だ。Mac版のソースをNightdive Studiosが2018年にGPLで公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g4286",
+   "g4248"
+  ],
+  "music": {
+   "composer": "Greg LoPiccolo",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/System_Shock",
+   "note": "Adaptive electronic score by Greg LoPiccolo (with Tim Ries on sound); the music re-sequences itself by area and danger level, an early landmark of dynamic game audio."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (Nightdive Studios release, 2018)",
+    "ja": "GNU GPL v3（Nightdive Studiosが2018年に公開）"
+   },
+   "scope": {
+    "en": "The complete source of the Macintosh version, released by Nightdive Studios under GPLv3 in April 2018. It is the original Looking Glass code (the DOS version's source has not been released); the Shockolate port is built directly on it.",
+    "ja": "Macintosh版のソース一式を、2018年4月にNightdive StudiosがGPLv3で公開。Looking Glassの原典コードそのもの（DOS版のソースは未公開）。移植版Shockolateはこれを直接の母体とする。"
+   },
+   "repo": "https://github.com/interrupt/systemshock",
+   "fragment": {
+    "title": {
+     "en": "True 3D, before it was normal",
+     "ja": "当たり前になる前の、本物の3D"
+    },
+    "body": {
+     "en": "The code's reputation rests on its renderer and world model: sloped floors, rooms above rooms, variable-height sectors and a leaning, mantling player body — capabilities the industry would not standardise for years, all present in a 1994 codebase you can now read.",
+     "ja": "このコードの評判はレンダラと世界モデルにある。傾斜した床、部屋の上の部屋、高さの変わるセクター、身体を傾けよじ登るプレイヤー——業界が標準化するまで何年もかかった能力が、1994年のコードベースに全て揃い、今は読むことができる。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of the published source (Shockolate) are desktop applications requiring the original game data; no browser port was verified, so no play link is listed.",
+     "ja": "公開ソースの移植（Shockolate）はデスクトップアプリで原典データが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g17141": {
+  "summary": {
+   "en": "The 1994 sequel to Blake Stone: Aliens of Gold — agent Blake Stone fights Dr. Goldfire through texture-mapped corridors on the Wolfenstein 3D engine, with an automap and smarter guards.",
+   "ja": "『Blake Stone: Aliens of Gold』の1994年の続編。エージェント、ブレイク・ストーンがDr.ゴールドファイアと戦う。『ウルフェンシュタイン3D』エンジン上で、オートマップと賢くなった警備員を備えた。"
+  },
+  "lens": {
+   "en": "An engine-licensing case study: the same raycasting core as Wolfenstein 3D, stretched by a different team (JAM Productions) with new systems — evidence of how id's technology circulated through Apogee's orbit before 'middleware' was a word.",
+   "ja": "エンジンライセンスのケーススタディ。『ウルフェンシュタイン3D』と同じレイキャスティング核を、別チーム（JAM Productions）が新システムで引き延ばした。「ミドルウェア」という言葉の前に、idの技術がApogeeの周囲をどう循環したかの証拠。"
+  },
+  "fame": {
+   "en": "Released the same month as DOOM II, it was overshadowed — but Apogee released Planet Strike's source under GPL in 2013. The earlier Aliens of Gold source is lost, which is why only this sequel appears here.",
+   "ja": "『DOOM II』と同月発売で影に隠れたが、Apogeeが2013年にPlanet StrikeのソースをGPLで公開した。前作Aliens of Goldのソースは喪失・未公開のため、本図鑑に載るのは本作のみ。"
+  },
+  "memes": [],
+  "related": [
+   "g4005",
+   "g52884"
+  ],
+  "music": {
+   "composer": "Bobby Prince",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Blake_Stone:_Planet_Strike",
+   "note": "Score by Bobby Prince, continuing his work on Aliens of Gold. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Apogee release, 2013)",
+    "ja": "GNU GPL v2（Apogeeが2013年に公開）"
+   },
+   "scope": {
+    "en": "The complete Planet Strike source, released by Apogee under GPLv2 in July 2013. Note the asymmetry: the first game's (Aliens of Gold) source is lost and unpublished, so this release covers the sequel only. The BStone port maintains this codebase.",
+    "ja": "Planet Strikeのソース一式。2013年7月にApogeeがGPLv2で公開した。非対称性に注意：前作Aliens of Goldのソースは喪失・未公開であり、この公開は続編のみが対象。移植プロジェクトBStoneがこのコードベースを維持している。"
+   },
+   "repo": "https://github.com/bibendovsky/bstone",
+   "fragment": {
+    "title": {
+     "en": "The survivor of a pair",
+     "ja": "対のうち生き残った方"
+    },
+    "body": {
+     "en": "Planet Strike's code matters partly as an archival lesson: two sibling games, one source release. Features added over Wolfenstein 3D — the automap, teleporters, guards who play dead — survive in readable form because one 2013 upload happened; Aliens of Gold's versions of the same ideas do not.",
+     "ja": "Planet Strikeのコードの意味は半分はアーカイブの教訓だ。兄弟作2本にソース公開は1本。『ウルフェンシュタイン3D』から追加されたオートマップ、テレポーター、死んだふりをする警備員は、2013年のアップロードがあったから読める形で残った。Aliens of Gold側の同じ工夫は残っていない。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "The BStone port is a desktop application and needs the game data; no browser port was verified, so no play link is listed.",
+     "ja": "BStone移植はデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g21371": {
+  "summary": {
+   "en": "Raven Software's 1994 dark-fantasy FPS on a licensed DOOM engine: blast undead through gothic worlds with magical weapons, an inventory system and the ability to look up and down — firsts for the genre.",
+   "ja": "Raven Softwareが1994年にライセンス版DOOMエンジンで作ったダークファンタジーFPS。魔法の武器でアンデッドを薙ぎ倒し、ゴシックな世界を進む。アイテム所持システムと上下の視点移動はジャンル初だった。"
+  },
+  "lens": {
+   "en": "Engine licensing as creative leverage: Raven took id's renderer and spent its effort on game systems instead — inventory, flight, ambient sound, translucent effects. A model of how middleware shifts where innovation happens.",
+   "ja": "創造性の梃子としてのエンジンライセンス。Ravenはidのレンダラを借り、労力をゲームシステム側——所持品、飛行、環境音、半透明効果——に投じた。ミドルウェアが革新の起きる場所をどう移すかのモデル。"
+  },
+  "fame": {
+   "en": "A major shareware hit that made Raven's name. Its source was first released under a restrictive licence in 1999, then re-released under GPLv2 in 2008 after years of fan petitions.",
+   "ja": "シェアウェアの大ヒットでRavenの名を確立した。ソースは1999年に制限付きで公開され、ファンの長年の請願の末、2008年にGPLv2へ再公開された。"
+  },
+  "memes": [],
+  "related": [
+   "g21285",
+   "g52884"
+  ],
+  "music": {
+   "composer": "Kevin Schilder",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Heretic_(video_game)",
+   "note": "Score by Kevin Schilder, Raven's in-house composer for the series. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (re-released 2008; first released 1999 under a restrictive licence)",
+    "ja": "GNU GPL v2（2008年に再公開。1999年の初公開は制限付きライセンス）"
+   },
+   "scope": {
+    "en": "The complete game source (a modified DOOM engine plus Heretic's game code), re-released by Raven Software under GPLv2 in September 2008. Game data (the WAD) is not included: the shareware WAD is redistributable, the registered WAD remains commercial.",
+    "ja": "ゲームソース一式（改変版DOOMエンジン＋Hereticのゲームコード）を、2008年9月にRaven SoftwareがGPLv2で再公開。ゲームデータ（WAD）は含まれない：シェアウェアWADは再配布可能、登録版WADは商業のまま。"
+   },
+   "repo": "https://github.com/chocolate-doom/chocolate-doom",
+   "fragment": {
+    "title": {
+     "en": "DOOM, taught new tricks",
+     "ja": "DOOMに新しい芸を仕込む"
+    },
+    "body": {
+     "en": "The instructive reading is the diff against DOOM: an inventory layer, look-up/down shearing, wind and current sectors, and ambient sound hooks grafted onto id's codebase — a fossil of how a licensed engine gets bent toward a different game. The maintained Chocolate Doom line descends directly from this code.",
+     "ja": "読みどころはDOOMとの差分だ。所持品レイヤー、上下視点のシアリング、風と流れのあるセクター、環境音フックがidのコードベースに接ぎ木されている——ライセンスエンジンが別のゲームへ曲げられていく化石。保守が続くChocolate Doom系統はこのコードの直系である。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Browser engines exist for this code family, but they require the player's own WAD data and no hosted, verified play route was confirmed — so no play link is listed. The source ports themselves are desktop applications.",
+     "ja": "このコード系統のブラウザエンジンは存在するが、プレイヤー自身のWADデータが必要で、ホスト済みの確認できる導線は取れなかったためリンクは載せない。ソース移植自体はデスクトップアプリである。"
+    }
+   }
+  }
+ },
+ "g21285": {
+  "summary": {
+   "en": "Raven's 1995 sequel: three character classes, hub worlds that persist between levels, and puzzles spanning multiple maps — an FPS structured almost like an adventure game, on the DOOM engine.",
+   "ja": "Ravenの1995年の続編。3つのキャラクタークラス、レベル間を行き来できるハブワールド、マップをまたぐ謎解き——DOOMエンジン上で、ほとんどアドベンチャーゲームのような構造を持つFPS。"
+  },
+  "lens": {
+   "en": "Hub structure as information architecture: persistent world state across levels forced the engine to keep and restore multiple maps' worth of changes — an early lesson in state management that points toward the immersive sim and the modern open world.",
+   "ja": "情報アーキテクチャとしてのハブ構造。レベルをまたいで世界の状態を持続させるには、複数マップ分の変化を保持・復元する仕組みが要った——状態管理の早期の教訓であり、没入シムと現代のオープンワールドへの道筋でもある。"
+  },
+  "fame": {
+   "en": "Hexen's class system and hubs were widely praised and much imitated. Released alongside Heretic's source history: restrictive in 1999, GPLv2 in 2008.",
+   "ja": "クラスシステムとハブは広く称賛され、多く模倣された。ソースの履歴はHereticと共通で、1999年に制限付き、2008年にGPLv2で公開された。"
+  },
+  "memes": [],
+  "related": [
+   "g21371",
+   "g52884"
+  ],
+  "music": {
+   "composer": "Kevin Schilder",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Hexen:_Beyond_Heretic",
+   "note": "Score by Kevin Schilder. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (re-released 2008, together with Heretic)",
+    "ja": "GNU GPL v2（2008年にHereticと同時再公開）"
+   },
+   "scope": {
+    "en": "The complete Hexen source, re-released under GPLv2 in September 2008 alongside Heretic. It extends the Heretic/DOOM codebase with the class system, hub travel and the ACS scripting used for its puzzles. Game data is not included.",
+    "ja": "Hexenのソース一式。2008年9月にHereticと共にGPLv2で再公開された。Heretic／DOOMのコードベースに、クラスシステム、ハブ移動、謎解き用のACSスクリプトが拡張されている。ゲームデータは含まれない。"
+   },
+   "repo": "https://github.com/chocolate-doom/chocolate-doom",
+   "fragment": {
+    "title": {
+     "en": "Levels that remember",
+     "ja": "覚えているレベル"
+    },
+    "body": {
+     "en": "The signature mechanism is the hub: leaving a level archives its state — dead monsters stay dead, switches stay thrown — and a cluster of maps behaves as one persistent place. In the source you can watch a shooter engine grow save-state machinery it was never designed for.",
+     "ja": "看板の仕組みはハブだ。レベルを離れると状態が保管され——倒したモンスターは倒れたまま、スイッチは入ったまま——マップの群れが一つの持続する場所として振る舞う。ソースの中では、シューターエンジンが本来想定外だった状態保存機構を育てていく様子が見える。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "As with Heretic, ports are desktop applications needing the player's own WAD; no hosted, verified browser route was confirmed, so no play link is listed.",
+     "ja": "Hereticと同様、移植はデスクトップアプリで自身のWADが必要。ホスト済みの確認できるブラウザ導線は取れなかったためリンクは載せない。"
+    }
+   }
+  }
+ },
+ "g17139": {
+  "summary": {
+   "en": "Apogee's 1994 FPS on a heavily reworked Wolfenstein 3D engine: five commandos, ludicrous gibs, flying power-ups and level design that breaks every grid rule its engine was born with.",
+   "ja": "Apogeeの1994年のFPS。大改造された『ウルフェンシュタイン3D』エンジン上で、5人のコマンド、過激なゴア、空飛ぶパワーアップ、そしてエンジン本来のグリッドの規則を破り尽くすレベルデザイン。"
+  },
+  "lens": {
+   "en": "Design against the grid: ROTT's team (Tom Hall's 'Developers of Incredible Power') hid elevators, traps and verticality inside a strictly flat engine — a classic of constraint-driven design, where the tricks are the content.",
+   "ja": "グリッドに逆らう設計。ROTTのチーム（トム・ホールの「Developers of Incredible Power」）は、完全に平坦なエンジンの中に昇降機、罠、立体感を隠した——制約駆動設計の古典であり、裏技そのものがコンテンツになっている。"
+  },
+  "fame": {
+   "en": "Born as a Wolfenstein sequel (Wolfenstein II) before becoming its own game, it remains a cult favourite for its excess. Apogee released the source under GPL in 2002 — a Christmas present to the community.",
+   "ja": "ウルフェンシュタインの続編として生まれ、独自タイトルになった。過剰さゆえにカルト的な人気が続く。Apogeeは2002年にソースをGPLで公開した——コミュニティへのクリスマスプレゼントとして。"
+  },
+  "memes": [],
+  "related": [
+   "g28510",
+   "g52884"
+  ],
+  "music": {
+   "composer": "Lee Jackson",
+   "track": "Going Down the Fast Way",
+   "source": "https://en.wikipedia.org/wiki/Rise_of_the_Triad",
+   "note": "Score by Lee Jackson with contributions from Bobby Prince; 'Going Down the Fast Way' is the signature track."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 or later (Apogee release, 2002)",
+    "ja": "GNU GPL v2以降（Apogeeが2002年に公開）"
+   },
+   "scope": {
+    "en": "The complete game source, released by Apogee under the GPL on 20 December 2002. It documents the most heavily modified descendant of the Wolfenstein 3D engine. Game data remains commercial/shareware as originally distributed.",
+    "ja": "ゲームソース一式。2002年12月20日にApogeeがGPLで公開した。『ウルフェンシュタイン3D』エンジンの最も大改造された子孫の記録である。ゲームデータは従来どおり商業／シェアウェア扱い。"
+   },
+   "repo": "https://icculus.org/rott/",
+   "fragment": {
+    "title": {
+     "en": "An engine, bent double",
+     "ja": "限界まで曲げられたエンジン"
+    },
+    "body": {
+     "en": "ROTT's code is a catalogue of legal cheats: height tricks faked within a flat raycaster, 'touchplates' and springboards, shrooms mode, god mode, dog mode. Reading it shows a team treating engine limits as a design brief rather than a wall.",
+     "ja": "ROTTのコードは合法的な裏技のカタログだ。平坦なレイキャスター内での高さの偽装、「タッチプレート」と跳躍台、キノコモード、ゴッドモード、ドッグモード。エンジンの限界を壁でなく設計要件として扱うチームの姿が読める。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of the published source are desktop applications; no browser port was verified, so no play link is listed.",
+     "ja": "公開ソースの移植はデスクトップアプリで、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g29054": {
+  "summary": {
+   "en": "Bungie's 1995 Macintosh FPS sequel: serve the rampant AI Durandal across the ruins of Lh'owon, with ambient sounds, liquid media and terminal storytelling that made the Mac a gaming platform.",
+   "ja": "Bungieの1995年のMacintosh向けFPS続編。暴走AIデュランダルの下僕としてロウォンの廃墟を戦い、環境音、液体表現、端末で語る物語がMacをゲーム機にした。"
+  },
+  "lens": {
+   "en": "Environmental narrative before the term: Marathon's terminals deliver plot, lies and character through text inside an action game, while its engine pushed ambient sound and media (water, lava) as systems. The source's release seeded Aleph One, a two-decade community engine project.",
+   "ja": "用語が生まれる前の環境ナラティブ。Marathonの端末はアクションゲームの中で文章により物語・嘘・人物を届け、エンジンは環境音と媒体（水・溶岩）をシステムとして推し進めた。ソース公開は20年続くコミュニティエンジン計画Aleph Oneの種になった。"
+  },
+  "fame": {
+   "en": "The Marathon trilogy is the direct ancestor of Halo. Bungie released Marathon 2's source in 2000, and the Aleph One project has maintained and extended it ever since; Bungie later made the trilogy's data free.",
+   "ja": "Marathon三部作は『Halo』の直接の祖先。Bungieは2000年にMarathon 2のソースを公開し、Aleph Oneプロジェクトが以来維持・拡張を続けている。三部作のデータも後にBungieが無料化した。"
+  },
+  "memes": [],
+  "related": [
+   "g568345",
+   "g28448"
+  ],
+  "music": {
+   "composer": "Alexander Seropian",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Marathon_2:_Durandal",
+   "note": "Music by Bungie co-founder Alexander Seropian. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Bungie release, 2000)",
+    "ja": "GNU GPL v2（Bungieが2000年に公開）"
+   },
+   "scope": {
+    "en": "The complete Marathon 2 source, released by Bungie in January 2000 and developed since as Aleph One. The engine now also runs the other trilogy scenarios, whose data Bungie released for free.",
+    "ja": "Marathon 2のソース一式。2000年1月にBungieが公開し、以来Aleph Oneとして開発が続く。エンジンは三部作の他シナリオも実行でき、そのデータはBungieが無料公開している。"
+   },
+   "repo": "https://github.com/Aleph-One-Marathon/alephone",
+   "fragment": {
+    "title": {
+     "en": "The engine that outlived its platform",
+     "ja": "プラットフォームより長生きしたエンジン"
+    },
+    "body": {
+     "en": "Aleph One's quarter-century of maintenance is the story: the 1995 Macintosh codebase gained OpenGL rendering, internet multiplayer and modern operating systems while keeping the original games bit-compatible in behaviour — a reference for how to steward a released engine.",
+     "ja": "物語はAleph Oneの四半世紀の保守にある。1995年のMacintoshコードベースは、原典ゲームの挙動互換を保ったまま、OpenGL描画、インターネット対戦、現代OS対応を獲得していった——公開エンジンの育て方の手本。"
+    }
+   },
+   "play": {
+    "kind": "data-load",
+    "url": "https://alephone.lhowon.org/",
+    "note": {
+     "en": "Aleph One (the official-code engine) is a free desktop download, and Bungie released the trilogy scenario data for free — engine and data together play the full game legally at no cost. Verified reachable 2026-12-30.",
+     "ja": "公式コードのエンジンAleph Oneは無料のデスクトップ配布で、三部作のシナリオデータもBungieが無料公開している——エンジンとデータを合わせれば完全版が合法的に無料で遊べる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g32892": {
+  "summary": {
+   "en": "Crack dot Com's 1995 run-and-gun platformer: keyboard moves the body, the mouse aims the gun — a control scheme years ahead of its time, wrapped in some of the era's smoothest 2D lighting.",
+   "ja": "Crack dot Comの1995年のランナンドガン・プラットフォームゲーム。キーボードで身体を動かし、マウスで銃を狙う——時代を先取りした操作系と、当時屈指の滑らかな2Dライティング。"
+  },
+  "lens": {
+   "en": "Input design as the innovation: decoupling movement from aim created the twin-stick feel on a keyboard and mouse, and the game's Lisp-driven engine (a custom 'Clisp' layer) let designers script behaviour in a high-level language — data-driven design in 1995.",
+   "ja": "革新としての入力設計。移動と照準の分離が、キーボードとマウスでツインスティックの感触を生み、Lisp系の独自エンジン層（Clisp）が高水準言語での挙動記述を可能にした——1995年のデータ駆動設計。"
+  },
+  "fame": {
+   "en": "A shareware cult classic, remembered for its atmosphere and controls. Crack dot Com placed the source in the public domain, one of the freest releases in this entire collection.",
+   "ja": "シェアウェアのカルト的名作で、雰囲気と操作で記憶されている。Crack dot Comはソースをパブリックドメインに置いた——本図鑑全体でも最も自由な公開の一つ。"
+  },
+  "memes": [],
+  "related": [
+   "g27022"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Abuse_(video_game)",
+   "note": "No clearly documented composer credit for the original release."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Public domain",
+    "ja": "パブリックドメイン"
+   },
+   "scope": {
+    "en": "The complete source was placed in the public domain by Crack dot Com — no licence conditions at all. (The registered version's extra content was sold separately; the code itself is free.)",
+    "ja": "ソース一式をCrack dot Comがパブリックドメインに置いた——ライセンス条件は一切ない。（登録版の追加コンテンツは別途販売されたが、コード自体は自由である。）"
+   },
+   "repo": "https://github.com/Xenoveritas/abuse",
+   "fragment": {
+    "title": {
+     "en": "A Lisp heart in an action game",
+     "ja": "アクションゲームの中のLispの心臓"
+    },
+    "body": {
+     "en": "Under the shooter sits a Lisp interpreter: enemy behaviour, weapons and level logic are written in the engine's own Lisp dialect, compiled and hot-swappable in a way that anticipates modern scripting layers by years. The public-domain release makes the whole experiment free to study.",
+     "ja": "シューターの下にはLispインタプリタがいる。敵の挙動、武器、レベルの論理がエンジン独自のLisp方言で書かれ、現代のスクリプト層を何年も先取りする形でコンパイル・差し替え可能だった。パブリックドメイン公開により、この実験全体が自由に研究できる。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of the public-domain source are desktop-focused; no browser port was verified, so no play link is listed.",
+     "ja": "パブリックドメインのソースの移植はデスクトップ中心で、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g50313": {
+  "summary": {
+   "en": "Parallax Software's 1995 six-degrees-of-freedom shooter: pilot a ship through fully 3D mines where there is no up — the first FPS to let you move and turn in every direction.",
+   "ja": "Parallax Softwareの1995年の6自由度シューター。上下のない完全3Dの鉱山を船で飛ぶ——あらゆる方向への移動と回転を可能にした最初のFPS。"
+  },
+  "lens": {
+   "en": "True 3D as a data structure: Descent's world is built from connected cubes (a portal-rendered segment graph), not DOOM's 2.5D map — a different answer to the same problem, and a foundational text for spatial reasoning in code. Its robot AI and homing weapons complete the simulation.",
+   "ja": "データ構造としての本物の3D。Descentの世界はDOOMの2.5Dマップではなく、接続された立方体（ポータル描画のセグメントグラフ）でできている——同じ問題への別の答えであり、コードにおける空間推論の基礎文献。ロボットAIと誘導兵器がシミュレーションを完成させた。"
+  },
+  "fame": {
+   "en": "It made players genuinely motion-sick and genuinely free; 'Descent' became shorthand for full-3D movement. Parallax released the source in 1997 under a non-commercial licence, and the DXX-Rebirth line maintains it today.",
+   "ja": "プレイヤーを本当に酔わせ、本当に自由にした。「Descent」は完全3D移動の代名詞になった。Parallaxは1997年に非商用ライセンスでソースを公開し、DXX-Rebirth系統が今も維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g50311",
+   "g50504",
+   "g54491"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Descent_(video_game)",
+   "note": "MIDI soundtrack by several Interplay-associated composers (including Ken Allen and Brian Luzietti); no single composer credit."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Parallax Software licence (source-available, non-commercial, 1997)",
+    "ja": "Parallax Softwareライセンス（ソース公開・非商用、1997年）"
+   },
+   "scope": {
+    "en": "The complete source, released by Parallax in 1997 under its own non-commercial licence (not an open-source licence: study and modification are permitted, commercial use is not). DXX-Rebirth is the maintained port line built on it.",
+    "ja": "ソース一式を1997年にParallaxが独自の非商用ライセンスで公開（オープンソースライセンスではなく、研究と改変は可、商用利用は不可）。DXX-Rebirthはこれを母体とする保守移植系統。"
+   },
+   "repo": "https://github.com/dxx-rebirth/dxx-rebirth",
+   "fragment": {
+    "title": {
+     "en": "A world made of cubes",
+     "ja": "立方体でできた世界"
+    },
+    "body": {
+     "en": "The signature structure is the segment: the mine is a graph of deformed cubes, each face either solid or a doorway to the next cube. Rendering walks the graph through doorways (portals), and physics, AI and sound all reason over the same graph — one data structure carrying an entire 3D world.",
+     "ja": "看板の構造はセグメントだ。鉱山は変形した立方体のグラフであり、各面は壁か次の立方体への扉。描画は扉（ポータル）を辿ってグラフを歩き、物理・AI・音も同じグラフ上で推論する——一つのデータ構造が3D世界全体を担っている。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "DXX-Rebirth is a desktop port requiring the original game data; no browser port was verified, so no play link is listed.",
+     "ja": "DXX-Rebirthはデスクトップ移植で原典データが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g52815": {
+  "summary": {
+   "en": "Westwood's 1995 real-time strategy landmark: GDI versus the Brotherhood of Nod over a miracle resource, Tiberium — with full-motion video briefings and the genre's defining interface.",
+   "ja": "Westwoodの1995年のリアルタイムストラテジーの金字塔。奇跡の資源タイベリウムを巡るGDIとNodの戦い——実写映像のブリーフィングと、ジャンルを決定づけたインターフェース。"
+  },
+  "lens": {
+   "en": "Interface as genre: C&C's sidebar, context-sensitive cursor and drag-free unit commands turned RTS from a specialist hobby into a mass form. Underneath, its simulation of harvesting, production queues and fog of war is a tidy study in real-time systems under 1995 hardware limits.",
+   "ja": "ジャンルとしてのインターフェース。サイドバー、文脈依存カーソル、ドラッグ不要の部隊命令が、RTSを専門家の趣味から大衆の形へ変えた。内側では、採取・生産キュー・戦場の霧のシミュレーションが、1995年のハード制約下のリアルタイムシステムの端正な研究になっている。"
+  },
+  "fame": {
+   "en": "It sold millions and set the template Dune II had sketched. EA released the source of Tiberian Dawn and Red Alert under GPLv3 in 2020 alongside the Remastered Collection — a first for a major publisher.",
+   "ja": "大ヒットし、『デューンII』が描いた下絵を完成させた。EAは2020年、リマスター版と同時に本作と『レッドアラート』のソースをGPLv3で公開した——大手パブリッシャーとして初の試み。"
+  },
+  "memes": [],
+  "related": [
+   "g5163",
+   "g32716",
+   "g34973"
+  ],
+  "music": {
+   "composer": "Frank Klepacki",
+   "track": "Act on Instinct",
+   "source": "https://en.wikipedia.org/wiki/Command_%26_Conquer_(1995_video_game)",
+   "note": "Industrial-rock score by Frank Klepacki; 'Act on Instinct' is the signature track."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (EA release, 2020)",
+    "ja": "GNU GPL v3（EAが2020年に公開）"
+   },
+   "scope": {
+    "en": "The complete game source of Command & Conquer (Tiberian Dawn), released by EA under GPLv3 in 2020. The Remastered Collection's new assets are not part of the GPL grant; the release covers the original game's code.",
+    "ja": "『コマンド＆コンカー（Tiberian Dawn）』のゲームソース一式。2020年にEAがGPLv3で公開した。リマスター版の新規アセットはGPLの対象外であり、公開範囲は原典ゲームのコード。"
+   },
+   "repo": "https://github.com/electronicarts/CnC_Tiberian_Dawn",
+   "fragment": {
+    "title": {
+     "en": "A publisher opens the vault",
+     "ja": "パブリッシャーが金庫を開ける"
+    },
+    "body": {
+     "en": "The significance is institutional as much as technical: EA's 2020 release was arranged so the community could build on the actual production code — the same codebase the Remastered Collection itself used as its foundation, with the original comments and structure intact.",
+     "ja": "意味は技術面と同じくらい制度面にある。EAの2020年の公開は、コミュニティが実際製品コードの上に構築できるよう整えられた——リマスター版自体が土台に使ったのと同じコードベースで、原典のコメントと構造がそのまま残っている。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports and remasters are desktop products; no browser port of the published source was verified, so no play link is listed.",
+     "ja": "移植とリマスターはデスクトップ製品で、公開ソースのブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g5163": {
+  "summary": {
+   "en": "Westwood's 1996 alternate-history RTS: Einstein removes Hitler, the Soviet Union invades Europe, and the series gains its most beloved tone — half war epic, half pulp, all Klepacki.",
+   "ja": "Westwoodの1996年の歴史改変RTS。アインシュタインがヒトラーを消し、ソ連が欧州へ侵攻する。シリーズで最も愛される作風——半分は戦争叙事詩、半分はパルプ、そして全編クラパッキ。"
+  },
+  "lens": {
+   "en": "Counterfactual history as a game system: a single changed premise re-skins factions, technology and maps, showing how much of an RTS's identity lives in data and presentation rather than in its engine — the same engine as Tiberian Dawn, a different world.",
+   "ja": "ゲームシステムとしての反事実歴史。前提を一つ変えるだけで勢力・技術・マップが塗り替わり、RTSのアイデンティティの多くがエンジンでなくデータと演出に宿ることを示した——Tiberian Dawnと同じエンジンで、別の世界。"
+  },
+  "fame": {
+   "en": "Red Alert became the series' popular peak and a LAN-café staple. EA released its source with Tiberian Dawn's under GPLv3 in 2020; the community OpenRA project (a separate reimplementation) keeps its multiplayer alive.",
+   "ja": "シリーズの人気の頂点となり、LANカフェの定番になった。ソースは2020年にTiberian Dawnと共にGPLv3で公開。コミュニティのOpenRA（別途の再実装）が対戦を今に伝えている。"
+  },
+  "memes": [],
+  "related": [
+   "g52815",
+   "g32716",
+   "g34973"
+  ],
+  "music": {
+   "composer": "Frank Klepacki",
+   "track": "Hell March",
+   "source": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Red_Alert",
+   "note": "'Hell March' — boots, shouted commands and a riff — is one of the most recognised tracks in strategy games."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (EA release, 2020)",
+    "ja": "GNU GPL v3（EAが2020年に公開）"
+   },
+   "scope": {
+    "en": "The complete Red Alert game source, released by EA under GPLv3 in 2020 together with Tiberian Dawn. As with its sibling, the grant covers the original code, not the Remastered Collection's new assets.",
+    "ja": "レッドアラートのゲームソース一式。2020年にTiberian Dawnと共にEAがGPLv3で公開した。兄弟作と同様、対象は原典のコードであり、リマスター版の新規アセットは含まない。"
+   },
+   "repo": "https://github.com/electronicarts/CnC_Red_Alert",
+   "fragment": {
+    "title": {
+     "en": "Same engine, new history",
+     "ja": "同じエンジン、新しい歴史"
+    },
+    "body": {
+     "en": "Read against Tiberian Dawn, Red Alert's source is a lesson in how far data and rules changes carry a sequel: naval units, counter-intelligence, and a wholly different fiction run on a shared RTS core — the 1990s version of a total-conversion mod, shipped by the original studio.",
+     "ja": "Tiberian Dawnと並べて読むと、データとルールの変更が続編をどこまで運べるかの教材になる。海軍ユニット、防諜、全く異なるフィクションが共有のRTS核の上で動く——原典スタジオ自ら出荷した、90年代版トータルコンバージョンMOD。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "No browser port of the published source was verified. OpenRA is a from-scratch reimplementation, not the published code, so it is not presented as an official-code play route.",
+     "ja": "公開ソースのブラウザ移植は確認できなかった。OpenRAはゼロからの再実装であり公開コードではないため、公式コードの導線としては提示しない。"
+    }
+   }
+  }
+ },
+ "g54491": {
+  "summary": {
+   "en": "id Software's 1996 leap to true 3D: polygonal monsters, a dark fantasy-industrial world, Trent Reznor's soundscape, and networked deathmatch that launched esports and the modern FPS engine era.",
+   "ja": "id Softwareの1996年の真の3Dへの跳躍。ポリゴンのモンスター、ダークファンタジーと工業の世界、トレント・レズナーの音響、そしてeスポーツと現代FPSエンジン時代を開いたネットワーク対戦。"
+  },
+  "lens": {
+   "en": "Software rendering as computational geometry: Michael Abrash and John Carmack's Quake engine — BSP trees, PVS, lightmaps, perspective-correct texture mapping in assembly — is one of the most studied codebases in graphics. Its client-server netcode and the QuakeC scripting language founded the modding era.",
+   "ja": "計算幾何学としてのソフトウェア描画。マイケル・アブラッシュとジョン・カーマックのQuakeエンジン——BSPツリー、PVS、ライトマップ、アセンブリによる透視正確なテクスチャマッピング——はグラフィックス分野で最も研究されたコードベースの一つ。クライアント／サーバ型ネットコードとスクリプト言語QuakeCがMOD時代を開いた。"
+  },
+  "fame": {
+   "en": "Quake redrew the industry's technical map; its engine licensed a generation of games and its source, released under GPL in 1999, became the textbook from which thousands of programmers learned 3D.",
+   "ja": "Quakeは業界の技術地図を書き換えた。そのエンジンは一世代のゲームにライセンスされ、1999年にGPLで公開されたソースは、何千人ものプログラマが3Dを学んだ教科書になった。"
+  },
+  "memes": [],
+  "related": [
+   "g52884",
+   "g54492",
+   "g54718"
+  ],
+  "music": {
+   "composer": "Trent Reznor / Nine Inch Nails",
+   "track": "Quake Theme",
+   "source": "https://en.wikipedia.org/wiki/Quake_(video_game)",
+   "note": "Ambient-industrial score and sound design by Trent Reznor and Nine Inch Nails; the nailgun's ammo boxes carry the NIN logo."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (id Software release, 1999)",
+    "ja": "GNU GPL v2（id Softwareが1999年に公開）"
+   },
+   "scope": {
+    "en": "The complete Quake engine and game source (WinQuake/GLQuake line), released under GPLv2 in December 1999. Game data is separate: the shareware episode's PAK0.PAK is freely redistributable; the registered episodes remain commercial.",
+    "ja": "Quakeのエンジンとゲームソース一式（WinQuake／GLQuake系統）を1999年12月にGPLv2で公開。ゲームデータは別扱いで、シェアウェア版のPAK0.PAKは再配布可能、登録版エピソードは商業のまま。"
+   },
+   "repo": "https://github.com/id-Software/Quake",
+   "fragment": {
+    "title": {
+     "en": "The engine as textbook",
+     "ja": "教科書としてのエンジン"
+    },
+    "body": {
+     "en": "Quake's famous artifact is the whole architecture: a BSP-compiled world, precomputed visibility, surface caching and lightmaps, plus QuakeC — game logic compiled to bytecode and run in a sandbox, the direct ancestor of how games still separate engine from game code.",
+     "ja": "Quakeの名高い成果物はアーキテクチャ全体だ。BSPコンパイルされた世界、事前計算の可視判定、サーフェスキャッシュとライトマップ、そしてQuakeC——バイトコードにコンパイルされサンドボックスで動くゲームロジックは、エンジンとゲームコードを分ける現代の流儀の直接の祖先である。"
+    }
+   },
+   "play": {
+    "kind": "data-load",
+    "url": "https://qwasm.m-h.org.uk/",
+    "note": {
+     "en": "Qwasm — a WebAssembly port of id's original Quake engine — runs in the browser and loads PAK data files: supply the freely redistributable shareware PAK0.PAK (or your own registered data). Nothing is uploaded; data stays in your browser. Verified reachable 2026-12-30.",
+     "ja": "Qwasm（idの原典QuakeエンジンのWebAssembly移植）がブラウザで動作し、PAKデータファイルを読み込む。再配布可能なシェアウェア版PAK0.PAK（または自身の登録版データ）を指定する方式で、データはアップロードされずブラウザ内に留まる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g28510": {
+  "summary": {
+   "en": "3D Realms' 1996 FPS: a wisecracking hero in a recognisable Los Angeles of cinemas, bars and collapsing buildings — interactivity and attitude that DOOM didn't have, on Ken Silverman's sector-based Build engine.",
+   "ja": "3D Realmsの1996年のFPS。映画館、バー、崩れるビル——認識できるロサンゼルスを舞台に、毒舌ヒーローが暴れる。DOOMになかったインタラクティビティと態度を、ケン・シルバーマンのセクター型Buildエンジンで実現した。"
+  },
+  "lens": {
+   "en": "Sector geometry as a design language: Build's portal-linked 2.5D sectors, sloped floors and room-over-room tricks produced spaces that felt architectural rather than labyrinthine — and its editor shipped to players, seeding a generation of level designers.",
+   "ja": "設計言語としてのセクター形状。Buildのポータル連結型2.5Dセクター、傾斜床、部屋の上の部屋の裏技が生んだ空間は、迷宮というより建築だった。エディタがプレイヤーに同梱され、一世代のレベルデザイナーの種になった。"
+  },
+  "fame": {
+   "en": "'Come get some' made Duke a pop icon and a controversy magnet. The game code was released on 1 April 2003 under GPL (the Build engine itself under Ken Silverman's own licence terms).",
+   "ja": "「Come get some」でデュークはポップアイコンかつ論争の的になった。ゲームコードは2003年4月1日にGPLで公開された（Buildエンジン自体はケン・シルバーマン独自のライセンス条件）。"
+  },
+  "memes": [],
+  "related": [
+   "g54491",
+   "g17139"
+  ],
+  "music": {
+   "composer": "Lee Jackson",
+   "track": "Grabbag",
+   "source": "https://en.wikipedia.org/wiki/Duke_Nukem_3D",
+   "note": "Theme 'Grabbag' by Lee Jackson; in-game score by Jackson and Bobby Prince. Megadeth's cover of Grabbag is the version many fans know."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Game code: GNU GPL v2 (2003) · Build engine: Ken Silverman's Build licence",
+    "ja": "ゲームコード：GNU GPL v2（2003年）／Buildエンジン：ケン・シルバーマンのBuildライセンス"
+   },
+   "scope": {
+    "en": "The complete Duke Nukem 3D game code, released under GPL on 1 April 2003; the underlying Build engine is covered by its author's own licence rather than the GPL — a two-layer release worth reading carefully. EDuke32 is the maintained port built on this code. Game data remains commercial (a shareware episode was distributed freely).",
+    "ja": "デューク ニューケム 3Dのゲームコード一式。2003年4月1日にGPLで公開された。基盤のBuildエンジンはGPLでなく作者独自のライセンス——注意して読むべき二層構造の公開。EDuke32はこのコードを母体とする保守移植。ゲームデータは商業のまま（シェアウェア版エピソードは無料配布された）。"
+   },
+   "repo": "https://voidpoint.io/terminx/eduke32",
+   "fragment": {
+    "title": {
+     "en": "Sectors that pretend to be buildings",
+     "ja": "ビルを装うセクター"
+    },
+    "body": {
+     "en": "Build's party trick, visible throughout the source, is faking architecture: sectors stacked and slid over each other, mirrors, destructible walls and sprite bridges — a flat engine impersonating a city. The code shows how much of Duke's personality is renderer sleight of hand.",
+     "ja": "ソース全体に見えるBuildの十八番は、建築のふりをすることだ。セクターを重ねて滑らせ、鏡と破壊可能な壁とスプライトの橋——平坦なエンジンが都市を演じている。デュークの個性の多くがレンダラの目くらましであることがコードから分かる。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "EDuke32 and other ports are desktop applications requiring game data; no browser port of the published code was verified, so no play link is listed.",
+     "ja": "EDuke32等の移植はデスクトップアプリでゲームデータが必要。公開コードのブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g568345": {
+  "summary": {
+   "en": "The 1996 finale of Bungie's Marathon trilogy: fractured timelines, a dying sun's imprisoned elder god, and the series' most experimental storytelling — shipped with the Forge and Anvil editors for players.",
+   "ja": "BungieのMarathon三部作の1996年の完結編。砕けた時間軸、死にゆく太陽に囚われた古の神、そしてシリーズ最も実験的な物語——プレイヤー向けにForgeとAnvilのエディタが同梱された。"
+  },
+  "lens": {
+   "en": "Authoring tools as community infrastructure: shipping the same editors the studio used turned players into co-developers, and the scenario's branching, unreliable narration remains a reference for non-linear game writing.",
+   "ja": "コミュニティ基盤としての制作ツール。スタジオが使ったのと同じエディタの同梱は、プレイヤーを共同開発者に変えた。分岐し、信頼できない語り手を持つ本作の物語は、今も非線形のゲームライティングの参照点。"
+  },
+  "fame": {
+   "en": "Infinity's source followed Marathon 2's into the open in 2011 (GPLv3), completing the trilogy in Aleph One, which still runs all three games with their freely released data.",
+   "ja": "Infinityのソースは2011年にMarathon 2に続いてGPLv3で公開され、Aleph Oneの中で三部作が揃った。無料公開されたデータと共に今も全作が動作する。"
+  },
+  "memes": [],
+  "related": [
+   "g29054",
+   "g28448"
+  ],
+  "music": {
+   "composer": "Alexander Seropian",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Marathon_Infinity",
+   "note": "Music by Alexander Seropian. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (release, 2011)",
+    "ja": "GNU GPL v3（2011年に公開）"
+   },
+   "scope": {
+    "en": "The Marathon Infinity source, released under GPLv3 in 2011, completing the open release of the trilogy's code within the Aleph One project. Scenario data for the whole trilogy was released for free by Bungie.",
+    "ja": "Marathon Infinityのソース。2011年にGPLv3で公開され、Aleph Oneプロジェクト内で三部作のコード公開が完結した。三部作のシナリオデータはBungieが無料公開している。"
+   },
+   "repo": "https://github.com/Aleph-One-Marathon/alephone",
+   "fragment": {
+    "title": {
+     "en": "Editors in the box",
+     "ja": "箱の中のエディタ"
+    },
+    "body": {
+     "en": "Infinity's legacy in code is its toolchain: Forge (maps) and Anvil (physics and shapes) shipped with the game, so the community's scenarios were built with the studio's own instruments — an early, complete example of a modding ecosystem by design.",
+     "ja": "コードにおけるInfinityの遺産はツールチェーンだ。Forge（マップ）とAnvil（物理と形状）がゲームに同梱され、コミュニティのシナリオはスタジオ自身の道具で作られた——設計されたMODエコシステムの早期の完全な実例。"
+    }
+   },
+   "play": {
+    "kind": "data-load",
+    "url": "https://alephone.lhowon.org/",
+    "note": {
+     "en": "Aleph One (the official-code engine) is a free desktop download and Bungie released the trilogy data for free, so the full game plays legally at no cost. Verified reachable 2026-12-30.",
+     "ja": "公式コードのエンジンAleph Oneは無料のデスクトップ配布で、三部作のデータもBungieが無料公開しているため、完全版が合法的に無料で遊べる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g50311": {
+  "summary": {
+   "en": "The 1996 sequel: new weapons, the Guide-Bot, teleporting between star systems — and the same glorious disorientation, now with CD audio from industrial acts on the Vertigo soundtrack.",
+   "ja": "1996年の続編。新武器、ガイドボット、星系間の転送——そしてあの栄光の方向感覚喪失はそのままに、CD音源にはインダストリアル勢が参加した。"
+  },
+  "lens": {
+   "en": "Assistance as design: the Guide-Bot — an in-world agent that leads you to objectives — is an early answer to a problem true 3D created: players getting lost. It anticipates every companion and waypoint system since.",
+   "ja": "設計としての支援。目標まで案内する世界内のエージェント、ガイドボットは、本物の3Dが生んだ問題——プレイヤーの迷子——への早期の答えであり、後の全ての相棒・ウェイポイントシステムの先駆け。"
+  },
+  "fame": {
+   "en": "Descent II refined the formula and pushed the series to its commercial peak. Its source followed the first game's in 1999 under the same Parallax non-commercial licence.",
+   "ja": "Descent IIは方式を洗練し、シリーズを商業的な頂点へ押し上げた。ソースは1999年に初代と同じParallaxの非商用ライセンスで公開された。"
+  },
+  "memes": [],
+  "related": [
+   "g50313",
+   "g50504"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Descent_II",
+   "note": "CD audio features licensed industrial tracks (Type O Negative, Skinny Puppy's ohGr); the MIDI score is by Interplay-associated composers. No single composer credit."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Parallax Software licence (source-available, non-commercial, 1999)",
+    "ja": "Parallax Softwareライセンス（ソース公開・非商用、1999年）"
+   },
+   "scope": {
+    "en": "The complete Descent II source, released by Parallax in 1999 under the same non-commercial terms as the first game. DXX-Rebirth maintains both games' code today.",
+    "ja": "Descent IIのソース一式。1999年に初代と同じ非商用条件でParallaxが公開した。DXX-Rebirthが今は両作のコードを維持している。"
+   },
+   "repo": "https://github.com/dxx-rebirth/dxx-rebirth",
+   "fragment": {
+    "title": {
+     "en": "A bot that knows the way",
+     "ja": "道を知っているボット"
+    },
+    "body": {
+     "en": "The Guide-Bot is the code to read: a pathfinding agent navigating the same cube graph the renderer uses, reasoning about objectives in a world with no floor. It is an NPC companion implemented as pure spatial search — in 1996.",
+     "ja": "読むべきコードはガイドボットだ。レンダラが使うのと同じ立方体グラフを辿る経路探索エージェントが、床のない世界で目標について推論する——純粋な空間探索として実装されたNPCの相棒が、1996年にいた。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "DXX-Rebirth is a desktop port requiring the original game data; no browser port was verified, so no play link is listed.",
+     "ja": "DXX-Rebirthはデスクトップ移植で原典データが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g10665": {
+  "summary": {
+   "en": "Running With Scissors' 1997 isometric rampage: the Postal Dude, a small town, and a controversy that reached the US Senate — a game whose infamy is inseparable from its history.",
+   "ja": "Running With Scissorsの1997年の見下ろし型暴走ゲーム。ポスタル・デュードと小さな町、そして米上院にまで届いた論争——悪名と歴史が切り離せない作品。"
+  },
+  "lens": {
+   "en": "A censorship case study: POSTAL's reception — lawsuits from the US Postal Service over the name, bans, political condemnation — is primary-source material for studying games and moral panic. Its cheerful open-sourcing two decades later closes the arc.",
+   "ja": "検閲のケーススタディ。名称を巡る米郵政公社からの訴訟、販売禁止、政治的非難という受容史は、ゲームとモラルパニックを研究する一次資料そのもの。20年後の明るいオープンソース化が、その弧を閉じる。"
+  },
+  "fame": {
+   "en": "Few games are more notorious; fewer still ended up free. RWS released the source under GPLv2 in December 2016 and made the game itself freeware in 2019.",
+   "ja": "これほど悪名高いゲームは少なく、これほど自由になったゲームはもっと少ない。RWSは2016年12月にソースをGPLv2で公開し、2019年にはゲーム自体をフリーウェア化した。"
+  },
+  "memes": [],
+  "related": [
+   "g432"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Postal_(video_game)",
+   "note": "No clearly documented composer credit for the 1997 original."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Running With Scissors release, 2016)",
+    "ja": "GNU GPL v2（Running With Scissorsが2016年に公開）"
+   },
+   "scope": {
+    "en": "The complete POSTAL source, released under GPLv2 on 28 December 2016 (originally on Bitbucket, republished to the studio's official GitHub in 2024). The game itself later became freeware, though that is a separate grant from the code licence.",
+    "ja": "POSTALのソース一式。2016年12月28日にGPLv2で公開された（当初Bitbucket、2024年にスタジオ公式GitHubへ再掲載）。ゲーム自体も後にフリーウェア化されたが、それはコードのライセンスとは別の許諾である。"
+   },
+   "repo": "https://github.com/RWS-Studios/POSTAL-SourceCode",
+   "fragment": {
+    "title": {
+     "en": "The RSPiX engine, in the open",
+     "ja": "公開されたRSPiXエンジン"
+    },
+    "body": {
+     "en": "The release includes RWS's RSPiX engine layer under the game — the isometric renderer and sprite machinery that powered the rampage — making the package a complete, buildable time capsule of a small studio's 1997 technology.",
+     "ja": "公開には、ゲームの下にあるRWSのRSPiXエンジン層——見下ろし描画とスプライト機構——が含まれる。小さなスタジオの1997年の技術が、ビルド可能な完全なタイムカプセルとして残った。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports are desktop applications; the game itself is freeware on storefronts, but no browser port of the published source was verified, so no play link is listed.",
+     "ja": "移植はデスクトップアプリ。ゲーム自体はストアでフリーウェアだが、公開ソースのブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g54492": {
+  "summary": {
+   "en": "id Software's 1997 sequel in name only: a sci-fi war against the Strogg, coloured lighting, hardware acceleration as standard, and a deathmatch scene that professionalised competitive FPS.",
+   "ja": "id Softwareの1997年の名ばかりの続編。ストログとのSF戦争、色付きライティング、標準となったハードウェア加速、そして競技FPSを職業化したデスマッチシーン。"
+  },
+  "lens": {
+   "en": "The DLL game library: Quake II moved game logic into a separate compiled module (game.dll) with a clean API — the architecture that made total-conversion mods and a thousand variants practical, and a direct ancestor of modern engine/plugin splits.",
+   "ja": "DLL型ゲームライブラリ。Quake IIはゲームロジックをクリーンなAPIを持つ別モジュール（game.dll）へ移した——トータルコンバージョンMODと無数の変種を現実的にしたアーキテクチャであり、現代のエンジン／プラグイン分離の直接の祖先。"
+  },
+  "fame": {
+   "en": "Its engine powered a wave of licensed games, and its multiplayer defined an era. id released the source under GPL in 2001; the Yamagi Quake II port maintains it today.",
+   "ja": "そのエンジンはライセンス作品の波を駆動し、マルチプレイは一時代を定義した。idは2001年にソースをGPLで公開し、Yamagi Quake II移植が今も維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g54491",
+   "g54718",
+   "g18080"
+  ],
+  "music": {
+   "composer": "Sonic Mayhem",
+   "track": "Quad Machine",
+   "source": "https://en.wikipedia.org/wiki/Quake_II",
+   "note": "Industrial metal score by Sonic Mayhem (Sascha Dikiciyan); 'Quad Machine' is the signature track."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (id Software release, 2001)",
+    "ja": "GNU GPL v2（id Softwareが2001年に公開）"
+   },
+   "scope": {
+    "en": "The complete Quake II source (engine and game DLL), released under GPLv2 in December 2001. Game data is separate and remains commercial, except for the freely distributed shareware/demo package.",
+    "ja": "Quake IIのソース一式（エンジンとゲームDLL）を2001年12月にGPLv2で公開。ゲームデータは別扱いで商業のまま。ただしシェアウェア／デモパッケージは無料配布された。"
+   },
+   "repo": "https://github.com/id-Software/Quake-2",
+   "fragment": {
+    "title": {
+     "en": "Game logic in a DLL",
+     "ja": "DLLの中のゲームロジック"
+    },
+    "body": {
+     "en": "The instructive artifact is the boundary: engine on one side, game logic compiled into a replaceable module on the other, communicating through a small struct of function pointers. Modders could rewrite the game without the engine source — an API contract as a creative platform.",
+     "ja": "教材となる成果物はその境界だ。一方にエンジン、他方に差し替え可能なモジュールへコンパイルされたゲームロジックがあり、関数ポインタの小さな構造体で通信する。MOD作者はエンジンソースなしにゲームを書き換えられた——創造の基盤としてのAPI契約。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://qwasm2.m-h.org.uk/",
+    "note": {
+     "en": "Qwasm2 — a WebAssembly port of Yamagi Quake II (built on id's published source) — runs in the browser: it automatically fetches id's official shareware demo to play immediately, or loads PAK files from your own copy for the full game. Verified reachable 2026-12-30.",
+     "ja": "Qwasm2（idの公開ソースを母体とするYamagi Quake IIのWebAssembly移植）がブラウザで動作する。id公式シェアウェアデモを自動取得してすぐ遊べ、自身の製品版PAKを読み込めば完全版も遊べる。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g21357": {
+  "summary": {
+   "en": "Sir-Tech's 1999 turn-based tactics masterpiece: hire mercenaries with personalities, liberate a country sector by sector, and manage everything from marksmanship to morale. (This atlas entry covers the original game; RAWG's record is the Gold edition.)",
+   "ja": "Sir-Techの1999年のターン制タクティクスの傑作。個性ある傭兵を雇い、一国をセクターごとに解放し、射撃の腕から士気まで管理する。（本図鑑の項目は原典ゲームを扱う。RAWGのレコードはGold版。）"
+  },
+  "lens": {
+   "en": "Simulation density in tactics: JA2 models ballistics, stamina, personality clashes and a strategic economy over its tactical layer — two coupled simulations whose interaction is the game. Its source history is equally instructive: a partial, non-commercial release that a community project (Stracciatella) turned into a living codebase.",
+   "ja": "タクティクスにおけるシミュレーションの密度。JA2は弾道、スタミナ、性格の衝突、戦略経済を戦術層の上にモデル化した——連動する2つのシミュレーションの相互作用こそがゲーム。そのソース史も教材になる：部分・非商用の公開を、コミュニティ計画Stracciatellaが生きたコードベースに変えた。"
+  },
+  "fame": {
+   "en": "Routinely called the finest turn-based tactics game ever made. The source shipped with the Wildfire expansion in 2004 under a non-commercial licence; JA2-Stracciatella continues it openly today.",
+   "ja": "史上最高のターン制タクティクスと呼ばれ続ける。ソースは2004年に拡張版Wildfireへ同梱され非商用ライセンスで公開された。JA2-Stracciatellaが今も公開で継続している。"
+  },
+  "memes": [],
+  "related": [
+   "g324997"
+  ],
+  "music": {
+   "composer": "Kevin Manthei",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Jagged_Alliance_2",
+   "note": "Score by Kevin Manthei. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "SFI-SCLA (non-commercial, source bundled with Wildfire, 2004)",
+    "ja": "SFI-SCLA（非商用。2004年にWildfireへソース同梱）"
+   },
+   "scope": {
+    "en": "Partial release: the source was bundled with the Wildfire expansion in 2004 under the non-commercial SFI-SCLA licence — a substantial but not complete publication, and not an open-source licence. JA2-Stracciatella, the community continuation built on it, is developed in the open and is the practical way to read and run this code today.",
+    "ja": "部分公開：ソースは2004年に拡張版Wildfireへ同梱され、非商用のSFI-SCLAライセンスで公開された——相当量だが完全ではなく、オープンソースライセンスでもない。これを母体とするコミュニティ継続版JA2-Stracciatellaが公開開発されており、このコードを読み・動かす現実的な入口になっている。"
+   },
+   "repo": "https://github.com/ja2-stracciatella/ja2-stracciatella",
+   "fragment": {
+    "title": {
+     "en": "Mercenaries as data",
+     "ja": "データとしての傭兵"
+    },
+    "body": {
+     "en": "JA2's soul is in its mercenary data: dozens of fighters with stats, salaries, feuds and friendships, all expressed as data tables the tactics engine animates. The Stracciatella project's first work — externalising such data into readable formats — shows exactly where the game's character lives.",
+     "ja": "JA2の魂は傭兵データにある。能力値、給料、確執と友情を持つ何十人もの戦闘員が、戦術エンジンの動かすデータテーブルとして表現されている。Stracciatella計画の最初の仕事——そうしたデータの可読形式への外部化——が、このゲームの個性の宿る場所を正確に示している。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Stracciatella is a desktop application requiring the original game data; no browser port was verified, so no play link is listed.",
+     "ja": "Stracciatellaはデスクトップアプリで原典データが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g54718": {
+  "summary": {
+   "en": "id Software's 1999 multiplayer-only arena shooter: no campaign, just perfected movement, bots and netcode — the purest distillation of deathmatch, and a founding text of esports.",
+   "ja": "id Softwareの1999年のマルチプレイ専用アリーナシューター。キャンペーンはなく、完成された移動、ボット、ネットコードだけ——デスマッチの最も純粋な蒸留であり、eスポーツの原典の一つ。"
+  },
+  "lens": {
+   "en": "Numerical methods as folklore: Q3's engine contains the most famous five lines in game programming — the fast inverse square root — alongside bezier-curve surfaces and a virtual-machine architecture (QVM) that ran game logic in portable bytecode, years ahead of practice.",
+   "ja": "伝承としての数値計算。Q3のエンジンにはゲームプログラミング史上最も有名な5行——高速逆平方根——が、ベジェ曲面や、ゲームロジックを移植可能なバイトコードで動かす仮想マシン（QVM）という時代を先取りした設計と並んで収まっている。"
+  },
+  "fame": {
+   "en": "It defined competitive FPS for a decade and still anchors duel culture. id released the source under GPL in August 2005; ioquake3 has maintained it ever since.",
+   "ja": "競技FPSを10年定義し、今もデュエル文化の錨であり続ける。idは2005年8月にソースをGPLで公開し、ioquake3が以来維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g54491",
+   "g54492",
+   "g11859"
+  ],
+  "music": {
+   "composer": "Sonic Mayhem / Front Line Assembly",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Quake_III_Arena",
+   "note": "Score split between Sonic Mayhem and Front Line Assembly. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [
+   "esports"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (id Software release, 2005)",
+    "ja": "GNU GPL v2（id Softwareが2005年に公開）"
+   },
+   "scope": {
+    "en": "The complete Quake III Arena source, released under GPLv2 on 19 August 2005 at QuakeCon, and maintained since by the ioquake3 project. Game data (pak0.pk3) remains commercial; the demo data was distributed freely.",
+    "ja": "Quake III Arenaのソース一式。2005年8月19日にQuakeConでGPLv2公開され、以来ioquake3プロジェクトが維持している。ゲームデータ（pak0.pk3）は商業のまま。デモデータは無料配布された。"
+   },
+   "repo": "https://github.com/id-Software/Quake-III-Arena",
+   "fragment": {
+    "title": {
+     "en": "Q_rsqrt — the fast inverse square root",
+     "ja": "Q_rsqrt —— 高速逆平方根"
+    },
+    "body": {
+     "en": "Five lines that became legend: to normalise vectors thousands of times per frame, Q_rsqrt reinterprets a float's bits as an integer, subtracts a shifted version from the magic constant 0x5f3759df, and refines the result with one Newton iteration — accurate to within 0.2% at a fraction of the cost of a true square root. The original comment in the source asks the question everyone still asks. (Reprinted from the GPLv2 release, code/game/q_math.c.)",
+     "ja": "伝説になった5行。毎フレーム何千回もベクトルを正規化するため、Q_rsqrtは浮動小数点数のビットを整数として読み替え、魔法の定数0x5f3759dfからシフトした値を引、ニュートン法1回で仕上げる——真の平方根の何分の一かのコストで誤差0.2%以内。ソース内の原典コメントは、今も皆が抱く疑問をそのまま口にしている。（GPLv2公開版 code/game/q_math.c より転載。）"
+    },
+    "code": "float Q_rsqrt( float number )\n{\n\tlong i;\n\tfloat x2, y;\n\tconst float threehalfs = 1.5F;\n\n\tx2 = number * 0.5F;\n\ty  = number;\n\ti  = * ( long * ) &y;                       // evil floating point bit level hacking\n\ti  = 0x5f3759df - ( i >> 1 );               // what the fuck?\n\ty  = * ( float * ) &i;\n\ty  = y * ( threehalfs - ( x2 * y * y ) );   // 1st iteration\n//\ty  = y * ( threehalfs - ( x2 * y * y ) );   // 2nd iteration, this can be removed\n\n\treturn y;\n}",
+    "note": {
+     "en": "© id Software, GPLv2. The authorship of the trick predates Quake III (it circulated in graphics circles for years); id's release made it famous.",
+     "ja": "© id Software、GPLv2。この手法の起源はQuake IIIより古く（グラフィックス界隈で長年流通していた）、idの公開がそれを有名にした。"
+    }
+   },
+   "play": {
+    "kind": "data-load",
+    "url": "https://ioquake3.org/",
+    "note": {
+     "en": "ioquake3 — the maintained engine built on the published source — is a free desktop download; supply the pak0.pk3 from your own copy of Quake III Arena. A browser version (QuakeJS) also exists but was unreachable when checked on 2026-12-30, so it is not linked here.",
+     "ja": "公開ソースを母体とする保守エンジンioquake3は無料のデスクトップ配布。自身のQuake III Arena製品版からpak0.pk3を用意する方式。ブラウザ版QuakeJSも存在するが、2026-12-30の確認時に到達できなかったためここには載せない。"
+    }
+   }
+  }
+ },
+ "g50504": {
+  "summary": {
+   "en": "Outrage Entertainment's 1999 conclusion to the trilogy: indoor mines and outdoor terrain in one engine, a bigger arsenal, and the series' full-3D flight taken outdoors for the first time.",
+   "ja": "Outrage Entertainmentの1999年の三部作完結編。屋内の鉱山と屋外の地形を一つのエンジンに収め、武器を増やし、シリーズの完全3D飛行を初めて屋外へ持ち出した。"
+  },
+  "lens": {
+   "en": "A dual-world engine problem: Descent 3's Fusion engine renders portal-based interiors and heightfield terrain in the same frame — two spatial representations reconciled in one renderer, a neat case study in hybrid architecture. Its 2024 source release is also a model of rights-holder archaeology.",
+   "ja": "二つの世界のエンジン問題。Descent 3のFusionエンジンは、ポータル型の屋内とハイトフィールド地形を同じフレームに描く——2つの空間表現を1つのレンダラに統合した、ハイブリッドアーキテクチャの好例。2024年のソース公開は、権利関係の考古学の手本でもある。"
+  },
+  "fame": {
+   "en": "The trilogy's finale had a long afterlife in multiplayer. In April 2024 — 25 years after release — Kevin Bentley published the source under GPLv3 with the rights holders' approval, one of the newest releases in this collection.",
+   "ja": "三部作の完結編はマルチプレイで長く生き続けた。発売から25年の2024年4月、ケビン・ベントレーが権利者の承認を得てソースをGPLv3で公開した——本図鑑でも最新の公開の一つ。"
+  },
+  "memes": [],
+  "related": [
+   "g50313",
+   "g50311"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Descent_3",
+   "note": "No clearly documented single composer credit for the original release."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (release, 2024)",
+    "ja": "GNU GPL v3（2024年に公開）"
+   },
+   "scope": {
+    "en": "The complete Descent 3 source, published by Kevin Bentley under GPLv3 on 16 April 2024 with the approval of the rights holders. Game data remains commercial.",
+    "ja": "Descent 3のソース一式。2024年4月16日にケビン・ベントレーが権利者の承認を得てGPLv3で公開した。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/DescentDevelopers/Descent3",
+   "fragment": {
+    "title": {
+     "en": "Inside and outside, one engine",
+     "ja": "内と外、一つのエンジン"
+    },
+    "body": {
+     "en": "The Fusion engine's signature is the seam that isn't there: fly from a mine tunnel through a doorway into open sky without a load screen, while the renderer switches spatial models mid-flight. The source shows the bookkeeping that makes the illusion hold.",
+     "ja": "Fusionエンジンの看板は「継ぎ目のなさ」だ。ロード画面なしに鉱山のトンネルから扉を抜けて大空へ飛び出せ、その間にレンダラは空間モデルを切り替えている。幻想を成り立たせる帳簿付けがソースから読める。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Community ports are desktop-focused and require the game data; no browser port was verified, so no play link is listed.",
+     "ja": "コミュニティ移植はデスクトップ中心でゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g19705": {
+  "summary": {
+   "en": "Volition's 1999 space combat sim: capital ships kilometres long, beam weapons, and a campaign often called the genre's peak — a commercial disappointment that became a monument.",
+   "ja": "Volitionの1999年の宇宙戦闘シミュレーション。全長数キロの主力艦、ビーム兵器、そしてジャンルの頂点と呼ばれるキャンペーン——商業的には振るわなかったが記念碑になった。"
+  },
+  "lens": {
+   "en": "Scale as simulation: Freespace 2's engine juggles fighter dogfights and capital-ship broadside exchanges in one space, with a mission scripting system (SEXPs) expressive enough to stage a war. Its source release founded the FreeSpace Source Code Project, two decades of community engineering.",
+   "ja": "シミュレーションとしてのスケール。Freespace 2のエンジンは戦闘機のドッグファイトと主力艦の舷側砲撃を一つの空間でさばき、ミッション記述システム（SEXP）は戦争を演出できる表現力を持った。ソース公開は20年続くコミュニティ工学、FreeSpace Source Code Projectを生んだ。"
+  },
+  "fame": {
+   "en": "Critics adored it; shops didn't stock it; players never let it die. Volition released the source in 2002 under a non-commercial licence, and the SCP community has shipped hundreds of campaigns on it since.",
+   "ja": "批評家は絶賛し、店頭は扱わず、プレイヤーは死なせなかった。Volitionは2002年に非商用ライセンスでソースを公開し、SCPコミュニティは以来何百ものキャンペーンを生んでいる。"
+  },
+  "memes": [],
+  "related": [
+   "g29742",
+   "g53811"
+  ],
+  "music": {
+   "composer": "Dan Wentz",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/FreeSpace_2",
+   "note": "Score by Dan Wentz. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Volition licence (source-available, non-commercial, 2002)",
+    "ja": "Volitionライセンス（ソース公開・非商用、2002年）"
+   },
+   "scope": {
+    "en": "The complete source, released by Volition on 25 April 2002 under its own non-commercial licence (all rights reserved except as granted; commercial use excluded). The FreeSpace Source Code Project (FSOpen) has maintained and extended it ever since. The project's current code home has moved over the years, so this atlas links no repository rather than risk a wrong one.",
+    "ja": "ソース一式を2002年4月25日にVolitionが独自の非商用ライセンスで公開（許諾範囲外の権利は留保、商用利用は不可）。FreeSpace Source Code Project（FSOpen）が以来維持・拡張を続けている。コードの置き場は年々移転しているため、本図鑑では誤ったリンクを避けてリポジトリを載せない。"
+   },
+   "fragment": {
+    "title": {
+     "en": "SEXP — a war in expressions",
+     "ja": "SEXP —— 式で書かれた戦争"
+    },
+    "body": {
+     "en": "Freespace's mission language is the artifact: S-expressions (SEXPs) let designers script arrivals, orders and betrayals as composable logic, so the campaign's drama is data the engine evaluates. Modders have written entire new wars in it for twenty years.",
+     "ja": "成果物はFreespaceのミッション言語だ。S式（SEXP）により、設計者は出現・命令・裏切りを合成可能な論理として記述でき、キャンペーンのドラマはエンジンが評価するデータになる。MOD作者たちは20年間、これで新しい戦争を書き続けてきた。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "FSOpen is a desktop engine requiring the game data (sold cheaply on GOG); no browser port was verified, so no play link is listed.",
+     "ja": "FSOpenはデスクトップエンジンでゲームデータが必要（GOGで安価に販売）。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g29742": {
+  "summary": {
+   "en": "Relic's 1999 real-time strategy in full 3D space: a mothership, a fleet that persists between missions, and an exodus across the galaxy set to Barber's Adagio — the RTS leaves the ground plane forever.",
+   "ja": "Relicの1999年の完全3D宇宙リアルタイムストラテジー。母艦、ミッション間に存続する艦隊、そしてバーバーのアダージョに乗せた銀河の脱出行——RTSが地平面を永遠に離れた。"
+  },
+  "lens": {
+   "en": "Interface for three dimensions: Homeworld's camera and orders had to make 3D space legible to strategy players — the 'sensors manager', focus system and movement disc are a masterclass in usability for an extra dimension. Its persistent fleet is an early lesson in cross-mission state.",
+   "ja": "三次元のためのインターフェース。Homeworldのカメラと命令系は、3D空間をストラテジーのプレイヤーに読みやすくしなければならなかった——センサーマネージャ、フォーカス系、移動円盤は、次元が一つ増えるためのユーザビリティの教科書。存続する艦隊は、ミッションをまたぐ状態の早期の教訓でもある。"
+  },
+  "fame": {
+   "en": "It won strategy awards everywhere and redefined the genre's presentation. Relic released the source in 2003 under its non-commercial RDL licence; community ports (HomeworldSDL) descend from it.",
+   "ja": "ストラテジーの賞を総なめし、ジャンルの演出を再定義した。Relicは2003年に非商用のRDLライセンスでソースを公開し、コミュニティ移植HomeworldSDLがその系譜にある。"
+  },
+  "memes": [],
+  "related": [
+   "g19705",
+   "g52815"
+  ],
+  "music": {
+   "composer": "Paul Ruskay",
+   "track": "Adagio for Strings (Samuel Barber)",
+   "source": "https://en.wikipedia.org/wiki/Homeworld",
+   "note": "Original score by Paul Ruskay; the defining musical moment is Samuel Barber's Adagio for Strings, performed by choir, over the return to Kharak."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "Relic Developer Licence (RDL — non-commercial, 2003)",
+    "ja": "Relic Developer Licence（RDL・非商用、2003年）"
+   },
+   "scope": {
+    "en": "The complete source, released by Relic Entertainment in 2003 under the non-commercial Relic Developer Licence. The HomeworldSDL project is the maintained port line descended from this release. Game data remains commercial.",
+    "ja": "ソース一式を2003年にRelic Entertainmentが非商用のRelic Developer Licenceで公開。HomeworldSDLプロジェクトはこの公開を母体とする保守移植系統。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/HomeworldSDL/HomeworldSDL",
+   "fragment": {
+    "title": {
+     "en": "A fleet that remembers",
+     "ja": "覚えている艦隊"
+    },
+    "body": {
+     "en": "The code to read is the persistence: your fleet — every surviving ship, every resource — is serialised between missions, so losses in mission three are still losses in mission ten. That single design decision, visible in the save and mission-setup code, is why Homeworld feels like an exodus rather than a level list.",
+     "ja": "読むべきコードは永続性だ。艦隊——生き残った全艦、全資源——はミッション間で直列化され、3番目のミッションの損失は10番目でも損失のまま。その一つの設計判断が、保存とミッション構築のコードに見て取れ、Homeworldがレベル一覧でなく脱出行に感じられる理由になっている。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "HomeworldSDL is a desktop port requiring the original game data; no browser port was verified, so no play link is listed.",
+     "ja": "HomeworldSDLはデスクトップ移植で原典データが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g32700": {
+  "summary": {
+   "en": "Pumpkin Studios' 1999 RTS: rebuild a shattered world, and design your own units from researched parts — a commercial game that became a fully open-source project and is still actively developed.",
+   "ja": "Pumpkin Studiosの1999年のRTS。壊れた世界を再建し、研究した部品から自分のユニットを設計する——商業ゲームが完全なオープンソース計画になり、今も活発に開発されている。"
+  },
+  "lens": {
+   "en": "Modularity as content: the unit designer turns research into combinatorics — chassis × propulsion × weapon — so the tech tree generates the army. Its afterlife is the other lesson: a fan community petitioned the publisher into freeing the code, then maintained it for decades.",
+   "ja": "コンテンツとしてのモジュール性。ユニット設計は研究を組み合わせ論に変える——車体×推進×武器——技術ツリーが軍を生成する。その余生も教材だ。ファンコミュニティがパブリッシャーに働きかけてコードを解放させ、その後何十年も維持した。"
+  },
+  "fame": {
+   "en": "Eidos released the source in 2004 (completed under GPL in 2008) after a fan petition — one of the earliest publisher source releases — and the Warzone 2100 Project still ships new versions, free, today.",
+   "ja": "Eidosはファンの請願を受けて2004年にソースを公開し（2008年にGPL化が完了）、パブリッシャーによる最初期のソース公開の一つになった。Warzone 2100 Projectは今も無料で新版を出し続けている。"
+  },
+  "memes": [],
+  "related": [
+   "g52815",
+   "g32716"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Warzone_2100",
+   "note": "No clearly documented single composer credit for the original release."
+  },
+  "adaptations": [],
+  "study": [
+   "preservation"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Eidos release 2004; GPL completed 2008)",
+    "ja": "GNU GPL v2（Eidosが2004年に公開、2008年にGPL化完了）"
+   },
+   "scope": {
+    "en": "The complete game — code and data — released by Eidos in December 2004 and fully GPL by 2008. Uniquely in this collection, the whole game is free: the open-source project distributes the full playable game at no cost.",
+    "ja": "コードとデータを含むゲーム全体を、2004年12月にEidosが公開し、2008年までに完全GPL化された。本図鑑でも珍しく、ゲーム全体が無料——オープンソース計画が完全版を無償で配布している。"
+   },
+   "repo": "https://github.com/Warzone2100/warzone2100",
+   "fragment": {
+    "title": {
+     "en": "Design-a-unit, in code",
+     "ja": "コードの中のユニット設計"
+    },
+    "body": {
+     "en": "The signature system is the designer: units are not authored but assembled from researched components, so the balance of the whole game lives in component statistics and synergy rules in the data and code — a strategy game whose content is a combinatorial space.",
+     "ja": "看板システムは設計機だ。ユニットは作られるのではなく、研究済み部品から組み立てられる。ゲーム全体のバランスは部品の数値と相乗規則の中に宿り、データとコードにある——コンテンツが組み合わせ空間であるストラテジーゲーム。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://wz2100.net/",
+    "note": {
+     "en": "The full game is distributed free by the open-source project (code and data both GPL). Verified reachable 2026-12-30.",
+     "ja": "オープンソース計画が完全版を無料配布している（コードもデータもGPL）。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g34399": {
+  "summary": {
+   "en": "Microsoft Research's 2000 space sim: dozens of players fly fighters while one commander plays an RTS over them — two genres, one battlefield, years before its time.",
+   "ja": "Microsoft Researchの2000年の宇宙シミュレーション。何十人ものプレイヤーが戦闘機を操り、一人のコマンダーがその上でRTSをプレイする——2つのジャンル、1つの戦場。時代を何年も先取りした。"
+  },
+  "lens": {
+   "en": "Asymmetric multiplayer as systems design: Allegiance couples an RTS economy to a flight-sim battle in real time, so one player's build order is another's battlefield. Its release history — Shared Source in 2004, MIT licence in 2017 — is a rare complete journey from proprietary to permissive.",
+   "ja": "システム設計としての非対称マルチプレイ。AllegianceはRTSの経済とフライトシムの戦闘をリアルタイムに連動させ、一人の生産計画が別の誰かの戦場になる。その公開史——2004年にShared Source、2017年にMITライセンス——は、プロプライエタリから寛容なライセンスへの稀な完全な旅程。"
+  },
+  "fame": {
+   "en": "A commercial flop that critics loved and players refused to abandon: the community ran it for years, and Microsoft ultimately freed the code entirely under MIT in 2017.",
+   "ja": "商業的には失敗したが批評家に愛され、プレイヤーが手放さなかった。コミュニティが何年も運営し、Microsoftは2017年にコードをMITライセンスで完全に解放した。"
+  },
+  "memes": [],
+  "related": [
+   "g19705",
+   "g29742"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Allegiance_(video_game)",
+   "note": "No clearly documented single composer credit for the original release."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "MIT License (2017; originally Microsoft Shared Source, 2004)",
+    "ja": "MITライセンス（2017年。当初は2004年のMicrosoft Shared Source）"
+   },
+   "scope": {
+    "en": "The complete source, first released by Microsoft under a Shared Source licence in 2004 and relicensed to MIT in July 2017 — the most permissive terms in this collection. The Free Allegiance community maintains it.",
+    "ja": "ソース一式。当初2004年にMicrosoftがShared Sourceライセンスで公開し、2017年7月にMITライセンスへ移行した——本図鑑で最も寛容な条件。Free Allegianceコミュニティが維持している。"
+   },
+   "repo": "https://github.com/FreeAllegiance/Allegiance",
+   "fragment": {
+    "title": {
+     "en": "Two games, one simulation",
+     "ja": "2つのゲーム、1つのシミュレーション"
+    },
+    "body": {
+     "en": "The code's fascination is the seam: a real-time strategy layer (sectors, miners, constructors, tech) whose units are flown by human pilots in a flight-sim layer. The networking and simulation code has to keep both views of the same war consistent — a distributed-systems problem disguised as a game.",
+     "ja": "コードの魅力は継ぎ目にある。リアルタイムストラテジー層（セクター、採掘船、建設船、技術）のユニットを、フライトシム層で人間のパイロットが操る。ネットワークとシミュレーションのコードは、同じ戦争の2つの視点を一致させ続けなければならない——ゲームの姿をした分散システム問題。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "The community client is a desktop application; no browser port was verified, so no play link is listed.",
+     "ja": "コミュニティクライアントはデスクトップアプリで、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g22789": {
+  "summary": {
+   "en": "Croteam's 2001 arena FPS from Croatia: hundreds of enemies charge across open Egyptian plains at once — a small team's engine out-scaling the giants, at a budget price.",
+   "ja": "Croteamの2001年のクロアチア発アリーナFPS。何百もの敵が開けたエジプトの平原を一斉に突撃する——小さなチームのエンジンが巨人たちを規模で上回り、廉価で売られた。"
+  },
+  "lens": {
+   "en": "Engine economics: Serious Engine was built to render huge enemy counts and open spaces cheaply — and Croteam licensed it out, so the tech paid twice. A case study in how a small studio from a small country competed through tools rather than headcount.",
+   "ja": "エンジンの経済学。Serious Engineは膨大な敵数と開けた空間を安く描くために作られ、Croteamはそれをライセンス販売した——技術が二度稼いだ。小さな国の小さなスタジオが、人数でなく道具で競ったケーススタディ。"
+  },
+  "fame": {
+   "en": "A surprise hit that revived the horde shooter. Croteam released the Serious Engine 1 source under GPLv2 in March 2016 for the series' 15th anniversary.",
+   "ja": "ホードシューターを復活させた意外なヒット。Croteamはシリーズ15周年の2016年3月にSerious Engine 1のソースをGPLv2で公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g52884",
+   "g28510"
+  ],
+  "music": {
+   "composer": "Damjan Mravunac",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Serious_Sam:_The_First_Encounter",
+   "note": "Score by Damjan Mravunac, Croteam's long-serving composer. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Croteam release, 2016)",
+    "ja": "GNU GPL v2（Croteamが2016年に公開）"
+   },
+   "scope": {
+    "en": "The complete Serious Engine 1 source, covering The First and Second Encounters, released by Croteam under GPLv2 in March 2016. Game data remains commercial.",
+    "ja": "Serious Engine 1のソース一式（The First／Second Encounterを対象）を2016年3月にCroteamがGPLv2で公開。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/Croteam-official/Serious-Engine",
+   "fragment": {
+    "title": {
+     "en": "Hordes as an engine feature",
+     "ja": "エンジンの機能としての大群"
+    },
+    "body": {
+     "en": "The code is organised around the spectacle: enemy spawn logic, simple-but-fast pathing and rendering tuned for hundreds of simultaneous actors. The famous kamikaze's scream is audio; the achievement underneath it is bookkeeping — keeping a small army simulated on 2001 hardware.",
+     "ja": "コードは見世物を中心に組織されている。敵の出現ロジック、単純だが高速な経路探索、何百ものアクターを同時に描く調整。有名なカミカゼの叫びは音だが、その下の達成は帳簿付け——2001年のハードで小さな軍隊をシミュレートし続けること。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports of Serious Engine are desktop applications requiring game data; no browser port was verified, so no play link is listed.",
+     "ja": "Serious Engineの移植はデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g32611": {
+  "summary": {
+   "en": "FASA Studio's 2001 real-time tactics game of BattleTech mercenaries: no base building, just your lance of 'Mechs, mission by mission, in Microsoft's early-2000s PC line-up.",
+   "ja": "FASA Studioの2001年のリアルタイムタクティクス。バトルテックの傭兵たちが主人公で、基地建設はなく、ミッションごとに自分のランス（小隊）を率いる——Microsoftの2000年代初頭のPCラインナップの一角。"
+  },
+  "lens": {
+   "en": "A release-format experiment: Microsoft published the source in 2006 not as a game gesture but to demonstrate its XNA Build system — source code as documentation for a build pipeline. The release is famously incomplete (some outputs ship only as built files), which makes it a lesson in what 'source release' can and cannot mean.",
+   "ja": "公開形式の実験。Microsoftが2006年にソースを公開したのはゲームへの敬意からではなく、XNA Buildシステムの実演のため——ビルドパイプラインのドキュメントとしてのソースコード。公開は有名なことに不完全で（一部の成果物はビルド済みファイルのみ同梱）、「ソース公開」が意味しうること・しないことの教訓になっている。"
+  },
+  "fame": {
+   "en": "The last of the classic MechCommander line. Its 2006 Shared Source release was one of Microsoft's earliest game-source publications; community projects still build on it.",
+   "ja": "古典MechCommander系統の最後の作品。2006年のShared Source公開はMicrosoftの最初期のゲームソース公開の一つで、コミュニティ計画が今もこれを土台にしている。"
+  },
+  "memes": [],
+  "related": [
+   "g29742",
+   "g52815"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/MechCommander_2",
+   "note": "No clearly documented single composer credit for the original release."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "Microsoft Shared Source Limited Permissive License (2006)",
+    "ja": "Microsoft Shared Source Limited Permissive License（2006年）"
+   },
+   "scope": {
+    "en": "Partial release: Microsoft published most of the source and assets in August 2006 to demonstrate XNA Build, under the Shared Source Limited Permissive License — but the documentation itself warns that source files are not provided for every output file (some ship only as built binaries), and networking support is excluded. Mirrors of the release circulate on GitHub.",
+    "ja": "部分公開：Microsoftは2006年8月にXNA Buildの実演としてソースとアセットの大半をShared Source Limited Permissive Licenseで公開した。ただしドキュメント自体が警告するとおり、全ての成果物にソースファイルが付くわけではなく（一部はビルド済みバイナリのみ）、ネットワーク対応も含まれない。公開物のミラーがGitHub上に流通している。"
+   },
+   "repo": "https://github.com/osgcc/mechcommander2",
+   "fragment": {
+    "title": {
+     "en": "Source as a build-system demo",
+     "ja": "ビルドシステムのデモとしてのソース"
+    },
+    "body": {
+     "en": "Uniquely here, the interesting artifact includes the project files: the release was arranged to showcase how a 1GB commercial codebase is organised for a build system — solution structure, asset pipelines and all — as much as how the game itself works.",
+     "ja": "本図鑑で唯一、興味深い成果物にプロジェクトファイルが含まれる。この公開は、1GBの商業コードベースがビルドシステムのためにどう組織されるか——ソリューション構造、アセットパイプラインの全て——を、ゲーム自体の仕組みと同じくらい見せるよう整えられていた。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Community builds are desktop projects; no browser port was verified, so no play link is listed.",
+     "ja": "コミュニティビルドはデスクトップ計画で、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g17604": {
+  "summary": {
+   "en": "Gray Matter's 2001 return to Castle Wolfenstein on the Quake III engine: occult Nazis, undead crypts — and a multiplayer mode (by Nerve) whose objective teamplay rewired the genre.",
+   "ja": "Gray Matterの2001年のウルフェンシュタイン城への帰還。Quake IIIエンジン上で、オカルトなナチスとアンデッドの地下墓地——そしてNerve作のマルチプレイが、目的型チームプレイでジャンルを組み替えた。"
+  },
+  "lens": {
+   "en": "One engine, two studios, two games: RTCW's single-player (Gray Matter) and multiplayer (Nerve) were built in parallel on id Tech 3 — an early large-scale example of splitting a production across teams around a shared engine contract.",
+   "ja": "一つのエンジン、二つのスタジオ、二つのゲーム。RTCWのシングルプレイ（Gray Matter）とマルチプレイ（Nerve）はid Tech 3上で並行して作られた——共有のエンジン契約を軸に制作をチーム間で分割する、大規模な早期の実例。"
+  },
+  "fame": {
+   "en": "Its free multiplayer test became a phenomenon and led directly to Enemy Territory. id released the SP and MP source under GPLv3 in August 2010.",
+   "ja": "無料のマルチプレイテストが現象になり、『Enemy Territory』へ直結した。idは2010年8月にシングル／マルチ両方のソースをGPLv3で公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g339959",
+   "g4005",
+   "g4535"
+  ],
+  "music": {
+   "composer": "Bill Brown",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Return_to_Castle_Wolfenstein",
+   "note": "Score by Bill Brown. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (id Software release, 2010)",
+    "ja": "GNU GPL v3（id Softwareが2010年に公開）"
+   },
+   "scope": {
+    "en": "The complete single-player and multiplayer source, released under GPLv3 on 12 August 2010 together with Enemy Territory. Game data remains commercial (the multiplayer test and Enemy Territory were free, the campaign was not).",
+    "ja": "シングルプレイとマルチプレイのソース一式。2010年8月12日にEnemy Territoryと共にGPLv3で公開された。ゲームデータは商業のまま（マルチプレイテストとEnemy Territoryは無料だったが、キャンペーンはそうではない）。"
+   },
+   "repo": "https://github.com/id-Software/RTCW-SP",
+   "fragment": {
+    "title": {
+     "en": "id Tech 3, grown up",
+     "ja": "成長したid Tech 3"
+    },
+    "body": {
+     "en": "RTCW's code shows Quake III's arena engine stretched into a campaign: scripted sequences, AI squads, and a skeletal animation system layered over the Q3 core — the same Q_rsqrt lineage, now carrying a story. The multiplayer codebase beside it is the seed of the objective-mode era.",
+     "ja": "RTCWのコードは、Quake IIIのアリーナエンジンがキャンペーンへ引き延ばされる様子を示す。スクリプト演出、AI分隊、骨格アニメーションがQ3核の上に重なった——あのQ_rsqrtの系譜が、今度は物語を運んでいる。隣にあるマルチプレイのコードは、目的型モード時代の種だ。"
+    }
+   },
+   "play": {
+    "kind": "data-load",
+    "url": "https://github.com/GMH-Code/Wwasm",
+    "note": {
+     "en": "Wwasm — a WebAssembly port of the RTCW engine (via iortcw, built on the published source) — runs in the browser and loads data you supply: the freely available demo PK3 or your own full-version files. Nothing is distributed by the port itself. Verified reachable 2026-12-30.",
+     "ja": "Wwasm（公開ソースを母体とするiortcw経由のRTCWエンジンのWebAssembly移植）がブラウザで動作し、利用者が用意したデータを読み込む。無料配布のデモPK3か、自身の完全版ファイルを使う方式で、移植自体はデータを配布しない。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g16677": {
+  "summary": {
+   "en": "Arkane Studios' 2002 debut: a first-person RPG in a world where the sun has died and everyone lives underground — cast spells by drawing runes with the mouse, bake bread from flour and water, Ultima Underworld's heir.",
+   "ja": "Arkane Studiosの2002年のデビュー作。太陽が死に、全員が地下で暮らす世界の一人称RPG——マウスでルーンを描いて魔法を唱え、小麦粉と水からパンを焼く。『Ultima Underworld』の継承者。"
+  },
+  "lens": {
+   "en": "Gesture as interface: Arx's rune-drawing recognises mouse strokes as symbols — an early, shipping example of gestural input in a mainstream genre. Its simulation density (cooking, item combination, physics) is the immersive-sim lineage that leads to Dishonored, whose atlas entry sits in the original 108.",
+   "ja": "インターフェースとしてのジェスチャ。Arxのルーン描画はマウスの軌跡を記号として認識する——主流ジャンルにおける身振り入力の早期の出荷例。そのシミュレーション密度（料理、アイテム合成、物理）は没入シムの系譜であり、図鑑の108件に載る『Dishonored』へとつながる。"
+  },
+  "fame": {
+   "en": "A cult classic that founded a studio. Arkane released the source under GPLv3 in January 2011; the Arx Libertatis project has ported and maintained it ever since.",
+   "ja": "スタジオを創業したカルト的名作。Arkaneは2011年1月にソースをGPLv3で公開し、Arx Libertatisプロジェクトが以来移植と保守を続けている。"
+  },
+  "memes": [],
+  "related": [
+   "g4248",
+   "g19166"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Arx_Fatalis",
+   "note": "No clearly documented single composer credit in the sources consulted; the soundscape is primarily ambient."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (Arkane release, 2011)",
+    "ja": "GNU GPL v3（Arkaneが2011年に公開）"
+   },
+   "scope": {
+    "en": "The complete Arx Fatalis source, released under GPLv3 on 14 January 2011. Arx Libertatis is the maintained, cross-platform continuation of this exact code. Game data remains commercial.",
+    "ja": "Arx Fatalisのソース一式。2011年1月14日にGPLv3で公開された。Arx Libertatisはこのコードそのものの、クロスプラットフォームな保守継続版。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/arx/ArxLibertatis",
+   "fragment": {
+    "title": {
+     "en": "Drawing a spell",
+     "ja": "呪文を描く"
+    },
+    "body": {
+     "en": "The code to seek out is the rune recogniser: it samples the mouse path, simplifies it into strokes and matches them against rune templates, chaining recognised runes into spells. In 2002, shipping a handwriting-style recogniser inside an RPG was a small miracle of applied pattern matching.",
+     "ja": "探すべきコードはルーン認識器だ。マウスの軌跡をサンプリングし、ストロークへ単純化してルーンのテンプレートと照合し、認識したルーンをつないで呪文にする。2002年に、手書き認識のような仕組みをRPGへ出荷したのは、応用パターンマッチングの小さな奇跡だった。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Arx Libertatis is a desktop application requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "Arx Libertatisはデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g12018": {
+  "summary": {
+   "en": "Raven's 2002 Star Wars FPS: Kyle Katarn takes up the lightsaber again — the game that finally made lightsaber combat, Force powers and duelling feel right, on the Quake III engine.",
+   "ja": "Ravenの2002年のスター・ウォーズFPS。カイル・カターンが再びライトセーバーを取る——ライトセーバー戦闘、フォース、決闘を「正しく」感じさせた最初の作品で、Quake IIIエンジン製。"
+  },
+  "lens": {
+   "en": "Animation and collision as feel: Jedi Outcast's saber system (Ghoul 2 models, per-surface hit detection, dismemberment) shows how much of 'game feel' is collision granularity. Its 2013 source release — and abrupt temporary withdrawal over licensed code — is a famous lesson in what a release must first untangle.",
+   "ja": "手触りとしてのモーションと衝突判定。ジェダイ・アウトキャストのセーバーシステム（Ghoul 2モデル、面ごとの命中判定、切断表現）は、「ゲームの手触り」の多くが衝突判定の粒度であることを示す。2013年のソース公開——と、ライセンスコードを巡る一時的な撤回——は、公開が先に解きほぐすべきものの有名な教訓。"
+  },
+  "fame": {
+   "en": "The lightsaber duel became the genre benchmark, and its multiplayer duel culture lasted a decade. Raven and Activision released the source under GPLv2 in April 2013; OpenJK maintains it.",
+   "ja": "ライトセーバーの決闘はジャンルの基準となり、マルチプレイの決闘文化は10年続いた。RavenとActivisionは2013年4月にソースをGPLv2で公開し、OpenJKが維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g11970",
+   "g18080"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight_II:_Jedi_Outcast",
+   "note": "The score is built from John Williams's Star Wars film themes under licence; no separate game composer credit."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Raven/Activision release, 2013)",
+    "ja": "GNU GPL v2（Raven／Activisionが2013年に公開）"
+   },
+   "scope": {
+    "en": "The complete Jedi Outcast source (single and multiplayer), released under GPLv2 in April 2013. (The initial upload was briefly withdrawn to remove third-party licensed components, then restored — the current OpenJK line descends from the cleaned release.) Game data remains commercial.",
+    "ja": "ジェダイ・アウトキャストのソース一式（シングル／マルチ）。2013年4月にGPLv2で公開された。（当初のアップロードは第三者ライセンス部品の除去のため一時撤回され、その後復旧した——現在のOpenJK系統は浄化後の公開の子孫。）ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/JACoders/OpenJK",
+   "fragment": {
+    "title": {
+     "en": "Ghoul 2 — models that know their surfaces",
+     "ja": "Ghoul 2 —— 表面を知っているモデル"
+    },
+    "body": {
+     "en": "The technical heart is Raven's Ghoul 2 system: models carry named surfaces and precise collision geometry, so a saber can sever a specific hand and a blaster bolt can be tracked to a shoulder. The source shows feel being engineered as data attached to meshes.",
+     "ja": "技術の心臓はRavenのGhoul 2システムだ。モデルは名前付きの表面と精密な衝突形状を持ち、セーバーは特定の手を切り落とせ、ブラスターの一撃は肩まで追跡できる。「手触り」がメッシュに付随するデータとして設計されていることがソースから分かる。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "OpenJK is a desktop application requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "OpenJKはデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g32846": {
+  "summary": {
+   "en": "Westwood's 2002 FPS inside the C&C universe: play the RTS from ground level as commando Havoc — and in multiplayer, defend a base whose harvester, economy and buildings work like the strategy game.",
+   "ja": "Westwoodの2002年のC&C世界FPS。コマンドのハボックとしてRTSを地上目線でプレイする——マルチプレイでは、ハーベスター、経済、建物がストラテジーそのままに動く基地を守る。"
+  },
+  "lens": {
+   "en": "Genre translation as design: Renegade's multiplayer maps the RTS's economy (credits from a harvester, purchasable units, destructible production buildings) onto an FPS — a rare shipped experiment in running one game's simulation inside another genre's body.",
+   "ja": "設計としてのジャンル翻訳。レネゲードのマルチプレイは、RTSの経済（ハーベスターからの資金、購入可能なユニット、破壊可能な生産建物）をFPSへ写像した——一つのゲームのシミュレーションを別のジャンルの身体で動かす、稀な出荷済み実験。"
+  },
+  "fame": {
+   "en": "Its multiplayer mode ('Command & Conquer Mode') kept a loyal community for decades. EA released the source under GPLv3 in February 2025, alongside Generals — the newest releases in this collection.",
+   "ja": "そのマルチプレイモード（C&Cモード）は何十年も忠実なコミュニティを保った。EAは2025年2月にジェネラルズと共にソースをGPLv3で公開した——本図鑑で最も新しい公開。"
+  },
+  "memes": [],
+  "related": [
+   "g52815",
+   "g34973"
+  ],
+  "music": {
+   "composer": "Frank Klepacki",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Renegade",
+   "note": "Score by Frank Klepacki. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (EA release, 2025)",
+    "ja": "GNU GPL v3（EAが2025年に公開）"
+   },
+   "scope": {
+    "en": "The complete Renegade source, released by EA under GPLv3 on 27 February 2025 — part of the same preservation wave as Generals. Game data and assets remain under their original terms.",
+    "ja": "レネゲードのソース一式。2025年2月27日にEAがGPLv3で公開した——ジェネラルズと同じ保存の波の一部。ゲームデータとアセットは従来の条件のまま。"
+   },
+   "repo": "https://github.com/electronicarts/CnC_Renegade",
+   "fragment": {
+    "title": {
+     "en": "An RTS wearing an FPS",
+     "ja": "FPSを着たRTS"
+    },
+    "body": {
+     "en": "The code worth reading is the multiplayer rules layer: a working C&C economy — harvester cycles, credit flow, building dependencies — simulated authoritatively while players run around inside it as infantry. Two genres share one state, and the source is where they meet.",
+     "ja": "読むべきコードはマルチプレイのルール層だ。機能するC&C経済——ハーベスターの循環、資金の流れ、建物の依存関係——が権威的にシミュレートされ、その中をプレイヤーが歩兵として走り回る。2つのジャンルが1つの状態を共有し、ソースはその接点である。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "The source release is recent and desktop-oriented; no browser port was verified, so no play link is listed.",
+     "ja": "ソース公開が新しくデスクトップ志向のため、ブラウザ移植は確認できなかった。導線は載せない。"
+    }
+   }
+  }
+ },
+ "g11970": {
+  "summary": {
+   "en": "Raven's 2003 sequel: build your own student at Luke's academy, choose missions, and master single, dual or double-bladed sabers — the series' most open and moddable entry.",
+   "ja": "Ravenの2003年の続編。ルークのアカデミーで自分の生徒を作り、ミッションを選び、単刃・二刀・両刃のセーバーを極める——シリーズで最も開かれ、最もMODされた作品。"
+  },
+  "lens": {
+   "en": "Player-authored characters in a licensed world: Academy's customisation (species, clothing, saber construction, mission order) made it a platform as much as a game — its movie-battles mod scene is a canonical case of a community extending a work for decades.",
+   "ja": "ライセンス世界におけるプレイヤー作成キャラクター。アカデミーのカスタマイズ（種族、服装、セーバー構築、ミッション順）は、本作をゲームであると同時にプラットフォームにした——Movie BattlesのMODシーンは、コミュニティが作品を何十年も拡張する典型例。"
+  },
+  "fame": {
+   "en": "Its duel servers and mods (Movie Battles II above all) outlived the official support by decades. Source released with Jedi Outcast under GPLv2 in April 2013; OpenJK maintains both.",
+   "ja": "決闘サーバーとMOD（とりわけMovie Battles II）は公式サポートを何十年も生き延びた。ソースは2013年4月にジェダイ・アウトキャストと共にGPLv2で公開され、OpenJKが両作を維持している。"
+  },
+  "memes": [],
+  "related": [
+   "g12018"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Jedi_Academy",
+   "note": "The score is built from John Williams's Star Wars film themes under licence; no separate game composer credit."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v2 (Raven/Activision release, 2013)",
+    "ja": "GNU GPL v2（Raven／Activisionが2013年に公開）"
+   },
+   "scope": {
+    "en": "The complete Jedi Academy source, released under GPLv2 in April 2013 alongside Jedi Outcast, and maintained today as part of OpenJK. Game data remains commercial.",
+    "ja": "ジェダイ・アカデミーのソース一式。2013年4月にジェダイ・アウトキャストと共にGPLv2で公開され、現在はOpenJKの一部として維持されている。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/JACoders/OpenJK",
+   "fragment": {
+    "title": {
+     "en": "A saber is a configuration",
+     "ja": "セーバーは設定である"
+    },
+    "body": {
+     "en": "Academy's code treats the lightsaber as data: hilt, blade count, fighting styles and Force powers are composable parameters the combat system reads. That configurability — more than any single level — is why the modding community could rebuild the game around duelling for twenty years.",
+     "ja": "アカデミーのコードはライトセーバーをデータとして扱う。柄、刃の数、戦闘スタイル、フォースパワーが、戦闘システムの読む合成可能なパラメータになっている。その設定可能性こそ——どの単一レベルよりも——MODコミュニティが20年間、決闘を中心にゲームを作り替えられた理由だ。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "OpenJK is a desktop application requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "OpenJKはデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g339959": {
+  "summary": {
+   "en": "Splash Damage's 2003 free multiplayer FPS: objective-driven class warfare — engineers, medics, covert ops — that began as an expansion and was released standalone, free, forever.",
+   "ja": "Splash Damageの2003年の無料マルチプレイFPS。工兵、衛生兵、諜報員による目的型のクラス戦——拡張版として始まり、単体で、無料で、永遠に公開された。"
+  },
+  "lens": {
+   "en": "The free game as ecosystem: ET's zero price plus moddable code created one of the largest FPS communities of its decade, and its XP-and-class systems fed directly into modern objective shooters. A landmark in pricing as distribution strategy.",
+   "ja": "エコシステムとしての無料ゲーム。ETの価格ゼロと改造可能なコードは、その10年で最大級のFPSコミュニティを生み、XPとクラスのシステムは現代の目的型シューターへ直結した。流通戦略としての価格設定の金字塔。"
+  },
+  "fame": {
+   "en": "Downloaded by millions and played for decades, it made Splash Damage's name. id released the source under GPLv3 in August 2010; the ET Legacy project maintains it, and the game itself was always free.",
+   "ja": "何百万もダウンロードされ何十年も遊ばれ、Splash Damageの名を作った。idは2010年8月にソースをGPLv3で公開し、ET Legacyプロジェクトが維持している。ゲーム自体は当初から無料だった。"
+  },
+  "memes": [],
+  "related": [
+   "g17604",
+   "g11859"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Wolfenstein:_Enemy_Territory",
+   "note": "No composed score of note; the soundscape is functional battlefield audio. No composer credit."
+  },
+  "adaptations": [],
+  "study": [
+   "esports"
+  ],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (id Software release, 2010)",
+    "ja": "GNU GPL v3（id Softwareが2010年に公開）"
+   },
+   "scope": {
+    "en": "The complete Enemy Territory source, released under GPLv3 on 12 August 2010 with RTCW. Uniquely here, the game data was also free from the start — the whole game was a free download — and ET Legacy distributes a maintained, complete version.",
+    "ja": "Enemy Territoryのソース一式。2010年8月12日にRTCWと共にGPLv3で公開された。本図鑑で唯一、ゲームデータも当初から無料——ゲーム全体が無料ダウンロードだった——で、ET Legacyが保守された完全版を配布している。"
+   },
+   "repo": "https://github.com/id-Software/Enemy-Territory",
+   "fragment": {
+    "title": {
+     "en": "Objectives as code",
+     "ja": "コードとしての目的"
+    },
+    "body": {
+     "en": "ET's maps are small programs: constructible bridges, stealable gold, escortable tanks, each a chain of scripted states the classes interact with differently. The source's map-script system is where the game's real design lives — the shooter is the interface; the scripts are the game.",
+     "ja": "ETのマップは小さなプログラムだ。建設できる橋、盗める金塊、護衛する戦車——それぞれが、クラスごとに異なる関わり方をするスクリプト状態の連鎖。本当の設計が宿るのはソースのマップスクリプトシステムであり、シューターはインターフェース、スクリプトがゲームそのもの。"
+    }
+   },
+   "play": {
+    "kind": "port",
+    "url": "https://www.etlegacy.com/",
+    "note": {
+     "en": "ET Legacy — the maintained project built on the published source — distributes the complete game free (the original was freeware). Verified reachable 2026-12-30.",
+     "ja": "公開ソースを母体とする保守プロジェクトET Legacyが、完全版を無料配布している（原典自体がフリーウェアだった）。2026-12-30に到達確認済み。"
+    }
+   }
+  }
+ },
+ "g34973": {
+  "summary": {
+   "en": "The 2003 expansion that completed Generals: nine sub-faction generals with specialised armies, a Generals Challenge mode, and the series' most-played multiplayer formula.",
+   "ja": "2003年の拡張でジェネラルズを完成させた。専門化した軍を持つ9人のサブ勢力将軍、将軍チャレンジモード、そしてシリーズで最も遊ばれたマルチプレイの方式。"
+  },
+  "lens": {
+   "en": "Asymmetry through sub-factions: Zero Hour's generals remix one of three base armies into specialists (tanks, air, infantry, toxins) — a combinatorial design that multiplies strategic variety without multiplying the asset base, and a template modern RTS and MOBA design still follows.",
+   "ja": "サブ勢力による非対称性。ゼロアワーの将軍たちは、3つの基本軍のうち1つを専門家（戦車、航空、歩兵、毒物）へリミックスする——資産ベースを増やさず戦略の多様性を掛け算する組み合わせ設計であり、現代のRTSやMOBA設計が今も従う雛形。"
+  },
+  "fame": {
+   "en": "Zero Hour's multiplayer outlived its official servers by decades through community services. EA released the Generals and Zero Hour source under GPLv3 in February 2025.",
+   "ja": "ゼロアワーのマルチプレイは、公式サーバー終了後もコミュニティサービスで何十年も生き続けた。EAは2025年2月にジェネラルズとゼロアワーのソースをGPLv3で公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g52815",
+   "g5163",
+   "g32846"
+  ],
+  "music": {
+   "composer": "Bill Brown / Mikael Sandgren",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals_%E2%80%93_Zero_Hour",
+   "note": "Score by Bill Brown and Mikael Sandgren, continuing the Generals soundtrack. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (EA release, 2025)",
+    "ja": "GNU GPL v3（EAが2025年に公開）"
+   },
+   "scope": {
+    "en": "The Generals and Zero Hour source, released by EA under GPLv3 on 27 February 2025. The release covers the code; game assets remain under their original terms.",
+    "ja": "ジェネラルズとゼロアワーのソース。2025年2月27日にEAがGPLv3で公開した。公開対象はコードであり、ゲームアセットは従来の条件のまま。"
+   },
+   "repo": "https://github.com/electronicarts/CnC_Generals_Zero_Hour",
+   "fragment": {
+    "title": {
+     "en": "Nine armies from three",
+     "ja": "3つから9つの軍"
+    },
+    "body": {
+     "en": "The design lives in the data: each general is a set of overrides — unit availability, prices, powers, upgrades — layered over a base faction. The source shows a modern RTS architecture where content is configuration, and balance is a spreadsheet away from a different game.",
+     "ja": "設計はデータに宿る。各将軍は基本勢力の上に重ねる上書きの集合——ユニットの可用性、価格、パワー、強化——だ。ソースは、コンテンツが設定であり、バランスが表計算ひとつで別のゲームになる、現代的なRTSアーキテクチャを示している。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "The source release is recent and desktop-oriented; no browser port was verified, so no play link is listed.",
+     "ja": "ソース公開が新しくデスクトップ志向のため、ブラウザ移植は確認できなかった。導線は載せない。"
+    }
+   }
+  }
+ },
+ "g19458": {
+  "summary": {
+   "en": "id Software's 2004 horror reboot of DOOM: a Mars base in near-darkness, unified stencil-shadow lighting, and a flashlight you famously could not tape to your gun.",
+   "ja": "id Softwareの2004年のDOOMホラー再起動。ほぼ闇の火星基地、統合ステンシルシャドウ照明、そして銃にテープで留められなかったことで有名な懐中電灯。"
+  },
+  "lens": {
+   "en": "Unified lighting as a thesis: id Tech 4 computed every light the same way — per-pixel, stencil-shadowed — ending the era of baked lightmaps for id and pushing GPUs toward programmable shading. Carmack's shadow-volume work even produced a patent dispute ('Carmack's Reverse' is partly someone else's).",
+   "ja": "テーゼとしての統合照明。id Tech 4は全ての光を同じ方法——ピクセル単位、ステンシルシャドウ——で計算し、idにおけるベイク済みライトマップの時代を終わらせ、GPUをプログラマブルシェーディングへ押し進めた。カーマックのシャドウボリューム研究は特許紛争まで生んだ（「Carmack's Reverse」は部分的に他者の発明でもある）。"
+  },
+  "fame": {
+   "en": "A technical showcase that sold millions and scared a generation. The source was released under GPLv3 in November 2011, after a legal review rewrote the shadow code to avoid the patent question.",
+   "ja": "何百万本も売れ、一世代を怖がらせた技術ショーケース。ソースは2011年11月にGPLv3で公開された——特許問題を避けるためシャドウコードを書き直す法的レビューを経て。"
+  },
+  "memes": [],
+  "related": [
+   "g52884",
+   "g17676",
+   "g3449"
+  ],
+  "music": {
+   "composer": "Chris Vrenna",
+   "track": "Doom 3 Theme",
+   "source": "https://en.wikipedia.org/wiki/Doom_3",
+   "note": "Main theme by Chris Vrenna (Tweaker, ex-Nine Inch Nails); in-game audio is largely ambient sound design."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (id Software release, 2011)",
+    "ja": "GNU GPL v3（id Softwareが2011年に公開）"
+   },
+   "scope": {
+    "en": "The complete Doom 3 (id Tech 4) source, released under GPLv3 on 22 November 2011. For the release, the stencil-shadow code was rewritten to avoid the patented 'Carmack's Reverse' variant — the published code is therefore slightly different from the shipped code in that one area, and id said so openly. Game data remains commercial.",
+    "ja": "DOOM 3（id Tech 4）のソース一式。2011年11月22日にGPLv3で公開された。公開に際し、ステンシルシャドウのコードは特許のある「Carmack's Reverse」変法を避けて書き直されている——つまり公開コードはその一点だけ出荷コードと異なり、idはそれを公言している。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/id-Software/DOOM-3",
+   "fragment": {
+    "title": {
+     "en": "One lighting model for everything",
+     "ja": "全てに一つの照明モデル"
+    },
+    "body": {
+     "en": "The code's argument is architectural: no lightmaps, no vertex lighting — every surface lit by the same per-pixel interaction code, with stencil volumes for shadows. Reading the renderer shows the exact moment game graphics chose physical consistency over baked shortcuts, at 2004 frame rates.",
+     "ja": "このコードの主張はアーキテクチャにある。ライトマップも頂点照明もなく、全表面が同じピクセル単位の相互作用コードで照らされ、影はステンシルボリューム。レンダラを読むと、ゲームグラフィックスがベイクの近道より物理的一貫性を選んだ正確な瞬間が、2004年のフレームレートと共に見える。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports (dhewm3) are desktop applications requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "移植（dhewm3）はデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g13780": {
+  "summary": {
+   "en": "Firaxis's 2005 reinvention of Civilization: a true 3D map, religion and civics systems, Leonard Nimoy's narration — and 'Baba Yetu', the first game music ever to win a Grammy.",
+   "ja": "Firaxisの2005年のシヴィライゼーション再発明。本物の3Dマップ、宗教と社会制度システム、レナード・ニモイのナレーション——そしてゲーム音楽初のグラミー賞受賞曲「Baba Yetu」。"
+  },
+  "lens": {
+   "en": "A game shipped as a platform: Civ IV was designed for modders, with XML data, Python scripting and — rarest of all — the core game-logic DLL's C++ source in the SDK. It remains the reference case for designing a game as an extensible system, and a contrast with Civ V (in the original 108), whose DLL source was never released.",
+   "ja": "プラットフォームとして出荷されたゲーム。Civ IVはMOD作者のために設計され、XMLデータ、Pythonスクリプト、そして最も稀なことに、ゲームロジック核DLLのC++ソースまでSDKに収まった。ゲームを拡張可能なシステムとして設計する参照事例であり、DLLソースが未公開のCiv V（図鑑108件内）との対比になる。"
+  },
+  "fame": {
+   "en": "For many players still the series' high point; its mod scene (Fall from Heaven, Rhye's and Fall) produced games within the game. The SDK's source release in 2006 let modders rewrite the AI itself.",
+   "ja": "多くのプレイヤーにとって今もシリーズの最高点。MODシーン（Fall from Heaven、Rhye's and Fall）はゲームの中にゲームを生んだ。2006年のSDKソース公開により、MOD作者はAI自体を書き換えられるようになった。"
+  },
+  "memes": [],
+  "related": [
+   "g13633",
+   "g54172"
+  ],
+  "music": {
+   "composer": "Christopher Tin",
+   "track": "Baba Yetu",
+   "source": "https://en.wikipedia.org/wiki/Civilization_IV",
+   "note": "'Baba Yetu' — the Lord's Prayer in Swahili — won the first Grammy ever awarded to video-game music (2011)."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "partial",
+   "license": {
+    "en": "Firaxis SDK licence (proprietary terms, bundled with the SDK, 2006)",
+    "ja": "Firaxis SDKライセンス（独自条件。2006年にSDKへ同梱）"
+   },
+   "scope": {
+    "en": "Partial release of an unusual kind: the C++ source of the core game-logic DLL (CvGameCoreDLL — rules, AI, diplomacy) shipped inside the official SDK in April 2006 under Firaxis's own licence terms. The engine and renderer were not included, and there is no official public repository; the source travels with the SDK and its modding community.",
+    "ja": "異例の部分公開：ゲームロジック核DLL（CvGameCoreDLL——ルール、AI、外交）のC++ソースが、2006年4月に公式SDKへFiraxis独自のライセンス条件で同梱された。エンジンとレンダラは含まれず、公式の公開リポジトリも存在しない。ソースはSDKとそのMODコミュニティと共に流通している。"
+   },
+   "fragment": {
+    "title": {
+     "en": "The whole game logic, in one DLL",
+     "ja": "1つのDLLの中のゲームロジック全体"
+    },
+    "body": {
+     "en": "Most 'source releases' of commercial games stop at game code; Civ IV went further in one direction and less far in another: the entire rules-and-AI layer is readable and replaceable C++, while the engine stays closed. Total-conversion mods like Fall from Heaven II are quite literally different games running on Firaxis's rules engine — swapped out at the DLL boundary.",
+     "ja": "商業ゲームの「ソース公開」の多くはゲームコードで止まる。Civ IVは一方向にはさらに進み、別の方向には進まなかった：ルールとAIの層全体が読めて差し替え可能なC++であり、エンジンは閉じたまま。Fall from Heaven IIのようなトータルコンバージョンMODは、文字どおりFiraxisのルールエンジン上で動く別のゲーム——DLLの境界で差し替えられている。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "The SDK source is for modding the retail game on desktop; no browser route exists or is claimed.",
+     "ja": "SDKソースはデスクトップ製品版のMOD用であり、ブラウザ導線は存在せず、主張もしない。"
+    }
+   }
+  }
+ },
+ "g2434": {
+  "summary": {
+   "en": "Terry Cavanagh's 2010 gravity-flipping platformer: no jump button — instead, reverse gravity and fall upward. A Commodore 64 aesthetic wrapped around some of the hardest, fairest rooms ever made.",
+   "ja": "テリー・キャバナの2010年の重力反転プラットフォームゲーム。ジャンプボタンはなく、代わりに重力を反転して上へ落ちる。コモドール64の美学に包まれた、史上最も難しく最も公正な部屋々。"
+  },
+  "lens": {
+   "en": "One mechanic, exhausted completely: VVVVVV is a design essay on how far a single verb (flip) can be stretched across space, rhythm and narrative. Its 2020 source release is also a licensing case study — a bespoke non-commercial licence, with assets deliberately excluded and supplied via a free 'Make and Play' edition.",
+   "ja": "一つの仕組みの完全な使い切り。VVVVVVは、単一の動詞（反転）が空間・リズム・物語へどこまで伸ばせるかの設計論。そして2020年のソース公開はライセンスのケーススタディでもある——独自の非商用ライセンス、アセットは意図的に除外され、無料の「Make and Play」版から入手する設計。"
+  },
+  "fame": {
+   "en": "A defining early indie hit, famous for rooms like 'Veni, Vidi, Vici'. Cavanagh released the source in January 2020 for the game's 10th anniversary.",
+   "ja": "初期インディーの代表的ヒット。「Veni, Vidi, Vici」のような部屋で有名。キャバナは10周年の2020年1月にソースを公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g1030",
+   "g9767"
+  ],
+  "music": {
+   "composer": "Magnus Pålsson (Souleye)",
+   "track": "Potential for Anything",
+   "source": "https://en.wikipedia.org/wiki/VVVVVV",
+   "note": "Chiptune score 'PPPPPP' by Magnus Pålsson (Souleye); 'Potential for Anything' is the signature track. The music is NOT covered by the source release."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "VVVVVV Source Code License v1.0 (non-commercial; assets excluded)",
+    "ja": "VVVVVV Source Code License v1.0（非商用。アセットは対象外）"
+   },
+   "scope": {
+    "en": "The complete game code (both the original Adobe Flash/ActionScript version and the later C++ port), released by Terry Cavanagh on 10 January 2020 under his own non-commercial licence. Art and music assets are explicitly not covered; the free Make and Play Edition supplies the data the code needs.",
+    "ja": "ゲームコード一式（当初のAdobe Flash／ActionScript版と後のC++移植版の両方）を、2020年1月10日にテリー・キャバナが独自の非商用ライセンスで公開。アートと音楽のアセットは明示的に対象外であり、コードが必要とするデータは無料のMake and Play Editionから入手する設計。"
+   },
+   "repo": "https://github.com/TerryCavanagh/VVVVVV",
+   "fragment": {
+    "title": {
+     "en": "Two codebases, one game",
+     "ja": "2つのコードベース、1つのゲーム"
+    },
+    "body": {
+     "en": "The repository is a rare double fossil: the 2010 Flash original and the C++ rewrite that replaced it, room data and all. Comparing them shows a decade of platform change passing under a game whose design never needed to change at all.",
+     "ja": "このリポジトリは稀な二重の化石だ。2010年のFlash原典と、それを置き換えたC++書き直し版が、部屋データごと並んでいる。両者を比べると、設計が全く変わる必要のなかったゲームの下を、プラットフォームの10年が流れていくのが見える。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Community builds are desktop applications using the free Make and Play data; no browser port was verified, so no play link is listed.",
+     "ja": "コミュニティビルドは無料のMake and Playデータを使うデスクトップアプリで、ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g13668": {
+  "summary": {
+   "en": "Frictional Games' 2010 survival horror: no weapons, a sanity system that punishes looking at monsters, and physics-based fumbling with doors and drawers — the game that launched a thousand Let's Plays.",
+   "ja": "Frictional Gamesの2010年のサバイバルホラー。武器はなく、モンスターを見ること自体を罰する正気度システム、ドアや引き出しを物理演算でまさぐる操作——何千もの実況動画を生んだゲーム。"
+  },
+  "lens": {
+   "en": "Fear as a resource economy: Amnesia's sanity, light and oil form a coupled system that makes the player's own attention the scarce resource. Its HPL2 engine's physics interaction — grabbing and dragging objects directly — replaced the 'press E' abstraction with embodied manipulation.",
+   "ja": "資源経済としての恐怖。Amnesiaの正気度、光、油は連動したシステムをなし、プレイヤー自身の注意を希少資源にする。HPL2エンジンの物理インタラクション——物を直接つかんで引きずる——は、「Eキーを押す」抽象を身体的な操作に置き換えた。"
+  },
+  "fame": {
+   "en": "It revived PC horror and defined the defenseless-protagonist school. Frictional released the full source under GPLv3 in September 2020.",
+   "ja": "PCホラーを復活させ、無力な主人公の流派を定義した。Frictionalは2020年9月に全ソースをGPLv3で公開した。"
+  },
+  "memes": [],
+  "related": [
+   "g3449",
+   "g56184"
+  ],
+  "music": {
+   "composer": "Mikko Tarmia",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Amnesia:_The_Dark_Descent",
+   "note": "Score by Mikko Tarmia. No single canonical track title."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (Frictional Games release, 2020)",
+    "ja": "GNU GPL v3（Frictional Gamesが2020年に公開）"
+   },
+   "scope": {
+    "en": "The complete game and HPL2 engine source, released under GPLv3 on 23 September 2020. Game data remains commercial.",
+    "ja": "ゲームとHPL2エンジンのソース一式。2020年9月23日にGPLv3で公開された。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/FrictionalGames/AmnesiaTheDarkDescent",
+   "fragment": {
+    "title": {
+     "en": "Sanity, in the code",
+     "ja": "コードの中の正気度"
+    },
+    "body": {
+     "en": "The famous system is legible in the source: sanity drains in darkness and under the monster's gaze, recovers in light and at story beats, and feeds back into visuals, audio and control. The horror is a control loop — and the code shows the tuning constants that make it fair instead of merely cruel.",
+     "ja": "有名なシステムはソースの中で読み解ける。正気度は闇とモンスターの視線で減り、光と物語の節目で回復し、映像・音・操作へフィードバックする。恐怖は制御ループであり、コードにはそれを残酷でなく公正にする調整定数が見える。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Community builds are desktop applications requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "コミュニティビルドはデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
+ },
+ "g17676": {
+  "summary": {
+   "en": "The 2012 remaster of Doom 3 (plus Resurrection of Evil, the lost episode, and DOOM I & II): armour-mounted flashlight, rebalanced combat — and the version id open-sourced almost immediately.",
+   "ja": "2012年のDOOM 3リマスター（『Resurrection of Evil』、失われたエピソード、DOOM I＆IIを同梱）。アーマー装着式の懐中電灯、再調整された戦闘——そしてidがほぼ即座にオープンソース化した版。"
+  },
+  "lens": {
+   "en": "A remaster as an engineering document: the BFG codebase shows id Tech 4 being retrofitted for consoles, multithreading and modern rendering — and its release, one month after launch, is the fastest source publication in this collection.",
+   "ja": "工学文書としてのリマスター。BFGのコードベースは、id Tech 4がコンソール対応、マルチスレッド、現代的描画へ改造される様子を示す——そして発売から1か月での公開は、本図鑑で最速のソース公開。"
+  },
+  "fame": {
+   "en": "The BFG Edition became the standard way to play Doom 3 and the basis of the best modern ports. Its source was released under GPLv3 in November 2012, weeks after the game shipped.",
+   "ja": "BFG版はDOOM 3を遊ぶ標準となり、最良の現代移植の土台になった。ソースは発売数週間後の2012年11月にGPLv3で公開された。"
+  },
+  "memes": [],
+  "related": [
+   "g19458",
+   "g52884",
+   "g2454"
+  ],
+  "music": {
+   "composer": "",
+   "track": "",
+   "source": "https://en.wikipedia.org/wiki/Doom_3:_BFG_Edition",
+   "note": "Inherits Doom 3's audio, including Chris Vrenna's main theme; no new composer credit for the BFG Edition."
+  },
+  "adaptations": [],
+  "study": [],
+  "code": {
+   "class": "full",
+   "license": {
+    "en": "GNU GPL v3 (id Software release, 2012)",
+    "ja": "GNU GPL v3（id Softwareが2012年に公開）"
+   },
+   "scope": {
+    "en": "The complete BFG Edition source (the updated id Tech 4 codebase), released under GPLv3 on 26 November 2012 — the fastest turnaround from launch to source release in this atlas. Game data remains commercial.",
+    "ja": "BFG版のソース一式（更新されたid Tech 4コードベース）。2012年11月26日にGPLv3で公開された——本図鑑で発売から公開までの最速記録。ゲームデータは商業のまま。"
+   },
+   "repo": "https://github.com/id-Software/DOOM-3-BFG",
+   "fragment": {
+    "title": {
+     "en": "The flashlight compromise, in code",
+     "ja": "コードの中の懐中電灯の妥協"
+    },
+    "body": {
+     "en": "The BFG code settles the original's most argued design point: the flashlight becomes an armour-mounted light with a battery meter, a change implemented in the player and lighting code. The RBDOOM-3-BFG port line that dominates modern Doom 3 play descends from this release.",
+     "ja": "BFGのコードは原典の最大の論点に決着をつける。懐中電灯は電池メーター付きのアーマー装着ライトになり、その変更はプレイヤーと照明のコードに実装されている。現代のDOOM 3プレイを支配するRBDOOM-3-BFG移植系統は、この公開の子孫だ。"
+    }
+   },
+   "play": {
+    "kind": "none",
+    "note": {
+     "en": "Ports (RBDOOM-3-BFG) are desktop applications requiring the game data; no browser port was verified, so no play link is listed.",
+     "ja": "移植（RBDOOM-3-BFG）はデスクトップアプリでゲームデータが必要。ブラウザ移植は確認できなかったため導線は載せない。"
+    }
+   }
+  }
  }
 };

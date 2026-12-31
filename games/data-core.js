@@ -1,5 +1,94 @@
 window.GAMES_CORE = [
  {
+  "id": "g58172",
+  "rawgId": 58172,
+  "slug": "spacewar-2",
+  "title": {
+   "original": "Spacewar!",
+   "ja": "スペースウォー!",
+   "en": "Spacewar!",
+   "ko": "Spacewar!",
+   "es": "Spacewar!",
+   "fr": "Spacewar!",
+   "zh": "Spacewar!",
+   "zht": "Spacewar!",
+   "pt": "Spacewar!",
+   "de": "Spacewar!",
+   "it": "Spacewar!"
+  },
+  "year": 1962,
+  "released": "1962-01-01",
+  "genres": [
+   "Arcade"
+  ],
+  "platforms": [],
+  "developers": [
+   "Steve Russell"
+  ],
+  "publishers": [
+   "Steve Russell"
+  ],
+  "metacritic": null,
+  "rating": 3.65,
+  "ratingsCount": 24,
+  "playtime": 1,
+  "stores": [],
+  "added": 45,
+  "esrb": null,
+  "website": "",
+  "img": "img/g58172.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g56681",
+  "rawgId": 56681,
+  "slug": "the-oregon-trail-1971",
+  "title": {
+   "original": "The Oregon Trail (1971)",
+   "ja": "オレゴン・トレイル",
+   "en": "The Oregon Trail (1971)",
+   "ko": "The Oregon Trail (1971)",
+   "es": "The Oregon Trail (1971)",
+   "fr": "The Oregon Trail (1971)",
+   "zh": "The Oregon Trail (1971)",
+   "zht": "The Oregon Trail (1971)",
+   "pt": "The Oregon Trail (1971)",
+   "de": "The Oregon Trail (1971)",
+   "it": "The Oregon Trail (1971)"
+  },
+  "year": 1971,
+  "released": "1971-12-03",
+  "genres": [
+   "Adventure",
+   "Simulation"
+  ],
+  "platforms": [
+   "Commodore / Amiga",
+   "Classic Macintosh",
+   "Apple II",
+   "PC"
+  ],
+  "developers": [
+   "MECC",
+   "Minnesota Educational Computing Consortium"
+  ],
+  "publishers": [
+   "Gameloft",
+   "Brøderbund",
+   "The Learning Company"
+  ],
+  "metacritic": null,
+  "rating": 3.58,
+  "ratingsCount": 35,
+  "playtime": 0,
+  "stores": [],
+  "added": 88,
+  "esrb": null,
+  "website": "",
+  "img": "img/g56681.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g53138",
   "rawgId": 53138,
   "slug": "pong-1972",
@@ -44,6 +133,59 @@ window.GAMES_CORE = [
   "esrb": "Everyone",
   "website": "",
   "img": "img/g53138.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g54997",
+  "rawgId": 54997,
+  "slug": "colossal-cave-adventure",
+  "title": {
+   "original": "Colossal Cave Adventure",
+   "ja": "コロッサル・ケーブ・アドベンチャー",
+   "en": "Colossal Cave Adventure",
+   "ko": "Colossal Cave Adventure",
+   "es": "Colossal Cave Adventure",
+   "fr": "Colossal Cave Adventure",
+   "zh": "Colossal Cave Adventure",
+   "zht": "Colossal Cave Adventure",
+   "pt": "Colossal Cave Adventure",
+   "de": "Colossal Cave Adventure",
+   "it": "Colossal Cave Adventure"
+  },
+  "year": 1976,
+  "released": "1976-01-01",
+  "genres": [
+   "Adventure"
+  ],
+  "platforms": [
+   "Android",
+   "PC",
+   "Atari ST",
+   "Commodore / Amiga"
+  ],
+  "developers": [
+   "Willie Crowther",
+   "Wolfgang Strobl",
+   "Don Woods",
+   "William Crowther"
+  ],
+  "publishers": [
+   "Wolfgang Strobl"
+  ],
+  "metacritic": null,
+  "rating": 3.5,
+  "ratingsCount": 9,
+  "playtime": 0,
+  "stores": [
+   {
+    "name": "Google Play",
+    "slug": "google-play"
+   }
+  ],
+  "added": 48,
+  "esrb": null,
+  "website": "",
+  "img": "img/g54997.jpg",
   "franchise": ""
  },
  {
@@ -275,6 +417,52 @@ window.GAMES_CORE = [
   "franchise": "Pac-Man"
  },
  {
+  "id": "g55107",
+  "rawgId": 55107,
+  "slug": "rogue",
+  "title": {
+   "original": "Rogue",
+   "ja": "ローグ",
+   "en": "Rogue",
+   "ko": "Rogue",
+   "es": "Rogue",
+   "fr": "Rogue",
+   "zh": "Rogue",
+   "zht": "Rogue",
+   "pt": "Rogue",
+   "de": "Rogue",
+   "it": "Rogue"
+  },
+  "year": 1980,
+  "released": "1980-01-01",
+  "genres": [],
+  "platforms": [
+   "Commodore / Amiga",
+   "Atari ST",
+   "Linux",
+   "Android",
+   "Atari 8-bit",
+   "Classic Macintosh",
+   "PC"
+  ],
+  "developers": [
+   "A.I. Design"
+  ],
+  "publishers": [
+   "Epyx"
+  ],
+  "metacritic": null,
+  "rating": 3.94,
+  "ratingsCount": 14,
+  "playtime": 0,
+  "stores": [],
+  "added": 45,
+  "esrb": null,
+  "website": "",
+  "img": "img/g55107.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g52512",
   "rawgId": 52512,
   "slug": "arcade-archives-donkey-kong",
@@ -492,6 +680,67 @@ window.GAMES_CORE = [
   "website": "",
   "img": "img/g52438.jpg",
   "franchise": "Pac-Man"
+ },
+ {
+  "id": "g53811",
+  "rawgId": 53811,
+  "slug": "elite",
+  "title": {
+   "original": "Elite",
+   "ja": "エリート",
+   "en": "Elite",
+   "ko": "Elite",
+   "es": "Elite",
+   "fr": "Elite",
+   "zh": "Elite",
+   "zht": "Elite",
+   "pt": "Elite",
+   "de": "Elite",
+   "it": "Elite"
+  },
+  "year": 1984,
+  "released": "1984-09-20",
+  "genres": [
+   "Action",
+   "Simulation"
+  ],
+  "platforms": [
+   "PC",
+   "Game Boy",
+   "Atari ST",
+   "Apple II",
+   "NES",
+   "Commodore / Amiga"
+  ],
+  "developers": [
+   "Torus Games",
+   "Eurocom Developments",
+   "Torus",
+   "Realtime Games",
+   "Mr. Micro",
+   "David Braben",
+   "Ian Bell"
+  ],
+  "publishers": [
+   "Imagineer",
+   "Telecomsoft",
+   "Superior Software",
+   "Rainbird Software",
+   "Firebird",
+   "Rainbird",
+   "Acornsoft",
+   "Superior"
+  ],
+  "metacritic": null,
+  "rating": 4.22,
+  "ratingsCount": 18,
+  "playtime": 0,
+  "stores": [],
+  "added": 61,
+  "esrb": null,
+  "website": "",
+  "img": "img/g53811.jpg",
+  "franchise": ""
  },
  {
   "id": "g52623",
@@ -777,6 +1026,63 @@ window.GAMES_CORE = [
   "franchise": "Mega Man"
  },
  {
+  "id": "g31819",
+  "rawgId": 31819,
+  "slug": "nethack",
+  "title": {
+   "original": "NetHack",
+   "ja": "ネットハック",
+   "en": "NetHack",
+   "ko": "NetHack",
+   "es": "NetHack",
+   "fr": "NetHack",
+   "zh": "NetHack",
+   "zht": "NetHack",
+   "pt": "NetHack",
+   "de": "NetHack",
+   "it": "NetHack"
+  },
+  "year": 1987,
+  "released": "1987-07-01",
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "platforms": [
+   "Commodore / Amiga",
+   "macOS",
+   "Linux",
+   "Android",
+   "Atari ST",
+   "Classic Macintosh",
+   "iOS",
+   "PC"
+  ],
+  "developers": [
+   "gandreas software",
+   "Don Kneller/Mike Stephenson"
+  ],
+  "publishers": [
+   "Glenn Andreas",
+   "Don Kneller/Mike Stephenson"
+  ],
+  "metacritic": null,
+  "rating": 4.24,
+  "ratingsCount": 17,
+  "playtime": 0,
+  "stores": [
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   }
+  ],
+  "added": 49,
+  "esrb": "Everyone 10+",
+  "website": "http://projects.gandreas.com/nethack/index.html",
+  "img": "img/g31819.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g54821",
   "rawgId": 54821,
   "slug": "dragon-quest-iii-1988",
@@ -822,6 +1128,112 @@ window.GAMES_CORE = [
   "website": "",
   "img": "img/g54821.jpg",
   "franchise": "Dragon Quest"
+ },
+ {
+  "id": "g32613",
+  "rawgId": 32613,
+  "slug": "angband",
+  "title": {
+   "original": "Angband",
+   "ja": "アングバンド",
+   "en": "Angband",
+   "ko": "Angband",
+   "es": "Angband",
+   "fr": "Angband",
+   "zh": "Angband",
+   "zht": "Angband",
+   "pt": "Angband",
+   "de": "Angband",
+   "it": "Angband"
+  },
+  "year": 1989,
+  "released": "1989-01-01",
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Angband Team"
+  ],
+  "publishers": [
+   "Angband Team"
+  ],
+  "metacritic": null,
+  "rating": 0.0,
+  "ratingsCount": 2,
+  "playtime": 0,
+  "stores": [],
+  "added": 20,
+  "esrb": null,
+  "website": "http://rephial.org",
+  "img": "img/g32613.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g45957",
+  "rawgId": 45957,
+  "slug": "prince-of-persia-nes",
+  "title": {
+   "original": "Prince of Persia (1989)",
+   "ja": "プリンス・オブ・ペルシャ",
+   "en": "Prince of Persia (1989)",
+   "ko": "Prince of Persia (1989)",
+   "es": "Prince of Persia (1989)",
+   "fr": "Prince of Persia (1989)",
+   "zh": "Prince of Persia (1989)",
+   "zht": "Prince of Persia (1989)",
+   "pt": "Prince of Persia (1989)",
+   "de": "Prince of Persia (1989)",
+   "it": "Prince of Persia (1989)"
+  },
+  "year": 1989,
+  "released": "1989-10-03",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Platformer"
+  ],
+  "platforms": [
+   "Genesis",
+   "Commodore / Amiga",
+   "SEGA CD",
+   "SNES",
+   "Game Gear",
+   "SEGA Master System",
+   "Classic Macintosh",
+   "NES"
+  ],
+  "developers": [
+   "Broderbund Software",
+   "Brøderbund",
+   "MotiveTime",
+   "Arsys Software",
+   "Riverhillsoft",
+   "Domark",
+   "Ports"
+  ],
+  "publishers": [
+   "Ubisoft Entertainment",
+   "Konami",
+   "Virgin Interactive",
+   "Broderbund Software",
+   "Brøderbund",
+   "Riverhillsoft",
+   "Ports"
+  ],
+  "metacritic": null,
+  "rating": 4.07,
+  "ratingsCount": 314,
+  "playtime": 0,
+  "stores": [],
+  "added": 697,
+  "esrb": null,
+  "website": "http://www.jordanmechner.com/projects/prince-of-persia/",
+  "img": "img/g45957.jpg",
+  "franchise": ""
  },
  {
   "id": "g54172",
@@ -886,6 +1298,64 @@ window.GAMES_CORE = [
   "franchise": ""
  },
  {
+  "id": "g35710",
+  "rawgId": 35710,
+  "slug": "catacomb",
+  "title": {
+   "original": "Catacomb",
+   "ja": "カタコンブ",
+   "en": "Catacomb",
+   "ko": "Catacomb",
+   "es": "Catacomb",
+   "fr": "Catacomb",
+   "zh": "Catacomb",
+   "zht": "Catacomb",
+   "pt": "Catacomb",
+   "de": "Catacomb",
+   "it": "Catacomb"
+  },
+  "year": 1990,
+  "released": "1990-01-01",
+  "genres": [
+   "Action",
+   "Shooter",
+   "Adventure",
+   "Arcade",
+   "Indie"
+  ],
+  "platforms": [
+   "Linux",
+   "macOS",
+   "PC",
+   "Classic Macintosh"
+  ],
+  "developers": [
+   "Softdisk Publishing",
+   "Softdisk",
+   "bananadev."
+  ],
+  "publishers": [
+   "Softdisk Publishing",
+   "Softdisk",
+   "bananadev."
+  ],
+  "metacritic": null,
+  "rating": 0.0,
+  "ratingsCount": 1,
+  "playtime": 0,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 10,
+  "esrb": null,
+  "website": "",
+  "img": "img/g35710.jpg",
+  "franchise": "Catacomb"
+ },
+ {
   "id": "g24899",
   "rawgId": 24899,
   "slug": "super-mario-world",
@@ -932,6 +1402,49 @@ window.GAMES_CORE = [
   "website": "",
   "img": "img/g24899.jpg",
   "franchise": "Super Mario"
+ },
+ {
+  "id": "g39725",
+  "rawgId": 39725,
+  "slug": "catacomb-3-d",
+  "title": {
+   "original": "Catacomb 3-D",
+   "ja": "カタコンブ 3-D",
+   "en": "Catacomb 3-D",
+   "ko": "Catacomb 3-D",
+   "es": "Catacomb 3-D",
+   "fr": "Catacomb 3-D",
+   "zh": "Catacomb 3-D",
+   "zht": "Catacomb 3-D",
+   "pt": "Catacomb 3-D",
+   "de": "Catacomb 3-D",
+   "it": "Catacomb 3-D"
+  },
+  "year": 1991,
+  "released": "1991-11-01",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "id Software"
+  ],
+  "publishers": [
+   "Softdisk Publishing"
+  ],
+  "metacritic": null,
+  "rating": 0.0,
+  "ratingsCount": 4,
+  "playtime": 0,
+  "stores": [],
+  "added": 12,
+  "esrb": null,
+  "website": "",
+  "img": "img/g39725.jpg",
+  "franchise": "Catacomb"
  },
  {
   "id": "g53551",
@@ -1220,6 +1733,144 @@ window.GAMES_CORE = [
   "franchise": "Mortal Kombat"
  },
  {
+  "id": "g520304",
+  "rawgId": 520304,
+  "slug": "star-control-2",
+  "title": {
+   "original": "Star Control 2",
+   "ja": "スターコントロール2",
+   "en": "Star Control 2",
+   "ko": "Star Control 2",
+   "es": "Star Control 2",
+   "fr": "Star Control 2",
+   "zh": "Star Control 2",
+   "zht": "Star Control 2",
+   "pt": "Star Control 2",
+   "de": "Star Control 2",
+   "it": "Star Control 2"
+  },
+  "year": 1992,
+  "released": "1992-01-01",
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC",
+   "3DO"
+  ],
+  "developers": [
+   "Toys for Bob"
+  ],
+  "publishers": [
+   "Crystal Dynamics"
+  ],
+  "metacritic": null,
+  "rating": 0.0,
+  "ratingsCount": 4,
+  "playtime": 0,
+  "stores": [],
+  "added": 13,
+  "esrb": null,
+  "website": "http://www.star-control.com/sc2/",
+  "img": "img/g520304.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g4005",
+  "rawgId": 4005,
+  "slug": "wolfenstein-3d",
+  "title": {
+   "original": "Wolfenstein 3D",
+   "ja": "ウルフェンシュタイン3D",
+   "en": "Wolfenstein 3D",
+   "ko": "Wolfenstein 3D",
+   "es": "Wolfenstein 3D",
+   "fr": "Wolfenstein 3D",
+   "zh": "Wolfenstein 3D",
+   "zht": "Wolfenstein 3D",
+   "pt": "Wolfenstein 3D",
+   "de": "Wolfenstein 3D",
+   "it": "Wolfenstein 3D"
+  },
+  "year": 1992,
+  "released": "1992-05-05",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Jaguar",
+   "3DO",
+   "SNES",
+   "Classic Macintosh",
+   "Game Boy Advance",
+   "PlayStation 3",
+   "PC",
+   "Xbox 360"
+  ],
+  "developers": [
+   "Bethesda Softworks",
+   "id Software",
+   "Nerve Software",
+   "Interplay Entertainment",
+   "Infinity",
+   "Logicware",
+   "INFINITY Co",
+   "STALKER"
+  ],
+  "publishers": [
+   "Electronic Arts",
+   "Bethesda Softworks",
+   "Activison",
+   "Atari",
+   "Interplay Productions",
+   "3D Realms",
+   "id Software",
+   "Empire Interactive",
+   "Apogee Software",
+   "MacPlay",
+   "Imagineer",
+   "Apogee",
+   "FormGen",
+   "BAM! Entertainment",
+   "Bam Entertainment",
+   "Imagineer Co.,Ltd.",
+   "Logicware"
+  ],
+  "metacritic": null,
+  "rating": 4.08,
+  "ratingsCount": 362,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "Xbox 360 Store",
+    "slug": "xbox360"
+   }
+  ],
+  "added": 1952,
+  "esrb": null,
+  "website": "https://3drealms.com/catalog/wolfenstein-3d_25/",
+  "img": "img/g4005.jpg",
+  "franchise": "Wolfenstein"
+ },
+ {
   "id": "g52884",
   "rawgId": 52884,
   "slug": "doom-2",
@@ -1301,6 +1952,184 @@ window.GAMES_CORE = [
   "franchise": "DOOM"
  },
  {
+  "id": "g17141",
+  "rawgId": 17141,
+  "slug": "blake-stone-planet-strike",
+  "title": {
+   "original": "Blake Stone: Planet Strike",
+   "ja": "ブレイクストーン：プラネット・ストライク",
+   "en": "Blake Stone: Planet Strike",
+   "ko": "Blake Stone: Planet Strike",
+   "es": "Blake Stone: Planet Strike",
+   "fr": "Blake Stone: Planet Strike",
+   "zh": "Blake Stone: Planet Strike",
+   "zht": "Blake Stone: Planet Strike",
+   "pt": "Blake Stone: Planet Strike",
+   "de": "Blake Stone: Planet Strike",
+   "it": "Blake Stone: Planet Strike"
+  },
+  "year": 1994,
+  "released": "1994-10-27",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Classic Macintosh",
+   "PC",
+   "macOS",
+   "Linux"
+  ],
+  "developers": [
+   "Saffire",
+   "Cygnus Software",
+   "JAM Productions"
+  ],
+  "publishers": [
+   "3D Realms",
+   "Apogee Software",
+   "Apogee",
+   "WizardWorks",
+   "WizardWorks Software"
+  ],
+  "metacritic": null,
+  "rating": 2.53,
+  "ratingsCount": 15,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 393,
+  "esrb": null,
+  "website": "https://3drealms.com/catalog/planet-strike_21/",
+  "img": "img/g17141.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g21371",
+  "rawgId": 21371,
+  "slug": "heretic",
+  "title": {
+   "original": "Heretic: Shadow of the Serpent Riders",
+   "ja": "ヘレティック",
+   "en": "Heretic: Shadow of the Serpent Riders",
+   "ko": "Heretic: Shadow of the Serpent Riders",
+   "es": "Heretic: Shadow of the Serpent Riders",
+   "fr": "Heretic: Shadow of the Serpent Riders",
+   "zh": "Heretic: Shadow of the Serpent Riders",
+   "zht": "Heretic: Shadow of the Serpent Riders",
+   "pt": "Heretic: Shadow of the Serpent Riders",
+   "de": "Heretic: Shadow of the Serpent Riders",
+   "it": "Heretic: Shadow of the Serpent Riders"
+  },
+  "year": 1994,
+  "released": "1994-12-23",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "id Software",
+   "Raven Software"
+  ],
+  "publishers": [
+   "id Software"
+  ],
+  "metacritic": null,
+  "rating": 3.9,
+  "ratingsCount": 114,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 1069,
+  "esrb": null,
+  "website": "",
+  "img": "img/g21371.jpg",
+  "franchise": "Heretic"
+ },
+ {
+  "id": "g17139",
+  "rawgId": 17139,
+  "slug": "rise-of-the-triad-dark-war",
+  "title": {
+   "original": "Rise of the Triad: Dark War",
+   "ja": "ライズ・オブ・ザ・トライアド",
+   "en": "Rise of the Triad: Dark War",
+   "ko": "Rise of the Triad: Dark War",
+   "es": "Rise of the Triad: Dark War",
+   "fr": "Rise of the Triad: Dark War",
+   "zh": "Rise of the Triad: Dark War",
+   "zht": "Rise of the Triad: Dark War",
+   "pt": "Rise of the Triad: Dark War",
+   "de": "Rise of the Triad: Dark War",
+   "it": "Rise of the Triad: Dark War"
+  },
+  "year": 1994,
+  "released": "1994-12-21",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "macOS",
+   "iOS",
+   "Classic Macintosh",
+   "Linux",
+   "PC"
+  ],
+  "developers": [
+   "3D Realms",
+   "Saffire",
+   "Apogee Software",
+   "Cygnus Software",
+   "Saffire Association"
+  ],
+  "publishers": [
+   "3D Realms",
+   "Apogee Software",
+   "Apogee",
+   "FormGen",
+   "Mobila Interactive"
+  ],
+  "metacritic": null,
+  "rating": 3.34,
+  "ratingsCount": 35,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 461,
+  "esrb": "Mature",
+  "website": "https://3drealms.com/catalog/rise-triad-dark-war_44/",
+  "img": "img/g17139.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g27022",
   "rawgId": 27022,
   "slug": "super-metroid",
@@ -1353,6 +2182,63 @@ window.GAMES_CORE = [
   "website": "https://www.nintendo.com/games/detail/AFZxlJ-lH5fU_h4Q79V3dOpdT9k4EU1N",
   "img": "img/g27022.jpg",
   "franchise": "Metroid"
+ },
+ {
+  "id": "g19166",
+  "rawgId": 19166,
+  "slug": "system-shock-enhanced-version",
+  "title": {
+   "original": "System Shock (1994)",
+   "ja": "システムショック",
+   "en": "System Shock (1994)",
+   "ko": "System Shock (1994)",
+   "es": "System Shock (1994)",
+   "fr": "System Shock (1994)",
+   "zh": "System Shock (1994)",
+   "zht": "System Shock (1994)",
+   "pt": "System Shock (1994)",
+   "de": "System Shock (1994)",
+   "it": "System Shock (1994)"
+  },
+  "year": 1994,
+  "released": "1994-09-23",
+  "genres": [
+   "Action",
+   "Shooter",
+   "RPG"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Looking Glass Studios",
+   "Origin Systems",
+   "Nightdive Studios",
+   "Night Dive Studios"
+  ],
+  "publishers": [
+   "Nightdive Studios",
+   "Night Dive Studios"
+  ],
+  "metacritic": 85,
+  "rating": 3.99,
+  "ratingsCount": 182,
+  "playtime": 3,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 2587,
+  "esrb": "Mature",
+  "website": "http://www.nightdivestudios.com/games/system-shock/?utm_source=steampowered.com&amp;utm_medium=product&amp;utm_campaign=website%20-%20system%20shock%20enhanced",
+  "img": "img/g19166.jpg",
+  "franchise": ""
  },
  {
   "id": "g52800",
@@ -1426,6 +2312,512 @@ window.GAMES_CORE = [
   "franchise": ""
  },
  {
+  "id": "g52815",
+  "rawgId": 52815,
+  "slug": "command-conquer-old",
+  "title": {
+   "original": "Command & Conquer",
+   "ja": "コマンド＆コンカー",
+   "en": "Command & Conquer",
+   "ko": "Command & Conquer",
+   "es": "Command & Conquer",
+   "fr": "Command & Conquer",
+   "zh": "Command & Conquer",
+   "zht": "Command & Conquer",
+   "pt": "Command & Conquer",
+   "de": "Command & Conquer",
+   "it": "Command & Conquer"
+  },
+  "year": 1995,
+  "released": "1995-08-31",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PC",
+   "PlayStation",
+   "Classic Macintosh",
+   "SEGA Saturn"
+  ],
+  "developers": [
+   "Electronic Arts Los Angeles",
+   "Westwood Studios",
+   "Danger Close Games",
+   "Electronic Arts Phenomic",
+   "Victory Games"
+  ],
+  "publishers": [
+   "Electronic Arts",
+   "SEGA",
+   "Nintendo",
+   "Virgin Interactive",
+   "Virgin Interactive Entertainment"
+  ],
+  "metacritic": 94,
+  "rating": 4.3,
+  "ratingsCount": 140,
+  "playtime": 0,
+  "stores": [],
+  "added": 288,
+  "esrb": null,
+  "website": "",
+  "img": "img/g52815.jpg",
+  "franchise": "Command & Conquer"
+ },
+ {
+  "id": "g50313",
+  "rawgId": 50313,
+  "slug": "descent-1996",
+  "title": {
+   "original": "Descent (1996)",
+   "ja": "ディセント",
+   "en": "Descent (1996)",
+   "ko": "Descent (1996)",
+   "es": "Descent (1996)",
+   "fr": "Descent (1996)",
+   "zh": "Descent (1996)",
+   "zht": "Descent (1996)",
+   "pt": "Descent (1996)",
+   "de": "Descent (1996)",
+   "it": "Descent (1996)"
+  },
+  "year": 1995,
+  "released": "1995-03-17",
+  "genres": [
+   "Action",
+   "Shooter",
+   "Adventure",
+   "Indie"
+  ],
+  "platforms": [
+   "PC",
+   "macOS",
+   "PlayStation",
+   "PlayStation 4"
+  ],
+  "developers": [
+   "Sora",
+   "Little Orbit",
+   "Parallax Software",
+   "Parallax",
+   "Snow Peaks Studio"
+  ],
+  "publishers": [
+   "Interplay Productions",
+   "Sora",
+   "Snow Peaks Studio"
+  ],
+  "metacritic": null,
+  "rating": 4.05,
+  "ratingsCount": 58,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   }
+  ],
+  "added": 277,
+  "esrb": "Everyone 10+",
+  "website": "",
+  "img": "img/g50313.jpg",
+  "franchise": "Descent"
+ },
+ {
+  "id": "g21285",
+  "rawgId": 21285,
+  "slug": "hexen-for-windows-95",
+  "title": {
+   "original": "HeXen: Beyond Heretic",
+   "ja": "ヘクセン：ビヨンド・ヘレティック",
+   "en": "HeXen: Beyond Heretic",
+   "ko": "HeXen: Beyond Heretic",
+   "es": "HeXen: Beyond Heretic",
+   "fr": "HeXen: Beyond Heretic",
+   "zh": "HeXen: Beyond Heretic",
+   "zht": "HeXen: Beyond Heretic",
+   "pt": "HeXen: Beyond Heretic",
+   "de": "HeXen: Beyond Heretic",
+   "it": "HeXen: Beyond Heretic"
+  },
+  "year": 1995,
+  "released": "1995-10-30",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PlayStation",
+   "Nintendo 64",
+   "SEGA Saturn",
+   "Classic Macintosh",
+   "PC"
+  ],
+  "developers": [
+   "Raven Software",
+   "Wild Tangent"
+  ],
+  "publishers": [
+   "id Software",
+   "GT Interactive Software",
+   "GT Interactive",
+   "Tec Toy",
+   "SoftBank",
+   "Gamebank"
+  ],
+  "metacritic": null,
+  "rating": 3.8,
+  "ratingsCount": 112,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 1105,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g21285.jpg",
+  "franchise": "Heretic"
+ },
+ {
+  "id": "g32892",
+  "rawgId": 32892,
+  "slug": "abuse",
+  "title": {
+   "original": "Abuse",
+   "ja": "アビューズ",
+   "en": "Abuse",
+   "ko": "Abuse",
+   "es": "Abuse",
+   "fr": "Abuse",
+   "zh": "Abuse",
+   "zht": "Abuse",
+   "pt": "Abuse",
+   "de": "Abuse",
+   "it": "Abuse"
+  },
+  "year": 1996,
+  "released": "1996-02-29",
+  "genres": [
+   "Arcade"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Crack dot Com"
+  ],
+  "publishers": [
+   "Electronic Arts"
+  ],
+  "metacritic": null,
+  "rating": 4.0,
+  "ratingsCount": 15,
+  "playtime": 0,
+  "stores": [],
+  "added": 41,
+  "esrb": null,
+  "website": "",
+  "img": "img/g32892.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g5163",
+  "rawgId": 5163,
+  "slug": "command-conquer-red-alert",
+  "title": {
+   "original": "Command & Conquer: Red Alert",
+   "ja": "コマンド＆コンカー：レッドアラート",
+   "en": "Command & Conquer: Red Alert",
+   "ko": "Command & Conquer: Red Alert",
+   "es": "Command & Conquer: Red Alert",
+   "fr": "Command & Conquer: Red Alert",
+   "zh": "Command & Conquer: Red Alert",
+   "zht": "Command & Conquer: Red Alert",
+   "pt": "Command & Conquer: Red Alert",
+   "de": "Command & Conquer: Red Alert",
+   "it": "Command & Conquer: Red Alert"
+  },
+  "year": 1996,
+  "released": "1996-10-31",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PlayStation",
+   "PC",
+   "PlayStation 3",
+   "PSP"
+  ],
+  "developers": [
+   "Sony Interactive Entertainment",
+   "Westwood Studios"
+  ],
+  "publishers": [
+   "Virgin Interactive",
+   "Virgin Interactive Entertainment"
+  ],
+  "metacritic": 81,
+  "rating": 4.37,
+  "ratingsCount": 238,
+  "playtime": 47,
+  "stores": [
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   }
+  ],
+  "added": 505,
+  "esrb": "Teen",
+  "website": "",
+  "img": "img/g5163.jpg",
+  "franchise": "Command & Conquer"
+ },
+ {
+  "id": "g50311",
+  "rawgId": 50311,
+  "slug": "descent-2-1996",
+  "title": {
+   "original": "Descent 2 (1996)",
+   "ja": "ディセント2",
+   "en": "Descent 2 (1996)",
+   "ko": "Descent 2 (1996)",
+   "es": "Descent 2 (1996)",
+   "fr": "Descent 2 (1996)",
+   "zh": "Descent 2 (1996)",
+   "zht": "Descent 2 (1996)",
+   "pt": "Descent 2 (1996)",
+   "de": "Descent 2 (1996)",
+   "it": "Descent 2 (1996)"
+  },
+  "year": 1996,
+  "released": "1996-03-13",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PC",
+   "macOS",
+   "PlayStation",
+   "Classic Macintosh"
+  ],
+  "developers": [
+   "Interplay Entertainment",
+   "Parallax Software",
+   "Parallax"
+  ],
+  "publishers": [
+   "Interplay Productions",
+   "Mac Play"
+  ],
+  "metacritic": 89,
+  "rating": 3.97,
+  "ratingsCount": 29,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 205,
+  "esrb": null,
+  "website": "",
+  "img": "img/g50311.jpg",
+  "franchise": "Descent"
+ },
+ {
+  "id": "g28510",
+  "rawgId": 28510,
+  "slug": "duke-nukem-3d",
+  "title": {
+   "original": "Duke Nukem 3D",
+   "ja": "デューク ニューケム 3D",
+   "en": "Duke Nukem 3D",
+   "ko": "Duke Nukem 3D",
+   "es": "Duke Nukem 3D",
+   "fr": "Duke Nukem 3D",
+   "zh": "Duke Nukem 3D",
+   "zht": "Duke Nukem 3D",
+   "pt": "Duke Nukem 3D",
+   "de": "Duke Nukem 3D",
+   "it": "Duke Nukem 3D"
+  },
+  "year": 1996,
+  "released": "1996-01-29",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Genesis",
+   "SEGA Saturn",
+   "PlayStation",
+   "Xbox 360",
+   "PC",
+   "iOS",
+   "Android"
+  ],
+  "developers": [
+   "Gearbox Software",
+   "Nerve Software",
+   "3D Realms",
+   "Saffire",
+   "Lion Entertainment",
+   "Lobotomy Software",
+   "Aardvark Software"
+  ],
+  "publishers": [
+   "SEGA",
+   "3D Realms",
+   "GT Interactive Software",
+   "GT Interactive",
+   "Tec Toy",
+   "FormGen",
+   "King Records",
+   "MachineWorks Northwest"
+  ],
+  "metacritic": 84,
+  "rating": 4.35,
+  "ratingsCount": 305,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Xbox 360 Store",
+    "slug": "xbox360"
+   }
+  ],
+  "added": 1025,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g28510.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g29054",
+  "rawgId": 29054,
+  "slug": "marathon-durandal",
+  "title": {
+   "original": "Marathon 2: Durandal",
+   "ja": "マラソン2：デュランダル",
+   "en": "Marathon 2: Durandal",
+   "ko": "Marathon 2: Durandal",
+   "es": "Marathon 2: Durandal",
+   "fr": "Marathon 2: Durandal",
+   "zh": "Marathon 2: Durandal",
+   "zht": "Marathon 2: Durandal",
+   "pt": "Marathon 2: Durandal",
+   "de": "Marathon 2: Durandal",
+   "it": "Marathon 2: Durandal"
+  },
+  "year": 1996,
+  "released": "1996-09-06",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "iOS",
+   "macOS",
+   "Xbox 360",
+   "PC"
+  ],
+  "developers": [
+   "Bungie",
+   "Freeverse",
+   "Soli Deo Gloria Productions"
+  ],
+  "publishers": [
+   "Microsoft Studios",
+   "Bungie"
+  ],
+  "metacritic": null,
+  "rating": 3.15,
+  "ratingsCount": 20,
+  "playtime": 0,
+  "stores": [
+   {
+    "name": "Xbox 360 Store",
+    "slug": "xbox360"
+   },
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   }
+  ],
+  "added": 172,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g29054.jpg",
+  "franchise": "Marathon"
+ },
+ {
+  "id": "g568345",
+  "rawgId": 568345,
+  "slug": "marathon-infinity",
+  "title": {
+   "original": "Marathon Infinity",
+   "ja": "マラソン・インフィニティ",
+   "en": "Marathon Infinity",
+   "ko": "Marathon Infinity",
+   "es": "Marathon Infinity",
+   "fr": "Marathon Infinity",
+   "zh": "Marathon Infinity",
+   "zht": "Marathon Infinity",
+   "pt": "Marathon Infinity",
+   "de": "Marathon Infinity",
+   "it": "Marathon Infinity"
+  },
+  "year": 1996,
+  "released": "1996-10-15",
+  "genres": [
+   "Shooter"
+  ],
+  "platforms": [
+   "macOS",
+   "iOS"
+  ],
+  "developers": [
+   "Bungie",
+   "Soli Deo Gloria Productions"
+  ],
+  "publishers": [],
+  "metacritic": null,
+  "rating": 0.0,
+  "ratingsCount": 2,
+  "playtime": 0,
+  "stores": [
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   }
+  ],
+  "added": 13,
+  "esrb": null,
+  "website": "",
+  "img": "img/g568345.jpg",
+  "franchise": "Marathon"
+ },
+ {
   "id": "g23762",
   "rawgId": 23762,
   "slug": "pokemon-red",
@@ -1475,6 +2867,92 @@ window.GAMES_CORE = [
   "website": "http://www.pokemon.com/us/pokemon-video-games/pokemon-red-version-and-pokemon-blue-version/",
   "img": "img/g23762.jpg",
   "franchise": "Pokémon"
+ },
+ {
+  "id": "g54491",
+  "rawgId": 54491,
+  "slug": "quake",
+  "title": {
+   "original": "Quake",
+   "ja": "クエイク",
+   "en": "Quake",
+   "ko": "Quake",
+   "es": "Quake",
+   "fr": "Quake",
+   "zh": "Quake",
+   "zht": "Quake",
+   "pt": "Quake",
+   "de": "Quake",
+   "it": "Quake"
+  },
+  "year": 1996,
+  "released": "1996-06-22",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Xbox One",
+   "macOS",
+   "Linux",
+   "Classic Macintosh",
+   "Xbox",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Nintendo 64"
+  ],
+  "developers": [
+   "id Software",
+   "Midway Games",
+   "Lion Entertainment",
+   "Tectoy",
+   "Lobotomy Software",
+   "clickBOOM Entertainment"
+  ],
+  "publishers": [
+   "SEGA",
+   "id Software",
+   "GT Interactive Software",
+   "GT Interactive",
+   "Midway",
+   "MacSoft",
+   "Tec Toy",
+   "Midway Home Entertainment",
+   "GT Interactive Software Europe",
+   "PXL Computers",
+   "MacSoft Games"
+  ],
+  "metacritic": 94,
+  "rating": 4.25,
+  "ratingsCount": 494,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "Nintendo Store",
+    "slug": "nintendo"
+   },
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "Epic Games",
+    "slug": "epic-games"
+   }
+  ],
+  "added": 3325,
+  "esrb": null,
+  "website": "https://quake.bethesda.net/en",
+  "img": "img/g54491.jpg",
+  "franchise": "Quake"
  },
  {
   "id": "g3449",
@@ -1829,6 +3307,124 @@ window.GAMES_CORE = [
   "franchise": "Gran Turismo"
  },
  {
+  "id": "g10665",
+  "rawgId": 10665,
+  "slug": "postal",
+  "title": {
+   "original": "POSTAL",
+   "ja": "ポスタル",
+   "en": "POSTAL",
+   "ko": "POSTAL",
+   "es": "POSTAL",
+   "fr": "POSTAL",
+   "zh": "POSTAL",
+   "zht": "POSTAL",
+   "pt": "POSTAL",
+   "de": "POSTAL",
+   "it": "POSTAL"
+  },
+  "year": 1997,
+  "released": "1997-11-14",
+  "genres": [
+   "Action",
+   "Indie"
+  ],
+  "platforms": [
+   "PC",
+   "Linux",
+   "macOS"
+  ],
+  "developers": [
+   "Running With Scissors"
+  ],
+  "publishers": [
+   "Running With Scissors"
+  ],
+  "metacritic": 56,
+  "rating": 3.0,
+  "ratingsCount": 243,
+  "playtime": 2,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 3049,
+  "esrb": "Adults Only",
+  "website": "http://www.runningwithscissors.com",
+  "img": "img/g10665.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g54492",
+  "rawgId": 54492,
+  "slug": "quake-2",
+  "title": {
+   "original": "Quake II",
+   "ja": "クエイクII",
+   "en": "Quake II",
+   "ko": "Quake II",
+   "es": "Quake II",
+   "fr": "Quake II",
+   "zh": "Quake II",
+   "zht": "Quake II",
+   "pt": "Quake II",
+   "de": "Quake II",
+   "it": "Quake II"
+  },
+  "year": 1997,
+  "released": "1997-12-09",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Xbox 360",
+   "Linux",
+   "Commodore / Amiga",
+   "PC",
+   "PlayStation",
+   "Classic Macintosh",
+   "Nintendo 64"
+  ],
+  "developers": [
+   "id Software",
+   "Hyperion Entertainment",
+   "Logicware",
+   "Soundelux",
+   "HammerHead"
+  ],
+  "publishers": [
+   "Bethesda Softworks",
+   "Activision Blizzard",
+   "Activison",
+   "Activision Value Publishing",
+   "id Software",
+   "Empire Interactive",
+   "Tec Toy"
+  ],
+  "metacritic": null,
+  "rating": 4.17,
+  "ratingsCount": 415,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Xbox 360 Store",
+    "slug": "xbox360"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 2824,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g54492.jpg",
+  "franchise": "Quake"
+ },
+ {
   "id": "g54520",
   "rawgId": 54520,
   "slug": "star-fox-64",
@@ -2120,6 +3716,308 @@ window.GAMES_CORE = [
   "franchise": "The Legend of Zelda"
  },
  {
+  "id": "g50504",
+  "rawgId": 50504,
+  "slug": "descent-3",
+  "title": {
+   "original": "Descent 3",
+   "ja": "ディセント3",
+   "en": "Descent 3",
+   "ko": "Descent 3",
+   "es": "Descent 3",
+   "fr": "Descent 3",
+   "zh": "Descent 3",
+   "zht": "Descent 3",
+   "pt": "Descent 3",
+   "de": "Descent 3",
+   "it": "Descent 3"
+  },
+  "year": 1999,
+  "released": "1999-06-17",
+  "genres": [
+   "Action"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Outrage Entertainment"
+  ],
+  "publishers": [
+   "Interplay Productions"
+  ],
+  "metacritic": 89,
+  "rating": 3.5,
+  "ratingsCount": 10,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 84,
+  "esrb": null,
+  "website": "http://www.interplay.com/games/descent.php",
+  "img": "img/g50504.jpg",
+  "franchise": "Descent"
+ },
+ {
+  "id": "g19705",
+  "rawgId": 19705,
+  "slug": "freespace-2",
+  "title": {
+   "original": "Freespace 2",
+   "ja": "フリースペース2",
+   "en": "Freespace 2",
+   "ko": "Freespace 2",
+   "es": "Freespace 2",
+   "fr": "Freespace 2",
+   "zh": "Freespace 2",
+   "zht": "Freespace 2",
+   "pt": "Freespace 2",
+   "de": "Freespace 2",
+   "it": "Freespace 2"
+  },
+  "year": 1999,
+  "released": "1999-09-30",
+  "genres": [
+   "Action",
+   "Simulation"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Volition"
+  ],
+  "publishers": [
+   "Interplay Productions"
+  ],
+  "metacritic": 91,
+  "rating": 3.2,
+  "ratingsCount": 73,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 1137,
+  "esrb": "Teen",
+  "website": "http://www.interplay.com/games/freespace.php",
+  "img": "img/g19705.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g29742",
+  "rawgId": 29742,
+  "slug": "homeworld",
+  "title": {
+   "original": "Homeworld",
+   "ja": "ホームワールド",
+   "en": "Homeworld",
+   "ko": "Homeworld",
+   "es": "Homeworld",
+   "fr": "Homeworld",
+   "zh": "Homeworld",
+   "zht": "Homeworld",
+   "pt": "Homeworld",
+   "de": "Homeworld",
+   "it": "Homeworld"
+  },
+  "year": 1999,
+  "released": "1999-09-01",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Relic Entertainment"
+  ],
+  "publishers": [
+   "Sierra On-Line"
+  ],
+  "metacritic": 93,
+  "rating": 4.33,
+  "ratingsCount": 61,
+  "playtime": 0,
+  "stores": [],
+  "added": 121,
+  "esrb": null,
+  "website": "",
+  "img": "img/g29742.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g54718",
+  "rawgId": 54718,
+  "slug": "quake-iii-arena-1999",
+  "title": {
+   "original": "Quake III Arena",
+   "ja": "クエイクIII アリーナ",
+   "en": "Quake III Arena",
+   "ko": "Quake III Arena",
+   "es": "Quake III Arena",
+   "fr": "Quake III Arena",
+   "zh": "Quake III Arena",
+   "zht": "Quake III Arena",
+   "pt": "Quake III Arena",
+   "de": "Quake III Arena",
+   "it": "Quake III Arena"
+  },
+  "year": 1999,
+  "released": "1999-12-02",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Classic Macintosh",
+   "PlayStation",
+   "Dreamcast",
+   "PC",
+   "Linux",
+   "PlayStation 2"
+  ],
+  "developers": [
+   "id Software",
+   "Digital Anvil",
+   "Raster Games"
+  ],
+  "publishers": [
+   "Electronic Arts",
+   "SEGA",
+   "Bethesda Softworks",
+   "Activision Blizzard",
+   "Activison",
+   "id Software",
+   "Acer"
+  ],
+  "metacritic": null,
+  "rating": 4.34,
+  "ratingsCount": 535,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 2464,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g54718.jpg",
+  "franchise": "Quake"
+ },
+ {
+  "id": "g32700",
+  "rawgId": 32700,
+  "slug": "warzone-2100",
+  "title": {
+   "original": "Warzone 2100",
+   "ja": "ウォーゾーン2100",
+   "en": "Warzone 2100",
+   "ko": "Warzone 2100",
+   "es": "Warzone 2100",
+   "fr": "Warzone 2100",
+   "zh": "Warzone 2100",
+   "zht": "Warzone 2100",
+   "pt": "Warzone 2100",
+   "de": "Warzone 2100",
+   "it": "Warzone 2100"
+  },
+  "year": 1999,
+  "released": "1999-04-10",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PC",
+   "PlayStation"
+  ],
+  "developers": [
+   "Pumpkin Studios",
+   "Warzone 2100 Project"
+  ],
+  "publishers": [
+   "Eidos Interactive",
+   "Underdone Gaming"
+  ],
+  "metacritic": null,
+  "rating": 4.04,
+  "ratingsCount": 26,
+  "playtime": 3,
+  "stores": [
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 50,
+  "esrb": null,
+  "website": "https://wz2100.net/",
+  "img": "img/g32700.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g34399",
+  "rawgId": 34399,
+  "slug": "allegiance",
+  "title": {
+   "original": "Allegiance",
+   "ja": "アリージェンス",
+   "en": "Allegiance",
+   "ko": "Allegiance",
+   "es": "Allegiance",
+   "fr": "Allegiance",
+   "zh": "Allegiance",
+   "zht": "Allegiance",
+   "pt": "Allegiance",
+   "de": "Allegiance",
+   "it": "Allegiance"
+  },
+  "year": 2000,
+  "released": "2000-03-31",
+  "genres": [
+   "Simulation"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Microsoft Research Games"
+  ],
+  "publishers": [
+   "Microsoft Studios"
+  ],
+  "metacritic": 86,
+  "rating": 0.0,
+  "ratingsCount": 1,
+  "playtime": 0,
+  "stores": [],
+  "added": 7,
+  "esrb": null,
+  "website": "",
+  "img": "img/g34399.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g22512",
   "rawgId": 22512,
   "slug": "diablo-2",
@@ -2341,6 +4239,263 @@ window.GAMES_CORE = [
   "franchise": "Halo"
  },
  {
+  "id": "g32611",
+  "rawgId": 32611,
+  "slug": "mechcommander-2",
+  "title": {
+   "original": "MechCommander 2",
+   "ja": "メックコマンダー2",
+   "en": "MechCommander 2",
+   "ko": "MechCommander 2",
+   "es": "MechCommander 2",
+   "fr": "MechCommander 2",
+   "zh": "MechCommander 2",
+   "zht": "MechCommander 2",
+   "pt": "MechCommander 2",
+   "de": "MechCommander 2",
+   "it": "MechCommander 2"
+  },
+  "year": 2001,
+  "released": "2001-07-01",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Microsoft"
+  ],
+  "publishers": [
+   "Microsoft Studios"
+  ],
+  "metacritic": null,
+  "rating": 3.94,
+  "ratingsCount": 16,
+  "playtime": 3,
+  "stores": [],
+  "added": 29,
+  "esrb": null,
+  "website": "",
+  "img": "img/g32611.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g17604",
+  "rawgId": 17604,
+  "slug": "return-to-castle-wolfenstein",
+  "title": {
+   "original": "Return to Castle Wolfenstein",
+   "ja": "リターン トゥ キャッスル ウルフェンシュタイン",
+   "en": "Return to Castle Wolfenstein",
+   "ko": "Return to Castle Wolfenstein",
+   "es": "Return to Castle Wolfenstein",
+   "fr": "Return to Castle Wolfenstein",
+   "zh": "Return to Castle Wolfenstein",
+   "zht": "Return to Castle Wolfenstein",
+   "pt": "Return to Castle Wolfenstein",
+   "de": "Return to Castle Wolfenstein",
+   "it": "Return to Castle Wolfenstein"
+  },
+  "year": 2001,
+  "released": "2001-11-20",
+  "genres": [
+   "Shooter"
+  ],
+  "platforms": [
+   "Linux",
+   "macOS",
+   "PC",
+   "PlayStation 2"
+  ],
+  "developers": [
+   "Nerve Software",
+   "Gray Matter Studios"
+  ],
+  "publishers": [
+   "Bethesda Softworks",
+   "Aspyr",
+   "Activison"
+  ],
+  "metacritic": 88,
+  "rating": 4.22,
+  "ratingsCount": 472,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 2389,
+  "esrb": "Mature",
+  "website": "",
+  "img": "img/g17604.jpg",
+  "franchise": "Wolfenstein"
+ },
+ {
+  "id": "g22789",
+  "rawgId": 22789,
+  "slug": "serious-sam-the-first-encounter",
+  "title": {
+   "original": "Serious Sam: The First Encounter",
+   "ja": "シリアス・サム：ザ・ファースト・エンカウンター",
+   "en": "Serious Sam: The First Encounter",
+   "ko": "Serious Sam: The First Encounter",
+   "es": "Serious Sam: The First Encounter",
+   "fr": "Serious Sam: The First Encounter",
+   "zh": "Serious Sam: The First Encounter",
+   "zht": "Serious Sam: The First Encounter",
+   "pt": "Serious Sam: The First Encounter",
+   "de": "Serious Sam: The First Encounter",
+   "it": "Serious Sam: The First Encounter"
+  },
+  "year": 2001,
+  "released": "2001-03-21",
+  "genres": [
+   "Action",
+   "Shooter",
+   "Indie"
+  ],
+  "platforms": [
+   "Nintendo Switch",
+   "PC"
+  ],
+  "developers": [
+   "Croteam"
+  ],
+  "publishers": [
+   "Devolver Digital"
+  ],
+  "metacritic": 87,
+  "rating": 4.03,
+  "ratingsCount": 603,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 4022,
+  "esrb": "Adults Only",
+  "website": "",
+  "img": "img/g22789.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g16677",
+  "rawgId": 16677,
+  "slug": "arx-fatalis",
+  "title": {
+   "original": "Arx Fatalis",
+   "ja": "アークス・ファタリス",
+   "en": "Arx Fatalis",
+   "ko": "Arx Fatalis",
+   "es": "Arx Fatalis",
+   "fr": "Arx Fatalis",
+   "zh": "Arx Fatalis",
+   "zht": "Arx Fatalis",
+   "pt": "Arx Fatalis",
+   "de": "Arx Fatalis",
+   "it": "Arx Fatalis"
+  },
+  "year": 2002,
+  "released": "2002-06-28",
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "platforms": [
+   "Xbox",
+   "PC",
+   "Linux",
+   "macOS"
+  ],
+  "developers": [
+   "Arkane Studios"
+  ],
+  "publishers": [
+   "Bethesda Softworks",
+   "Capcom",
+   "1C Company",
+   "JoWooD Productions",
+   "Nival Interactive",
+   "Arkane Studios"
+  ],
+  "metacritic": 77,
+  "rating": 3.96,
+  "ratingsCount": 172,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 1830,
+  "esrb": "Mature",
+  "website": "http://www.arxfatalis-online.com/index_eng.php",
+  "img": "img/g16677.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g32846",
+  "rawgId": 32846,
+  "slug": "command-conquer-renegade",
+  "title": {
+   "original": "Command & Conquer: Renegade",
+   "ja": "コマンド＆コンカー：レネゲード",
+   "en": "Command & Conquer: Renegade",
+   "ko": "Command & Conquer: Renegade",
+   "es": "Command & Conquer: Renegade",
+   "fr": "Command & Conquer: Renegade",
+   "zh": "Command & Conquer: Renegade",
+   "zht": "Command & Conquer: Renegade",
+   "pt": "Command & Conquer: Renegade",
+   "de": "Command & Conquer: Renegade",
+   "it": "Command & Conquer: Renegade"
+  },
+  "year": 2002,
+  "released": "2002-02-25",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developers": [
+   "Westwood Studios"
+  ],
+  "publishers": [
+   "Electronic Arts"
+  ],
+  "metacritic": 75,
+  "rating": 3.76,
+  "ratingsCount": 106,
+  "playtime": 18,
+  "stores": [],
+  "added": 241,
+  "esrb": "Teen",
+  "website": "",
+  "img": "img/g32846.jpg",
+  "franchise": "Command & Conquer"
+ },
+ {
   "id": "g59184",
   "rawgId": 59184,
   "slug": "kingdom-hearts",
@@ -2383,6 +4538,357 @@ window.GAMES_CORE = [
   "website": "",
   "img": "img/g59184.jpg",
   "franchise": "Kingdom Hearts"
+ },
+ {
+  "id": "g12018",
+  "rawgId": 12018,
+  "slug": "star-wars-jedi-knight-ii-jedi-outcast",
+  "title": {
+   "original": "Star Wars Jedi Knight II: Jedi Outcast",
+   "ja": "スター・ウォーズ ジェダイナイトII：ジェダイ・アウトキャスト",
+   "en": "Star Wars Jedi Knight II: Jedi Outcast",
+   "ko": "Star Wars Jedi Knight II: Jedi Outcast",
+   "es": "Star Wars Jedi Knight II: Jedi Outcast",
+   "fr": "Star Wars Jedi Knight II: Jedi Outcast",
+   "zh": "Star Wars Jedi Knight II: Jedi Outcast",
+   "zht": "Star Wars Jedi Knight II: Jedi Outcast",
+   "pt": "Star Wars Jedi Knight II: Jedi Outcast",
+   "de": "Star Wars Jedi Knight II: Jedi Outcast",
+   "it": "Star Wars Jedi Knight II: Jedi Outcast"
+  },
+  "year": 2002,
+  "released": "2002-03-01",
+  "genres": [
+   "Action",
+   "Shooter",
+   "Adventure"
+  ],
+  "platforms": [
+   "Nintendo Switch",
+   "PC",
+   "macOS",
+   "PlayStation 4",
+   "Classic Macintosh",
+   "Xbox",
+   "GameCube"
+  ],
+  "developers": [
+   "Aspyr Media",
+   "Raven Software",
+   "Lucasfilm"
+  ],
+  "publishers": [
+   "Aspyr",
+   "Activision Blizzard",
+   "Disney Interactive",
+   "LucasArts Entertainment",
+   "small",
+   "(Mac)"
+  ],
+  "metacritic": 89,
+  "rating": 4.19,
+  "ratingsCount": 458,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Nintendo Store",
+    "slug": "nintendo"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   }
+  ],
+  "added": 3821,
+  "esrb": "Teen",
+  "website": "http://www.lucasarts.com",
+  "img": "img/g12018.jpg",
+  "franchise": "Star Wars Jedi Knight"
+ },
+ {
+  "id": "g34973",
+  "rawgId": 34973,
+  "slug": "command-conquer-generals-zero-hour",
+  "title": {
+   "original": "Command & Conquer: Generals - Zero Hour",
+   "ja": "コマンド＆コンカー：ジェネラルズ ゼロアワー",
+   "en": "Command & Conquer: Generals - Zero Hour",
+   "ko": "Command & Conquer: Generals - Zero Hour",
+   "es": "Command & Conquer: Generals - Zero Hour",
+   "fr": "Command & Conquer: Generals - Zero Hour",
+   "zh": "Command & Conquer: Generals - Zero Hour",
+   "zht": "Command & Conquer: Generals - Zero Hour",
+   "pt": "Command & Conquer: Generals - Zero Hour",
+   "de": "Command & Conquer: Generals - Zero Hour",
+   "it": "Command & Conquer: Generals - Zero Hour"
+  },
+  "year": 2003,
+  "released": "2003-09-22",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "macOS",
+   "PC"
+  ],
+  "developers": [
+   "Electronic Arts Los Angeles"
+  ],
+  "publishers": [
+   "Electronic Arts"
+  ],
+  "metacritic": 83,
+  "rating": 4.36,
+  "ratingsCount": 180,
+  "playtime": 0,
+  "stores": [],
+  "added": 370,
+  "esrb": "Teen",
+  "website": "http://www.eagames.com/official/cc/generals/us/",
+  "img": "img/g34973.jpg",
+  "franchise": "Command & Conquer"
+ },
+ {
+  "id": "g11970",
+  "rawgId": 11970,
+  "slug": "star-wars-jedi-knight-jedi-academy",
+  "title": {
+   "original": "Star Wars Jedi Knight: Jedi Academy",
+   "ja": "スター・ウォーズ ジェダイナイト：ジェダイ・アカデミー",
+   "en": "Star Wars Jedi Knight: Jedi Academy",
+   "ko": "Star Wars Jedi Knight: Jedi Academy",
+   "es": "Star Wars Jedi Knight: Jedi Academy",
+   "fr": "Star Wars Jedi Knight: Jedi Academy",
+   "zh": "Star Wars Jedi Knight: Jedi Academy",
+   "zht": "Star Wars Jedi Knight: Jedi Academy",
+   "pt": "Star Wars Jedi Knight: Jedi Academy",
+   "de": "Star Wars Jedi Knight: Jedi Academy",
+   "it": "Star Wars Jedi Knight: Jedi Academy"
+  },
+  "year": 2003,
+  "released": "2003-09-16",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Xbox 360",
+   "Xbox One",
+   "PC",
+   "macOS",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Xbox"
+  ],
+  "developers": [
+   "Aspyr Media",
+   "Raven Software",
+   "Lucasfilm"
+  ],
+  "publishers": [
+   "Aspyr",
+   "Disney Interactive",
+   "LucasArts Entertainment"
+  ],
+  "metacritic": 81,
+  "rating": 4.34,
+  "ratingsCount": 662,
+  "playtime": 2,
+  "stores": [
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   },
+   {
+    "name": "Nintendo Store",
+    "slug": "nintendo"
+   },
+   {
+    "name": "Xbox 360 Store",
+    "slug": "xbox360"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   }
+  ],
+  "added": 4431,
+  "esrb": null,
+  "website": "http://www.lucasarts.com",
+  "img": "img/g11970.jpg",
+  "franchise": "Star Wars Jedi Knight"
+ },
+ {
+  "id": "g339959",
+  "rawgId": 339959,
+  "slug": "wolfenstein-enemy-territory",
+  "title": {
+   "original": "Wolfenstein: Enemy Territory",
+   "ja": "ウルフェンシュタイン：エネミー・テリトリー",
+   "en": "Wolfenstein: Enemy Territory",
+   "ko": "Wolfenstein: Enemy Territory",
+   "es": "Wolfenstein: Enemy Territory",
+   "fr": "Wolfenstein: Enemy Territory",
+   "zh": "Wolfenstein: Enemy Territory",
+   "zht": "Wolfenstein: Enemy Territory",
+   "pt": "Wolfenstein: Enemy Territory",
+   "de": "Wolfenstein: Enemy Territory",
+   "it": "Wolfenstein: Enemy Territory"
+  },
+  "year": 2003,
+  "released": "2003-05-27",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PC",
+   "macOS",
+   "Linux"
+  ],
+  "developers": [
+   "id Software",
+   "Splash Damage"
+  ],
+  "publishers": [
+   "Bethesda Softworks",
+   "Activision Blizzard"
+  ],
+  "metacritic": null,
+  "rating": 3.23,
+  "ratingsCount": 44,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 1903,
+  "esrb": "Mature",
+  "website": "https://www.splashdamage.com/games/wolfenstein-enemy-territory/",
+  "img": "img/g339959.jpg",
+  "franchise": "Wolfenstein"
+ },
+ {
+  "id": "g19458",
+  "rawgId": 19458,
+  "slug": "doom-3",
+  "title": {
+   "original": "Doom 3",
+   "ja": "DOOM 3",
+   "en": "Doom 3",
+   "ko": "Doom 3",
+   "es": "Doom 3",
+   "fr": "Doom 3",
+   "zh": "Doom 3",
+   "zht": "Doom 3",
+   "pt": "Doom 3",
+   "de": "Doom 3",
+   "it": "Doom 3"
+  },
+  "year": 2004,
+  "released": "2004-08-03",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "Xbox",
+   "Nintendo Switch",
+   "macOS",
+   "PC",
+   "PlayStation 4",
+   "Xbox One",
+   "Linux"
+  ],
+  "developers": [
+   "id Software",
+   "Raven Software",
+   "Panic Button",
+   "Nerve Software",
+   "Splash Damage",
+   "Vicarious Visions"
+  ],
+  "publishers": [
+   "Bethesda Softworks",
+   "Aspyr",
+   "Activison",
+   "1C Company",
+   "id Software",
+   "Bethesda"
+  ],
+  "metacritic": 87,
+  "rating": 3.91,
+  "ratingsCount": 640,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Epic Games",
+    "slug": "epic-games"
+   },
+   {
+    "name": "Nintendo Store",
+    "slug": "nintendo"
+   },
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "Xbox Store",
+    "slug": "xbox-store"
+   }
+  ],
+  "added": 3994,
+  "esrb": "Mature",
+  "website": "https://slayersclub.bethesda.net/en",
+  "img": "img/g19458.jpg",
+  "franchise": "DOOM"
  },
  {
   "id": "g416",
@@ -2635,6 +5141,108 @@ window.GAMES_CORE = [
   "website": "https://www.residentevil.com/4/",
   "img": "img/g56184.jpg",
   "franchise": "Resident Evil"
+ },
+ {
+  "id": "g13780",
+  "rawgId": 13780,
+  "slug": "sid-meiers-civilization-iv",
+  "title": {
+   "original": "Sid Meier's Civilization IV",
+   "ja": "シヴィライゼーションIV",
+   "en": "Sid Meier's Civilization IV",
+   "ko": "Sid Meier's Civilization IV",
+   "es": "Sid Meier's Civilization IV",
+   "fr": "Sid Meier's Civilization IV",
+   "zh": "Sid Meier's Civilization IV",
+   "zht": "Sid Meier's Civilization IV",
+   "pt": "Sid Meier's Civilization IV",
+   "de": "Sid Meier's Civilization IV",
+   "it": "Sid Meier's Civilization IV"
+  },
+  "year": 2005,
+  "released": "2005-10-25",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "PC",
+   "macOS"
+  ],
+  "developers": [
+   "Firaxis"
+  ],
+  "publishers": [
+   "2K Games",
+   "Aspyr"
+  ],
+  "metacritic": 94,
+  "rating": 4.11,
+  "ratingsCount": 376,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   }
+  ],
+  "added": 2977,
+  "esrb": "Everyone 10+",
+  "website": "http://www.2kgames.com/civ4/home.htm",
+  "img": "img/g13780.jpg",
+  "franchise": ""
+ },
+ {
+  "id": "g21357",
+  "rawgId": 21357,
+  "slug": "jagged-alliance-2-gold",
+  "title": {
+   "original": "Jagged Alliance 2 Gold",
+   "ja": "ジャグド・アライアンス2",
+   "en": "Jagged Alliance 2 Gold",
+   "ko": "Jagged Alliance 2 Gold",
+   "es": "Jagged Alliance 2 Gold",
+   "fr": "Jagged Alliance 2 Gold",
+   "zh": "Jagged Alliance 2 Gold",
+   "zht": "Jagged Alliance 2 Gold",
+   "pt": "Jagged Alliance 2 Gold",
+   "de": "Jagged Alliance 2 Gold",
+   "it": "Jagged Alliance 2 Gold"
+  },
+  "year": 2006,
+  "released": "2006-07-06",
+  "genres": [
+   "Strategy"
+  ],
+  "platforms": [
+   "macOS",
+   "PC"
+  ],
+  "developers": [
+   "Strategy First",
+   "Sir-Tech Software"
+  ],
+  "publishers": [
+   "Strategy First"
+  ],
+  "metacritic": null,
+  "rating": 4.38,
+  "ratingsCount": 101,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 610,
+  "esrb": null,
+  "website": "http://www.jaggedalliance2.com/",
+  "img": "img/g21357.jpg",
+  "franchise": ""
  },
  {
   "id": "g25057",
@@ -3384,6 +5992,65 @@ window.GAMES_CORE = [
   "franchise": ""
  },
  {
+  "id": "g13668",
+  "rawgId": 13668,
+  "slug": "amnesia-the-dark-descent",
+  "title": {
+   "original": "Amnesia: The Dark Descent",
+   "ja": "アムネジア：ザ・ダーク・ディセント",
+   "en": "Amnesia: The Dark Descent",
+   "ko": "Amnesia: The Dark Descent",
+   "es": "Amnesia: The Dark Descent",
+   "fr": "Amnesia: The Dark Descent",
+   "zh": "Amnesia: The Dark Descent",
+   "zht": "Amnesia: The Dark Descent",
+   "pt": "Amnesia: The Dark Descent",
+   "de": "Amnesia: The Dark Descent",
+   "it": "Amnesia: The Dark Descent"
+  },
+  "year": 2010,
+  "released": "2010-09-08",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "platforms": [
+   "Linux",
+   "macOS",
+   "PC"
+  ],
+  "developers": [
+   "Frictional Games"
+  ],
+  "publishers": [
+   "Frictional Games"
+  ],
+  "metacritic": 85,
+  "rating": 3.65,
+  "ratingsCount": 1243,
+  "playtime": 2,
+  "stores": [
+   {
+    "name": "Epic Games",
+    "slug": "epic-games"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 10451,
+  "esrb": "Mature",
+  "website": "http://www.amnesiagame.com",
+  "img": "img/g13668.jpg",
+  "franchise": ""
+ },
+ {
   "id": "g5563",
   "rawgId": 5563,
   "slug": "fallout-new-vegas",
@@ -3659,6 +6326,92 @@ window.GAMES_CORE = [
   "website": "http://www.civilization.com",
   "img": "img/g13633.jpg",
   "franchise": "Sid Meier's Civilization"
+ },
+ {
+  "id": "g2434",
+  "rawgId": 2434,
+  "slug": "vvvvvv",
+  "title": {
+   "original": "VVVVVV",
+   "ja": "VVVVVV",
+   "en": "VVVVVV",
+   "ko": "VVVVVV",
+   "es": "VVVVVV",
+   "fr": "VVVVVV",
+   "zh": "VVVVVV",
+   "zht": "VVVVVV",
+   "pt": "VVVVVV",
+   "de": "VVVVVV",
+   "it": "VVVVVV"
+  },
+  "year": 2010,
+  "released": "2010-01-09",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Arcade",
+   "Casual",
+   "Indie",
+   "Puzzle",
+   "Platformer"
+  ],
+  "platforms": [
+   "PS Vita",
+   "PlayStation 4",
+   "Nintendo Switch",
+   "Nintendo 3DS",
+   "macOS",
+   "Linux",
+   "iOS",
+   "Android"
+  ],
+  "developers": [
+   "Nicalis",
+   "Terry Cavanagh"
+  ],
+  "publishers": [
+   "Nicalis",
+   "Terry Cavanagh"
+  ],
+  "metacritic": 81,
+  "rating": 3.77,
+  "ratingsCount": 514,
+  "playtime": 1,
+  "stores": [
+   {
+    "name": "App Store",
+    "slug": "apple-appstore"
+   },
+   {
+    "name": "PlayStation Store",
+    "slug": "playstation-store"
+   },
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   },
+   {
+    "name": "Google Play",
+    "slug": "google-play"
+   },
+   {
+    "name": "Nintendo Store",
+    "slug": "nintendo"
+   },
+   {
+    "name": "itch.io",
+    "slug": "itch"
+   }
+  ],
+  "added": 4103,
+  "esrb": "Everyone",
+  "website": "http://thelettervsixtim.es",
+  "img": "img/g2434.jpg",
+  "franchise": ""
  },
  {
   "id": "g5538",
@@ -4055,6 +6808,67 @@ window.GAMES_CORE = [
   "website": "http://www.dishonored.com",
   "img": "img/g4248.jpg",
   "franchise": "Dishonored"
+ },
+ {
+  "id": "g17676",
+  "rawgId": 17676,
+  "slug": "doom-3-bfg-edition",
+  "title": {
+   "original": "Doom 3: BFG Edition",
+   "ja": "DOOM 3 BFG エディション",
+   "en": "Doom 3: BFG Edition",
+   "ko": "Doom 3: BFG Edition",
+   "es": "Doom 3: BFG Edition",
+   "fr": "Doom 3: BFG Edition",
+   "zh": "Doom 3: BFG Edition",
+   "zht": "Doom 3: BFG Edition",
+   "pt": "Doom 3: BFG Edition",
+   "de": "Doom 3: BFG Edition",
+   "it": "Doom 3: BFG Edition"
+  },
+  "year": 2012,
+  "released": "2012-10-16",
+  "genres": [
+   "Action",
+   "Shooter"
+  ],
+  "platforms": [
+   "PlayStation 3",
+   "PlayStation 4",
+   "Xbox 360",
+   "PC",
+   "Android"
+  ],
+  "developers": [
+   "id Software",
+   "NVIDIA Lightspeed Studios"
+  ],
+  "publishers": [
+   "Bethesda Softworks"
+  ],
+  "metacritic": null,
+  "rating": 3.78,
+  "ratingsCount": 366,
+  "playtime": 2,
+  "stores": [
+   {
+    "name": "Steam",
+    "slug": "steam"
+   },
+   {
+    "name": "Google Play",
+    "slug": "google-play"
+   },
+   {
+    "name": "GOG",
+    "slug": "gog"
+   }
+  ],
+  "added": 3308,
+  "esrb": null,
+  "website": "http://www.facebook.com/doom",
+  "img": "img/g17676.jpg",
+  "franchise": "DOOM"
  },
  {
   "id": "g4161",
