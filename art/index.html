@@ -22,13 +22,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--wall);color:var(--cream);font-family:var(--sans);
   -webkit-font-smoothing:antialiased}
 a{color:inherit}
-.studio-pill{position:fixed;top:10px;left:12px;z-index:80;background:rgba(24,20,16,.9);
+.studio-pill{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:100002;display:inline-flex;align-items:center;min-height:38px;background:rgba(24,20,16,.9);
   border:1px solid var(--gilt);color:var(--cream);text-decoration:none;
   padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:600}
-.lang-wrap{position:fixed;top:10px;right:12px;z-index:80}
-.lang-wrap select{background:rgba(24,20,16,.9);color:var(--cream);border:1px solid var(--gilt);
+.lang-wrap{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:100003}
+.lang-wrap select{background:rgba(24,20,16,.9);color:var(--cream);border:1px solid var(--gilt);min-height:38px;
   border-radius:999px;padding:6px 10px;font-size:13px;max-width:44vw}
-.masthead{padding:70px 16px 4px;text-align:center}
+.masthead{padding:calc(70px + env(safe-area-inset-top,0px)) 16px 4px;text-align:center}
 .wordmark{margin:0;font-family:var(--serif);font-size:clamp(46px,11vw,88px);font-weight:700;
   letter-spacing:.14em;line-height:1;color:var(--cream);display:flex;justify-content:center;align-items:center;gap:.06em}
 .wm-frame{display:inline-block;width:.78em;height:.78em;border:.055em solid var(--gilt);

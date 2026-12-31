@@ -18,10 +18,10 @@
 html,body{margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.75;-webkit-text-size-adjust:100%}
 button{font-family:inherit;cursor:pointer}
-#studioPill{position:fixed;top:10px;left:12px;z-index:60;background:var(--night);color:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:.18em;text-decoration:none;box-shadow:var(--shadow)}
-#langPill{position:fixed;top:10px;right:64px;z-index:60}
-#langPill select{background:var(--night);color:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:7px 10px;font-size:13px}
-header.hero{background:radial-gradient(1200px 500px at 50% -10%,#2c3049 0%,var(--night) 55%);color:var(--paper);padding:64px 18px 30px;text-align:center;border-bottom:4px double var(--gold)}
+#studioPill{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:100002;display:inline-flex;align-items:center;min-height:40px;background:var(--night);color:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:.18em;text-decoration:none;box-shadow:var(--shadow)}
+#langPill{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(64px + env(safe-area-inset-right,0px));z-index:100003}
+#langPill select{background:var(--night);color:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:7px 10px;font-size:13px;min-height:38px}
+header.hero{background:radial-gradient(1200px 500px at 50% -10%,#2c3049 0%,var(--night) 55%);color:var(--paper);padding:calc(64px + env(safe-area-inset-top,0px)) 18px 30px;text-align:center;border-bottom:4px double var(--gold)}
 header.hero .kicker{letter-spacing:.42em;font-size:11px;color:var(--gold);text-transform:uppercase}
 header.hero h1{margin:8px 0 4px;font-size:clamp(28px,6vw,44px);letter-spacing:.08em;font-weight:600}
 header.hero .sub{color:#d9cdb2;font-size:14px;max-width:720px;margin:6px auto 0}
