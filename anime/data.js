@@ -20,7 +20,7 @@ window.ANIME_WORKS = [
    "Akihiko Mitsueda",
    "Seizo Kato"
   ],
-  "img": "img/w1.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w1.jpg",
   "originalTitle": "鉄腕アトム",
   "title": {
    "ja": "鉄腕アトム",
@@ -120,7 +120,7 @@ window.ANIME_WORKS = [
    "Yuzuru Fujimoto",
    "Fuyumi Shiraishi"
   ],
-  "img": "img/w2.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w2.jpg",
   "originalTitle": "鉄人28号",
   "title": {
    "ja": "鉄人28号",
@@ -232,7 +232,7 @@ window.ANIME_WORKS = [
    "Keiko Yamamoto",
    "Fuyumi Shiraishi"
   ],
-  "img": "img/w3.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w3.jpg",
   "originalTitle": "魔法使いサリー",
   "title": {
    "ja": "魔法使いサリー",
@@ -298,7 +298,7 @@ window.ANIME_WORKS = [
   "cast": [
    "古谷徹"
   ],
-  "img": "img/w4.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w4.jpg",
   "originalTitle": "巨人の星",
   "title": {
    "ja": "巨人の星",
@@ -371,7 +371,7 @@ window.ANIME_WORKS = [
    "Jūkei Fujioka",
    "Ryusei Nakao"
   ],
-  "img": "img/w5.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w5.jpg",
   "originalTitle": "あしたのジョー",
   "title": {
    "ja": "あしたのジョー",
@@ -610,7 +610,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w6.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w6.jpg",
   "originalTitle": "ルパン三世",
   "title": {
    "ja": "ルパン三世",
@@ -940,7 +940,7 @@ window.ANIME_WORKS = [
    "Haruko Kitahama",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w7.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w7.jpg",
   "originalTitle": "マジンガーZ",
   "title": {
    "ja": "マジンガーＺ",
@@ -1028,7 +1028,7 @@ window.ANIME_WORKS = [
    "Yoku Shioya",
    "Shingo Kanemoto"
   ],
-  "img": "img/w8.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w8.jpg",
   "originalTitle": "科学忍者隊ガッチャマン",
   "title": {
    "ja": "科学忍者隊ガッチャマン",
@@ -1136,7 +1136,7 @@ window.ANIME_WORKS = [
    "Ichiro Nagai",
    "Joji Yanami"
   ],
-  "img": "img/w9.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w9.jpg",
   "originalTitle": "デビルマン",
   "title": {
    "ja": "デビルマン",
@@ -1208,7 +1208,7 @@ window.ANIME_WORKS = [
    "Shinji Toyota",
    "Kazuyuki Sogabe"
   ],
-  "img": "img/w10.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w10.jpg",
   "originalTitle": "エースをねらえ!",
   "title": {
    "ja": "エースをねらえ!",
@@ -1284,7 +1284,7 @@ window.ANIME_WORKS = [
    "Yoko Asagami",
    "Takeshi Aono"
   ],
-  "img": "img/w11.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w11.jpg",
   "originalTitle": "宇宙戦艦ヤマト",
   "title": {
    "ja": "宇宙戦艦ヤマト",
@@ -1355,7 +1355,7 @@ window.ANIME_WORKS = [
    "Rihoko Yoshida",
    "Miyoko Aso"
   ],
-  "img": "img/w12.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w12.jpg",
   "originalTitle": "アルプスの少女ハイジ",
   "title": {
    "ja": "アルプスの少女ハイジ",
@@ -1449,7 +1449,7 @@ window.ANIME_WORKS = [
    "Sumiko Shirakawa",
    "Masako Sugaya"
   ],
-  "img": "img/w13.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w13.jpg",
   "originalTitle": "フランダースの犬",
   "title": {
    "ja": "フランダースの犬",
@@ -1542,7 +1542,7 @@ window.ANIME_WORKS = [
    "Ermelinda Duarte",
    "João Lourenço"
   ],
-  "img": "img/w14.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w14.jpg",
   "originalTitle": "母をたずねて三千里",
   "title": {
    "ja": "母をたずねて三千里",
@@ -1602,7 +1602,7 @@ window.ANIME_WORKS = [
    "Noriko Ohara",
    "Mieko Nobusawa"
   ],
-  "img": "img/w15.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w15.jpg",
   "originalTitle": "未来少年コナン",
   "title": {
    "ja": "未来少年コナン",
@@ -1811,7 +1811,7 @@ window.ANIME_WORKS = [
    "Kaneta Kimotsuki",
    "Hitoshi Takagi"
   ],
-  "img": "img/w16.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w16.jpg",
   "originalTitle": "銀河鉄道999",
   "title": {
    "ja": "銀河鉄道999",
@@ -1952,7 +1952,7 @@ window.ANIME_WORKS = [
    "Nachi Nozawa",
    "Rihoko Yoshida"
   ],
-  "img": "img/w17.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w17.jpg",
   "originalTitle": "ベルサイユのばら",
   "title": {
    "ja": "ベルサイユのばら",
@@ -2091,7 +2091,7 @@ window.ANIME_WORKS = [
    "Fuyumi Shiraishi",
    "Kiyonobu Suzuki"
   ],
-  "img": "img/w18.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w18.jpg",
   "originalTitle": "機動戦士ガンダム",
   "title": {
    "ja": "機動戦士ガンダム",
@@ -2686,7 +2686,7 @@ window.ANIME_WORKS = [
    "Saeko Shimazu",
    "Kazuko Sugiyama"
   ],
-  "img": "img/w19.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w19.jpg",
   "originalTitle": "うる星やつら",
   "title": {
    "ja": "うる星やつら",
@@ -2803,7 +2803,7 @@ window.ANIME_WORKS = [
    "Show Hayami",
    "Katsumi Suzuki"
   ],
-  "img": "img/w20.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w20.jpg",
   "originalTitle": "超時空要塞マクロス",
   "title": {
    "ja": "超時空要塞マクロス",
@@ -2872,7 +2872,7 @@ window.ANIME_WORKS = [
    "Hozumi Goda",
    "Kazuko Yanaga"
   ],
-  "img": "img/w21.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w21.jpg",
   "originalTitle": "装甲騎兵ボトムズ",
   "title": {
    "ja": "装甲騎兵ボトムズ",
@@ -2945,7 +2945,7 @@ window.ANIME_WORKS = [
    "Kaneto Shiozawa",
    "Yusaku Yara"
   ],
-  "img": "img/w22.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w22.jpg",
   "originalTitle": "北斗の拳",
   "title": {
    "ja": "北斗の拳",
@@ -3278,7 +3278,7 @@ window.ANIME_WORKS = [
    "Hirotaka Suzuoki",
    "Mami Koyama"
   ],
-  "img": "img/w23.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w23.jpg",
   "originalTitle": "ドラゴンボール",
   "title": {
    "ja": "ドラゴンボール",
@@ -3653,7 +3653,7 @@ window.ANIME_WORKS = [
    "Koichi Hashimoto",
    "Hideyuki Hori"
   ],
-  "img": "img/w24.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w24.jpg",
   "originalTitle": "聖闘士星矢",
   "title": {
    "ja": "聖闘士星矢",
@@ -3866,7 +3866,7 @@ window.ANIME_WORKS = [
    "Tessyo Genda",
    "Yoko Asagami"
   ],
-  "img": "img/w25.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w25.jpg",
   "originalTitle": "シティーハンター",
   "title": {
    "ja": "シティーハンター",
@@ -4019,7 +4019,7 @@ window.ANIME_WORKS = [
    "Michihiro Ikemizu",
    "Yo Inoue"
   ],
-  "img": "img/w26.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w26.jpg",
   "originalTitle": "機動警察パトレイバー",
   "title": {
    "ja": "機動警察パトレイバー",
@@ -4091,7 +4091,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w27.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w27.jpg",
   "originalTitle": "ドラゴンボールゼット",
   "title": {
    "ja": "ドラゴンボールゼット",
@@ -4477,7 +4477,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Yuri Amano"
   ],
-  "img": "img/w28.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w28.jpg",
   "originalTitle": "幽☆遊☆白書",
   "title": {
    "ja": "幽☆遊☆白書",
@@ -5067,7 +5067,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w29.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w29.jpg",
   "originalTitle": "美少女戦士セーラームーン",
   "title": {
    "ja": "美少女戦士セーラームーン",
@@ -5306,7 +5306,7 @@ window.ANIME_WORKS = [
    "Yoku Shioya",
    "Ryotaro Okiayu"
   ],
-  "img": "img/w30.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w30.jpg",
   "originalTitle": "スラムダンク",
   "title": {
    "ja": "スラムダンク",
@@ -5649,7 +5649,7 @@ window.ANIME_WORKS = [
    "Yuko Miyamura",
    "Yuriko Yamaguchi"
   ],
-  "img": "img/w31.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w31.jpg",
   "originalTitle": "新世紀エヴァンゲリオン",
   "title": {
    "ja": "新世紀エヴァンゲリオン",
@@ -6410,7 +6410,7 @@ window.ANIME_WORKS = [
    "Yuji Ueda",
    "Mika Doi"
   ],
-  "img": "img/w32.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w32.jpg",
   "originalTitle": "るろうに剣心 明治剣客浪漫譚",
   "title": {
    "ja": "るろうに剣心 明治剣客浪漫譚",
@@ -6495,7 +6495,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w33.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w33.jpg",
   "originalTitle": "ポケットモンスター",
   "title": {
    "ja": "ポケットモンスター",
@@ -7253,7 +7253,7 @@ window.ANIME_WORKS = [
    "Takeshi Kusao",
    "Kotono Mitsuishi"
   ],
-  "img": "img/w34.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w34.jpg",
   "originalTitle": "少女革命ウテナ",
   "title": {
    "ja": "少女革命ウテナ",
@@ -7362,7 +7362,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Aoi Tada"
   ],
-  "img": "img/w35.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w35.jpg",
   "originalTitle": "カウボーイビバップ",
   "title": {
    "ja": "カウボーイビバップ",
@@ -8165,7 +8165,7 @@ window.ANIME_WORKS = [
    "Ryusuke Ohbayashi",
    "Rei Igarashi"
   ],
-  "img": "img/w36.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w36.jpg",
   "originalTitle": "serial experiments lain",
   "title": {
    "ja": "serial experiments lain",
@@ -8255,7 +8255,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w37.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w37.jpg",
   "originalTitle": "ワンピース",
   "title": {
    "ja": "ワンピース",
@@ -9082,7 +9082,7 @@ window.ANIME_WORKS = [
    "Hiroaki Hirata",
    "Romi Park"
   ],
-  "img": "img/w38.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w38.jpg",
   "originalTitle": "デジモンアドベンチャー",
   "title": {
    "ja": "デジモンアドベンチャー",
@@ -9557,7 +9557,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Kaori Nazuka"
   ],
-  "img": "img/w39.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w39.jpg",
   "originalTitle": "フルーツバスケット",
   "title": {
    "ja": "フルーツバスケット",
@@ -9813,7 +9813,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w40.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w40.jpg",
   "originalTitle": "ナルト",
   "title": {
    "ja": "ナルト",
@@ -10480,7 +10480,7 @@ window.ANIME_WORKS = [
    "Taimei Suzuki",
    "Takashi Onozuka"
   ],
-  "img": "img/w41.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w41.jpg",
   "originalTitle": "攻殻機動隊 STAND ALONE COMPLEX",
   "title": {
    "ja": "攻殻機動隊 STAND ALONE COMPLEX",
@@ -10704,7 +10704,7 @@ window.ANIME_WORKS = [
    "Toru Okawa",
    "Ryotaro Okiayu"
   ],
-  "img": "img/w42.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w42.jpg",
   "originalTitle": "鋼の錬金術師",
   "title": {
    "ja": "鋼の錬金術師",
@@ -10864,7 +10864,7 @@ window.ANIME_WORKS = [
    "Ai Orikasa",
    "Tetsuo Goto"
   ],
-  "img": "img/w43.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w43.jpg",
   "originalTitle": "プラネテス",
   "title": {
    "ja": "プラネテス",
@@ -11256,7 +11256,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Kumiko Watanabe"
   ],
-  "img": "img/w44.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w44.jpg",
   "originalTitle": "ケロロ軍曹",
   "title": {
    "ja": "ケロロ軍曹",
@@ -11539,7 +11539,7 @@ window.ANIME_WORKS = [
    "Chiaki Omigawa",
    "Kaori Nazuka"
   ],
-  "img": "img/w45.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w45.jpg",
   "originalTitle": "交響詩篇エウレカセブン",
   "title": {
    "ja": "交響詩篇エウレカセブン",
@@ -11688,7 +11688,7 @@ window.ANIME_WORKS = [
    "Yuko Goto",
    "Daisuke Ono"
   ],
-  "img": "img/w46.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w46.jpg",
   "originalTitle": "涼宮ハルヒの憂鬱",
   "title": {
    "ja": "涼宮ハルヒの憂鬱",
@@ -12045,7 +12045,7 @@ window.ANIME_WORKS = [
    "Aya Hirano",
    "Noriko Hidaka"
   ],
-  "img": "img/w47.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w47.jpg",
   "originalTitle": "DEATH NOTE",
   "title": {
    "ja": "DEATH NOTE",
@@ -12888,7 +12888,7 @@ window.ANIME_WORKS = [
    "Yukana",
    "Ami Koshimizu"
   ],
-  "img": "img/w48.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w48.jpg",
   "originalTitle": "コードギアス 反逆のルルーシュ",
   "title": {
    "ja": "コードギアス 反逆のルルーシュ",
@@ -13451,7 +13451,7 @@ window.ANIME_WORKS = [
    "Kiyoyuki Yanada",
    "Nobuyuki Hiyama"
   ],
-  "img": "img/w49.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w49.jpg",
   "originalTitle": "天元突破グレンラガン",
   "title": {
    "ja": "天元突破グレンラガン",
@@ -13926,7 +13926,7 @@ window.ANIME_WORKS = [
    "Kaori Fukuhara",
    "Aya Endo"
   ],
-  "img": "img/w50.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w50.jpg",
   "originalTitle": "らき☆すた",
   "title": {
    "ja": "らき☆すた",
@@ -14167,7 +14167,7 @@ window.ANIME_WORKS = [
    "Ryotaro Okiayu",
    "Kikuko Inoue"
   ],
-  "img": "img/w51.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w51.jpg",
   "originalTitle": "CLANNAD",
   "title": {
    "ja": "CLANNAD",
@@ -14313,7 +14313,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Hiroshi Kamiya"
   ],
-  "img": "img/w52.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w52.jpg",
   "originalTitle": "マクロスF",
   "title": {
    "ja": "マクロスF",
@@ -14432,7 +14432,7 @@ window.ANIME_WORKS = [
    "Eri Kitamura",
    "Hirofumi Nojima"
   ],
-  "img": "img/w53.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w53.jpg",
   "originalTitle": "とらドラ！",
   "title": {
    "ja": "とらドラ！",
@@ -14632,7 +14632,7 @@ window.ANIME_WORKS = [
    "Minako Kotobuki",
    "Ayana Taketatsu"
   ],
-  "img": "img/w54.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w54.jpg",
   "originalTitle": "けいおん!",
   "title": {
    "ja": "けいおん!",
@@ -14800,7 +14800,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w55.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w55.jpg",
   "originalTitle": "化物語",
   "title": {
    "ja": "化物語",
@@ -15104,7 +15104,7 @@ window.ANIME_WORKS = [
    "Yuhko Kaida",
    "Maaya Sakamoto"
   ],
-  "img": "img/w56.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w56.jpg",
   "originalTitle": "四畳半神話大系",
   "title": {
    "ja": "四畳半神話大系",
@@ -15190,7 +15190,7 @@ window.ANIME_WORKS = [
    "Ai Nonaka",
    "Emiri Kato"
   ],
-  "img": "img/w57.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w57.jpg",
   "originalTitle": "魔法少女まどか☆マギカ",
   "title": {
    "ja": "魔法少女まどか☆マギカ",
@@ -15472,7 +15472,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Yukari Tamura"
   ],
-  "img": "img/w58.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w58.jpg",
   "originalTitle": "Steins;Gate",
   "title": {
    "ja": "STEINS;GATE",
@@ -15742,7 +15742,7 @@ window.ANIME_WORKS = [
    "Takahiro Sakurai",
    "Saori Hayami"
   ],
-  "img": "img/w59.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w59.jpg",
   "originalTitle": "あの日見た花の名前を僕達はまだ知らない。",
   "title": {
    "ja": "あの日見た花の名前を僕達はまだ知らない。",
@@ -16135,7 +16135,7 @@ window.ANIME_WORKS = [
    "Akira Ishida",
    "Ayumi Tsunematsu"
   ],
-  "img": "img/w60.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w60.jpg",
   "originalTitle": "Fate/Zero",
   "title": {
    "ja": "Fate/Zero",
@@ -16467,7 +16467,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Takahiro Sakurai"
   ],
-  "img": "img/w61.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w61.jpg",
   "originalTitle": "PSYCHO-PASS サイコパス",
   "title": {
    "ja": "PSYCHO-PASS サイコパス",
@@ -17402,7 +17402,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Ayane Sakura"
   ],
-  "img": "img/w62.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w62.jpg",
   "originalTitle": "進撃の巨人",
   "title": {
    "ja": "進撃の巨人",
@@ -18233,7 +18233,7 @@ window.ANIME_WORKS = [
    "Pile",
    "Yurika Kubo"
   ],
-  "img": "img/w63.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w63.jpg",
   "originalTitle": "ラブライブ! School idol project",
   "title": {
    "ja": "ラブライブ! School idol project",
@@ -18480,7 +18480,7 @@ window.ANIME_WORKS = [
    "Akio Nojima",
    "Katsuyuki Konishi"
   ],
-  "img": "img/w64.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w64.jpg",
   "originalTitle": "キルラキル",
   "title": {
    "ja": "キルラキル",
@@ -19049,7 +19049,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Juri Kimura"
   ],
-  "img": "img/w65.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w65.jpg",
   "originalTitle": "SHIROBAKO",
   "title": {
    "ja": "SHIROBAKO",
@@ -19147,7 +19147,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Makoto Furukawa"
   ],
-  "img": "img/w66.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w66.jpg",
   "originalTitle": "ワンパンマン",
   "title": {
    "ja": "ワンパンマン",
@@ -19960,7 +19960,7 @@ window.ANIME_WORKS = [
    "Rie Murakawa",
    "Inori Minase"
   ],
-  "img": "img/w67.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w67.jpg",
   "originalTitle": "Re:ゼロから始める異世界生活",
   "title": {
    "ja": "Re:ゼロから始める異世界生活",
@@ -20493,7 +20493,7 @@ window.ANIME_WORKS = [
    "Miyu Tomita",
    "Mariya Ise"
   ],
-  "img": "img/w68.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w68.jpg",
   "originalTitle": "メイドインアビス",
   "title": {
    "ja": "メイドインアビス",
@@ -20867,7 +20867,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Haruka Tomatsu"
   ],
-  "img": "img/w69.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w69.jpg",
   "originalTitle": "ヴァイオレット・エヴァーガーデン",
   "title": {
    "ja": "ヴァイオレット・エヴァーガーデン",
@@ -21600,7 +21600,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w70.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w70.jpg",
   "originalTitle": "鬼滅の刃",
   "title": {
    "ja": "鬼滅の刃",
@@ -22609,7 +22609,7 @@ window.ANIME_WORKS = [
    "Ryota Suzuki",
    "Miyu Tomita"
   ],
-  "img": "img/w71.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w71.jpg",
   "originalTitle": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～",
   "title": {
    "ja": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～",
@@ -23224,7 +23224,7 @@ window.ANIME_WORKS = [
    "内田雄馬",
    "瀬戸麻沙美"
   ],
-  "img": "img/w72.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w72.jpg",
   "originalTitle": "呪術廻戦",
   "title": {
    "ja": "呪術廻戦",
@@ -24352,7 +24352,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Konomi Kohara"
   ],
-  "img": "img/w73.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w73.jpg",
   "originalTitle": "無職転生 ～異世界行ったら本気だす～",
   "title": {
    "ja": "無職転生 ～異世界行ったら本気だす～",
@@ -25264,7 +25264,7 @@ window.ANIME_WORKS = [
    "Saori Hayami",
    "Kenichirou Matsuda"
   ],
-  "img": "img/w74.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w74.jpg",
   "originalTitle": "SPY×FAMILY",
   "title": {
    "ja": "SPY×FAMILY",
@@ -26230,7 +26230,7 @@ window.ANIME_WORKS = [
    "Saku Mizuno",
    "Ikumi Hasegawa"
   ],
-  "img": "img/w75.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w75.jpg",
   "originalTitle": "ぼっち・ざ・ろっく！",
   "title": {
    "ja": "ぼっち・ざ・ろっく！",
@@ -26989,7 +26989,7 @@ window.ANIME_WORKS = [
    "Shogo Sakata",
    "Fairouz Ai"
   ],
-  "img": "img/w76.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w76.jpg",
   "originalTitle": "チェンソーマン",
   "title": {
    "ja": "チェンソーマン",
@@ -27768,7 +27768,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Kosuke Sakaki"
   ],
-  "img": "img/w77.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w77.jpg",
   "originalTitle": "リコリス・リコイル",
   "title": {
    "ja": "リコリス・リコイル",
@@ -28353,7 +28353,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Makoto Furukawa"
   ],
-  "img": "img/w78.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w78.jpg",
   "originalTitle": "機動戦士ガンダム 水星の魔女",
   "title": {
    "ja": "機動戦士ガンダム 水星の魔女",
@@ -29067,7 +29067,7 @@ window.ANIME_WORKS = [
    "Rumi Okubo",
    "Manaka Iwami"
   ],
-  "img": "img/w79.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w79.jpg",
   "originalTitle": "【推しの子】",
   "title": {
    "ja": "【推しの子】",
@@ -29903,7 +29903,7 @@ window.ANIME_WORKS = [
    "Nobuhiko Okamoto",
    "Hiroki Touchi"
   ],
-  "img": "img/w80.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w80.jpg",
   "originalTitle": "葬送のフリーレン",
   "title": {
    "ja": "葬送のフリーレン",
@@ -30772,7 +30772,7 @@ window.ANIME_WORKS = [
    "Takeo Otsuka",
    "Katsuyuki Konishi"
   ],
-  "img": "img/w81.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w81.jpg",
   "originalTitle": "薬屋のひとりごと",
   "title": {
    "ja": "薬屋のひとりごと",
@@ -31626,7 +31626,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Nana Mizuki"
   ],
-  "img": "img/w82.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w82.jpg",
   "originalTitle": "ダンダダン",
   "title": {
    "ja": "ダンダダン",
@@ -32553,7 +32553,7 @@ window.ANIME_WORKS = [
    "Yoji Matsuda",
    "Yoshiko Sakakibara"
   ],
-  "img": "img/w83.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w83.jpg",
   "originalTitle": "風の谷のナウシカ",
   "title": {
    "ja": "風の谷のナウシカ",
@@ -33556,7 +33556,7 @@ window.ANIME_WORKS = [
    "Kotoe Hatsui",
    "Fujio Tokita"
   ],
-  "img": "img/w84.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w84.jpg",
   "originalTitle": "天空の城ラピュタ",
   "title": {
    "ja": "天空の城ラピュタ",
@@ -34492,7 +34492,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Sogabe",
    "Masato Hirano"
   ],
-  "img": "img/w85.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w85.jpg",
   "originalTitle": "王立宇宙軍 オネアミスの翼",
   "title": {
    "ja": "王立宇宙軍 オネアミスの翼",
@@ -34603,7 +34603,7 @@ window.ANIME_WORKS = [
    "Shigesato Itoi",
    "Sumi Shimamoto"
   ],
-  "img": "img/w86.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w86.jpg",
   "originalTitle": "となりのトトロ",
   "title": {
    "ja": "となりのトトロ",
@@ -35591,7 +35591,7 @@ window.ANIME_WORKS = [
    "Akemi Yamaguchi",
    "Masayo Sakai"
   ],
-  "img": "img/w87.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w87.jpg",
   "originalTitle": "火垂るの墓",
   "title": {
    "ja": "火垂るの墓",
@@ -36355,7 +36355,7 @@ window.ANIME_WORKS = [
    "Taro Ishida",
    "Mizuho Suzuki"
   ],
-  "img": "img/w88.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w88.jpg",
   "originalTitle": "AKIRA",
   "title": {
    "ja": "AKIRA",
@@ -36855,7 +36855,7 @@ window.ANIME_WORKS = [
    "Keiko Toda",
    "Mieko Nobusawa"
   ],
-  "img": "img/w89.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w89.jpg",
   "originalTitle": "魔女の宅急便",
   "title": {
    "ja": "魔女の宅急便",
@@ -37898,7 +37898,7 @@ window.ANIME_WORKS = [
    "Tsunehiko Kamijou",
    "Akemi Okamura"
   ],
-  "img": "img/w90.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w90.jpg",
   "originalTitle": "紅の豚",
   "title": {
    "ja": "紅の豚",
@@ -38904,7 +38904,7 @@ window.ANIME_WORKS = [
    "Norihei Miki",
    "Yuriko Ishida"
   ],
-  "img": "img/w91.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w91.jpg",
   "originalTitle": "平成狸合戦ぽんぽこ",
   "title": {
    "ja": "平成狸合戦ぽんぽこ",
@@ -39826,7 +39826,7 @@ window.ANIME_WORKS = [
    "Shigeru Muroi",
    "Shigeru Tsuyuguchi"
   ],
-  "img": "img/w92.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w92.jpg",
   "originalTitle": "耳をすませば",
   "title": {
    "ja": "耳をすませば",
@@ -40739,7 +40739,7 @@ window.ANIME_WORKS = [
    "Yutaka Nakano",
    "Iemasa Kayumi"
   ],
-  "img": "img/w93.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w93.jpg",
   "originalTitle": "GHOST IN THE SHELL / 攻殻機動隊",
   "title": {
    "ja": "GHOST IN THE SHELL / 攻殻機動隊",
@@ -41453,7 +41453,7 @@ window.ANIME_WORKS = [
    "Kaoru Kobayashi",
    "Masahiko Nishimura"
   ],
-  "img": "img/w94.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w94.jpg",
   "originalTitle": "もののけ姫",
   "title": {
    "ja": "もののけ姫",
@@ -42517,7 +42517,7 @@ window.ANIME_WORKS = [
    "Takashi Naito",
    "Yasuko Sawaguchi"
   ],
-  "img": "img/w95.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w95.jpg",
   "originalTitle": "千と千尋の神隠し",
   "title": {
    "ja": "千と千尋の神隠し",
@@ -43591,7 +43591,7 @@ window.ANIME_WORKS = [
    "Ayami Kakiuchi",
    "Mitsuki Tanimura"
   ],
-  "img": "img/w96.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w96.jpg",
   "originalTitle": "時をかける少女",
   "title": {
    "ja": "時をかける少女",
@@ -43912,7 +43912,7 @@ window.ANIME_WORKS = [
    "Toru Furuya",
    "Akio Otsuka"
   ],
-  "img": "img/w97.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w97.jpg",
   "originalTitle": "パプリカ",
   "title": {
    "ja": "パプリカ",
@@ -44703,7 +44703,7 @@ window.ANIME_WORKS = [
    "Yuriko Yamaguchi",
    "Akira Ishida"
   ],
-  "img": "img/w98.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w98.jpg",
   "originalTitle": "ヱヴァンゲリヲン新劇場版：序",
   "title": {
    "ja": "ヱヴァンゲリヲン新劇場版：序",
@@ -45539,7 +45539,7 @@ window.ANIME_WORKS = [
    "Risa Mizuno",
    "Ayaka Onoue"
   ],
-  "img": "img/w99.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w99.jpg",
   "originalTitle": "秒速5センチメートル",
   "title": {
    "ja": "秒速5センチメートル",
@@ -45836,7 +45836,7 @@ window.ANIME_WORKS = [
    "Sumiko Fuji",
    "Ayumu Saito"
   ],
-  "img": "img/w100.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w100.jpg",
   "originalTitle": "サマーウォーズ",
   "title": {
    "ja": "サマーウォーズ",
@@ -46160,7 +46160,7 @@ window.ANIME_WORKS = [
    "Kaori Mizuhashi",
    "Ai Nonaka"
   ],
-  "img": "img/w101.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w101.jpg",
   "originalTitle": "劇場版 魔法少女まどか☆マギカ[新編]叛逆の物語",
   "title": {
    "ja": "劇場版 魔法少女まどか☆マギカ[新編]叛逆の物語",
@@ -46360,7 +46360,7 @@ window.ANIME_WORKS = [
    "Minori Omi",
    "Daisuke Ono"
   ],
-  "img": "img/w102.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w102.jpg",
   "originalTitle": "この世界の片隅に",
   "title": {
    "ja": "この世界の片隅に",
@@ -46735,7 +46735,7 @@ window.ANIME_WORKS = [
    "Aoi Yuki",
    "Nobunaga Shimazaki"
   ],
-  "img": "img/w103.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w103.jpg",
   "originalTitle": "君の名は。",
   "title": {
    "ja": "君の名は。",
@@ -47290,7 +47290,7 @@ window.ANIME_WORKS = [
    "Sakura Kiryu",
    "Sei Hiraizumi"
   ],
-  "img": "img/w104.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w104.jpg",
   "originalTitle": "天気の子",
   "title": {
    "ja": "天気の子",
@@ -47812,7 +47812,7 @@ window.ANIME_WORKS = [
    "Yoshitsugu Matsuoka",
    "Satoshi Hino"
   ],
-  "img": "img/w105.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w105.jpg",
   "originalTitle": "劇場版「鬼滅の刃」無限列車編",
   "title": {
    "ja": "劇場版「鬼滅の刃」無限列車編",
@@ -48389,7 +48389,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Kotono Mitsuishi"
   ],
-  "img": "img/w106.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w106.jpg",
   "originalTitle": "シン・エヴァンゲリオン劇場版:||",
   "title": {
    "ja": "シン・エヴァンゲリオン劇場版:||",
@@ -49229,7 +49229,7 @@ window.ANIME_WORKS = [
    "Shota Sometani",
    "Sairi Ito"
   ],
-  "img": "img/w107.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w107.jpg",
   "originalTitle": "すずめの戸締まり",
   "title": {
    "ja": "すずめの戸締まり",
@@ -50178,7 +50178,7 @@ window.ANIME_WORKS = [
    "Shinichiro Kamio",
    "Subaru Kimura"
   ],
-  "img": "img/w108.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w108.jpg",
   "originalTitle": "THE FIRST SLAM DUNK",
   "title": {
    "ja": "THE FIRST SLAM DUNK",
@@ -50688,7 +50688,7 @@ window.ANIME_WORKS = [
    "Kaori Nazuka",
    "Akemi Okamura"
   ],
-  "img": "img/w109.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w109.jpg",
   "originalTitle": "ONE PIECE FILM RED",
   "title": {
    "ja": "ONE PIECE FILM RED",
@@ -51428,7 +51428,7 @@ window.ANIME_WORKS = [
    "Kota Oka",
    "Kureha Maki"
   ],
-  "img": "img/w110.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w110.jpg",
   "originalTitle": "ルックバック",
   "title": {
    "ja": "ルックバック",
@@ -52142,7 +52142,7 @@ window.ANIME_WORKS = [
    "Yeardley Smith",
    "Hank Azaria"
   ],
-  "img": "img/w111.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w111.jpg",
   "originalTitle": "The Simpsons",
   "title": {
    "ja": "ザ・シンプソンズ",
@@ -52625,7 +52625,7 @@ window.ANIME_WORKS = [
    "Yuko Miyamura",
    "Fumihiko Tachiki"
   ],
-  "img": "img/w112.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w112.jpg",
   "originalTitle": "新世紀エヴァンゲリオン劇場版 Air／まごころを、君に",
   "title": {
    "ja": "新世紀エヴァンゲリオン劇場版 Air／まごころを、君に",
@@ -53425,7 +53425,7 @@ window.ANIME_WORKS = [
    "Aya Hisakawa",
    "Emi Shinohara"
   ],
-  "img": "img/w113.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w113.jpg",
   "originalTitle": "カードキャプターさくら",
   "title": {
    "ja": "カードキャプターさくら",
@@ -53647,7 +53647,7 @@ window.ANIME_WORKS = [
    "Tress MacNeille",
    "Maurice LaMarche"
   ],
-  "img": "img/w114.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w114.jpg",
   "originalTitle": "Futurama",
   "title": {
    "ja": "フューチュラマ",
@@ -54116,7 +54116,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w115.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w115.jpg",
   "originalTitle": "Family Guy",
   "title": {
    "ja": "ファミリー・ガイ",
@@ -54579,7 +54579,7 @@ window.ANIME_WORKS = [
    "Houko Kuwashima",
    "Ken Narita"
   ],
-  "img": "img/w116.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w116.jpg",
   "originalTitle": "犬夜叉",
   "title": {
    "ja": "犬夜叉",
@@ -54856,7 +54856,7 @@ window.ANIME_WORKS = [
    "Rie Tanaka",
    "Yuu Asakawa"
   ],
-  "img": "img/w117.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w117.jpg",
   "originalTitle": "あずまんが大王 THE ANIMATION",
   "title": {
    "ja": "あずまんが大王 THE ANIMATION",
@@ -54958,7 +54958,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Hidenobu Kiuchi"
   ],
-  "img": "img/w118.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w118.jpg",
   "originalTitle": "MONSTER",
   "title": {
    "ja": "MONSTER",
@@ -55662,7 +55662,7 @@ window.ANIME_WORKS = [
    "Yuki Matsuoka",
    "Noriaki Sugiyama"
   ],
-  "img": "img/w119.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w119.jpg",
   "originalTitle": "BLEACH",
   "title": {
    "ja": "BLEACH",
@@ -56197,7 +56197,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w120.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w120.jpg",
   "originalTitle": "American Dad!",
   "title": {
    "ja": "アメリカン・ダッド",
@@ -56661,7 +56661,7 @@ window.ANIME_WORKS = [
    "David Errigo Jr.",
    "Maulik Pancholy"
   ],
-  "img": "img/w121.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w121.jpg",
   "originalTitle": "Phineas and Ferb",
   "title": {
    "ja": "フィニアスとファーブ",
@@ -57129,7 +57129,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w122.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w122.jpg",
   "originalTitle": "ナルト 疾風伝",
   "title": {
    "ja": "ナルト 疾風伝",
@@ -58004,7 +58004,7 @@ window.ANIME_WORKS = [
    "Asuka Tanii",
    "Yuko Goto"
   ],
-  "img": "img/w123.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w123.jpg",
   "originalTitle": "さよなら絶望先生",
   "title": {
    "ja": "さよなら絶望先生",
@@ -58080,7 +58080,7 @@ window.ANIME_WORKS = [
    "Masato Hagiwara",
    "Fumihiko Tachiki"
   ],
-  "img": "img/w124.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w124.jpg",
   "originalTitle": "逆境無頼カイジ",
   "title": {
    "ja": "逆境無頼カイジ",
@@ -58545,7 +58545,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w125.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w125.jpg",
   "originalTitle": "Star Wars: The Clone Wars",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ",
@@ -59007,7 +59007,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Kotono Mitsuishi"
   ],
-  "img": "img/w126.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w126.jpg",
   "originalTitle": "ヱヴァンゲリヲン新劇場版：破",
   "title": {
    "ja": "ヱヴァンゲリヲン新劇場版：破",
@@ -59844,7 +59844,7 @@ window.ANIME_WORKS = [
    "Fumiko Orikasa",
    "Megumi Takamoto"
   ],
-  "img": "img/w127.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w127.jpg",
   "originalTitle": "鋼の錬金術師 FULLMETAL ALCHEMIST",
   "title": {
    "ja": "鋼の錬金術師 FULLMETAL ALCHEMIST",
@@ -60336,7 +60336,7 @@ window.ANIME_WORKS = [
    "Ryohei Kimura",
    "Yuuki Masuda"
   ],
-  "img": "img/w128.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w128.jpg",
   "originalTitle": "Angel Beats!",
   "title": {
    "ja": "Angel Beats!",
@@ -60672,7 +60672,7 @@ window.ANIME_WORKS = [
    "Daisuke Ono",
    "Eri Kitamura"
   ],
-  "img": "img/w129.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w129.jpg",
   "originalTitle": "WORKING!!",
   "title": {
    "ja": "WORKING!!",
@@ -60851,7 +60851,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w130.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w130.jpg",
   "originalTitle": "Bob's Burgers",
   "title": {
    "ja": "ボブズ・バーガーズ",
@@ -61307,7 +61307,7 @@ window.ANIME_WORKS = [
    "Takahiro Sakurai",
    "Nana Mizuki"
   ],
-  "img": "img/w131.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w131.jpg",
   "originalTitle": "トリコ",
   "title": {
    "ja": "トリコ",
@@ -61574,7 +61574,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Mariya Ise"
   ],
-  "img": "img/w132.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w132.jpg",
   "originalTitle": "TIGER & BUNNY",
   "title": {
    "ja": "TIGER & BUNNY",
@@ -62317,7 +62317,7 @@ window.ANIME_WORKS = [
    "Shizuka Furuya",
    "Hiromi Konno"
   ],
-  "img": "img/w133.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w133.jpg",
   "originalTitle": "日常",
   "title": {
    "ja": "日常",
@@ -62673,7 +62673,7 @@ window.ANIME_WORKS = [
    "Issei Futamata",
    "Keiji Fujiwara"
   ],
-  "img": "img/w134.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w134.jpg",
   "originalTitle": "HUNTER×HUNTER",
   "title": {
    "ja": "HUNTER×HUNTER",
@@ -63447,7 +63447,7 @@ window.ANIME_WORKS = [
    "Alex Hirsch",
    "Linda Cardellini"
   ],
-  "img": "img/w135.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w135.jpg",
   "originalTitle": "Gravity Falls",
   "title": {
    "ja": "怪奇ゾーン グラビティフォールズ",
@@ -63909,7 +63909,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Rina Hidaka"
   ],
-  "img": "img/w136.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w136.jpg",
   "originalTitle": "妖狐×僕SS",
   "title": {
    "ja": "妖狐×僕SS",
@@ -63994,7 +63994,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Rina Hidaka"
   ],
-  "img": "img/w137.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w137.jpg",
   "originalTitle": "ソードアート・オンライン",
   "title": {
    "ja": "ソードアート・オンライン",
@@ -64814,7 +64814,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w138.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w138.jpg",
   "originalTitle": "ジョジョの奇妙な冒険",
   "title": {
    "ja": "ジョジョの奇妙な冒険",
@@ -65778,7 +65778,7 @@ window.ANIME_WORKS = [
    "Daisuke Sakaguchi",
    "Ai Kayano"
   ],
-  "img": "img/w139.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w139.jpg",
   "originalTitle": "氷菓",
   "title": {
    "ja": "氷菓",
@@ -66046,7 +66046,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Maaya Sakamoto"
   ],
-  "img": "img/w140.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w140.jpg",
   "originalTitle": "ヱヴァンゲリヲン新劇場版:Q",
   "title": {
    "ja": "ヱヴァンゲリヲン新劇場版：Q",
@@ -66849,7 +66849,7 @@ window.ANIME_WORKS = [
    "Yuki Ono",
    "Hiro Shimono"
   ],
-  "img": "img/w141.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w141.jpg",
   "originalTitle": "はたらく魔王さま！",
   "title": {
    "ja": "はたらく魔王さま！",
@@ -67514,7 +67514,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Shizuka Itoh"
   ],
-  "img": "img/w142.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w142.jpg",
   "originalTitle": "犬とハサミは使いよう",
   "title": {
    "ja": "犬とハサミは使いよう",
@@ -68036,7 +68036,7 @@ window.ANIME_WORKS = [
    "Yuka Otsubo",
    "Tenshin Mukai"
   ],
-  "img": "img/w143.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w143.jpg",
   "originalTitle": "あいまいみー",
   "title": {
    "ja": "あいまいみー",
@@ -68779,7 +68779,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yurika Kubo"
   ],
-  "img": "img/w144.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w144.jpg",
   "originalTitle": "琴浦さん",
   "title": {
    "ja": "琴浦さん",
@@ -69042,7 +69042,7 @@ window.ANIME_WORKS = [
    "Takahiro Sakurai",
    "Rumi Okubo"
   ],
-  "img": "img/w145.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w145.jpg",
   "originalTitle": "サーバント×サービス",
   "title": {
    "ja": "サーバント×サービス",
@@ -69276,7 +69276,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Jun Hazumi"
   ],
-  "img": "img/w146.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w146.jpg",
   "originalTitle": "デス・ビリヤード",
   "title": {
    "ja": "デス・ビリヤード",
@@ -69345,7 +69345,7 @@ window.ANIME_WORKS = [
    "Tiya Sircar",
    "Dave Filoni"
   ],
-  "img": "img/w147.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w147.jpg",
   "originalTitle": "Star Wars Rebels",
   "title": {
    "ja": "スター・ウォーズ 反乱者たち",
@@ -69816,7 +69816,7 @@ window.ANIME_WORKS = [
    "Wataru Hatano",
    "Marina Inoue"
   ],
-  "img": "img/w148.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w148.jpg",
   "originalTitle": "のうりん",
   "title": {
    "ja": "のうりん",
@@ -69900,7 +69900,7 @@ window.ANIME_WORKS = [
    "Yuka Iguchi",
    "Yukari Tamura"
   ],
-  "img": "img/w149.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w149.jpg",
   "originalTitle": "ノーゲーム・ノーライフ",
   "title": {
    "ja": "ノーゲーム・ノーライフ",
@@ -70190,7 +70190,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Tomohiro Tsuboi"
   ],
-  "img": "img/w150.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w150.jpg",
   "originalTitle": "シドニアの騎士",
   "title": {
    "ja": "シドニアの騎士",
@@ -70812,7 +70812,7 @@ window.ANIME_WORKS = [
    "Yumi Uchiyama",
    "Takuma Terashima"
   ],
-  "img": "img/w151.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w151.jpg",
   "originalTitle": "魔法科高校の劣等生",
   "title": {
    "ja": "魔法科高校の劣等生",
@@ -71468,7 +71468,7 @@ window.ANIME_WORKS = [
    "Satomi Sato",
    "Maaya Uchida"
   ],
-  "img": "img/w152.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w152.jpg",
   "originalTitle": "ご注文はうさぎですか？",
   "title": {
    "ja": "ご注文はうさぎですか？",
@@ -71702,7 +71702,7 @@ window.ANIME_WORKS = [
    "Ayumu Murase",
    "Kaito Ishikawa"
   ],
-  "img": "img/w153.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w153.jpg",
   "originalTitle": "ハイキュー!!",
   "title": {
    "ja": "ハイキュー!!",
@@ -72456,7 +72456,7 @@ window.ANIME_WORKS = [
    "Yuki Ono",
    "Ryohei Kimura"
   ],
-  "img": "img/w154.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w154.jpg",
   "originalTitle": "月刊少女野崎くん",
   "title": {
    "ja": "月刊少女野崎くん",
@@ -72659,7 +72659,7 @@ window.ANIME_WORKS = [
    "Ryota Osaka",
    "Ayana Taketatsu"
   ],
-  "img": "img/w155.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w155.jpg",
   "originalTitle": "デンキ街の本屋さん",
   "title": {
    "ja": "デンキ街の本屋さん",
@@ -73297,7 +73297,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Shunsuke Sakuya"
   ],
-  "img": "img/w156.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w156.jpg",
   "originalTitle": "残響のテロル",
   "title": {
    "ja": "残響のテロル",
@@ -73577,7 +73577,7 @@ window.ANIME_WORKS = [
    "Yumi Uchiyama",
    "Nao Toyama"
   ],
-  "img": "img/w157.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w157.jpg",
   "originalTitle": "さばげぶっ！",
   "title": {
    "ja": "さばげぶっ！",
@@ -74051,7 +74051,7 @@ window.ANIME_WORKS = [
    "Go Inoue",
    "Miyuki Sawashiro"
   ],
-  "img": "img/w158.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w158.jpg",
   "originalTitle": "神撃のバハムート",
   "title": {
    "ja": "神撃のバハムート",
@@ -74143,7 +74143,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Ryota Osaka"
   ],
-  "img": "img/w159.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w159.jpg",
   "originalTitle": "四月は君の嘘",
   "title": {
    "ja": "四月は君の嘘",
@@ -74563,7 +74563,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Aoi Yuki"
   ],
-  "img": "img/w160.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w160.jpg",
   "originalTitle": "七つの大罪",
   "title": {
    "ja": "七つの大罪",
@@ -75324,7 +75324,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Minami Takayama"
   ],
-  "img": "img/w161.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w161.jpg",
   "originalTitle": "楽園追放 -Expelled from Paradise-",
   "title": {
    "ja": "楽園追放 -Expelled from Paradise-",
@@ -75442,7 +75442,7 @@ window.ANIME_WORKS = [
    "Yuna Taniguchi",
    "Atsumi Tanezaki"
   ],
-  "img": "img/w162.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w162.jpg",
   "originalTitle": "デス・パレード",
   "title": {
    "ja": "デス・パレード",
@@ -75677,7 +75677,7 @@ window.ANIME_WORKS = [
    "Adam McArthur",
    "Alan Tudyk"
   ],
-  "img": "img/w163.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w163.jpg",
   "originalTitle": "Star vs. the Forces of Evil",
   "title": {
    "ja": "悪魔バスター★スター・バタフライ",
@@ -76121,7 +76121,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w164.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w164.jpg",
   "originalTitle": "食戟のソーマ",
   "title": {
    "ja": "食戟のソーマ",
@@ -76875,7 +76875,7 @@ window.ANIME_WORKS = [
    "Sayuri Yahagi",
    "Megumi Toyoguchi"
   ],
-  "img": "img/w165.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w165.jpg",
   "originalTitle": "プラスティック・メモリーズ",
   "title": {
    "ja": "プラスティック・メモリーズ",
@@ -77300,7 +77300,7 @@ window.ANIME_WORKS = [
    "Maaya Uchida",
    "Momo Asakura"
   ],
-  "img": "img/w166.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w166.jpg",
   "originalTitle": "シャーロット",
   "title": {
    "ja": "Charlotte",
@@ -77687,7 +77687,7 @@ window.ANIME_WORKS = [
    "Rina Sato",
    "Koki Uchiyama"
   ],
-  "img": "img/w167.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w167.jpg",
   "originalTitle": "六花の勇者",
   "title": {
    "ja": "六花の勇者",
@@ -77763,7 +77763,7 @@ window.ANIME_WORKS = [
    "Natsuki Aikawa",
    "Yu Kobayashi"
   ],
-  "img": "img/w168.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w168.jpg",
   "originalTitle": "モンスター娘のいる日常",
   "title": {
    "ja": "モンスター娘のいる日常",
@@ -77865,7 +77865,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Nao Toyama"
   ],
-  "img": "img/w169.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w169.jpg",
   "originalTitle": "ゲート 自衛隊 彼の地にて、斯く戦えり",
   "title": {
    "ja": "GATE 自衛隊 彼の地にて、斯く戦えり",
@@ -78026,7 +78026,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Akeno Watanabe"
   ],
-  "img": "img/w170.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w170.jpg",
   "originalTitle": "オーバーロード",
   "title": {
    "ja": "オーバーロード",
@@ -78738,7 +78738,7 @@ window.ANIME_WORKS = [
    "Kentaro Ito",
    "Yui Horie"
   ],
-  "img": "img/w171.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w171.jpg",
   "originalTitle": "すべてがFになる THE PERFECT INSIDER",
   "title": {
    "ja": "すべてがFになる THE PERFECT INSIDER",
@@ -79176,7 +79176,7 @@ window.ANIME_WORKS = [
   "cast": [
    "沢城みゆき"
   ],
-  "img": "img/w172.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w172.jpg",
   "originalTitle": "ワカコ酒",
   "title": {
    "ja": "ワカコ酒",
@@ -79845,7 +79845,7 @@ window.ANIME_WORKS = [
    "Daisuke Hirakawa",
    "Hiroyuki Kinoshita"
   ],
-  "img": "img/w173.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w173.jpg",
   "originalTitle": "亜人",
   "title": {
    "ja": "亜人",
@@ -80560,7 +80560,7 @@ window.ANIME_WORKS = [
    "Rie Takahashi",
    "Ai Kayano"
   ],
-  "img": "img/w174.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w174.jpg",
   "originalTitle": "この素晴らしい世界に祝福を！",
   "title": {
    "ja": "この素晴らしい世界に祝福を！",
@@ -81222,7 +81222,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w175.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w175.jpg",
   "originalTitle": "僕のヒーローアカデミア",
   "title": {
    "ja": "僕のヒーローアカデミア",
@@ -82273,7 +82273,7 @@ window.ANIME_WORKS = [
    "Toshiki Masuda",
    "Maaya Uchida"
   ],
-  "img": "img/w176.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w176.jpg",
   "originalTitle": "甲鉄城のカバネリ",
   "title": {
    "ja": "甲鉄城のカバネリ",
@@ -82936,7 +82936,7 @@ window.ANIME_WORKS = [
    "Tetsuo Kanao",
    "Maaya Sakamoto"
   ],
-  "img": "img/w177.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w177.jpg",
   "originalTitle": "舟を編む",
   "title": {
    "ja": "舟を編む",
@@ -83049,7 +83049,7 @@ window.ANIME_WORKS = [
    "Miyu Irino",
    "Akio Otsuka"
   ],
-  "img": "img/w178.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w178.jpg",
   "originalTitle": "モブサイコ100",
   "title": {
    "ja": "モブサイコ100",
@@ -83926,7 +83926,7 @@ window.ANIME_WORKS = [
    "Megumi Toyoguchi",
    "Kanata Hongo"
   ],
-  "img": "img/w179.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w179.jpg",
   "originalTitle": "ダンガンロンパ3 The End of 希望ヶ峰学園-絶望編",
   "title": {
    "ja": "ダンガンロンパ3―The End of 希望ヶ峰学園―絶望編",
@@ -84270,7 +84270,7 @@ window.ANIME_WORKS = [
    "Yoshimasa Hosoya",
    "Nobunaga Shimazaki"
   ],
-  "img": "img/w180.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w180.jpg",
   "originalTitle": "斉木楠雄のΨ難",
   "title": {
    "ja": "斉木楠雄のΨ難",
@@ -84991,7 +84991,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Takahiro Sakurai"
   ],
-  "img": "img/w181.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w181.jpg",
   "originalTitle": "魔法使いの嫁 星待つひと",
   "title": {
    "ja": "魔法使いの嫁 星待つひと",
@@ -85059,7 +85059,7 @@ window.ANIME_WORKS = [
    "Sora Amamiya",
    "Nana Mizuki"
   ],
-  "img": "img/w182.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w182.jpg",
   "originalTitle": "WWW.WORKING!!",
   "title": {
    "ja": "WWW.WORKING!!",
@@ -85239,7 +85239,7 @@ window.ANIME_WORKS = [
    "Genesis Rodriguez",
    "Khary Payton"
   ],
-  "img": "img/w183.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w183.jpg",
   "originalTitle": "Big Hero 6 The Series",
   "title": {
    "ja": "ベイマックス ザ・シリーズ",
@@ -85679,7 +85679,7 @@ window.ANIME_WORKS = [
    "Shiori Izawa",
    "Kenji Nojima"
   ],
-  "img": "img/w184.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w184.jpg",
   "originalTitle": "クズの本懐",
   "title": {
    "ja": "クズの本懐",
@@ -86045,7 +86045,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Yoko Hikasa"
   ],
-  "img": "img/w185.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w185.jpg",
   "originalTitle": "リトルウィッチアカデミア",
   "title": {
    "ja": "リトルウィッチアカデミア",
@@ -86755,7 +86755,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Yoko Hikasa"
   ],
-  "img": "img/w186.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w186.jpg",
   "originalTitle": "Re:CREATORS",
   "title": {
    "ja": "Re:CREATORS",
@@ -86850,7 +86850,7 @@ window.ANIME_WORKS = [
    "Ari Ozawa",
    "Hiroki Takahashi"
   ],
-  "img": "img/w187.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w187.jpg",
   "originalTitle": "ロクでなし魔術講師と禁忌教典",
   "title": {
    "ja": "ロクでなし魔術講師と禁忌教典",
@@ -87569,7 +87569,7 @@ window.ANIME_WORKS = [
    "Yoshimasa Hosoya",
    "Saori Onishi"
   ],
-  "img": "img/w188.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w188.jpg",
   "originalTitle": "喧嘩番長 乙女-Girl Beats Boys-",
   "title": {
    "ja": "喧嘩番長 乙女-Girl Beats Boys-",
@@ -87900,7 +87900,7 @@ window.ANIME_WORKS = [
    "Shunsuke Takeuchi",
    "Ryotaro Okiayu"
   ],
-  "img": "img/w189.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w189.jpg",
   "originalTitle": "Fate/Apocrypha",
   "title": {
    "ja": "Fate/Apocrypha",
@@ -87980,7 +87980,7 @@ window.ANIME_WORKS = [
    "Ayaka Fukuhara",
    "Karin Nanami"
   ],
-  "img": "img/w190.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w190.jpg",
   "originalTitle": "賭ケグルイ",
   "title": {
    "ja": "賭ケグルイ",
@@ -88714,7 +88714,7 @@ window.ANIME_WORKS = [
    "Bobby Moynihan",
    "Kate Micucci"
   ],
-  "img": "img/w191.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w191.jpg",
   "originalTitle": "DuckTales",
   "title": {
    "ja": "ダックテイルズ",
@@ -89176,7 +89176,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Nobuhiko Okamoto"
   ],
-  "img": "img/w192.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w192.jpg",
   "originalTitle": "ボールルームへようこそ",
   "title": {
    "ja": "ボールルームへようこそ",
@@ -89307,7 +89307,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Kiyono Yasuno"
   ],
-  "img": "img/w193.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w193.jpg",
   "originalTitle": "異世界食堂",
   "title": {
    "ja": "異世界食堂",
@@ -89911,7 +89911,7 @@ window.ANIME_WORKS = [
    "Nanami Yamashita",
    "Yui Fukuo"
   ],
-  "img": "img/w194.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w194.jpg",
   "originalTitle": "異世界はスマートフォンとともに。",
   "title": {
    "ja": "異世界はスマートフォンとともに。",
@@ -90648,7 +90648,7 @@ window.ANIME_WORKS = [
    "Yurika Kubo",
    "Mao Ichimichi"
   ],
-  "img": "img/w195.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w195.jpg",
   "originalTitle": "ようこそ実力至上主義の教室へ",
   "title": {
    "ja": "ようこそ実力至上主義の教室へ",
@@ -91465,7 +91465,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Genki Muro"
   ],
-  "img": "img/w196.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w196.jpg",
   "originalTitle": "ブラッククローバー",
   "title": {
    "ja": "ブラッククローバー",
@@ -91629,7 +91629,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Mutsumi Tamura"
   ],
-  "img": "img/w197.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w197.jpg",
   "originalTitle": "宝石の国",
   "title": {
    "ja": "宝石の国",
@@ -91743,7 +91743,7 @@ window.ANIME_WORKS = [
    "Inori Minase",
    "Soma Saito"
   ],
-  "img": "img/w198.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w198.jpg",
   "originalTitle": "キノの旅 -the Beautiful World- the Animated Series",
   "title": {
    "ja": "キノの旅 -the Beautiful World- the Animated Series",
@@ -92375,7 +92375,7 @@ window.ANIME_WORKS = [
    "Yurika Kubo",
    "Inori Minase"
   ],
-  "img": "img/w199.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w199.jpg",
   "originalTitle": "少女終末旅行",
   "title": {
    "ja": "少女終末旅行",
@@ -92472,7 +92472,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Yui Ogura"
   ],
-  "img": "img/w200.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w200.jpg",
   "originalTitle": "UQ HOLDER!～魔法先生ネギま！",
   "title": {
    "ja": "UQ HOLDER!～魔法先生ネギま！2～",
@@ -92694,7 +92694,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Takahiro Sakurai"
   ],
-  "img": "img/w201.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w201.jpg",
   "originalTitle": "岸辺露伴は動かない",
   "title": {
    "ja": "岸辺露伴は動かない",
@@ -93446,7 +93446,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Sanae Kobayashi"
   ],
-  "img": "img/w202.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w202.jpg",
   "originalTitle": "虐殺器官",
   "title": {
    "ja": "虐殺器官",
@@ -93657,7 +93657,7 @@ window.ANIME_WORKS = [
    "Mamoru Miyano",
    "Aya Suzaki"
   ],
-  "img": "img/w203.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w203.jpg",
   "originalTitle": "ブラム",
   "title": {
    "ja": "BLAME! ブラム",
@@ -94405,7 +94405,7 @@ window.ANIME_WORKS = [
    "Takuma Terashima",
    "Satomi Sato"
   ],
-  "img": "img/w204.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w204.jpg",
   "originalTitle": "劇場版 魔法科高校の劣等生 星を呼ぶ少女",
   "title": {
    "ja": "劇場版 魔法科高校の劣等生 星を呼ぶ少女",
@@ -94519,7 +94519,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Ryota Takeuchi"
   ],
-  "img": "img/w205.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w205.jpg",
   "originalTitle": "ノーゲーム・ノーライフ ゼロ",
   "title": {
    "ja": "ノーゲーム・ノーライフ ゼロ",
@@ -94870,7 +94870,7 @@ window.ANIME_WORKS = [
    "Tomokazu Sugita",
    "Yuki Kaji"
   ],
-  "img": "img/w206.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w206.jpg",
   "originalTitle": "GODZILLA 怪獣惑星",
   "title": {
    "ja": "GODZILLA 怪獣惑星",
@@ -95066,7 +95066,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "KEN THE 390"
   ],
-  "img": "img/w207.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w207.jpg",
   "originalTitle": "DEVILMAN crybaby",
   "title": {
    "ja": "DEVILMAN crybaby",
@@ -95775,7 +95775,7 @@ window.ANIME_WORKS = [
    "Haruka Fukuhara",
    "Junko Takeuchi"
   ],
-  "img": "img/w208.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w208.jpg",
   "originalTitle": "恋は雨上がりのように",
   "title": {
    "ja": "恋は雨上がりのように",
@@ -95900,7 +95900,7 @@ window.ANIME_WORKS = [
    "Shino Shimoji",
    "Yuuichirou Umehara"
   ],
-  "img": "img/w209.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w209.jpg",
   "originalTitle": "多田くんは恋をしない",
   "title": {
    "ja": "多田くんは恋をしない",
@@ -96003,7 +96003,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Rie Takahashi"
   ],
-  "img": "img/w210.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w210.jpg",
   "originalTitle": "ゆるキャン△",
   "title": {
    "ja": "ゆるキャン△",
@@ -96741,7 +96741,7 @@ window.ANIME_WORKS = [
    "Maaya Uchida",
    "Mikako Komatsu"
   ],
-  "img": "img/w211.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w211.jpg",
   "originalTitle": "たくのみ。",
   "title": {
    "ja": "たくのみ。",
@@ -96810,7 +96810,7 @@ window.ANIME_WORKS = [
    "Kaya Okuno",
    "Minami Tsuda"
   ],
-  "img": "img/w212.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w212.jpg",
   "originalTitle": "デスマーチからはじまる異世界狂想曲",
   "title": {
    "ja": "デスマーチからはじまる異世界狂想曲",
@@ -97511,7 +97511,7 @@ window.ANIME_WORKS = [
    "Nobunaga Shimazaki",
    "Atsushi Imaruoka"
   ],
-  "img": "img/w213.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w213.jpg",
   "originalTitle": "博多豚骨ラーメンズ",
   "title": {
    "ja": "博多豚骨ラーメンズ",
@@ -97650,7 +97650,7 @@ window.ANIME_WORKS = [
    "Koji Tsujitani",
    "Hirofumi Nojima"
   ],
-  "img": "img/w214.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w214.jpg",
   "originalTitle": "刻刻",
   "title": {
    "ja": "刻刻",
@@ -97758,7 +97758,7 @@ window.ANIME_WORKS = [
    "Kentaro Ito",
    "Yoshimasa Hosoya"
   ],
-  "img": "img/w215.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w215.jpg",
   "originalTitle": "ゴールデンカムイ",
   "title": {
    "ja": "ゴールデンカムイ",
@@ -98458,7 +98458,7 @@ window.ANIME_WORKS = [
    "Kaede Hondo",
    "Ari Ozawa"
   ],
-  "img": "img/w216.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w216.jpg",
   "originalTitle": "ヒナまつり",
   "title": {
    "ja": "ヒナまつり",
@@ -99105,7 +99105,7 @@ window.ANIME_WORKS = [
    "Hiroaki Hirata",
    "Yuki Kaji"
   ],
-  "img": "img/w217.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w217.jpg",
   "originalTitle": "B: The Beginning",
   "title": {
    "ja": "B: The Beginning",
@@ -99840,7 +99840,7 @@ window.ANIME_WORKS = [
    "Rei Matsuzaki",
    "Mikako Komatsu"
   ],
-  "img": "img/w218.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w218.jpg",
   "originalTitle": "立花館To Lieあんぐる",
   "title": {
    "ja": "立花館To Lieあんぐる",
@@ -100285,7 +100285,7 @@ window.ANIME_WORKS = [
    "Toru Okawa",
    "Taishi Murata"
   ],
-  "img": "img/w219.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w219.jpg",
   "originalTitle": "A.I.C.O. Incarnation",
   "title": {
    "ja": "A.I.C.O. Incarnation",
@@ -100996,7 +100996,7 @@ window.ANIME_WORKS = [
    "Tomokazu Sugita",
    "Aoi Yuki"
   ],
-  "img": "img/w220.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w220.jpg",
   "originalTitle": "ヲタクに恋は難しい",
   "title": {
    "ja": "ヲタクに恋は難しい",
@@ -101099,7 +101099,7 @@ window.ANIME_WORKS = [
    "Atsushi Abe",
    "Showtaro Morikubo"
   ],
-  "img": "img/w221.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w221.jpg",
   "originalTitle": "異世界居酒屋〜古都アイテーリアの居酒屋のぶ〜",
   "title": {
    "ja": "異世界居酒屋〜古都アイテーリアの居酒屋のぶ〜",
@@ -101570,7 +101570,7 @@ window.ANIME_WORKS = [
    "Rina Inoue",
    "Sohta Arai"
   ],
-  "img": "img/w222.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w222.jpg",
   "originalTitle": "アグレッシブ烈子",
   "title": {
    "ja": "アグレッシブ烈子",
@@ -102299,7 +102299,7 @@ window.ANIME_WORKS = [
    "Josh Brener",
    "Scott Lawrence"
   ],
-  "img": "img/w223.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w223.jpg",
   "originalTitle": "Star Wars Resistance",
   "title": {
    "ja": "スター・ウォーズ レジスタンス",
@@ -102721,7 +102721,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Toa Yukinari"
   ],
-  "img": "img/w224.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w224.jpg",
   "originalTitle": "ぐらんぶる",
   "title": {
    "ja": "ぐらんぶる",
@@ -103087,7 +103087,7 @@ window.ANIME_WORKS = [
    "Hiroaki Hirata",
    "Jun Fukuyama"
   ],
-  "img": "img/w225.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w225.jpg",
   "originalTitle": "BANANA FISH",
   "title": {
    "ja": "BANANA FISH",
@@ -103276,7 +103276,7 @@ window.ANIME_WORKS = [
    "Artemis Pebdani",
    "Zeno Robinson"
   ],
-  "img": "img/w226.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w226.jpg",
   "originalTitle": "Big City Greens",
   "title": {
    "ja": "ビッグシティ・グリーン",
@@ -103717,7 +103717,7 @@ window.ANIME_WORKS = [
    "Issei Futamata",
    "Banjo Ginga"
   ],
-  "img": "img/w227.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w227.jpg",
   "originalTitle": "バキ",
   "title": {
    "ja": "バキ",
@@ -104443,7 +104443,7 @@ window.ANIME_WORKS = [
    "Cho",
    "Chinatsu Akasaki"
   ],
-  "img": "img/w228.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w228.jpg",
   "originalTitle": "ハイスコアガール",
   "title": {
    "ja": "ハイスコアガール",
@@ -105162,7 +105162,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Aya Suzaki"
   ],
-  "img": "img/w229.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w229.jpg",
   "originalTitle": "ハッピーシュガーライフ",
   "title": {
    "ja": "ハッピーシュガーライフ",
@@ -105253,7 +105253,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Asuna Tomari"
   ],
-  "img": "img/w230.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w230.jpg",
   "originalTitle": "転生したらスライムだった件",
   "title": {
    "ja": "転生したらスライムだった件",
@@ -105904,7 +105904,7 @@ window.ANIME_WORKS = [
    "Sayaka Ohara",
    "Kana Ichinose"
   ],
-  "img": "img/w231.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w231.jpg",
   "originalTitle": "色づく世界の明日から",
   "title": {
    "ja": "色づく世界の明日から",
@@ -106010,7 +106010,7 @@ window.ANIME_WORKS = [
    "Nao Toyama",
    "Atsumi Tanezaki"
   ],
-  "img": "img/w232.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w232.jpg",
   "originalTitle": "青春ブタ野郎はバニーガール先輩の夢を見ない",
   "title": {
    "ja": "青春ブタ野郎はバニーガール先輩の夢を見ない",
@@ -106537,7 +106537,7 @@ window.ANIME_WORKS = [
    "Risa Taneda",
    "Maki Kawase"
   ],
-  "img": "img/w233.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w233.jpg",
   "originalTitle": "ゾンビランドサガ",
   "title": {
    "ja": "ゾンビランドサガ",
@@ -107121,7 +107121,7 @@ window.ANIME_WORKS = [
    "Romi Park",
    "Masahiko Tanaka"
   ],
-  "img": "img/w234.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w234.jpg",
   "originalTitle": "からくりサーカス",
   "title": {
    "ja": "からくりサーカス",
@@ -107892,7 +107892,7 @@ window.ANIME_WORKS = [
    "Ryohei Kimura",
    "Takuya Eguchi"
   ],
-  "img": "img/w235.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w235.jpg",
   "originalTitle": "ULTRAMAN",
   "title": {
    "ja": "ULTRAMAN",
@@ -108635,7 +108635,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Rina Hidaka"
   ],
-  "img": "img/w236.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w236.jpg",
   "originalTitle": "盾の勇者の成り上がり",
   "title": {
    "ja": "盾の勇者の成り上がり",
@@ -109484,7 +109484,7 @@ window.ANIME_WORKS = [
    "Akio Otsuka",
    "Shoya Chiba"
   ],
-  "img": "img/w237.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w237.jpg",
   "originalTitle": "どろろ",
   "title": {
    "ja": "どろろ",
@@ -110274,7 +110274,7 @@ window.ANIME_WORKS = [
    "Yuka Iguchi",
    "Shiori Izawa"
   ],
-  "img": "img/w238.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w238.jpg",
   "originalTitle": "上野さんは不器用",
   "title": {
    "ja": "上野さんは不器用",
@@ -110561,7 +110561,7 @@ window.ANIME_WORKS = [
    "Celeina Ann",
    "Akio Otsuka"
   ],
-  "img": "img/w239.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w239.jpg",
   "originalTitle": "キャロル＆チューズデイ",
   "title": {
    "ja": "キャロル＆チューズデイ",
@@ -111285,7 +111285,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Hitomi Ohwada"
   ],
-  "img": "img/w240.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w240.jpg",
   "originalTitle": "私に天使が舞い降りた！",
   "title": {
    "ja": "私に天使が舞い降りた！",
@@ -111826,7 +111826,7 @@ window.ANIME_WORKS = [
    "Bill Farmer",
    "On Braly"
   ],
-  "img": "img/w241.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w241.jpg",
   "originalTitle": "Amphibia",
   "title": {
    "ja": "ふしぎの国 アンフィビア",
@@ -112264,7 +112264,7 @@ window.ANIME_WORKS = [
    "Yuki Wakai",
    "Yusaku Yara"
   ],
-  "img": "img/w242.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w242.jpg",
   "originalTitle": "賢者の孫",
   "title": {
    "ja": "賢者の孫",
@@ -112931,7 +112931,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Kazuhiko Inoue"
   ],
-  "img": "img/w243.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w243.jpg",
   "originalTitle": "7SEEDS",
   "title": {
    "ja": "7SEEDS",
@@ -113641,7 +113641,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Gen Sato"
   ],
-  "img": "img/w244.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w244.jpg",
   "originalTitle": "Dr.STONE",
   "title": {
    "ja": "Dr.STONE",
@@ -114578,7 +114578,7 @@ window.ANIME_WORKS = [
    "Constance Marie",
    "Bob Odenkirk"
   ],
-  "img": "img/w245.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w245.jpg",
   "originalTitle": "Undone",
   "title": {
    "ja": "アンダン ～時を超える者～",
@@ -115322,7 +115322,7 @@ window.ANIME_WORKS = [
    "Takuya Eguchi",
    "Fumiya Imai"
   ],
-  "img": "img/w246.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w246.jpg",
   "originalTitle": "ギヴン",
   "title": {
    "ja": "ギヴン",
@@ -116110,7 +116110,7 @@ window.ANIME_WORKS = [
    "Nobunaga Shimazaki",
    "Hina Kino"
   ],
-  "img": "img/w247.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w247.jpg",
   "originalTitle": "彼方のアストラ",
   "title": {
    "ja": "彼方のアストラ",
@@ -116827,7 +116827,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Kaori Ishihara"
   ],
-  "img": "img/w248.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w248.jpg",
   "originalTitle": "魔王様、リトライ!",
   "title": {
    "ja": "魔王様、リトライ!",
@@ -117224,7 +117224,7 @@ window.ANIME_WORKS = [
    "Rie Takahashi",
    "Mao Ichimichi"
   ],
-  "img": "img/w249.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w249.jpg",
   "originalTitle": "女子高生の無駄づかい",
   "title": {
    "ja": "女子高生の無駄づかい",
@@ -117426,7 +117426,7 @@ window.ANIME_WORKS = [
    "Yuto Uemura",
    "Shunsuke Takeuchi"
   ],
-  "img": "img/w250.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w250.jpg",
   "originalTitle": "ヴィンランド・サガ",
   "title": {
    "ja": "ヴィンランド・サガ",
@@ -118526,7 +118526,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Tatsuhisa Suzuki"
   ],
-  "img": "img/w251.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w251.jpg",
   "originalTitle": "ケンガンアシュラ",
   "title": {
    "ja": "ケンガンアシュラ",
@@ -119255,7 +119255,7 @@ window.ANIME_WORKS = [
    "Hiroaki Miura",
    "Satomi Sato"
   ],
-  "img": "img/w252.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w252.jpg",
   "originalTitle": "SAINT SEIYA: Knights of the Zodiac",
   "title": {
    "ja": "聖闘士星矢: Knights of the Zodiac",
@@ -120109,7 +120109,7 @@ window.ANIME_WORKS = [
    "Sayaka Senbongi",
    "Yuki Ono"
   ],
-  "img": "img/w253.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w253.jpg",
   "originalTitle": "BEASTARS",
   "title": {
    "ja": "BEASTARS",
@@ -120848,7 +120848,7 @@ window.ANIME_WORKS = [
    "Ako Mayama",
    "Nozomu Sasaki"
   ],
-  "img": "img/w254.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w254.jpg",
   "originalTitle": "無限の住人-IMMORTAL-",
   "title": {
    "ja": "無限の住人-IMMORTAL-",
@@ -121422,7 +121422,7 @@ window.ANIME_WORKS = [
    "Nobunaga Shimazaki",
    "Satoshi Hino"
   ],
-  "img": "img/w255.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w255.jpg",
   "originalTitle": "斉木楠雄のΨ難 Ψ始動編",
   "title": {
    "ja": "斉木楠雄のΨ難 Ψ始動編",
@@ -122145,7 +122145,7 @@ window.ANIME_WORKS = [
    "Yutaka Nakano",
    "Toru Okawa"
   ],
-  "img": "img/w256.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w256.jpg",
   "originalTitle": "攻殻機動隊 SAC_2045",
   "title": {
    "ja": "攻殻機動隊 SAC_2045",
@@ -122886,7 +122886,7 @@ window.ANIME_WORKS = [
    "Maya Enoyoshi",
    "Yoshitaka Yamaya"
   ],
-  "img": "img/w257.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w257.jpg",
   "originalTitle": "推しが武道館いってくれたら死ぬ",
   "title": {
    "ja": "推しが武道館いってくれたら死ぬ",
@@ -123506,7 +123506,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Gara Takashima"
   ],
-  "img": "img/w258.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w258.jpg",
   "originalTitle": "BNA ビー・エヌ・エー",
   "title": {
    "ja": "BNA ビー・エヌ・エー",
@@ -124232,7 +124232,7 @@ window.ANIME_WORKS = [
    "Tati Gabrielle",
    "Mae Whitman"
   ],
-  "img": "img/w259.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w259.jpg",
   "originalTitle": "The Owl House",
   "title": {
    "ja": "アウルハウス",
@@ -124646,7 +124646,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Mamoru Miyano"
   ],
-  "img": "img/w260.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w260.jpg",
   "originalTitle": "虚構推理",
   "title": {
    "ja": "虚構推理",
@@ -125345,7 +125345,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Yasuyuki Kase"
   ],
-  "img": "img/w261.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w261.jpg",
   "originalTitle": "GREAT PRETENDER",
   "title": {
    "ja": "GREAT PRETENDER",
@@ -126082,7 +126082,7 @@ window.ANIME_WORKS = [
    "Yoshimasa Hosoya",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w262.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w262.jpg",
   "originalTitle": "ドロヘドロ",
   "title": {
    "ja": "ドロヘドロ",
@@ -126952,7 +126952,7 @@ window.ANIME_WORKS = [
    "Kazuhiro Yamaji",
    "Sayaka Ohara"
   ],
-  "img": "img/w263.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w263.jpg",
   "originalTitle": "波よ聞いてくれ",
   "title": {
    "ja": "波よ聞いてくれ",
@@ -127555,7 +127555,7 @@ window.ANIME_WORKS = [
    "Yuko Sasaki",
    "Masaki Terasoma"
   ],
-  "img": "img/w264.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w264.jpg",
   "originalTitle": "日本沈没2020",
   "title": {
    "ja": "日本沈没2020",
@@ -128276,7 +128276,7 @@ window.ANIME_WORKS = [
    "Sayuri Hara",
    "Aki Toyosaki"
   ],
-  "img": "img/w265.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w265.jpg",
   "originalTitle": "へやキャン△",
   "title": {
    "ja": "へやキャン△",
@@ -128858,7 +128858,7 @@ window.ANIME_WORKS = [
    "Kaede Yuasa",
    "Mao Ichimichi"
   ],
-  "img": "img/w266.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w266.jpg",
   "originalTitle": "異種族レビュアーズ",
   "title": {
    "ja": "異種族レビュアーズ",
@@ -128945,7 +128945,7 @@ window.ANIME_WORKS = [
    "Sean Giambrone",
    "Mary Mack"
   ],
-  "img": "img/w267.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w267.jpg",
   "originalTitle": "Solar Opposites",
   "title": {
    "ja": "ソーラー・オポジット",
@@ -129721,7 +129721,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Rikiya Koyama"
   ],
-  "img": "img/w268.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w268.jpg",
   "originalTitle": "魔王城でおやすみ",
   "title": {
    "ja": "魔王城でおやすみ",
@@ -130333,7 +130333,7 @@ window.ANIME_WORKS = [
    "Yuko Sanpei",
    "Suzuko Mimori"
   ],
-  "img": "img/w269.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w269.jpg",
   "originalTitle": "ドラゴンズドグマ",
   "title": {
    "ja": "ドラゴンズドグマ",
@@ -131057,7 +131057,7 @@ window.ANIME_WORKS = [
    "Kentaro Kumagai",
    "Koki Uchiyama"
   ],
-  "img": "img/w270.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w270.jpg",
   "originalTitle": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
   "title": {
    "ja": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
@@ -131670,7 +131670,7 @@ window.ANIME_WORKS = [
    "Juri Nagatsuma",
    "Miyu Tomita"
   ],
-  "img": "img/w271.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w271.jpg",
   "originalTitle": "土下座で頼んでみた",
   "title": {
    "ja": "土下座で頼んでみた",
@@ -132375,7 +132375,7 @@ window.ANIME_WORKS = [
    "Hidenobu Kiuchi",
    "Haruka Tomatsu"
   ],
-  "img": "img/w272.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w272.jpg",
   "originalTitle": "劇場版 ヴァイオレット・エヴァーガーデン",
   "title": {
    "ja": "劇場版 ヴァイオレット・エヴァーガーデン",
@@ -133206,7 +133206,7 @@ window.ANIME_WORKS = [
    "Yuma Uchida",
    "Shintaro Asanuma"
   ],
-  "img": "img/w273.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w273.jpg",
   "originalTitle": "映画 ギヴン",
   "title": {
    "ja": "映画 ギヴン",
@@ -133501,7 +133501,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Lynn"
   ],
-  "img": "img/w274.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w274.jpg",
   "originalTitle": "ジョゼと虎と魚たち",
   "title": {
    "ja": "ジョゼと虎と魚たち",
@@ -133894,7 +133894,7 @@ window.ANIME_WORKS = [
    "Hiroaki Ogi",
    "Minako Kotobuki"
   ],
-  "img": "img/w275.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w275.jpg",
   "originalTitle": "泣きたい私は猫をかぶる",
   "title": {
    "ja": "泣きたい私は猫をかぶる",
@@ -134624,7 +134624,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshimasa Hosoya"
   ],
-  "img": "img/w276.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w276.jpg",
   "originalTitle": "『進撃の巨人』〜クロニクル〜",
   "title": {
    "ja": "『進撃の巨人』〜クロニクル〜",
@@ -134699,7 +134699,7 @@ window.ANIME_WORKS = [
   "studio": "Disney Television Animation",
   "director": "ボブス・ガナウェイ",
   "cast": [],
-  "img": "img/w277.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w277.jpg",
   "originalTitle": "Monsters at Work",
   "title": {
    "ja": "モンスターズ・ワーク",
@@ -135115,7 +135115,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Jeffrey Wright"
   ],
-  "img": "img/w278.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w278.jpg",
   "originalTitle": "What If...?",
   "title": {
    "ja": "ホワット・イフ…？",
@@ -135542,7 +135542,7 @@ window.ANIME_WORKS = [
    "Koichi Yamadera",
    "Tarusuke Shingaki"
   ],
-  "img": "img/w279.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w279.jpg",
   "originalTitle": "Eden",
   "title": {
    "ja": "エデン",
@@ -136269,7 +136269,7 @@ window.ANIME_WORKS = [
    "Sandra Oh",
    "J.K. Simmons"
   ],
-  "img": "img/w280.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w280.jpg",
   "originalTitle": "INVINCIBLE",
   "title": {
    "ja": "インビンシブル ～無敵のヒーロー～",
@@ -137012,7 +137012,7 @@ window.ANIME_WORKS = [
    "Mamoru Miyano",
    "Nana Mizuki"
   ],
-  "img": "img/w281.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w281.jpg",
   "originalTitle": "うらみちお兄さん",
   "title": {
    "ja": "うらみちお兄さん",
@@ -137391,7 +137391,7 @@ window.ANIME_WORKS = [
    "Megumi Han",
    "Yumiri Hanamori"
   ],
-  "img": "img/w282.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w282.jpg",
   "originalTitle": "不滅のあなたへ",
   "title": {
    "ja": "不滅のあなたへ",
@@ -138011,7 +138011,7 @@ window.ANIME_WORKS = [
    "Minami Tanaka",
    "Sayaka Harada"
   ],
-  "img": "img/w283.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w283.jpg",
   "originalTitle": "スライム倒して300年、知らないうちにレベルMAXになってました",
   "title": {
    "ja": "スライム倒して300年、知らないうちにレベルMAXになってました",
@@ -138706,7 +138706,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Yui Ogura"
   ],
-  "img": "img/w284.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w284.jpg",
   "originalTitle": "蜘蛛ですが、なにか？",
   "title": {
    "ja": "蜘蛛ですが、なにか？",
@@ -139333,7 +139333,7 @@ window.ANIME_WORKS = [
    "Reina Ueda",
    "Kazuyuki Okitsu"
   ],
-  "img": "img/w285.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w285.jpg",
   "originalTitle": "現実主義勇者の王国再建記",
   "title": {
    "ja": "現実主義勇者の王国再建記",
@@ -139790,7 +139790,7 @@ window.ANIME_WORKS = [
    "Satsumi Matsuda",
    "Mariko Higashiuchi"
   ],
-  "img": "img/w286.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w286.jpg",
   "originalTitle": "チート薬師のスローライフ～異世界に作ろうドラッグストア～",
   "title": {
    "ja": "チート薬師のスローライフ～異世界に作ろうドラッグストア～",
@@ -140474,7 +140474,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Inuko Inuyama"
   ],
-  "img": "img/w287.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w287.jpg",
   "originalTitle": "SHAMAN KING",
   "title": {
    "ja": "SHAMAN KING",
@@ -141209,7 +141209,7 @@ window.ANIME_WORKS = [
    "Yuu Hayashi",
    "Tatsuhisa Suzuki"
   ],
-  "img": "img/w288.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w288.jpg",
   "originalTitle": "東京リベンジャーズ",
   "title": {
    "ja": "東京リベンジャーズ",
@@ -141954,7 +141954,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Michelle Ang"
   ],
-  "img": "img/w289.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w289.jpg",
   "originalTitle": "Star Wars: The Bad Batch",
   "title": {
    "ja": "スター・ウォーズ：バッド・バッチ",
@@ -142380,7 +142380,7 @@ window.ANIME_WORKS = [
    "Ray Chase",
    "Brad Venable"
   ],
-  "img": "img/w290.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w290.jpg",
   "originalTitle": "バイオハザード: インフィニット ダークネス",
   "title": {
    "ja": "バイオハザード: インフィニット ダークネス",
@@ -143122,7 +143122,7 @@ window.ANIME_WORKS = [
    "Saori Hayami",
    "Yukiyo Fujii"
   ],
-  "img": "img/w291.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w291.jpg",
   "originalTitle": "月が導く異世界道中",
   "title": {
    "ja": "月が導く異世界道中",
@@ -143783,7 +143783,7 @@ window.ANIME_WORKS = [
    "You Taichi",
    "Rico Sasaki"
   ],
-  "img": "img/w292.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w292.jpg",
   "originalTitle": "かげきしょうじょ‼",
   "title": {
    "ja": "かげきしょうじょ‼",
@@ -144420,7 +144420,7 @@ window.ANIME_WORKS = [
    "Shizuka Itoh",
    "Kazuyuki Okitsu"
   ],
-  "img": "img/w293.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w293.jpg",
   "originalTitle": "極主夫道",
   "title": {
    "ja": "極主夫道",
@@ -145149,7 +145149,7 @@ window.ANIME_WORKS = [
    "Yuuichirou Umehara",
    "Haruka Shiraishi"
   ],
-  "img": "img/w294.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w294.jpg",
   "originalTitle": "天空侵犯",
   "title": {
    "ja": "天空侵犯",
@@ -145882,7 +145882,7 @@ window.ANIME_WORKS = [
    "Julie Marcus",
    "Ming-Na Wen"
   ],
-  "img": "img/w295.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w295.jpg",
   "originalTitle": "YASUKE －ヤスケ－",
   "title": {
    "ja": "YASUKE －ヤスケ－",
@@ -146612,7 +146612,7 @@ window.ANIME_WORKS = [
    "Yumiri Hanamori",
    "Ai Kakuma"
   ],
-  "img": "img/w296.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w296.jpg",
   "originalTitle": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました",
   "title": {
    "ja": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました",
@@ -147359,7 +147359,7 @@ window.ANIME_WORKS = [
    "Akane Fujita",
    "Yuuki Kuwahara"
   ],
-  "img": "img/w297.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w297.jpg",
   "originalTitle": "精霊幻想記",
   "title": {
    "ja": "精霊幻想記",
@@ -147978,7 +147978,7 @@ window.ANIME_WORKS = [
   "studio": "Lucasfilm Ltd.、Kamikaze Douga、スタジオコロリド、ジェノスタジオ、TRIGGER、キネマシトラス、Production I.G、サイエンスSARU、El Guiri、Cartoon Saloon、Punkrobot、Aardman、Studio Mir、Studio La Cachette、88 Pictures、D'ART Shtajio、Triggerfish、ANIMA、david production、ポリゴン・ピクチュアズ、PROJECT STUDIO Q、WIT STUDIO",
   "director": "",
   "cast": [],
-  "img": "img/w298.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w298.jpg",
   "originalTitle": "Star Wars: Visions",
   "title": {
    "ja": "スター・ウォーズ：ビジョンズ",
@@ -148392,7 +148392,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Soma Saito"
   ],
-  "img": "img/w299.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w299.jpg",
   "originalTitle": "終末のワルキューレ",
   "title": {
    "ja": "終末のワルキューレ",
@@ -149128,7 +149128,7 @@ window.ANIME_WORKS = [
    "Yusuke Kobayashi",
    "Taku Yashiro"
   ],
-  "img": "img/w300.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w300.jpg",
   "originalTitle": "聖女の魔力は万能です",
   "title": {
    "ja": "聖女の魔力は万能です",
@@ -149790,7 +149790,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Asuka Nishi"
   ],
-  "img": "img/w301.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w301.jpg",
   "originalTitle": "魔法科高校の優等生",
   "title": {
    "ja": "魔法科高校の優等生",
@@ -150030,7 +150030,7 @@ window.ANIME_WORKS = [
    "Kengo Kawanishi",
    "Yume Miyamoto"
   ],
-  "img": "img/w302.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w302.jpg",
   "originalTitle": "ブルーピリオド",
   "title": {
    "ja": "ブルーピリオド",
@@ -150758,7 +150758,7 @@ window.ANIME_WORKS = [
    "Yoshiyuki Shimozuma",
    "Marin Mizutani"
   ],
-  "img": "img/w303.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w303.jpg",
   "originalTitle": "黒ギャルになったから親友としてみた。",
   "title": {
    "ja": "黒ギャルになったから親友としてみた。",
@@ -150827,7 +150827,7 @@ window.ANIME_WORKS = [
   "studio": "SILVER LINK.、Studio Palette、KADOKAWA、Bandai Namco Arts、Crunchyroll、AT-X、movic、KADOKAWA Media House、Glovision、TV Aichi",
   "director": "田村正文",
   "cast": [],
-  "img": "img/w304.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w304.jpg",
   "originalTitle": "世界最高の暗殺者、異世界貴族に転生する",
   "title": {
    "ja": "世界最高の暗殺者、異世界貴族に転生する",
@@ -151466,7 +151466,7 @@ window.ANIME_WORKS = [
    "Hiroshi Yanaka",
    "Pierre Taki"
   ],
-  "img": "img/w305.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w305.jpg",
   "originalTitle": "スーパー・クルックス",
   "title": {
    "ja": "スーパー・クルックス",
@@ -152195,7 +152195,7 @@ window.ANIME_WORKS = [
    "Toru Furuya",
    "Takeshi Kusao"
   ],
-  "img": "img/w306.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w306.jpg",
   "originalTitle": "範馬刃牙",
   "title": {
    "ja": "範馬刃牙",
@@ -152931,7 +152931,7 @@ window.ANIME_WORKS = [
    "Kanade Shirakami",
    "Alice Sakurai"
   ],
-  "img": "img/w307.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w307.jpg",
   "originalTitle": "しょうたいむ！〜歌のお姉さんだってしたい〜",
   "title": {
    "ja": "しょうたいむ！〜歌のお姉さんだってしたい〜",
@@ -152993,7 +152993,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Yuuichirou Umehara"
   ],
-  "img": "img/w308.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w308.jpg",
   "originalTitle": "サイダーのように言葉が湧き上がる",
   "title": {
    "ja": "サイダーのように言葉が湧き上がる",
@@ -153740,7 +153740,7 @@ window.ANIME_WORKS = [
    "Rina Sato",
    "Ami Koshimizu"
   ],
-  "img": "img/w309.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w309.jpg",
   "originalTitle": "劇場版 美少女戦士セーラームーンEternal 前編",
   "title": {
    "ja": "劇場版 美少女戦士セーラームーンEternal 前編",
@@ -153820,7 +153820,7 @@ window.ANIME_WORKS = [
    "Soma Saito",
    "Atsumi Tanezaki"
   ],
-  "img": "img/w310.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w310.jpg",
   "originalTitle": "機動戦士ガンダム 閃光のハサウェイ",
   "title": {
    "ja": "機動戦士ガンダム 閃光のハサウェイ",
@@ -154564,7 +154564,7 @@ window.ANIME_WORKS = [
    "Rina Sato",
    "Ami Koshimizu"
   ],
-  "img": "img/w311.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w311.jpg",
   "originalTitle": "劇場版 美少女戦士セーラームーンEternal 後編",
   "title": {
    "ja": "劇場版 美少女戦士セーラームーンEternal 後編",
@@ -154626,7 +154626,7 @@ window.ANIME_WORKS = [
    "MIYAVI",
    "Maaya Sakamoto"
   ],
-  "img": "img/w312.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w312.jpg",
   "originalTitle": "ブライト: サムライソウル",
   "title": {
    "ja": "ブライト: サムライソウル",
@@ -155356,7 +155356,7 @@ window.ANIME_WORKS = [
    "Mariya Ise",
    "Yoshimasa Hosoya"
   ],
-  "img": "img/w313.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w313.jpg",
   "originalTitle": "スプリガン",
   "title": {
    "ja": "スプリガン",
@@ -156086,7 +156086,7 @@ window.ANIME_WORKS = [
    "Rica Fukami",
    "Hiroki Touchi"
   ],
-  "img": "img/w314.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w314.jpg",
   "originalTitle": "ヴァンパイア・イン・ザ・ガーデン",
   "title": {
    "ja": "ヴァンパイア・イン・ザ・ガーデン",
@@ -156815,7 +156815,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Kentaro Tone"
   ],
-  "img": "img/w315.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w315.jpg",
   "originalTitle": "Cyberpunk: Edgerunners",
   "title": {
    "ja": "Cyberpunk: Edgerunners",
@@ -157544,7 +157544,7 @@ window.ANIME_WORKS = [
    "Tsutomu Isobe",
    "Asami Seto"
   ],
-  "img": "img/w316.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w316.jpg",
   "originalTitle": "テルマエ・ロマエ ノヴァエ",
   "title": {
    "ja": "テルマエ・ロマエ ノヴァエ",
@@ -158273,7 +158273,7 @@ window.ANIME_WORKS = [
    "Yoko Hikasa",
    "Jin Urayama"
   ],
-  "img": "img/w317.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w317.jpg",
   "originalTitle": "サマータイムレンダ",
   "title": {
    "ja": "サマータイムレンダ",
@@ -158623,7 +158623,7 @@ window.ANIME_WORKS = [
    "Suzuko Mimori",
    "Fairouz Ai"
   ],
-  "img": "img/w318.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w318.jpg",
   "originalTitle": "陰の実力者になりたくて！",
   "title": {
    "ja": "陰の実力者になりたくて！",
@@ -159302,7 +159302,7 @@ window.ANIME_WORKS = [
    "Hina Suguta",
    "Shoya Ishige"
   ],
-  "img": "img/w319.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w319.jpg",
   "originalTitle": "その着せ替え人形は恋をする",
   "title": {
    "ja": "その着せ替え人形は恋をする",
@@ -160188,7 +160188,7 @@ window.ANIME_WORKS = [
    "Jo Marie Payton",
    "Karen Malina White"
   ],
-  "img": "img/w320.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w320.jpg",
   "originalTitle": "The Proud Family: Louder and Prouder",
   "title": {
    "ja": "全力！プラウドファミリー",
@@ -160607,7 +160607,7 @@ window.ANIME_WORKS = [
    "Haruka Tomatsu",
    "Aoi Yuki"
   ],
-  "img": "img/w321.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w321.jpg",
   "originalTitle": "異世界おじさん",
   "title": {
    "ja": "異世界おじさん",
@@ -161343,7 +161343,7 @@ window.ANIME_WORKS = [
    "Shizuka Itoh",
    "Kenji Nomura"
   ],
-  "img": "img/w322.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w322.jpg",
   "originalTitle": "異世界薬局",
   "title": {
    "ja": "異世界薬局",
@@ -162012,7 +162012,7 @@ window.ANIME_WORKS = [
    "Shion Wakayama",
    "Yui Ishikawa"
   ],
-  "img": "img/w323.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w323.jpg",
   "originalTitle": "ハコヅメ～交番女子の逆襲～",
   "title": {
    "ja": "ハコヅメ～交番女子の逆襲～",
@@ -162662,7 +162662,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Yuhko Kaida"
   ],
-  "img": "img/w324.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w324.jpg",
   "originalTitle": "四畳半タイムマシンブルース",
   "title": {
    "ja": "四畳半タイムマシンブルース",
@@ -163021,7 +163021,7 @@ window.ANIME_WORKS = [
    "Soma Saito",
    "Junichi Suwabe"
   ],
-  "img": "img/w325.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w325.jpg",
   "originalTitle": "ブルーロック",
   "title": {
    "ja": "ブルーロック",
@@ -163953,7 +163953,7 @@ window.ANIME_WORKS = [
    "Takuya Kirimoto",
    "Ayaka Asai"
   ],
-  "img": "img/w326.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w326.jpg",
   "originalTitle": "ブラック★★ロックシューター DAWN FALL",
   "title": {
    "ja": "ブラック★★ロックシューター DAWN FALL",
@@ -164274,7 +164274,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Saori Hayami"
   ],
-  "img": "img/w327.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w327.jpg",
   "originalTitle": "コタローは1人暮らし",
   "title": {
    "ja": "コタローは1人暮らし",
@@ -165003,7 +165003,7 @@ window.ANIME_WORKS = [
    "Liam O'Brien",
    "Marisha Ray"
   ],
-  "img": "img/w328.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w328.jpg",
   "originalTitle": "The Legend of Vox Machina",
   "title": {
    "ja": "ヴォクス・マキナの伝説",
@@ -165744,7 +165744,7 @@ window.ANIME_WORKS = [
    "Gen Sato",
    "Sora Amamiya"
   ],
-  "img": "img/w329.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w329.jpg",
   "originalTitle": "よふかしのうた",
   "title": {
    "ja": "よふかしのうた",
@@ -166276,7 +166276,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Kenichi Suzumura"
   ],
-  "img": "img/w330.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w330.jpg",
   "originalTitle": "乙女ゲー世界はモブに厳しい世界です",
   "title": {
    "ja": "乙女ゲー世界はモブに厳しい世界です",
@@ -166883,7 +166883,7 @@ window.ANIME_WORKS = [
   "studio": "Sony Pictures Television、Point Grey Pictures、Amazon Studios、Titmouse、Kripke Enterprises、Original Film",
   "director": "",
   "cast": [],
-  "img": "img/w331.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w331.jpg",
   "originalTitle": "The Boys Presents: Diabolical",
   "title": {
    "ja": "ザ・ボーイズ ダイアボリカル",
@@ -167622,7 +167622,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Mamiko Noto"
   ],
-  "img": "img/w332.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w332.jpg",
   "originalTitle": "Tekken: Bloodline",
   "title": {
    "ja": "Tekken: Bloodline",
@@ -168345,7 +168345,7 @@ window.ANIME_WORKS = [
    "Megumi Han",
    "Yu Serizawa"
   ],
-  "img": "img/w333.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w333.jpg",
   "originalTitle": "4人はそれぞれウソをつく",
   "title": {
    "ja": "4人はそれぞれウソをつく",
@@ -168883,7 +168883,7 @@ window.ANIME_WORKS = [
    "Liam Neeson",
    "Matt Lanter"
   ],
-  "img": "img/w334.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w334.jpg",
   "originalTitle": "Star Wars: Tales of the Jedi",
   "title": {
    "ja": "スター・ウォーズ：テイルズ・オブ・ジェダイ",
@@ -169309,7 +169309,7 @@ window.ANIME_WORKS = [
    "Minami Tanaka",
    "Maria Sashide"
   ],
-  "img": "img/w335.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w335.jpg",
   "originalTitle": "勇者パーティーを追放されたビーストテイマー、最強種の猫耳少女と出会う",
   "title": {
    "ja": "勇者パーティーを追放されたビーストテイマー、最強種の猫耳少女と出会う",
@@ -170069,7 +170069,7 @@ window.ANIME_WORKS = [
    "Gakuto Kajiwara",
    "Natsuki Hanae"
   ],
-  "img": "img/w336.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w336.jpg",
   "originalTitle": "ロマンティック・キラー",
   "title": {
    "ja": "ロマンティック・キラー",
@@ -170798,7 +170798,7 @@ window.ANIME_WORKS = [
    "Tomoaki Maeno",
    "Sayaka Senbongi"
   ],
-  "img": "img/w337.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w337.jpg",
   "originalTitle": "劇場版 転生したらスライムだった件 紅蓮の絆編",
   "title": {
    "ja": "劇場版 転生したらスライムだった件 紅蓮の絆編",
@@ -171297,7 +171297,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Yumiko Kobayashi"
   ],
-  "img": "img/w338.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w338.jpg",
   "originalTitle": "雨を告げる漂流団地",
   "title": {
    "ja": "雨を告げる漂流団地",
@@ -172027,7 +172027,7 @@ window.ANIME_WORKS = [
    "Mamoru Miyano",
    "Yuki Kaji"
   ],
-  "img": "img/w339.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w339.jpg",
   "originalTitle": "バブル",
   "title": {
    "ja": "バブル",
@@ -172753,7 +172753,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Shinshu Fuji"
   ],
-  "img": "img/w340.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w340.jpg",
   "originalTitle": "PLUTO",
   "title": {
    "ja": "PLUTO",
@@ -173483,7 +173483,7 @@ window.ANIME_WORKS = [
    "Gary Anthony Williams",
    "Sasheer Zamata"
   ],
-  "img": "img/w341.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w341.jpg",
   "originalTitle": "Marvel's Moon Girl and Devil Dinosaur",
   "title": {
    "ja": "ムーンガール ＆ デビル・ダイナソー",
@@ -173907,7 +173907,7 @@ window.ANIME_WORKS = [
    "Yumiri Hanamori",
    "Fairouz Ai"
   ],
-  "img": "img/w342.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w342.jpg",
   "originalTitle": "悪魔くん",
   "title": {
    "ja": "悪魔くん",
@@ -174637,7 +174637,7 @@ window.ANIME_WORKS = [
    "Tasuku Hatanaka",
    "Kouichi Souma"
   ],
-  "img": "img/w343.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w343.jpg",
   "originalTitle": "アンダーニンジャ",
   "title": {
    "ja": "アンダーニンジャ",
@@ -175296,7 +175296,7 @@ window.ANIME_WORKS = [
    "Hina Kino",
    "Eri Yukimura"
   ],
-  "img": "img/w344.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w344.jpg",
   "originalTitle": "英雄教室",
   "title": {
    "ja": "英雄教室",
@@ -175974,7 +175974,7 @@ window.ANIME_WORKS = [
    "Maaya Uchida",
    "Megumi Han"
   ],
-  "img": "img/w345.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w345.jpg",
   "originalTitle": "スキップとローファー",
   "title": {
    "ja": "スキップとローファー",
@@ -176628,7 +176628,7 @@ window.ANIME_WORKS = [
    "Misuzu Yamada",
    "Riho Sugiyama"
   ],
-  "img": "img/w346.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w346.jpg",
   "originalTitle": "七つの魔剣が支配する",
   "title": {
    "ja": "七つの魔剣が支配する",
@@ -177263,7 +177263,7 @@ window.ANIME_WORKS = [
    "Kieran Culkin",
    "Chris Evans"
   ],
-  "img": "img/w347.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w347.jpg",
   "originalTitle": "Scott Pilgrim Takes Off",
   "title": {
    "ja": "スコット・ピルグリム テイクス・オフ",
@@ -177992,7 +177992,7 @@ window.ANIME_WORKS = [
    "Cho",
    "Ayaka Ohashi"
   ],
-  "img": "img/w348.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w348.jpg",
   "originalTitle": "便利屋斎藤さん、異世界に行く",
   "title": {
    "ja": "便利屋斎藤さん、異世界に行く",
@@ -178710,7 +178710,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Yui Ogura"
   ],
-  "img": "img/w349.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w349.jpg",
   "originalTitle": "最強陰陽師の異世界転生記",
   "title": {
    "ja": "最強陰陽師の異世界転生記",
@@ -179328,7 +179328,7 @@ window.ANIME_WORKS = [
    "Wakana Kuramochi",
    "Haruka Shiraishi"
   ],
-  "img": "img/w350.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w350.jpg",
   "originalTitle": "英雄王、武を極めるため転生す ～そして、世界最強の見習い騎士♀～",
   "title": {
    "ja": "英雄王、武を極めるため転生す ～そして、世界最強の見習い騎士♀～",
@@ -179987,7 +179987,7 @@ window.ANIME_WORKS = [
    "Aya Suzaki",
    "Lynn"
   ],
-  "img": "img/w351.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w351.jpg",
   "originalTitle": "異世界のんびり農家",
   "title": {
    "ja": "異世界のんびり農家",
@@ -180195,7 +180195,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Ryohei Kimura"
   ],
-  "img": "img/w352.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w352.jpg",
   "originalTitle": "わたしの幸せな結婚",
   "title": {
    "ja": "わたしの幸せな結婚",
@@ -180933,7 +180933,7 @@ window.ANIME_WORKS = [
    "Minami Tsuda",
    "Kana Yuuki"
   ],
-  "img": "img/w353.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w353.jpg",
   "originalTitle": "お兄ちゃんはおしまい！",
   "title": {
    "ja": "お兄ちゃんはおしまい！",
@@ -181330,7 +181330,7 @@ window.ANIME_WORKS = [
    "Azumi Waki",
    "Kaede Hondo"
   ],
-  "img": "img/w354.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w354.jpg",
   "originalTitle": "冰剣の魔術師が世界を統べる",
   "title": {
    "ja": "冰剣の魔術師が世界を統べる",
@@ -181963,7 +181963,7 @@ window.ANIME_WORKS = [
   "studio": "スタジオディーン",
   "director": "田頭しのぶ",
   "cast": [],
-  "img": "img/w355.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w355.jpg",
   "originalTitle": "伊藤潤二『マニアック』",
   "title": {
    "ja": "伊藤潤二『マニアック』",
@@ -182692,7 +182692,7 @@ window.ANIME_WORKS = [
    "Koki Uchiyama",
    "Ayane Sakura"
   ],
-  "img": "img/w356.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w356.jpg",
   "originalTitle": "氷属性男子とクールな同僚女子",
   "title": {
    "ja": "氷属性男子とクールな同僚女子",
@@ -183339,7 +183339,7 @@ window.ANIME_WORKS = [
    "Makoto Koichi",
    "Rina Hidaka"
   ],
-  "img": "img/w357.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w357.jpg",
   "originalTitle": "シャングリラ・フロンティア",
   "title": {
    "ja": "シャングリラ・フロンティア",
@@ -184230,7 +184230,7 @@ window.ANIME_WORKS = [
    "Tomokazu Sugita",
    "Akane Fujita"
   ],
-  "img": "img/w358.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w358.jpg",
   "originalTitle": "解雇された暗黒兵士（30代）のスローなセカンドライフ",
   "title": {
    "ja": "解雇された暗黒兵士（30代）のスローなセカンドライフ",
@@ -184978,7 +184978,7 @@ window.ANIME_WORKS = [
    "Jun Fukuyama",
    "Ruriko Aoki"
   ],
-  "img": "img/w359.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w359.jpg",
   "originalTitle": "⽼後に備えて異世界で8万枚の⾦貨を貯めます",
   "title": {
    "ja": "⽼後に備えて異世界で8万枚の⾦貨を貯めます",
@@ -185648,7 +185648,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Ai Kayano"
   ],
-  "img": "img/w360.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w360.jpg",
   "originalTitle": "自動販売機に生まれ変わった俺は迷宮を彷徨う",
   "title": {
    "ja": "自動販売機に生まれ変わった俺は迷宮を彷徨う",
@@ -186288,7 +186288,7 @@ window.ANIME_WORKS = [
   "studio": "Millepensee、KADOKAWA、トムス・エンタテインメント、CTW、Victor Entertainment、Fuji Television Network、Tokyo MX、BS11、UNLIMITED PRODUCE by TMS",
   "director": "湊未來",
   "cast": [],
-  "img": "img/w361.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w361.jpg",
   "originalTitle": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～",
   "title": {
    "ja": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～",
@@ -186996,7 +186996,7 @@ window.ANIME_WORKS = [
    "Toshiyuki Toyonaga",
    "Misato Fukuen"
   ],
-  "img": "img/w362.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w362.jpg",
   "originalTitle": "天国大魔境",
   "title": {
    "ja": "天国大魔境",
@@ -187421,7 +187421,7 @@ window.ANIME_WORKS = [
    "Kenji Nomura",
    "Aoi Yuki"
   ],
-  "img": "img/w363.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w363.jpg",
   "originalTitle": "アンデッドアンラック",
   "title": {
    "ja": "アンデッドアンラック",
@@ -187870,7 +187870,7 @@ window.ANIME_WORKS = [
    "Wakana Kuramochi",
    "Ami Koshimizu"
   ],
-  "img": "img/w364.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w364.jpg",
   "originalTitle": "実は俺、最強でした？",
   "title": {
    "ja": "実は俺、最強でした？",
@@ -188574,7 +188574,7 @@ window.ANIME_WORKS = [
    "Kenji Hamada",
    "Daisuke Kishio"
   ],
-  "img": "img/w365.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w365.jpg",
   "originalTitle": "陰陽師",
   "title": {
    "ja": "陰陽師",
@@ -189304,7 +189304,7 @@ window.ANIME_WORKS = [
    "Maaya Uchida",
    "Yuhko Kaida"
   ],
-  "img": "img/w366.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w366.jpg",
   "originalTitle": "とんでもスキルで異世界放浪メシ",
   "title": {
    "ja": "とんでもスキルで異世界放浪メシ",
@@ -190097,7 +190097,7 @@ window.ANIME_WORKS = [
    "Inori Minase",
    "Yuma Uchida"
   ],
-  "img": "img/w367.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w367.jpg",
   "originalTitle": "デッドマウント・デスプレイ",
   "title": {
    "ja": "デッドマウント・デスプレイ",
@@ -190865,7 +190865,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Mamoru Miyano"
   ],
-  "img": "img/w368.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w368.jpg",
   "originalTitle": "GAMERA -Rebirth-",
   "title": {
    "ja": "GAMERA -Rebirth-",
@@ -191593,7 +191593,7 @@ window.ANIME_WORKS = [
    "Tomori Kusunoki",
    "Makoto Furukawa"
   ],
-  "img": "img/w369.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w369.jpg",
   "originalTitle": "ゾン100～ゾンビになるまでにしたい100のこと～",
   "title": {
    "ja": "ゾン100～ゾンビになるまでにしたい100のこと～",
@@ -192261,7 +192261,7 @@ window.ANIME_WORKS = [
    "Natsumi Fujiwara",
    "Asami Seto"
   ],
-  "img": "img/w370.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w370.jpg",
   "originalTitle": "帰還者の魔法は特別です",
   "title": {
    "ja": "帰還者の魔法は特別です",
@@ -192934,7 +192934,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Aoi Yuki"
   ],
-  "img": "img/w371.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w371.jpg",
   "originalTitle": "グッド・ナイト・ワールド",
   "title": {
    "ja": "グッド・ナイト・ワールド",
@@ -193664,7 +193664,7 @@ window.ANIME_WORKS = [
    "Kana Yuuki",
    "Toshihiko Seki"
   ],
-  "img": "img/w372.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w372.jpg",
   "originalTitle": "映画 ブラッククローバー 魔法帝の剣",
   "title": {
    "ja": "映画 ブラッククローバー 魔法帝の剣",
@@ -194394,7 +194394,7 @@ window.ANIME_WORKS = [
    "David Hornsby",
    "Dolph Adomian"
   ],
-  "img": "img/w373.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w373.jpg",
   "originalTitle": "Merry Little Batman",
   "title": {
    "ja": "リトル・バットマン クリスマスの大冒険",
@@ -195300,7 +195300,7 @@ window.ANIME_WORKS = [
    "Hisako Kanemoto",
    "Rina Sato"
   ],
-  "img": "img/w374.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w374.jpg",
   "originalTitle": "劇場版 美少女戦士セーラームーンCosmos 前編",
   "title": {
    "ja": "劇場版 美少女戦士セーラームーンCosmos 前編",
@@ -195363,7 +195363,7 @@ window.ANIME_WORKS = [
    "Hisako Kanemoto",
    "Rina Sato"
   ],
-  "img": "img/w375.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w375.jpg",
   "originalTitle": "劇場版 美少女戦士セーラームーンCosmos 後編",
   "title": {
    "ja": "劇場版 美少女戦士セーラームーンCosmos 後編",
@@ -195425,7 +195425,7 @@ window.ANIME_WORKS = [
    "Yoshimasa Hosoya",
    "Shinpachi Tsuji"
   ],
-  "img": "img/w376.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w376.jpg",
   "originalTitle": "駒田蒸留所へようこそ",
   "title": {
    "ja": "駒田蒸留所へようこそ",
@@ -195579,7 +195579,7 @@ window.ANIME_WORKS = [
    "Erika Henningsen",
    "Blake Roman"
   ],
-  "img": "img/w377.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w377.jpg",
   "originalTitle": "Hazbin Hotel",
   "title": {
    "ja": "ハズビン・ホテルへようこそ",
@@ -196303,7 +196303,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Hamish Linklater"
   ],
-  "img": "img/w378.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w378.jpg",
   "originalTitle": "Batman: Caped Crusader",
   "title": {
    "ja": "バットマン：マントの戦士",
@@ -197053,7 +197053,7 @@ window.ANIME_WORKS = [
   "studio": "Marvel Studios",
   "director": "Jake Castorena",
   "cast": [],
-  "img": "img/w379.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w379.jpg",
   "originalTitle": "X-Men '97",
   "title": {
    "ja": "X-Men '97",
@@ -197477,7 +197477,7 @@ window.ANIME_WORKS = [
    "Tomoaki Maeno",
    "Kenji Nomura"
   ],
-  "img": "img/w380.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w380.jpg",
   "originalTitle": "異世界でもふもふなでなでするためにがんばってます。",
   "title": {
    "ja": "異世界でもふもふなでなでするためにがんばってます。",
@@ -198175,7 +198175,7 @@ window.ANIME_WORKS = [
    "Makoto Koichi",
    "Hina Kino"
   ],
-  "img": "img/w381.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w381.jpg",
   "originalTitle": "異世界失格",
   "title": {
    "ja": "異世界失格",
@@ -198605,7 +198605,7 @@ window.ANIME_WORKS = [
    "Reina Ueda",
    "Akari Kito"
   ],
-  "img": "img/w382.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w382.jpg",
   "originalTitle": "アオのハコ",
   "title": {
    "ja": "アオのハコ",
@@ -199345,7 +199345,7 @@ window.ANIME_WORKS = [
    "Fairouz Ai",
    "Kengo Kawanishi"
   ],
-  "img": "img/w383.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w383.jpg",
   "originalTitle": "怪獣８号",
   "title": {
    "ja": "怪獣８号",
@@ -199876,7 +199876,7 @@ window.ANIME_WORKS = [
    "Asuna Tomari",
    "Hiroshi Naka"
   ],
-  "img": "img/w384.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w384.jpg",
   "originalTitle": "ダンジョン飯",
   "title": {
    "ja": "ダンジョン飯",
@@ -200614,7 +200614,7 @@ window.ANIME_WORKS = [
    "Edward Norton",
    "Michael Cera"
   ],
-  "img": "img/w385.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w385.jpg",
   "originalTitle": "Sausage Party: Foodtopia",
   "title": {
    "ja": "ソーセージ･パーティー ～理想郷 フードトピア～",
@@ -201325,7 +201325,7 @@ window.ANIME_WORKS = [
    "Akira Sekine",
    "Rie Takahashi"
   ],
-  "img": "img/w386.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w386.jpg",
   "originalTitle": "転生したら第七王子だったので、気ままに魔術を極めます",
   "title": {
    "ja": "転生したら第七王子だったので、気ままに魔術を極めます",
@@ -201841,7 +201841,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daishi Kajita"
   ],
-  "img": "img/w387.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w387.jpg",
   "originalTitle": "戦隊大失格",
   "title": {
    "ja": "戦隊大失格",
@@ -202268,7 +202268,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Aoi Yuki"
   ],
-  "img": "img/w388.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w388.jpg",
   "originalTitle": "夜桜さんちの大作戦",
   "title": {
    "ja": "夜桜さんちの大作戦",
@@ -202694,7 +202694,7 @@ window.ANIME_WORKS = [
   "studio": "KADOKAWA、パッショーネ、Tencent Japan、Aiming",
   "director": "小川優樹、高橋丈夫",
   "cast": [],
-  "img": "img/w389.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w389.jpg",
   "originalTitle": "異修羅",
   "title": {
    "ja": "異修羅",
@@ -203122,7 +203122,7 @@ window.ANIME_WORKS = [
    "Rina Hidaka",
    "Kohei Amasaki"
   ],
-  "img": "img/w390.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w390.jpg",
   "originalTitle": "悪役令嬢レベル99～私は裏ボスですが魔王ではありません～",
   "title": {
    "ja": "悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～",
@@ -203739,7 +203739,7 @@ window.ANIME_WORKS = [
    "Eriko Matsui",
    "Ryoko Shiraishi"
   ],
-  "img": "img/w391.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w391.jpg",
   "originalTitle": "バーテンダー 神のグラス",
   "title": {
    "ja": "バーテンダー 神のグラス",
@@ -204255,7 +204255,7 @@ window.ANIME_WORKS = [
    "Daniel Wishes",
    "Andrew Woolner"
   ],
-  "img": "img/w392.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w392.jpg",
   "originalTitle": "機動戦士ガンダム 復讐のレクイエム",
   "title": {
    "ja": "機動戦士ガンダム 復讐のレクイエム",
@@ -204984,7 +204984,7 @@ window.ANIME_WORKS = [
    "Nobunaga Shimazaki",
    "Yuki Kaji"
   ],
-  "img": "img/w393.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w393.jpg",
   "originalTitle": "忘却バッテリー",
   "title": {
    "ja": "忘却バッテリー",
@@ -205431,7 +205431,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Masaya Matsukaze"
   ],
-  "img": "img/w394.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w394.jpg",
   "originalTitle": "魔王2099",
   "title": {
    "ja": "魔王2099",
@@ -205887,7 +205887,7 @@ window.ANIME_WORKS = [
    "Yui Horie",
    "Sayaka Kikuchi"
   ],
-  "img": "img/w395.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w395.jpg",
   "originalTitle": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
   "title": {
    "ja": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
@@ -206119,7 +206119,7 @@ window.ANIME_WORKS = [
    "Mamoru Miyano",
    "Tomoyo Kurosawa"
   ],
-  "img": "img/w396.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w396.jpg",
   "originalTitle": "T・Pぼん",
   "title": {
    "ja": "T・Pぼん",
@@ -206848,7 +206848,7 @@ window.ANIME_WORKS = [
    "Miho Okasaki",
    "Kana Hanazawa"
   ],
-  "img": "img/w397.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w397.jpg",
   "originalTitle": "転生貴族、鑑定スキルで成り上がる",
   "title": {
    "ja": "転生貴族、鑑定スキルで成り上がる",
@@ -207355,7 +207355,7 @@ window.ANIME_WORKS = [
   "studio": "手塚プロダクション、Kodansha、Nippon Television Network Corporation、VAP",
   "director": "",
   "cast": [],
-  "img": "img/w398.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w398.jpg",
   "originalTitle": "ザ・ファブル",
   "title": {
    "ja": "ザ・ファブル",
@@ -207786,7 +207786,7 @@ window.ANIME_WORKS = [
    "Jin Yamanoi",
    "Junta Terashima"
   ],
-  "img": "img/w399.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w399.jpg",
   "originalTitle": "俺は全てを【パリイ】する〜逆勘違いの世界最強は冒険者になりたい〜",
   "title": {
    "ja": "俺は全てを【パリイ】する〜逆勘違いの世界最強は冒険者になりたい〜",
@@ -208036,7 +208036,7 @@ window.ANIME_WORKS = [
    "Satoshi Tsuruoka",
    "Nobuo Tobita"
   ],
-  "img": "img/w400.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w400.jpg",
   "originalTitle": "SAND LAND: THE SERIES",
   "title": {
    "ja": "SAND LAND: THE SERIES",
@@ -208452,7 +208452,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Yumiri Hanamori"
   ],
-  "img": "img/w401.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w401.jpg",
   "originalTitle": "ライジングインパクト",
   "title": {
    "ja": "ライジングインパクト",
@@ -209181,7 +209181,7 @@ window.ANIME_WORKS = [
    "Hitomi Ueda",
    "Ayami Tsukui"
   ],
-  "img": "img/w402.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w402.jpg",
   "originalTitle": "ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで",
   "title": {
    "ja": "ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで",
@@ -209670,7 +209670,7 @@ window.ANIME_WORKS = [
    "Tatsuhisa Suzuki",
    "Kenji Nojima"
   ],
-  "img": "img/w403.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w403.jpg",
   "originalTitle": "グリム組曲",
   "title": {
    "ja": "グリム組曲",
@@ -210393,7 +210393,7 @@ window.ANIME_WORKS = [
   "studio": "Lucasfilm Ltd.、Lucasfilm Animation",
   "director": "デイブ・フィローニ",
   "cast": [],
-  "img": "img/w404.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w404.jpg",
   "originalTitle": "Star Wars: Tales of the Empire",
   "title": {
    "ja": "スター・ウォーズ：テイルズ・オブ・エンパイア",
@@ -210817,7 +210817,7 @@ window.ANIME_WORKS = [
    "Rintaro Nishi",
    "Tessyo Genda"
   ],
-  "img": "img/w405.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w405.jpg",
   "originalTitle": "餓狼伝: The Way of the Lone Wolf",
   "title": {
    "ja": "餓狼伝: The Way of the Lone Wolf",
@@ -211547,7 +211547,7 @@ window.ANIME_WORKS = [
    "Maya Rudolph",
    "Ally Maki"
   ],
-  "img": "img/w406.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w406.jpg",
   "originalTitle": "Dream Productions",
   "title": {
    "ja": "ライリーの夢の製作スタジオ",
@@ -211972,7 +211972,7 @@ window.ANIME_WORKS = [
    "Shogo Sakata",
    "Takehito Koyasu"
   ],
-  "img": "img/w407.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w407.jpg",
   "originalTitle": "最凶の支援職【話術士】である俺は世界最強クランを従える",
   "title": {
    "ja": "最凶の支援職【話術士】である俺は世界最強クランを従える",
@@ -212412,7 +212412,7 @@ window.ANIME_WORKS = [
    "Megumi Hayashibara",
    "Noriko Hidaka"
   ],
-  "img": "img/w408.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w408.jpg",
   "originalTitle": "らんま1/2",
   "title": {
    "ja": "らんま1/2",
@@ -213142,7 +213142,7 @@ window.ANIME_WORKS = [
    "Kanon Takao",
    "Mari Takahashi"
   ],
-  "img": "img/w409.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w409.jpg",
   "originalTitle": "ひとりぼっちの異世界攻略",
   "title": {
    "ja": "ひとりぼっちの異世界攻略",
@@ -213360,7 +213360,7 @@ window.ANIME_WORKS = [
   "studio": "Amazon MGM Studios、Blur Studio",
   "director": "ティム・ミラー",
   "cast": [],
-  "img": "img/w410.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w410.jpg",
   "originalTitle": "Secret Level",
   "title": {
    "ja": "シークレット･レベル",
@@ -214093,7 +214093,7 @@ window.ANIME_WORKS = [
    "Keone Young",
    "Julia Harriman"
   ],
-  "img": "img/w411.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w411.jpg",
   "originalTitle": "Ultraman: Rising",
   "title": {
    "ja": "Ultraman: Rising",
@@ -214822,7 +214822,7 @@ window.ANIME_WORKS = [
    "Kana Hanazawa",
    "Mami Koyama"
   ],
-  "img": "img/w412.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w412.jpg",
   "originalTitle": "劇場版モノノ怪 唐傘",
   "title": {
    "ja": "劇場版モノノ怪 唐傘",
@@ -215551,7 +215551,7 @@ window.ANIME_WORKS = [
    "Takuya Eguchi",
    "Kenta Miyake"
   ],
-  "img": "img/w413.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w413.jpg",
   "originalTitle": "範馬刃牙VSケンガンアシュラ",
   "title": {
    "ja": "範馬刃牙VSケンガンアシュラ",
@@ -216281,7 +216281,7 @@ window.ANIME_WORKS = [
    "Milan Ray",
    "Rosa Salazar"
   ],
-  "img": "img/w414.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w414.jpg",
   "originalTitle": "Win or Lose",
   "title": {
    "ja": "ウィン OR ルーズ",
@@ -216697,7 +216697,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Hudson Thames"
   ],
-  "img": "img/w415.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w415.jpg",
   "originalTitle": "Your Friendly Neighborhood Spider-Man",
   "title": {
    "ja": "スパイダーマン：フレンドリー・ネイバーフッド",
@@ -216781,7 +216781,7 @@ window.ANIME_WORKS = [
    "Simu Liu",
    "Awkwafina"
   ],
-  "img": "img/w416.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w416.jpg",
   "originalTitle": "Marvel Zombies",
   "title": {
    "ja": "マーベル・ゾンビーズ",
@@ -217202,7 +217202,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Tomokazu Sugita"
   ],
-  "img": "img/w417.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w417.jpg",
   "originalTitle": "SAKAMOTO DAYS",
   "title": {
    "ja": "SAKAMOTO DAYS",
@@ -217942,7 +217942,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Minami Takahashi"
   ],
-  "img": "img/w418.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w418.jpg",
   "originalTitle": "強くてニューサーガ",
   "title": {
    "ja": "強くてニューサーガ",
@@ -218294,7 +218294,7 @@ window.ANIME_WORKS = [
    "Sumire Uesaka",
    "Rumi Okubo"
   ],
-  "img": "img/w419.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w419.jpg",
   "originalTitle": "無職の英雄 別にスキルなんか要らなかったんだが",
   "title": {
    "ja": "無職の英雄 別にスキルなんか要らなかったんだが",
@@ -218504,7 +218504,7 @@ window.ANIME_WORKS = [
    "Natsumi Haruse",
    "Takeo Otsuka"
   ],
-  "img": "img/w420.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w420.jpg",
   "originalTitle": "メダリスト",
   "title": {
    "ja": "メダリスト",
@@ -218926,7 +218926,7 @@ window.ANIME_WORKS = [
   "studio": "Proximity Media、Marvel Studios、Axis Studios",
   "director": "Todd Harris",
   "cast": [],
-  "img": "img/w421.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w421.jpg",
   "originalTitle": "Eyes of Wakanda",
   "title": {
    "ja": "アイズ・オブ・ワカンダ",
@@ -219350,7 +219350,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Saya Aizawa"
   ],
-  "img": "img/w422.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w422.jpg",
   "originalTitle": "クレバテス-魔獣の王と赤子と屍の勇者",
   "title": {
    "ja": "クレバテス-魔獣の王と赤子と屍の勇者",
@@ -219714,7 +219714,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Ryota Suzuki"
   ],
-  "img": "img/w423.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w423.jpg",
   "originalTitle": "悪役令嬢転生おじさん",
   "title": {
    "ja": "悪役令嬢転生おじさん",
@@ -219925,7 +219925,7 @@ window.ANIME_WORKS = [
    "Afumi Hashi",
    "Sora Amamiya"
   ],
-  "img": "img/w424.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w424.jpg",
   "originalTitle": "いずれ最強の錬金術師？",
   "title": {
    "ja": "いずれ最強の錬金術師？",
@@ -220346,7 +220346,7 @@ window.ANIME_WORKS = [
    "Saori Hayami",
    "Shizuka Itoh"
   ],
-  "img": "img/w425.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w425.jpg",
   "originalTitle": "没落予定の貴族だけど、暇だったから魔法を極めてみた",
   "title": {
    "ja": "没落予定の貴族だけど、暇だったから魔法を極めてみた",
@@ -220777,7 +220777,7 @@ window.ANIME_WORKS = [
    "Yu Kobayashi",
    "Kaede Hondo"
   ],
-  "img": "img/w426.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w426.jpg",
   "originalTitle": "アラフォー男の異世界通販",
   "title": {
    "ja": "アラフォー男の異世界通販",
@@ -221198,7 +221198,7 @@ window.ANIME_WORKS = [
    "Kaito Ishikawa",
    "Tomori Kusunoki"
   ],
-  "img": "img/w427.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w427.jpg",
   "originalTitle": "ウィッチウォッチ",
   "title": {
    "ja": "ウィッチウォッチ",
@@ -222045,7 +222045,7 @@ window.ANIME_WORKS = [
    "Miyari Nemoto",
    "Asami Seto"
   ],
-  "img": "img/w428.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w428.jpg",
   "originalTitle": "瑠璃の宝石",
   "title": {
    "ja": "瑠璃の宝石",
@@ -222393,7 +222393,7 @@ window.ANIME_WORKS = [
    "Mikako Komatsu",
    "Ayana Taketatsu"
   ],
-  "img": "img/w429.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w429.jpg",
   "originalTitle": "俺は星間国家の悪徳領主！",
   "title": {
    "ja": "俺は星間国家の悪徳領主！",
@@ -222840,7 +222840,7 @@ window.ANIME_WORKS = [
    "Hana Tamegai",
    "Akira Sekine"
   ],
-  "img": "img/w430.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w430.jpg",
   "originalTitle": "外れスキル《木の実マスター》 ～スキルの実（食べたら死ぬ）を無限に食べられるようになった件について～",
   "title": {
    "ja": "外れスキル《木の実マスター》 ～スキルの実（食べたら死ぬ）を無限に食べられるようになった件について～",
@@ -223286,7 +223286,7 @@ window.ANIME_WORKS = [
    "Mashiro Hitaka",
    "Anna Nagase"
   ],
-  "img": "img/w431.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w431.jpg",
   "originalTitle": "一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる",
   "title": {
    "ja": "一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる",
@@ -223670,7 +223670,7 @@ window.ANIME_WORKS = [
    "Yuko Natsuyoshi",
    "Ayumi Mano"
   ],
-  "img": "img/w432.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w432.jpg",
   "originalTitle": "信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！",
   "title": {
    "ja": "信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！",
@@ -223882,7 +223882,7 @@ window.ANIME_WORKS = [
    "Kikuko Inoue",
    "Rico Sasaki"
   ],
-  "img": "img/w433.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w433.jpg",
   "originalTitle": "異世界黙示録マイノグーラ ～破滅の文明で始める世界征服～",
   "title": {
    "ja": "異世界黙示録マイノグーラ ～破滅の文明で始める世界征服～",
@@ -224264,7 +224264,7 @@ window.ANIME_WORKS = [
    "Natsune Inui",
    "Saya Aizawa"
   ],
-  "img": "img/w434.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w434.jpg",
   "originalTitle": "日々は過ぎれど飯うまし",
   "title": {
    "ja": "日々は過ぎれど飯うまし",
@@ -224679,7 +224679,7 @@ window.ANIME_WORKS = [
    "Ryosuke Tomita",
    "Taito Ban"
   ],
-  "img": "img/w435.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w435.jpg",
   "originalTitle": "フェルマーの料理",
   "title": {
    "ja": "フェルマーの料理",
@@ -224914,7 +224914,7 @@ window.ANIME_WORKS = [
    "Konomi Kohara",
    "Anna Nagase"
   ],
-  "img": "img/w436.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w436.jpg",
   "originalTitle": "タコピーの原罪",
   "title": {
    "ja": "タコピーの原罪",
@@ -225296,7 +225296,7 @@ window.ANIME_WORKS = [
    "Daisuke Hirose",
    "Yuuichirou Umehara"
   ],
-  "img": "img/w437.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w437.jpg",
   "originalTitle": "勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～",
   "title": {
    "ja": "勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～",
@@ -225653,7 +225653,7 @@ window.ANIME_WORKS = [
   "studio": "Lucasfilm Ltd.、Lucasfilm Animation",
   "director": "デイブ・フィローニ",
   "cast": [],
-  "img": "img/w438.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w438.jpg",
   "originalTitle": "Star Wars: Tales of the Underworld",
   "title": {
    "ja": "スター・ウォーズ：テイルズ・オブ・アンダーワールド",
@@ -226077,7 +226077,7 @@ window.ANIME_WORKS = [
    "Haruka Shiraishi",
    "Kaito Ishikawa"
   ],
-  "img": "img/w439.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w439.jpg",
   "originalTitle": "リィンカーネーションの花弁",
   "title": {
    "ja": "リィンカーネーションの花弁",
@@ -226277,7 +226277,7 @@ window.ANIME_WORKS = [
    "Konatsu Hirabayashi",
    "Anji Iwata"
   ],
-  "img": "img/w440.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w440.jpg",
   "originalTitle": "正反対な君と僕",
   "title": {
    "ja": "正反対な君と僕",
@@ -226674,7 +226674,7 @@ window.ANIME_WORKS = [
    "Yoko Hikasa",
    "Shion Wakayama"
   ],
-  "img": "img/w441.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w441.jpg",
   "originalTitle": "お気楽領主の楽しい領地防衛 ～生産系魔術で名もなき村を最強の城塞都市に～",
   "title": {
    "ja": "お気楽領主の楽しい領地防衛 ～生産系魔術で名もなき村を最強の城塞都市に～",
@@ -227025,7 +227025,7 @@ window.ANIME_WORKS = [
    "Ayaka Shimizu",
    "Shiori Izawa"
   ],
-  "img": "img/w442.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w442.jpg",
   "originalTitle": "ヤニねこ",
   "title": {
    "ja": "ヤニねこ",
@@ -227696,7 +227696,7 @@ window.ANIME_WORKS = [
    "Osamu Kato",
    "Yumi Nakatani"
   ],
-  "img": "img/w443.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w443.jpg",
   "originalTitle": "グレートマジンガー",
   "title": {
    "ja": "グレートマジンガー",
@@ -227768,7 +227768,7 @@ window.ANIME_WORKS = [
    "Chiyoko Kawashima",
    "Kosei Tomita"
   ],
-  "img": "img/w444.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w444.jpg",
   "originalTitle": "UFOロボグレンダイザー",
   "title": {
    "ja": "UFOロボ グレンダイザー",
@@ -227851,7 +227851,7 @@ window.ANIME_WORKS = [
    "Maya Okamoto",
    "Kazuhiko Inoue"
   ],
-  "img": "img/w445.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w445.jpg",
   "originalTitle": "機動戦士Zガンダム",
   "title": {
    "ja": "機動戦士Zガンダム",
@@ -228465,7 +228465,7 @@ window.ANIME_WORKS = [
    "Naoko Matsui",
    "Eriko Hara"
   ],
-  "img": "img/w446.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w446.jpg",
   "originalTitle": "機動戦士ガンダムZZ",
   "title": {
    "ja": "機動戦士ガンダムΖΖ",
@@ -229058,7 +229058,7 @@ window.ANIME_WORKS = [
    "Kumiko Watanabe",
    "Ayako Shiraishi"
   ],
-  "img": "img/w447.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w447.jpg",
   "originalTitle": "機動戦士Vガンダム",
   "title": {
    "ja": "機動戦士Vガンダム",
@@ -229128,7 +229128,7 @@ window.ANIME_WORKS = [
    "Show Hayami",
    "Urara Takano"
   ],
-  "img": "img/w448.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w448.jpg",
   "originalTitle": "マクロス7",
   "title": {
    "ja": "マクロス7",
@@ -229253,7 +229253,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Takumi Yamazaki"
   ],
-  "img": "img/w449.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w449.jpg",
   "originalTitle": "機動武闘伝Gガンダム",
   "title": {
    "ja": "機動武闘伝Gガンダム",
@@ -229833,7 +229833,7 @@ window.ANIME_WORKS = [
    "Shigeru Nakahara",
    "Ai Orikasa"
   ],
-  "img": "img/w450.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w450.jpg",
   "originalTitle": "新機動戦記ガンダムW",
   "title": {
    "ja": "新機動戦記ガンダムW",
@@ -230431,7 +230431,7 @@ window.ANIME_WORKS = [
    "Bin Shimada",
    "Atsushi Kisaichi"
   ],
-  "img": "img/w451.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w451.jpg",
   "originalTitle": "ドラゴンボールGT",
   "title": {
    "ja": "ドラゴンボールGT",
@@ -230711,7 +230711,7 @@ window.ANIME_WORKS = [
    "Toshiyuki Morikawa",
    "Kazuya Nakai"
   ],
-  "img": "img/w452.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w452.jpg",
   "originalTitle": "機動新世紀ガンダムＸ",
   "title": {
    "ja": "機動新世紀ガンダムＸ",
@@ -230783,7 +230783,7 @@ window.ANIME_WORKS = [
    "Akemi Okamura",
    "Akira Kamiya"
   ],
-  "img": "img/w453.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w453.jpg",
   "originalTitle": "名探偵コナン",
   "title": {
    "ja": "名探偵コナン",
@@ -231551,7 +231551,7 @@ window.ANIME_WORKS = [
    "Kaoru Shimamura",
    "Kazusa Murai"
   ],
-  "img": "img/w454.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w454.jpg",
   "originalTitle": "デビルマンレディー",
   "title": {
    "ja": "デビルマンレディー",
@@ -231629,7 +231629,7 @@ window.ANIME_WORKS = [
    "Hidenari Ugaki",
    "Rio Natsuki"
   ],
-  "img": "img/w455.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w455.jpg",
   "originalTitle": "∀ガンダム",
   "title": {
    "ja": "∀ガンダム",
@@ -231702,7 +231702,7 @@ window.ANIME_WORKS = [
    "Hozumi Goda",
    "Hiroki Takahashi"
   ],
-  "img": "img/w456.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w456.jpg",
   "originalTitle": "HUNTER×HUNTER",
   "title": {
    "ja": "ハンター×ハンター",
@@ -231764,7 +231764,7 @@ window.ANIME_WORKS = [
    "Yuka Imai",
    "Mayumi Yamaguchi"
   ],
-  "img": "img/w457.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w457.jpg",
   "originalTitle": "デジモンテイマーズ",
   "title": {
    "ja": "デジモンテイマーズ",
@@ -232154,7 +232154,7 @@ window.ANIME_WORKS = [
    "Yuuko Satou",
    "Megumi Hayashibara"
   ],
-  "img": "img/w458.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w458.jpg",
   "originalTitle": "シャーマンキング",
   "title": {
    "ja": "シャーマンキング",
@@ -232356,7 +232356,7 @@ window.ANIME_WORKS = [
    "Sachiko Kojima",
    "Masayuki Nakata"
   ],
-  "img": "img/w459.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w459.jpg",
   "originalTitle": "グラップラー刃牙",
   "title": {
    "ja": "グラップラー刃牙",
@@ -232418,7 +232418,7 @@ window.ANIME_WORKS = [
    "Michael Shitanda",
    "Kenichi Suzumura"
   ],
-  "img": "img/w460.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w460.jpg",
   "originalTitle": "デジモンフロンティア",
   "title": {
    "ja": "デジモンフロンティア",
@@ -232819,7 +232819,7 @@ window.ANIME_WORKS = [
    "Takayuki Yamada",
    "Hitomi Sato"
   ],
-  "img": "img/w461.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w461.jpg",
   "originalTitle": "猫の恩返し",
   "title": {
    "ja": "猫の恩返し",
@@ -233724,7 +233724,7 @@ window.ANIME_WORKS = [
    "Fumiko Orikasa",
    "Mami Koyama"
   ],
-  "img": "img/w462.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w462.jpg",
   "originalTitle": "機動戦士ガンダムSEED",
   "title": {
    "ja": "機動戦士ガンダムSEED",
@@ -234325,7 +234325,7 @@ window.ANIME_WORKS = [
    "Shin'ya Ohwada",
    "Kazuo Kumakura"
   ],
-  "img": "img/w463.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w463.jpg",
   "originalTitle": "ASTROBOY 鉄腕アトム",
   "title": {
    "ja": "ASTROBOY 鉄腕アトム",
@@ -234474,7 +234474,7 @@ window.ANIME_WORKS = [
    "Akira Kamiya",
    "Chihiro Suzuki"
   ],
-  "img": "img/w464.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w464.jpg",
   "originalTitle": "エンジェル・ハート",
   "title": {
    "ja": "エンジェル・ハート",
@@ -234551,7 +234551,7 @@ window.ANIME_WORKS = [
    "Ayako Kawasumi",
    "Kana Ueda"
   ],
-  "img": "img/w465.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w465.jpg",
   "originalTitle": "Fate/stay night",
   "title": {
    "ja": "Fate/stay night",
@@ -234690,7 +234690,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Yui Aragaki"
   ],
-  "img": "img/w466.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w466.jpg",
   "originalTitle": "デジモンセイバーズ",
   "title": {
    "ja": "デジモンセイバーズ",
@@ -235025,7 +235025,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Akeno Watanabe"
   ],
-  "img": "img/w467.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w467.jpg",
   "originalTitle": "蒼天の拳",
   "title": {
    "ja": "蒼天の拳",
@@ -235140,7 +235140,7 @@ window.ANIME_WORKS = [
    "Hiroshi Kamiya",
    "Yoko Honna"
   ],
-  "img": "img/w468.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w468.jpg",
   "originalTitle": "機動戦士ガンダム00",
   "title": {
    "ja": "機動戦士ガンダム00",
@@ -235724,7 +235724,7 @@ window.ANIME_WORKS = [
    "Ryo Horikawa",
    "Toshio Furukawa"
   ],
-  "img": "img/w469.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w469.jpg",
   "originalTitle": "ドラゴンボール改「カイ」",
   "title": {
    "ja": "ドラゴンボール改「カイ」",
@@ -236040,7 +236040,7 @@ window.ANIME_WORKS = [
    "Kanae Oki",
    "Masami Kikuchi"
   ],
-  "img": "img/w470.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w470.jpg",
   "originalTitle": "デジモンクロスウォーズ",
   "title": {
    "ja": "デジモンクロスウォーズ",
@@ -236217,7 +236217,7 @@ window.ANIME_WORKS = [
    "Kana Hanazawa",
    "Kazutomi Yamamoto"
   ],
-  "img": "img/w471.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w471.jpg",
   "originalTitle": "機動戦士 ガンダム AGE",
   "title": {
    "ja": "機動戦士ガンダムAGE",
@@ -236286,7 +236286,7 @@ window.ANIME_WORKS = [
    "Masashi Ebara",
    "Junko Takeuchi"
   ],
-  "img": "img/w472.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w472.jpg",
   "originalTitle": "NARUTO SD ロック・リーの青春フルパワー忍伝",
   "title": {
    "ja": "NARUTO SD ロック・リーの青春フルパワー忍伝",
@@ -237040,7 +237040,7 @@ window.ANIME_WORKS = [
    "Aya Hisakawa",
    "Minori Chihara"
   ],
-  "img": "img/w473.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w473.jpg",
   "originalTitle": "宇宙戦艦ヤマト２１９９",
   "title": {
    "ja": "宇宙戦艦ヤマト2199",
@@ -237249,7 +237249,7 @@ window.ANIME_WORKS = [
    "Chiwa Saito",
    "Junichi Suwabe"
   ],
-  "img": "img/w474.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w474.jpg",
   "originalTitle": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation",
   "title": {
    "ja": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation",
@@ -237580,7 +237580,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "Shizuka Itoh"
   ],
-  "img": "img/w475.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w475.jpg",
   "originalTitle": "美少女戦士セーラームーンCrystal",
   "title": {
    "ja": "美少女戦士セーラームーンCrystal",
@@ -237850,7 +237850,7 @@ window.ANIME_WORKS = [
    "Koichi Yamadera",
    "Takeshi Kusao"
   ],
-  "img": "img/w476.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w476.jpg",
   "originalTitle": "ドラゴンボール超（スーパー）",
   "title": {
    "ja": "ドラゴンボール超（スーパー）",
@@ -238425,7 +238425,7 @@ window.ANIME_WORKS = [
    "Hiroshi Kamiya",
    "Yu Kobayashi"
   ],
-  "img": "img/w477.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w477.jpg",
   "originalTitle": "進撃！巨人中学校",
   "title": {
    "ja": "進撃！巨人中学校",
@@ -238763,7 +238763,7 @@ window.ANIME_WORKS = [
    "Hisako Kanemoto",
    "Yuuichirou Umehara"
   ],
-  "img": "img/w478.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w478.jpg",
   "originalTitle": "機動戦士ガンダム 鉄血のオルフェンズ",
   "title": {
    "ja": "機動戦士ガンダム 鉄血のオルフェンズ",
@@ -239298,7 +239298,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "Kiyono Yasuno"
   ],
-  "img": "img/w479.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w479.jpg",
   "originalTitle": "マクロスΔ（デルタ）",
   "title": {
    "ja": "マクロスΔ",
@@ -239418,7 +239418,7 @@ window.ANIME_WORKS = [
    "Cocoro Kikuchi",
    "Ryuichi Kijima"
   ],
-  "img": "img/w480.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w480.jpg",
   "originalTitle": "BORUTO-ボルト- NARUTO NEXT GENERATIONS",
   "title": {
    "ja": "BORUTO-ボルト- NARUTO NEXT GENERATIONS",
@@ -240295,7 +240295,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Minami Tsuda"
   ],
-  "img": "img/w481.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w481.jpg",
   "originalTitle": "魔法使いの嫁",
   "title": {
    "ja": "魔法使いの嫁",
@@ -240995,7 +240995,7 @@ window.ANIME_WORKS = [
    "Nanako Mori",
    "Tatsuhisa Suzuki"
   ],
-  "img": "img/w482.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w482.jpg",
   "originalTitle": "メガロボクス",
   "title": {
    "ja": "メガロボクス",
@@ -241726,7 +241726,7 @@ window.ANIME_WORKS = [
    "Kana Hanazawa",
    "Tomokazu Seki"
   ],
-  "img": "img/w483.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w483.jpg",
   "originalTitle": "シュタインズ・ゲート ゼロ",
   "title": {
    "ja": "シュタインズ・ゲート ゼロ",
@@ -242031,7 +242031,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Chinatsu Akasaki"
   ],
-  "img": "img/w484.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w484.jpg",
   "originalTitle": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
   "title": {
    "ja": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
@@ -242485,7 +242485,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Rie Kugimiya"
   ],
-  "img": "img/w485.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w485.jpg",
   "originalTitle": "フルーツバスケット",
   "title": {
    "ja": "フルーツバスケット",
@@ -243268,7 +243268,7 @@ window.ANIME_WORKS = [
    "Yui Ogura",
    "Ayane Sakura"
   ],
-  "img": "img/w486.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w486.jpg",
   "originalTitle": "マギアレコード 魔法少女まどか☆マギカ外伝",
   "title": {
    "ja": "マギアレコード 魔法少女まどか☆マギカ外伝",
@@ -243911,7 +243911,7 @@ window.ANIME_WORKS = [
    "Ryoko Shiraishi",
    "Yumiko Kobayashi"
   ],
-  "img": "img/w487.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w487.jpg",
   "originalTitle": "デジモンアドベンチャー：",
   "title": {
    "ja": "デジモンアドベンチャー：",
@@ -244600,7 +244600,7 @@ window.ANIME_WORKS = [
    "Ryohei Kimura",
    "Takehiro Urao"
   ],
-  "img": "img/w488.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w488.jpg",
   "originalTitle": "半妖の夜叉姫",
   "title": {
    "ja": "半妖の夜叉姫",
@@ -245105,7 +245105,7 @@ window.ANIME_WORKS = [
    "Mao Ichimichi",
    "Takuya Eguchi"
   ],
-  "img": "img/w489.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w489.jpg",
   "originalTitle": "転生したらスライムだった件 転スラ日記",
   "title": {
    "ja": "転生したらスライムだった件 転スラ日記",
@@ -245248,7 +245248,7 @@ window.ANIME_WORKS = [
    "Takahiro Sakurai",
    "Mikako Komatsu"
   ],
-  "img": "img/w490.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w490.jpg",
   "originalTitle": "劇場版 呪術廻戦 0",
   "title": {
    "ja": "劇場版 呪術廻戦 0",
@@ -246371,7 +246371,7 @@ window.ANIME_WORKS = [
    "Mamoru Miyano",
    "Wataru Takagi"
   ],
-  "img": "img/w491.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w491.jpg",
   "originalTitle": "うる星やつら",
   "title": {
    "ja": "うる星やつら",
@@ -246721,7 +246721,7 @@ window.ANIME_WORKS = [
    "Kanna Nakamura",
    "Koki Uchiyama"
   ],
-  "img": "img/w492.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w492.jpg",
   "originalTitle": "七つの大罪 黙示録の四騎士",
   "title": {
    "ja": "七つの大罪 黙示録の四騎士",
@@ -247456,7 +247456,7 @@ window.ANIME_WORKS = [
   "studio": "東映アニメーション",
   "director": "",
   "cast": [],
-  "img": "img/w493.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w493.jpg",
   "originalTitle": "ドラゴンボールDAIMA",
   "title": {
    "ja": "ドラゴンボールDAIMA",
@@ -248315,7 +248315,7 @@ window.ANIME_WORKS = [
    "Shinji Kawada",
    "Seiichiro Yamashita"
   ],
-  "img": "img/w494.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w494.jpg",
   "originalTitle": "機動戦士Gundam GQuuuuuuX（ジークアクス）",
   "title": {
    "ja": "機動戦士Gundam GQuuuuuuX（ジークアクス）",
@@ -249024,7 +249024,7 @@ window.ANIME_WORKS = [
    "Ikumi Hasegawa",
    "Yasuhiro Mamiya"
   ],
-  "img": "img/w495.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w495.jpg",
   "originalTitle": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS-",
   "title": {
    "ja": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS-",
@@ -249860,7 +249860,7 @@ window.ANIME_WORKS = [
    "Reina Ueda",
    "Shogo Sakata"
   ],
-  "img": "img/w496.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w496.jpg",
   "originalTitle": "劇場版 チェンソーマン レゼ篇",
   "title": {
    "ja": "劇場版 チェンソーマン レゼ篇",
@@ -250486,7 +250486,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshimasa Hosoya"
   ],
-  "img": "img/w497.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w497.jpg",
   "originalTitle": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
   "title": {
    "ja": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
@@ -251549,7 +251549,7 @@ window.ANIME_WORKS = [
    "Takuya Eguchi",
    "Kenta Miyake"
   ],
-  "img": "img/w498.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w498.jpg",
   "originalTitle": "刃牙道",
   "title": {
    "ja": "刃牙道",
@@ -252278,7 +252278,7 @@ window.ANIME_WORKS = [
    "Unsho Ishizuka",
    "Koichi Yamadera"
   ],
-  "img": "img/w499.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w499.jpg",
   "originalTitle": "ドラゴンボール超 ビルス",
   "title": {
    "ja": "ドラゴンボール超 ビルス",
@@ -253116,7 +253116,7 @@ window.ANIME_WORKS = [
    "Mariya Ise",
    "Nobuo Tobita"
   ],
-  "img": "img/w500.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w500.jpg",
   "originalTitle": "劇場版 薬屋のひとりごと 亡妃の秘宝",
   "title": {
    "ja": "劇場版 薬屋のひとりごと 亡妃の秘宝",
@@ -253179,7 +253179,7 @@ window.ANIME_WORKS = [
    "Jūkei Fujioka",
    "Ryusei Nakao"
   ],
-  "img": "img/w501.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w501.jpg",
   "originalTitle": "あしたのジョー",
   "title": {
    "ja": "あしたのジョー",
@@ -253419,7 +253419,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w502.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w502.jpg",
   "originalTitle": "ルパン三世 Part I",
   "title": {
    "ja": "ルパン三世 PART1",
@@ -253750,7 +253750,7 @@ window.ANIME_WORKS = [
    "Yoku Shioya",
    "Shingo Kanemoto"
   ],
-  "img": "img/w503.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w503.jpg",
   "originalTitle": "科学忍者隊ガッチャマン",
   "title": {
    "ja": "科学忍者隊ガッチャマン",
@@ -253859,7 +253859,7 @@ window.ANIME_WORKS = [
    "Yoko Asagami",
    "Takeshi Aono"
   ],
-  "img": "img/w504.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w504.jpg",
   "originalTitle": "宇宙戦艦ヤマト",
   "title": {
    "ja": "宇宙戦艦ヤマト",
@@ -253931,7 +253931,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w505.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w505.jpg",
   "originalTitle": "ルパン三世 Part II",
   "title": {
    "ja": "ルパン三世 PART2",
@@ -254262,7 +254262,7 @@ window.ANIME_WORKS = [
    "Yoko Asagami",
    "Takeshi Aono"
   ],
-  "img": "img/w506.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w506.jpg",
   "originalTitle": "宇宙戦艦ヤマト2",
   "title": {
    "ja": "宇宙戦艦ヤマト2",
@@ -254334,7 +254334,7 @@ window.ANIME_WORKS = [
    "Yoku Shioya",
    "Shingo Kanemoto"
   ],
-  "img": "img/w507.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w507.jpg",
   "originalTitle": "科学忍者隊ガッチャマンII",
   "title": {
    "ja": "科学忍者隊ガッチャマンII",
@@ -254443,7 +254443,7 @@ window.ANIME_WORKS = [
    "Yoku Shioya",
    "Shingo Kanemoto"
   ],
-  "img": "img/w508.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w508.jpg",
   "originalTitle": "科学忍者隊ガッチャマンF",
   "title": {
    "ja": "科学忍者隊ガッチャマンF",
@@ -254552,7 +254552,7 @@ window.ANIME_WORKS = [
    "Yoko Asagami",
    "Takeshi Aono"
   ],
-  "img": "img/w509.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w509.jpg",
   "originalTitle": "宇宙戦艦ヤマトIII",
   "title": {
    "ja": "宇宙戦艦ヤマトIII",
@@ -254624,7 +254624,7 @@ window.ANIME_WORKS = [
    "Jūkei Fujioka",
    "Ryusei Nakao"
   ],
-  "img": "img/w510.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w510.jpg",
   "originalTitle": "あしたのジョー２",
   "title": {
    "ja": "あしたのジョー２",
@@ -254864,7 +254864,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w511.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w511.jpg",
   "originalTitle": "ルパン三世 Part III",
   "title": {
    "ja": "ルパン三世 PART3",
@@ -255196,7 +255196,7 @@ window.ANIME_WORKS = [
    "Tessyo Genda",
    "Yoko Asagami"
   ],
-  "img": "img/w512.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w512.jpg",
   "originalTitle": "シティーハンター",
   "title": {
    "ja": "シティーハンター",
@@ -255351,7 +255351,7 @@ window.ANIME_WORKS = [
    "Tessyo Genda",
    "Yoko Asagami"
   ],
-  "img": "img/w513.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w513.jpg",
   "originalTitle": "シティーハンター２",
   "title": {
    "ja": "シティーハンター２",
@@ -255506,7 +255506,7 @@ window.ANIME_WORKS = [
    "Tessyo Genda",
    "Yoko Asagami"
   ],
-  "img": "img/w514.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w514.jpg",
   "originalTitle": "シティーハンター３",
   "title": {
    "ja": "シティーハンター３",
@@ -255660,7 +255660,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w515.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w515.jpg",
   "originalTitle": "ドラゴンボールゼット サイヤ人編",
   "title": {
    "ja": "ドラゴンボールゼット サイヤ人編",
@@ -256047,7 +256047,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w516.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w516.jpg",
   "originalTitle": "ドラゴンボールゼット ナメック星編",
   "title": {
    "ja": "ドラゴンボールゼット ナメック星編",
@@ -256435,7 +256435,7 @@ window.ANIME_WORKS = [
    "Tessyo Genda",
    "Yoko Asagami"
   ],
-  "img": "img/w517.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w517.jpg",
   "originalTitle": "シティーハンター'91",
   "title": {
    "ja": "シティーハンター'91",
@@ -256589,7 +256589,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w518.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w518.jpg",
   "originalTitle": "ドラゴンボールゼット フリーザ編",
   "title": {
    "ja": "ドラゴンボールゼット フリーザ編",
@@ -256976,7 +256976,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w519.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w519.jpg",
   "originalTitle": "ドラゴンボールゼット 人造人間編",
   "title": {
    "ja": "ドラゴンボールゼット 人造人間編",
@@ -257363,7 +257363,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w520.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w520.jpg",
   "originalTitle": "ドラゴンボールゼット セル編",
   "title": {
    "ja": "ドラゴンボールゼット セル編",
@@ -257750,7 +257750,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w521.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w521.jpg",
   "originalTitle": "ドラゴンボールゼット セルゲーム編",
   "title": {
    "ja": "ドラゴンボールゼット セルゲーム編",
@@ -258137,7 +258137,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Yuri Amano"
   ],
-  "img": "img/w522.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w522.jpg",
   "originalTitle": "幽☆遊☆白書 霊界探偵編",
   "title": {
    "ja": "幽☆遊☆白書 霊界探偵編",
@@ -258728,7 +258728,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w523.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w523.jpg",
   "originalTitle": "美少女戦士セーラームーン",
   "title": {
    "ja": "美少女戦士セーラームーン",
@@ -258969,7 +258969,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w524.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w524.jpg",
   "originalTitle": "ドラゴンボールゼット あの世一武道会編",
   "title": {
    "ja": "ドラゴンボールゼット あの世一武道会編",
@@ -259356,7 +259356,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Yuri Amano"
   ],
-  "img": "img/w525.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w525.jpg",
   "originalTitle": "幽☆遊☆白書 暗黒武術会編",
   "title": {
    "ja": "幽☆遊☆白書 暗黒武術会編",
@@ -259947,7 +259947,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w526.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w526.jpg",
   "originalTitle": "美少女戦士セーラームーンR",
   "title": {
    "ja": "美少女戦士セーラームーンR",
@@ -260188,7 +260188,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w527.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w527.jpg",
   "originalTitle": "ドラゴンボールゼット 魔人ブウ編",
   "title": {
    "ja": "ドラゴンボールゼット 魔人ブウ編",
@@ -260575,7 +260575,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Yuri Amano"
   ],
-  "img": "img/w528.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w528.jpg",
   "originalTitle": "幽☆遊☆白書 魔界の扉編",
   "title": {
    "ja": "幽☆遊☆白書 魔界の扉編",
@@ -261164,7 +261164,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Yuri Amano"
   ],
-  "img": "img/w529.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w529.jpg",
   "originalTitle": "幽☆遊☆白書 魔界トーナメント編",
   "title": {
    "ja": "幽☆遊☆白書 魔界トーナメント編",
@@ -261755,7 +261755,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w530.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w530.jpg",
   "originalTitle": "美少女戦士セーラームーンS",
   "title": {
    "ja": "美少女戦士セーラームーンS",
@@ -261996,7 +261996,7 @@ window.ANIME_WORKS = [
    "Mayumi Tanaka",
    "Naoki Tatsuta"
   ],
-  "img": "img/w531.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w531.jpg",
   "originalTitle": "ドラゴンボールゼット 魔人ブウ (純粋)編",
   "title": {
    "ja": "ドラゴンボールゼット 魔人ブウ (純粋)編",
@@ -262385,7 +262385,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w532.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w532.jpg",
   "originalTitle": "美少女戦士セーラームーンSuperS",
   "title": {
    "ja": "美少女戦士セーラームーンSuperS",
@@ -262628,7 +262628,7 @@ window.ANIME_WORKS = [
    "Emi Shinohara",
    "Rica Fukami"
   ],
-  "img": "img/w533.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w533.jpg",
   "originalTitle": "美少女戦士セーラームーン セーラースターズ",
   "title": {
    "ja": "美少女戦士セーラームーン セーラースターズ",
@@ -262869,7 +262869,7 @@ window.ANIME_WORKS = [
    "Yuji Ueda",
    "Mika Doi"
   ],
-  "img": "img/w534.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w534.jpg",
   "originalTitle": "るろうに剣心 明治剣客浪漫譚 東京編",
   "title": {
    "ja": "るろうに剣心 明治剣客浪漫譚 東京編",
@@ -262956,7 +262956,7 @@ window.ANIME_WORKS = [
    "Yuji Ueda",
    "Mika Doi"
   ],
-  "img": "img/w535.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w535.jpg",
   "originalTitle": "るろうに剣心 明治剣客浪漫譚 京都編",
   "title": {
    "ja": "るろうに剣心 明治剣客浪漫譚 京都編",
@@ -263043,7 +263043,7 @@ window.ANIME_WORKS = [
    "Yuji Ueda",
    "Mika Doi"
   ],
-  "img": "img/w536.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w536.jpg",
   "originalTitle": "るろうに剣心 明治剣客浪漫譚 TVオリジナル編",
   "title": {
    "ja": "るろうに剣心 明治剣客浪漫譚 TVオリジナル編",
@@ -263129,7 +263129,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w537.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w537.jpg",
   "originalTitle": "ポケットモンスター Indigo League",
   "title": {
    "ja": "ポケットモンスター セキエイリーグ編",
@@ -263886,7 +263886,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w538.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w538.jpg",
   "originalTitle": "ファミリー・ガイ シーズン1",
   "title": {
    "ja": "ファミリー・ガイ シーズン1",
@@ -264349,7 +264349,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w539.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w539.jpg",
   "originalTitle": "ポケットモンスター オレンジ諸島編",
   "title": {
    "ja": "ポケットモンスター オレンジ諸島編",
@@ -265106,7 +265106,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w540.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w540.jpg",
   "originalTitle": "ポケットモンスター 金銀編: シーズン1",
   "title": {
    "ja": "ポケットモンスター 金銀編: シーズン1",
@@ -265864,7 +265864,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w541.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w541.jpg",
   "originalTitle": "ワンピース 東の海編",
   "title": {
    "ja": "ワンピース 東の海編",
@@ -266693,7 +266693,7 @@ window.ANIME_WORKS = [
    "Hidenari Ugaki",
    "Rio Natsuki"
   ],
-  "img": "img/w542.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w542.jpg",
   "originalTitle": "∀ガンダム シーズン1",
   "title": {
    "ja": "∀ガンダム シーズン1",
@@ -266764,7 +266764,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w543.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w543.jpg",
   "originalTitle": "ポケットモンスター 金銀編: シーズン2",
   "title": {
    "ja": "ポケットモンスター 金銀編: シーズン2",
@@ -267523,7 +267523,7 @@ window.ANIME_WORKS = [
    "Hiroaki Hirata",
    "Romi Park"
   ],
-  "img": "img/w544.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w544.jpg",
   "originalTitle": "デジモンアドベンチャー02",
   "title": {
    "ja": "デジモンアドベンチャー02",
@@ -267998,7 +267998,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w545.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w545.jpg",
   "originalTitle": "ファミリー・ガイ シーズン3",
   "title": {
    "ja": "ファミリー・ガイ シーズン3",
@@ -268461,7 +268461,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w546.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w546.jpg",
   "originalTitle": "ポケットモンスター 金銀編: シーズン3",
   "title": {
    "ja": "ポケットモンスター 金銀編: シーズン3",
@@ -269219,7 +269219,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w547.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w547.jpg",
   "originalTitle": "ワンピース グランドライン突入編",
   "title": {
    "ja": "ワンピース グランドライン突入編",
@@ -270046,7 +270046,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w548.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w548.jpg",
   "originalTitle": "ワンピース チョッパー登場・冬島編",
   "title": {
    "ja": "ワンピース チョッパー登場・冬島編",
@@ -270873,7 +270873,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w549.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w549.jpg",
   "originalTitle": "ワンピース アラバスタ編",
   "title": {
    "ja": "ワンピース アラバスタ編",
@@ -271700,7 +271700,7 @@ window.ANIME_WORKS = [
    "Sachiko Kojima",
    "Masayuki Nakata"
   ],
-  "img": "img/w550.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w550.jpg",
   "originalTitle": "グラップラー刃牙 幼年編＋地下闘技場編",
   "title": {
    "ja": "グラップラー刃牙 幼年編＋地下闘技場編",
@@ -271763,7 +271763,7 @@ window.ANIME_WORKS = [
    "Sachiko Kojima",
    "Masayuki Nakata"
   ],
-  "img": "img/w551.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w551.jpg",
   "originalTitle": "グラップラー刃牙 最大トーナメント編",
   "title": {
    "ja": "グラップラー刃牙 最大トーナメント編",
@@ -271826,7 +271826,7 @@ window.ANIME_WORKS = [
    "Tress MacNeille",
    "Maurice LaMarche"
   ],
-  "img": "img/w552.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w552.jpg",
   "originalTitle": "フューチュラマ シーズン5",
   "title": {
    "ja": "フューチュラマ シーズン5",
@@ -272296,7 +272296,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w553.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w553.jpg",
   "originalTitle": "ポケットモンスター アドバンスジェネレーション: シーズン1",
   "title": {
    "ja": "ポケットモンスター アドバンスジェネレーション: シーズン1",
@@ -273054,7 +273054,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w554.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w554.jpg",
   "originalTitle": "ワンピース TVオリジナル",
   "title": {
    "ja": "ワンピース TVオリジナル",
@@ -273881,7 +273881,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w555.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w555.jpg",
   "originalTitle": "ナルト シーズン1",
   "title": {
    "ja": "ナルト シーズン1",
@@ -274549,7 +274549,7 @@ window.ANIME_WORKS = [
    "Taimei Suzuki",
    "Takashi Onozuka"
   ],
-  "img": "img/w556.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w556.jpg",
   "originalTitle": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C",
   "title": {
    "ja": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C",
@@ -274775,7 +274775,7 @@ window.ANIME_WORKS = [
    "Fumiko Orikasa",
    "Mami Koyama"
   ],
-  "img": "img/w557.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w557.jpg",
   "originalTitle": "機動戦士ガンダムSEED",
   "title": {
    "ja": "機動戦士ガンダムSEED",
@@ -275373,7 +275373,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w558.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w558.jpg",
   "originalTitle": "ポケットモンスター アドバンスジェネレーション: シーズン2",
   "title": {
    "ja": "ポケットモンスター アドバンスジェネレーション: シーズン2",
@@ -276131,7 +276131,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w559.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w559.jpg",
   "originalTitle": "ワンピース 空島編",
   "title": {
    "ja": "ワンピース 空島編",
@@ -276958,7 +276958,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w560.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w560.jpg",
   "originalTitle": "ナルト シーズン2",
   "title": {
    "ja": "ナルト シーズン2",
@@ -277625,7 +277625,7 @@ window.ANIME_WORKS = [
    "Yuki Matsuoka",
    "Noriaki Sugiyama"
   ],
-  "img": "img/w561.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w561.jpg",
   "originalTitle": "BLEACH ブリーチ",
   "title": {
    "ja": "BLEACH ブリーチ",
@@ -278161,7 +278161,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w562.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w562.jpg",
   "originalTitle": "ポケットモンスター アドバンスジェネレーション: シーズン3",
   "title": {
    "ja": "ポケットモンスター アドバンスジェネレーション: シーズン3",
@@ -278919,7 +278919,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w563.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w563.jpg",
   "originalTitle": "ワンピース 脱出!海軍要塞&フォクシー海賊団編",
   "title": {
    "ja": "ワンピース 脱出!海軍要塞&フォクシー海賊団編",
@@ -279746,7 +279746,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w564.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w564.jpg",
   "originalTitle": "ナルト シーズン3",
   "title": {
    "ja": "ナルト シーズン3",
@@ -280414,7 +280414,7 @@ window.ANIME_WORKS = [
    "Taimei Suzuki",
    "Takashi Onozuka"
   ],
-  "img": "img/w565.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w565.jpg",
   "originalTitle": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C. 2nd GIG",
   "title": {
    "ja": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C. 2nd GIG",
@@ -280640,7 +280640,7 @@ window.ANIME_WORKS = [
    "Fumiko Orikasa",
    "Mami Koyama"
   ],
-  "img": "img/w566.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w566.jpg",
   "originalTitle": "機動戦士ガンダムSEED DESTINY",
   "title": {
    "ja": "機動戦士ガンダムSEED DESTINY",
@@ -281238,7 +281238,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w567.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w567.jpg",
   "originalTitle": "ファミリー・ガイ シーズン4",
   "title": {
    "ja": "ファミリー・ガイ シーズン4",
@@ -281701,7 +281701,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w568.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w568.jpg",
   "originalTitle": "アメリカン・ダッド シーズン1",
   "title": {
    "ja": "アメリカン・ダッド シーズン1",
@@ -282164,7 +282164,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w569.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w569.jpg",
   "originalTitle": "アメリカン・ダッド シーズン2",
   "title": {
    "ja": "アメリカン・ダッド シーズン2",
@@ -282627,7 +282627,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w570.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w570.jpg",
   "originalTitle": "ポケットモンスター アドバンスジェネレーション: シーズン4",
   "title": {
    "ja": "ポケットモンスター アドバンスジェネレーション: シーズン4",
@@ -283385,7 +283385,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w571.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w571.jpg",
   "originalTitle": "ワンピース ウォーターセブン編",
   "title": {
    "ja": "ワンピース ウォーターセブン編",
@@ -284212,7 +284212,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Hidekatsu Shibata"
   ],
-  "img": "img/w572.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w572.jpg",
   "originalTitle": "ナルト シーズン4",
   "title": {
    "ja": "ナルト シーズン4",
@@ -284878,7 +284878,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w573.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w573.jpg",
   "originalTitle": "ファミリー・ガイ シーズン5",
   "title": {
    "ja": "ファミリー・ガイ シーズン5",
@@ -285341,7 +285341,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w574.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w574.jpg",
   "originalTitle": "アメリカン・ダッド シーズン3",
   "title": {
    "ja": "アメリカン・ダッド シーズン3",
@@ -285804,7 +285804,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w575.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w575.jpg",
   "originalTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン1",
   "title": {
    "ja": "ポケットモンスター ダイヤモンド＆パール: シーズン1",
@@ -286562,7 +286562,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w576.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w576.jpg",
   "originalTitle": "ワンピース エニエス・ロビー編",
   "title": {
    "ja": "ワンピース エニエス・ロビー編",
@@ -287389,7 +287389,7 @@ window.ANIME_WORKS = [
    "Yukana",
    "Ami Koshimizu"
   ],
-  "img": "img/w577.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w577.jpg",
   "originalTitle": "コードギアス 反逆のルルーシュ R1",
   "title": {
    "ja": "コードギアス 反逆のルルーシュ R1",
@@ -287952,7 +287952,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w578.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w578.jpg",
   "originalTitle": "アメリカン・ダッド シーズン4",
   "title": {
    "ja": "アメリカン・ダッド シーズン4",
@@ -288416,7 +288416,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w579.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w579.jpg",
   "originalTitle": "ナルト 疾風伝 風影奪還の章",
   "title": {
    "ja": "ナルト 疾風伝 風影奪還の章",
@@ -289293,7 +289293,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w580.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w580.jpg",
   "originalTitle": "ナルト 疾風伝 遥かなる再会の章",
   "title": {
    "ja": "ナルト 疾風伝 遥かなる再会の章",
@@ -290169,7 +290169,7 @@ window.ANIME_WORKS = [
    "Asuka Tanii",
    "Yuko Goto"
   ],
-  "img": "img/w581.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w581.jpg",
   "originalTitle": "さよなら絶望先生",
   "title": {
    "ja": "さよなら絶望先生",
@@ -290246,7 +290246,7 @@ window.ANIME_WORKS = [
    "Masato Hagiwara",
    "Fumihiko Tachiki"
   ],
-  "img": "img/w582.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w582.jpg",
   "originalTitle": "逆境無頼カイジ",
   "title": {
    "ja": "逆境無頼カイジ",
@@ -290709,7 +290709,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w583.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w583.jpg",
   "originalTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン2",
   "title": {
    "ja": "ポケットモンスター ダイヤモンド＆パール: シーズン2",
@@ -291467,7 +291467,7 @@ window.ANIME_WORKS = [
    "Ryotaro Okiayu",
    "Kikuko Inoue"
   ],
-  "img": "img/w584.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w584.jpg",
   "originalTitle": "CLANNAD",
   "title": {
    "ja": "CLANNAD",
@@ -291614,7 +291614,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w585.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w585.jpg",
   "originalTitle": "アメリカン・ダッド シーズン5",
   "title": {
    "ja": "アメリカン・ダッド シーズン5",
@@ -292078,7 +292078,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w586.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w586.jpg",
   "originalTitle": "ナルト 疾風伝 守護忍十二士の章",
   "title": {
    "ja": "ナルト 疾風伝 守護忍十二士の章",
@@ -292955,7 +292955,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w587.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w587.jpg",
   "originalTitle": "ナルト 疾風伝 Immortal Devastators: Hidan and Kakuzu",
   "title": {
    "ja": "ナルト 疾風伝 飛段・角都編",
@@ -293832,7 +293832,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w588.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w588.jpg",
   "originalTitle": "ナルト 疾風伝 Three Tails' Appearance",
   "title": {
    "ja": "ナルト 疾風伝 三尾出現編",
@@ -294708,7 +294708,7 @@ window.ANIME_WORKS = [
    "Asuka Tanii",
    "Yuko Goto"
   ],
-  "img": "img/w589.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w589.jpg",
   "originalTitle": "俗・さよなら絶望先生",
   "title": {
    "ja": "俗・さよなら絶望先生",
@@ -294790,7 +294790,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w590.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w590.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン１（クローン・ウォーズ）",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン１（クローン・ウォーズ）",
@@ -295251,7 +295251,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w591.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w591.jpg",
   "originalTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン3",
   "title": {
    "ja": "ポケットモンスター ダイヤモンド＆パール: シーズン3",
@@ -296009,7 +296009,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w592.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w592.jpg",
   "originalTitle": "ワンピース スリラーバーク編",
   "title": {
    "ja": "ワンピース スリラーバーク編",
@@ -296836,7 +296836,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w593.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w593.jpg",
   "originalTitle": "ワンピース シャボンディ諸島編",
   "title": {
    "ja": "ワンピース シャボンディ諸島編",
@@ -297663,7 +297663,7 @@ window.ANIME_WORKS = [
    "Yukana",
    "Ami Koshimizu"
   ],
-  "img": "img/w594.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w594.jpg",
   "originalTitle": "コードギアス 反逆のルルーシュ R2",
   "title": {
    "ja": "コードギアス 反逆のルルーシュ R2",
@@ -298226,7 +298226,7 @@ window.ANIME_WORKS = [
    "Seth Green",
    "Patrick Warburton"
   ],
-  "img": "img/w595.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w595.jpg",
   "originalTitle": "ファミリー・ガイ シーズン8",
   "title": {
    "ja": "ファミリー・ガイ シーズン8",
@@ -298690,7 +298690,7 @@ window.ANIME_WORKS = [
    "Houko Kuwashima",
    "Ken Narita"
   ],
-  "img": "img/w596.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w596.jpg",
   "originalTitle": "犬夜叉 完結編",
   "title": {
    "ja": "犬夜叉 完結編",
@@ -298968,7 +298968,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w597.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w597.jpg",
   "originalTitle": "アメリカン・ダッド シーズン6",
   "title": {
    "ja": "アメリカン・ダッド シーズン6",
@@ -299432,7 +299432,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w598.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w598.jpg",
   "originalTitle": "ナルト 疾風伝 Master's Prophecy and Vengeance",
   "title": {
    "ja": "ナルト 疾風伝 師の予言と復讐編",
@@ -300308,7 +300308,7 @@ window.ANIME_WORKS = [
    "Asuka Tanii",
    "Yuko Goto"
   ],
-  "img": "img/w599.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w599.jpg",
   "originalTitle": "懺・さよなら絶望先生",
   "title": {
    "ja": "懺・さよなら絶望先生",
@@ -300390,7 +300390,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w600.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w600.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン２（賞金稼ぎの台頭）",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン２（賞金稼ぎの台頭）",
@@ -300852,7 +300852,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w601.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w601.jpg",
   "originalTitle": "ワンピース 女ヶ島編",
   "title": {
    "ja": "ワンピース 女ヶ島編",
@@ -301679,7 +301679,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w602.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w602.jpg",
   "originalTitle": "ワンピース インペルダウン編",
   "title": {
    "ja": "ワンピース インペルダウン編",
@@ -302507,7 +302507,7 @@ window.ANIME_WORKS = [
    "Ryo Horikawa",
    "Toshio Furukawa"
   ],
-  "img": "img/w603.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w603.jpg",
   "originalTitle": "ドラゴンボール改「カイ」 サイヤ人編",
   "title": {
    "ja": "ドラゴンボール改「カイ」 サイヤ人編",
@@ -302823,7 +302823,7 @@ window.ANIME_WORKS = [
    "Minako Kotobuki",
    "Ayana Taketatsu"
   ],
-  "img": "img/w604.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w604.jpg",
   "originalTitle": "けいおん! けいおん！",
   "title": {
    "ja": "けいおん! けいおん！",
@@ -302992,7 +302992,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w605.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w605.jpg",
   "originalTitle": "化物語",
   "title": {
    "ja": "化物語",
@@ -303295,7 +303295,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w606.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w606.jpg",
   "originalTitle": "アメリカン・ダッド シーズン7",
   "title": {
    "ja": "アメリカン・ダッド シーズン7",
@@ -303759,7 +303759,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w607.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w607.jpg",
   "originalTitle": "ナルト 疾風伝 Six Tails Unleashed",
   "title": {
    "ja": "ナルト 疾風伝 六尾発動編",
@@ -304636,7 +304636,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w608.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w608.jpg",
   "originalTitle": "ナルト 疾風伝 Two Saviors",
   "title": {
    "ja": "ナルト 疾風伝 二人の救世主編",
@@ -305513,7 +305513,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w609.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w609.jpg",
   "originalTitle": "ナルト 疾風伝 Past Arc: The Locus of the Leaf",
   "title": {
    "ja": "ナルト 疾風伝 過去編 木ノ葉の軌跡",
@@ -306392,7 +306392,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w610.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w610.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン３（暴かれた秘密）",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン３（暴かれた秘密）",
@@ -306853,7 +306853,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w611.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w611.jpg",
   "originalTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン4",
   "title": {
    "ja": "ポケットモンスター ダイヤモンド＆パール: シーズン4",
@@ -307610,7 +307610,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w612.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w612.jpg",
   "originalTitle": "ポケットモンスター ベストウィッシュ: シーズン1",
   "title": {
    "ja": "ポケットモンスター ベストウィッシュ: シーズン1",
@@ -308369,7 +308369,7 @@ window.ANIME_WORKS = [
    "Ryo Horikawa",
    "Toshio Furukawa"
   ],
-  "img": "img/w613.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w613.jpg",
   "originalTitle": "ドラゴンボール改「カイ」 人造人間・セル編（下）",
   "title": {
    "ja": "ドラゴンボール改「カイ」 人造人間・セル編（下）",
@@ -308686,7 +308686,7 @@ window.ANIME_WORKS = [
    "Kanae Oki",
    "Masami Kikuchi"
   ],
-  "img": "img/w614.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w614.jpg",
   "originalTitle": "デジモンクロスウォーズ クロスウォーズ / 悪のデスジェネラルと七人の王国",
   "title": {
    "ja": "デジモンクロスウォーズ クロスウォーズ / 悪のデスジェネラルと七人の王国",
@@ -308862,7 +308862,7 @@ window.ANIME_WORKS = [
    "Minako Kotobuki",
    "Ayana Taketatsu"
   ],
-  "img": "img/w615.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w615.jpg",
   "originalTitle": "けいおん! けいおん！！",
   "title": {
    "ja": "けいおん! けいおん！！",
@@ -309029,7 +309029,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w616.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w616.jpg",
   "originalTitle": "アメリカン・ダッド シーズン8",
   "title": {
    "ja": "アメリカン・ダッド シーズン8",
@@ -309493,7 +309493,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w617.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w617.jpg",
   "originalTitle": "ナルト 疾風伝 The Five Kage Assemble",
   "title": {
    "ja": "ナルト 疾風伝 五影集結編",
@@ -310370,7 +310370,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w618.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w618.jpg",
   "originalTitle": "ナルト 疾風伝 Paradise Life on a Boat",
   "title": {
    "ja": "ナルト 疾風伝 船上のパラダイスライフ編",
@@ -311244,7 +311244,7 @@ window.ANIME_WORKS = [
    "Masato Hagiwara",
    "Fumihiko Tachiki"
   ],
-  "img": "img/w619.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w619.jpg",
   "originalTitle": "逆境無頼カイジ 破戒録篇",
   "title": {
    "ja": "逆境無頼カイジ 破戒録篇",
@@ -311710,7 +311710,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w620.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w620.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン4",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン4",
@@ -312173,7 +312173,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Mariya Ise"
   ],
-  "img": "img/w621.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w621.jpg",
   "originalTitle": "TIGER & BUNNY",
   "title": {
    "ja": "TIGER & BUNNY",
@@ -312917,7 +312917,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w622.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w622.jpg",
   "originalTitle": "ポケットモンスター ベストウィッシュ: シーズン2",
   "title": {
    "ja": "ポケットモンスター ベストウィッシュ: シーズン2",
@@ -313675,7 +313675,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w623.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w623.jpg",
   "originalTitle": "ワンピース マリンフォード編",
   "title": {
    "ja": "ワンピース マリンフォード編",
@@ -314502,7 +314502,7 @@ window.ANIME_WORKS = [
    "Kanae Oki",
    "Masami Kikuchi"
   ],
-  "img": "img/w624.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w624.jpg",
   "originalTitle": "デジモンクロスウォーズ 時を駆ける少年ハンターたち",
   "title": {
    "ja": "デジモンクロスウォーズ 時を駆ける少年ハンターたち",
@@ -314678,7 +314678,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w625.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w625.jpg",
   "originalTitle": "アメリカン・ダッド シーズン9",
   "title": {
    "ja": "アメリカン・ダッド シーズン9",
@@ -315142,7 +315142,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w626.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w626.jpg",
   "originalTitle": "ナルト 疾風伝 Nine-Tails Taming and Karmic Encounters",
   "title": {
    "ja": "ナルト 疾風伝 九尾掌握と因果なる邂逅編",
@@ -316019,7 +316019,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w627.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w627.jpg",
   "originalTitle": "ナルト 疾風伝 The Seven Ninja Swordsman",
   "title": {
    "ja": "ナルト 疾風伝 忍刀七人衆編",
@@ -316898,7 +316898,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w628.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w628.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン5",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン5",
@@ -317359,7 +317359,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w629.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w629.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン2",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン2",
@@ -317815,7 +317815,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w630.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w630.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン3",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン3",
@@ -318273,7 +318273,7 @@ window.ANIME_WORKS = [
    "Alex Hirsch",
    "Linda Cardellini"
   ],
-  "img": "img/w631.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w631.jpg",
   "originalTitle": "怪奇ゾーン グラビティフォールズ シーズン1",
   "title": {
    "ja": "怪奇ゾーン グラビティフォールズ シーズン1",
@@ -318735,7 +318735,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w632.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w632.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 ファントムブラッド / 戦闘潮流",
   "title": {
    "ja": "ジョジョの奇妙な冒険 ファントムブラッド / 戦闘潮流",
@@ -319700,7 +319700,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w633.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w633.jpg",
   "originalTitle": "ポケットモンスター ベストウイッシュ: シーズン２ デコロラアドベンチャー!",
   "title": {
    "ja": "ポケットモンスター ベストウィッシュ シーズン2 デコロラアドベンチャー",
@@ -320459,7 +320459,7 @@ window.ANIME_WORKS = [
    "Chiaki Omigawa",
    "Kaori Nazuka"
   ],
-  "img": "img/w634.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w634.jpg",
   "originalTitle": "交響詩篇エウレカセブン エウレカセブンAO",
   "title": {
    "ja": "交響詩篇エウレカセブン エウレカセブンAO",
@@ -320610,7 +320610,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w635.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w635.jpg",
   "originalTitle": "化物語 偽物語",
   "title": {
    "ja": "化物語 偽物語",
@@ -320915,7 +320915,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Takahiro Sakurai"
   ],
-  "img": "img/w636.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w636.jpg",
   "originalTitle": "PSYCHO-PASS サイコパス",
   "title": {
    "ja": "PSYCHO-PASS サイコパス",
@@ -321850,7 +321850,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w637.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w637.jpg",
   "originalTitle": "アメリカン・ダッド シーズン10",
   "title": {
    "ja": "アメリカン・ダッド シーズン10",
@@ -322314,7 +322314,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w638.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w638.jpg",
   "originalTitle": "ナルト 疾風伝 The Fourth Great Ninja War: Assailants From Afar",
   "title": {
    "ja": "ナルト 疾風伝 第四次忍界大戦編 彼方からの攻撃者",
@@ -323191,7 +323191,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w639.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w639.jpg",
   "originalTitle": "ナルト 疾風伝 The Fourth Great Ninja War: Sasuke and Itachi",
   "title": {
    "ja": "ナルト 疾風伝 第四次忍界大戦編 サスケとイタチ",
@@ -324067,7 +324067,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w640.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w640.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン4",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン4",
@@ -324525,7 +324525,7 @@ window.ANIME_WORKS = [
    "Yuki Ono",
    "Hiro Shimono"
   ],
-  "img": "img/w641.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w641.jpg",
   "originalTitle": "はたらく魔王さま！",
   "title": {
    "ja": "はたらく魔王さま！",
@@ -325192,7 +325192,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w642.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w642.jpg",
   "originalTitle": "ポケットモンスター XY: シーズン1",
   "title": {
    "ja": "ポケットモンスター XY: シーズン1",
@@ -325950,7 +325950,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w643.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w643.jpg",
   "originalTitle": "ワンピース 魚人島編",
   "title": {
    "ja": "ワンピース 魚人島編",
@@ -326779,7 +326779,7 @@ window.ANIME_WORKS = [
    "Aya Hisakawa",
    "Minori Chihara"
   ],
-  "img": "img/w644.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w644.jpg",
   "originalTitle": "宇宙戦艦ヤマト2199",
   "title": {
    "ja": "宇宙戦艦ヤマト2199",
@@ -326989,7 +326989,7 @@ window.ANIME_WORKS = [
    "Chiwa Saito",
    "Junichi Suwabe"
   ],
-  "img": "img/w645.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w645.jpg",
   "originalTitle": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation ダンガンロンパ The Animation",
   "title": {
    "ja": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation ダンガンロンパ The Animation",
@@ -327323,7 +327323,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w646.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w646.jpg",
   "originalTitle": "化物語 〈物語〉シリーズ セカンドシーズン",
   "title": {
    "ja": "化物語 〈物語〉シリーズ セカンドシーズン",
@@ -327627,7 +327627,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Ayane Sakura"
   ],
-  "img": "img/w647.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w647.jpg",
   "originalTitle": "進撃の巨人 シーズン1",
   "title": {
    "ja": "進撃の巨人 シーズン1",
@@ -328459,7 +328459,7 @@ window.ANIME_WORKS = [
    "Pile",
    "Yurika Kubo"
   ],
-  "img": "img/w648.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w648.jpg",
   "originalTitle": "ラブライブ! School idol project 第1期",
   "title": {
    "ja": "ラブライブ! School idol project 第1期",
@@ -328705,7 +328705,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w649.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w649.jpg",
   "originalTitle": "アメリカン・ダッド シーズン12",
   "title": {
    "ja": "アメリカン・ダッド シーズン12",
@@ -329169,7 +329169,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w650.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w650.jpg",
   "originalTitle": "ナルト 疾風伝 Kakashi: Shadow of the ANBU Black Ops",
   "title": {
    "ja": "ナルト 疾風伝 カカシ暗部編",
@@ -330046,7 +330046,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w651.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w651.jpg",
   "originalTitle": "ナルト 疾風伝 The Fourth Great Ninja War: Team 7 Returns",
   "title": {
    "ja": "ナルト 疾風伝 第四次忍界大戦編 第七班再結成",
@@ -330923,7 +330923,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w652.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w652.jpg",
   "originalTitle": "ナルト 疾風伝 The Fourth Great Ninja War: Obito Uchiha",
   "title": {
    "ja": "ナルト 疾風伝 第四次忍界大戦編 オビト",
@@ -331802,7 +331802,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w653.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w653.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン6",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン6",
@@ -332263,7 +332263,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w654.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w654.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン5",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン5",
@@ -332721,7 +332721,7 @@ window.ANIME_WORKS = [
    "Alex Hirsch",
    "Linda Cardellini"
   ],
-  "img": "img/w655.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w655.jpg",
   "originalTitle": "怪奇ゾーン グラビティフォールズ シーズン2",
   "title": {
    "ja": "怪奇ゾーン グラビティフォールズ シーズン2",
@@ -333183,7 +333183,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Rina Hidaka"
   ],
-  "img": "img/w656.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w656.jpg",
   "originalTitle": "ソードアート・オンラインⅡ",
   "title": {
    "ja": "ソードアート・オンラインⅡ",
@@ -334004,7 +334004,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w657.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w657.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 スターダストクルセイダース",
   "title": {
    "ja": "ジョジョの奇妙な冒険 スターダストクルセイダース",
@@ -334969,7 +334969,7 @@ window.ANIME_WORKS = [
    "Yuka Otsubo",
    "Tenshin Mukai"
   ],
-  "img": "img/w658.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w658.jpg",
   "originalTitle": "ちょぼらうにょぽみ劇場第二幕 あいまいみー -妄想カタストロフ-",
   "title": {
    "ja": "ちょぼらうにょぽみ劇場第二幕 あいまいみー -妄想カタストロフ-",
@@ -335713,7 +335713,7 @@ window.ANIME_WORKS = [
    "Tiya Sircar",
    "Dave Filoni"
   ],
-  "img": "img/w659.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w659.jpg",
   "originalTitle": "スター・ウォーズ 反乱者たち シーズン1",
   "title": {
    "ja": "スター・ウォーズ 反乱者たち シーズン1",
@@ -336184,7 +336184,7 @@ window.ANIME_WORKS = [
    "Satomi Sato",
    "Maaya Uchida"
   ],
-  "img": "img/w660.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w660.jpg",
   "originalTitle": "ご注文はうさぎですか？",
   "title": {
    "ja": "ご注文はうさぎですか？",
@@ -336422,7 +336422,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Aoi Yuki"
   ],
-  "img": "img/w661.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w661.jpg",
   "originalTitle": "七つの大罪",
   "title": {
    "ja": "七つの大罪",
@@ -337182,7 +337182,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w662.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w662.jpg",
   "originalTitle": "ポケットモンスター XY: シーズン2",
   "title": {
    "ja": "ポケットモンスター XY: シーズン2",
@@ -337940,7 +337940,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w663.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w663.jpg",
   "originalTitle": "ワンピース パンクハザード編",
   "title": {
    "ja": "ワンピース パンクハザード編",
@@ -338768,7 +338768,7 @@ window.ANIME_WORKS = [
    "Ryo Horikawa",
    "Toshio Furukawa"
   ],
-  "img": "img/w664.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w664.jpg",
   "originalTitle": "ドラゴンボール改「カイ」 魔人ブウ編",
   "title": {
    "ja": "ドラゴンボール改「カイ」 魔人ブウ編",
@@ -339086,7 +339086,7 @@ window.ANIME_WORKS = [
    "Ryo Horikawa",
    "Toshio Furukawa"
   ],
-  "img": "img/w665.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w665.jpg",
   "originalTitle": "ドラゴンボール改「カイ」 魔人ブウ (純粋)編",
   "title": {
    "ja": "ドラゴンボール改「カイ」 魔人ブウ (純粋)編",
@@ -339402,7 +339402,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "Shizuka Itoh"
   ],
-  "img": "img/w666.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w666.jpg",
   "originalTitle": "美少女戦士セーラームーンCrystal ダーク・キングダム編",
   "title": {
    "ja": "美少女戦士セーラームーンCrystal ダーク・キングダム編",
@@ -339674,7 +339674,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Takahiro Sakurai"
   ],
-  "img": "img/w667.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w667.jpg",
   "originalTitle": "PSYCHO-PASS サイコパス２",
   "title": {
    "ja": "PSYCHO-PASS サイコパス２",
@@ -340610,7 +340610,7 @@ window.ANIME_WORKS = [
    "Pile",
    "Yurika Kubo"
   ],
-  "img": "img/w668.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w668.jpg",
   "originalTitle": "ラブライブ! School idol project 第2期",
   "title": {
    "ja": "ラブライブ! School idol project 第2期",
@@ -340857,7 +340857,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w669.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w669.jpg",
   "originalTitle": "ナルト 疾風伝 In Naruto's Footsteps: The Friends' Path",
   "title": {
    "ja": "ナルト 疾風伝 ナルトの背中 仲間たちの軌跡編",
@@ -341734,7 +341734,7 @@ window.ANIME_WORKS = [
    "Kazuhiko Inoue",
    "Showtaro Morikubo"
   ],
-  "img": "img/w670.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w670.jpg",
   "originalTitle": "ナルト 疾風伝 Infinite Tsukuyomi: The Invocation",
   "title": {
    "ja": "ナルト 疾風伝 無限月読編",
@@ -342610,7 +342610,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w671.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w671.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン6",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン6",
@@ -343067,7 +343067,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Tomohiro Tsuboi"
   ],
-  "img": "img/w672.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w672.jpg",
   "originalTitle": "シドニアの騎士 第九惑星戦役",
   "title": {
    "ja": "シドニアの騎士 第九惑星戦役",
@@ -343689,7 +343689,7 @@ window.ANIME_WORKS = [
    "Satomi Sato",
    "Maaya Uchida"
   ],
-  "img": "img/w673.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w673.jpg",
   "originalTitle": "ご注文はうさぎですか？？",
   "title": {
    "ja": "ご注文はうさぎですか？？",
@@ -343927,7 +343927,7 @@ window.ANIME_WORKS = [
    "Adam McArthur",
    "Alan Tudyk"
   ],
-  "img": "img/w674.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w674.jpg",
   "originalTitle": "悪魔バスター★スター・バタフライ シーズン1",
   "title": {
    "ja": "悪魔バスター★スター・バタフライ シーズン1",
@@ -344372,7 +344372,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w675.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w675.jpg",
   "originalTitle": "食戟のソーマ シーズン1",
   "title": {
    "ja": "食戟のソーマ シーズン1",
@@ -345127,7 +345127,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Akeno Watanabe"
   ],
-  "img": "img/w676.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w676.jpg",
   "originalTitle": "オーバーロード Overlord",
   "title": {
    "ja": "オーバーロード",
@@ -345839,7 +345839,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w677.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w677.jpg",
   "originalTitle": "ポケットモンスター XY&Z",
   "title": {
    "ja": "ポケットモンスター XY&Z",
@@ -346597,7 +346597,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w678.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w678.jpg",
   "originalTitle": "ワンピース ドレスローザ編",
   "title": {
    "ja": "ワンピース ドレスローザ編",
@@ -347423,7 +347423,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "Shizuka Itoh"
   ],
-  "img": "img/w679.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w679.jpg",
   "originalTitle": "美少女戦士セーラームーンCrystal ブラック・ムーン編",
   "title": {
    "ja": "美少女戦士セーラームーンCrystal ブラック・ムーン編",
@@ -347695,7 +347695,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w680.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w680.jpg",
   "originalTitle": "化物語 終物語",
   "title": {
    "ja": "化物語 終物語",
@@ -347999,7 +347999,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w681.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w681.jpg",
   "originalTitle": "ルパン三世 シーズン4",
   "title": {
    "ja": "ルパン三世 PART4",
@@ -348327,7 +348327,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Makoto Furukawa"
   ],
-  "img": "img/w682.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w682.jpg",
   "originalTitle": "ワンパンマン シーズン1",
   "title": {
    "ja": "ワンパンマン シーズン1",
@@ -349138,7 +349138,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w683.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w683.jpg",
   "originalTitle": "アメリカン・ダッド シーズン13",
   "title": {
    "ja": "アメリカン・ダッド シーズン13",
@@ -349601,7 +349601,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w684.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w684.jpg",
   "originalTitle": "アメリカン・ダッド シーズン14",
   "title": {
    "ja": "アメリカン・ダッド シーズン14",
@@ -350064,7 +350064,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w685.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w685.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン7",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン7",
@@ -350521,7 +350521,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w686.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w686.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない",
   "title": {
    "ja": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない",
@@ -351487,7 +351487,7 @@ window.ANIME_WORKS = [
    "Tiya Sircar",
    "Dave Filoni"
   ],
-  "img": "img/w687.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w687.jpg",
   "originalTitle": "スター・ウォーズ 反乱者たち シーズン3",
   "title": {
    "ja": "スター・ウォーズ 反乱者たち シーズン3",
@@ -351956,7 +351956,7 @@ window.ANIME_WORKS = [
    "Ayumu Murase",
    "Kaito Ishikawa"
   ],
-  "img": "img/w688.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w688.jpg",
   "originalTitle": "ハイキュー!! 烏野高校VS白鳥沢学園高校",
   "title": {
    "ja": "ハイキュー!! 烏野高校VS白鳥沢学園高校",
@@ -352712,7 +352712,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w689.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w689.jpg",
   "originalTitle": "食戟のソーマ 弐ノ皿",
   "title": {
    "ja": "食戟のソーマ 弐ノ皿",
@@ -353467,7 +353467,7 @@ window.ANIME_WORKS = [
    "Daisuke Hirakawa",
    "Hiroyuki Kinoshita"
   ],
-  "img": "img/w690.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w690.jpg",
   "originalTitle": "亜人 シーズン2",
   "title": {
    "ja": "亜人 シーズン2",
@@ -354179,7 +354179,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w691.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w691.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン1",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン1",
@@ -355230,7 +355230,7 @@ window.ANIME_WORKS = [
    "Miyu Irino",
    "Akio Otsuka"
   ],
-  "img": "img/w692.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w692.jpg",
   "originalTitle": "モブサイコ100 Mob Psycho",
   "title": {
    "ja": "モブサイコ100",
@@ -356108,7 +356108,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w693.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w693.jpg",
   "originalTitle": "ポケットモンスター サン＆ムーン: シーズン1",
   "title": {
    "ja": "ポケットモンスター サン＆ムーン: シーズン1",
@@ -356866,7 +356866,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w694.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w694.jpg",
   "originalTitle": "ワンピース ゾウ編",
   "title": {
    "ja": "ワンピース ゾウ編",
@@ -357694,7 +357694,7 @@ window.ANIME_WORKS = [
    "Chiwa Saito",
    "Junichi Suwabe"
   ],
-  "img": "img/w695.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w695.jpg",
   "originalTitle": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation ダンガンロンパ3―The End of 希望ヶ峰学園―未来編",
   "title": {
    "ja": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation ダンガンロンパ3―The End of 希望ヶ峰学園―未来編",
@@ -358026,7 +358026,7 @@ window.ANIME_WORKS = [
    "Ami Koshimizu",
    "Shizuka Itoh"
   ],
-  "img": "img/w696.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w696.jpg",
   "originalTitle": "美少女戦士セーラームーンCrystal デス・バスターズ編",
   "title": {
    "ja": "美少女戦士セーラームーンCrystal デス・バスターズ編",
@@ -358296,7 +358296,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w697.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w697.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン8",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン8",
@@ -358752,7 +358752,7 @@ window.ANIME_WORKS = [
    "Yuka Otsubo",
    "Tenshin Mukai"
   ],
-  "img": "img/w698.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w698.jpg",
   "originalTitle": "ちょぼらうにょぽみ劇場 あいまいみー 〜Surgical Friends〜",
   "title": {
    "ja": "ちょぼらうにょぽみ劇場 あいまいみー 〜Surgical Friends〜",
@@ -359496,7 +359496,7 @@ window.ANIME_WORKS = [
    "Go Inoue",
    "Miyuki Sawashiro"
   ],
-  "img": "img/w699.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w699.jpg",
   "originalTitle": "神撃のバハムート VIRGIN SOUL",
   "title": {
    "ja": "神撃のバハムート VIRGIN SOUL",
@@ -359590,7 +359590,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w700.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w700.jpg",
   "originalTitle": "食戟のソーマ 餐ノ皿",
   "title": {
    "ja": "食戟のソーマ 餐ノ皿",
@@ -360345,7 +360345,7 @@ window.ANIME_WORKS = [
    "Rie Takahashi",
    "Ai Kayano"
   ],
-  "img": "img/w701.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w701.jpg",
   "originalTitle": "この素晴らしい世界に祝福を！ シーズン2",
   "title": {
    "ja": "この素晴らしい世界に祝福を！ シーズン2",
@@ -361008,7 +361008,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w702.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w702.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン2",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン2",
@@ -362058,7 +362058,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Kiyono Yasuno"
   ],
-  "img": "img/w703.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w703.jpg",
   "originalTitle": "異世界食堂 シーズン1",
   "title": {
    "ja": "異世界食堂 シーズン1",
@@ -362661,7 +362661,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w704.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w704.jpg",
   "originalTitle": "ポケットモンスター サン＆ムーン: シーズン2",
   "title": {
    "ja": "ポケットモンスター サン＆ムーン: シーズン2",
@@ -363419,7 +363419,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w705.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w705.jpg",
   "originalTitle": "ワンピース ホールケーキアイランド編",
   "title": {
    "ja": "ワンピース ホールケーキアイランド編",
@@ -364246,7 +364246,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Minami Tsuda"
   ],
-  "img": "img/w706.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w706.jpg",
   "originalTitle": "魔法使いの嫁 シーズン1",
   "title": {
    "ja": "魔法使いの嫁 シーズン1",
@@ -364946,7 +364946,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Ayane Sakura"
   ],
-  "img": "img/w707.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w707.jpg",
   "originalTitle": "進撃の巨人 シーズン2",
   "title": {
    "ja": "進撃の巨人 シーズン2",
@@ -365778,7 +365778,7 @@ window.ANIME_WORKS = [
    "Aya Hisakawa",
    "Emi Shinohara"
   ],
-  "img": "img/w708.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w708.jpg",
   "originalTitle": "カードキャプターさくら クリアカード編",
   "title": {
    "ja": "カードキャプターさくら クリアカード編",
@@ -366000,7 +366000,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w709.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w709.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン9",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン9",
@@ -366457,7 +366457,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Rina Hidaka"
   ],
-  "img": "img/w710.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w710.jpg",
   "originalTitle": "ソードアート・オンライン アリシゼーション",
   "title": {
    "ja": "ソードアート・オンライン アリシゼーション",
@@ -367278,7 +367278,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w711.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w711.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 黄金の風",
   "title": {
    "ja": "ジョジョの奇妙な冒険 黄金の風",
@@ -368244,7 +368244,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Aoi Yuki"
   ],
-  "img": "img/w712.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w712.jpg",
   "originalTitle": "七つの大罪 戒めの復活",
   "title": {
    "ja": "七つの大罪 戒めの復活",
@@ -369005,7 +369005,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Akeno Watanabe"
   ],
-  "img": "img/w713.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w713.jpg",
   "originalTitle": "オーバーロード Overlord II",
   "title": {
    "ja": "オーバーロードII",
@@ -369718,7 +369718,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Akeno Watanabe"
   ],
-  "img": "img/w714.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w714.jpg",
   "originalTitle": "オーバーロード Overlord III",
   "title": {
    "ja": "オーバーロードIII",
@@ -370427,7 +370427,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w715.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w715.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン3",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン3",
@@ -371477,7 +371477,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Toa Yukinari"
   ],
-  "img": "img/w716.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w716.jpg",
   "originalTitle": "ぐらんぶる シーズン1",
   "title": {
    "ja": "ぐらんぶる シーズン1",
@@ -371843,7 +371843,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Asuna Tomari"
   ],
-  "img": "img/w717.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w717.jpg",
   "originalTitle": "転生したらスライムだった件 season",
   "title": {
    "ja": "転生したらスライムだった件 season",
@@ -372495,7 +372495,7 @@ window.ANIME_WORKS = [
    "Risa Taneda",
    "Maki Kawase"
   ],
-  "img": "img/w718.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w718.jpg",
   "originalTitle": "ゾンビランドサガ シーズン1",
   "title": {
    "ja": "ゾンビランドサガ シーズン1",
@@ -373077,7 +373077,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w719.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w719.jpg",
   "originalTitle": "ポケットモンスター サン＆ムーン: シーズン3",
   "title": {
    "ja": "ポケットモンスター サン＆ムーン: シーズン3",
@@ -373834,7 +373834,7 @@ window.ANIME_WORKS = [
    "Nobuyuki Hiyama",
    "Akeno Watanabe"
   ],
-  "img": "img/w720.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w720.jpg",
   "originalTitle": "蒼天の拳 Regenesis",
   "title": {
    "ja": "蒼天の拳 REGENESIS",
@@ -373950,7 +373950,7 @@ window.ANIME_WORKS = [
    "Aya Hisakawa",
    "Minori Chihara"
   ],
-  "img": "img/w721.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w721.jpg",
   "originalTitle": "宇宙戦艦ヤマト2199 宇宙戦艦ヤマト2202 愛の戦士たち",
   "title": {
    "ja": "宇宙戦艦ヤマト2199 宇宙戦艦ヤマト2202 愛の戦士たち",
@@ -374158,7 +374158,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Chinatsu Akasaki"
   ],
-  "img": "img/w722.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w722.jpg",
   "originalTitle": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
   "title": {
    "ja": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
@@ -374613,7 +374613,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w723.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w723.jpg",
   "originalTitle": "ルパン三世 シーズン5",
   "title": {
    "ja": "ルパン三世 PART5",
@@ -374944,7 +374944,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Ayane Sakura"
   ],
-  "img": "img/w724.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w724.jpg",
   "originalTitle": "進撃の巨人 シーズン3",
   "title": {
    "ja": "進撃の巨人 シーズン3",
@@ -375775,7 +375775,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w725.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w725.jpg",
   "originalTitle": "アメリカン・ダッド シーズン16",
   "title": {
    "ja": "アメリカン・ダッド シーズン16",
@@ -376239,7 +376239,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Rina Hidaka"
   ],
-  "img": "img/w726.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w726.jpg",
   "originalTitle": "ソードアート・オンライン アリシゼーション War of Underworld",
   "title": {
    "ja": "ソードアート・オンライン アリシゼーション War of Underworld",
@@ -377060,7 +377060,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Aoi Yuki"
   ],
-  "img": "img/w727.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w727.jpg",
   "originalTitle": "七つの大罪 神々の逆鱗",
   "title": {
    "ja": "七つの大罪 神々の逆鱗",
@@ -377821,7 +377821,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w728.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w728.jpg",
   "originalTitle": "食戟のソーマ 神ノ皿",
   "title": {
    "ja": "食戟のソーマ 神ノ皿",
@@ -378572,7 +378572,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w729.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w729.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン4",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン4",
@@ -379623,7 +379623,7 @@ window.ANIME_WORKS = [
    "Miyu Irino",
    "Akio Otsuka"
   ],
-  "img": "img/w730.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w730.jpg",
   "originalTitle": "モブサイコ100 II",
   "title": {
    "ja": "モブサイコ100 II",
@@ -380504,7 +380504,7 @@ window.ANIME_WORKS = [
    "Genesis Rodriguez",
    "Khary Payton"
   ],
-  "img": "img/w731.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w731.jpg",
   "originalTitle": "ベイマックス ザ・シリーズ シーズン2",
   "title": {
    "ja": "ベイマックス ザ・シリーズ シーズン2",
@@ -380947,7 +380947,7 @@ window.ANIME_WORKS = [
    "Ayaka Fukuhara",
    "Karin Nanami"
   ],
-  "img": "img/w732.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w732.jpg",
   "originalTitle": "賭ケグルイ××",
   "title": {
    "ja": "賭ケグルイ××",
@@ -381681,7 +381681,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Rina Hidaka"
   ],
-  "img": "img/w733.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w733.jpg",
   "originalTitle": "盾の勇者の成り上がり シーズン1",
   "title": {
    "ja": "盾の勇者の成り上がり シーズン1",
@@ -382534,7 +382534,7 @@ window.ANIME_WORKS = [
    "Bill Farmer",
    "On Braly"
   ],
-  "img": "img/w734.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w734.jpg",
   "originalTitle": "ふしぎの国 アンフィビア シーズン1",
   "title": {
    "ja": "ふしぎの国 アンフィビア シーズン1",
@@ -382973,7 +382973,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Gen Sato"
   ],
-  "img": "img/w735.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w735.jpg",
   "originalTitle": "Dr.STONE シーズン1",
   "title": {
    "ja": "Dr.STONE シーズン1",
@@ -383911,7 +383911,7 @@ window.ANIME_WORKS = [
    "Constance Marie",
    "Bob Odenkirk"
   ],
-  "img": "img/w736.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w736.jpg",
   "originalTitle": "アンダン ～時を超える者～ シーズン1",
   "title": {
    "ja": "アンダン ～時を超える者～ シーズン1",
@@ -384658,7 +384658,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Kaori Ishihara"
   ],
-  "img": "img/w737.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w737.jpg",
   "originalTitle": "魔王様、リトライ! シーズン1",
   "title": {
    "ja": "魔王様、リトライ! シーズン1",
@@ -385055,7 +385055,7 @@ window.ANIME_WORKS = [
    "Yuto Uemura",
    "Shunsuke Takeuchi"
   ],
-  "img": "img/w738.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w738.jpg",
   "originalTitle": "ヴィンランド・サガ シーズン1",
   "title": {
    "ja": "ヴィンランド・サガ シーズン1",
@@ -386159,7 +386159,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w739.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w739.jpg",
   "originalTitle": "ポケットモンスター: シーズン1",
   "title": {
    "ja": "ポケットモンスター: シーズン1",
@@ -386917,7 +386917,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w740.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w740.jpg",
   "originalTitle": "ワンピース レヴェリー編",
   "title": {
    "ja": "ワンピース レヴェリー編",
@@ -387744,7 +387744,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w741.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w741.jpg",
   "originalTitle": "ワンピース ワノ国編",
   "title": {
    "ja": "ワンピース ワノ国編",
@@ -388571,7 +388571,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Rie Kugimiya"
   ],
-  "img": "img/w742.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w742.jpg",
   "originalTitle": "フルーツバスケット 1st season",
   "title": {
    "ja": "フルーツバスケット 1st season",
@@ -389355,7 +389355,7 @@ window.ANIME_WORKS = [
    "Tomokazu Seki",
    "Takahiro Sakurai"
   ],
-  "img": "img/w743.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w743.jpg",
   "originalTitle": "PSYCHO-PASS サイコパス３",
   "title": {
    "ja": "PSYCHO-PASS サイコパス３",
@@ -390288,7 +390288,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Makoto Furukawa"
   ],
-  "img": "img/w744.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w744.jpg",
   "originalTitle": "ワンパンマン シーズン2",
   "title": {
    "ja": "ワンパンマン シーズン2",
@@ -391099,7 +391099,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w745.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w745.jpg",
   "originalTitle": "鬼滅の刃 竈門炭治郎 立志編",
   "title": {
    "ja": "鬼滅の刃 竈門炭治郎 立志編",
@@ -392109,7 +392109,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w746.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w746.jpg",
   "originalTitle": "アメリカン・ダッド シーズン17",
   "title": {
    "ja": "アメリカン・ダッド シーズン17",
@@ -392575,7 +392575,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Tom Kane"
   ],
-  "img": "img/w747.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w747.jpg",
   "originalTitle": "スター・ウォーズ／クローンウォーズ シーズン7",
   "title": {
    "ja": "スター・ウォーズ／クローンウォーズ シーズン7",
@@ -393036,7 +393036,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w748.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w748.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン11",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン11",
@@ -393493,7 +393493,7 @@ window.ANIME_WORKS = [
    "Yumi Uchiyama",
    "Takuma Terashima"
   ],
-  "img": "img/w749.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w749.jpg",
   "originalTitle": "魔法科高校の劣等生 来訪者編",
   "title": {
    "ja": "魔法科高校の劣等生 来訪者編",
@@ -394150,7 +394150,7 @@ window.ANIME_WORKS = [
    "Satomi Sato",
    "Maaya Uchida"
   ],
-  "img": "img/w750.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w750.jpg",
   "originalTitle": "ご注文はうさぎですか？ BLOOM",
   "title": {
    "ja": "ご注文はうさぎですか？ BLOOM",
@@ -394385,7 +394385,7 @@ window.ANIME_WORKS = [
    "Ayumu Murase",
    "Kaito Ishikawa"
   ],
-  "img": "img/w751.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w751.jpg",
   "originalTitle": "ハイキュー!! TO THE TOP",
   "title": {
    "ja": "ハイキュー!! TO THE TOP",
@@ -395141,7 +395141,7 @@ window.ANIME_WORKS = [
    "Chinatsu Akasaki",
    "Risa Taneda"
   ],
-  "img": "img/w752.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w752.jpg",
   "originalTitle": "食戟のソーマ 豪ノ皿",
   "title": {
    "ja": "食戟のソーマ 豪ノ皿",
@@ -395897,7 +395897,7 @@ window.ANIME_WORKS = [
    "Issei Futamata",
    "Banjo Ginga"
   ],
-  "img": "img/w753.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w753.jpg",
   "originalTitle": "バキ 大擂台賽編",
   "title": {
    "ja": "バキ 大擂台賽編",
@@ -396627,7 +396627,7 @@ window.ANIME_WORKS = [
    "Bill Farmer",
    "On Braly"
   ],
-  "img": "img/w754.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w754.jpg",
   "originalTitle": "ふしぎの国 アンフィビア シーズン2",
   "title": {
    "ja": "ふしぎの国 アンフィビア シーズン2",
@@ -397066,7 +397066,7 @@ window.ANIME_WORKS = [
    "Yoshimasa Hosoya",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w755.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w755.jpg",
   "originalTitle": "ドロヘドロ シーズン1",
   "title": {
    "ja": "ドロヘドロ シーズン1",
@@ -397936,7 +397936,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w756.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w756.jpg",
   "originalTitle": "ポケットモンスター: シーズン2",
   "title": {
    "ja": "ポケットモンスター: シーズン2",
@@ -398694,7 +398694,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Rie Kugimiya"
   ],
-  "img": "img/w757.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w757.jpg",
   "originalTitle": "フルーツバスケット 2nd season",
   "title": {
    "ja": "フルーツバスケット 2nd season",
@@ -399478,7 +399478,7 @@ window.ANIME_WORKS = [
    "Yui Ogura",
    "Ayane Sakura"
   ],
-  "img": "img/w758.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w758.jpg",
   "originalTitle": "マギアレコード 魔法少女まどか☆マギカ外伝 シーズン1",
   "title": {
    "ja": "マギアレコード 魔法少女まどか☆マギカ外伝 シーズン1",
@@ -400121,7 +400121,7 @@ window.ANIME_WORKS = [
    "Natsuki Hanae",
    "Ayane Sakura"
   ],
-  "img": "img/w759.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w759.jpg",
   "originalTitle": "進撃の巨人 The Final Season",
   "title": {
    "ja": "進撃の巨人 The Final Season",
@@ -400952,7 +400952,7 @@ window.ANIME_WORKS = [
    "Ryota Suzuki",
    "Miyu Tomita"
   ],
-  "img": "img/w760.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w760.jpg",
   "originalTitle": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～ かぐや様は告らせたい？〜天才たちの恋愛頭脳戦〜",
   "title": {
    "ja": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～ かぐや様は告らせたい？〜天才たちの恋愛頭脳戦〜",
@@ -401569,7 +401569,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w761.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w761.jpg",
   "originalTitle": "アメリカン・ダッド シーズン18",
   "title": {
    "ja": "アメリカン・ダッド シーズン18",
@@ -402032,7 +402032,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w762.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w762.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン12",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン12",
@@ -402489,7 +402489,7 @@ window.ANIME_WORKS = [
    "Misaki Kuno",
    "Aoi Yuki"
   ],
-  "img": "img/w763.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w763.jpg",
   "originalTitle": "七つの大罪 憤怒の審判",
   "title": {
    "ja": "七つの大罪 憤怒の審判",
@@ -403246,7 +403246,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w764.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w764.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン5",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン5",
@@ -404296,7 +404296,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Kiyono Yasuno"
   ],
-  "img": "img/w765.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w765.jpg",
   "originalTitle": "異世界食堂 2",
   "title": {
    "ja": "異世界食堂 2",
@@ -404899,7 +404899,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Rie Takahashi"
   ],
-  "img": "img/w766.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w766.jpg",
   "originalTitle": "ゆるキャン△ シーズン2",
   "title": {
    "ja": "ゆるキャン△ シーズン2",
@@ -405640,7 +405640,7 @@ window.ANIME_WORKS = [
    "Hiroaki Hirata",
    "Yuki Kaji"
   ],
-  "img": "img/w767.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w767.jpg",
   "originalTitle": "B: The Beginning シーズン2 Succession",
   "title": {
    "ja": "B: The Beginning シーズン2 Succession",
@@ -406378,7 +406378,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Asuna Tomari"
   ],
-  "img": "img/w768.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w768.jpg",
   "originalTitle": "転生したらスライムだった件 season",
   "title": {
    "ja": "転生したらスライムだった件 season",
@@ -407030,7 +407030,7 @@ window.ANIME_WORKS = [
    "Risa Taneda",
    "Maki Kawase"
   ],
-  "img": "img/w769.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w769.jpg",
   "originalTitle": "ゾンビランドサガ リベンジ",
   "title": {
    "ja": "ゾンビランドサガ リベンジ",
@@ -407615,7 +407615,7 @@ window.ANIME_WORKS = [
    "Bill Farmer",
    "On Braly"
   ],
-  "img": "img/w770.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w770.jpg",
   "originalTitle": "ふしぎの国 アンフィビア シーズン3",
   "title": {
    "ja": "ふしぎの国 アンフィビア シーズン3",
@@ -408054,7 +408054,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Gen Sato"
   ],
-  "img": "img/w771.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w771.jpg",
   "originalTitle": "Dr.STONE STONE WARS",
   "title": {
    "ja": "Dr.STONE STONE WARS",
@@ -408992,7 +408992,7 @@ window.ANIME_WORKS = [
    "Sayaka Senbongi",
    "Yuki Ono"
   ],
-  "img": "img/w772.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w772.jpg",
   "originalTitle": "BEASTARS シーズン2",
   "title": {
    "ja": "BEASTARS シーズン2",
@@ -409729,7 +409729,7 @@ window.ANIME_WORKS = [
    "Sandra Oh",
    "J.K. Simmons"
   ],
-  "img": "img/w773.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w773.jpg",
   "originalTitle": "インビンシブル ～無敵のヒーロー～ シーズン1",
   "title": {
    "ja": "インビンシブル ～無敵のヒーロー～ シーズン1",
@@ -410474,7 +410474,7 @@ window.ANIME_WORKS = [
    "Megumi Han",
    "Yumiri Hanamori"
   ],
-  "img": "img/w774.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w774.jpg",
   "originalTitle": "不滅のあなたへ シーズン1",
   "title": {
    "ja": "不滅のあなたへ シーズン1",
@@ -411095,7 +411095,7 @@ window.ANIME_WORKS = [
    "Minami Tanaka",
    "Sayaka Harada"
   ],
-  "img": "img/w775.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w775.jpg",
   "originalTitle": "スライム倒して300年、知らないうちにレベルMAXになってました",
   "title": {
    "ja": "スライム倒して300年、知らないうちにレベルMAXになってました",
@@ -411791,7 +411791,7 @@ window.ANIME_WORKS = [
    "Yumiri Hanamori",
    "Ai Kakuma"
   ],
-  "img": "img/w776.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w776.jpg",
   "originalTitle": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました シーズン1",
   "title": {
    "ja": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました シーズン1",
@@ -412539,7 +412539,7 @@ window.ANIME_WORKS = [
    "Akane Fujita",
    "Yuuki Kuwahara"
   ],
-  "img": "img/w777.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w777.jpg",
   "originalTitle": "精霊幻想記",
   "title": {
    "ja": "精霊幻想記",
@@ -413164,7 +413164,7 @@ window.ANIME_WORKS = [
    "Yusuke Kobayashi",
    "Taku Yashiro"
   ],
-  "img": "img/w778.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w778.jpg",
   "originalTitle": "聖女の魔力は万能です シーズン1",
   "title": {
    "ja": "聖女の魔力は万能です シーズン1",
@@ -413826,7 +413826,7 @@ window.ANIME_WORKS = [
    "Daiki Yamashita",
    "Kenyu Horiuchi"
   ],
-  "img": "img/w779.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w779.jpg",
   "originalTitle": "ポケットモンスター: シーズン3",
   "title": {
    "ja": "ポケットモンスター: シーズン3",
@@ -414585,7 +414585,7 @@ window.ANIME_WORKS = [
    "Nanako Mori",
    "Tatsuhisa Suzuki"
   ],
-  "img": "img/w780.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w780.jpg",
   "originalTitle": "メガロボクス NOMAD",
   "title": {
    "ja": "メガロボクス NOMAD",
@@ -415317,7 +415317,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Rie Kugimiya"
   ],
-  "img": "img/w781.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w781.jpg",
   "originalTitle": "フルーツバスケット The Final",
   "title": {
    "ja": "フルーツバスケット The Final",
@@ -416101,7 +416101,7 @@ window.ANIME_WORKS = [
    "Yui Ogura",
    "Ayane Sakura"
   ],
-  "img": "img/w782.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w782.jpg",
   "originalTitle": "マギアレコード 魔法少女まどか☆マギカ外伝 覚醒前夜",
   "title": {
    "ja": "マギアレコード 魔法少女まどか☆マギカ外伝 覚醒前夜",
@@ -416744,7 +416744,7 @@ window.ANIME_WORKS = [
    "Daisuke Namikawa",
    "Koichi Yamadera"
   ],
-  "img": "img/w783.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w783.jpg",
   "originalTitle": "ルパン三世 シーズン6",
   "title": {
    "ja": "ルパン三世 PART6",
@@ -417074,7 +417074,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w784.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w784.jpg",
   "originalTitle": "鬼滅の刃 無限列車編",
   "title": {
    "ja": "鬼滅の刃 無限列車編",
@@ -418084,7 +418084,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w785.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w785.jpg",
   "originalTitle": "鬼滅の刃 遊郭編",
   "title": {
    "ja": "鬼滅の刃 遊郭編",
@@ -419094,7 +419094,7 @@ window.ANIME_WORKS = [
    "Ai Kayano",
    "Konomi Kohara"
   ],
-  "img": "img/w786.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w786.jpg",
   "originalTitle": "無職転生 ～異世界行ったら本気だす～",
   "title": {
    "ja": "無職転生 ～異世界行ったら本気だす～",
@@ -420008,7 +420008,7 @@ window.ANIME_WORKS = [
    "Yuki Matsuoka",
    "Noriaki Sugiyama"
   ],
-  "img": "img/w787.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w787.jpg",
   "originalTitle": "BLEACH 千年血戦篇",
   "title": {
    "ja": "BLEACH 千年血戦篇",
@@ -420544,7 +420544,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w788.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w788.jpg",
   "originalTitle": "アメリカン・ダッド シーズン19",
   "title": {
    "ja": "アメリカン・ダッド シーズン19",
@@ -421007,7 +421007,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w789.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w789.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン13",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン13",
@@ -421465,7 +421465,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Mariya Ise"
   ],
-  "img": "img/w790.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w790.jpg",
   "originalTitle": "TIGER & BUNNY 2",
   "title": {
    "ja": "TIGER & BUNNY 2",
@@ -422210,7 +422210,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w791.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w791.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 ストーンオーシャン",
   "title": {
    "ja": "ジョジョの奇妙な冒険 ストーンオーシャン",
@@ -423177,7 +423177,7 @@ window.ANIME_WORKS = [
    "Yuki Ono",
    "Hiro Shimono"
   ],
-  "img": "img/w792.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w792.jpg",
   "originalTitle": "はたらく魔王さま！！",
   "title": {
    "ja": "はたらく魔王さま！！",
@@ -423845,7 +423845,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Akeno Watanabe"
   ],
-  "img": "img/w793.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w793.jpg",
   "originalTitle": "オーバーロード Overlord IV",
   "title": {
    "ja": "オーバーロードIV",
@@ -424554,7 +424554,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w794.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w794.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン6",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン6",
@@ -425605,7 +425605,7 @@ window.ANIME_WORKS = [
    "Miyu Irino",
    "Akio Otsuka"
   ],
-  "img": "img/w795.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w795.jpg",
   "originalTitle": "モブサイコ100 III",
   "title": {
    "ja": "モブサイコ100 III",
@@ -426484,7 +426484,7 @@ window.ANIME_WORKS = [
    "Yurika Kubo",
    "Mao Ichimichi"
   ],
-  "img": "img/w796.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w796.jpg",
   "originalTitle": "ようこそ実力至上主義の教室へ Season",
   "title": {
    "ja": "ようこそ実力至上主義の教室へ Season",
@@ -427301,7 +427301,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Rina Hidaka"
   ],
-  "img": "img/w797.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w797.jpg",
   "originalTitle": "盾の勇者の成り上がり シーズン2",
   "title": {
    "ja": "盾の勇者の成り上がり シーズン2",
@@ -428151,7 +428151,7 @@ window.ANIME_WORKS = [
    "Constance Marie",
    "Bob Odenkirk"
   ],
-  "img": "img/w798.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w798.jpg",
   "originalTitle": "アンダン ～時を超える者～ シーズン2",
   "title": {
    "ja": "アンダン ～時を超える者～ シーズン2",
@@ -428897,7 +428897,7 @@ window.ANIME_WORKS = [
    "Hiroaki Miura",
    "Satomi Sato"
   ],
-  "img": "img/w799.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w799.jpg",
   "originalTitle": "聖闘士星矢: Knights of the Zodiac バトル・サンクチュアリ",
   "title": {
    "ja": "聖闘士星矢: Knights of the Zodiac バトル・サンクチュアリ",
@@ -429753,7 +429753,7 @@ window.ANIME_WORKS = [
    "Megumi Han",
    "Yumiri Hanamori"
   ],
-  "img": "img/w800.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w800.jpg",
   "originalTitle": "不滅のあなたへ シーズン2",
   "title": {
    "ja": "不滅のあなたへ シーズン2",
@@ -430374,7 +430374,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Kentaro Tone"
   ],
-  "img": "img/w801.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w801.jpg",
   "originalTitle": "Cyberpunk: Edgerunners サイバーパンク: エッジランナーズ",
   "title": {
    "ja": "Cyberpunk: Edgerunners サイバーパンク: エッジランナーズ",
@@ -431105,7 +431105,7 @@ window.ANIME_WORKS = [
    "Suzuko Mimori",
    "Fairouz Ai"
   ],
-  "img": "img/w802.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w802.jpg",
   "originalTitle": "陰の実力者になりたくて！ シーズン1",
   "title": {
    "ja": "陰の実力者になりたくて！ シーズン1",
@@ -431788,7 +431788,7 @@ window.ANIME_WORKS = [
    "Liam O'Brien",
    "Marisha Ray"
   ],
-  "img": "img/w803.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w803.jpg",
   "originalTitle": "ヴォクス・マキナの伝説 シーズン1",
   "title": {
    "ja": "ヴォクス・マキナの伝説 シーズン1",
@@ -432533,7 +432533,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Kenichi Suzumura"
   ],
-  "img": "img/w804.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w804.jpg",
   "originalTitle": "乙女ゲー世界はモブに厳しい世界です シーズン1",
   "title": {
    "ja": "乙女ゲー世界はモブに厳しい世界です シーズン1",
@@ -433149,7 +433149,7 @@ window.ANIME_WORKS = [
    "Yui Ogura",
    "Ayane Sakura"
   ],
-  "img": "img/w805.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w805.jpg",
   "originalTitle": "マギアレコード 魔法少女まどか☆マギカ外伝 浅き夢の暁",
   "title": {
    "ja": "マギアレコード 魔法少女まどか☆マギカ外伝 浅き夢の暁",
@@ -433790,7 +433790,7 @@ window.ANIME_WORKS = [
    "Miyu Tomita",
    "Mariya Ise"
   ],
-  "img": "img/w806.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w806.jpg",
   "originalTitle": "メイドインアビス 烈日の黄金郷",
   "title": {
    "ja": "メイドインアビス 烈日の黄金郷",
@@ -434163,7 +434163,7 @@ window.ANIME_WORKS = [
    "Ryota Suzuki",
    "Miyu Tomita"
   ],
-  "img": "img/w807.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w807.jpg",
   "originalTitle": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～ かぐや様は告らせたい-ウルトラロマンティック-",
   "title": {
    "ja": "かぐや様は告らせたい～天才たちの恋愛頭脳戦～ かぐや様は告らせたい-ウルトラロマンティック-",
@@ -434781,7 +434781,7 @@ window.ANIME_WORKS = [
    "Tress MacNeille",
    "Maurice LaMarche"
   ],
-  "img": "img/w808.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w808.jpg",
   "originalTitle": "フューチュラマ シーズン8",
   "title": {
    "ja": "フューチュラマ シーズン8",
@@ -435251,7 +435251,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w809.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w809.jpg",
   "originalTitle": "アメリカン・ダッド シーズン20",
   "title": {
    "ja": "アメリカン・ダッド シーズン20",
@@ -435714,7 +435714,7 @@ window.ANIME_WORKS = [
    "Eugene Mirman",
    "Dan Mintz"
   ],
-  "img": "img/w810.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w810.jpg",
   "originalTitle": "ボブズ・バーガーズ シーズン14",
   "title": {
    "ja": "ボブズ・バーガーズ シーズン14",
@@ -436169,7 +436169,7 @@ window.ANIME_WORKS = [
    "Ryohei Kimura",
    "Takuya Eguchi"
   ],
-  "img": "img/w811.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w811.jpg",
   "originalTitle": "『ULTRAMAN』FINALシーズン",
   "title": {
    "ja": "『ULTRAMAN』FINALシーズン",
@@ -436913,7 +436913,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Rina Hidaka"
   ],
-  "img": "img/w812.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w812.jpg",
   "originalTitle": "盾の勇者の成り上がり シーズン3",
   "title": {
    "ja": "盾の勇者の成り上がり シーズン3",
@@ -437765,7 +437765,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Gen Sato"
   ],
-  "img": "img/w813.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w813.jpg",
   "originalTitle": "Dr.STONE NEW WORLD",
   "title": {
    "ja": "Dr.STONE NEW WORLD",
@@ -438700,7 +438700,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Tatsuhisa Suzuki"
   ],
-  "img": "img/w814.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w814.jpg",
   "originalTitle": "ケンガンアシュラ シーズン2",
   "title": {
    "ja": "ケンガンアシュラ シーズン2",
@@ -439426,7 +439426,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Jeffrey Wright"
   ],
-  "img": "img/w815.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w815.jpg",
   "originalTitle": "ホワット・イフ…？ シーズン2",
   "title": {
    "ja": "ホワット・イフ…？ シーズン2",
@@ -439852,7 +439852,7 @@ window.ANIME_WORKS = [
    "Sandra Oh",
    "J.K. Simmons"
   ],
-  "img": "img/w816.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w816.jpg",
   "originalTitle": "インビンシブル ～無敵のヒーロー～ シーズン2",
   "title": {
    "ja": "インビンシブル ～無敵のヒーロー～ シーズン2",
@@ -440594,7 +440594,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Michelle Ang"
   ],
-  "img": "img/w817.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w817.jpg",
   "originalTitle": "スター・ウォーズ：バッド・バッチ シーズン2",
   "title": {
    "ja": "スター・ウォーズ：バッド・バッチ シーズン2",
@@ -441017,7 +441017,7 @@ window.ANIME_WORKS = [
    "Shizuka Itoh",
    "Kazuyuki Okitsu"
   ],
-  "img": "img/w818.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w818.jpg",
   "originalTitle": "極主夫道 シーズン2",
   "title": {
    "ja": "極主夫道 シーズン2",
@@ -441747,7 +441747,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Soma Saito"
   ],
-  "img": "img/w819.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w819.jpg",
   "originalTitle": "終末のワルキューレ Record of Ragnarok II",
   "title": {
    "ja": "終末のワルキューレII",
@@ -442486,7 +442486,7 @@ window.ANIME_WORKS = [
    "Suzuko Mimori",
    "Fairouz Ai"
   ],
-  "img": "img/w820.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w820.jpg",
   "originalTitle": "陰の実力者になりたくて！ シーズン2",
   "title": {
    "ja": "陰の実力者になりたくて！ シーズン2",
@@ -443169,7 +443169,7 @@ window.ANIME_WORKS = [
    "Liam O'Brien",
    "Marisha Ray"
   ],
-  "img": "img/w821.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w821.jpg",
   "originalTitle": "ヴォクス・マキナの伝説 シーズン2",
   "title": {
    "ja": "ヴォクス・マキナの伝説 シーズン2",
@@ -443913,7 +443913,7 @@ window.ANIME_WORKS = [
    "Aya Suzaki",
    "Lynn"
   ],
-  "img": "img/w822.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w822.jpg",
   "originalTitle": "異世界のんびり農家 シーズン1",
   "title": {
    "ja": "異世界のんびり農家 シーズン1",
@@ -444123,7 +444123,7 @@ window.ANIME_WORKS = [
    "Azumi Waki",
    "Kaede Hondo"
   ],
-  "img": "img/w823.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w823.jpg",
   "originalTitle": "冰剣の魔術師が世界を統べる The Iceblade Sorcerer Shall Rule the World",
   "title": {
    "ja": "冰剣の魔術師が世界を統べる",
@@ -444763,7 +444763,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Ai Kayano"
   ],
-  "img": "img/w824.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w824.jpg",
   "originalTitle": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
   "title": {
    "ja": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
@@ -445410,7 +445410,7 @@ window.ANIME_WORKS = [
    "Aya Endo",
    "Minami Tsuda"
   ],
-  "img": "img/w825.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w825.jpg",
   "originalTitle": "魔法使いの嫁 シーズン2",
   "title": {
    "ja": "魔法使いの嫁 シーズン2",
@@ -446109,7 +446109,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w826.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w826.jpg",
   "originalTitle": "鬼滅の刃 刀鍛冶の里編",
   "title": {
    "ja": "鬼滅の刃 刀鍛冶の里編",
@@ -447119,7 +447119,7 @@ window.ANIME_WORKS = [
    "Saori Hayami",
    "Kenichirou Matsuda"
   ],
-  "img": "img/w827.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w827.jpg",
   "originalTitle": "SPY×FAMILY シーズン2",
   "title": {
    "ja": "SPY×FAMILY シーズン2",
@@ -448088,7 +448088,7 @@ window.ANIME_WORKS = [
    "Tress MacNeille",
    "Maurice LaMarche"
   ],
-  "img": "img/w828.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w828.jpg",
   "originalTitle": "フューチュラマ シーズン9",
   "title": {
    "ja": "フューチュラマ シーズン9",
@@ -448558,7 +448558,7 @@ window.ANIME_WORKS = [
    "Scott Grimes",
    "Dee Bradley Baker"
   ],
-  "img": "img/w829.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w829.jpg",
   "originalTitle": "アメリカン・ダッド シーズン21",
   "title": {
    "ja": "アメリカン・ダッド シーズン21",
@@ -449022,7 +449022,7 @@ window.ANIME_WORKS = [
    "Rie Takahashi",
    "Ai Kayano"
   ],
-  "img": "img/w830.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w830.jpg",
   "originalTitle": "この素晴らしい世界に祝福を！ シーズン3",
   "title": {
    "ja": "この素晴らしい世界に祝福を！ シーズン3",
@@ -449685,7 +449685,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w831.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w831.jpg",
   "originalTitle": "僕のヒーローアカデミア シーズン7",
   "title": {
    "ja": "僕のヒーローアカデミア シーズン7",
@@ -450736,7 +450736,7 @@ window.ANIME_WORKS = [
    "Yurika Kubo",
    "Mao Ichimichi"
   ],
-  "img": "img/w832.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w832.jpg",
   "originalTitle": "ようこそ実力至上主義の教室へ Season",
   "title": {
    "ja": "ようこそ実力至上主義の教室へ Season",
@@ -451553,7 +451553,7 @@ window.ANIME_WORKS = [
    "Aki Toyosaki",
    "Rie Takahashi"
   ],
-  "img": "img/w833.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w833.jpg",
   "originalTitle": "ゆるキャン△ シーズン3",
   "title": {
    "ja": "ゆるキャン△ シーズン3",
@@ -452294,7 +452294,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Asuna Tomari"
   ],
-  "img": "img/w834.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w834.jpg",
   "originalTitle": "転生したらスライムだった件 season",
   "title": {
    "ja": "転生したらスライムだった件 season",
@@ -452947,7 +452947,7 @@ window.ANIME_WORKS = [
    "Kenjiro Tsuda",
    "Kaori Ishihara"
   ],
-  "img": "img/w835.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w835.jpg",
   "originalTitle": "魔王様、リトライ! 魔王様、リトライ！Ｒ",
   "title": {
    "ja": "魔王様、リトライ! 魔王様、リトライ！Ｒ",
@@ -453346,7 +453346,7 @@ window.ANIME_WORKS = [
    "Hiroaki Miura",
    "Satomi Sato"
   ],
-  "img": "img/w836.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w836.jpg",
   "originalTitle": "聖闘士星矢: Knights of the Zodiac Battle for Sanctuary Part II",
   "title": {
    "ja": "聖闘士星矢: Knights of the Zodiac バトル・フォー・サンクチュアリ Part II",
@@ -454201,7 +454201,7 @@ window.ANIME_WORKS = [
    "Sayaka Senbongi",
    "Yuki Ono"
   ],
-  "img": "img/w837.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w837.jpg",
   "originalTitle": "BEASTARS ファイナルシーズン",
   "title": {
    "ja": "BEASTARS ファイナルシーズン",
@@ -454941,7 +454941,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Yasuyuki Kase"
   ],
-  "img": "img/w838.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w838.jpg",
   "originalTitle": "GREAT PRETENDER razbliuto",
   "title": {
    "ja": "GREAT PRETENDER razbliuto",
@@ -455672,7 +455672,7 @@ window.ANIME_WORKS = [
   "studio": "Disney Television Animation",
   "director": "ボブス・ガナウェイ",
   "cast": [],
-  "img": "img/w839.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w839.jpg",
   "originalTitle": "モンスターズ・ワーク シーズン2",
   "title": {
    "ja": "モンスターズ・ワーク シーズン2",
@@ -456090,7 +456090,7 @@ window.ANIME_WORKS = [
    "Dee Bradley Baker",
    "Michelle Ang"
   ],
-  "img": "img/w840.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w840.jpg",
   "originalTitle": "スター・ウォーズ：バッド・バッチ シーズン3",
   "title": {
    "ja": "スター・ウォーズ：バッド・バッチ シーズン3",
@@ -456517,7 +456517,7 @@ window.ANIME_WORKS = [
    "Yumiri Hanamori",
    "Ai Kakuma"
   ],
-  "img": "img/w841.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w841.jpg",
   "originalTitle": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました シーズン2",
   "title": {
    "ja": "真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました シーズン2",
@@ -457265,7 +457265,7 @@ window.ANIME_WORKS = [
    "Akane Fujita",
    "Yuuki Kuwahara"
   ],
-  "img": "img/w842.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w842.jpg",
   "originalTitle": "精霊幻想記2",
   "title": {
    "ja": "精霊幻想記2",
@@ -457891,7 +457891,7 @@ window.ANIME_WORKS = [
    "Liam O'Brien",
    "Marisha Ray"
   ],
-  "img": "img/w843.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w843.jpg",
   "originalTitle": "ヴォクス・マキナの伝説 シーズン3",
   "title": {
    "ja": "ヴォクス・マキナの伝説 シーズン3",
@@ -458637,7 +458637,7 @@ window.ANIME_WORKS = [
    "Gary Anthony Williams",
    "Sasheer Zamata"
   ],
-  "img": "img/w844.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w844.jpg",
   "originalTitle": "ムーンガール ＆ デビル・ダイナソー シーズン2",
   "title": {
    "ja": "ムーンガール ＆ デビル・ダイナソー シーズン2",
@@ -459061,7 +459061,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w845.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w845.jpg",
   "originalTitle": "ワンピース エッグヘッド編",
   "title": {
    "ja": "ワンピース エッグヘッド編",
@@ -459885,7 +459885,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Hamish Linklater"
   ],
-  "img": "img/w846.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w846.jpg",
   "originalTitle": "バットマン：マントの戦士 シーズン1",
   "title": {
    "ja": "バットマン：マントの戦士 シーズン1",
@@ -460636,7 +460636,7 @@ window.ANIME_WORKS = [
   "studio": "Marvel Studios",
   "director": "Jake Castorena",
   "cast": [],
-  "img": "img/w847.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w847.jpg",
   "originalTitle": "X-Men '97 シーズン1",
   "title": {
    "ja": "X-Men '97 シーズン1",
@@ -461060,7 +461060,7 @@ window.ANIME_WORKS = [
    "Kazuyuki Okitsu",
    "Chinatsu Akasaki"
   ],
-  "img": "img/w848.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w848.jpg",
   "originalTitle": "ソードアート・オンライン オルタナティブ ガンゲイル・オンラインⅡ",
   "title": {
    "ja": "ソードアート・オンライン オルタナティブ ガンゲイル・オンラインⅡ",
@@ -461516,7 +461516,7 @@ window.ANIME_WORKS = [
    "Maaya Sakamoto",
    "Satsuki Yukino"
   ],
-  "img": "img/w849.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w849.jpg",
   "originalTitle": "化物語 〈物語〉シリーズ オフ&モンスターシーズン",
   "title": {
    "ja": "化物語 〈物語〉シリーズ オフ&モンスターシーズン",
@@ -461819,7 +461819,7 @@ window.ANIME_WORKS = [
    "Hiro Shimono",
    "Yoshitsugu Matsuoka"
   ],
-  "img": "img/w850.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w850.jpg",
   "originalTitle": "鬼滅の刃 柱稽古編",
   "title": {
    "ja": "鬼滅の刃 柱稽古編",
@@ -462830,7 +462830,7 @@ window.ANIME_WORKS = [
    "Tress MacNeille",
    "Maurice LaMarche"
   ],
-  "img": "img/w851.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w851.jpg",
   "originalTitle": "フューチュラマ シーズン10",
   "title": {
    "ja": "フューチュラマ シーズン10",
@@ -463297,7 +463297,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Daiki Yamashita"
   ],
-  "img": "img/w852.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w852.jpg",
   "originalTitle": "僕のヒーローアカデミア FINAL SEASON",
   "title": {
    "ja": "僕のヒーローアカデミア FINAL SEASON",
@@ -464347,7 +464347,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Toa Yukinari"
   ],
-  "img": "img/w853.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w853.jpg",
   "originalTitle": "ぐらんぶる シーズン2",
   "title": {
    "ja": "ぐらんぶる シーズン2",
@@ -464712,7 +464712,7 @@ window.ANIME_WORKS = [
    "Nao Toyama",
    "Atsumi Tanezaki"
   ],
-  "img": "img/w854.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w854.jpg",
   "originalTitle": "青春ブタ野郎はバニーガール先輩の夢を見ない 青春ブタ野郎はサンタクロースの夢を見ない",
   "title": {
    "ja": "青春ブタ野郎はバニーガール先輩の夢を見ない 青春ブタ野郎はサンタクロースの夢を見ない",
@@ -465239,7 +465239,7 @@ window.ANIME_WORKS = [
    "Asami Seto",
    "Rina Hidaka"
   ],
-  "img": "img/w855.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w855.jpg",
   "originalTitle": "盾の勇者の成り上がり シーズン4",
   "title": {
    "ja": "盾の勇者の成り上がり シーズン4",
@@ -466091,7 +466091,7 @@ window.ANIME_WORKS = [
    "Manami Numakura",
    "Gen Sato"
   ],
-  "img": "img/w856.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w856.jpg",
   "originalTitle": "Dr.STONE SCIENCE FUTURE",
   "title": {
    "ja": "Dr.STONE SCIENCE FUTURE",
@@ -467029,7 +467029,7 @@ window.ANIME_WORKS = [
    "Sean Giambrone",
    "Mary Mack"
   ],
-  "img": "img/w857.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w857.jpg",
   "originalTitle": "ソーラー・オポジット シーズン6",
   "title": {
    "ja": "ソーラー・オポジット シーズン6",
@@ -467804,7 +467804,7 @@ window.ANIME_WORKS = [
    "Sandra Oh",
    "J.K. Simmons"
   ],
-  "img": "img/w858.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w858.jpg",
   "originalTitle": "インビンシブル ～無敵のヒーロー～ シーズン3",
   "title": {
    "ja": "インビンシブル ～無敵のヒーロー～ シーズン3",
@@ -468549,7 +468549,7 @@ window.ANIME_WORKS = [
    "Megumi Han",
    "Yumiri Hanamori"
   ],
-  "img": "img/w859.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w859.jpg",
   "originalTitle": "不滅のあなたへ シーズン3",
   "title": {
    "ja": "不滅のあなたへ シーズン3",
@@ -469170,7 +469170,7 @@ window.ANIME_WORKS = [
    "Minami Tanaka",
    "Sayaka Harada"
   ],
-  "img": "img/w860.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w860.jpg",
   "originalTitle": "スライム倒して300年、知らないうちにレベルMAXになってました ～そのに～",
   "title": {
    "ja": "スライム倒して300年、知らないうちにレベルMAXになってました ～そのに～",
@@ -469865,7 +469865,7 @@ window.ANIME_WORKS = [
    "Junichi Suwabe",
    "Soma Saito"
   ],
-  "img": "img/w861.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w861.jpg",
   "originalTitle": "終末のワルキューレⅢ",
   "title": {
    "ja": "終末のワルキューレⅢ",
@@ -470600,7 +470600,7 @@ window.ANIME_WORKS = [
    "Gen Sato",
    "Sora Amamiya"
   ],
-  "img": "img/w862.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w862.jpg",
   "originalTitle": "よふかしのうた シーズン2",
   "title": {
    "ja": "よふかしのうた シーズン2",
@@ -471134,7 +471134,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Ai Kayano"
   ],
-  "img": "img/w863.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w863.jpg",
   "originalTitle": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
   "title": {
    "ja": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
@@ -471781,7 +471781,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Saya Aizawa"
   ],
-  "img": "img/w864.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w864.jpg",
   "originalTitle": "クレバテス-魔獣の王と赤子と屍の勇者-",
   "title": {
    "ja": "クレバテス-魔獣の王と赤子と屍の勇者-",
@@ -472143,7 +472143,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Makoto Furukawa"
   ],
-  "img": "img/w865.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w865.jpg",
   "originalTitle": "ワンパンマン 第3期",
   "title": {
    "ja": "ワンパンマン 第3期",
@@ -472954,7 +472954,7 @@ window.ANIME_WORKS = [
    "Saori Hayami",
    "Kenichirou Matsuda"
   ],
-  "img": "img/w866.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w866.jpg",
   "originalTitle": "SPY×FAMILY シーズン3",
   "title": {
    "ja": "SPY×FAMILY シーズン3",
@@ -473923,7 +473923,7 @@ window.ANIME_WORKS = [
    "Kenta Miyake",
    "Tomokazu Sugita"
   ],
-  "img": "img/w867.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w867.jpg",
   "originalTitle": "ジョジョの奇妙な冒険 スティール・ボール・ラン",
   "title": {
    "ja": "ジョジョの奇妙な冒険 スティール・ボール・ラン",
@@ -474889,7 +474889,7 @@ window.ANIME_WORKS = [
    "Yurika Kubo",
    "Mao Ichimichi"
   ],
-  "img": "img/w868.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w868.jpg",
   "originalTitle": "ようこそ実力至上主義の教室へ Season 2年生編1学期",
   "title": {
    "ja": "ようこそ実力至上主義の教室へ Season 2年生編1学期",
@@ -475706,7 +475706,7 @@ window.ANIME_WORKS = [
    "Kana Asumi",
    "Toa Yukinari"
   ],
-  "img": "img/w869.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w869.jpg",
   "originalTitle": "ぐらんぶる シーズン3",
   "title": {
    "ja": "ぐらんぶる シーズン3",
@@ -476072,7 +476072,7 @@ window.ANIME_WORKS = [
    "Hochu Otsuka",
    "Asuna Tomari"
   ],
-  "img": "img/w870.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w870.jpg",
   "originalTitle": "転生したらスライムだった件 season",
   "title": {
    "ja": "転生したらスライムだった件 season",
@@ -476724,7 +476724,7 @@ window.ANIME_WORKS = [
    "Akari Kito",
    "Kentaro Tone"
   ],
-  "img": "img/w871.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w871.jpg",
   "originalTitle": "Cyberpunk: Edgerunners 2",
   "title": {
    "ja": "Cyberpunk: Edgerunners 2",
@@ -477454,7 +477454,7 @@ window.ANIME_WORKS = [
    "Jo Marie Payton",
    "Karen Malina White"
   ],
-  "img": "img/w872.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w872.jpg",
   "originalTitle": "全力！プラウドファミリー シーズン4",
   "title": {
    "ja": "全力！プラウドファミリー シーズン4",
@@ -477874,7 +477874,7 @@ window.ANIME_WORKS = [
    "Ayane Sakura",
    "Kenichi Suzumura"
   ],
-  "img": "img/w873.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w873.jpg",
   "originalTitle": "乙女ゲー世界はモブに厳しい世界です2",
   "title": {
    "ja": "乙女ゲー世界はモブに厳しい世界です2",
@@ -478488,7 +478488,7 @@ window.ANIME_WORKS = [
    "Aya Suzaki",
    "Lynn"
   ],
-  "img": "img/w874.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w874.jpg",
   "originalTitle": "異世界のんびり農家2",
   "title": {
    "ja": "異世界のんびり農家2",
@@ -478698,7 +478698,7 @@ window.ANIME_WORKS = [
    "Azumi Waki",
    "Kaede Hondo"
   ],
-  "img": "img/w875.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w875.jpg",
   "originalTitle": "冰剣の魔術師が世界を統べるⅡ",
   "title": {
    "ja": "冰剣の魔術師が世界を統べるⅡ",
@@ -479338,7 +479338,7 @@ window.ANIME_WORKS = [
    "Kazuya Nakai",
    "Ai Kayano"
   ],
-  "img": "img/w876.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w876.jpg",
   "originalTitle": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
   "title": {
    "ja": "自動販売機に生まれ変わった俺は迷宮を彷徨う season",
@@ -479985,7 +479985,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w877.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w877.jpg",
   "originalTitle": "ワンピース Elbaph",
   "title": {
    "ja": "ワンピース エルバフ編",
@@ -480808,7 +480808,7 @@ window.ANIME_WORKS = [
    "Natsumi Haruse",
    "Takeo Otsuka"
   ],
-  "img": "img/w878.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w878.jpg",
   "originalTitle": "メダリスト 第2期",
   "title": {
    "ja": "メダリスト 第2期",
@@ -481233,7 +481233,7 @@ window.ANIME_WORKS = [
   "cast": [
    "Hudson Thames"
   ],
-  "img": "img/w879.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w879.jpg",
   "originalTitle": "スパイダーマン：フレンドリー・ネイバーフッド シーズン2",
   "title": {
    "ja": "スパイダーマン：フレンドリー・ネイバーフッド シーズン2",
@@ -481317,7 +481317,7 @@ window.ANIME_WORKS = [
    "Kotono Mitsuishi",
    "Ryotaro Okiayu"
   ],
-  "img": "img/w880.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w880.jpg",
   "originalTitle": "僕とロボコ",
   "title": {
    "ja": "僕とロボコ",
@@ -481940,7 +481940,7 @@ window.ANIME_WORKS = [
    "Sumire Uesaka",
    "Masako Nozawa"
   ],
-  "img": "img/w881.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w881.jpg",
   "originalTitle": "劇場版『僕とロボコ』",
   "title": {
    "ja": "劇場版 僕とロボコ",
@@ -482272,7 +482272,7 @@ window.ANIME_WORKS = [
    "Yuhko Kaida",
    "Wataru Takagi"
   ],
-  "img": "img/w882.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w882.jpg",
   "originalTitle": "ヒストリエ",
   "title": {
    "ja": "ヒストリエ",
@@ -482334,7 +482334,7 @@ window.ANIME_WORKS = [
    "Kappei Yamaguchi",
    "Hiroaki Hirata"
   ],
-  "img": "img/w883.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w883.jpg",
   "originalTitle": "THE ONE PIECE",
   "title": {
    "ja": "THE ONE PIECE",
@@ -482397,7 +482397,7 @@ window.ANIME_WORKS = [
    "Yuichi Nakamura",
    "Hiromu Mineta"
   ],
-  "img": "img/w884.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w884.jpg",
   "originalTitle": "スピリットサークル",
   "title": {
    "ja": "スピリットサークル",
@@ -482459,7 +482459,7 @@ window.ANIME_WORKS = [
    "Roy Atwell",
    "Pinto Colvig"
   ],
-  "img": "img/w885.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w885.jpg",
   "originalTitle": "Snow White and the Seven Dwarfs",
   "title": {
    "ja": "白雪姫",
@@ -483232,7 +483232,7 @@ window.ANIME_WORKS = [
    "Evelyn Venable",
    "Walter Catlett"
   ],
-  "img": "img/w886.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w886.jpg",
   "originalTitle": "Pinocchio",
   "title": {
    "ja": "ピノキオ",
@@ -484320,7 +484320,7 @@ window.ANIME_WORKS = [
    "Julietta Novis",
    "Leopold Stokowski"
   ],
-  "img": "img/w887.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w887.jpg",
   "originalTitle": "Fantasia",
   "title": {
    "ja": "ファンタジア",
@@ -485058,7 +485058,7 @@ window.ANIME_WORKS = [
    "Sarah Selby",
    "Noreen Gammill"
   ],
-  "img": "img/w888.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w888.jpg",
   "originalTitle": "Dumbo",
   "title": {
    "ja": "ダンボ",
@@ -485893,7 +485893,7 @@ window.ANIME_WORKS = [
    "Cammie King",
    "Will Wright"
   ],
-  "img": "img/w889.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w889.jpg",
   "originalTitle": "Bambi",
   "title": {
    "ja": "バンビ",
@@ -486692,7 +486692,7 @@ window.ANIME_WORKS = [
    "Claire Du Brey",
    "Rhoda Williams"
   ],
-  "img": "img/w890.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w890.jpg",
   "originalTitle": "Cinderella",
   "title": {
    "ja": "シンデレラ",
@@ -487510,7 +487510,7 @@ window.ANIME_WORKS = [
    "Sterling Holloway",
    "Jerry Colonna"
   ],
-  "img": "img/w891.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w891.jpg",
   "originalTitle": "Alice in Wonderland",
   "title": {
    "ja": "ふしぎの国のアリス",
@@ -488315,7 +488315,7 @@ window.ANIME_WORKS = [
    "Bill Thompson",
    "Heather Angel"
   ],
-  "img": "img/w892.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w892.jpg",
   "originalTitle": "Peter Pan",
   "title": {
    "ja": "ピーター・パン",
@@ -489195,7 +489195,7 @@ window.ANIME_WORKS = [
    "Bill Thompson",
    "Bill Baucom"
   ],
-  "img": "img/w893.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w893.jpg",
   "originalTitle": "Lady and the Tramp",
   "title": {
    "ja": "わんわん物語",
@@ -489982,7 +489982,7 @@ window.ANIME_WORKS = [
    "Verna Felton",
    "Barbara Luddy"
   ],
-  "img": "img/w894.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w894.jpg",
   "originalTitle": "Sleeping Beauty",
   "title": {
    "ja": "眠れる森の美女",
@@ -490730,7 +490730,7 @@ window.ANIME_WORKS = [
    "Martha Wentworth",
    "Ben Wright"
   ],
-  "img": "img/w895.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w895.jpg",
   "originalTitle": "One Hundred and One Dalmatians",
   "title": {
    "ja": "101匹わんちゃん",
@@ -491505,7 +491505,7 @@ window.ANIME_WORKS = [
    "George Sanders",
    "Sterling Holloway"
   ],
-  "img": "img/w896.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w896.jpg",
   "originalTitle": "The Jungle Book",
   "title": {
    "ja": "ジャングル・ブック",
@@ -492277,7 +492277,7 @@ window.ANIME_WORKS = [
    "Christopher Daniel Barnes",
    "Kenneth Mars"
   ],
-  "img": "img/w897.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w897.jpg",
   "originalTitle": "The Little Mermaid",
   "title": {
    "ja": "リトル・マーメイド",
@@ -493074,7 +493074,7 @@ window.ANIME_WORKS = [
    "Jerry Orbach",
    "David Ogden Stiers"
   ],
-  "img": "img/w898.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w898.jpg",
   "originalTitle": "Beauty and the Beast",
   "title": {
    "ja": "美女と野獣",
@@ -494255,7 +494255,7 @@ window.ANIME_WORKS = [
    "Jonathan Freeman",
    "Gilbert Gottfried"
   ],
-  "img": "img/w899.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w899.jpg",
   "originalTitle": "Aladdin",
   "title": {
    "ja": "アラジン",
@@ -495076,7 +495076,7 @@ window.ANIME_WORKS = [
    "Nathan Lane",
    "Ernie Sabella"
   ],
-  "img": "img/w900.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w900.jpg",
   "originalTitle": "The Lion King",
   "title": {
    "ja": "ライオン・キング",
@@ -495895,7 +495895,7 @@ window.ANIME_WORKS = [
    "Jim Varney",
    "Wallace Shawn"
   ],
-  "img": "img/w901.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w901.jpg",
   "originalTitle": "Toy Story",
   "title": {
    "ja": "トイ・ストーリー",
@@ -496795,7 +496795,7 @@ window.ANIME_WORKS = [
    "Tony Jay",
    "Charles Kimbrough"
   ],
-  "img": "img/w902.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w902.jpg",
   "originalTitle": "The Hunchback of Notre Dame",
   "title": {
    "ja": "ノートルダムの鐘",
@@ -497611,7 +497611,7 @@ window.ANIME_WORKS = [
    "Miguel Ferrer",
    "Harvey Fierstein"
   ],
-  "img": "img/w903.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w903.jpg",
   "originalTitle": "Mulan",
   "title": {
    "ja": "ムーラン",
@@ -498471,7 +498471,7 @@ window.ANIME_WORKS = [
    "Alex D. Linz",
    "Rosie O'Donnell"
   ],
-  "img": "img/w904.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w904.jpg",
   "originalTitle": "Tarzan",
   "title": {
    "ja": "ターザン",
@@ -499271,7 +499271,7 @@ window.ANIME_WORKS = [
    "Steve Buscemi",
    "James Coburn"
   ],
-  "img": "img/w905.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w905.jpg",
   "originalTitle": "Monsters, Inc.",
   "title": {
    "ja": "モンスターズ・インク",
@@ -500151,7 +500151,7 @@ window.ANIME_WORKS = [
    "David Ogden Stiers",
    "Kevin McDonald"
   ],
-  "img": "img/w906.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w906.jpg",
   "originalTitle": "Lilo & Stitch",
   "title": {
    "ja": "リロ・アンド・スティッチ",
@@ -500942,7 +500942,7 @@ window.ANIME_WORKS = [
    "Willem Dafoe",
    "Geoffrey Rush"
   ],
-  "img": "img/w907.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w907.jpg",
   "originalTitle": "Finding Nemo",
   "title": {
    "ja": "ファインディング・ニモ",
@@ -501821,7 +501821,7 @@ window.ANIME_WORKS = [
    "Spencer Fox",
    "Jason Lee"
   ],
-  "img": "img/w908.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w908.jpg",
   "originalTitle": "The Incredibles",
   "title": {
    "ja": "Mr.インクレディブル",
@@ -502703,7 +502703,7 @@ window.ANIME_WORKS = [
    "Brian Dennehy",
    "Peter Sohn"
   ],
-  "img": "img/w909.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w909.jpg",
   "originalTitle": "Ratatouille",
   "title": {
    "ja": "レミーのおいしいレストラン",
@@ -503583,7 +503583,7 @@ window.ANIME_WORKS = [
    "Fred Willard",
    "John Ratzenberger"
   ],
-  "img": "img/w910.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w910.jpg",
   "originalTitle": "WALL·E",
   "title": {
    "ja": "ウォーリー",
@@ -504459,7 +504459,7 @@ window.ANIME_WORKS = [
    "Bob Peterson",
    "Delroy Lindo"
   ],
-  "img": "img/w911.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w911.jpg",
   "originalTitle": "Up",
   "title": {
    "ja": "カールじいさんの空飛ぶ家",
@@ -505339,7 +505339,7 @@ window.ANIME_WORKS = [
    "Ron Perlman",
    "M.C. Gainey"
   ],
-  "img": "img/w912.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w912.jpg",
   "originalTitle": "Tangled",
   "title": {
    "ja": "塔の上のラプンツェル",
@@ -506188,7 +506188,7 @@ window.ANIME_WORKS = [
    "Don Rickles",
    "Wallace Shawn"
   ],
-  "img": "img/w913.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w913.jpg",
   "originalTitle": "Toy Story 3",
   "title": {
    "ja": "トイ・ストーリー3",
@@ -507096,7 +507096,7 @@ window.ANIME_WORKS = [
    "Jane Lynch",
    "Alan Tudyk"
   ],
-  "img": "img/w914.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w914.jpg",
   "originalTitle": "Wreck-It Ralph",
   "title": {
    "ja": "シュガー・ラッシュ",
@@ -507930,7 +507930,7 @@ window.ANIME_WORKS = [
    "Josh Gad",
    "Santino Fontana"
   ],
-  "img": "img/w915.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w915.jpg",
   "originalTitle": "Frozen",
   "title": {
    "ja": "アナと雪の女王",
@@ -508829,7 +508829,7 @@ window.ANIME_WORKS = [
    "T.J. Miller",
    "Jamie Chung"
   ],
-  "img": "img/w916.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w916.jpg",
   "originalTitle": "Big Hero 6",
   "title": {
    "ja": "ベイマックス",
@@ -509680,7 +509680,7 @@ window.ANIME_WORKS = [
    "Bill Hader",
    "Lewis Black"
   ],
-  "img": "img/w917.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w917.jpg",
   "originalTitle": "Inside Out",
   "title": {
    "ja": "インサイド・ヘッド",
@@ -510534,7 +510534,7 @@ window.ANIME_WORKS = [
    "Jenny Slate",
    "Nate Torrence"
   ],
-  "img": "img/w918.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w918.jpg",
   "originalTitle": "Zootopia",
   "title": {
    "ja": "ズートピア",
@@ -511377,7 +511377,7 @@ window.ANIME_WORKS = [
    "Temuera Morrison",
    "Jemaine Clement"
   ],
-  "img": "img/w919.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w919.jpg",
   "originalTitle": "Moana",
   "title": {
    "ja": "モアナと伝説の海",
@@ -512232,7 +512232,7 @@ window.ANIME_WORKS = [
    "Alanna Ubach",
    "Renée Victor"
   ],
-  "img": "img/w920.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w920.jpg",
   "originalTitle": "Coco",
   "title": {
    "ja": "リメンバー・ミー",
@@ -513061,7 +513061,7 @@ window.ANIME_WORKS = [
    "Tony Hale",
    "Keegan-Michael Key"
   ],
-  "img": "img/w921.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w921.jpg",
   "originalTitle": "Toy Story 4",
   "title": {
    "ja": "トイ・ストーリー4",
@@ -513907,7 +513907,7 @@ window.ANIME_WORKS = [
    "Rachel House",
    "Alice Braga"
   ],
-  "img": "img/w922.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w922.jpg",
   "originalTitle": "Soul",
   "title": {
    "ja": "ソウルフル・ワールド",
@@ -514662,7 +514662,7 @@ window.ANIME_WORKS = [
    "Mauro Castillo",
    "Jess Darrow"
   ],
-  "img": "img/w923.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w923.jpg",
   "originalTitle": "Encanto",
   "title": {
    "ja": "ミラベルと魔法だらけの家",
@@ -515491,7 +515491,7 @@ window.ANIME_WORKS = [
    "Hyein Park",
    "Maitreyi Ramakrishnan"
   ],
-  "img": "img/w924.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w924.jpg",
   "originalTitle": "Turning Red",
   "title": {
    "ja": "私ときどきレッサーパンダ",
@@ -516184,7 +516184,7 @@ window.ANIME_WORKS = [
    "Shila Ommi",
    "Wendi McLendon-Covey"
   ],
-  "img": "img/w925.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w925.jpg",
   "originalTitle": "Elemental",
   "title": {
    "ja": "マイ・エレメント",

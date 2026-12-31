@@ -9,7 +9,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1963,
   "composer": "高井達雄",
-  "img": "img/w1.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w1.jpg",
   "note": {
    "ja": "1963年放送開始のTVアニメOP。作詞・谷川俊太郎、作曲・高井達雄は手塚治虫公式サイトにも明記。",
    "en": "Opening theme of the TV anime that began airing in 1963. Lyrics by Shuntarō Tanikawa and music by Tatsuo Takai are also clearly stated on Osamu Tezuka's official website.",
@@ -45,7 +45,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1963,
   "composer": "",
-  "img": "img/w2.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w2.jpg",
   "note": {
    "ja": "1963年放送開始のTVアニメ主題歌。歌唱は西六郷少年少女合唱団。作曲者は未確認。",
    "en": "Theme song of the TV anime that began airing in 1963. Sung by the Nishirokugo Boys and Girls Choir. The composer has not been confirmed.",
@@ -81,7 +81,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1968,
   "composer": "いずみたく",
-  "img": "img/s3.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s3.jpg",
   "note": {
    "ja": "1968年放送開始の第1期TVアニメOP。作曲・いずみたく、歌・熊倉一雄は定番クレジット。",
    "en": "Opening theme of the first TV anime series that began airing in 1968. Music by Taku Izumi and vocals by Kazuo Kumakura are the standard credits.",
@@ -117,7 +117,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1970,
   "composer": "八木正生",
-  "img": "img/w5.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w5.jpg",
   "note": {
    "ja": "1970年放送開始のTVアニメOPとして尾藤イサオ歌唱で知られる。作曲・八木正生。",
    "en": "Known as the opening theme of the TV anime that began airing in 1970, sung by Isao Bitoh. Music by Masao Yagi.",
@@ -153,7 +153,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1972,
   "composer": "都倉俊一",
-  "img": "img/w9.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w9.jpg",
   "note": {
    "ja": "1972年放送開始のTVアニメOP。作曲・都倉俊一は各種クレジットで確認できる。",
    "en": "Opening theme of the TV anime that began airing in 1972. The composer, Shunichi Tokura, can be confirmed in various credits.",
@@ -189,7 +189,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1972,
   "composer": "渡辺宙明",
-  "img": "img/w7.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w7.jpg",
   "note": {
    "ja": "1972年放送開始のTVアニメOP。作曲・渡辺宙明、歌・水木一郎。",
    "en": "Opening theme of the TV anime that began airing in 1972. Music by Chumei Watanabe, vocals by Ichiro Mizuki.",
@@ -225,7 +225,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1972,
   "composer": "",
-  "img": "img/w8.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w8.jpg",
   "note": {
    "ja": "1972年放送開始のTVアニメ後期OPとして子門真人歌唱で定着。作曲者は未確認。",
    "en": "Established as the later opening theme of the TV anime that began airing in 1972, sung by Masato Shimon. The composer has not been confirmed.",
@@ -261,7 +261,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1974,
   "composer": "宮川泰",
-  "img": "img/w11.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w11.jpg",
   "note": {
    "ja": "1974年放送開始のTVアニメOP。作曲・宮川泰、歌・ささきいさお。",
    "en": "Opening theme of the TV anime that began airing in 1974. Music by Yasushi Miyagawa, vocals by Isao Sasaki.",
@@ -297,7 +297,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1974,
   "composer": "",
-  "img": "img/w12.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w12.jpg",
   "note": {
    "ja": "1974年放送開始のTVアニメOP。歌・大杉久美子。作曲者は未確認。",
    "en": "Opening theme of the TV anime that began airing in 1974. Vocals by Kumiko Osugi. The composer has not been confirmed.",
@@ -333,7 +333,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1976,
   "composer": "",
-  "img": "img/s10.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s10.jpg",
   "note": {
    "ja": "1976年放送開始のTVアニメOP。歌・堀江美都子。作曲者は未確認。",
    "en": "Opening theme of the TV anime that began airing in 1976. Vocals by Mitsuko Horie. The composer has not been confirmed.",
@@ -369,7 +369,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1979,
   "composer": "タケカワユキヒデ",
-  "img": "img/w16.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w16.jpg",
   "note": {
    "ja": "1979年公開の劇場版主題歌。ゴダイゴ歌唱、ヒットシングルとして知られる。",
    "en": "Theme song of the theatrical film released in 1979. Sung by Godiego, known as a hit single.",
@@ -405,7 +405,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1979,
   "composer": "馬飼野康二",
-  "img": "img/w17.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w17.jpg",
   "note": {
    "ja": "1979年放送開始のTVアニメOP。歌・鈴木宏子、作曲・馬飼野康二。",
    "en": "Opening theme of the TV anime that began airing in 1979. Vocals by Hiroko Suzuki, music by Koji Makaino.",
@@ -441,7 +441,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1979,
   "composer": "渡辺岳夫",
-  "img": "img/w18.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w18.jpg",
   "note": {
    "ja": "1979年放送開始のTVアニメOP。歌・池田鴻、作曲・渡辺岳夫。",
    "en": "Opening theme of the TV anime that began airing in 1979. Vocals by Ko Ikeda, music by Takeo Watanabe.",
@@ -477,7 +477,7 @@ window.ANIME_SONGS = [
   "kind": "BGM",
   "year": 1977,
   "composer": "大野雄二",
-  "img": "img/w6.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w6.jpg",
   "note": {
    "ja": "1977年のTV第2期で大野雄二が手がけたテーマ。インストゥルメンタル版が広く知られる。",
    "en": "The theme created by Yuji Ohno for the second TV series in 1977. The instrumental version is widely known.",
@@ -513,7 +513,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1981,
   "composer": "小林泉美",
-  "img": "img/w19.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w19.jpg",
   "note": {
    "ja": "1981年放送開始のTVアニメOP。歌・松谷祐子、作曲・小林泉美。",
    "en": "Opening theme of the TV anime that began airing in 1981. Vocals by Yuko Matsutani, music by Izumi Kobayashi.",
@@ -549,7 +549,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1984,
   "composer": "加藤和彦",
-  "img": "img/w20.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w20.jpg",
   "note": {
    "ja": "1984年6月5日発売の飯島真理のシングル、オリコン最高7位。作詞・安井かずみ、作曲・加藤和彦。",
    "en": "Mari Iijima's single released on June 5, 1984, reaching No. 7 on the Oricon chart. Lyrics by Kazumi Yasui, music by Kazuhiko Kato.",
@@ -585,7 +585,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1984,
   "composer": "",
-  "img": "img/w22.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w22.jpg",
   "note": {
    "ja": "1984年放送開始のTVアニメOP。クリスタルキング歌唱。作曲者は未確認。",
    "en": "Opening theme of the TV anime that began airing in 1984. Sung by Crystal King. The composer has not been confirmed.",
@@ -621,7 +621,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1986,
   "composer": "松澤浩明・山田信夫",
-  "img": "img/w24.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w24.jpg",
   "note": {
    "ja": "1986年10月21日発売のMAKE-UPのシングル。作曲・松澤浩明、山田信夫は東映公式でも確認できる。",
    "en": "MAKE-UP's single released on October 21, 1986. The music by Hiroaki Matsuzawa and Nobuo Yamada can also be confirmed on Toei's official site.",
@@ -657,7 +657,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 1987,
   "composer": "小室哲哉",
-  "img": "img/w25.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w25.jpg",
   "note": {
    "ja": "1987年放送のTVアニメED。TM NETWORK歌唱、後に多数のバージョンが作られた。作曲・小室哲哉。",
    "en": "Ending theme of the TV anime broadcast in 1987. Sung by TM NETWORK, with many versions made later. Music by Tetsuya Komuro.",
@@ -693,7 +693,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1986,
   "composer": "",
-  "img": "img/w23.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w23.jpg",
   "note": {
    "ja": "1986年放送開始のTVアニメ初代OP。歌・高橋洋明。作曲者は未確認。",
    "en": "The first opening theme of the TV anime that began airing in 1986. Vocals by Hiroaki Takahashi. The composer has not been confirmed.",
@@ -729,7 +729,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1989,
   "composer": "池毅",
-  "img": "img/w27.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w27.jpg",
   "note": {
    "ja": "1989年放送開始のTVアニメ初代OP。歌・影山ヒロノブ、作曲・池毅。",
    "en": "The first opening theme of the TV anime that began airing in 1989. Vocals by Hironobu Kageyama, music by Takeshi Ike.",
@@ -765,7 +765,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1985,
   "composer": "芹澤廣明",
-  "img": "img/s22.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s22.jpg",
   "note": {
    "ja": "1985年放送開始のTVアニメOP。岩崎良美歌唱、作曲・芹澤廣明。",
    "en": "Opening theme of the TV anime that began airing in 1985. Sung by Yoshimi Iwasaki, music by Hiroaki Serizawa.",
@@ -801,7 +801,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1992,
   "composer": "",
-  "img": "img/w29.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w29.jpg",
   "note": {
    "ja": "1992年放送開始のTVアニメOP。DALI歌唱。作曲者は未確認。",
    "en": "Opening theme of the TV anime that began airing in 1992. Sung by DALI. The composer has not been confirmed.",
@@ -837,7 +837,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1992,
   "composer": "馬渡松子",
-  "img": "img/w28.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w28.jpg",
   "note": {
    "ja": "1992年放送開始のTVアニメOPで全期間を通して使われた。歌・作曲・馬渡松子。",
    "en": "Opening theme of the TV anime that began airing in 1992, used throughout its entire run. Vocals and music by Matsuko Mawatari.",
@@ -873,7 +873,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1994,
   "composer": "田村直美・石川寛門",
-  "img": "img/s25.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s25.jpg",
   "note": {
    "ja": "1994年放送開始のTVアニメOP。田村直美のシングルとして大ヒットした。",
    "en": "Opening theme of the TV anime that began airing in 1994. It became a major hit as a single by Naomi Tamura.",
@@ -909,7 +909,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1993,
   "composer": "",
-  "img": "img/w30.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w30.jpg",
   "note": {
    "ja": "1993年放送開始のTVアニメ初代OP。BAAD歌唱。作曲者は未確認。",
    "en": "The first opening theme of the TV anime that began airing in 1993. Sung by BAAD. The composer has not been confirmed.",
@@ -945,7 +945,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 1994,
   "composer": "織田哲郎",
-  "img": "img/w30.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w30.jpg",
   "note": {
    "ja": "1994年にTVアニメEDとして使用。WANDS歌唱、作曲・織田哲郎、ミリオンセラーとして知られる。",
    "en": "Used as the ending theme of the TV anime in 1994. Sung by WANDS, music by Tetsuro Oda, known as a million seller.",
@@ -981,7 +981,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1995,
   "composer": "佐藤英敏",
-  "img": "img/w31.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w31.jpg",
   "note": {
    "ja": "1995年10月25日発売の高橋洋子のシングル。作詞・及川眠子、作曲・佐藤英敏、編曲・大森俊之。",
    "en": "Yoko Takahashi's single released on October 25, 1995. Lyrics by Neko Oikawa, music by Hidetoshi Sato, arrangement by Toshiyuki Omori.",
@@ -1017,7 +1017,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1997,
   "composer": "大森俊之",
-  "img": "img/w31.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w31.jpg",
   "note": {
    "ja": "1997年公開の劇場版主題歌として発売された高橋洋子のシングル。作曲・大森俊之。",
    "en": "Yoko Takahashi's single released as the theme song of the theatrical film released in 1997. Music by Toshiyuki Omori.",
@@ -1053,7 +1053,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 1995,
   "composer": "Bart Howard",
-  "img": "img/w31.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w31.jpg",
   "note": {
    "ja": "1954年のスタンダード曲（作曲Bart Howard）。エヴァ版はCLAIRE歌唱でEDに使用され、1995年の両A面シングルにも収録。",
    "en": "A standard song from 1954 (music by Bart Howard). The Evangelion version was used as the ending theme, sung by CLAIRE, and was also included on the 1995 double A-side single.",
@@ -1089,7 +1089,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1995,
   "composer": "John Denver・Bill Danoff・Taffy Nivert",
-  "img": "img/w92.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w92.jpg",
   "note": {
    "ja": "原曲はJohn Denverの1971年曲。1995年公開の映画で本名陽子が日本語版を歌唱。作曲はJohn Denver、Bill Danoff、Taffy Nivertの共作クレジットで知られる。",
    "en": "The original song is John Denver's 1971 song. Yoko Honna sang the Japanese version in the film released in 1995. The music is known by the joint credit of John Denver, Bill Danoff, and Taffy Nivert.",
@@ -1125,7 +1125,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1997,
   "composer": "久石譲",
-  "img": "img/w94.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w94.jpg",
   "note": {
    "ja": "1997年公開の映画主題歌。作曲・久石譲、歌・米良美一（カウンターテナー）。",
    "en": "Theme song of the film released in 1997. Music by Joe Hisaishi, vocals by Yoshikazu Mera (countertenor).",
@@ -1161,7 +1161,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2001,
   "composer": "木村弓",
-  "img": "img/w95.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w95.jpg",
   "note": {
    "ja": "2001年公開の映画主題歌。作詞・覚和歌子、作曲・歌・木村弓。",
    "en": "Theme song of the film released in 2001. Lyrics by Wakako Kaku, music and vocals by Yumi Kimura.",
@@ -1197,7 +1197,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1986,
   "composer": "久石譲",
-  "img": "img/w84.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w84.jpg",
   "note": {
    "ja": "1986年公開の映画主題歌。作曲・久石譲、歌・井上あずみ。",
    "en": "Theme song of the film released in 1986. Music by Joe Hisaishi, vocals by Azumi Inoue.",
@@ -1233,7 +1233,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1988,
   "composer": "久石譲",
-  "img": "img/w86.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w86.jpg",
   "note": {
    "ja": "1988年公開の映画主題歌。作曲・久石譲、歌・井上あずみ。シングル発売もされた。",
    "en": "Theme song of the film released in 1988. Music by Joe Hisaishi, vocals by Azumi Inoue. It was also released as a single.",
@@ -1269,7 +1269,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1989,
   "composer": "松任谷由実",
-  "img": "img/w89.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w89.jpg",
   "note": {
    "ja": "原曲は荒井由実時代の1974年曲。1989年公開の映画でエンディングに使用された。作詞作曲・松任谷由実。",
    "en": "The original song is a 1974 song from Yumi Arai's era. It was used as the ending theme in the film released in 1989. Lyrics and music by Yumi Matsutoya.",
@@ -1305,7 +1305,7 @@ window.ANIME_SONGS = [
   "kind": "BGM",
   "year": 1988,
   "composer": "山城祥二",
-  "img": "img/w88.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w88.jpg",
   "note": {
    "ja": "1988年公開の映画『AKIRA』の劇伴。芸能山城組によるサウンドトラック『交響組曲AKIRA』に収録。",
    "en": "Score for the 1988 film AKIRA. Included on the soundtrack Symphonic Suite AKIRA by Geinoh Yamashirogumi.",
@@ -1341,7 +1341,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1998,
   "composer": "菅野よう子",
-  "img": "img/w35.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w35.jpg",
   "note": {
    "ja": "1998年放送開始のTVアニメOP。作曲・菅野よう子、演奏・シートベルツ。サウンドトラックもヒットした。",
    "en": "Opening theme of the TV anime that began airing in 1998. Music by Yoko Kanno, performed by Seatbelts. The soundtrack was also a hit.",
@@ -1377,7 +1377,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1997,
   "composer": "たなかひろかず",
-  "img": "img/w33.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w33.jpg",
   "note": {
    "ja": "1997年放送開始のTVアニメ初代OP。歌・松本梨香、作曲・たなかひろかず。シングルはミリオン級ヒット。",
    "en": "The first opening theme of the TV anime that began airing in 1997. Vocals by Rika Matsumoto, music by Hirokazu Tanaka. The single was a million-class hit.",
@@ -1413,7 +1413,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1999,
   "composer": "千綿偉功",
-  "img": "img/w38.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w38.jpg",
   "note": {
    "ja": "1999年放送開始のTVアニメOP。和田光司のデビューシングル、作曲・千綿偉功。",
    "en": "Opening theme of the TV anime that began airing in 1999. Koji Wada's debut single, music by Hidenori Chiwata.",
@@ -1449,7 +1449,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1999,
   "composer": "田中公平",
-  "img": "img/w37.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w37.jpg",
   "note": {
    "ja": "1999年放送開始のTVアニメ初代OP。歌・きただにひろし、作曲・田中公平。",
    "en": "The first opening theme of the TV anime that began airing in 1999. Vocals by Hiroshi Kitadani, music by Kohei Tanaka.",
@@ -1485,7 +1485,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 1990,
   "composer": "織田哲郎",
-  "img": "img/s42.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s42.jpg",
   "note": {
    "ja": "1990年放送のTVアニメED。B.B.クィーンズ歌唱、作曲・織田哲郎。1990年のレコード大賞受賞曲として知られる。",
    "en": "Ending theme of the TV anime broadcast in 1990. Sung by B.B. Queens, music by Tetsuro Oda. Known as the winning song of the 1990 Japan Record Award.",
@@ -1521,7 +1521,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1997,
   "composer": "矢吹俊郎",
-  "img": "img/w34.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w34.jpg",
   "note": {
    "ja": "1997年放送開始のTVアニメOP。歌・奥井雅美、作曲・矢吹俊郎。",
    "en": "Opening theme of the TV anime that began airing in 1997. Vocals by Masami Okui, music by Toshiro Yabuki.",
@@ -1557,7 +1557,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1998,
   "composer": "",
-  "img": "img/w36.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w36.jpg",
   "note": {
    "ja": "1998年放送のTVアニメOP。英国のバンドbôaの楽曲。作曲者は未確認。",
    "en": "Opening theme of the TV anime broadcast in 1998. A song by the British band bôa. The composer has not been confirmed.",
@@ -1593,7 +1593,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2003,
   "composer": "ak.homma",
-  "img": "img/w42.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w42.jpg",
   "note": {
    "ja": "2003年放送開始のTVアニメ初代OP。ポルノグラフィティ歌唱でオリコン上位ヒット。作曲・ak.homma（本間昭光）。",
    "en": "The first opening theme of the TV anime that began airing in 2003. Sung by Porno Graffitti, it was a top hit on the Oricon chart. Music by ak.homma (Akimitsu Homma).",
@@ -1629,7 +1629,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2004,
   "composer": "後藤正文",
-  "img": "img/w42.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w42.jpg",
   "note": {
    "ja": "2004年にTVアニメ第4期OPとして使用。ASIAN KUNG-FU GENERATION歌唱。",
    "en": "Used as the fourth opening theme of the TV anime in 2004. Sung by ASIAN KUNG-FU GENERATION.",
@@ -1665,7 +1665,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2004,
   "composer": "",
-  "img": "img/w40.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w40.jpg",
   "note": {
    "ja": "2004年にTVアニメ第4期OPとして使用。FLOW歌唱。作曲者は未確認。",
    "en": "Used as the fourth opening theme of the TV anime in 2004. Sung by FLOW. The composer has not been confirmed.",
@@ -1701,7 +1701,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2008,
   "composer": "水野良樹",
-  "img": "img/w40.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w40.jpg",
   "note": {
    "ja": "2008年にTVアニメOPとして使用。いきものがかり歌唱、作曲・水野良樹。",
    "en": "Used as the opening theme of the TV anime in 2008. Sung by Ikimonogakari, music by Yoshiki Mizuno.",
@@ -1737,7 +1737,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2006,
   "composer": "",
-  "img": "img/w47.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w47.jpg",
   "note": {
    "ja": "2006年放送開始のTVアニメ初代OP。ヴィジュアル系バンド、ナイトメア歌唱。作曲者は未確認。",
    "en": "The first opening theme of the TV anime that began airing in 2006. Sung by the visual kei band Nightmare. The composer has not been confirmed.",
@@ -1773,7 +1773,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2006,
   "composer": "",
-  "img": "img/w48.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w48.jpg",
   "note": {
    "ja": "2006年放送開始のTVアニメ初代OP。FLOW歌唱。作曲者は未確認。",
    "en": "The first opening theme of the TV anime that began airing in 2006. Sung by FLOW. The composer has not been confirmed.",
@@ -1809,7 +1809,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2006,
   "composer": "田代智一",
-  "img": "img/w46.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w46.jpg",
   "note": {
    "ja": "2006年放送のTVアニメED。声優3名の歌唱と振付ダンスが大きな話題となった。作曲・田代智一。",
    "en": "Ending theme of the TV anime broadcast in 2006. The singing by three voice actors and the choreographed dance became a major topic. Music by Tomokazu Tashiro.",
@@ -1845,7 +1845,7 @@ window.ANIME_SONGS = [
   "kind": "INS",
   "year": 2006,
   "composer": "神前暁",
-  "img": "img/w46.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w46.jpg",
   "note": {
    "ja": "2006年放送のTVアニメ第12話のライブ場面で使用された挿入歌。歌・平野綾、作曲・神前暁。",
    "en": "An insert song used in the live scene in episode 12 of the TV anime broadcast in 2006. Vocals by Aya Hirano, music by Satoru Kosaki.",
@@ -1881,7 +1881,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2007,
   "composer": "神前暁",
-  "img": "img/w50.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w50.jpg",
   "note": {
    "ja": "2007年放送開始のTVアニメOP。作曲・神前暁、声優4名の歌唱。",
    "en": "Opening theme of the TV anime that began airing in 2007. Music by Satoru Kosaki, sung by four voice actors.",
@@ -1917,7 +1917,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2007,
   "composer": "齋藤真也",
-  "img": "img/w49.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w49.jpg",
   "note": {
    "ja": "2007年放送開始のTVアニメOP。中川翔子歌唱、作曲・齋藤真也。",
    "en": "Opening theme of the TV anime that began airing in 2007. Sung by Shoko Nakagawa, music by Shinya Saito.",
@@ -1953,7 +1953,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2008,
   "composer": "菅野よう子",
-  "img": "img/w52.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w52.jpg",
   "note": {
    "ja": "2008年放送のTVアニメ後期OP。May'nと中島愛のデュエット、作曲・菅野よう子。",
    "en": "Later opening theme of the TV anime broadcast in 2008. A duet by May'n and Megumi Nakajima, music by Yoko Kanno.",
@@ -1989,7 +1989,7 @@ window.ANIME_SONGS = [
   "kind": "INS",
   "year": 2008,
   "composer": "菅野よう子",
-  "img": "img/w52.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w52.jpg",
   "note": {
    "ja": "2008年放送のTVアニメ挿入歌。中島愛（ランカ・リー）歌唱、作曲・菅野よう子。劇中チャートを駆け上がる設定でも描かれた。",
    "en": "Insert song from the TV anime broadcast in 2008. Sung by Megumi Nakajima (Ranka Lee), music by Yoko Kanno. It was also depicted as climbing the in-story charts.",
@@ -2025,7 +2025,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2011,
   "composer": "渡辺翔",
-  "img": "img/w57.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w57.jpg",
   "note": {
    "ja": "2011年放送のTVアニメOP。ClariS歌唱、作曲・渡辺翔。",
    "en": "Opening theme of the TV anime broadcast in 2011. Sung by ClariS, music by Sho Watanabe.",
@@ -2061,7 +2061,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2011,
   "composer": "梶浦由記",
-  "img": "img/w57.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w57.jpg",
   "note": {
    "ja": "2011年放送のTVアニメED。Kalafina歌唱、作詞作曲・梶浦由記。",
    "en": "Ending theme of the TV anime broadcast in 2011. Sung by Kalafina, lyrics and music by Yuki Kajiura.",
@@ -2097,7 +2097,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2011,
   "composer": "町田紀彦",
-  "img": "img/w59.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w59.jpg",
   "note": {
    "ja": "原曲はZONEの2001年曲。2011年放送のTVアニメEDで声優3名がカバー。原曲作曲・町田紀彦。",
    "en": "The original song is ZONE's 2001 song. It was covered by three voice actors as the ending theme of the TV anime broadcast in 2011. The original music is by Norihiko Machida.",
@@ -2133,7 +2133,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2007,
   "composer": "麻枝准",
-  "img": "img/w51.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w51.jpg",
   "note": {
    "ja": "2007年放送のTVアニメED。歌・茶太、作詞作曲・麻枝准。",
    "en": "Ending theme of the TV anime broadcast in 2007. Vocals by Chata, lyrics and music by Jun Maeda.",
@@ -2169,7 +2169,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2009,
   "composer": "神前暁",
-  "img": "img/w55.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w55.jpg",
   "note": {
    "ja": "2009年放送のTVアニメ第4期OP。花澤香菜歌唱、作曲・神前暁。",
    "en": "The fourth opening theme of the TV anime broadcast in 2009. Sung by Kana Hanazawa, music by Satoru Kosaki.",
@@ -2205,7 +2205,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2009,
   "composer": "前澤寛之",
-  "img": "img/w54.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w54.jpg",
   "note": {
    "ja": "2009年放送のTVアニメED。作中のバンド桜高軽音部名義、作曲・前澤寛之。",
    "en": "Ending theme of the TV anime broadcast in 2009. Credited to the in-story band Sakuragaoka High School Light Music Club, music by Hiroyuki Maezawa.",
@@ -2241,7 +2241,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2013,
   "composer": "Revo",
-  "img": "img/w62.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w62.jpg",
   "note": {
    "ja": "2013年放送のTVアニメ第1期OP。Linked Horizon歌唱、Revo作詞作曲。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2013. Sung by Linked Horizon, lyrics and music by Revo.",
@@ -2277,7 +2277,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2011,
   "composer": "渡辺翔",
-  "img": "img/w60.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w60.jpg",
   "note": {
    "ja": "2011年放送のTVアニメ第1期OP。LiSA歌唱、作曲・渡辺翔。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2011. Sung by LiSA, music by Sho Watanabe.",
@@ -2313,7 +2313,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2013,
   "composer": "",
-  "img": "img/w64.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w64.jpg",
   "note": {
    "ja": "2013年放送のTVアニメ第1期OP。藍井エイル歌唱。作曲者は未確認。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2013. Sung by Eir Aoi. The composer has not been confirmed.",
@@ -2349,7 +2349,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2016,
   "composer": "野田洋次郎",
-  "img": "img/w103.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w103.jpg",
   "note": {
    "ja": "2016年公開の映画の主題歌群の一つ。RADWIMPS歌唱、作詞作曲・野田洋次郎。映画音楽全体をバンドが担当した。",
    "en": "One of the theme songs of the film released in 2016. Sung by RADWIMPS, lyrics and music by Yojiro Noda. The band was in charge of the film's entire music.",
@@ -2385,7 +2385,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2016,
   "composer": "野田洋次郎",
-  "img": "img/w103.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w103.jpg",
   "note": {
    "ja": "2016年公開の映画のクライマックスで使用。RADWIMPS歌唱、作詞作曲・野田洋次郎。",
    "en": "Used at the climax of the film released in 2016. Sung by RADWIMPS, lyrics and music by Yojiro Noda.",
@@ -2421,7 +2421,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2006,
   "composer": "奥華子",
-  "img": "img/w96.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w96.jpg",
   "note": {
    "ja": "2006年公開の映画主題歌。奥華子歌唱、作詞作曲は奥華子自身。",
    "en": "Theme song of the film released in 2006. Sung by Hanako Oku, with lyrics and music by Hanako Oku herself.",
@@ -2457,7 +2457,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2007,
   "composer": "山崎まさよし",
-  "img": "img/w99.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w99.jpg",
   "note": {
    "ja": "原曲は1997年の山崎まさよしのシングル。2007年公開の映画の主題歌として再使用され再評価された。",
    "en": "The original song is Masayoshi Yamazaki's 1997 single. It was reused as the theme song of the film released in 2007 and was reevaluated.",
@@ -2493,7 +2493,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "草野華余子",
-  "img": "img/w70.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w70.jpg",
   "note": {
    "ja": "2019年放送のTVアニメOP。LiSA歌唱、作曲・草野華余子。オリコンや年末歌番組でも大きな話題となった。",
    "en": "Opening theme of the TV anime broadcast in 2019. Sung by LiSA, music by Kayoko Kusano. It also became a major topic on Oricon and year-end music programs.",
@@ -2529,7 +2529,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2020,
   "composer": "梶浦由記・LiSA",
-  "img": "img/w105.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w105.jpg",
   "note": {
    "ja": "2020年公開の劇場版主題歌。LiSA歌唱、作曲・梶浦由記とLiSA。日本レコード大賞受賞曲。",
    "en": "Theme song of the theatrical film released in 2020. Sung by LiSA, music by Yuki Kajiura and LiSA. Winner of the Japan Record Award.",
@@ -2565,7 +2565,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "飛内将大",
-  "img": "img/w70.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w70.jpg",
   "note": {
    "ja": "2021年放送のTVアニメ遊郭編OP。Aimer歌唱、作曲・飛内将大。",
    "en": "Opening theme of the Entertainment District Arc of the TV anime broadcast in 2021. Sung by Aimer, music by Masahiro Tobinai.",
@@ -2601,7 +2601,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2020,
   "composer": "Eve",
-  "img": "img/w72.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w72.jpg",
   "note": {
    "ja": "2020年放送のTVアニメ第1期OP。Eve歌唱、作詞作曲はEve自身。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2020. Sung by Eve, with lyrics and music by Eve himself.",
@@ -2637,7 +2637,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "キタニタツヤ",
-  "img": "img/w72.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w72.jpg",
   "note": {
    "ja": "2023年放送のTVアニメ第2期懐玉・玉折編OP。キタニタツヤ歌唱。",
    "en": "Opening theme of the Hidden Inventory / Premature Death Arc of the second season of the TV anime broadcast in 2023. Sung by Tatsuya Kitani.",
@@ -2673,7 +2673,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "常田大希",
-  "img": "img/w72.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w72.jpg",
   "note": {
    "ja": "2023年放送のTVアニメ第2期渋谷事変編OP。King Gnu歌唱、作曲・常田大希。",
    "en": "Opening theme of the Shibuya Incident Arc of the second season of the TV anime broadcast in 2023. Sung by King Gnu, music by Daiki Tsuneta.",
@@ -2709,7 +2709,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "米津玄師",
-  "img": "img/w76.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w76.jpg",
   "note": {
    "ja": "2022年放送のTVアニメOP。米津玄師歌唱、作詞作曲は米津自身。モーニング娘。の楽曲の引用でも話題となった。",
    "en": "Opening theme of the TV anime broadcast in 2022. Sung by Kenshi Yonezu, with lyrics and music by Yonezu himself. It also became a topic for its quotation of a Morning Musume song.",
@@ -2745,7 +2745,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "Ayase",
-  "img": "img/w79.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w79.jpg",
   "note": {
    "ja": "2023年放送のTVアニメOP。YOASOBI歌唱、作曲・Ayase。YouTube等で世界的ヒットとなり、Billboardグローバルチャートでも首位が報じられた。",
    "en": "Opening theme of the TV anime broadcast in 2023. Sung by YOASOBI, music by Ayase. It became a worldwide hit on YouTube and elsewhere, and was reported to have reached No. 1 on the Billboard global chart.",
@@ -2781,7 +2781,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "Ayase",
-  "img": "img/w80.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w80.jpg",
   "note": {
    "ja": "2023年放送のTVアニメ第1期OP。YOASOBI歌唱、作曲・Ayase。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2023. Sung by YOASOBI, music by Ayase.",
@@ -2817,7 +2817,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2024,
   "composer": "n-buna",
-  "img": "img/w80.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w80.jpg",
   "note": {
    "ja": "2024年放送のTVアニメ第2クールOP。ヨルシカ歌唱、作曲・n-buna。",
    "en": "Opening theme of the second cour (a roughly three-month broadcast block) of the TV anime broadcast in 2024. Sung by Yorushika, music by n-buna.",
@@ -2853,7 +2853,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "藤原聡",
-  "img": "img/w74.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w74.jpg",
   "note": {
    "ja": "2022年放送のTVアニメ第1期OP。Official髭男dism歌唱、作曲・藤原聡。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2022. Sung by Official HIGE DANdism, music by Satoshi Fujihara.",
@@ -2889,7 +2889,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2022,
   "composer": "星野源",
-  "img": "img/w74.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w74.jpg",
   "note": {
    "ja": "2022年放送のTVアニメ第1期ED。星野源歌唱、作詞作曲は星野自身。",
    "en": "Ending theme of the first season of the TV anime broadcast in 2022. Sung by Gen Hoshino, with lyrics and music by Hoshino himself.",
@@ -2925,7 +2925,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "樋口愛",
-  "img": "img/w75.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w75.jpg",
   "note": {
    "ja": "2022年放送のTVアニメOP。劇中バンド結束バンド名義、歌唱は喜多郁代役の長谷川育美。",
    "en": "Opening theme of the TV anime broadcast in 2022. Credited to the in-story band Kessoku Band, sung by Ikumi Hasegawa, the voice of Ikuyo Kita.",
@@ -2961,7 +2961,7 @@ window.ANIME_SONGS = [
   "kind": "INS",
   "year": 2022,
   "composer": "",
-  "img": "img/w75.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w75.jpg",
   "note": {
    "ja": "2022年放送のTVアニメ第12話のライブ場面で使用された挿入歌。結束バンド名義。作曲者は未確認。",
    "en": "An insert song used in the live scene in episode 12 of the TV anime broadcast in 2022. Credited to Kessoku Band. The composer has not been confirmed.",
@@ -2997,7 +2997,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2022,
   "composer": "中田ヤスタカ",
-  "img": "img/w109.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w109.jpg",
   "note": {
    "ja": "2022年公開の映画主題歌。Adoが歌姫ウタとして歌唱、作曲・中田ヤスタカ。",
    "en": "Theme song of the film released in 2022. Sung by Ado as the singing diva Uta, music by Yasutaka Nakata.",
@@ -3033,7 +3033,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "Ayase",
-  "img": "img/w78.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w78.jpg",
   "note": {
    "ja": "2022年放送のTVアニメOP。YOASOBI歌唱、作曲・Ayase。原作小説と連動した楽曲として発表された。",
    "en": "Opening theme of the TV anime broadcast in 2022. Sung by YOASOBI, music by Ayase. It was released as a song linked with the original novel.",
@@ -3069,7 +3069,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "穴見真吾",
-  "img": "img/w81.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w81.jpg",
   "note": {
    "ja": "2023年放送のTVアニメ第1期OP。緑黄色社会歌唱、作曲・穴見真吾。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2023. Sung by Ryokuoushoku Shakai, music by Shingo Anami.",
@@ -3105,7 +3105,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2024,
   "composer": "DJ松永・R-指定",
-  "img": "img/w82.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w82.jpg",
   "note": {
    "ja": "2024年放送のTVアニメOP。Creepy Nuts歌唱。",
    "en": "Opening theme of the TV anime broadcast in 2024. Sung by Creepy Nuts.",
@@ -3141,7 +3141,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2022,
   "composer": "野田洋次郎",
-  "img": "img/w107.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w107.jpg",
   "note": {
    "ja": "2022年公開の映画主題歌。十明歌唱、RADWIMPSとの名義で発表。",
    "en": "Theme song of the film released in 2022. Sung by Toaka, released under a credit with RADWIMPS.",
@@ -3177,7 +3177,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2021,
   "composer": "宇多田ヒカル",
-  "img": "img/w106.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w106.jpg",
   "note": {
    "ja": "2021年公開の映画主題歌。宇多田ヒカル歌唱、作詞作曲は宇多田自身。",
    "en": "Theme song of the film released in 2021. Sung by Hikaru Utada, with lyrics and music by Utada herself.",
@@ -3213,7 +3213,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2013,
   "composer": "梶浦由記",
-  "img": "img/w101.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w101.jpg",
   "note": {
    "ja": "2013年公開の劇場版ED。Kalafina歌唱、作詞作曲・梶浦由記。",
    "en": "Ending theme of the theatrical film released in 2013. Sung by Kalafina, lyrics and music by Yuki Kajiura.",
@@ -3249,7 +3249,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 2018,
   "composer": "",
-  "img": "img/s91.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s91.jpg",
   "note": {
    "ja": "2018年公開の劇場版主題歌。三浦大知歌唱。作曲者は未確認。",
    "en": "Theme song of the theatrical film released in 2018. Sung by Daichi Miura. The composer has not been confirmed.",
@@ -3285,7 +3285,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2002,
   "composer": "浅倉大介",
-  "img": "img/s92.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s92.jpg",
   "note": {
    "ja": "2002年放送のTVアニメ初代OP。T.M.Revolution歌唱、作曲・浅倉大介。",
    "en": "The first opening theme of the TV anime broadcast in 2002. Sung by T.M.Revolution, music by Daisuke Asakura.",
@@ -3321,7 +3321,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2007,
   "composer": "ken",
-  "img": "img/s93.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s93.jpg",
   "note": {
    "ja": "2007年放送のTVアニメ第1期OP。L'Arc〜en〜Ciel歌唱、作曲・ken。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2007. Sung by L'Arc-en-Ciel, music by ken.",
@@ -3357,7 +3357,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2002,
   "composer": "菅野よう子",
-  "img": "img/w41.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w41.jpg",
   "note": {
    "ja": "2002年放送のTVアニメOP。Origa歌唱、作曲・菅野よう子。ロシア語・英語・ラテン語の歌詞で知られる。",
    "en": "Opening theme of the TV anime broadcast in 2002. Sung by Origa, music by Yoko Kanno. Known for its lyrics in Russian, English, and Latin.",
@@ -3393,7 +3393,7 @@ window.ANIME_SONGS = [
   "kind": "THEME",
   "year": 1991,
   "composer": "西脇唯",
-  "img": "img/s95.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s95.jpg",
   "note": {
    "ja": "1991年公開の映画主題歌。森口博子歌唱、作曲・西脇唯。",
    "en": "Theme song of the film released in 1991. Sung by Hiroko Moriguchi, music by Yui Nishiwaki.",
@@ -3429,7 +3429,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1995,
   "composer": "馬飼野康二",
-  "img": "img/s96.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s96.jpg",
   "note": {
    "ja": "1995年放送のTVアニメ初代OP。TWO-MIX歌唱、作曲・馬飼野康二。",
    "en": "The first opening theme of the TV anime broadcast in 1995. Sung by TWO-MIX, music by Koji Makaino.",
@@ -3465,7 +3465,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2015,
   "composer": "",
-  "img": "img/s97.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/s97.jpg",
   "note": {
    "ja": "2015年放送のTVアニメ第1期OP。MAN WITH A MISSION歌唱。作曲者は未確認。",
    "en": "Opening theme of the first season of the TV anime broadcast in 2015. Sung by MAN WITH A MISSION. The composer has not been confirmed.",
@@ -3501,7 +3501,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2022,
   "composer": "さユり",
-  "img": "img/w77.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w77.jpg",
   "note": {
    "ja": "2022年放送のTVアニメED。さユり歌唱、作詞作曲はさユり自身。",
    "en": "Ending theme of the TV anime broadcast in 2022. Sung by Sayuri, with lyrics and music by Sayuri herself.",
@@ -3537,7 +3537,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "結城真一郎",
-  "img": "img/w69.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w69.jpg",
   "note": {
    "ja": "2018年放送のTVアニメOP。TRUE歌唱、作曲・結城真一郎。",
    "en": "Opening theme of the TV anime broadcast in 2018. Sung by TRUE, music by Shinichiro Yuuki.",
@@ -3573,7 +3573,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "水野良樹",
-  "img": "img/w71.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w71.jpg",
   "note": {
    "ja": "2019年放送のTVアニメOP。鈴木雅之歌唱、作曲・水野良樹。",
    "en": "Opening theme of the TV anime broadcast in 2019. Sung by Masayuki Suzuki, music by Yoshiki Mizuno.",
@@ -3609,7 +3609,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "大原ゆい子",
-  "img": "img/w73.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w73.jpg",
   "note": {
    "ja": "2021年放送のTVアニメ第1期の主題歌群の一つ。大原ゆい子歌唱。",
    "en": "One of the theme songs of the first season of the TV anime broadcast in 2021. Sung by Yuiko Ohara.",
@@ -3645,7 +3645,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "重永亮介",
-  "img": "img/w77.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w77.jpg",
   "note": {
    "ja": "2022年放送のTVアニメOP。ClariS歌唱、作曲・重永亮介。",
    "en": "Opening theme of the TV anime broadcast in 2022. Sung by ClariS, music by Ryosuke Shigenaga.",
@@ -3681,7 +3681,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1989,
   "composer": "Danny Elfman",
-  "img": "img/w111.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w111.jpg",
   "note": {
    "ja": "『ザ・シンプソンズ』のテーマ曲。ダニー・エルフマンが手がけた、レトロで跳ねるような管弦楽の主題は、番組そのものの顔になった。",
    "en": "The theme of The Simpsons: Danny Elfman's retro, bouncing orchestral motif became the face of the show itself.",
@@ -3717,7 +3717,7 @@ window.ANIME_SONGS = [
   "kind": "挿入歌",
   "year": 1997,
   "composer": "鷺巣詩郎",
-  "img": "img/w112.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w112.jpg",
   "note": {
    "ja": "『新世紀エヴァンゲリオン劇場版』の挿入歌。バッハ風の題名を持つ英語詞のバラードが、世界の終末の場面に流れる。",
    "en": "An insert song of The End of Evangelion: an English-language ballad with a Bach-quoting title, played over the end of the world.",
@@ -3753,7 +3753,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 1998,
   "composer": "広瀬香美",
-  "img": "img/w113.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w113.jpg",
   "note": {
    "ja": "『カードキャプターさくら』の初代オープニング。広瀬香美の作曲による、跳ねるようなポップスが作品の明るさを決めた。",
    "en": "Cardcaptor Sakura's first opening: a buoyant pop song composed by Kōmi Hirose that fixed the series' brightness.",
@@ -3789,7 +3789,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2000,
   "composer": "",
-  "img": "img/w116.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w116.jpg",
   "note": {
    "ja": "『犬夜叉』の初代オープニング。ジャニーズのV6が歌い、夕方の放送枠の顔になった。",
    "en": "InuYasha's first opening, sung by Johnny's group V6, becoming the face of its evening slot.",
@@ -3825,7 +3825,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2005,
   "composer": "",
-  "img": "img/w119.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w119.jpg",
   "note": {
    "ja": "『BLEACH』の初代オープニング。ORANGE RANGEのロックとラップが、作品の都会的な空気を運んだ。",
    "en": "BLEACH's first opening: ORANGE RANGE's rock-rap carried the series' urban air.",
@@ -3861,7 +3861,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2007,
   "composer": "",
-  "img": "img/w122.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w122.jpg",
   "note": {
    "ja": "『NARUTO -ナルト- 疾風伝』の初代オープニング。ヒップホップの疾走感が、成長したナルトの帰還を告げた。",
    "en": "Naruto Shippūden's first opening: hip-hop momentum announcing the grown Naruto's return.",
@@ -3897,7 +3897,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2009,
   "composer": "YUI",
-  "img": "img/w127.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w127.jpg",
   "note": {
    "ja": "『鋼の錬金術師 FULLMETAL ALCHEMIST』の初代オープニング。YUIの歌う、疾走感のあるロックが再始動の合図になった。",
    "en": "Fullmetal Alchemist: Brotherhood's first opening: YUI's driving rock as the signal of the restart.",
@@ -3933,7 +3933,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2010,
   "composer": "麻枝准",
-  "img": "img/w128.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w128.jpg",
   "note": {
    "ja": "『Angel Beats!』のオープニング。麻枝准の作詞作曲、Liaの歌唱によるピアノロックが、死後の学園の物語を開く。",
    "en": "Angel Beats!' opening: a piano rock number written by Jun Maeda and sung by Lia, opening the afterlife school story.",
@@ -3969,7 +3969,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2011,
   "composer": "前山田健一",
-  "img": "img/w133.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w133.jpg",
   "note": {
    "ja": "『日常』のオープニング。前山田健一＝ヒャダインによる、男女の掛け合いの高速ポップス。",
    "en": "Nichijou's opening: a high-speed call-and-response pop song by Kenichi Maeyamada, performing as Hyadain.",
@@ -4005,7 +4005,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2012,
   "composer": "渡辺翔",
-  "img": "img/w137.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w137.jpg",
   "note": {
    "ja": "『ソードアート・オンライン』のオープニング。LiSAの代表曲の一つで、ゲーム世界の物語の幕開けを担った。",
    "en": "Sword Art Online's opening, one of LiSA's signature songs, carrying the curtain-raiser of the game-world story.",
@@ -4041,7 +4041,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2012,
   "composer": "",
-  "img": "img/w139.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w139.jpg",
   "note": {
    "ja": "『氷菓』のオープニング。ChouChoの透明な歌声が、古典部の静かな物語を開く。",
    "en": "Hyouka's opening: ChouCho's clear voice opening the Classic Literature Club's quiet story.",
@@ -4077,7 +4077,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2013,
   "composer": "",
-  "img": "img/w141.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w141.jpg",
   "note": {
    "ja": "『はたらく魔王さま！』のオープニング。栗林みな実の歌う、勢いのあるロックが魔王の労働譚を開く。",
    "en": "The Devil Is a Part-Timer!'s opening: Minami Kuribayashi's energetic rock opening the demon lord's labour tale.",
@@ -4113,7 +4113,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2014,
   "composer": "",
-  "img": "img/w149.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w149.jpg",
   "note": {
    "ja": "『ノーゲーム・ノーライフ』のオープニング。鈴木このみの歌唱が、ゲーム世界の鮮烈な色彩と同期する。",
    "en": "No Game No Life's opening: Konomi Suzuki's singing in sync with the game world's vivid colour.",
@@ -4149,7 +4149,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2014,
   "composer": "",
-  "img": "img/w153.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w153.jpg",
   "note": {
    "ja": "『ハイキュー!!』の初代オープニング。SPYAIRのロックが、烏野高校の挑戦の始まりを告げた。",
    "en": "Haikyu!!'s first opening: SPYAIR's rock announcing the start of Karasuno's challenge.",
@@ -4185,7 +4185,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2014,
   "composer": "菅野よう子",
-  "img": "img/w156.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w156.jpg",
   "note": {
    "ja": "『残響のテロル』のオープニング。菅野よう子の音楽のもと、Yuuki Ozakiの歌声が都会の孤独を運ぶ。",
    "en": "Terror in Resonance's opening: Yuuki Ozaki's voice carrying urban loneliness over Yoko Kanno's music.",
@@ -4221,7 +4221,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2014,
   "composer": "",
-  "img": "img/w159.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w159.jpg",
   "note": {
    "ja": "『四月は君の嘘』のオープニング。Goose houseの合唱的なポップスが、音楽に目覚める少年の春を開く。",
    "en": "Your Lie in April's opening: Goose house's choral pop opening the spring of a boy awakening to music.",
@@ -4257,7 +4257,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2015,
   "composer": "",
-  "img": "img/w164.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w164.jpg",
   "note": {
    "ja": "『食戟のソーマ』の初代オープニング。ULTRA TOWERの爽やかなロックが料理勝負の幕開けを告げる。",
    "en": "Food Wars!' first opening: ULTRA TOWER's fresh rock announcing the cooking battles.",
@@ -4293,7 +4293,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2015,
   "composer": "麻枝准",
-  "img": "img/w166.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w166.jpg",
   "note": {
    "ja": "『Charlotte』のオープニング。麻枝准の作詞作曲、Liaの歌唱による楽曲が能力者たちの物語を開く。",
    "en": "Charlotte's opening: written by Jun Maeda and sung by Lia, opening the ability-users' story.",
@@ -4329,7 +4329,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2015,
   "composer": "大石昌良",
-  "img": "img/w170.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w170.jpg",
   "note": {
    "ja": "『オーバーロード』のオープニング。OxTのヘヴィなロックが、絶対者の世界を宣言する。",
    "en": "Overlord's opening: OxT's heavy rock declaring the sovereign's world.",
@@ -4365,7 +4365,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2016,
   "composer": "",
-  "img": "img/w174.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w174.jpg",
   "note": {
    "ja": "『この素晴らしい世界に祝福を！』のオープニング。Machicoの明るい歌声が、残念な異世界生活を開く。",
    "en": "KONOSUBA's opening: Machico's bright voice opening the hopeless isekai life.",
@@ -4401,7 +4401,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2017,
   "composer": "米津玄師",
-  "img": "img/w175.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w175.jpg",
   "note": {
    "ja": "『僕のヒーローアカデミア』第2期のオープニング。米津玄師の代表曲の一つで、作品の世界的人気とともに広く聴かれた。",
    "en": "My Hero Academia's second-season opening, one of Kenshi Yonezu's signature songs, heard worldwide with the series' popularity.",
@@ -4437,7 +4437,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2017,
   "composer": "",
-  "img": "img/w185.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w185.jpg",
   "note": {
    "ja": "『リトルウィッチアカデミア』のオープニング。YURiKAの歌う、魔法への憧れを運ぶポップス。",
    "en": "Little Witch Academia's opening: YURiKA's pop song carrying the longing for magic.",
@@ -4473,7 +4473,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2017,
   "composer": "ryo",
-  "img": "img/w190.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w190.jpg",
   "note": {
    "ja": "『賭ケグルイ』のオープニング。ryo（supercell）の作曲、Tiaの歌唱によるジャズ的な楽曲が、賭博の狂気を運ぶ。",
    "en": "Kakegurui's opening: a jazz-inflected number composed by ryo of supercell and sung by Tia, carrying gambling madness.",
@@ -4509,7 +4509,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2017,
   "composer": "",
-  "img": "img/w196.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w196.jpg",
   "note": {
    "ja": "『ブラッククローバー』の初代オープニング。感覚ピエロのロックが、魔法の使えない少年の挑戦を開く。",
    "en": "Black Clover's first opening: Kankaku Piero's rock opening the magic-less boy's challenge.",
@@ -4545,7 +4545,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2017,
   "composer": "藤澤慶昌",
-  "img": "img/w197.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w197.jpg",
   "note": {
    "ja": "『宝石の国』のオープニング。YURiKAの歌声と藤澤慶昌の音楽が、宝石たちの世界を開く。",
    "en": "Land of the Lustrous's opening: YURiKA's voice over Yoshimasa Fujisawa's music, opening the gems' world.",
@@ -4581,7 +4581,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "",
-  "img": "img/w210.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w210.jpg",
   "note": {
    "ja": "『ゆるキャン△』のオープニング。亜咲花の歌う、朝の光のようなポップスがキャンプの物語を開く。",
    "en": "Laid-Back Camp's opening: Asaka's morning-light pop song opening the camping story.",
@@ -4617,7 +4617,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "",
-  "img": "img/w225.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w225.jpg",
   "note": {
    "ja": "『BANANA FISH』のオープニング。Survive Said The Prophetの英語詞ロックが、ニューヨークの物語を開く。",
    "en": "BANANA FISH's opening: Survive Said The Prophet's English-language rock opening the New York story.",
@@ -4653,7 +4653,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "",
-  "img": "img/w230.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w230.jpg",
   "note": {
    "ja": "『転生したらスライムだった件』のオープニング。声優でもある寺島拓篤の歌唱が、国づくりの物語を開く。",
    "en": "That Time I Got Reincarnated as a Slime's opening, sung by voice actor Takuma Terashima, opening the nation-building story.",
@@ -4689,7 +4689,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "",
-  "img": "img/w232.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w232.jpg",
   "note": {
    "ja": "『青春ブタ野郎はバニーガール先輩の夢を見ない』のオープニング。the peggiesのガールズロックが思春期の物語を開く。",
    "en": "Rascal Does Not Dream of Bunny Girl Senpai's opening: the peggies' girls' rock opening the adolescent story.",
@@ -4725,7 +4725,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2018,
   "composer": "",
-  "img": "img/w233.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w233.jpg",
   "note": {
    "ja": "『ゾンビランドサガ』のオープニング。劇中のアイドルグループ、フランシュシュの楽曲が作品の顔になった。",
    "en": "ZOMBIE LAND SAGA's opening: a song by Franchouchou, the in-story idol group, becoming the work's face.",
@@ -4761,7 +4761,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "",
-  "img": "img/w237.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w237.jpg",
   "note": {
    "ja": "『どろろ』のオープニング。女王蜂の楽曲が、手塚治虫の物語の現代版を開く。",
    "en": "Dororo's opening: Ziyoou-vachi's song opening the modern version of Tezuka's story.",
@@ -4797,7 +4797,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "Nulbarich",
-  "img": "img/w239.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w239.jpg",
   "note": {
    "ja": "『キャロル＆チューズデイ』のオープニング。劇中の2人の声を担うシンガーたちが歌う、作品の出発点の曲。",
    "en": "CAROLE & TUESDAY's opening, sung by the singers voicing the two leads — the song of the work's starting point.",
@@ -4833,7 +4833,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "",
-  "img": "img/w244.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w244.jpg",
   "note": {
    "ja": "『Dr.STONE』のオープニング。BURNOUT SYNDROMESのロックが、科学の復興の物語を開く。",
    "en": "Dr. STONE's opening: BURNOUT SYNDROMES' rock opening the story of science's revival.",
@@ -4869,7 +4869,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "温詞",
-  "img": "img/w246.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w246.jpg",
   "note": {
    "ja": "『ギヴン』のオープニング。センチミリメンタルの温詞による楽曲が、バンドの物語を開く。",
    "en": "Given's opening: a song by Centimillimental's Atsushi, opening the band's story.",
@@ -4905,7 +4905,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "",
-  "img": "img/w250.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w250.jpg",
   "note": {
    "ja": "『ヴィンランド・サガ』のオープニング。Survive Said The Prophetの英語詞のヘヴィロックが、ヴァイキングの物語を開く。",
    "en": "Vinland Saga's opening: Survive Said The Prophet's heavy English-language rock opening the Viking story.",
@@ -4941,7 +4941,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2019,
   "composer": "",
-  "img": "img/w253.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w253.jpg",
   "note": {
    "ja": "『BEASTARS』のオープニング。ALIのファンク／ヒップホップが、動物たちの学園の緊張を開く。",
    "en": "BEASTARS' opening: ALI's funk and hip-hop opening the animal school's tension.",
@@ -4977,7 +4977,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2020,
   "composer": "",
-  "img": "img/w258.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w258.jpg",
   "note": {
    "ja": "『BNA』のオープニング。主人公の声優・諸星すみれがキャラクター名義で歌う楽曲。",
    "en": "BNA's opening, sung by the heroine's voice actor Sumire Morohoshi under her character's name.",
@@ -5013,7 +5013,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2020,
   "composer": "",
-  "img": "img/w261.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w261.jpg",
   "note": {
    "ja": "『GREAT PRETENDER』のエンディング。フレディ・マーキュリーの歌う往年の名曲が、詐欺師たちの物語を閉じる。",
    "en": "Great Pretender's ending: Freddie Mercury's classic closing the con artists' story.",
@@ -5049,7 +5049,7 @@ window.ANIME_SONGS = [
   "kind": "主題歌",
   "year": 2020,
   "composer": "",
-  "img": "img/w272.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w272.jpg",
   "note": {
    "ja": "『劇場版 ヴァイオレット・エヴァーガーデン』の主題歌。TRUEの歌うバラードが、物語の完結を締めくくる。",
    "en": "Violet Evergarden: The Movie's theme song: TRUE's ballad closing the story's conclusion.",
@@ -5085,7 +5085,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "宇多田ヒカル",
-  "img": "img/w282.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w282.jpg",
   "note": {
    "ja": "『不滅のあなたへ』のオープニング。宇多田ヒカルの楽曲が、命の継承の物語を開く。",
    "en": "To Your Eternity's opening: Hikaru Utada's song opening the story of life's inheritance.",
@@ -5121,7 +5121,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "",
-  "img": "img/w287.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w287.jpg",
   "note": {
    "ja": "『SHAMAN KING』（2021年版）のオープニング。林原めぐみが再び主題歌を担い、旧作との継承を音で示した。",
    "en": "SHAMAN KING (2021)'s opening: Megumi Hayashibara returning to the theme, showing inheritance from the earlier version in sound.",
@@ -5157,7 +5157,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "藤原聡",
-  "img": "img/w288.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w288.jpg",
   "note": {
    "ja": "『東京リベンジャーズ』のオープニング。Official髭男dismの代表曲の一つで、作品の社会現象化とともに広く聴かれた。",
    "en": "Tokyo Revengers' opening, one of Official HIGE DANdism's signature songs, heard widely with the work's social-phenomenon status.",
@@ -5193,7 +5193,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2021,
   "composer": "",
-  "img": "img/w302.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w302.jpg",
   "note": {
    "ja": "『ブルーピリオド』のオープニング。Omoinotakeのピアノトリオの音が、美術に目覚める少年の物語を開く。",
    "en": "Blue Period's opening: Omoinotake's piano-trio sound opening the story of a boy awakening to art.",
@@ -5229,7 +5229,7 @@ window.ANIME_SONGS = [
   "kind": "主題歌",
   "year": 2021,
   "composer": "川上洋平",
-  "img": "img/w310.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w310.jpg",
   "note": {
    "ja": "『機動戦士ガンダム 閃光のハサウェイ』の主題歌。[Alexandros]のロックが、ハサウェイの戦いを彩る。",
    "en": "Mobile Suit Gundam Hathaway's theme song: [Alexandros]'s rock colouring Hathaway's battle.",
@@ -5265,7 +5265,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "",
-  "img": "img/w315.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w315.jpg",
   "note": {
    "ja": "『サイバーパンク エッジランナーズ』のオープニング。スコットランドのバンド、フランツ・フェルディナンドの楽曲が使われた。",
    "en": "Cyberpunk: Edgerunners' opening, using the Scottish band Franz Ferdinand's track.",
@@ -5301,7 +5301,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "",
-  "img": "img/w319.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w319.jpg",
   "note": {
    "ja": "『その着せ替え人形は恋をする』のオープニング。スピラ・スピカの明るいポップスが、コスプレの物語を開く。",
    "en": "My Dress-Up Darling's opening: Spira Spica's bright pop opening the cosplay story.",
@@ -5337,7 +5337,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2022,
   "composer": "田淵智也",
-  "img": "img/w325.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w325.jpg",
   "note": {
    "ja": "『ブルーロック』のオープニング。UNISON SQUARE GARDENの高速のロックが、エゴの競演を開く。",
    "en": "BLUE LOCK's opening: UNISON SQUARE GARDEN's high-speed rock opening the contest of egos.",
@@ -5373,7 +5373,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "",
-  "img": "img/w347.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w347.jpg",
   "note": {
    "ja": "『スコット・ピルグリム テイクス・オフ』のオープニング。日本のバンド、ネクライトーキーの楽曲がカナダの原作の物語を開く。",
    "en": "Scott Pilgrim Takes Off's opening: Japanese band Necry Talkie's song opening the Canadian source's story.",
@@ -5409,7 +5409,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2023,
   "composer": "",
-  "img": "img/w362.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w362.jpg",
   "note": {
    "ja": "『天国大魔境』のオープニング。BiSHの楽曲が、崩壊した日本の旅を開く。",
    "en": "Tengoku Daimakyo's opening: BiSH's song opening the journey through ruined Japan.",
@@ -5445,7 +5445,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2024,
   "composer": "",
-  "img": "img/w383.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w383.jpg",
   "note": {
    "ja": "『怪獣8号』のオープニング。イギリスのYUNGBLUDによる英語詞の楽曲が、怪獣の物語を開く。",
    "en": "Kaiju No. 8's opening: an English-language track by Britain's YUNGBLUD opening the kaiju story.",
@@ -5481,7 +5481,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2024,
   "composer": "藤原基央",
-  "img": "img/w384.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w384.jpg",
   "note": {
    "ja": "『ダンジョン飯』のオープニング。BUMP OF CHICKENの楽曲が、迷宮と食の物語を開く。",
    "en": "Delicious in Dungeon's opening: BUMP OF CHICKEN's song opening the story of dungeon and food.",
@@ -5517,7 +5517,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2024,
   "composer": "",
-  "img": "img/w408.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w408.jpg",
   "note": {
    "ja": "『らんま1/2』（2024年版）のオープニング。あのの歌う、往年の作品の新しい顔になる楽曲。",
    "en": "Ranma ½ (2024)'s opening, sung by ano: the new face of a classic work.",
@@ -5553,7 +5553,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2025,
   "composer": "Vaundy",
-  "img": "img/w417.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w417.jpg",
   "note": {
    "ja": "『SAKAMOTO DAYS』のオープニング。Vaundyの楽曲が、元殺し屋の日常と戦いを開く。",
    "en": "SAKAMOTO DAYS' opening: Vaundy's song opening the former hitman's everyday life and battles.",
@@ -5589,7 +5589,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2025,
   "composer": "米津玄師",
-  "img": "img/w420.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w420.jpg",
   "note": {
    "ja": "『メダリスト』のオープニング。米津玄師の楽曲が、フィギュアスケートの物語を開く。",
    "en": "Medalist's opening: Kenshi Yonezu's song opening the figure-skating story.",
@@ -5625,7 +5625,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2025,
   "composer": "Ayase",
-  "img": "img/w427.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w427.jpg",
   "note": {
    "ja": "『ウィッチウォッチ』のオープニング。YOASOBIの楽曲が、魔女と使い魔の同居生活を開く。",
    "en": "Witch Watch's opening: YOASOBI's song opening the witch and familiar's life together.",
@@ -5661,7 +5661,7 @@ window.ANIME_SONGS = [
   "kind": "主題歌",
   "year": 2025,
   "composer": "",
-  "img": "img/w436.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w436.jpg",
   "note": {
    "ja": "『タコピーの原罪』の主題歌。Teleの楽曲が、タコピーとしずかの物語を包む。",
    "en": "Takopi's Original Sin's theme song: Tele's track wrapping Takopi and Shizuka's story.",
@@ -5697,7 +5697,7 @@ window.ANIME_SONGS = [
   "kind": "劇中歌",
   "year": 2024,
   "composer": "Sam Haft、Andrew Underberg",
-  "img": "img/w377.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w377.jpg",
   "note": {
    "ja": "『ハズビン・ホテル』の第1話を飾るミュージカルナンバー。地獄の王女チャーリーがホテルの夢を歌う。",
    "en": "The musical number opening Hazbin Hotel's first episode: Hell's princess Charlie singing her hotel dream.",
@@ -5733,7 +5733,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2027,
   "composer": "n-buna",
-  "img": "img/w882.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w882.jpg",
   "note": {
    "ja": "『ヒストリエ』のオープニング。ヨルシカの楽曲が、古代を舞台にした歴史叙事詩の幕を開ける。作詞・作曲・編曲はn-buna。",
    "en": "The opening of Historie. Yorushika's song opens the historical epic set in ancient times. Written, composed and arranged by n-buna.",
@@ -5769,7 +5769,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2027,
   "composer": "涼音",
-  "img": "img/w882.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w882.jpg",
   "note": {
    "ja": "『ヒストリエ』のエンディング。レトロリロンの楽曲が歴史叙事詩の余韻を締める。作詞・作曲は涼音。",
    "en": "The ending of Historie. Retro Riron's song closes the afterglow of the historical epic. Written and composed by Suzune.",
@@ -5805,7 +5805,7 @@ window.ANIME_SONGS = [
   "kind": "OP",
   "year": 2026,
   "composer": "40mP",
-  "img": "img/w884.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w884.jpg",
   "note": {
    "ja": "『スピリットサークル』のオープニング。Girls Archives.の楽曲が、輪廻を巡る物語を開く。作詞・作曲は40mP。",
    "en": "The opening of Spirit Circle. Girls Archives.' song opens the story of the cycle of rebirth. Written and composed by 40mP.",
@@ -5841,7 +5841,7 @@ window.ANIME_SONGS = [
   "kind": "ED",
   "year": 2026,
   "composer": "",
-  "img": "img/w884.jpg",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w884.jpg",
   "note": {
    "ja": "『スピリットサークル』のエンディング。作中で石神鉱子を演じる永瀬アンナの歌唱が、物語の余韻を締める。",
    "en": "The ending of Spirit Circle. Sung by Anna Nagase, who plays Kouko Ishigami in the work, it closes the story's afterglow.",
@@ -5869,50 +5869,794 @@ window.ANIME_SONGS = [
  },
  {
   "id": "s164",
-  "title": "Breed",
-  "artist": "Nirvana",
-  "workTitle": "気になってる人が男じゃなかった",
-  "workYear": 2027,
-  "workId": "w926",
-  "kind": "OP",
-  "year": 1991,
-  "composer": "Kurt Cobain",
-  "img": "img/w926.jpg",
+  "title": "Someday My Prince Will Come",
+  "artist": "Adriana Caselotti",
+  "workTitle": "白雪姫",
+  "workYear": 1938,
+  "workId": "w885",
+  "kind": "THEME",
+  "year": 1938,
+  "composer": "Frank Churchill",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w885.jpg",
   "note": {
-   "ja": "『気になってる人が男じゃなかった』のオープニングテーマ。書き下ろしではなく、Nirvana が1991年のアルバム『Nevermind』に収めた既存曲をそのまま使う異例の起用で、作中の洋楽ロック趣味そのものが番組の顔になる。",
-   "en": "Opening theme of The Guy She Was Interested In Wasn't a Guy at All. In an unusual choice, it uses Nirvana's existing song from their 1991 album Nevermind unchanged rather than a newly written track, making the story's own Western-rock taste the face of the programme.",
-   "ko": "『신경 쓰이는 사람이 남자가 아니었다』의 오프닝 테마. 새로 쓴 곡이 아니라 Nirvana가 1991년 앨범 'Nevermind'에 수록한 기존 곡을 그대로 쓰는 이례적인 기용으로, 작중의 서양 록 취향 그 자체가 프로그램의 얼굴이 된다.",
-   "es": "Tema de apertura de The Guy She Was Interested In Wasn't a Guy at All. En una elección inusual, utiliza sin cambios la canción existente de Nirvana de su álbum de 1991 Nevermind en lugar de un tema nuevo, convirtiendo el propio gusto por el rock occidental de la historia en la cara del programa.",
-   "fr": "Thème d'ouverture de The Guy She Was Interested In Wasn't a Guy at All. Dans un choix inhabituel, il utilise telle quelle la chanson existante de Nirvana tirée de leur album Nevermind de 1991 plutôt qu'un morceau nouvellement écrit, faisant du goût même de l'histoire pour le rock occidental le visage du programme.",
-   "zh": "《在意的人不是他》的片头主题曲。罕见地不使用新创作的歌曲，而是直接使用 Nirvana 1991年专辑《Nevermind》中的既有曲目，让作品本身的西洋摇滚趣味成为节目的门面。",
-   "zht": "《我在意的對象並不是男人》的片頭主題曲。罕見地不使用新創作的歌曲，而是直接使用 Nirvana 1991年專輯《Nevermind》中的既有曲目，讓作品本身的西洋搖滾趣味成為節目的門面。",
-   "pt": "Tema de abertura de The Guy She Was Interested In Wasn't a Guy at All. Numa escolha invulgar, usa sem alterações a canção existente dos Nirvana, do seu álbum de 1991 Nevermind, em vez de um tema novo, fazendo do próprio gosto da história pelo rock ocidental o rosto do programa.",
-   "de": "Eröffnungsthema von The Guy She Was Interested In Wasn't a Guy at All. In einer ungewöhnlichen Wahl verwendet es Nirvanas bestehenden Song aus ihrem Album Nevermind von 1991 unverändert statt eines neu geschriebenen Stücks und macht den westlichen Rockgeschmack der Geschichte selbst zum Gesicht der Sendung.",
-   "it": "Tema di apertura di The Guy She Was Interested In Wasn't a Guy at All. In una scelta insolita, usa invariata la canzone esistente dei Nirvana dal loro album del 1991 Nevermind invece di un brano nuovo, facendo del gusto stesso della storia per il rock occidentale il volto del programma."
+   "ja": "作曲フランク・チャーチル、作詞ラリー・モリー。白雪姫（声：アドリアーナ・カセロッティ）が歌う願いの歌で、後にジャズのスタンダードとして広く演奏された。",
+   "en": "Music by Frank Churchill, lyrics by Larry Morey. The song of wishing sung by Snow White (voice: Adriana Caselotti), later widely performed as a jazz standard.",
+   "ko": "작곡 프랭크 처칠, 작사 래리 모리. 백설공주(성우: 아드리아나 카셀로티)가 부르는 소원의 노래로, 후에 재즈 스탠더드로 널리 연주되었다.",
+   "es": "Música de Frank Churchill, letra de Larry Morey. La canción de deseo que canta Blancanieves (voz: Adriana Caselotti), después interpretada ampliamente como estándar de jazz.",
+   "fr": "Musique de Frank Churchill, paroles de Larry Morey. La chanson de souhait chantée par Blanche-Neige (voix : Adriana Caselotti), ensuite largement interprétée comme standard de jazz.",
+   "zh": "弗兰克·丘吉尔作曲，拉里·莫雷作词。白雪公主（配音：阿德里亚娜·卡塞洛蒂）演唱的愿望之歌，后来作为爵士标准曲被广泛演奏。",
+   "zht": "法蘭克·邱吉爾作曲，拉里·莫雷作詞。白雪公主（配音：阿德里亞娜·卡塞洛蒂）演唱的願望之歌，後來作為爵士標準曲被廣泛演奏。",
+   "pt": "Música de Frank Churchill, letra de Larry Morey. A canção de desejo cantada por Branca de Neve (voz: Adriana Caselotti), depois amplamente executada como standard de jazz.",
+   "de": "Musik von Frank Churchill, Text von Larry Morey. Das von Schneewittchen (Stimme: Adriana Caselotti) gesungene Wunschlied, das später breit als Jazzstandard gespielt wurde.",
+   "it": "Musica di Frank Churchill, testo di Larry Morey. La canzone del desiderio cantata da Biancaneve (voce: Adriana Caselotti), poi ampiamente eseguita come standard jazz."
+  },
+  "view": {
+   "ja": "長編アニメーションにおける「願いの歌」の原型。ヒロインの内面を一曲に凝縮する形式は、その後のディズニー・ミュージカルの文法の出発点になった。",
+   "en": "The prototype of the 'wish song' in feature animation. The form that condenses the heroine's interior into a single number became the starting point of the later Disney musical grammar.",
+   "ko": "장편 애니메이션에서 '소원의 노래'의 원형. 히로인의 내면을 한 곡에 응축하는 형식은 이후 디즈니 뮤지컬 문법의 출발점이 되었다.",
+   "es": "El prototipo de la «canción de deseo» en el largometraje de animación. La forma que condensa el interior de la heroína en un solo número se convirtió en el punto de partida de la gramática musical posterior de Disney.",
+   "fr": "Le prototype de la « chanson de souhait » dans le long métrage d'animation. La forme qui condense l'intérieur de l'héroïne en un seul numéro devint le point de départ de la grammaire musicale ultérieure de Disney.",
+   "zh": "长篇动画中“愿望之歌”的原型。将女主角的内心凝缩于一曲之中的形式，成为后来迪士尼音乐剧文法的出发点。",
+   "zht": "長篇動畫中「願望之歌」的原型。將女主角的內心凝縮於一曲之中的形式，成為後來迪士尼音樂劇文法的出發點。",
+   "pt": "O protótipo da «canção de desejo» no longa-metragem de animação. A forma que condensa o interior da heroína num único número tornou-se o ponto de partida da gramática musical posterior da Disney.",
+   "de": "Der Prototyp des „Wunschlieds“ im Animationsspielfilm. Die Form, die das Innere der Heldin in einer einzigen Nummer verdichtet, wurde zum Ausgangspunkt der späteren Disney-Musical-Grammatik.",
+   "it": "Il prototipo della «canzone del desiderio» nel lungometraggio d'animazione. La forma che condensa l'interiorità dell'eroina in un unico numero divenne il punto di partenza della successiva grammatica musicale Disney."
   }
  },
  {
   "id": "s165",
-  "title": "NO DOUBT",
-  "artist": "音羽-otoha-",
-  "workTitle": "気になってる人が男じゃなかった",
-  "workYear": 2027,
-  "workId": "w926",
-  "kind": "ED",
-  "year": 2027,
-  "composer": "音羽-otoha-",
-  "img": "img/w926.jpg",
+  "title": "When You Wish Upon a Star",
+  "artist": "Cliff Edwards",
+  "workTitle": "ピノキオ",
+  "workYear": 1940,
+  "workId": "w886",
+  "kind": "THEME",
+  "year": 1940,
+  "composer": "Leigh Harline",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w886.jpg",
   "note": {
-   "ja": "『気になってる人が男じゃなかった』のエンディングテーマ。シンガーソングライター音羽-otoha-による楽曲で、「不器用で実直な彼女らの愛おしさを彩る、底抜けにストレートな応援歌」として作られた。",
-   "en": "Ending theme of The Guy She Was Interested In Wasn't a Guy at All, by singer-songwriter Otoha. It was made as an unabashedly straightforward cheer song to colour the endearing awkwardness and earnestness of the two girls.",
-   "ko": "『신경 쓰이는 사람이 남자가 아니었다』의 엔딩 테마. 싱어송라이터 오토하의 곡으로, '서툴고 성실한 그녀들의 사랑스러움을 물들이는, 한없이 솔직한 응원가'로 만들어졌다.",
-   "es": "Tema de cierre de The Guy She Was Interested In Wasn't a Guy at All, de la cantautora Otoha. Fue creado como una canción de ánimo abiertamente directa para colorear la entrañable torpeza y sinceridad de las dos chicas.",
-   "fr": "Thème de fin de The Guy She Was Interested In Wasn't a Guy at All, de l'auteure-compositrice-interprète Otoha. Il a été conçu comme une chanson d'encouragement résolument directe pour colorer la maladresse attachante et la sincérité des deux jeunes filles.",
-   "zh": "《在意的人不是他》的片尾主题曲，由创作歌手音羽-otoha-演唱。歌曲是为“给笨拙而真诚的她们的可爱增添色彩”而作的一首坦率直接的应援歌。",
-   "zht": "《我在意的對象並不是男人》的片尾主題曲，由創作歌手音羽-otoha-演唱。歌曲是為「給笨拙而真誠的她們的可愛增添色彩」而作的一首坦率直接的應援歌。",
-   "pt": "Tema de encerramento de The Guy She Was Interested In Wasn't a Guy at All, da cantora e compositora Otoha. Foi feito como uma canção de incentivo abertamente direta para colorir a adorável inabilidade e sinceridade das duas garotas.",
-   "de": "Endthema von The Guy She Was Interested In Wasn't a Guy at All, von der Singer-Songwriterin Otoha. Es entstand als unverblümt geradliniger Anfeuerungssong, um die liebenswerte Ungeschicklichkeit und Ernsthaftigkeit der beiden Mädchen zu färben.",
-   "it": "Tema di chiusura di The Guy She Was Interested In Wasn't a Guy at All, della cantautrice Otoha. È stato creato come una canzone di incoraggiamento apertamente diretta per colorare l'adorabile goffaggine e la sincerità delle due ragazze."
+   "ja": "作曲リー・ハーライン、作詞ネッド・ワシントン。ジミニー・クリケット（声：クリフ・エドワーズ）が歌い、アカデミー歌曲賞を受賞。後にディズニー社の象徴的なテーマとして使われ続けた。",
+   "en": "Music by Leigh Harline, lyrics by Ned Washington. Sung by Jiminy Cricket (voice: Cliff Edwards), it won the Academy Award for Best Original Song and continued to be used as the Walt Disney Company's emblematic theme.",
+   "ko": "작곡 리 할라인, 작사 네드 워싱턴. 지미니 크리켓(성우: 클리프 에드워즈)이 불러 아카데미 주제가상을 받았다. 후에 디즈니사의 상징적인 테마로 계속 사용되었다.",
+   "es": "Música de Leigh Harline, letra de Ned Washington. Cantada por Pepe Grillo (voz: Cliff Edwards), ganó el Óscar a la mejor canción original y siguió usándose como tema emblemático de la compañía Disney.",
+   "fr": "Musique de Leigh Harline, paroles de Ned Washington. Chantée par Jiminy Cricket (voix : Cliff Edwards), elle remporta l'Oscar de la meilleure chanson originale et continua d'être utilisée comme thème emblématique de la compagnie Disney.",
+   "zh": "利·哈莱恩作曲，内德·华盛顿作词。由蟋蟀吉明尼（配音：克里夫·爱德华兹）演唱，获得奥斯卡最佳原创歌曲奖，后来一直被用作迪士尼公司的象征性主题曲。",
+   "zht": "利·哈萊恩作曲，內德·華盛頓作詞。由蟋蟀吉明尼（配音：克里夫·愛德華茲）演唱，獲得奧斯卡最佳原創歌曲獎，後來一直被用作迪士尼公司的象徵性主題曲。",
+   "pt": "Música de Leigh Harline, letra de Ned Washington. Cantada pelo Grilo Falante (voz: Cliff Edwards), venceu o Oscar de melhor canção original e continuou a ser usada como tema emblemático da companhia Disney.",
+   "de": "Musik von Leigh Harline, Text von Ned Washington. Von Jiminy Cricket (Stimme: Cliff Edwards) gesungen, gewann es den Oscar für den besten Song und wurde weiterhin als emblematisches Thema der Disney-Company verwendet.",
+   "it": "Musica di Leigh Harline, testo di Ned Washington. Cantata dal Grillo Parlante (voce: Cliff Edwards), vinse l'Oscar per la migliore canzone originale e continuò a essere usata come tema emblematico della compagnia Disney."
+  },
+  "view": {
+   "ja": "物語の外部に立つ案内者が主題を宣言する構造で、歌が作品の倫理を要約する。ディズニーのブランド音楽の原型としても位置づけられる。",
+   "en": "With a structure in which a guide standing outside the story declares the theme, the song summarizes the work's ethics; it is also positioned as the prototype of Disney's brand music.",
+   "ko": "이야기 외부에 선 안내자가 주제를 선언하는 구조로, 노래가 작품의 윤리를 요약한다. 디즈니의 브랜드 음악의 원형으로도 자리매김된다.",
+   "es": "Con una estructura en la que un guía situado fuera de la historia declara el tema, la canción resume la ética de la obra; también se sitúa como el prototipo de la música de marca de Disney.",
+   "fr": "Avec une structure où un guide situé hors du récit déclare le thème, la chanson résume l'éthique de l'œuvre ; elle se situe aussi comme le prototype de la musique de marque de Disney.",
+   "zh": "由站在故事之外的引导者宣告主题的结构，使歌曲概括了作品的伦理；它也被定位为迪士尼品牌音乐的原型。",
+   "zht": "由站在故事之外的引導者宣告主題的結構，使歌曲概括了作品的倫理；它也被定位為迪士尼品牌音樂的原型。",
+   "pt": "Com uma estrutura em que um guia situado fora da história declara o tema, a canção resume a ética da obra; também se situa como o protótipo da música de marca da Disney.",
+   "de": "Mit einer Struktur, in der ein außerhalb der Geschichte stehender Führer das Thema verkündet, fasst der Song die Ethik des Werks zusammen; er gilt auch als Prototyp der Disney-Markenmusik.",
+   "it": "Con una struttura in cui una guida posta fuori dalla storia dichiara il tema, la canzone riassume l'etica dell'opera; si situa anche come prototipo della musica di marca Disney."
+  }
+ },
+ {
+  "id": "s166",
+  "title": "A Dream Is a Wish Your Heart Makes",
+  "artist": "Ilene Woods",
+  "workTitle": "シンデレラ",
+  "workYear": 1950,
+  "workId": "w890",
+  "kind": "THEME",
+  "year": 1950,
+  "composer": "Mack David, Al Hoffman, Jerry Livingston",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w890.jpg",
+  "note": {
+   "ja": "作詞作曲マック・デヴィッド、アル・ホフマン、ジェリー・リヴィングストン。シンデレラ（声：アイリーン・ウッズ）が歌う願いの歌。",
+   "en": "Written by Mack David, Al Hoffman and Jerry Livingston. The song of wishing sung by Cinderella (voice: Ilene Woods).",
+   "ko": "작사작곡 맥 데이비드, 알 호프만, 제리 리빙스턴. 신데렐라(성우: 아일린 우즈)가 부르는 소원의 노래.",
+   "es": "Escrita por Mack David, Al Hoffman y Jerry Livingston. La canción de deseo que canta Cenicienta (voz: Ilene Woods).",
+   "fr": "Écrite par Mack David, Al Hoffman et Jerry Livingston. La chanson de souhait chantée par Cendrillon (voix : Ilene Woods).",
+   "zh": "由麦克·大卫、阿尔·霍夫曼与杰里·利文斯顿创作。灰姑娘（配音：艾琳·伍兹）演唱的愿望之歌。",
+   "zht": "由麥克·大衛、阿爾·霍夫曼與傑里·利文斯頓創作。灰姑娘（配音：艾琳·伍茲）演唱的願望之歌。",
+   "pt": "Escrita por Mack David, Al Hoffman e Jerry Livingston. A canção de desejo cantada por Cinderela (voz: Ilene Woods).",
+   "de": "Geschrieben von Mack David, Al Hoffman und Jerry Livingston. Das von Cinderella (Stimme: Ilene Woods) gesungene Wunschlied.",
+   "it": "Scritta da Mack David, Al Hoffman e Jerry Livingston. La canzone del desiderio cantata da Cenerentola (voce: Ilene Woods)."
+  },
+  "view": {
+   "ja": "「夢は心の願い」という主題を歌詞そのものが定義し、受動的に見えるヒロインの内面の持続を描く。銀の時代の抒情の中心にある一曲。",
+   "en": "Its lyrics themselves define the theme — 'a dream is a wish your heart makes' — depicting the persistence of an outwardly passive heroine's interior; a song at the center of the Silver Age's lyricism.",
+   "ko": "'꿈은 마음의 소원'이라는 주제를 가사 그 자체가 정의하며, 수동적으로 보이는 히로인의 내면의 지속을 그린다. 은의 시대 서정의 중심에 있는 한 곡.",
+   "es": "Su propia letra define el tema — «un sueño es un deseo que hace tu corazón» — y retrata la persistencia del interior de una heroína aparentemente pasiva; una canción en el centro del lirismo de la Edad de Plata.",
+   "fr": "Ses paroles mêmes définissent le thème — « un rêve est un souhait que fait ton cœur » — et dépeignent la persistance de l'intérieur d'une héroïne en apparence passive ; une chanson au centre du lyrisme de l'Âge d'argent.",
+   "zh": "歌词本身定义了主题——“梦想是心许下的愿望”，描绘了表面被动的女主角内心的持存；是白银时代抒情风格核心的一曲。",
+   "zht": "歌詞本身定義了主題——「夢想是心許下的願望」，描繪了表面被動的女主角內心的持存；是白銀時代抒情風格核心的一曲。",
+   "pt": "A própria letra define o tema — «um sonho é um desejo que o coração faz» — e retrata a persistência do interior de uma heroína aparentemente passiva; uma canção no centro do lirismo da Era de Prata.",
+   "de": "Sein Text selbst definiert das Thema — „Ein Traum ist ein Wunsch, den dein Herz macht“ — und schildert das Beharren des Inneren einer äußerlich passiven Heldin; ein Song im Zentrum der Lyrik des Silbernen Zeitalters.",
+   "it": "Il suo stesso testo definisce il tema — «un sogno è un desiderio che fa il tuo cuore» — e ritrae la persistenza dell'interiorità di un'eroina apparentemente passiva; una canzone al centro del lirismo dell'Età d'argento."
+  }
+ },
+ {
+  "id": "s167",
+  "title": "Once Upon a Dream",
+  "artist": "Mary Costa & Bill Shirley",
+  "workTitle": "眠れる森の美女",
+  "workYear": 1959,
+  "workId": "w894",
+  "kind": "THEME",
+  "year": 1959,
+  "composer": "Pyotr Ilyich Tchaikovsky",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w894.jpg",
+  "note": {
+   "ja": "原曲はチャイコフスキーのバレエ『眠れる森の美女』のワルツ（編曲ジョージ・ブランズ、作詞ジャック・ローレンスとサミー・フェイン）。オーロラ（声：メアリー・コスタ）とフィリップ王子（声：ビル・シャーリー）のデュエット。",
+   "en": "Based on the waltz from Tchaikovsky's ballet Sleeping Beauty (arranged by George Bruns, lyrics by Jack Lawrence and Sammy Fain). A duet of Aurora (voice: Mary Costa) and Prince Phillip (voice: Bill Shirley).",
+   "ko": "원곡은 차이콥스키의 발레 '잠자는 숲속의 미녀'의 왈츠(편곡 조지 브런스, 작사 잭 로렌스와 새미 페인). 오로라(성우: 메리 코스타)와 필립 왕자(성우: 빌 셜리)의 듀엣.",
+   "es": "Basada en el vals del ballet La bella durmiente de Chaikovski (arreglo de George Bruns, letra de Jack Lawrence y Sammy Fain). Un dúo de Aurora (voz: Mary Costa) y el príncipe Felipe (voz: Bill Shirley).",
+   "fr": "Basée sur la valse du ballet La Belle au bois dormant de Tchaïkovski (arrangement de George Bruns, paroles de Jack Lawrence et Sammy Fain). Un duo d'Aurore (voix : Mary Costa) et du prince Philippe (voix : Bill Shirley).",
+   "zh": "原曲为柴可夫斯基芭蕾舞剧《睡美人》中的圆舞曲（乔治·布伦斯改编，杰克·劳伦斯与萨米·费恩作词）。爱洛公主（配音：玛丽·科斯塔）与菲利普王子（配音：比尔·雪利）的二重唱。",
+   "zht": "原曲為柴可夫斯基芭蕾舞劇《睡美人》中的圓舞曲（喬治·布倫斯改編，傑克·勞倫斯與薩米·費恩作詞）。愛洛公主（配音：瑪麗·科斯塔）與菲利普王子（配音：比爾·雪利）的二重唱。",
+   "pt": "Baseada na valsa do balé A Bela Adormecida de Tchaikovsky (arranjo de George Bruns, letra de Jack Lawrence e Sammy Fain). Um dueto de Aurora (voz: Mary Costa) e do príncipe Filipe (voz: Bill Shirley).",
+   "de": "Basierend auf dem Walzer aus Tschaikowskis Ballett Dornröschen (Arrangement George Bruns, Text Jack Lawrence und Sammy Fain). Ein Duett von Aurora (Stimme: Mary Costa) und Prinz Phillip (Stimme: Bill Shirley).",
+   "it": "Basata sul valzer del balletto La bella addormentata di Čajkovskij (arrangiamento di George Bruns, testo di Jack Lawrence e Sammy Fain). Un duetto di Aurora (voce: Mary Costa) e del principe Filippo (voce: Bill Shirley)."
+  },
+  "view": {
+   "ja": "既存のクラシック音楽に歌詞と物語を接続する編曲の方法が示される。様式化された森の造形とワルツの運動が一体になった場面の中心にある。",
+   "en": "It shows the method of arrangement that connects lyrics and story to existing classical music, and sits at the center of a scene where the stylized forest design and the waltz's motion become one.",
+   "ko": "기존 클래식 음악에 가사와 이야기를 접속하는 편곡의 방법이 제시된다. 양식화된 숲의 조형과 왈츠의 운동이 하나가 된 장면의 중심에 있다.",
+   "es": "Muestra el método de arreglo que conecta letra e historia a la música clásica existente, y está en el centro de una escena donde el diseño estilizado del bosque y el movimiento del vals se hacen uno.",
+   "fr": "Elle montre la méthode d'arrangement qui connecte paroles et récit à la musique classique existante, et se tient au centre d'une scène où le design stylisé de la forêt et le mouvement de la valse ne font qu'un.",
+   "zh": "它展示了将歌词与故事连接到既有古典音乐上的改编方法，并位于风格化的森林造型与圆舞曲的运动融为一体的场景中心。",
+   "zht": "它展示了將歌詞與故事連接到既有古典音樂上的改編方法，並位於風格化的森林造型與圓舞曲的運動融為一體的場景中心。",
+   "pt": "Mostra o método de arranjo que conecta letra e história à música clássica existente, e está no centro de uma cena em que o desenho estilizado da floresta e o movimento da valsa se tornam um.",
+   "de": "Er zeigt die Arrangiermethode, die Text und Geschichte an bestehende klassische Musik anschließt, und steht im Zentrum einer Szene, in der die stilisierte Waldgestaltung und die Walzerbewegung eins werden.",
+   "it": "Mostra il metodo di arrangiamento che collega testo e storia alla musica classica esistente, e sta al centro di una scena in cui il disegno stilizzato della foresta e il movimento del valzer diventano uno."
+  }
+ },
+ {
+  "id": "s168",
+  "title": "Cruella De Vil",
+  "artist": "Bill Lee",
+  "workTitle": "101匹わんちゃん",
+  "workYear": 1961,
+  "workId": "w895",
+  "kind": "THEME",
+  "year": 1961,
+  "composer": "Mel Leven",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w895.jpg",
+  "note": {
+   "ja": "作詞作曲メル・レヴェン。ロジャー（声：ビル・リー）がピアノで歌い、クルエラの人物像を聴覚的に定義する。",
+   "en": "Written by Mel Leven. Sung by Roger (voice: Bill Lee) at the piano, it defines Cruella's character in sound.",
+   "ko": "작사작곡 멜 레벤. 로저(성우: 빌 리)가 피아노로 불러, 크루엘라의 인물상을 청각적으로 정의한다.",
+   "es": "Escrita por Mel Leven. Cantada por Roger (voz: Bill Lee) al piano, define el personaje de Cruella en sonido.",
+   "fr": "Écrite par Mel Leven. Chantée par Roger (voix : Bill Lee) au piano, elle définit le personnage de Cruella en son.",
+   "zh": "由梅尔·利文创作。罗杰（配音：比尔·李）在钢琴旁演唱，以声音定义了库伊拉的人物形象。",
+   "zht": "由梅爾·利文創作。羅傑（配音：比爾·李）在鋼琴旁演唱，以聲音定義了庫伊拉的人物形象。",
+   "pt": "Escrita por Mel Leven. Cantada por Roger (voz: Bill Lee) ao piano, define a personagem de Cruella em som.",
+   "de": "Geschrieben von Mel Leven. Von Roger (Stimme: Bill Lee) am Klavier gesungen, definiert er Cruellas Figur im Klang.",
+   "it": "Scritta da Mel Leven. Cantata da Roger (voce: Bill Lee) al pianoforte, definisce il personaggio di Crudelia in suono."
+  },
+  "view": {
+   "ja": "悪役本人の登場前に、他者の歌で悪役像を先に作る間接的な人物造形。ゼロックス時代の軽快な線とジャズの編成が様式を支える。",
+   "en": "Indirect characterization that builds the villain's image through another's song before the villain herself appears; the light lines of the xerography era and the jazz arrangement support the style.",
+   "ko": "악역 본인의 등장 전에 타인의 노래로 악역상을 먼저 만드는 간접적인 인물 조형. 제록스 시대의 경쾌한 선과 재즈 편성이 양식을 지탱한다.",
+   "es": "Caracterización indirecta que construye la imagen de la villana a través de la canción de otro antes de que ella aparezca; las líneas ligeras de la era de la xerografía y el arreglo de jazz sostienen el estilo.",
+   "fr": "Caractérisation indirecte qui construit l'image de la méchante par la chanson d'un autre avant son apparition ; les lignes légères de l'ère de la xérographie et l'arrangement jazz soutiennent le style.",
+   "zh": "在反派本人登场之前，先以他人的歌塑造反派形象的间接人物塑造；静电复印时代轻快的线条与爵士编曲支撑着这一风格。",
+   "zht": "在反派本人登場之前，先以他人的歌塑造反派形象的間接人物塑造；靜電複印時代輕快的線條與爵士編曲支撐著這一風格。",
+   "pt": "Caracterização indireta que constrói a imagem da vilã pela canção de outro antes de ela aparecer; as linhas leves da era da xerografia e o arranjo de jazz sustentam o estilo.",
+   "de": "Indirekte Charakterisierung, die das Bild der Bösewichtin durch den Song eines anderen aufbaut, bevor sie selbst erscheint; die leichten Linien der Xerografie-Ära und das Jazzarrangement stützen den Stil.",
+   "it": "Caratterizzazione indiretta che costruisce l'immagine della cattiva attraverso la canzone di un altro prima che lei appaia; le linee leggere dell'era della xerografia e l'arrangiamento jazz sostengono lo stile."
+  }
+ },
+ {
+  "id": "s169",
+  "title": "The Bare Necessities",
+  "artist": "Phil Harris",
+  "workTitle": "ジャングル・ブック",
+  "workYear": 1967,
+  "workId": "w896",
+  "kind": "THEME",
+  "year": 1967,
+  "composer": "Terry Gilkyson",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w896.jpg",
+  "note": {
+   "ja": "作詞作曲テリー・ギルキソン。バルー（声：フィル・ハリス）がモーグリに生き方の哲学を歌う。",
+   "en": "Written by Terry Gilkyson. Baloo (voice: Phil Harris) sings his philosophy of life to Mowgli.",
+   "ko": "작사작곡 테리 길키슨. 발루(성우: 필 해리스)가 모글리에게 삶의 철학을 노래한다.",
+   "es": "Escrita por Terry Gilkyson. Baloo (voz: Phil Harris) canta su filosofía de vida a Mowgli.",
+   "fr": "Écrite par Terry Gilkyson. Baloo (voix : Phil Harris) chante sa philosophie de vie à Mowgli.",
+   "zh": "由特里·吉尔基森创作。巴鲁（配音：菲尔·哈里斯）向毛克利唱出他的人生哲学。",
+   "zht": "由特里·吉爾基森創作。巴魯（配音：菲爾·哈里斯）向毛克利唱出他的人生哲學。",
+   "pt": "Escrita por Terry Gilkyson. Baloo (voz: Phil Harris) canta sua filosofia de vida para Mowgli.",
+   "de": "Geschrieben von Terry Gilkyson. Baloo (Stimme: Phil Harris) singt Mowgli seine Lebensphilosophie.",
+   "it": "Scritta da Terry Gilkyson. Baloo (voce: Phil Harris) canta la sua filosofia di vita a Mowgli."
+  },
+  "view": {
+   "ja": "歌が師弟関係の教育として機能し、ジャズの即興性とキャラクターの身体の楽しさが直結する。ウォルト存命中の様式の到達点の一つ。",
+   "en": "The song functions as teaching within a master-pupil relation, and jazz improvisation connects directly to the pleasure of the character's body; one of the summits of the style of Walt's lifetime.",
+   "ko": "노래가 사제 관계의 교육으로 기능하고, 재즈의 즉흥성이 캐릭터 신체의 즐거움과 직결한다. 월트 생존 중 양식의 도달점 중 하나.",
+   "es": "La canción funciona como enseñanza dentro de una relación maestro-discípulo, y la improvisación del jazz se conecta directamente con el placer del cuerpo del personaje; una de las cimas del estilo en vida de Walt.",
+   "fr": "La chanson fonctionne comme enseignement dans une relation maître-élève, et l'improvisation du jazz se relie directement au plaisir du corps du personnage ; l'un des sommets du style du vivant de Walt.",
+   "zh": "歌曲在师徒关系中发挥教育功能，爵士的即兴性与角色身体的愉悦直接相连；是沃尔特生前样式的到达点之一。",
+   "zht": "歌曲在師徒關係中發揮教育功能，爵士的即興性與角色身體的愉悅直接相連；是沃爾特生前樣式的到達點之一。",
+   "pt": "A canção funciona como ensino dentro de uma relação mestre-discípulo, e a improvisação do jazz se conecta diretamente ao prazer do corpo do personagem; um dos cumes do estilo em vida de Walt.",
+   "de": "Der Song funktioniert als Lehre innerhalb einer Meister-Schüler-Beziehung, und die Jazzimprovisation verbindet sich direkt mit dem Vergnügen des Figurenkörpers; einer der Gipfel des Stils zu Walts Lebzeiten.",
+   "it": "La canzone funziona come insegnamento dentro una relazione maestro-allievo, e l'improvvisazione jazz si collega direttamente al piacere del corpo del personaggio; uno dei vertici dello stile in vita di Walt."
+  }
+ },
+ {
+  "id": "s170",
+  "title": "Part of Your World",
+  "artist": "Jodi Benson",
+  "workTitle": "リトル・マーメイド",
+  "workYear": 1989,
+  "workId": "w897",
+  "kind": "THEME",
+  "year": 1989,
+  "composer": "Alan Menken",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w897.jpg",
+  "note": {
+   "ja": "作曲アラン・メンケン、作詞ハワード・アッシュマン。アリエル（声：ジョディ・ベンソン）が地上への憧れを歌う「I want」ソング。",
+   "en": "Music by Alan Menken, lyrics by Howard Ashman. The 'I want' song in which Ariel (voice: Jodi Benson) sings her longing for the world above.",
+   "ko": "작곡 앨런 멩컨, 작사 하워드 애슈먼. 애리얼(성우: 조디 벤슨)이 지상에 대한 동경을 노래하는 'I want' 송.",
+   "es": "Música de Alan Menken, letra de Howard Ashman. La canción «I want» en la que Ariel (voz: Jodi Benson) canta su anhelo del mundo de arriba.",
+   "fr": "Musique d'Alan Menken, paroles de Howard Ashman. La chanson « I want » où Ariel (voix : Jodi Benson) chante son désir du monde d'en haut.",
+   "zh": "艾伦·曼肯作曲，霍华德·阿什曼作词。爱丽儿（配音：乔迪·本森）唱出对陆地世界向往的“I want”之歌。",
+   "zht": "艾倫·曼肯作曲，霍華德·阿什曼作詞。愛麗兒（配音：喬迪·本森）唱出對陸地世界嚮往的「I want」之歌。",
+   "pt": "Música de Alan Menken, letra de Howard Ashman. A canção «I want» em que Ariel (voz: Jodi Benson) canta seu anseio pelo mundo de cima.",
+   "de": "Musik von Alan Menken, Text von Howard Ashman. Der „I want“-Song, in dem Arielle (Stimme: Jodi Benson) ihre Sehnsucht nach der Welt oben besingt.",
+   "it": "Musica di Alan Menken, testo di Howard Ashman. La canzone «I want» in cui Ariel (voce: Jodi Benson) canta il suo desiderio del mondo di sopra."
+  },
+  "view": {
+   "ja": "ミュージカル文法の「I want」ソングをアニメーション長編に持ち込んだ転機作の中心曲。収集品を撫でる仕草の作画と歌が内面を運ぶ。",
+   "en": "The central number of the turning-point work that brought the musical's 'I want' song into the animated feature; the drawings of her stroking her collection and the song carry the interior.",
+   "ko": "뮤지컬 문법의 'I want' 송을 애니메이션 장편에 도입한 전기작의 중심곡. 수집품을 어루만지는 몸짓의 작화와 노래가 내면을 운반한다.",
+   "es": "El número central de la obra de inflexión que trajo la canción «I want» del musical al largometraje de animación; los dibujos de ella acariciando su colección y la canción cargan el interior.",
+   "fr": "Le numéro central de l'œuvre charnière qui apporta la chanson « I want » de la comédie musicale au long métrage d'animation ; les dessins d'elle caressant sa collection et la chanson portent l'intériorité.",
+   "zh": "将音乐剧文法的“I want”之歌带入动画长篇的转折之作的中心曲目。她抚摸收藏品的动作作画与歌曲共同承载内心。",
+   "zht": "將音樂劇文法的「I want」之歌帶入動畫長篇的轉折之作的中心曲目。她撫摸收藏品的動作作畫與歌曲共同承載內心。",
+   "pt": "O número central da obra de virada que trouxe a canção «I want» do musical ao longa de animação; os desenhos dela acariciando sua coleção e a canção carregam o interior.",
+   "de": "Die zentrale Nummer des Wendepunkt-Werks, das den „I want“-Song des Musicals in den Animationsspielfilm brachte; die Zeichnungen, wie sie ihre Sammlung streichelt, und der Song tragen das Innere.",
+   "it": "Il numero centrale dell'opera di svolta che portò la canzone «I want» del musical nel lungometraggio d'animazione; i disegni di lei che accarezza la sua collezione e la canzone portano l'interiorità."
+  }
+ },
+ {
+  "id": "s171",
+  "title": "Beauty and the Beast",
+  "artist": "Angela Lansbury",
+  "workTitle": "美女と野獣",
+  "workYear": 1991,
+  "workId": "w898",
+  "kind": "THEME",
+  "year": 1991,
+  "composer": "Alan Menken",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w898.jpg",
+  "note": {
+   "ja": "作曲アラン・メンケン、作詞ハワード・アッシュマン。ポット夫人（声：アンジェラ・ランズベリー）が歌い、セリーヌ・ディオンとピーボ・ブライソンのデュエット版がエンディングを飾った。",
+   "en": "Music by Alan Menken, lyrics by Howard Ashman. Sung by Mrs. Potts (voice: Angela Lansbury); a duet version by Celine Dion and Peabo Bryson closed the film.",
+   "ko": "작곡 앨런 멩컨, 작사 하워드 애슈먼. 포트 부인(성우: 앤절라 랜스베리)이 부르고, 셀린 디온과 피보 브라이슨의 듀엣 버전이 엔딩을 장식했다.",
+   "es": "Música de Alan Menken, letra de Howard Ashman. Cantada por la Sra. Potts (voz: Angela Lansbury); una versión a dúo de Celine Dion y Peabo Bryson cerró la película.",
+   "fr": "Musique d'Alan Menken, paroles de Howard Ashman. Chantée par Mme Samovar (voix : Angela Lansbury) ; une version en duo de Céline Dion et Peabo Bryson clôt le film.",
+   "zh": "艾伦·曼肯作曲，霍华德·阿什曼作词。由茶壶夫人（配音：安吉拉·兰斯伯里）演唱；席琳·迪翁与皮博·布莱森的二重唱版本为影片收尾。",
+   "zht": "艾倫·曼肯作曲，霍華德·阿什曼作詞。由茶壺夫人（配音：安吉拉·蘭斯伯里）演唱；席琳·迪翁與皮博·布萊森的二重唱版本為影片收尾。",
+   "pt": "Música de Alan Menken, letra de Howard Ashman. Cantada pela Sra. Potts (voz: Angela Lansbury); uma versão em dueto de Celine Dion e Peabo Bryson encerrou o filme.",
+   "de": "Musik von Alan Menken, Text von Howard Ashman. Von Mrs. Potts (Stimme: Angela Lansbury) gesungen; eine Duettversion von Celine Dion und Peabo Bryson beschloss den Film.",
+   "it": "Musica di Alan Menken, testo di Howard Ashman. Cantata dalla signora Potts (voce: Angela Lansbury); una versione in duetto di Celine Dion e Peabo Bryson chiuse il film."
+  },
+  "view": {
+   "ja": "脇役の語り手が主題を歌うことで、ボールルームの場面の観客の視点が設計される。CG背景と手描きの融合場面を支える音楽の核。",
+   "en": "By having a supporting narrator sing the theme, the audience's viewpoint in the ballroom scene is designed; the musical core supporting the fusion scene of CG background and hand drawing.",
+   "ko": "조연 화자가 주제를 노래함으로써 무도회장 장면의 관객 시점이 설계된다. CG 배경과 손그림의 융합 장면을 지탱하는 음악의 핵심.",
+   "es": "Al hacer que una narradora secundaria cante el tema, se diseña el punto de vista del público en la escena del salón; el núcleo musical que sostiene la escena de fusión de fondo CG y dibujo a mano.",
+   "fr": "En faisant chanter le thème par une narratrice secondaire, le point de vue du public dans la scène de bal est conçu ; le noyau musical qui soutient la scène de fusion du décor CG et du dessin à la main.",
+   "zh": "由配角叙述者唱出主题，从而设计了舞厅场景中观众的视角；是支撑CG背景与手绘融合场景的音乐核心。",
+   "zht": "由配角敘述者唱出主題，從而設計了舞廳場景中觀眾的視角；是支撐CG背景與手繪融合場景的音樂核心。",
+   "pt": "Ao fazer uma narradora secundária cantar o tema, o ponto de vista do público na cena do baile é desenhado; o núcleo musical que sustenta a cena de fusão de fundo em CG e desenho à mão.",
+   "de": "Indem eine Nebenfigur als Erzählerin das Thema singt, wird der Blickpunkt des Publikums in der Ballsaalszene gestaltet; der musikalische Kern, der die Fusionszene aus CG-Hintergrund und Handzeichnung stützt.",
+   "it": "Facendo cantare il tema a una narratrice secondaria, il punto di vista del pubblico nella scena del ballo è disegnato; il nucleo musicale che sostiene la scena di fusione tra sfondo in CG e disegno a mano."
+  }
+ },
+ {
+  "id": "s172",
+  "title": "A Whole New World",
+  "artist": "Brad Kane & Lea Salonga",
+  "workTitle": "アラジン",
+  "workYear": 1992,
+  "workId": "w899",
+  "kind": "THEME",
+  "year": 1992,
+  "composer": "Alan Menken",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w899.jpg",
+  "note": {
+   "ja": "作曲アラン・メンケン、作詞ティム・ライス。アラジン（歌：ブラッド・ケイン）とジャスミン（歌：レア・サロンガ）のデュエットで、アカデミー歌曲賞を受賞した。",
+   "en": "Music by Alan Menken, lyrics by Tim Rice. A duet of Aladdin (sung by Brad Kane) and Jasmine (sung by Lea Salonga) that won the Academy Award for Best Original Song.",
+   "ko": "작곡 앨런 멩컨, 작사 팀 라이스. 알라딘(노래: 브래드 케인)과 자스민(노래: 레아 살롱가)의 듀엣으로 아카데미 주제가상을 받았다.",
+   "es": "Música de Alan Menken, letra de Tim Rice. Un dúo de Aladdín (cantado por Brad Kane) y Jasmín (cantada por Lea Salonga) que ganó el Óscar a la mejor canción original.",
+   "fr": "Musique d'Alan Menken, paroles de Tim Rice. Un duo d'Aladdin (chanté par Brad Kane) et de Jasmine (chantée par Lea Salonga) qui remporta l'Oscar de la meilleure chanson originale.",
+   "zh": "艾伦·曼肯作曲，蒂姆·莱斯作词。阿拉丁（布拉德·凯恩演唱）与茉莉公主（莉娅·莎隆嘉演唱）的二重唱，获得奥斯卡最佳原创歌曲奖。",
+   "zht": "艾倫·曼肯作曲，蒂姆·萊斯作詞。阿拉丁（布拉德·凱恩演唱）與茉莉公主（莉娅·莎隆嘉演唱）的二重唱，獲得奧斯卡最佳原創歌曲獎。",
+   "pt": "Música de Alan Menken, letra de Tim Rice. Um dueto de Aladdin (cantado por Brad Kane) e Jasmine (cantada por Lea Salonga) que venceu o Oscar de melhor canção original.",
+   "de": "Musik von Alan Menken, Text von Tim Rice. Ein Duett von Aladdin (gesungen von Brad Kane) und Jasmin (gesungen von Lea Salonga), das den Oscar für den besten Song gewann.",
+   "it": "Musica di Alan Menken, testo di Tim Rice. Un duetto di Aladdin (cantato da Brad Kane) e Jasmine (cantata da Lea Salonga) che vinse l'Oscar per la migliore canzone originale."
+  },
+  "view": {
+   "ja": "魔法の絨毯の飛行を「世界の共有」の比喩に変換するデュエット。ルネサンス期のロマンス曲の完成形として、飛行のカメラ運動と歌が同期する。",
+   "en": "A duet that converts the magic carpet flight into a metaphor of 'sharing a world'; as the completed form of the Renaissance romance number, the flight's camera motion and the song synchronize.",
+   "ko": "마법 양탄자의 비행을 '세계의 공유'의 비유로 변환하는 듀엣. 르네상스기 로맨스곡의 완성형으로, 비행의 카메라 운동과 노래가 동기화한다.",
+   "es": "Un dúo que convierte el vuelo en la alfombra mágica en una metáfora de «compartir un mundo»; como forma completa del número romántico del Renacimiento, el movimiento de cámara del vuelo y la canción se sincronizan.",
+   "fr": "Un duo qui convertit le vol en tapis magique en métaphore du « partage d'un monde » ; forme achevée du numéro romantique de la Renaissance, le mouvement de caméra du vol et la chanson se synchronisent.",
+   "zh": "将魔毯飞行转化为“共享一个世界”之比喻的二重唱。作为文艺复兴期浪漫曲目的完成形态，飞行的镜头运动与歌曲同步。",
+   "zht": "將魔毯飛行轉化為「共享一個世界」之比喻的二重唱。作為文藝復興期浪漫曲目的完成形態，飛行的鏡頭運動與歌曲同步。",
+   "pt": "Um dueto que converte o voo no tapete mágico numa metáfora de «partilhar um mundo»; como forma completa do número romântico da Renascença, o movimento de câmera do voo e a canção se sincronizam.",
+   "de": "Ein Duett, das den Flug auf dem Zauberteppich in eine Metapher des „Teilens einer Welt“ verwandelt; als vollendete Form der Renaissance-Liebesnummer synchronisieren sich die Kamerabewegung des Flugs und der Song.",
+   "it": "Un duetto che converte il volo sul tappeto magico in una metafora della «condivisione di un mondo»; come forma compiuta del numero romantico del Rinascimento, il movimento di macchina del volo e la canzone si sincronizzano."
+  }
+ },
+ {
+  "id": "s173",
+  "title": "Circle of Life",
+  "artist": "Carmen Twillie & Lebo M",
+  "workTitle": "ライオン・キング",
+  "workYear": 1994,
+  "workId": "w900",
+  "kind": "THEME",
+  "year": 1994,
+  "composer": "Elton John",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w900.jpg",
+  "note": {
+   "ja": "作曲エルトン・ジョン、作詞ティム・ライス。カルメン・トゥイリーとレボ・Mの歌唱で、ズールー語のコーラスが大地のスケールを導入する。",
+   "en": "Music by Elton John, lyrics by Tim Rice. Sung by Carmen Twillie and Lebo M, with a Zulu chorus introducing the scale of the land.",
+   "ko": "작곡 엘튼 존, 작사 팀 라이스. 카르멘 트윌리와 레보 M의 가창으로, 줄루어 코러스가 대지의 스케일을 도입한다.",
+   "es": "Música de Elton John, letra de Tim Rice. Cantada por Carmen Twillie y Lebo M, con un coro en zulú que introduce la escala de la tierra.",
+   "fr": "Musique d'Elton John, paroles de Tim Rice. Chantée par Carmen Twillie et Lebo M, avec un chœur en zoulou qui introduit l'échelle de la terre.",
+   "zh": "埃尔顿·约翰作曲，蒂姆·莱斯作词。由卡门·特威利与莱博·M演唱，祖鲁语合唱引入了大地的尺度。",
+   "zht": "埃爾頓·約翰作曲，蒂姆·萊斯作詞。由卡門·特威利與萊博·M演唱，祖魯語合唱引入了大地的尺度。",
+   "pt": "Música de Elton John, letra de Tim Rice. Cantada por Carmen Twillie e Lebo M, com um coro em zulu que introduz a escala da terra.",
+   "de": "Musik von Elton John, Text von Tim Rice. Gesungen von Carmen Twillie und Lebo M, mit einem Zulu-Chor, der den Maßstab des Landes einführt.",
+   "it": "Musica di Elton John, testo di Tim Rice. Cantata da Carmen Twillie e Lebo M, con un coro in zulu che introduce la scala della terra."
+  },
+  "view": {
+   "ja": "生命の循環を主題宣言する序曲であり、動物たちの集結のスペクタクルと歌が王国の制度を可視化する。物語の外部の声が世界を開く形式。",
+   "en": "An overture declaring the theme of the circle of life, where the spectacle of the animals' gathering and the song visualize the kingdom's order; the form of a voice outside the story opening the world.",
+   "ko": "생명의 순환을 주제 선언하는 서곡으로, 동물들의 집결 스펙터클과 노래가 왕국의 질서를 시각화한다. 이야기 외부의 목소리가 세계를 여는 형식.",
+   "es": "Una obertura que declara el tema del ciclo de la vida, donde el espectáculo de la reunión de los animales y la canción visualizan el orden del reino; la forma de una voz fuera de la historia que abre el mundo.",
+   "fr": "Une ouverture déclarant le thème du cycle de la vie, où le spectacle du rassemblement des animaux et la chanson visualisent l'ordre du royaume ; la forme d'une voix hors du récit qui ouvre le monde.",
+   "zh": "宣告生命循环主题的序曲，动物聚集的奇观与歌曲将王国的秩序视觉化；是故事之外的声音开启世界的形式。",
+   "zht": "宣告生命循環主題的序曲，動物聚集的奇觀與歌曲將王國的秩序視覺化；是故事之外的聲音開啟世界的形式。",
+   "pt": "Uma abertura que declara o tema do ciclo da vida, onde o espetáculo da reunião dos animais e a canção visualizam a ordem do reino; a forma de uma voz fora da história que abre o mundo.",
+   "de": "Eine Ouvertüre, die das Thema des Kreislaufs des Lebens verkündet, in der das Spektakel der Tierversammlung und der Song die Ordnung des Königreichs visualisieren; die Form einer Stimme außerhalb der Geschichte, die die Welt öffnet.",
+   "it": "Un'ouverture che dichiara il tema del cerchio della vita, dove lo spettacolo del raduno degli animali e la canzone visualizzano l'ordine del regno; la forma di una voce fuori dalla storia che apre il mondo."
+  }
+ },
+ {
+  "id": "s174",
+  "title": "Reflection",
+  "artist": "Lea Salonga",
+  "workTitle": "ムーラン",
+  "workYear": 1998,
+  "workId": "w903",
+  "kind": "THEME",
+  "year": 1998,
+  "composer": "Matthew Wilder",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w903.jpg",
+  "note": {
+   "ja": "作曲マシュー・ワイルダー、作詞デヴィッド・ジッペル。ムーラン（歌：レア・サロンガ）が鏡の前で自己の二重性を歌う。",
+   "en": "Music by Matthew Wilder, lyrics by David Zippel. Mulan (sung by Lea Salonga) sings her doubleness before the mirror.",
+   "ko": "작곡 매튜 와일더, 작사 데이비드 지펠. 뮬란(노래: 레아 살롱가)이 거울 앞에서 자기의 이중성을 노래한다.",
+   "es": "Música de Matthew Wilder, letra de David Zippel. Mulan (cantada por Lea Salonga) canta su duplicidad ante el espejo.",
+   "fr": "Musique de Matthew Wilder, paroles de David Zippel. Mulan (chantée par Lea Salonga) chante sa dualité devant le miroir.",
+   "zh": "马修·怀尔德作曲，大卫·齐佩尔作词。木兰（莉娅·莎隆嘉演唱）在镜前唱出自我的双重性。",
+   "zht": "馬修·懷爾德作曲，大衛·齊佩爾作詞。木蘭（莉娅·莎隆嘉演唱）在鏡前唱出自我的雙重性。",
+   "pt": "Música de Matthew Wilder, letra de David Zippel. Mulan (cantada por Lea Salonga) canta sua duplicidade diante do espelho.",
+   "de": "Musik von Matthew Wilder, Text von David Zippel. Mulan (gesungen von Lea Salonga) besingt ihre Doppelheit vor dem Spiegel.",
+   "it": "Musica di Matthew Wilder, testo di David Zippel. Mulan (cantata da Lea Salonga) canta la sua duplicità davanti allo specchio."
+  },
+  "view": {
+   "ja": "化粧を落とす仕草とともに、課された姿と本当の姿のずれを歌う内省曲。文化的翻案の中でジェンダーの主題を運ぶ中心にある。",
+   "en": "A reflective number that sings the gap between the imposed figure and the true one, together with the gesture of removing makeup; it stands at the center of carrying the gender theme within the cultural adaptation.",
+   "ko": "화장을 지우는 몸짓과 함께 부과된 모습과 진짜 모습의 어긋남을 노래하는 내성곡. 문화적 번안 속에서 젠더의 주제를 운반하는 중심에 있다.",
+   "es": "Un número reflexivo que canta la brecha entre la figura impuesta y la verdadera, junto con el gesto de quitarse el maquillaje; está en el centro de llevar el tema de género dentro de la adaptación cultural.",
+   "fr": "Un numéro réflexif qui chante l'écart entre la figure imposée et la vraie, avec le geste de retirer le maquillage ; il est au centre du port du thème du genre dans l'adaptation culturelle.",
+   "zh": "连同卸妆的动作，唱出被赋予的姿态与真实姿态之落差的内省曲目；位于在文化改编中承载性别主题的中心。",
+   "zht": "連同卸妝的動作，唱出被賦予的姿態與真實姿態之落差的內省曲目；位於在文化改編中承載性別主題的中心。",
+   "pt": "Um número reflexivo que canta a distância entre a figura imposta e a verdadeira, junto com o gesto de remover a maquiagem; está no centro de carregar o tema de gênero dentro da adaptação cultural.",
+   "de": "Eine reflexive Nummer, die die Kluft zwischen der auferlegten Gestalt und der wahren besingt, zusammen mit der Geste des Abschminkens; sie steht im Zentrum des Genderthemas innerhalb der kulturellen Adaption.",
+   "it": "Un numero riflessivo che canta lo scarto tra la figura imposta e quella vera, insieme al gesto di togliersi il trucco; sta al centro del portare il tema di genere dentro l'adattamento culturale."
+  }
+ },
+ {
+  "id": "s175",
+  "title": "You'll Be in My Heart",
+  "artist": "Phil Collins",
+  "workTitle": "ターザン",
+  "workYear": 1999,
+  "workId": "w904",
+  "kind": "THEME",
+  "year": 1999,
+  "composer": "Phil Collins",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w904.jpg",
+  "note": {
+   "ja": "作詞作曲フィル・コリンズ。彼自身が歌い、アカデミー歌曲賞を受賞。作中ではキャラクターの歌唱ではなく、物語の外から内面を運ぶナレーション的な歌として置かれた。",
+   "en": "Written and performed by Phil Collins, it won the Academy Award for Best Original Song. In the film it is placed not as a character's singing but as a narration-like song carrying interiority from outside the story.",
+   "ko": "작사작곡 필 콜린스. 본인이 불러 아카데미 주제가상을 받았다. 작중에서는 캐릭터의 가창이 아니라 이야기 밖에서 내면을 운반하는 내레이션적인 노래로 놓였다.",
+   "es": "Escrita e interpretada por Phil Collins, ganó el Óscar a la mejor canción original. En la película se coloca no como canto de un personaje, sino como una canción tipo narración que carga la interioridad desde fuera de la historia.",
+   "fr": "Écrite et interprétée par Phil Collins, elle remporta l'Oscar de la meilleure chanson originale. Dans le film, elle est placée non comme le chant d'un personnage, mais comme une chanson-narration portant l'intériorité depuis l'extérieur du récit.",
+   "zh": "由菲尔·科林斯创作并演唱，获得奥斯卡最佳原创歌曲奖。在片中它并非角色的演唱，而是被置于故事之外、以旁白般的歌曲承载内心。",
+   "zht": "由菲爾·柯林斯創作並演唱，獲得奧斯卡最佳原創歌曲獎。在片中它並非角色的演唱，而是被置於故事之外、以旁白般的歌曲承載內心。",
+   "pt": "Escrita e interpretada por Phil Collins, venceu o Oscar de melhor canção original. No filme, é colocada não como canto de um personagem, mas como uma canção-narração que carrega a interioridade de fora da história.",
+   "de": "Von Phil Collins geschrieben und gesungen, gewann er den Oscar für den besten Song. Im Film steht er nicht als Gesang einer Figur, sondern als erzählartiger Song, der die Innerlichkeit von außerhalb der Geschichte trägt.",
+   "it": "Scritta e interpretata da Phil Collins, vinse l'Oscar per la migliore canzone originale. Nel film è posta non come canto di un personaggio, ma come canzone-narrazione che porta l'interiorità da fuori della storia."
+  },
+  "view": {
+   "ja": "ミュージカルの「登場人物が歌う」文法を外し、ポップ歌手の声を物語の伴奏に変えた形式の代表例。ルネサンス期の終わりに文法の分岐を示した。",
+   "en": "A representative case of the form that removes the musical's grammar of 'characters singing' and turns a pop singer's voice into the story's accompaniment; it showed a branching of the grammar at the Renaissance's end.",
+   "ko": "뮤지컬의 '등장인물이 노래한다'는 문법을 벗기고, 팝 가수의 목소리를 이야기의 반주로 바꾼 형식의 대표 사례. 르네상스기 끝에 문법의 분기를 보였다.",
+   "es": "Un caso representativo de la forma que retira la gramática del musical de «los personajes cantan» y convierte la voz de un cantante pop en acompañamiento de la historia; mostró una ramificación de la gramática al final del Renacimiento.",
+   "fr": "Un cas représentatif de la forme qui retire la grammaire de la comédie musicale « les personnages chantent » et transforme la voix d'un chanteur pop en accompagnement du récit ; elle montra une bifurcation de la grammaire à la fin de la Renaissance.",
+   "zh": "去除音乐剧“由角色歌唱”的文法、将流行歌手的嗓音变为故事伴奏之形式的代表案例；在文艺复兴期末尾显示了文法的分叉。",
+   "zht": "去除音樂劇「由角色歌唱」的文法、將流行歌手的嗓音變為故事伴奏之形式的代表案例；在文藝復興期末尾顯示了文法的分叉。",
+   "pt": "Um caso representativo da forma que retira a gramática do musical de «os personagens cantam» e transforma a voz de um cantor pop em acompanhamento da história; mostrou uma ramificação da gramática no fim da Renascença.",
+   "de": "Ein repräsentativer Fall der Form, die die Musical-Grammatik „Figuren singen“ entfernt und die Stimme eines Popsängers zur Begleitung der Geschichte macht; er zeigte eine Verzweigung der Grammatik am Ende der Renaissance.",
+   "it": "Un caso rappresentativo della forma che rimuove la grammatica del musical «i personaggi cantano» e trasforma la voce di un cantante pop in accompagnamento della storia; mostrò una ramificazione della grammatica alla fine del Rinascimento."
+  }
+ },
+ {
+  "id": "s176",
+  "title": "I See the Light",
+  "artist": "Mandy Moore & Zachary Levi",
+  "workTitle": "塔の上のラプンツェル",
+  "workYear": 2010,
+  "workId": "w912",
+  "kind": "THEME",
+  "year": 2010,
+  "composer": "Alan Menken",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w912.jpg",
+  "note": {
+   "ja": "作曲アラン・メンケン、作詞グレン・スレイター。ラプンツェル（声：マンディ・ムーア）とフリン（声：ザカリー・リーヴァイ）のデュエット。ランタンの場面で歌われる。",
+   "en": "Music by Alan Menken, lyrics by Glenn Slater. A duet of Rapunzel (voice: Mandy Moore) and Flynn (voice: Zachary Levi), sung in the lantern scene.",
+   "ko": "작곡 앨런 멩컨, 작사 글렌 슬레이터. 라푼젤(성우: 맨디 무어)과 플린(성우: 재커리 리바이)의 듀엣. 랜턴 장면에서 불린다.",
+   "es": "Música de Alan Menken, letra de Glenn Slater. Un dúo de Rapunzel (voz: Mandy Moore) y Flynn (voz: Zachary Levi), cantado en la escena de las linternas.",
+   "fr": "Musique d'Alan Menken, paroles de Glenn Slater. Un duo de Raiponce (voix : Mandy Moore) et Flynn (voix : Zachary Levi), chanté dans la scène des lanternes.",
+   "zh": "艾伦·曼肯作曲，格伦·斯莱特作词。长发公主（配音：曼迪·摩尔）与弗林（配音：扎克瑞·莱维）的二重唱，在灯笼场景中演唱。",
+   "zht": "艾倫·曼肯作曲，格倫·斯萊特作詞。長髮公主（配音：曼迪·摩爾）與弗林（配音：扎克瑞·萊維）的二重唱，在燈籠場景中演唱。",
+   "pt": "Música de Alan Menken, letra de Glenn Slater. Um dueto de Rapunzel (voz: Mandy Moore) e Flynn (voz: Zachary Levi), cantado na cena das lanternas.",
+   "de": "Musik von Alan Menken, Text von Glenn Slater. Ein Duett von Rapunzel (Stimme: Mandy Moore) und Flynn (Stimme: Zachary Levi), gesungen in der Laternenszene.",
+   "it": "Musica di Alan Menken, testo di Glenn Slater. Un duetto di Rapunzel (voce: Mandy Moore) e Flynn (voce: Zachary Levi), cantato nella scena delle lanterne."
+  },
+  "view": {
+   "ja": "CG移行後のディズニーがミュージカル文法を取り戻した転機の中心曲。光の粒子としてのランタンと歌が、絵画的レンダリングの視覚的署名と結びつく。",
+   "en": "The central number of the turning point where post-CG Disney regained the musical grammar; the lanterns as particles of light and the song join with the visual signature of painterly rendering.",
+   "ko": "CG 이행 후 디즈니가 뮤지컬 문법을 되찾은 전기의 중심곡. 빛의 입자로서의 랜턴과 노래가 회화적 렌더링의 시각적 서명과 결합한다.",
+   "es": "El número central del punto de inflexión en que la Disney posterior al CG recuperó la gramática del musical; las linternas como partículas de luz y la canción se unen a la firma visual del renderizado pictórico.",
+   "fr": "Le numéro central du tournant où la Disney post-CG retrouva la grammaire musicale ; les lanternes comme particules de lumière et la chanson se joignent à la signature visuelle du rendu pictural.",
+   "zh": "迪士尼在转向CG后重新找回音乐剧文法的转折点的中心曲目。作为光之粒子的灯笼与歌曲，与绘画式渲染的视觉签名相结合。",
+   "zht": "迪士尼在轉向CG後重新找回音樂劇文法的轉折點的中心曲目。作為光之粒子的燈籠與歌曲，與繪畫式渲染的視覺簽名相結合。",
+   "pt": "O número central do ponto de virada em que a Disney pós-CG recuperou a gramática do musical; as lanternas como partículas de luz e a canção se unem à assinatura visual da renderização pictórica.",
+   "de": "Die zentrale Nummer des Wendepunkts, an dem Disney nach dem CG-Übergang die Musical-Grammatik zurückgewann; die Laternen als Lichtpartikel und der Song verbinden sich mit der visuellen Signatur des malerischen Renderings.",
+   "it": "Il numero centrale del punto di svolta in cui la Disney post-CG ritrovò la grammatica del musical; le lanterne come particelle di luce e la canzone si uniscono alla firma visiva del rendering pittorico."
+  }
+ },
+ {
+  "id": "s177",
+  "title": "Let It Go",
+  "artist": "Idina Menzel",
+  "workTitle": "アナと雪の女王",
+  "workYear": 2013,
+  "workId": "w915",
+  "kind": "THEME",
+  "year": 2013,
+  "composer": "Kristen Anderson-Lopez & Robert Lopez",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w915.jpg",
+  "note": {
+   "ja": "作詞作曲クリステン・アンダーソン＝ロペスとロバート・ロペス。エルサ（声：イディナ・メンゼル）が歌い、アカデミー歌曲賞を受賞した。",
+   "en": "Written by Kristen Anderson-Lopez and Robert Lopez. Sung by Elsa (voice: Idina Menzel), it won the Academy Award for Best Original Song.",
+   "ko": "작사작곡 크리스틴 앤더슨-로페즈와 로버트 로페즈. 엘사(성우: 이디나 멘젤)가 불러 아카데미 주제가상을 받았다.",
+   "es": "Escrita por Kristen Anderson-Lopez y Robert Lopez. Cantada por Elsa (voz: Idina Menzel), ganó el Óscar a la mejor canción original.",
+   "fr": "Écrite par Kristen Anderson-Lopez et Robert Lopez. Chantée par Elsa (voix : Idina Menzel), elle remporta l'Oscar de la meilleure chanson originale.",
+   "zh": "由克里斯汀·安德森-洛佩兹与罗伯特·洛佩兹创作。由艾莎（配音：伊迪娜·门泽尔）演唱，获得奥斯卡最佳原创歌曲奖。",
+   "zht": "由克莉絲汀·安德森-洛佩茲與羅伯特·洛佩茲創作。由艾莎（配音：伊迪娜·門澤爾）演唱，獲得奧斯卡最佳原創歌曲獎。",
+   "pt": "Escrita por Kristen Anderson-Lopez e Robert Lopez. Cantada por Elsa (voz: Idina Menzel), venceu o Oscar de melhor canção original.",
+   "de": "Geschrieben von Kristen Anderson-Lopez und Robert Lopez. Von Elsa (Stimme: Idina Menzel) gesungen, gewann er den Oscar für den besten Song.",
+   "it": "Scritta da Kristen Anderson-Lopez e Robert Lopez. Cantata da Elsa (voce: Idina Menzel), vinse l'Oscar per la migliore canzone originale."
+  },
+  "view": {
+   "ja": "抑制からの解放を歌う「変身の歌」であり、氷の宮殿が歌と同時に生成される作画が様式の中心にある。プリンセス像の更新を象徴する一曲として社会的に拡散した。",
+   "en": "A 'transformation song' singing release from suppression, with drawings in which the ice palace is generated in time with the song at the style's center; it spread socially as a song symbolizing the renewal of the princess figure.",
+   "ko": "억제로부터의 해방을 노래하는 '변신의 노래'로, 얼음 궁전이 노래와 동시에 생성되는 작화가 양식의 중심에 있다. 프린세스상의 갱신을 상징하는 한 곡으로 사회적으로 확산했다.",
+   "es": "Una «canción de transformación» que canta la liberación de la represión, con dibujos en los que el palacio de hielo se genera al ritmo de la canción en el centro del estilo; se difundió socialmente como canción que simboliza la renovación de la figura de la princesa.",
+   "fr": "Une « chanson de transformation » chantant la libération de la répression, avec des dessins où le palais de glace se génère au rythme de la chanson au centre du style ; elle se diffusa socialement comme chanson symbolisant le renouvellement de la figure de la princesse.",
+   "zh": "歌唱从压抑中解放的“变身之歌”，冰宫殿随歌曲同时生成的作画位于其样式的中心；它作为象征公主形象更新的一曲在社会上广泛传播。",
+   "zht": "歌唱從壓抑中解放的「變身之歌」，冰宮殿隨歌曲同時生成的作畫位於其樣式的中心；它作為象徵公主形象更新的一曲在社會上廣泛傳播。",
+   "pt": "Uma «canção de transformação» que canta a libertação da repressão, com desenhos em que o palácio de gelo é gerado no ritmo da canção no centro do estilo; difundiu-se socialmente como canção que simboliza a renovação da figura da princesa.",
+   "de": "Ein „Verwandlungssong“, der die Befreiung aus der Unterdrückung besingt, mit Zeichnungen, in denen der Eispalast im Takt des Songs entsteht, im Zentrum des Stils; er verbreitete sich gesellschaftlich als Song, der die Erneuerung der Prinzessinnenfigur symbolisiert.",
+   "it": "Una «canzone di trasformazione» che canta la liberazione dalla repressione, con disegni in cui il palazzo di ghiaccio si genera a ritmo della canzone al centro dello stile; si diffuse socialmente come canzone simbolo del rinnovamento della figura della principessa."
+  }
+ },
+ {
+  "id": "s178",
+  "title": "How Far I'll Go",
+  "artist": "Auliʻi Cravalho",
+  "workTitle": "モアナと伝説の海",
+  "workYear": 2016,
+  "workId": "w919",
+  "kind": "THEME",
+  "year": 2016,
+  "composer": "Lin-Manuel Miranda",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w919.jpg",
+  "note": {
+   "ja": "作詞作曲リン＝マニュエル・ミランダ。モアナ（声：アウリイ・クラヴァーリョ）が航海への呼びかけを歌う。",
+   "en": "Written by Lin-Manuel Miranda. Moana (voice: Auliʻi Cravalho) sings the call to voyage.",
+   "ko": "작사작곡 린-마누엘 미란다. 모아나(성우: 아울리 크라발호)가 항해에의 부름을 노래한다.",
+   "es": "Escrita por Lin-Manuel Miranda. Moana (voz: Auliʻi Cravalho) canta la llamada al viaje.",
+   "fr": "Écrite par Lin-Manuel Miranda. Moana (voix : Auliʻi Cravalho) chante l'appel au voyage.",
+   "zh": "由林-曼努尔·米兰达创作。莫阿娜（配音：奥丽伊·克拉瓦略）唱出航海的召唤。",
+   "zht": "由林-曼努爾·米蘭達創作。莫阿娜（配音：奧麗伊·克拉瓦略）唱出航海的召喚。",
+   "pt": "Escrita por Lin-Manuel Miranda. Moana (voz: Auliʻi Cravalho) canta o chamado à viagem.",
+   "de": "Geschrieben von Lin-Manuel Miranda. Moana (Stimme: Auliʻi Cravalho) singt den Ruf zur Seefahrt.",
+   "it": "Scritta da Lin-Manuel Miranda. Moana (voce: Auliʻi Cravalho) canta la chiamata al viaggio."
+  },
+  "view": {
+   "ja": "「I want」ソングの系譜に連なりながら、欲望の対象が個人の外の世界ではなく祖先の航海の記憶に接続される。海の表現と歌が自己発見の形式を支える。",
+   "en": "While belonging to the lineage of the 'I want' song, the object of desire connects not to a world outside the self but to the memory of ancestral voyaging; the expression of the sea and the song support the form of self-discovery.",
+   "ko": "'I want' 송의 계보에 속하면서도, 욕망의 대상이 개인 밖의 세계가 아니라 조상의 항해 기억에 접속된다. 바다의 표현과 노래가 자기 발견의 형식을 지탱한다.",
+   "es": "Perteneciendo al linaje de la canción «I want», el objeto del deseo se conecta no con un mundo fuera del yo, sino con la memoria de la navegación ancestral; la expresión del mar y la canción sostienen la forma del autodescubrimiento.",
+   "fr": "Tout en appartenant à la lignée de la chanson « I want », l'objet du désir se connecte non à un monde hors de soi, mais à la mémoire de la navigation ancestrale ; l'expression de la mer et la chanson soutiennent la forme de la découverte de soi.",
+   "zh": "虽属“I want”之歌的谱系，其欲望对象连接的不是自我之外的世界，而是祖先航海的记忆；海的表现与歌曲支撑着自我发现的形式。",
+   "zht": "雖屬「I want」之歌的譜系，其欲望對象連接的不是自我之外的世界，而是祖先航海的記憶；海的表現與歌曲支撐著自我發現的形式。",
+   "pt": "Pertencendo à linhagem da canção «I want», o objeto do desejo se conecta não a um mundo fora do eu, mas à memória da navegação ancestral; a expressão do mar e a canção sustentam a forma da autodescoberta.",
+   "de": "Obwohl er zur Linie des „I want“-Songs gehört, verbindet sich das Objekt des Begehrens nicht mit einer Welt außerhalb des Selbst, sondern mit der Erinnerung an die Seefahrt der Ahnen; der Ausdruck des Meeres und der Song stützen die Form der Selbstentdeckung.",
+   "it": "Pur appartenendo alla linea della canzone «I want», l'oggetto del desiderio si collega non a un mondo fuori dal sé, ma alla memoria della navigazione ancestrale; l'espressione del mare e la canzone sostengono la forma della scoperta di sé."
+  }
+ },
+ {
+  "id": "s179",
+  "title": "We Don't Talk About Bruno",
+  "artist": "Carolina Gaitán, Mauro Castillo, Adassa, Rhenzy Feliz, Stephanie Beatriz, Diane Guerrero",
+  "workTitle": "ミラベルと魔法だらけの家",
+  "workYear": 2021,
+  "workId": "w923",
+  "kind": "THEME",
+  "year": 2021,
+  "composer": "Lin-Manuel Miranda",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w923.jpg",
+  "note": {
+   "ja": "作詞作曲リン＝マニュエル・ミランダ。マドリガル家の面々がブルーノについて「語らない」ことを歌うアンサンブルで、ビルボードの首位を記録した。",
+   "en": "Written by Lin-Manuel Miranda. An ensemble in which the Madrigal family sings of 'not talking about' Bruno, it reached number one on the Billboard chart.",
+   "ko": "작사작곡 린-마누엘 미란다. 마드리갈 가족이 브루노에 대해 '말하지 않는' 것을 노래하는 앙상블로, 빌보드 1위를 기록했다.",
+   "es": "Escrita por Lin-Manuel Miranda. Un conjunto en el que la familia Madrigal canta sobre «no hablar de» Bruno, alcanzó el número uno en la lista de Billboard.",
+   "fr": "Écrite par Lin-Manuel Miranda. Un ensemble où la famille Madrigal chante de « ne pas parler de » Bruno, il atteignit la première place du classement Billboard.",
+   "zh": "由林-曼努尔·米兰达创作。马德里加尔一家唱着对布鲁诺“绝口不提”的合唱曲，曾登上Billboard排行榜榜首。",
+   "zht": "由林-曼努爾·米蘭達創作。馬德里加爾一家唱著對布魯諾「絕口不提」的合唱曲，曾登上Billboard排行榜榜首。",
+   "pt": "Escrita por Lin-Manuel Miranda. Um conjunto em que a família Madrigal canta sobre «não falar de» Bruno, alcançou o primeiro lugar na parada da Billboard.",
+   "de": "Geschrieben von Lin-Manuel Miranda. Ein Ensemble, in dem die Familie Madrigal davon singt, über Bruno „nicht zu sprechen“, erreichte Platz eins der Billboard-Charts.",
+   "it": "Scritta da Lin-Manuel Miranda. Un ensemble in cui la famiglia Madrigal canta di «non parlare di» Bruno, raggiunse il primo posto nella classifica di Billboard."
+  },
+  "view": {
+   "ja": "各人の声部が重なるポリフォニーで、家族の沈黙の制度そのものが音楽の構造になる。ミュージカル文法のアンサンブルの完成形の一つ。",
+   "en": "In a polyphony of overlapping voices, the family institution of silence itself becomes the music's structure; one of the completed forms of the musical grammar's ensemble.",
+   "ko": "각자의 성부가 겹치는 폴리포니로, 가족의 침묵 제도 그 자체가 음악의 구조가 된다. 뮤지컬 문법 앙상블의 완성형 중 하나.",
+   "es": "En una polifonía de voces que se superponen, la propia institución familiar del silencio se convierte en la estructura de la música; una de las formas completas del conjunto en la gramática del musical.",
+   "fr": "Dans une polyphonie de voix qui se superposent, l'institution familiale du silence elle-même devient la structure de la musique ; l'une des formes achevées de l'ensemble dans la grammaire musicale.",
+   "zh": "在各声部交叠的复调中，家庭的沉默制度本身成为音乐的结构；是音乐剧文法中合唱曲的完成形态之一。",
+   "zht": "在各聲部交疊的複調中，家庭的沉默制度本身成為音樂的結構；是音樂劇文法中合唱曲的完成形態之一。",
+   "pt": "Numa polifonia de vozes que se sobrepõem, a própria instituição familiar do silêncio torna-se a estrutura da música; uma das formas completas do conjunto na gramática do musical.",
+   "de": "In einer Polyphonie überlagernder Stimmen wird die familiäre Institution des Schweigens selbst zur Struktur der Musik; eine der vollendeten Formen des Ensembles in der Musical-Grammatik.",
+   "it": "In una polifonia di voci sovrapposte, la stessa istituzione familiare del silenzio diventa la struttura della musica; una delle forme compiute dell'ensemble nella grammatica del musical."
+  }
+ },
+ {
+  "id": "s180",
+  "title": "You've Got a Friend in Me",
+  "artist": "Randy Newman",
+  "workTitle": "トイ・ストーリー",
+  "workYear": 1995,
+  "workId": "w901",
+  "kind": "THEME",
+  "year": 1995,
+  "composer": "Randy Newman",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w901.jpg",
+  "note": {
+   "ja": "作詞作曲ランディ・ニューマン。彼自身の歌唱でシリーズを通して繰り返され、ウッディとバズの関係の主題として定着した。",
+   "en": "Written and performed by Randy Newman. Repeated throughout the series in his own singing, it settled as the theme of Woody and Buzz's relationship.",
+   "ko": "작사작곡 랜디 뉴먼. 본인의 가창으로 시리즈를 통해 반복되어, 우디와 버즈의 관계의 주제로 정착했다.",
+   "es": "Escrita e interpretada por Randy Newman. Repetida a lo largo de la serie con su propia voz, se asentó como el tema de la relación entre Woody y Buzz.",
+   "fr": "Écrite et interprétée par Randy Newman. Répétée tout au long de la série par sa propre voix, elle s'installa comme le thème de la relation entre Woody et Buzz.",
+   "zh": "由兰迪·纽曼创作并演唱。在系列中以他本人的歌声反复出现，成为伍迪与巴斯光年关系的主题。",
+   "zht": "由蘭迪·紐曼創作並演唱。在系列中以他本人的歌聲反覆出現，成為伍迪與巴斯光年關係的主題。",
+   "pt": "Escrita e interpretada por Randy Newman. Repetida ao longo da série com sua própria voz, assentou-se como o tema da relação entre Woody e Buzz.",
+   "de": "Von Randy Newman geschrieben und gesungen. In seiner eigenen Stimme durch die Reihe wiederholt, setzte er sich als Thema der Beziehung zwischen Woody und Buzz fest.",
+   "it": "Scritta e interpretata da Randy Newman. Ripetuta lungo la serie con la sua stessa voce, si affermò come tema della relazione tra Woody e Buzz."
+  },
+  "view": {
+   "ja": "登場人物が歌わない主題歌がシリーズの同一性を担う形式。友情の主題が続編ごとに意味を変えながら累積する構造を持つ。",
+   "en": "A form in which a theme song not sung by the characters carries the series' identity; the theme of friendship accumulates while changing meaning with each sequel.",
+   "ko": "등장인물이 부르지 않는 주제가가 시리즈의 동일성을 담당하는 형식. 우정의 주제가 속편마다 의미를 바꾸며 누적되는 구조를 가진다.",
+   "es": "Una forma en la que una canción tema no cantada por los personajes carga la identidad de la serie; el tema de la amistad se acumula cambiando de significado con cada secuela.",
+   "fr": "Une forme où une chanson thème non chantée par les personnages porte l'identité de la série ; le thème de l'amitié s'accumule en changeant de sens à chaque suite.",
+   "zh": "由非角色演唱的主题歌承载系列同一性的形式；友情的主题随每部续集改变意义而累积。",
+   "zht": "由非角色演唱的主題歌承載系列同一性的形式；友情的主題隨每部續集改變意義而累積。",
+   "pt": "Uma forma em que uma canção-tema não cantada pelos personagens carrega a identidade da série; o tema da amizade se acumula mudando de significado a cada sequência.",
+   "de": "Eine Form, in der ein nicht von den Figuren gesungener Titelsong die Identität der Reihe trägt; das Thema der Freundschaft häuft sich an und ändert mit jeder Fortsetzung seine Bedeutung.",
+   "it": "Una forma in cui una canzone tema non cantata dai personaggi porta l'identità della serie; il tema dell'amicizia si accumula cambiando significato a ogni sequel."
+  }
+ },
+ {
+  "id": "s181",
+  "title": "If I Didn't Have You",
+  "artist": "Billy Crystal & John Goodman",
+  "workTitle": "モンスターズ・インク",
+  "workYear": 2001,
+  "workId": "w905",
+  "kind": "THEME",
+  "year": 2001,
+  "composer": "Randy Newman",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w905.jpg",
+  "note": {
+   "ja": "作詞作曲ランディ・ニューマン。サリー（声：ジョン・グッドマン）とマイク（声：ビリー・クリスタル）のデュエットで、アカデミー歌曲賞を受賞した。",
+   "en": "Written by Randy Newman. A duet of Sulley (voice: John Goodman) and Mike (voice: Billy Crystal) that won the Academy Award for Best Original Song.",
+   "ko": "작사작곡 랜디 뉴먼. 설리(성우: 존 굿맨)와 마이크(성우: 빌리 크리스탈)의 듀엣으로 아카데미 주제가상을 받았다.",
+   "es": "Escrita por Randy Newman. Un dúo de Sulley (voz: John Goodman) y Mike (voz: Billy Crystal) que ganó el Óscar a la mejor canción original.",
+   "fr": "Écrite par Randy Newman. Un duo de Sulley (voix : John Goodman) et Mike (voix : Billy Crystal) qui remporta l'Oscar de la meilleure chanson originale.",
+   "zh": "由兰迪·纽曼创作。苏利文（配音：约翰·古德曼）与麦克（配音：比利·克里斯托）的二重唱，获得奥斯卡最佳原创歌曲奖。",
+   "zht": "由蘭迪·紐曼創作。蘇利文（配音：約翰·古德曼）與麥克（配音：比利·克里斯托）的二重唱，獲得奧斯卡最佳原創歌曲獎。",
+   "pt": "Escrita por Randy Newman. Um dueto de Sulley (voz: John Goodman) e Mike (voz: Billy Crystal) que venceu o Oscar de melhor canção original.",
+   "de": "Geschrieben von Randy Newman. Ein Duett von Sulley (Stimme: John Goodman) und Mike (Stimme: Billy Crystal), das den Oscar für den besten Song gewann.",
+   "it": "Scritta da Randy Newman. Un duetto di Sulley (voce: John Goodman) e Mike (voce: Billy Crystal) che vinse l'Oscar per la migliore canzone originale."
+  },
+  "view": {
+   "ja": "相棒関係をコメディの掛け合いのまま歌うバディ・ソング。二人の身体の対比（大きさと小ささ）がデュエットの様式そのものになっている。",
+   "en": "A buddy song that sings a partnership as comic interplay; the contrast of the two bodies — big and small — is itself the duet's style.",
+   "ko": "파트너 관계를 코미디의 주고받음 그대로 노래하는 버디 송. 두 몸의 대비(큼과 작음)가 듀엣의 양식 그 자체가 되고 있다.",
+   "es": "Una canción de compañeros que canta una sociedad como intercambio cómico; el contraste de los dos cuerpos — grande y pequeño — es en sí el estilo del dúo.",
+   "fr": "Une chanson de duo qui chante un partenariat comme un échange comique ; le contraste des deux corps — grand et petit — est lui-même le style du duo.",
+   "zh": "将搭档关系以喜剧对答的方式唱出的伙伴之歌。两具身体的对比（大与小）本身就是二重唱的样式。",
+   "zht": "將搭檔關係以喜劇對答的方式唱出的夥伴之歌。兩具身體的對比（大與小）本身就是二重唱的樣式。",
+   "pt": "Uma canção de dupla que canta uma parceria como troca cômica; o contraste dos dois corpos — grande e pequeno — é ele próprio o estilo do dueto.",
+   "de": "Ein Buddy-Song, der eine Partnerschaft als komisches Wechselspiel besingt; der Kontrast der beiden Körper — groß und klein — ist selbst der Stil des Duetts.",
+   "it": "Una canzone da duo che canta una partnership come scambio comico; il contrasto dei due corpi — grande e piccolo — è esso stesso lo stile del duetto."
+  }
+ },
+ {
+  "id": "s182",
+  "title": "Down to Earth",
+  "artist": "Peter Gabriel",
+  "workTitle": "ウォーリー",
+  "workYear": 2008,
+  "workId": "w910",
+  "kind": "THEME",
+  "year": 2008,
+  "composer": "Peter Gabriel & Thomas Newman",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w910.jpg",
+  "note": {
+   "ja": "作詞ピーター・ガブリエルとトーマス・ニューマン、歌はピーター・ガブリエル。エンディングで地球への帰還と再生の主題を運ぶ。",
+   "en": "Written by Peter Gabriel and Thomas Newman, performed by Peter Gabriel. At the ending it carries the themes of return to Earth and regeneration.",
+   "ko": "작사 피터 가브리엘과 토머스 뉴먼, 노래는 피터 가브리엘. 엔딩에서 지구로의 귀환과 재생의 주제를 운반한다.",
+   "es": "Escrita por Peter Gabriel y Thomas Newman, interpretada por Peter Gabriel. Al final carga los temas del retorno a la Tierra y la regeneración.",
+   "fr": "Écrite par Peter Gabriel et Thomas Newman, interprétée par Peter Gabriel. À la fin, elle porte les thèmes du retour sur Terre et de la régénération.",
+   "zh": "由彼得·盖布瑞尔与托马斯·纽曼创作，彼得·盖布瑞尔演唱。在结尾承载回归地球与重生的主题。",
+   "zht": "由彼得·蓋布瑞爾與托馬斯·紐曼創作，彼得·蓋布瑞爾演唱。在結尾承載回歸地球與重生的主題。",
+   "pt": "Escrita por Peter Gabriel e Thomas Newman, interpretada por Peter Gabriel. No final, carrega os temas do retorno à Terra e da regeneração.",
+   "de": "Geschrieben von Peter Gabriel und Thomas Newman, gesungen von Peter Gabriel. Am Ende trägt er die Themen der Rückkehr zur Erde und der Erneuerung.",
+   "it": "Scritta da Peter Gabriel e Thomas Newman, interpretata da Peter Gabriel. Nel finale porta i temi del ritorno sulla Terra e della rigenerazione."
+  },
+  "view": {
+   "ja": "台詞の少ない作品の結論を、外部の歌声が言語化する。消費社会への批評と希望の同居を歌が引き受ける構造。",
+   "en": "The conclusion of a nearly wordless work is verbalized by an outside singing voice; the song takes on the coexistence of the critique of consumer society and hope.",
+   "ko": "대사가 적은 작품의 결론을 외부의 노랫소리가 언어화한다. 소비사회에 대한 비판과 희망의 동거를 노래가 떠맡는 구조.",
+   "es": "La conclusión de una obra casi sin palabras es verbalizada por una voz cantante externa; la canción asume la coexistencia de la crítica de la sociedad de consumo y la esperanza.",
+   "fr": "La conclusion d'une œuvre presque sans paroles est verbalisée par une voix chantante extérieure ; la chanson assume la coexistence de la critique de la société de consommation et de l'espoir.",
+   "zh": "这部台词稀少的作品的结论，由外部的歌声加以语言化；歌曲承担了消费社会批判与希望的并存。",
+   "zht": "這部台詞稀少的作品的結論，由外部的歌聲加以語言化；歌曲承擔了消費社會批判與希望的並存。",
+   "pt": "A conclusão de uma obra quase sem palavras é verbalizada por uma voz cantante externa; a canção assume a coexistência da crítica da sociedade de consumo e da esperança.",
+   "de": "Der Schluss eines nahezu wortlosen Werks wird von einer äußeren Gesangsstimme verbalisiert; der Song übernimmt das Nebeneinander von Konsumkritik und Hoffnung.",
+   "it": "La conclusione di un'opera quasi senza parole è verbalizzata da una voce cantante esterna; la canzone assume la coesistenza della critica della società dei consumi e della speranza."
+  }
+ },
+ {
+  "id": "s183",
+  "title": "Married Life",
+  "artist": "Michael Giacchino",
+  "workTitle": "カールじいさんの空飛ぶ家",
+  "workYear": 2009,
+  "workId": "w911",
+  "kind": "BGM",
+  "year": 2009,
+  "composer": "Michael Giacchino",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w911.jpg",
+  "note": {
+   "ja": "作曲マイケル・ジアッキーノ。冒頭のモンタージュ全体を担う器楽曲で、歌詞なしに夫婦の生涯の時間経過を音楽だけで運ぶ。",
+   "en": "Composed by Michael Giacchino. An instrumental piece carrying the entire opening montage, conveying the passage of a couple's whole life by music alone, without lyrics.",
+   "ko": "작곡 마이클 지아키노. 도입부 몽타주 전체를 담당하는 기악곡으로, 가사 없이 부부의 생애의 시간 경과를 음악만으로 운반한다.",
+   "es": "Compuesta por Michael Giacchino. Una pieza instrumental que carga todo el montaje inicial, transmitiendo el paso de la vida entera de una pareja solo con música, sin letra.",
+   "fr": "Composée par Michael Giacchino. Une pièce instrumentale portant tout le montage d'ouverture, transmettant le passage de la vie entière d'un couple par la seule musique, sans paroles.",
+   "zh": "由迈克尔·贾基诺作曲。承载整个开场蒙太奇的器乐曲，仅以音乐传达一对夫妇一生的时间流逝，没有歌词。",
+   "zht": "由邁克爾·賈基諾作曲。承載整個開場蒙太奇的器樂曲，僅以音樂傳達一對夫婦一生的時間流逝，沒有歌詞。",
+   "pt": "Composta por Michael Giacchino. Uma peça instrumental que carrega toda a montagem inicial, transmitindo a passagem da vida inteira de um casal só com música, sem letra.",
+   "de": "Komponiert von Michael Giacchino. Ein Instrumentalstück, das die gesamte Eröffnungsmontage trägt und den Verlauf eines ganzen Ehelebens allein durch Musik, ohne Text, vermittelt.",
+   "it": "Composta da Michael Giacchino. Un brano strumentale che porta l'intero montaggio iniziale, trasmettendo lo scorrere della vita intera di una coppia con la sola musica, senza testo."
+  },
+  "view": {
+   "ja": "BGMでありながら作品の感情の中心を担う稀な例。和声の変化だけで幸福と喪失の転換を描く、モンタージュと音楽の同期の基準として参照される。",
+   "en": "A rare case of BGM carrying the emotional center of a work. Depicting the turn from happiness to loss by harmonic change alone, it is cited as a standard of synchronization between montage and music.",
+   "ko": "BGM이면서 작품의 감정의 중심을 담당하는 드문 사례. 화성의 변화만으로 행복과 상실의 전환을 그리는, 몽타주와 음악의 동기화 기준으로 참조된다.",
+   "es": "Un caso raro de BGM que carga el centro emocional de una obra. Al retratar el giro de la felicidad a la pérdida solo con el cambio armónico, se cita como estándar de sincronización entre montaje y música.",
+   "fr": "Un cas rare de BGM portant le centre émotionnel d'une œuvre. Dépeignant le basculement du bonheur à la perte par le seul changement harmonique, elle est citée comme standard de synchronisation entre montage et musique.",
+   "zh": "作为背景音乐却承载作品情感中心的罕见例子。仅以和声变化描绘从幸福到丧失的转折，被引为蒙太奇与音乐同步的基准。",
+   "zht": "作為背景音樂卻承載作品情感中心的罕見例子。僅以和聲變化描繪從幸福到喪失的轉折，被引為蒙太奇與音樂同步的基準。",
+   "pt": "Um caso raro de BGM que carrega o centro emocional de uma obra. Ao retratar a virada da felicidade à perda só com a mudança harmônica, é citada como padrão de sincronização entre montagem e música.",
+   "de": "Ein seltener Fall von BGM, die das emotionale Zentrum eines Werks trägt. Indem sie den Umschwung von Glück zu Verlust allein durch harmonischen Wechsel schildert, wird sie als Maßstab der Synchronisation von Montage und Musik zitiert.",
+   "it": "Un caso raro di BGM che porta il centro emotivo di un'opera. Ritrarre la svolta dalla felicità alla perdita con il solo cambio armonico la rende citata come standard di sincronizzazione tra montaggio e musica."
+  }
+ },
+ {
+  "id": "s184",
+  "title": "We Belong Together",
+  "artist": "Randy Newman",
+  "workTitle": "トイ・ストーリー3",
+  "workYear": 2010,
+  "workId": "w913",
+  "kind": "THEME",
+  "year": 2010,
+  "composer": "Randy Newman",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w913.jpg",
+  "note": {
+   "ja": "作詞作曲ランディ・ニューマン。彼自身が歌い、アカデミー歌曲賞を受賞。おもちゃたちの「一緒にあること」の主題を運ぶ。",
+   "en": "Written and performed by Randy Newman, it won the Academy Award for Best Original Song and carries the toys' theme of 'being together'.",
+   "ko": "작사작곡 랜디 뉴먼. 본인이 불러 아카데미 주제가상을 받았다. 장난감들의 '함께 있는 것'의 주제를 운반한다.",
+   "es": "Escrita e interpretada por Randy Newman, ganó el Óscar a la mejor canción original y carga el tema de los juguetes de «estar juntos».",
+   "fr": "Écrite et interprétée par Randy Newman, elle remporta l'Oscar de la meilleure chanson originale et porte le thème des jouets d'« être ensemble ».",
+   "zh": "由兰迪·纽曼创作并演唱，获得奥斯卡最佳原创歌曲奖，承载着玩具们“在一起”的主题。",
+   "zht": "由蘭迪·紐曼創作並演唱，獲得奧斯卡最佳原創歌曲獎，承載著玩具們「在一起」的主題。",
+   "pt": "Escrita e interpretada por Randy Newman, venceu o Oscar de melhor canção original e carrega o tema dos brinquedos de «estar juntos».",
+   "de": "Von Randy Newman geschrieben und gesungen, gewann er den Oscar für den besten Song und trägt das Thema der Spielzeuge des „Zusammenseins“.",
+   "it": "Scritta e interpretata da Randy Newman, vinse l'Oscar per la migliore canzone originale e porta il tema dei giocattoli dello «stare insieme»."
+  },
+  "view": {
+   "ja": "完結編の主題歌が、シリーズの始まりの声（ニューマン）に戻ることで円環を閉じる。所有の終わりを受け入れる結論を歌が下支えする。",
+   "en": "The finale's theme song closes the circle by returning to the voice of the series' beginning (Newman); the song underpins the conclusion of accepting the end of ownership.",
+   "ko": "완결편의 주제가가 시리즈 시작의 목소리(뉴먼)로 돌아감으로써 원환을 닫는다. 소유의 끝을 받아들이는 결론을 노래가 받쳐준다.",
+   "es": "La canción tema del final cierra el círculo volviendo a la voz del comienzo de la serie (Newman); la canción sostiene la conclusión de aceptar el fin de la posesión.",
+   "fr": "La chanson thème du final ferme le cercle en revenant à la voix du début de la série (Newman) ; la chanson soutient la conclusion d'accepter la fin de la possession.",
+   "zh": "完结篇的主题歌回到系列开端之声（纽曼），从而闭合圆环；歌曲支撑着接受所有权终结的结论。",
+   "zht": "完結篇的主題歌回到系列開端之聲（紐曼），從而閉合圓環；歌曲支撐著接受所有權終結的結論。",
+   "pt": "A canção-tema do final fecha o círculo voltando à voz do início da série (Newman); a canção sustenta a conclusão de aceitar o fim da posse.",
+   "de": "Der Titelsong des Finales schließt den Kreis, indem er zur Stimme des Serienanfangs (Newman) zurückkehrt; der Song stützt den Schluss, das Ende des Besitzes zu akzeptieren.",
+   "it": "La canzone tema del finale chiude il cerchio tornando alla voce dell'inizio della serie (Newman); la canzone sostiene la conclusione di accettare la fine del possesso."
+  }
+ },
+ {
+  "id": "s185",
+  "title": "Remember Me",
+  "artist": "Miguel & Natalia Lafourcade",
+  "workTitle": "リメンバー・ミー",
+  "workYear": 2017,
+  "workId": "w920",
+  "kind": "THEME",
+  "year": 2017,
+  "composer": "Kristen Anderson-Lopez & Robert Lopez",
+  "img": "https://christopher-studio-assets.pages.dev/anime/img/w920.jpg",
+  "note": {
+   "ja": "作詞作曲クリステン・アンダーソン＝ロペスとロバート・ロペス。ミゲル（声：アンソニー・ゴンザレス）とナタリア・ラフォルカデの歌唱版が知られ、アカデミー歌曲賞を受賞した。",
+   "en": "Written by Kristen Anderson-Lopez and Robert Lopez. The version sung by Miguel (voice: Anthony Gonzalez) and Natalia Lafourcade is well known, and it won the Academy Award for Best Original Song.",
+   "ko": "작사작곡 크리스틴 앤더슨-로페즈와 로버트 로페즈. 미겔(성우: 앤서니 곤잘레스)과 나탈리아 라포우르카데의 가창 버전이 알려져 있으며, 아카데미 주제가상을 받았다.",
+   "es": "Escrita por Kristen Anderson-Lopez y Robert Lopez. Es conocida la versión cantada por Miguel (voz: Anthony Gonzalez) y Natalia Lafourcade, y ganó el Óscar a la mejor canción original.",
+   "fr": "Écrite par Kristen Anderson-Lopez et Robert Lopez. La version chantée par Miguel (voix : Anthony Gonzalez) et Natalia Lafourcade est bien connue, et elle remporta l'Oscar de la meilleure chanson originale.",
+   "zh": "由克里斯汀·安德森-洛佩兹与罗伯特·洛佩兹创作。米格尔（配音：安东尼·冈萨雷斯）与娜塔莉亚·拉弗卡德演唱的版本广为人知，并获得奥斯卡最佳原创歌曲奖。",
+   "zht": "由克莉絲汀·安德森-洛佩茲與羅伯特·洛佩茲創作。米格爾（配音：安東尼·岡薩雷斯）與娜塔莉亞·拉弗卡德演唱的版本廣為人知，並獲得奧斯卡最佳原創歌曲獎。",
+   "pt": "Escrita por Kristen Anderson-Lopez e Robert Lopez. É conhecida a versão cantada por Miguel (voz: Anthony Gonzalez) e Natalia Lafourcade, e venceu o Oscar de melhor canção original.",
+   "de": "Geschrieben von Kristen Anderson-Lopez und Robert Lopez. Bekannt ist die von Miguel (Stimme: Anthony Gonzalez) und Natalia Lafourcade gesungene Version, und er gewann den Oscar für den besten Song.",
+   "it": "Scritta da Kristen Anderson-Lopez e Robert Lopez. È nota la versione cantata da Miguel (voce: Anthony Gonzalez) e Natalia Lafourcade, e vinse l'Oscar per la migliore canzone originale."
+  },
+  "view": {
+   "ja": "同じ曲が物語の中で意味を変えて繰り返される「記憶の歌」。忘却と想起の制度を一曲の変奏で描く、作品の構造そのものになっている。",
+   "en": "A 'song of memory' in which the same tune repeats within the story with changing meaning; by variations of a single song it depicts the institution of forgetting and remembering, becoming the work's very structure.",
+   "ko": "같은 곡이 이야기 속에서 의미를 바꾸며 반복되는 '기억의 노래'. 망각과 상기의 제도를 한 곡의 변주로 그리는, 작품의 구조 그 자체가 되고 있다.",
+   "es": "Una «canción de la memoria» en la que la misma melodía se repite dentro de la historia cambiando de significado; con variaciones de una sola canción retrata la institución del olvido y el recuerdo, convirtiéndose en la propia estructura de la obra.",
+   "fr": "Une « chanson de la mémoire » où le même air se répète dans le récit en changeant de sens ; par les variations d'une seule chanson, elle dépeint l'institution de l'oubli et du souvenir, devenant la structure même de l'œuvre.",
+   "zh": "同一曲调在故事中以变化的意义反复出现的“记忆之歌”。以一首歌的变奏描绘遗忘与追忆的制度，成为作品本身的结构。",
+   "zht": "同一曲調在故事中以變化的意義反覆出現的「記憶之歌」。以一首歌的變奏描繪遺忘與追憶的制度，成為作品本身的結構。",
+   "pt": "Uma «canção da memória» em que a mesma melodia se repete dentro da história mudando de significado; com variações de uma só canção, retrata a instituição do esquecimento e da lembrança, tornando-se a própria estrutura da obra.",
+   "de": "Ein „Song der Erinnerung“, in dem dieselbe Melodie innerhalb der Geschichte mit wechselnder Bedeutung wiederkehrt; mit Variationen eines einzigen Songs schildert er die Institution des Vergessens und Erinnerns und wird zur Struktur des Werks selbst.",
+   "it": "Una «canzone della memoria» in cui la stessa melodia si ripete dentro la storia cambiando significato; con variazioni di un'unica canzone ritrae l'istituzione della dimenticanza e del ricordo, diventando la struttura stessa dell'opera."
   }
  }
 ];
