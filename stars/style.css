@@ -193,3 +193,11 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
   bottom:calc(26px + env(safe-area-inset-bottom,0px));
   left:calc(10px + env(safe-area-inset-left,0px));
   right:calc(10px + env(safe-area-inset-right,0px))}
+
+
+/* 2026-12-31: the sky and the viewer stage are drag surfaces — no
+   text selection and no iOS long-press callout (normal display too,
+   not only fullscreen). Form fields keep normal text behaviour. */
+#skyWrap,#skyWrap *,#viewerStage,#viewerStage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#skyWrap img,#viewerStage img{-webkit-user-drag:none}
+#skyWrap input,#skyWrap textarea,#viewerStage input,#viewerStage textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
