@@ -31,14 +31,30 @@
 (function () {
   'use strict';
 
+  /* Parse memoization (2026-12-31, study speed lane): the home screen
+   * asks isKnown()/countKnown()/getProg() per set and per item, and the
+   * old readJSON re-parsed the whole store JSON on every single call
+   * (O(items x store size) per render, several renders per boot). The
+   * raw string is still read from localStorage every time and compared,
+   * so any write — from this page or another — is picked up exactly as
+   * before; only the JSON.parse is skipped when nothing changed. */
+  var jsonCache = {};
   function readJSON(key, fallback) {
-    try {
-      var v = JSON.parse(localStorage.getItem(key) || 'null');
-      return v == null ? fallback : v;
-    } catch (e) { return fallback; }
+    var raw = null;
+    try { raw = localStorage.getItem(key); } catch (e) { return fallback; }
+    var c = jsonCache[key];
+    if (c && c.raw === raw) return c.val == null ? fallback : c.val;
+    var v = null;
+    try { v = raw == null ? null : JSON.parse(raw); } catch (e) { v = null; }
+    jsonCache[key] = { raw: raw, val: v };
+    return v == null ? fallback : v;
   }
   function writeJSON(key, v) {
-    try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
+    try {
+      var raw = JSON.stringify(v);
+      localStorage.setItem(key, raw);
+      jsonCache[key] = { raw: raw, val: v };
+    } catch (e) {}
   }
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) {

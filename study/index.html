@@ -700,89 +700,106 @@ function netcultCountrySets(){
 var COUNTRY_NAMES = { US: { ja: 'アメリカ', en: 'United States' }, UK: { ja: 'イギリス', en: 'United Kingdom' },
   AU: { ja: 'オーストラリア', en: 'Australia' }, CA: { ja: 'カナダ', en: 'Canada' },
   NZ: { ja: 'ニュージーランド', en: 'New Zealand' }, JP: { ja: '日本', en: 'Japan' } };
-function extractObject(s, start){
-  var depth = 0, inStr = false, escC = false;
-  for (var i = start; i < s.length; i++){
-    var c = s[i];
-    if (inStr){ if (escC) escC = false; else if (c === '\\') escC = true; else if (c === '"') inStr = false; }
-    else if (c === '"') inStr = true;
-    else if (c === '{') depth++;
-    else if (c === '}'){ depth--; if (depth === 0) return s.slice(start, i + 1); }
-  }
-  return null;
-}
 function econItems(ds){
   if (!ds || !ds.econ) return null;
   return ds.econ.map(function(it){
     return { id: 'free-econ:' + it.id, f: it.name, b: it.body, p: it.line || firstSentence(it.body) };
   });
 }
+/* free-econ items ship as a small generated file (data-econ.js, extracted
+ * from the free-atlas canonical __ATLAS_DATA__ — see that file's header).
+ * Until 2026-12-31 this loader fetched the whole free-atlas/index.html
+ * (1,028,519 bytes) and re-parsed it just for these ~9 KB of items; the
+ * language fallback is unchanged (own language, then en, then ja —
+ * the atlas only carries econ items in ja/en). */
 function freeEconLoader(){
   var nameRaw = { ja: '経済学の基礎', en: 'Foundations of Economics' };
-  function viaAtlasData(){
-    return fetch('../free-atlas/index.html').then(function(r){ return r.text(); }).then(function(html){
-      var marker = 'window.__ATLAS_DATA__ = ';
-      var i = html.indexOf(marker);
-      if (i < 0) throw new Error('ATLAS_DATA not found');
-      var objText = extractObject(html, html.indexOf('{', i));
-      var data = (new Function('return (' + objText + ')'))();
-      var items = econItems(data[lang]) || econItems(data.en) || econItems(data.ja);
-      if (!items) throw new Error('econ missing');
-      return { nameRaw: nameRaw, rawItems: items };
-    });
-  }
-  if (lang === 'ja' || lang === 'en') return viaAtlasData();
-  return loadOnce('../free-atlas/atlas-data-' + lang + '.js').then(function(){
-    var ds = (window.__ATLAS_I18N__ || {})[lang];
-    var items = econItems(ds);
+  return loadOnce('data-econ.js').then(function(){
+    var all = window.__STUDY_ECON__ || {};
+    var items = econItems({ econ: all[lang] }) || econItems({ econ: all.en }) || econItems({ econ: all.ja });
     if (!items) throw new Error('econ missing for ' + lang);
     return { nameRaw: nameRaw, rawItems: items };
-  }).catch(function(){ return viaAtlasData(); });
+  });
 }
 var bandSets = [];
-function initBands(){
+function sortBands(){
+  var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6, 'math-basics': 7 };
+  bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
+}
+var bandConvP = function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; };
+var bandConv = function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; };
+function pushBand(id, r, conv){
+  var s = makeSet({ id: id, kind: 'band', mode: 'concept', store: studyStore,
+    nameRaw: r.nameRaw, rawItems: r.rawItems, convert: conv });
+  bandSets.push(s);
+  s.materialize();
+  return s;
+}
+/* Core bands: the small canonical files only (~256 KB in total). Bands
+ * are the first content section of the home page, so these load with
+ * the shell. */
+function initBandsCore(){
   var jobs = BAND_DEFS.map(function(def){
-    return bandLoader(def).then(function(r){
-      bandSets.push(makeSet({ id: def.id, kind: 'band', mode: 'concept', store: studyStore,
-        nameRaw: r.nameRaw, rawItems: r.rawItems,
-        convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
-    }).catch(function(e){ console.warn('band load failed', def.id, e); });
+    return bandLoader(def).then(function(r){ pushBand(def.id, r, bandConvP); })
+      .catch(function(e){ console.warn('band load failed', def.id, e); });
   });
-  jobs.push(gamesLoader().then(function(r){
-    bandSets.push(makeSet({ id: 'games-study', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
-  }).catch(function(e){ console.warn('games study load failed', e); }));
-  jobs.push(mathLoader().then(function(r){
-    bandSets.push(makeSet({ id: 'math-basics', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
-  }).catch(function(e){ console.warn('math study load failed', e); }));
-  jobs.push(netcultLoader().then(function(r){
-    bandSets.push(makeSet({ id: 'netcult-meme', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b) }; } }));
-  }).catch(function(e){ console.warn('netcult load failed', e); }));
-  jobs.push(freeEconLoader().then(function(r){
-    bandSets.push(makeSet({ id: 'free-econ', kind: 'band', mode: 'concept', store: studyStore,
-      nameRaw: r.nameRaw, rawItems: r.rawItems,
-      convert: function(raw){ return { id: raw.id, front: str(raw.f), back: str(raw.b), prompt: raw.p ? str(raw.p) : undefined }; } }));
-  }).catch(function(e){ console.warn('free-econ load failed', e); }));
+  jobs.push(gamesLoader().then(function(r){ pushBand('games-study', r, bandConv); })
+    .catch(function(e){ console.warn('games study load failed', e); }));
+  jobs.push(mathLoader().then(function(r){ pushBand('math-basics', r, bandConv); })
+    .catch(function(e){ console.warn('math study load failed', e); }));
+  return Promise.all(jobs).then(function(){ sortBands(); });
+}
+/* Deferred bands: netcult (../netcult/data.js is 1,738,128 bytes) and
+ * free-econ. Exactly the same sets, order and materialization as the
+ * old single initBands() produced — they are simply not on the
+ * critical path any more. Started by the staged boot below. */
+function initBandsDeferred(){
+  var jobs = [];
+  jobs.push(netcultLoader().then(function(r){ pushBand('netcult-meme', r, bandConv); })
+    .catch(function(e){ console.warn('netcult load failed', e); }));
+  jobs.push(freeEconLoader().then(function(r){ pushBand('free-econ', r, bandConvP); })
+    .catch(function(e){ console.warn('free-econ load failed', e); }));
   jobs.push(netcultCountrySets().then(function(sets){
-    sets.forEach(function(s){ bandSets.push(s); });
+    sets.forEach(function(s){ bandSets.push(s); s.materialize(); });
   }).catch(function(e){ console.warn('netcult country sets failed', e); }));
-  return Promise.all(jobs).then(function(){
-    var order = { 'papers-academy': 0, 'vocab-ling': 1, 'law-basics': 2, 'comics-studies': 3, 'games-study': 4, 'netcult-meme': 5, 'free-econ': 6, 'math-basics': 7 };
-    bandSets.sort(function(a, b){ return (order[a.id] || 9) - (order[b.id] || 9); });
-    bandSets.forEach(function(s){ s.materialize(); });
-  });
+  return Promise.all(jobs).then(function(){ sortBands(); });
 }
 
 /* ---- VOCAB ---- */
 var vocabSets = [];
 var vocabReady = false;
+/* VOCAB data no longer ships as ../vocab/data.js: the VOCAB room moved
+ * it to data/vocab-data.json (C-01 static API separation) and the old
+ * script URL is a 404, which silently killed this section (the boot
+ * catch message was then overwritten by renderHome's "loading" text).
+ * Load the JSON the same way the VOCAB room's own loader does —
+ * network first, the shared Cache Storage copy ("c01-vocab-data-v1",
+ * same absolute URL key) as the offline fallback. */
+var vocabDataPromise = null;
+function loadVocabData(){
+  if (window.VOCAB_DATA) return Promise.resolve();
+  if (vocabDataPromise) return vocabDataPromise;
+  var abs = new URL('../vocab/data/vocab-data.json', location.href).href;
+  vocabDataPromise = fetch(abs).then(function(r){
+    if (!r.ok) throw new Error('vocab data HTTP ' + r.status);
+    return r.text();
+  }).then(function(text){
+    try {
+      if ('caches' in window) caches.open('c01-vocab-data-v1').then(function(c){
+        c.put(abs, new Response(text, { headers: { 'Content-Type': 'application/json' } }));
+      }).catch(function(){});
+    } catch (e) {}
+    window.VOCAB_DATA = JSON.parse(text);
+  }).catch(function(err){
+    if (!('caches' in window)) throw err;
+    return caches.open('c01-vocab-data-v1').then(function(c){ return c.match(abs); })
+      .then(function(resp){ if (!resp) throw err; return resp.text(); })
+      .then(function(text){ window.VOCAB_DATA = JSON.parse(text); });
+  });
+  return vocabDataPromise;
+}
 function initVocab(){
-  return Promise.all([loadOnce('../vocab/i18n.js'), loadOnce('../vocab/data.js')]).then(function(){
+  return Promise.all([loadOnce('../vocab/i18n.js'), loadVocabData()]).then(function(){
     var data = window.VOCAB_DATA || [];
     var genres = (window.VOCAB_GENRES || []).slice().sort(function(a, b){ return (b.gf || 0) - (a.gf || 0); });
     var byGenre = {};
@@ -865,17 +882,17 @@ function renderHome(){
   $('brainHead').textContent = T('brainHead');
   $('vccHead').textContent = T('vccHead');
   $('vocabHead').textContent = T('vocabHead');
-  $('vocabLoading').textContent = vocabReady ? '' : T('loading');
-  $('ckLoading').textContent = ckReady ? '' : T('loading');
-  $('brainLoading').textContent = brainReady ? '' : T('loading');
-  $('vccLoading').textContent = vccReady ? '' : T('loading');
+  $('vocabLoading').textContent = vocabReady ? '' : ((window.loadFailed || {}).vocab ? T('noItems') : T('loading'));
+  $('ckLoading').textContent = ckReady ? '' : ((window.loadFailed || {}).ck ? T('noItems') : T('loading'));
+  $('brainLoading').textContent = brainReady ? '' : ((window.loadFailed || {}).brain ? T('noItems') : T('loading'));
+  $('vccLoading').textContent = vccReady ? '' : ((window.loadFailed || {}).vcc ? T('noItems') : T('loading'));
   $('bandSets').innerHTML = bandSets.map(setCard).join('');
   $('ckSets').innerHTML = ckSets.map(setCard).join('');
   $('brainSets').innerHTML = brainSets.map(setCard).join('');
   $('vccSets').innerHTML = vccSets.map(setCard).join('');
   $('vocabSets').innerHTML = vocabSets.map(setCard).join('');
   $('poolHead').textContent = T('poolHead');
-  $('poolLoading').textContent = poolReady ? '' : T('loading');
+  $('poolLoading').textContent = poolReady ? '' : ((window.loadFailed || {}).pool ? T('noItems') : T('loading'));
   $('poolSets').innerHTML = poolSets.filter(function(s){ return s.items.length; }).map(setCard).join('');
   var ach = [];
   allSets().forEach(function(set){
@@ -1558,15 +1575,48 @@ function initLangLockedBands(){
 }
 document.addEventListener('visibilitychange', function(){ if (document.hidden) flushTime(); });
 
+var loadFailed = {};
 buildLangbar();
 buildLearnSel();
 renderHome();
-initBands().then(renderHome);
-initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed', e); $('vocabLoading').textContent = T('noItems'); });
-initCk().then(refreshHomeIfVisible).catch(function(e){ console.warn('cocktails load failed', e); $('ckLoading').textContent = T('noItems'); });
-initBrain().then(refreshHomeIfVisible).catch(function(e){ console.warn('brain load failed', e); $('brainLoading').textContent = T('noItems'); });
-initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load failed', e); $('vccLoading').textContent = T('noItems'); });
-initPools().then(refreshHomeIfVisible).catch(function(e){ console.warn('pools load failed', e); $('poolLoading').textContent = T('noItems'); });
+/* Staged boot (2026-12-31, study speed lane): the old boot fired every
+ * section at once — about 9.6 MB of JS and some 23,000 materialized
+ * items stood between the shell and the first set card. Now the shell
+ * paints first; the small sections (core bands, cocktails, VCC) load
+ * immediately; the heavy sections (VOCAB's 3.18 MB JSON, the netcult
+ * bands, the coverage pools, and above all BRAIN's ~4.96 MB /
+ * ~21,000 items) start on a short timer or as soon as their heading
+ * nears the viewport, whichever comes first. Every section still
+ * loads with no user interaction — only the timing changed.
+ * Failures are recorded in loadFailed so renderHome can show the
+ * failure text; previously the boot catch wrote it once and the next
+ * renderHome quietly overwrote it with "loading" forever. */
+initBandsCore().then(renderHome);
+initCk().then(refreshHomeIfVisible).catch(function(e){ console.warn('cocktails load failed', e); loadFailed.ck = 1; refreshHomeIfVisible(); });
+initVcc().then(refreshHomeIfVisible).catch(function(e){ console.warn('vcc load failed', e); loadFailed.vcc = 1; refreshHomeIfVisible(); });
+var stageBStarted = false, stageCStarted = false;
+function startStageB(){
+  if (stageBStarted) return; stageBStarted = true;
+  initVocab().then(renderHome).catch(function(e){ console.warn('vocab load failed', e); loadFailed.vocab = 1; renderHome(); });
+  initBandsDeferred().then(renderHome).catch(function(e){ console.warn('deferred band load failed', e); });
+  initPools().then(refreshHomeIfVisible).catch(function(e){ console.warn('pools load failed', e); loadFailed.pool = 1; refreshHomeIfVisible(); });
+}
+function startStageC(){
+  if (stageCStarted) return; stageCStarted = true;
+  initBrain().then(refreshHomeIfVisible).catch(function(e){ console.warn('brain load failed', e); loadFailed.brain = 1; refreshHomeIfVisible(); });
+}
+setTimeout(startStageB, 900);
+setTimeout(startStageC, 2200);
+if ('IntersectionObserver' in window){
+  var stageIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      if (en.target.id === 'brainHead') startStageC(); else startStageB();
+      stageIO.unobserve(en.target);
+    });
+  }, { rootMargin: '700px 0px' });
+  ['brainHead', 'vocabHead', 'poolHead'].forEach(function(id){ var el = document.getElementById(id); if (el) stageIO.observe(el); });
+}
 </script>
 <script>
 /* Layer Library / motion / spring.js — inlined verbatim (the layer
