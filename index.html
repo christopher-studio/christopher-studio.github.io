@@ -2263,12 +2263,29 @@ function willPlay(){
   return false;
 }
 if(!willPlay()){kill();return;}
-/* LDG-EARLY-PRELOAD (2026-12-26, real-device speed fix): the gate will play,
-   so start fetching three.min.js (608KB) NOW, in parallel with the remaining
-   ~700KB of document download/parse, instead of only once door-gate runs.
-   The URL matches the first candidate loadThree() derives from the gate
-   script URL, so the gate reuses this preload response. */
-try{var _pl=document.createElement("link");_pl.rel="preload";_pl.as="script";_pl.href="shared/three.min.js";document.head.appendChild(_pl);}catch(e){}
+/* LDG-ANIM v1 (2026-12-30, perf-gate lane): the gate will play, so put the
+   door cinematic on the boot cover NOW as an animated WebP <img>. An image
+   animation is driven by the compositor / image thread, NOT the main
+   thread, so the door keeps moving even while the rest of this document
+   parses and its scripts run — the rAF frame gate (FDG) used to freeze
+   on exactly that contention (owner report 2026-12-30: door visible but
+   frozen, then entry without animation). FDG still owns the lifecycle
+   (readiness, dismissal) and draws its frame canvas over this img once
+   its frames are decoded; if FDG never takes over, the tap / 3.5s
+   safeties below still apply. The file is the same 110 frames
+   (door-frames/) encoded as one animated WebP at the same quality. */
+try{
+  var _ai=document.createElement("img");
+  _ai.src="door-intro-anim.webp";
+  _ai.alt="";
+  _ai.setAttribute("style","position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block");
+  b.appendChild(_ai);
+}catch(e){}
+/* LDG-EARLY-PRELOAD removed (2026-12-30, perf-gate lane): preloading
+   three.min.js (608KB) here starved the primary frame gate — the download
+   and its later parse competed with frame fetch/decode on every gate
+   visit. three.js is only needed by the LayerDoorGate 3D fallback, which
+   already lazy-loads it via loadThree() when that path actually plays. */
 b.addEventListener("pointerdown",function(){if(!window.__LDG_TAKEN__)kill();});
 setTimeout(function(){if(!window.__LDG_TAKEN__)kill();},3500);})();
 </script>
@@ -2422,6 +2439,10 @@ window.__portalRestP.catch(function () {});
       framesPattern:"door-frames/f%03d.webp",
       frameCount:110,
       fps:30,
+      /* LDG-ANIM v1 (2026-12-30): the overlay's base visual is the
+         animated WebP (compositor-driven, cannot freeze on main-thread
+         contention); the frame canvas still draws over it when ready. */
+      animSrc:"door-intro-anim.webp",
       posterWide:"icon-door-wide.jpg",
       posterTall:"icon-door-tall.jpg"
     });
