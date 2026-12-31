@@ -59,11 +59,11 @@
 
     /* the album: five generated studio-BGM tracks */
     var TRACKS = [
-      { file: "portal-bgm/track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1", art: "portal-bgm/jackets/jacket-1-chiptune.webp" },
-      { file: "portal-bgm/track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2", art: "portal-bgm/jackets/jacket-2-funk.webp" },
-      { file: "portal-bgm/track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3", art: "portal-bgm/jackets/jacket-3-ambient.webp" },
-      { file: "portal-bgm/track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4", art: "portal-bgm/jackets/jacket-4-bossa.webp" },
-      { file: "portal-bgm/track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5", art: "portal-bgm/jackets/jacket-5-orchestral.webp" }
+      { file: "https://christopher-studio-assets.pages.dev/portal-bgm/track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1", art: "https://christopher-studio-assets.pages.dev/portal-bgm/jackets/jacket-1-chiptune.webp" },
+      { file: "https://christopher-studio-assets.pages.dev/portal-bgm/track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2", art: "https://christopher-studio-assets.pages.dev/portal-bgm/jackets/jacket-2-funk.webp" },
+      { file: "https://christopher-studio-assets.pages.dev/portal-bgm/track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3", art: "https://christopher-studio-assets.pages.dev/portal-bgm/jackets/jacket-3-ambient.webp" },
+      { file: "https://christopher-studio-assets.pages.dev/portal-bgm/track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4", art: "https://christopher-studio-assets.pages.dev/portal-bgm/jackets/jacket-4-bossa.webp" },
+      { file: "https://christopher-studio-assets.pages.dev/portal-bgm/track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5", art: "https://christopher-studio-assets.pages.dev/portal-bgm/jackets/jacket-5-orchestral.webp" }
     ];
     var KEY = "studio-bgm-v1";
     function loadState(){
