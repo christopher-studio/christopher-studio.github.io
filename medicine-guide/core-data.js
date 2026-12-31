@@ -2066,28 +2066,6 @@ return out;
       }).join("");
       return '<div class="d-sec"><h3>' + esc(t("clsT")) + '</h3><div class="clsbox">' + rows + '</div><p class="src" style="margin-top:6px">' + esc(t("clsNote")) + '</p></div>';
     }
-    /* country/lang-switch overlay refresh (2026-12-30): the detail and
-       compare overlays render country-dependent content (availability,
-       classification, products for the selected country, support contacts,
-       emergency number) but were never re-rendered on a country change,
-       so an open detail kept showing the previous country. Track what is
-       open and re-render it from the country/language change handlers. */
-    var openDetailRef = null;
-    function refreshOpenDetail(){
-      var ov = $("detailOverlay");
-      if(openDetailRef && ov && ov.classList.contains("open")){
-        var keepTop = ov.scrollTop;
-        if(openDetailRef.kind === "x"){ var ox = xById(openDetailRef.id); if(ox) openXDetail(ox); }
-        else openDetail(openDetailRef.id);
-        ov.scrollTop = keepTop;
-      }
-      var co = $("cmpOverlay");
-      if(co && co.classList.contains("open") && state.compare && state.compare.size >= 2){
-        var keepCmpTop = co.scrollTop;
-        openCompare();
-        co.scrollTop = keepCmpTop;
-      }
-    }
  function openDetail(id){
       if (!extraMerged.detail || !extraMerged.ing || !extraMerged.core) { Promise.all([ensureExtra("detail"), ensureExtra("ing"), ensureExtra("core")]).then(function(){ openDetail(id); }); return; }
       var g = ingById(id);
@@ -2263,12 +2241,10 @@ return out;
       $("detailOverlay").classList.add("open");
       $("detailOverlay").scrollTop = 0;
       document.body.style.overflow = "hidden";
-      openDetailRef = {kind:"ing", id:id};
     }
     function closeDetail(){
       $("detailOverlay").classList.remove("open");
       document.body.style.overflow = "";
-      openDetailRef = null;
     }
     function bindDetailButtons(root){
       root.querySelectorAll("[data-detail]").forEach(function(b){
@@ -2450,7 +2426,6 @@ return out;
       $("detailOverlay").classList.add("open");
       $("detailOverlay").scrollTop = 0;
       document.body.style.overflow = "hidden";
-      openDetailRef = {kind:"x", id:x.id};
     }
 
     /* ---------- interaction check ---------- */
@@ -2960,7 +2935,7 @@ return out;
       var subs = harmredSubs();
       var h = '<div class="hrnote" role="note">' + esc(t("hrNote")) + "</div>";
       subs.forEach(function(s){
-        h += '<button type="button" class="hrrow" data-hr="' + esc(s.id) + '"><img class="hrthumb" src="assets/hr-' + esc(s.id) + '.webp?v=20261230" alt="" loading="lazy"><span class="hrrow-t">' + esc(L(s.name)) + '</span><span class="hrrow-c">' + esc(L(s.cls)) + '</span><span class="hrrow-a" aria-hidden="true">›</span></button>';
+        h += '<button type="button" class="hrrow" data-hr="' + esc(s.id) + '"><img class="hrthumb" onerror="this.remove()" src="assets/hr-' + esc(s.id) + '.webp?v=20261230" alt="" loading="lazy"><span class="hrrow-t">' + esc(L(s.name)) + '</span><span class="hrrow-c">' + esc(L(s.cls)) + '</span><span class="hrrow-a" aria-hidden="true">›</span></button>';
       });
       var meta = (HARMRED && HARMRED.meta) || {};
       if (meta.verified) h += '<div class="hrmeta">' + esc(t("hrVerifiedT")) + ": " + esc(meta.verified) + "</div>";
@@ -2989,7 +2964,7 @@ return out;
       if (!s || !el) return;
       harmredOpenId = id;
       var h = '<button type="button" class="hrback" id="hrBack">‹ ' + esc(t("hrBackT")) + "</button>";
-      h += '<div class="hrname">' + esc(L(s.name)) + '</div><div class="hrcls">' + esc(L(s.cls)) + '</div><img class="hrhero" src="assets/hr-' + esc(id) + '.webp?v=20261230" alt="">';
+      h += '<div class="hrname">' + esc(L(s.name)) + '</div><div class="hrcls">' + esc(L(s.cls)) + '</div><img class="hrhero" onerror="this.remove()" src="assets/hr-' + esc(id) + '.webp?v=20261230" alt="">';
       h += hrSection("hrMechT", s, "mech");
       h += hrSection("hrProfileT", s, "profile");
       h += hrSection("hrRiskT", s, "risks");
@@ -3087,9 +3062,7 @@ return out;
       n.classList.remove("hidden");
       if($("results").innerHTML && state.sym.size) runCheck();
       renderLib();
-      renderMine();
       applyI18n();
-      refreshOpenDetail();
     });
     $("langSel").addEventListener("change", function(e){
       LANG = e.target.value;
@@ -3109,7 +3082,6 @@ return out;
       if(quizState.list.length && quizState.idx < quizState.list.length) startQuiz();
       else renderQuiz();
       renderMine();
-      refreshOpenDetail();
       var cn = $("countryNotice");
       if(cn && !cn.classList.contains("hidden")) cn.textContent = t("countryChanged").split("{COUNTRY}").join(L(COUNTRIES[COUNTRY]));
     });
