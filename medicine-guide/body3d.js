@@ -50,6 +50,15 @@ window.Body3DViewer = (function () {
     modeRegion: L10('部位別', 'By region', '부위별', 'Por región', 'Par région', '按部位', '按部位', 'Por região', 'Nach Region', 'Per regione'),
     modeSystem: L10('系統別', 'By system', '계통별', 'Por sistema', 'Par système', '按系统', '按系統', 'Por sistema', 'Nach System', 'Per sistema'),
     onlySys: L10('選択中の系統だけ分解', 'Explode only the selected system', '선택한 계통만 분해', 'Explotar solo el sistema seleccionado', 'Éclater uniquement le système sélectionné', '只分解所选系统', '只分解所選系統', 'Explodir só o sistema selecionado', 'Nur das gewählte System explodieren', 'Esplodi solo il sistema selezionato'),
+    half: L10('半分表示', 'Half view', '절반 표시', 'Vista por mitades', 'Vue par moitié', '半侧显示', '半側顯示', 'Vista por metades', 'Halbansicht', 'Vista a metà'),
+    halfAll: L10('全体', 'All', '전체', 'Todo', 'Tout', '全部', '全部', 'Tudo', 'Alle', 'Tutto'),
+    halfLeft: L10('左', 'Left', '왼쪽', 'Izquierda', 'Gauche', '左', '左', 'Esquerda', 'Links', 'Sinistra'),
+    halfRight: L10('右', 'Right', '오른쪽', 'Derecha', 'Droite', '右', '右', 'Direita', 'Rechts', 'Destra'),
+    preset: L10('人体模型', 'Anatomy model', '인체 모형', 'Modelo anatómico', 'Modèle anatomique', '人体模型', '人體模型', 'Modelo anatómico', 'Anatomiemodell', 'Modello anatomico'),
+    flip: L10('左右反転', 'Swap sides', '좌우 반전', 'Invertir lados', 'Inverser les côtés', '左右反转', '左右反轉', 'Trocar lados', 'Seiten tauschen', 'Inverti lati'),
+    halfReset: L10('リセット', 'Reset', '초기화', 'Restablecer', 'Réinitialiser', '重置', '重置', 'Repor', 'Zurücksetzen', 'Reimposta'),
+    presetLine: L10('プリセット：{side}側は臓器、反対側は筋肉', 'Preset: organs on the {side}, muscles on the other side', '프리셋: {side}쪽은 장기, 반대쪽은 근육', 'Preajuste: órganos en el lado {side}, músculos en el otro', 'Préréglage : organes côté {side}, muscles de l’autre côté', '预设：{side}侧为脏器，另一侧为肌肉', '預設：{side}側為臟器，另一側為肌肉', 'Predefinição: órgãos do lado {side}, músculos do outro', 'Voreinstellung: Organe auf der {side} Seite, Muskeln auf der anderen', 'Preimpostazione: organi sul lato {side}, muscoli sull’altro'),
+    halfHint: L10('系統ごとに、全体／左半分／右半分を切り替えます。正中の構造は常に残ります。', 'Per system: whole / left half / right half. Midline structures always stay.', '계통별로 전체/왼쪽/오른쪽을 전환합니다. 정중 구조는 항상 남습니다.', 'Por sistema: todo / mitad izquierda / mitad derecha. Las estructuras de la línea media siempre quedan.', 'Par système : tout / moitié gauche / moitié droite. Les structures médianes restent toujours.', '按系统切换：全部／左半／右半。正中结构始终保留。', '按系統切換：全部／左半／右半。正中結構始終保留。', 'Por sistema: tudo / metade esquerda / metade direita. As estruturas da linha média ficam sempre.', 'Pro System: alle / linke Hälfte / rechte Hälfte. Strukturen der Mittellinie bleiben immer.', 'Per sistema: tutto / metà sinistra / metà destra. Le strutture mediane restano sempre.'),
     opacity: L10('透明度', 'Opacity', '투명도', 'Opacidad', 'Opacité', '透明度', '透明度', 'Opacidade', 'Deckkraft', 'Opacità'),
     ctChip: L10('実CT', 'Real CT', '실제 CT', 'TC real', 'Scanner réel', '真实CT', '真實CT', 'TC real', 'Echtes CT', 'TC reale'),
     solo: L10('これだけ表示', 'Show only this', '이것만 보기', 'Mostrar solo esto', 'Afficher uniquement ceci', '仅显示此项', '僅顯示此項', 'Mostrar só isto', 'Nur dieses anzeigen', 'Mostra solo questo'),
@@ -298,6 +307,8 @@ window.Body3DViewer = (function () {
       '<button type="button" class="b3-mode" data-m="system">' + pick(UI.modeSystem) + '</button>' +
       '</span>' +
       '<button type="button" class="b3-chip b3-onlysys" id="b3onlysys" aria-pressed="false">' + pick(UI.onlySys) + '</button>' +
+      '<button type="button" class="b3-chip" id="b3preset" aria-pressed="false">' + pick(UI.preset) + '</button>' +
+      '<button type="button" class="b3-chip" id="b3halfbtn" aria-pressed="false">' + pick(UI.half) + '</button>' +
       '<button type="button" class="b3-chip" id="b3partsbtn" aria-pressed="false">' + pick(UI.parts) + '</button>' +
       '<button type="button" class="b3-chip" id="b3labelbtn" aria-pressed="false">' + pick(UI.labels) + '</button>' +
       '<span class="b3-modes" id="b3levels" role="group" aria-label="' + pick(UI.level) + '">' +
@@ -309,6 +320,7 @@ window.Body3DViewer = (function () {
       '<input type="range" id="b3opa" min="5" max="100" value="100"></label>' +
       '</div>' +
       '<div id="b3parts" class="b3-parts" hidden></div>' +
+      '<div id="b3half" class="b3-parts" hidden></div>' +
       '</div>' +
       '<div id="b3picked" class="b3-picked"></div>' +
       '<div id="b3searchwrap">' +
@@ -334,6 +346,9 @@ window.Body3DViewer = (function () {
     var partsBtn = document.getElementById('b3partsbtn');
     var labelBtn = document.getElementById('b3labelbtn');
     var levelsEl = document.getElementById('b3levels');
+    var presetBtn = document.getElementById('b3preset');
+    var halfBtn = document.getElementById('b3halfbtn');
+    var halfEl = document.getElementById('b3half');
     var lsvg = document.getElementById('b3lsvg');
     var lchips = document.getElementById('b3lchips');
 
@@ -430,7 +445,9 @@ window.Body3DViewer = (function () {
     var sysVisible = {}, sysOpacity = {};
     var bySid = [];
     var selected = null, soloKey = null, ghost = false;
-    var ctOn = true;
+    /* initial view: every system ON, Real CT OFF (owner directive
+       2026-12-30). Female model is all real CT, so CT stays ON there. */
+    var ctOn = FEM;
     var explode = 0, explodeMode = 'all', onlySys = false;
     /* explode-viewer state: per-structure hide set, breadcrumb drill
        target system, leader-line labels, detail level (LOD policy),
@@ -444,6 +461,136 @@ window.Body3DViewer = (function () {
     var framedExtent = 0;
     var bodyBB = null, home = null, cam = null;
     var defsLoaded = false, defsLoading = false;
+    /* ---------- half view + anatomy-model preset (2026-12-31) ----------
+       Per-system half display: sysHalf[sys] is 'all' | 'L' | 'R'. In a
+       half mode only structures of that anatomical side are painted;
+       midline structures always stay. Side classification
+       (computeSides) combines the left/right marker in the structure id
+       / English name with the mesh position against the body's
+       mid-sagittal plane (centre of meta.body.bb on X; anatomical left
+       is +X in both data sets — verified on the data itself: spleen /
+       gallbladder and the named left/right averages in the unified set,
+       the adrenal glands in the fem set).
+       - A structure whose bbox reaches >= 10 units to BOTH sides of
+         the plane is midline ('M') and is never half-hidden.
+       - If the name and the centroid disagree, a peripheral structure
+         (|centroid offset| >= 40) follows the mesh — the source packs
+         contain a few name-swapped pairs (e.g. FJ1469 / FJ1469M, the
+         flexor pollicis brevis pair) — while a central structure
+         follows its name (e.g. right-ventricle parts whose centroids
+         sit slightly left of the plane). */
+    var sysHalf = {}, sideByUid = {}, midX = 0;
+    var presetOn = false, presetOrganSide = 'R';
+    function computeSides() {
+      midX = (bodyBB[0][0] + bodyBB[1][0]) / 2;
+      Object.keys(meta.structures).forEach(function (uid) {
+        var e = meta.structures[uid];
+        var key = (uid + ' ' + (e.en || (e.names && e.names.en) || '')).toLowerCase();
+        var named = null;
+        if (/\bleft\b/.test(key) || /_left\b/.test(key)) named = 'L';
+        else if (/\bright\b/.test(key) || /_right\b/.test(key)) named = 'R';
+        var overL = e.bb[1][0] - midX, overR = midX - e.bb[0][0];
+        if (overL >= 10 && overR >= 10) { sideByUid[uid] = 'M'; return; }
+        var geo = e.c[0] >= midX ? 'L' : 'R';
+        if (named && named !== geo) {
+          sideByUid[uid] = Math.abs(e.c[0] - midX) >= 40 ? geo : named;
+        } else {
+          sideByUid[uid] = named || geo;
+        }
+      });
+    }
+    function isHalfHidden(uid) {
+      var h = sysHalf[meta.structures[uid].sys];
+      if (!h || h === 'all') return false;
+      var s = sideByUid[uid];
+      return !!s && s !== 'M' && s !== h;
+    }
+    /* Anatomy-model preset (owner spec 2026-12-30): one side opened to
+       the organs, the other side showing the muscle layer — the classic
+       half-dissected figure. Default: organs on the anatomical RIGHT
+       (the liver side: the largest internal organ reads best there),
+       muscles on the anatomical LEFT; the flip button swaps the sides.
+       Skin is switched off entirely (it would cover both layers);
+       bone / vessel / nerve / lymph / joint stay whole — in real torso
+       models the rib cage frames the organs rather than hiding them. */
+    function presetConfig() {
+      var cfg = {};
+      meta.systems.forEach(function (s2) { cfg[s2.id] = { vis: true, half: 'all' }; });
+      if (cfg.skin) cfg.skin.vis = false;
+      if (cfg.muscle) cfg.muscle.half = presetOrganSide === 'R' ? 'L' : 'R';
+      return cfg;
+    }
+    function presetMatches() {
+      if (!meta) return false;
+      var cfg = presetConfig();
+      return Object.keys(cfg).every(function (id) {
+        return sysVisible[id] === cfg[id].vis && (sysHalf[id] || 'all') === cfg[id].half;
+      });
+    }
+    function refreshPresetFlag() {
+      presetOn = presetMatches();
+      if (presetBtn) presetBtn.setAttribute('aria-pressed', presetOn);
+    }
+    function applyPreset() {
+      if (!meta) return;
+      var cfg = presetConfig();
+      Object.keys(cfg).forEach(function (id) {
+        sysVisible[id] = cfg[id].vis;
+        sysHalf[id] = cfg[id].half;
+      });
+      buildChips(); renderHalf(); refreshPresetFlag();
+      paintAll();
+    }
+    function clearPreset() {
+      if (!meta) return;
+      meta.systems.forEach(function (s2) { sysVisible[s2.id] = true; sysHalf[s2.id] = 'all'; });
+      buildChips(); renderHalf(); refreshPresetFlag();
+      paintAll();
+    }
+    function flipPreset() {
+      presetOrganSide = presetOrganSide === 'R' ? 'L' : 'R';
+      if (presetOn) applyPreset();
+      else renderHalf();
+    }
+    function setHalf(sysid, v) {
+      if (!sysById[sysid] || ['all', 'L', 'R'].indexOf(v) < 0) return;
+      sysHalf[sysid] = v;
+      refreshPresetFlag();
+      paintSystem(sysid);
+      renderHalf();
+      requestRender();
+    }
+    function renderHalf() {
+      if (!meta || !halfEl) return;
+      var h = '<div class="b3-partshead"><span class="b3-partstitle">' + pick(UI.half) + '</span>' +
+        '<button type="button" class="b3-chip" id="b3flip">' + pick(UI.flip) + '</button>' +
+        '<button type="button" class="b3-chip" id="b3halfreset">' + pick(UI.halfReset) + '</button></div>' +
+        '<div style="font-size:.8rem;opacity:.75;margin-bottom:6px">' +
+        escapeHtml(pick(UI.presetLine).replace('{side}', pick(presetOrganSide === 'R' ? UI.halfRight : UI.halfLeft))) + '<br>' +
+        escapeHtml(pick(UI.halfHint)) + '</div>';
+      meta.systems.forEach(function (s2) {
+        var cur = sysHalf[s2.id] || 'all';
+        h += '<div class="b3-prow"><span class="b3-dot" style="background:' + s2.color + '"></span>' +
+          '<span class="b3-pname2">' + escapeHtml(pick(s2.names)) + '</span>' +
+          '<span class="b3-modes" style="margin-left:auto" role="group">' +
+          '<button type="button" class="b3-mode' + (cur === 'all' ? ' on' : '') + '" data-hsys="' + s2.id + '" data-hv="all">' + pick(UI.halfAll) + '</button>' +
+          '<button type="button" class="b3-mode' + (cur === 'L' ? ' on' : '') + '" data-hsys="' + s2.id + '" data-hv="L">' + pick(UI.halfLeft) + '</button>' +
+          '<button type="button" class="b3-mode' + (cur === 'R' ? ' on' : '') + '" data-hsys="' + s2.id + '" data-hv="R">' + pick(UI.halfRight) + '</button>' +
+          '</span></div>';
+      });
+      halfEl.innerHTML = h;
+      halfEl.querySelectorAll('[data-hsys]').forEach(function (b) {
+        b.addEventListener('click', function () { setHalf(b.getAttribute('data-hsys'), b.getAttribute('data-hv')); });
+      });
+      var fb = document.getElementById('b3flip');
+      if (fb) fb.addEventListener('click', flipPreset);
+      var rb = document.getElementById('b3halfreset');
+      if (rb) rb.addEventListener('click', function () {
+        Object.keys(sysHalf).forEach(function (s2) { sysHalf[s2] = 'all'; });
+        refreshPresetFlag(); renderHalf(); paintAll();
+      });
+    }
+
 
     function sysRough(s) { return SYS_ROUGH[s] || 0.45; }
     function sysCc(s) { return SYS_CC[s] || 0.4; }
@@ -639,7 +786,7 @@ window.Body3DViewer = (function () {
         var pk = mesh.geometry.getAttribute('aSidPick');
         var a0 = sysOpacity[sysid];
         var hide = false, fade = false;
-        if (isCtHidden(uid) || isSuppressed(uid) || hiddenSet[uid]) hide = true;
+        if (isCtHidden(uid) || isSuppressed(uid) || hiddenSet[uid] || isHalfHidden(uid)) hide = true;
         else if (soloKey && uid !== soloKey) hide = true;
         else if (ghost && selected && uid !== selected) fade = true;
         var v;
@@ -1025,6 +1172,7 @@ window.Body3DViewer = (function () {
           var id = b.getAttribute('data-sys');
           sysVisible[id] = !sysVisible[id];
           b.setAttribute('aria-pressed', sysVisible[id]);
+          refreshPresetFlag();
           var st = meshes[id];
           if (st && st[st.cur]) st[st.cur].forEach(function (m) { m.visible = sysVisible[id]; });
           drillSys = null;
@@ -1054,6 +1202,15 @@ window.Body3DViewer = (function () {
       opaLbl.textContent = pick(UI.opacity) + '（' + pick(sysById[t].names) + '）';
       opaEl.value = Math.round(sysOpacity[t] * 100);
     }
+    presetBtn.addEventListener('click', function () {
+      if (presetOn) clearPreset(); else applyPreset();
+    });
+    halfBtn.addEventListener('click', function () {
+      var open = halfEl.hidden;
+      halfEl.hidden = !open;
+      halfBtn.setAttribute('aria-pressed', open);
+      if (open) renderHalf();
+    });
     opaEl.addEventListener('input', function () {
       var t = opaTargetSys();
       sysOpacity[t] = opaEl.value / 100;
@@ -1704,6 +1861,9 @@ window.Body3DViewer = (function () {
       hiddenSet = {};
       drillSys = null;
       Object.keys(sysVisible).forEach(function (s2) { sysVisible[s2] = true; });
+      Object.keys(sysHalf).forEach(function (s2) { sysHalf[s2] = 'all'; });
+      renderHalf();
+      refreshPresetFlag();
       buildChips();
       paintAll();
       renderCrumbs();
@@ -1772,6 +1932,8 @@ window.Body3DViewer = (function () {
         b.textContent = pick(m === 'all' ? UI.modeAll : m === 'region' ? UI.modeRegion : UI.modeSystem);
       });
       onlySysEl.textContent = pick(UI.onlySys);
+      presetBtn.textContent = pick(UI.preset);
+      halfBtn.textContent = pick(UI.half);
       document.querySelector('.b3-sellbl').textContent = pick(UI.searchLbl);
       partsBtn.textContent = pick(UI.parts);
       labelBtn.textContent = pick(UI.labels);
@@ -1781,7 +1943,7 @@ window.Body3DViewer = (function () {
         b.textContent = pick(lv === 'basic' ? UI.levelBasic : lv === 'adv' ? UI.levelAdv : UI.levelStd);
       });
       if (meta) {
-        buildChips(); renderPicked(); renderCrumbs(); renderParts(); refreshLabels();
+        buildChips(); renderPicked(); renderCrumbs(); renderParts(); refreshLabels(); renderHalf();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
       }
     };
@@ -1799,6 +1961,7 @@ window.Body3DViewer = (function () {
           sysById[s2.id] = s2;
           sysVisible[s2.id] = true;
           sysOpacity[s2.id] = s2.id === 'skin' ? 0.3 : 1;
+          sysHalf[s2.id] = 'all';
           sysStructs[s2.id] = [];
           meshes[s2.id] = { lo: [], hi: null, cur: 'lo', loadingHi: false };
         });
@@ -1809,13 +1972,14 @@ window.Body3DViewer = (function () {
           if (sysStructs[e.sys]) sysStructs[e.sys].push(uid);
         });
         bodyBB = meta.body.bb;
+        computeSides();
         var cy = (bodyBB[0][1] + bodyBB[1][1]) / 2;
         home = {
           target: new THREE.Vector3((bodyBB[0][0] + bodyBB[1][0]) / 2, cy, (bodyBB[0][2] + bodyBB[1][2]) / 2),
           radius: (bodyBB[1][1] - bodyBB[0][1]) * 1.72, theta: 0, phi: 1.42
         };
         cam = { target: home.target.clone(), radius: home.radius, theta: home.theta, phi: home.phi };
-        buildChips(); renderPicked(); renderCrumbs();
+        buildChips(); renderPicked(); renderCrumbs(); renderHalf();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
         var queue = meta.systems.map(function (s2) { return s2.id; });
         queue.sort(function (a, b) { return (a === 'skin' ? 1 : 0) - (b === 'skin' ? 1 : 0); });
@@ -1861,6 +2025,20 @@ window.Body3DViewer = (function () {
       },
       resetView: resetView,
       drillTo: drillTo,
+      setHalf: setHalf,
+      applyPreset: applyPreset,
+      clearPreset: clearPreset,
+      flipPreset: flipPreset,
+      sideCounts: function () {
+        var out = {};
+        if (!meta) return out;
+        Object.keys(meta.structures).forEach(function (uid) {
+          var s3 = meta.structures[uid].sys;
+          out[s3] = out[s3] || { L: 0, R: 0, M: 0 };
+          out[s3][sideByUid[uid] || 'M']++;
+        });
+        return out;
+      },
       hideStruct: hideStruct,
       showStruct: showStruct,
       setLabels: function (on) {
@@ -1901,6 +2079,7 @@ window.Body3DViewer = (function () {
         return { selected: selected, soloKey: soloKey, ghost: ghost, explode: explode,
           explodeCur: explodeSpring.x, mode: explodeMode, onlySys: onlySys, ctOn: ctOn, inFs: inFs,
           hidden: Object.keys(hiddenSet).length, drillSys: drillSys,
+          half: sysHalf, preset: presetOn, organSide: presetOrganSide,
           labelsOn: labelsOn, labelCount: labelSet.length, level: level, partsOpen: partsOpen };
       },
       loaded: function () { return loadEl.style.display === 'none'; }
