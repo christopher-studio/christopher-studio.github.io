@@ -597,7 +597,7 @@
      pulses in that case rather than faking playback.
      Include right before </body>, after the LANG-SNIPPET block.
      Track files resolve against window.__BGM_BASE__ (default
-     "../portal-bgm/", right for pages one directory deep).
+     "https://christopher-studio-assets.pages.dev/portal-bgm/", right for pages one directory deep).
      RESERVE (BN-625, 2026-12-07): the disc occupies top:10-56 /
      right:12-58 on every page. Pages must keep that rectangle free of
      their own elements (header padding, modal offsets) — contract in
@@ -654,7 +654,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 (function(){
   try{
     var KEY = "studio-bgm-v1";
-    var BASE = window.__BGM_BASE__ || "../portal-bgm/";
+    var BASE = window.__BGM_BASE__ || "https://christopher-studio-assets.pages.dev/portal-bgm/";
     var TRACKS = [
       { file: "track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1" },
       { file: "track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2" },
