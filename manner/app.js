@@ -65,7 +65,7 @@ function ruleCard(r) {
 </summary>
    <div class="body">
     <span class="cnc" style="display:block">${esc(L(r, "conclusion"))}</span>
-    <span class="fig"><span class="figp do"><img src="img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span>
+    <span class="fig"><span class="figp do"><img src="https://christopher-studio-assets.pages.dev/manner/img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="https://christopher-studio-assets.pages.dev/manner/img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span>
     ${fld(t("how"), L(r, "how"))}${fld(t("why"), L(r, "why"))}${fld(t("dont"), L(r, "dont"), "dont")}
     ${fld(t("grade"), L(r, "grade"))}${fld(t("exception"), L(r, "exception"))}${fld(t("scope"), L(r, "scope"))}
     ${fld(t("view"), L(r, "view"))}
@@ -97,10 +97,10 @@ function renderScenes() {
     head = `<div class="entgrid">` + scenes.map(n => {
       const nm = L(D.rules.find(r => r.scene === n), "sceneName");
       const cnt = D.rules.filter(r => r.scene === n).length;
-      return `<button class="ent" data-scene="${n}"><img src="img/ent/ENT-S${String(n).padStart(2, "0")}.jpg" alt="" loading="lazy"><span class="en">${esc(nm)}<span class="ec"> — ${cnt}</span></span></button>`;
+      return `<button class="ent" data-scene="${n}"><img src="https://christopher-studio-assets.pages.dev/manner/img/ent/ENT-S${String(n).padStart(2, "0")}.jpg" alt="" loading="lazy"><span class="en">${esc(nm)}<span class="ec"> — ${cnt}</span></span></button>`;
     }).join("") + `</div>`;
   } else if (sceneFilter > 0) {
-    head = `<span class="afit entbanner-wrap"><img class="entbanner" src="img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt=""></span>`;
+    head = `<span class="afit entbanner-wrap"><img class="entbanner" src="https://christopher-studio-assets.pages.dev/manner/img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt=""></span>`;
   }
   const selName = sceneFilter === 0 ? t("all") : (L(D.rules.find(r => r.scene === sceneFilter), "sceneName") || "");
   const selCnt = sceneFilter === 0 ? D.rules.length : D.rules.filter(r => r.scene === sceneFilter).length;
@@ -115,7 +115,7 @@ function renderScenes() {
     (list.length ? list.map(ruleCard).join("") : `<p class="empty">—</p>`);
 }
 function renderCountries() {
-  return D.countries.map(c => `<details class="ccard"><summary><h3>${esc(L(c, "name"))}</h3><span class="ccount">${c.items.length}</span></summary><span class="afit cimg-wrap"><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy"></span>
+  return D.countries.map(c => `<details class="ccard"><summary><h3>${esc(L(c, "name"))}</h3><span class="ccount">${c.items.length}</span></summary><span class="afit cimg-wrap"><img class="cimg" src="https://christopher-studio-assets.pages.dev/manner/img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy"></span>
     ${c.items.map(i => `<p class="it"><b>${esc(L(i, "topic"))}</b>：${esc(L(i, "text"))}</p>`).join("")}</details>`).join("");
 }
 function renderCompare() {
