@@ -3350,9 +3350,13 @@ if(typeof refresh === "function" && !window.__refreshWrap45){
   refresh = function(){ _refresh45(); render45(); };
 }
 /* perf lane stage 3: pkgimg.js now merges in the background (core-data
-   lazy-data manager); rebuild the package-photo index when it lands. */
+   lazy-data manager); rebuild the package-photo index when it lands.
+   Count audit fix 2026-12-30: the index is built from PRODUCTS (lazy
+   group "core") AND the photo map (group "detail"). Rebuilding only on
+   "detail" froze the count at 0 whenever "core" landed afterwards, so
+   rebuild on either group. */
 window.addEventListener("med-extra-merged", function(ev){
-  if(ev.detail && ev.detail.name === "detail"){ pkgIdx45 = null; renderPkgHunt45(); }
+  if(ev.detail && (ev.detail.name === "detail" || ev.detail.name === "core")){ pkgIdx45 = null; renderPkgHunt45(); }
 });
 var mb = $("memoBack45"); if(mb) mb.addEventListener("click", closeMemo45);
 var mc = $("memoClose45"); if(mc) mc.addEventListener("click", closeMemo45);
