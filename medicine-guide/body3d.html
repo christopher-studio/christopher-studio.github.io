@@ -106,6 +106,11 @@
   .b3-err{color:#b3261e;font-size:.92rem}
   #fsLayer{display:none}
   #fsLayer.open{display:block;position:fixed;inset:0;z-index:100020;background:#070b0d}
+  /* 2026-12-30: in the fullscreen layer, drags / long presses are
+     camera controls, never text gestures — no text selection and no
+     iOS long-press callout. Form fields keep normal text behaviour. */
+  #fsLayer,#fsLayer *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #fsLayer input,#fsLayer textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   /* fullscreen: the 3D stage itself covers the whole viewport; every
      control becomes a collapsible overlay on top of the canvas */
   .b3-stage.infs{position:absolute;inset:0;width:100dvw;height:100dvh;min-height:0;border-radius:0}

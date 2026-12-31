@@ -55,6 +55,11 @@
   #fsLayer{display:none}
   #fsLayer.open{display:flex;position:fixed;inset:0;z-index:100020;background:#0b1114;padding:10px;
     padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  /* 2026-12-30: in the fullscreen layer, drags / long presses are
+     camera controls, never text gestures — no text selection and no
+     iOS long-press callout. Form fields keep normal text behaviour. */
+  #fsLayer,#fsLayer *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #fsLayer input,#fsLayer textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   #viewerCard.infs{flex:1;display:flex;flex-direction:column;margin:0;max-width:none;background:#131c20;border-color:#2a3a41;color:#e8f0f2}
   #viewerCard.infs .b3s-stage{flex:1;height:auto;min-height:0}
   @media (max-width:560px){ .b3s-stage{height:64vh;min-height:320px} }
