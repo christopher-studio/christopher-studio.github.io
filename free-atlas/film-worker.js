@@ -3,7 +3,7 @@
    posts JPEG blobs back. The page keeps blobs and bitmaps only a ~36-frame
    window around the current time. If anything here is unavailable, the page
    stays in stills mode (poster-first degradation). */
-importScripts('./mp4box.all.min.js');
+importScripts('../shared/mp4box.all.min.js');
 let decoder = null;
 self.onmessage = async function(ev){
   const msg = ev.data;
