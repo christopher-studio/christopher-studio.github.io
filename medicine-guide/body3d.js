@@ -482,6 +482,7 @@ window.Body3DViewer = (function () {
          sit slightly left of the plane). */
     var sysHalf = {}, sideByUid = {}, midX = 0;
     var presetOn = false, presetOrganSide = 'R';
+    var presetWanted = false; /* a preset tap received before meta loaded */
     function computeSides() {
       midX = (bodyBB[0][0] + bodyBB[1][0]) / 2;
       Object.keys(meta.structures).forEach(function (uid) {
@@ -1209,6 +1210,14 @@ window.Body3DViewer = (function () {
       opaEl.value = Math.round(sysOpacity[t] * 100);
     }
     presetBtn.addEventListener('click', function () {
+      /* Taps that arrive before the meta file has loaded must not be
+         silently dropped (2026-12-31): remember the intent, show it on
+         the button, and apply it the moment meta lands (see start()). */
+      if (!meta) {
+        presetWanted = !presetWanted;
+        presetBtn.setAttribute('aria-pressed', presetWanted);
+        return;
+      }
       if (presetOn) clearPreset(); else applyPreset();
     });
     halfBtn.addEventListener('click', function () {
@@ -2006,6 +2015,7 @@ window.Body3DViewer = (function () {
         cam = { target: home.target.clone(), radius: home.radius, theta: home.theta, phi: home.phi };
         buildChips(); renderPicked(); renderCrumbs(); renderHalf();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
+        if (presetWanted) applyPreset();
         var queue = meta.systems.map(function (s2) { return s2.id; });
         queue.sort(function (a, b) { return (a === 'skin' ? 1 : 0) - (b === 'skin' ? 1 : 0); });
         var idx = 0;
