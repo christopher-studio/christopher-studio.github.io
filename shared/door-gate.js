@@ -1081,11 +1081,11 @@ function buildGoldenDoor(THREE, opts) {
         || window.navigator.standalone === true;
       if (standalone) return true;
       if (!localStorage.getItem("ldg-seen")) return true;
-      var ref = document.referrer || "";
-      if (ref) {
-        var u = new URL(ref);
-        if (u.origin === location.origin && u.pathname !== location.pathname) return true;
-      }
+      /* 2026-12-30 本人指示：部屋から STUDIO に戻る時は扉の演出なしで
+         そのままトップを表示する。かつてあった referrer 判定（同一
+         オリジン・別パスからの到着で再生）は撤去した。再生するのは
+         初回訪問／standalone 起動／?gate の時だけ。ポータル側の
+         willPlay 複製（LDG-EARLY／PORTAL-SNAP／FDG-INIT v2）も同一。 */
     } catch (e) { return false; }
     return false;
   }
