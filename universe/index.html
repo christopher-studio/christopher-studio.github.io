@@ -9,6 +9,12 @@
 *{box-sizing:border-box;margin:0} html,body{height:100%;background:#05070f;color:#e8e6df;font-family:system-ui,"Hiragino Sans",sans-serif;overflow:hidden}
 #app{position:relative;width:100%;height:100%}
 #app.fs{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:999;background:#05070f}
+/* 2026-12-30: this page is one immersive 3D view — drags / long
+   presses are camera controls, never text gestures: no text
+   selection, no iOS long-press callout. Form fields (search) keep
+   normal text behaviour. */
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app input,#app textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 canvas{display:block;touch-action:none}
 .hud{position:absolute;pointer-events:none} .hud>*{pointer-events:auto}
 #topbar{top:0;left:0;right:0;display:flex;gap:8px;align-items:flex-start;padding:64px 12px 8px}
