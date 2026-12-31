@@ -157,7 +157,14 @@
     ov.setAttribute("style", "position:fixed;inset:0;width:100dvw;height:100dvh;z-index:"
       + (opts.zIndex || 999999) + ";background:#000;overflow:hidden;cursor:pointer");
     var poster = document.createElement("img");
-    poster.src = tall ? (opts.posterTall || opts.posterWide || "") : (opts.posterWide || opts.posterTall || "");
+    /* LDG-ANIM v1 (2026-12-30, perf-gate lane): when animSrc is given, the
+       base visual is the animated WebP of the same cinematic. Image
+       animation runs on the compositor / image thread, so the door keeps
+       moving even while the main thread is busy parsing the page behind
+       the gate — the rAF canvas alone used to freeze in that window
+       (owner report 2026-12-30). The canvas still draws over it once
+       frames are decoded; lifecycle (ready / stall / cap) is unchanged. */
+    poster.src = opts.animSrc || (tall ? (opts.posterTall || opts.posterWide || "") : (opts.posterWide || opts.posterTall || ""));
     poster.alt = "";
     poster.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;object-fit:cover");
     ov.appendChild(poster);
