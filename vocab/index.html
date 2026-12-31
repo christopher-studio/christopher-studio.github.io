@@ -247,7 +247,7 @@
     var link = document.createElement('link');
     link.rel = 'stylesheet'; link.href = 'vocab-map.css';
     document.head.appendChild(link);
-    loadScript('three-r128.min.js', function(){
+    loadScript('../shared/three-r128.min.js', function(){
       loadScript('vocab-map.js', function(){
         if (window.VOCAB_MAP) window.VOCAB_MAP.open();
       });
