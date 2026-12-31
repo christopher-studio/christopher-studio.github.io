@@ -15,6 +15,12 @@
   html,body{width:100%;height:100%;overflow:hidden;background:#1a1210;
     font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink)}
   #app{position:fixed;inset:0}
+  /* 2026-12-31: the game surface is touch controls only — no text
+     selection and no iOS long-press callout. Form fields keep
+     normal text behaviour. */
+  #app,#app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #app img{-webkit-user-drag:none}
+  #app input,#app textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   canvas{display:block}
   .hidden{display:none !important}
 
