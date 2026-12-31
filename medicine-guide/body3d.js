@@ -246,7 +246,7 @@ window.Body3DViewer = (function () {
     return tex;
   }
 
-  var ASSET = 'body3d-assets/';
+  var ASSET = 'https://christopher-studio-assets.pages.dev/medicine-guide/body3d-assets/';
   /* dataset switch: only the meta file/var and the pack prefix/var differ */
   var FEM = MODEL === 'female';
   var META_FILE = FEM ? 'body3d-fem-meta.js' : 'body3d-unified-meta.js';

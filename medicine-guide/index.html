@@ -3426,7 +3426,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     if (loading) return;
     loading = true;
     try { if (window.__FAMOUS_BOOT__) window.__FAMOUS_BOOT__(); } catch (e) {}
-    loadScript("three-r128.min.js", function(e1){
+    loadScript("../shared/three-r128.min.js", function(e1){
       if (e1){ loading = false; return; }
       loadScript("map3d-data.js", function(e2){
         if (e2){ loading = false; return; }

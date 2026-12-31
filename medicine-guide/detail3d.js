@@ -278,7 +278,7 @@ window.LayerFSGuard = (function () {
       ws.forEach(function (f) { try { f(ok); } catch (e) {} });
     };
     if (typeof THREE !== 'undefined') step2();
-    else loadScript('three-r128.min.js', function (e) { if (e || typeof THREE === 'undefined') done(false); else step2(); });
+    else loadScript('../shared/three-r128.min.js', function (e) { if (e || typeof THREE === 'undefined') done(false); else step2(); });
   }
 
   /* ---------------- molecule data (map's own records) ---------------- */

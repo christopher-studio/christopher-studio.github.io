@@ -158,8 +158,8 @@ window.Body3DAtlas = (function () {
   }
 
   var DATASETS = [
-    { id: 'bp3d', metaGlobal: 'BODY3D_ATLAS_META', geoGlobal: 'BODY3D_ATLAS_GEO', base: 'body3d-assets/body3d-atlas' },
-    { id: 'zanatomy', metaGlobal: 'BODY3D_ZA_META', geoGlobal: 'BODY3D_ZA_GEO', base: 'body3d-assets/body3d-zanatomy' }
+    { id: 'bp3d', metaGlobal: 'BODY3D_ATLAS_META', geoGlobal: 'BODY3D_ATLAS_GEO', base: 'https://christopher-studio-assets.pages.dev/medicine-guide/body3d-assets/body3d-atlas' },
+    { id: 'zanatomy', metaGlobal: 'BODY3D_ZA_META', geoGlobal: 'BODY3D_ZA_GEO', base: 'https://christopher-studio-assets.pages.dev/medicine-guide/body3d-assets/body3d-zanatomy' }
   ];
 
   function boot() {

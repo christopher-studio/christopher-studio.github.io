@@ -105,7 +105,7 @@
     return new Promise(function (resolve, reject) {
       if (window.BODY3D_SEARCH && window.BODY3D_SEARCH[name]) return resolve(window.BODY3D_SEARCH[name]);
       var sc = document.createElement('script');
-      sc.src = 'body3d-assets/body3d-search-' + name + '.js';
+      sc.src = 'https://christopher-studio-assets.pages.dev/medicine-guide/body3d-assets/body3d-search-' + name + '.js';
       sc.onload = function () { resolve(window.BODY3D_SEARCH[name]); };
       sc.onerror = function () { reject(new Error('pack load failed: ' + name)); };
       document.head.appendChild(sc);
