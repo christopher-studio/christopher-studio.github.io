@@ -3274,7 +3274,7 @@
     };
     if (window.THREE) { done(); return; }
     var s = document.createElement("script");
-    s.src = "three.min.js";
+    s.src = "../shared/three.min.js";
     s.onload = done;
     s.onerror = function () { M.building = false; failWalk("load"); };
     document.head.appendChild(s);
