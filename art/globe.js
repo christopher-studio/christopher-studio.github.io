@@ -180,7 +180,7 @@
   function loadThree(cb) {
     if (window.THREE) { THREE = window.THREE; cb(); return; }
     var s = document.createElement("script");
-    s.src = "three.min.js";
+    s.src = "../shared/three.min.js";
     s.onload = function () { THREE = window.THREE; cb(); };
     s.onerror = function () { bootFailed = true; showNoGl(); };
     document.head.appendChild(s);

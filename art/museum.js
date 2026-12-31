@@ -1092,7 +1092,7 @@ var texLoader = null;
 function loadThree(cb) {
   if (window.THREE) { THREE = window.THREE; loadModelAssets(cb); return; }
   var s = document.createElement("script");
-  s.src = "three.min.js";
+  s.src = "../shared/three.min.js";
   s.onload = function () { THREE = window.THREE; loadModelAssets(cb); };
   s.onerror = function () { cb(new Error("three load failed")); };
   document.head.appendChild(s);
