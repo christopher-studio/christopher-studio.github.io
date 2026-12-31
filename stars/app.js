@@ -1027,7 +1027,7 @@ var R3=50;
 function angR(deg){ return R3*Math.tan(deg*Math.PI/360); }
 function loadThree(cb){
   if(window.THREE) return cb();
-  var s=document.createElement('script'); s.src='three.min.js';
+  var s=document.createElement('script'); s.src='../shared/three-r128.min.js';
   s.onload=cb; s.onerror=function(){}; document.head.appendChild(s);
 }
 function buildSky3D(){
@@ -1924,7 +1924,7 @@ function ensureViewer(cb){
   if(window.CosmosViewer) return cb();
   if(viewerLoading) return viewerLoading.push(cb);
   viewerLoading=[cb];
-  var files=['three.min.js','gltf-loader.js','draco-loader.js','viewer3d.js'], i=0;
+  var files=['../shared/three-r128.min.js','../shared/gltf-loader.js','draco-loader.js','viewer3d.js'], i=0;
   (function next(){
     if(i>=files.length){ var cbs=viewerLoading; viewerLoading=null; cbs.forEach(function(f){ f(); }); return; }
     if(i===1 && !window.THREE){
