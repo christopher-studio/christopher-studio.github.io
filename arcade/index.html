@@ -7141,7 +7141,8 @@ t=0 0\r
       var p;
       try { p = new URL(u).pathname; } catch (e) { return false; }
       if (ROOM === "portal") {
-        return p === "/" || p === "/index.html" || p === "/portal-rest.html" || p.indexOf("/portal-late/") === 0;
+        return p === "/" || p === "/index.html" || p === "/portal-rest.html" || p.indexOf("/portal-late/") === 0
+          || p === "/now.json" || p.indexOf("/portal-index") === 0;
       }
       return p.indexOf("/" + ROOM + "/") === 0 || p === "/" + ROOM;
     }
@@ -7313,6 +7314,109 @@ t=0 0\r
         fireRecovery();
       }, 500);
     })();
+  } catch (e) {}
+})();
+/* ================================================================
+   studio-version-catchup (appended 2026-12-31, catch-up fix).
+   Owner requirement: every page catches up to the newest published
+   version by itself, whatever state the device's caches or service
+   worker are in, without the owner clearing anything by hand — and
+   without ever wiping the saved offline library (this module never
+   deletes a cache; it only asks for an update and reloads, once,
+   guarded).
+   Two triggers:
+   (1) controllerchange — a new worker took control: reload once so
+       THIS page's bytes are the new version too (the worker alone
+       does not swap an already-open document).
+   (2) resume probe — on pageshow (persisted) and on becoming
+       visible, fetch this page's own URL with cache:"no-store" and
+       compare the ETag with the remembered one. If the published
+       bytes moved, update the worker registration and reload once.
+       This is the only path that reaches the home-screen-app case,
+       where iOS restores a memory snapshot with no navigation and
+       no fetch event at all.
+   Guards: one catch-up reload per page per 10 minutes
+   (sessionStorage), at most 3 per day per page (localStorage);
+   never while hidden or offline. localStorage only — no cache or
+   service-worker state is modified here beyond registration.update().
+   ================================================================ */
+(function () {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    var DAY = new Date().toISOString().slice(0, 10);
+    function guardAllows() {
+      try {
+        if (document.hidden || (navigator.onLine === false)) return false;
+        var last = +(sessionStorage.getItem("svcReloadAt") || 0);
+        if (Date.now() - last < 10 * 60 * 1000) return false;
+        var dc = JSON.parse(localStorage.getItem("svcReloadDay") || "null");
+        if (dc && dc.day === DAY && dc.count >= 3) return false;
+        return true;
+      } catch (e) { return false; }
+    }
+    function guardMark() {
+      try {
+        sessionStorage.setItem("svcReloadAt", String(Date.now()));
+        var dc = JSON.parse(localStorage.getItem("svcReloadDay") || "null");
+        if (!dc || dc.day !== DAY) dc = { day: DAY, count: 0 };
+        dc.count += 1;
+        localStorage.setItem("svcReloadDay", JSON.stringify(dc));
+      } catch (e) {}
+    }
+    function reloadOnce() {
+      if (!guardAllows()) return;
+      guardMark();
+      try { location.reload(); } catch (e) {}
+    }
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) reloadOnce();
+    });
+    var pathKey = "svcEtag:" + location.pathname;
+    function probe() {
+      if (document.hidden || (navigator.onLine === false)) return;
+      fetch(location.href, { method: "GET", cache: "no-store", credentials: "same-origin" })
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          var tag = res.headers.get("ETag") || res.headers.get("Last-Modified") || "";
+          return res.text().then(function () { return tag; });
+        })
+        .then(function (tag) {
+          if (!tag) return;
+          var prev = null;
+          try { prev = localStorage.getItem(pathKey); } catch (e) {}
+          try { localStorage.setItem(pathKey, tag); } catch (e) {}
+          if (prev && prev !== tag) {
+            if (navigator.serviceWorker.getRegistration) {
+              navigator.serviceWorker.getRegistration()
+                .then(function (reg) { if (reg) return reg.update(); })
+                .catch(function () {})
+                .then(function () { reloadOnce(); });
+            } else {
+              reloadOnce();
+            }
+          }
+        })
+        .catch(function () {});
+    }
+    var probeQueued = false;
+    function queueProbe() {
+      if (probeQueued) return;
+      probeQueued = true;
+      setTimeout(function () { probeQueued = false; probe(); }, 1200);
+    }
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted) queueProbe(); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) queueProbe();
+    });
+    /* One probe at boot as well: it sets the baseline validator for
+       this visit and, if the document itself was served stale (an
+       older worker's stored copy), detects the move against the
+       validator remembered from the previous visit and reloads onto
+       the current bytes. Without it, a publish landing between page
+       load and the first resume would be absorbed as the baseline
+       while the page still shows the old bytes. */
+    setTimeout(probe, 1500);
   } catch (e) {}
 })();
 </script>
