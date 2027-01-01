@@ -772,7 +772,19 @@ function drawSky(){
         var f=Math.abs(dAlt)<0.0001? 0 : (alt1+0.5)/dAlt;
         if(f<0) f=0; else if(f>1) f=1;
         var dAz=((az2-az1+540)%360)-180;
-        return project(alt1+(alt2-alt1)*f, az1+dAz*f, basis);
+        var cAlt=alt1+(alt2-alt1)*f, cAz=az1+dAz*f;
+        /* Structural guard (2026-12-31, DC-K13 recurrence): never stroke a
+           computed crossing blindly. A true skyline crossing lies ON the
+           cut, so its interpolated altitude must equal -0.5 (float error
+           is ~1e-12 deg). Any interpolation regression — a sign-flipped
+           denominator, an extrapolation — misses that by hundreds or
+           thousands of degrees. Drop such a crossing (callers already
+           treat null as "no crossing point") instead of drawing the
+           phantom streak. Verified over the full view/time grid: the
+           guard never fires on correct math, and it rejects every
+           phantom the 2026-12-25 formula produced. */
+        if(!isFinite(cAlt) || Math.abs(cAlt+0.5)>0.05) return null;
+        return project(cAlt, cAz, basis);
       }
       cseg.forEach(function(cpt){
         var aa={alt:cpt[0], az:cpt[1]};
