@@ -46,12 +46,30 @@
      Online, the newest published bytes always win — the daily portal
      refresh (04:30) and BRAIN updates can never be masked by a cache.
      The cache copy is only the offline fallback.
+     [AMENDED 2026-12-31 — between 2026-12-26 and 2026-12-31 the code
+     below actually ran stale-while-revalidate for these requests
+     (the return-speed fix), which delayed freshness by one view and,
+     when the background refresh kept being cut off (iOS suspending
+     the app), could pin a device to an old version indefinitely —
+     the "fixed but still broken on my iPad" reports. The code now
+     implements this contract again, with the speed fix kept as a
+     bounded fallback: networkFirstDoc races the fetch against a
+     3000 ms budget and only then falls back to the stored copy,
+     letting the fetch land behind for the next view.]
    - Media (images, fonts, audio, video, models) is CACHE-FIRST
      (owner decision 2026-12-25, the middle course): once stored,
      the cached copy is served with no revalidation fetch at all,
      so reopening a room costs zero network traffic for its heavy
      files. Media URLs change when their content changes, so the
      refresh this gives up was buying nothing. Styles stay
+     [AMENDED 2026-12-31 — the assumption in the last two sentences
+     proved false in production: content WAS replaced at unchanged
+     URLs (COMICS covers, cocktail photos) and never reached devices.
+     Media is still served from the stored copy instantly, but every
+     hit now also fires a throttled background revalidation
+     (revalidateMedia below) that replaces the stored copy through
+     the verification gate when the bytes changed. The saved offline
+     library is never deleted by this; only verified new bytes land.]
      stale-while-revalidate: they are light, and a stale style can
      break a freshly published page's layout, so they keep the
      background refresh. A stale picture is harmless; a stale page,
@@ -618,6 +636,48 @@ function networkFirst(ev, req) {
   });
 }
 
+/* Network-first with a freshness budget, for pages and code/data
+   (catch-up fix, 2026-12-31). The 2026-12-26 return-speed fix below
+   (staleWhileRevalidateDoc) made every view show the PREVIOUS fetch's
+   bytes; when its background refresh was repeatedly cut off — iOS
+   suspends or kills the app, the owner opens and closes quickly —
+   the stored copy never refreshed and the device stayed on an old
+   version while the server already carried the fix. The owner's
+   requirement is now that every page catches up by itself, so the
+   network answer wins whenever it arrives within DOC_FETCH_TIMEOUT_MS;
+   the stored copy is only the slow-network / offline fallback, and
+   even then the fetch completes behind (same side effects as
+   networkFirst: CORE store, emergency companion, precache round) so
+   the next view is current. */
+var DOC_FETCH_TIMEOUT_MS = 3000;
+function networkFirstDoc(ev, req) {
+  noteForeground();
+  var fetched = fetch(req).then(function (res) {
+    if (res && res.ok) {
+      ev.waitUntil(putIn(CORE, req, res));
+      maybeCacheEmergency(ev, req);
+      ev.waitUntil(precacheRound(req));
+    }
+    return res;
+  });
+  var budget = new Promise(function (resolve) {
+    setTimeout(function () { resolve(null); }, DOC_FETCH_TIMEOUT_MS);
+  });
+  return Promise.race([fetched, budget]).then(function (res) {
+    if (res) return res;
+    ev.waitUntil(fetched.catch(function () { return null; }));
+    return matchStored(req).then(function (hit) {
+      if (hit) return hit;
+      return fetched.catch(function () { return Response.error(); });
+    });
+  }).catch(function () {
+    return matchStored(req).then(function (hit) {
+      if (hit) return hit;
+      return Response.error();
+    });
+  });
+}
+
 /* Stale-while-revalidate for pages and code/data (return-speed fix,
    2026-12-26): networkFirst above has no timeout, so EVERY return
    navigation waited for the full network fetch of the portal
@@ -656,7 +716,7 @@ function staleWhileRevalidateDoc(ev, req) {
 
 function freshOrStale(ev, req) {
   if (req.cache === "no-store" || req.cache === "no-cache") return networkFirst(ev, req);
-  return staleWhileRevalidateDoc(ev, req);
+  return networkFirstDoc(ev, req);
 }
 
 /* The medicine guide's emergency card is the one page that matters
@@ -816,33 +876,73 @@ function isMediaReq(req, url) {
 }
 
 /* Cache-first for media (owner decision 2026-12-25, the middle
-   course): heavy static files are served from the device cache
-   the moment they are stored, with NO background revalidation
-   fetch — a repeat visit generates zero network traffic for them,
-   which is what makes reopening a room instant and cheap. A miss
-   goes to the network and is stored through the same verification
-   gate as everywhere else (an opaque image response gets the CORS
-   probe, exactly like the SWR path), so a bad copy never lands. */
+   course), amended 2026-12-31 with catch-up revalidation: heavy
+   static files are still served from the device cache the moment
+   they are stored, so reopening a room is instant and the offline
+   library is untouched. The 2026-12-25 version did NO revalidation
+   at all, on the assumption that media URLs change when their
+   content changes; production proved that false (covers and photos
+   replaced at the same URL never reached devices). So a hit now
+   also fires revalidateMedia in the background — throttled per URL
+   — which asks the server with validators and replaces the stored
+   copy through the same verification gate as a first fetch when
+   the bytes actually changed. A miss goes to the network and is
+   stored through the same gate (an opaque image response gets the
+   CORS probe, exactly like the SWR path), so a bad copy never
+   lands, and a stored copy is only ever replaced by verified new
+   bytes — never deleted by the revalidation. */
+var MEDIA_REVALIDATE_MS = 10 * 60 * 1000;
+var mediaRevalAt = {};
+function fetchAndStoreMedia(ev, req, cacheName, trim) {
+  return fetch(req).then(function (res) {
+    if (res && (res.ok || res.type === "opaque")) {
+      var p = putVerified(cacheName, req, res);
+      if (res.type === "opaque" && isImageReq(req.url, res)) {
+        p = p.then(function () {
+          return fetch(req.url, { mode: "cors" }).then(function (res2) {
+            if (res2 && res2.ok) return putVerified(cacheName, req, res2);
+            return null;
+          }).catch(function () { return null; });
+        });
+      }
+      if (trim) p = p.then(function () { return trimCache(cacheName, XDOM_LIMIT); });
+      ev.waitUntil(p);
+    }
+    return res || Response.error();
+  }).catch(function () { return Response.error(); });
+}
+function revalidateMedia(req, cacheName, trim) {
+  var key = req.url;
+  var now = Date.now();
+  if (mediaRevalAt[key] && now - mediaRevalAt[key] < MEDIA_REVALIDATE_MS) {
+    return Promise.resolve(null);
+  }
+  mediaRevalAt[key] = now;
+  return fetch(req, { cache: "no-cache" }).then(function (res) {
+    if (res && (res.ok || res.type === "opaque")) {
+      var p = putVerified(cacheName, req, res);
+      if (res.type === "opaque" && isImageReq(req.url, res)) {
+        p = p.then(function () {
+          return fetch(req.url, { mode: "cors" }).then(function (res2) {
+            if (res2 && res2.ok) return putVerified(cacheName, req, res2);
+            return null;
+          }).catch(function () { return null; });
+        });
+      }
+      if (trim) p = p.then(function () { return trimCache(cacheName, XDOM_LIMIT); });
+      return p;
+    }
+    return null;
+  }).catch(function () { return null; });
+}
 function cacheFirstMedia(ev, req, cacheName, trim) {
   noteForeground();
   return matchStored(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      if (res && (res.ok || res.type === "opaque")) {
-        var p = putVerified(cacheName, req, res);
-        if (res.type === "opaque" && isImageReq(req.url, res)) {
-          p = p.then(function () {
-            return fetch(req.url, { mode: "cors" }).then(function (res2) {
-              if (res2 && res2.ok) return putVerified(cacheName, req, res2);
-              return null;
-            }).catch(function () { return null; });
-          });
-        }
-        if (trim) p = p.then(function () { return trimCache(cacheName, XDOM_LIMIT); });
-        ev.waitUntil(p);
-      }
-      return res || Response.error();
-    }).catch(function () { return Response.error(); });
+    if (hit) {
+      ev.waitUntil(revalidateMedia(req, cacheName, trim));
+      return hit;
+    }
+    return fetchAndStoreMedia(ev, req, cacheName, trim);
   });
 }
 
@@ -19803,14 +19903,17 @@ self.addEventListener("fetch", function (ev) {
 
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate" || req.destination === "document") {
-      /* Pages render from the stored copy at once and refresh
-         behind (return-speed fix, 2026-12-26); explicit no-store /
-         no-cache requests keep network-first. */
+      /* Pages are network-first with a 3000 ms freshness budget
+         (catch-up fix, 2026-12-31; the 2026-12-26 SWR design is
+         retained only as the slow-network fallback inside
+         networkFirstDoc); explicit no-store / no-cache requests
+         keep pure network-first. */
       ev.respondWith(trackForeground(freshOrStale(ev, req)));
       return;
     }
     if (req.destination === "script" || /\.(js|json|webmanifest)$/i.test(url.pathname)) {
-      /* Data and code follow the same freshness rule as pages. */
+      /* Data and code follow the same freshness rule as pages:
+         network-first within the freshness budget. */
       ev.respondWith(trackForeground(freshOrStale(ev, req)));
       return;
     }
