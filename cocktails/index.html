@@ -1999,6 +1999,187 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-makevar]'
 document.getElementById('mk-close').addEventListener('click',mkClose);
 mkEl.addEventListener('click',e=>{ if(e.target===mkEl) mkClose(); });
 </script>
+<style>
+.mkstage{position:relative}
+.mkstage>.mkph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.mkstage>svg{position:relative;z-index:1}
+.mkstage>.mkphfin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;pointer-events:none;transition:opacity .6s ease}
+</style>
+<script>
+/* ===== COCKTAILS make-flow photoreal step layer (2026-12-25) =====
+   Hybrid composition: the step-by-step photoreal state photos carry the
+   glass/vessel; the original interactive SVG layer (bottle, jigger, stream,
+   spoon, falling ice, garnish pieces) rides on top. During a step the photo
+   crossfades from the previous state to the step's resulting state, driven
+   by the engine's own progress (MK.prog) — so the liquid level and colour
+   the photos show are the recipe's real cumulative mix. On finish the last
+   step photo fades out over the official finished photo (mkFinish).
+   If any photo fails to load, photo mode disables itself and the original
+   SVG scene continues untouched. */
+const MK_KEYS={"alexander":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"americano":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"angel-face":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"aviation":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"between-the-sheets":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"boulevardier":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"brandy-crusta":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"casino":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"clover-club":["g0","v0","gchill","vp1","vp2","vp3","vtech0","vice","vtech","gfill","ggar"],"daiquiri":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"dry-martini":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"gin-fizz":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"hanky-panky":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"john-collins":["g0","gice","gp1","gp2","gp3","gp4","gtech","ggar"],"last-word":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"manhattan":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"martinez":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"mary-pickford":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"monkey-gland":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"negroni":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"old-fashioned":["g0","gmud","gice","gp1","gtech","ggar"],"paradise":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"planters-punch":["g0","gice","gp1","gp2","gp3","ggar"],"porto-flip":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"remember-the-maine":["g0","v0","gchill","grinse","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"rusty-nail":["g0","gice","gp1","gp2","gtech","ggar"],"sazerac":["g0","v0","gchill","grinse","vp1","vice","vtech","gfill","ggar"],"sidecar":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"stinger":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"tuxedo":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"vieux-carre":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"whiskey-sour":["g0","v0","vp1","vp2","vp3","vtech0","vice","vtech","gfill","ggar"],"white-lady":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"bellini":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill"],"black-russian":["g0","v0","vp1","vp2","vice","vtech","gfill"],"bloody-mary":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"caipirinha":["g0","gmud","gice","gp1","gp2","gtech"],"cardinale":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"champagne-cocktail":["g0","gp1","gp2","ggar"],"corpse-reviver-2":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"cosmopolitan":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"cuba-libre":["g0","gice","gp1","gp2","gp3","ggar"],"french-75":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","gtop"],"french-connection":["g0","gice","gp1","gp2","gtech"],"garibaldi":["g0","gice","gp1","gp2","ggar"],"grasshopper":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"hemingway-special":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"horses-neck":["g0","gice","gp1","gp2","gtech","ggar"],"irish-coffee":["g0","gp1","gp2","gp3","gp4","gtech"],"kir":["g0","gp1","gp2"],"lemon-drop-martini":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"long-island-iced-tea":["g0","gice","gp1","gp2","gp3","gp4","gp5","gp6","gp7","gtech","gtop","ggar"],"mai-tai":["g0","v0","vp1","vp2","vp3","vp4","vp5","vp6","vice","vtech","gfill","ggar"],"margarita":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"mimosa":["g0","gp1","gp2","gtech","ggar"],"mint-julep":["g0","gmud","gice","gp1","gp2","gp3","gtech","ggar"],"mojito":["g0","v0","vmud","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"moscow-mule":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"pina-colada":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"pisco-sour":["g0","v0","gchill","vp1","vp2","vp3","vp4","vtech0","vice","vtech","gfill","ggar"],"rabo-de-galo":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"sea-breeze":["g0","gice","gp1","gp2","gp3","ggar"],"sex-on-the-beach":["g0","gice","gp1","gp2","gp3","gp4","ggar"],"singapore-sling":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vice","vtech","gfill","ggar"],"tequila-sunrise":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"vesper":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"zombie":["g0","v0","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vice","vtech","gfill","ggar"],"bees-knees":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"bramble":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"canchanchara":["g0","gice","gp1","gp2","gp3","gp4","gtech","ggar"],"chartreuse-swizzle":["g0","gice","gp1","gp2","gp3","gp4","gtech","ggar"],"dark-n-stormy":["g0","gice","gp1","gp2","ggar"],"dons-special-daiquiri":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"espresso-martini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"fernandito":["g0","gice","gp1","gtech","gtop"],"french-martini":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"gin-basil-smash":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"grand-margarita":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"iba-tiki":["g0","v0","gchill","vmud","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vice","vtech","gfill","ggar"],"illegal":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vp6","vtech0","vice","vtech","gfill"],"jungle-bird":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"missionarys-downfall":["g0","v0","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"naked-and-famous":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"new-york-sour":["g0","v0","gchill","vp1","vp2","vp3","vp4","vtech0","vice","vtech","gfill","ggar"],"old-cuban":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"paloma":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"paper-plane":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"penicillin":["g0","v0","gchill","vmud","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"pisco-punch":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill"],"porn-star-martini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","gtop","ggar"],"russian-spring-punch":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","gtop","ggar"],"sherry-cobbler":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"south-side":["g0","v0","gchill","vp1","vp2","vp3","vtech0","vice","vtech","gfill","ggar"],"spicy-fifty":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"spritz":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"suffering-bastard":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"three-dots-and-a-dash":["g0","v0","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vice","vtech","gfill","ggar"],"tipperary":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"tommys-margarita":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"trinidad-sour":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"ve-n-to":["g0","v0","gchill","vp1","vp2","vp3","vp4","vtech0","vice","vtech","gfill","ggar"],"oaxaca-old-fashioned":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"gold-rush":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill"],"breakfast-martini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"red-hook":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"industry-sour":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill"],"kingston-negroni":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"division-bell":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"amaretto-sour":["g0","v0","vp1","vp2","vp3","vp4","vp5","vtech0","vice","vtech","gfill","ggar"],"toronto":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"bijou":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"rob-roy":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"bobby-burns":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"bamboo":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"adonis":["g0","v0","gchill","vp1","vp2","vice","vtech","gfill","ggar"],"painkiller":["g0","v0","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"saturn":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"jet-pilot":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vice","vtech","gfill"],"navy-grog":["g0","v0","vp1","vp2","vp3","vp4","vp5","vp6","vice","vtech","gfill","gtop","ggar"],"blue-hawaiian":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"caesar":["g0","gice","gp1","gp2","gtech","ggar"],"carajillo":["g0","v0","vp1","vp2","vice","vtech","gfill","ggar"],"michelada":["g0","gice","gp1","gp2","gp3","gp4","gp5","gp6","gtech","ggar"],"pimms-cup":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"tinto-de-verano":["g0","gice","gp1","gp2","gtech","ggar"],"chilcano":["g0","gice","gp1","gp2","gtech","gtop","ggar"],"mizuwari":["g0","gice","gp1","gp2","gtech"],"saketini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"matcha-martini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vp6","vp7","vp8","vtech0","vice","vtech","gfill","ggar"],"shirley-temple":["g0","gice","gp1","gp2","ggar"],"seedlip-garden-tonic":["g0","gice","gp1","gp2","gtech","ggar"],"el-presidente":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"army-and-navy":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"hugo-spritz":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"sarti-spritz":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"matchatini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vp6","vtech0","vice","vtech","gfill","ggar"],"phony-negroni":["g0","gice","gp1","ggar"],"pickle-margarita":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"frozen-espresso-martini":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"daiquiri--banana-daiquiri":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"gin-fizz--silver-fizz":["g0","v0","gchill","vp1","vp2","vp3","vp4","vtech0","vice","vtech","gfill","gtop","ggar"],"gin-fizz--sloe-gin-fizz":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"sazerac--la-louisiane":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"black-russian--white-russian":["g0","gice","gp1","gp2","gp3","gtech","ggar"],"bloody-mary--red-snapper":["g0","v0","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"bloody-mary--bloody-maria":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"french-75--french-95":["g0","v0","vp1","vp2","vp3","vice","vtech","gfill","gtop","ggar"],"hemingway-special--papa-doble":["g0","v0","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"kir--kir-royale":["g0","gp1","gp2","ggar"],"kir--kir-imperial":["g0","gp1","gp2","ggar"],"mai-tai--honi-honi":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"mojito--dirty-mojito":["g0","gmud","gice","gp1","gp2","gp3","gtech","gtop","ggar"],"mojito--royal-mojito":["g0","gice","gp1","gp2","gp3","gtop","ggar"],"pisco-sour--maracuya-sour":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","ggar"],"singapore-sling--straits-sling":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","gtop","ggar"],"gin-basil-smash--cucumber-basil-smash":["g0","v0","vmud","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"jungle-bird--jungle-bird-original-1978":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"new-york-sour--greenwich-sour":["g0","v0","vp1","vp2","vp3","vp4","vtech0","vice","vtech","gfill","ggar"],"south-side--south-side-fizz":["g0","v0","gchill","vp1","vp2","vp3","vp4","vice","vtech","gfill","gtop","ggar"],"trinidad-sour--angostura-colada":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"breakfast-martini--english-marmalade":["g0","v0","gchill","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"adonis--bronze-adonis":["g0","v0","gchill","vp1","vp2","vp3","vice","vtech","gfill","ggar"],"blue-hawaiian--blue-hawaii":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"],"carajillo--spanish-carajillo":["g0","gp1","gp2","gp3","gtech","ggar"],"carajillo--cremaet":["g0","gp1","gp2","gp3","ggar"],"michelada--chelada":["g0","gp1","gp2","ggar"],"shirley-temple--dirty-shirley":["g0","v0","vp1","vp2","vp3","vp4","vp5","vice","vtech","gfill","ggar"]};
+const MK_ASSETS={"alexander--gin-alexander":"alexander","alexander--coffee-alexander":"alexander","americano--negroni":"negroni","americano--milano-torino":"americano","aviation--blue-moon":"aviation","between-the-sheets--sidecar":"sidecar","boulevardier--negroni":"negroni","boulevardier--old-pal":"boulevardier","brandy-crusta--gin-crusta":"brandy-crusta","clover-club--clover-leaf":"clover-club","daiquiri--hemingway-special":"hemingway-special","daiquiri--dons-special-daiquiri":"dons-special-daiquiri","daiquiri--banana-daiquiri":"daiquiri--banana-daiquiri","dry-martini--dirty-martini":"dry-martini","dry-martini--gibson":"dry-martini","dry-martini--vesper":"vesper","gin-fizz--ramos-fizz":"ramos-fizz","gin-fizz--silver-fizz":"gin-fizz--silver-fizz","gin-fizz--sloe-gin-fizz":"gin-fizz--sloe-gin-fizz","john-collins--tom-collins":"john-collins","john-collins--whiskey-collins":"john-collins","last-word--final-ward":"last-word","last-word--naked-and-famous":"naked-and-famous","last-word--ultima-palabra":"last-word","manhattan--rob-roy":"rob-roy","manhattan--black-manhattan":"manhattan","manhattan--brooklyn":"manhattan","martinez--manhattan":"manhattan","martinez--bijou":"bijou","negroni--boulevardier":"boulevardier","negroni--white-negroni":"negroni","negroni--negroni-sbagliato":"negroni","negroni--phony-negroni":"phony-negroni","old-fashioned--oaxaca-old-fashioned":"oaxaca-old-fashioned","old-fashioned--improved-whiskey-cocktail":"old-fashioned","old-fashioned--brandy-old-fashioned":"old-fashioned","rusty-nail--godfather":"rusty-nail","rusty-nail--rusty-bob":"rusty-nail","sazerac--rye-sazerac":"sazerac","sazerac--la-louisiane":"sazerac--la-louisiane","sidecar--white-lady":"white-lady","sidecar--between-the-sheets":"between-the-sheets","sidecar--brandy-crusta":"brandy-crusta","stinger--vodka-stinger":"stinger","tuxedo--tuxedo-no-2":"tuxedo","vieux-carre--la-louisiane-vc":"vieux-carre","whiskey-sour--new-york-sour":"new-york-sour","whiskey-sour--boston-sour":"whiskey-sour","whiskey-sour--gold-rush":"gold-rush","white-lady--pink-lady":"white-lady","white-lady--sidecar":"sidecar","bellini--rossini":"bellini","bellini--puccini":"bellini","bellini--tintoretto":"bellini","black-russian--white-russian":"black-russian--white-russian","black-russian--mudslide":"black-russian","black-russian--colorado-bulldog":"black-russian","bloody-mary--red-snapper":"bloody-mary--red-snapper","bloody-mary--bloody-maria":"bloody-mary--bloody-maria","bloody-mary--caesar":"caesar","caipirinha--caipiroska":"caipirinha","caipirinha--caipirissima":"caipirinha","corpse-reviver-2--corpse-reviver-1":"corpse-reviver-2","corpse-reviver-2--corpse-reviver-blue":"corpse-reviver-2","cosmopolitan--white-cosmopolitan":"cosmopolitan","cosmopolitan--metropolitan":"cosmopolitan","french-75--french-76":"french-75","french-75--french-77":"french-75","french-75--french-95":"french-75--french-95","grasshopper--flying-grasshopper":"grasshopper","hemingway-special--papa-doble":"hemingway-special--papa-doble","irish-coffee--buena-vista-irish-coffee":"irish-coffee","kir--kir-royale":"kir--kir-royale","kir--kir-imperial":"kir--kir-imperial","long-island-iced-tea--long-beach-iced-tea":"long-island-iced-tea","long-island-iced-tea--tokyo-tea":"long-island-iced-tea","long-island-iced-tea--adios-motherfucker":"long-island-iced-tea","mai-tai--honi-honi":"mai-tai--honi-honi","margarita--tommys-margarita":"tommys-margarita","margarita--grand-margarita":"grand-margarita","margarita--cadillac-margarita":"margarita","margarita--pickle-margarita":"pickle-margarita","mimosa--bucks-fizz":"mimosa","mimosa--grand-mimosa":"mimosa","mint-julep--georgia-mint-julep":"mint-julep","mojito--dirty-mojito":"mojito--dirty-mojito","mojito--royal-mojito":"mojito--royal-mojito","moscow-mule--kentucky-mule":"moscow-mule","moscow-mule--mexican-mule":"moscow-mule","moscow-mule--london-mule":"moscow-mule","pina-colada--chi-chi":"pina-colada","pina-colada--blue-hawaiian":"blue-hawaiian","pisco-sour--maracuya-sour":"pisco-sour--maracuya-sour","sea-breeze--bay-breeze":"sea-breeze","sea-breeze--madras":"sea-breeze","sex-on-the-beach--woo-woo":"sex-on-the-beach","singapore-sling--straits-sling":"singapore-sling--straits-sling","tequila-sunrise--original-tequila-sunrise":"tequila-sunrise","vesper--green-vesper":"vesper","zombie--jet-pilot":"jet-pilot","bees-knees--gold-rush":"gold-rush","dark-n-stormy--dark-n-stormy-diffords-recipe":"dark-n-stormy","espresso-martini--salted-caramel-espresso-martini":"espresso-martini","espresso-martini--frozen-espresso-martini":"frozen-espresso-martini","french-martini--very-french-martini":"french-martini","gin-basil-smash--cucumber-basil-smash":"gin-basil-smash--cucumber-basil-smash","jungle-bird--jungle-bird-original-1978":"jungle-bird--jungle-bird-original-1978","naked-and-famous--ultima-palabra":"naked-and-famous","new-york-sour--greenwich-sour":"new-york-sour--greenwich-sour","paper-plane--paper-plane-original-campari":"paper-plane","penicillin--phenoxy-penicillin":"penicillin","porn-star-martini--smoky-pina-porn-star-martini":"porn-star-martini","south-side--south-side-fizz":"south-side--south-side-fizz","south-side--southside-royale":"south-side","spritz--hugo-spritz":"hugo-spritz","spritz--campari-spritz":"spritz","spritz--select-spritz":"spritz","spritz--sarti-spritz":"sarti-spritz","suffering-bastard--dying-bastard":"suffering-bastard","suffering-bastard--dead-bastard":"suffering-bastard","tommys-margarita--tommys-mezcal-margarita":"tommys-margarita","tommys-margarita--smoky-tommys-margarita":"tommys-margarita","trinidad-sour--angostura-colada":"trinidad-sour--angostura-colada","oaxaca-old-fashioned--oaxaca-old-fashioned-cocoa-bitters":"oaxaca-old-fashioned","gold-rush--penicillin":"penicillin","breakfast-martini--english-marmalade":"breakfast-martini--english-marmalade","red-hook--greenpoint":"red-hook","red-hook--cobble-hill":"red-hook","amaretto-sour--classic-amaretto-sour":"amaretto-sour","bijou--degroff-bijou":"bijou","bijou--equal-parts-bijou":"bijou","rob-roy--perfect-rob-roy":"rob-roy","rob-roy--dry-rob-roy":"rob-roy","rob-roy--bobby-burns":"bobby-burns","bobby-burns--embury-bobby-burns":"bobby-burns","bamboo--diffords-perfect-bamboo":"bamboo","bamboo--savoy-1930-bamboo":"bamboo","adonis--bronze-adonis":"adonis--bronze-adonis","painkiller--painkiller-no-3":"painkiller","painkiller--painkiller-no-4":"painkiller","navy-grog--trader-vics-navy-grog":"navy-grog","navy-grog--ancient-mariner":"navy-grog","blue-hawaiian--blue-hawaii":"blue-hawaiian--blue-hawaii","caesar--caesar-sangrita":"caesar","carajillo--spanish-carajillo":"carajillo--spanish-carajillo","carajillo--cremaet":"carajillo--cremaet","michelada--chelada":"michelada--chelada","michelada--michelada-cubana":"michelada","pimms-cup--pimms-rangoon":"pimms-cup","pimms-cup--pimms-royal-cup":"pimms-cup","tinto-de-verano--blanco-de-verano":"tinto-de-verano","chilcano--chilcano-de-maracuya":"chilcano","saketini--saketini-no-3":"saketini","shirley-temple--dirty-shirley":"shirley-temple--dirty-shirley","shirley-temple--roy-rogers":"shirley-temple"};
+function mkPhotoUrl(asset,key){ return 'img-steps/'+asset+'/'+key+'.webp'; }
+function mkStateSeq(d,plan){
+  const inGlass=plan.vessel==='glass'; let pn=0; const seq=[];
+  plan.steps.forEach(s=>{
+    let to=null,ctx=null;
+    if(s.t==='chill'){ to='gchill'; ctx='glass'; }
+    else if(s.t==='rinse'){ to='grinse'; ctx='glass'; }
+    else if(s.t==='ice'||s.t==='crack'){ if(s.where==='glass'){ to='gice'; ctx='glass'; } else { to='vice'; ctx='vessel'; } }
+    else if(s.t==='muddle'){ to=(inGlass?'g':'v')+'mud'; ctx=inGlass?'glass':'vessel'; }
+    else if(s.t==='liquid'){ pn++; to=(inGlass?'g':'v')+'p'+pn; ctx=inGlass?'glass':'vessel'; }
+    else if(s.t==='dry-shake'){ to='vtech0'; ctx='vessel'; }
+    else if(s.t==='stir'||s.t==='shake'||s.t==='blend'||s.t==='swizzle'||s.t==='stir-lite'){ to=(inGlass?'g':'v')+'tech'; ctx=inGlass?'glass':'vessel'; }
+    else if(s.t==='strain'||s.t==='pour-out'){ to='gfill'; ctx='glass'; }
+    else if(s.t==='topup'){ to='gtop'; ctx='glass'; }
+    else if(s.t==='float'){ to='gfloat'; ctx='glass'; }
+    else if(s.t==='garnish'||s.t==='touch'){ to='ggar'; ctx='glass'; }
+    seq.push({t:s.t,to:to,ctx:ctx});
+  });
+  return seq;
+}
+function mkPhotoBegin(d){
+  MK.photo=false; MK.ph=null;
+  if(!MK.plan||MK.plan.story) return;
+  let asset=MK_ASSETS[d.id]||d.id;
+  if(!MK_KEYS[asset]) return;
+  const seq=mkStateSeq(d,MK.plan);
+  MK.ph={asset:asset,seq:seq,base:(seq[0]&&seq[0].ctx==='vessel')?'v0':'g0',hidden:[]};
+  MK.photo=true;
+  MK_KEYS[asset].forEach(k=>{ const im=new Image(); im.src=mkPhotoUrl(asset,k); });
+}
+/* ===== Detail hero photo (2026-12-25) =====
+   The detail card opens with the drink's official photoreal photo, large.
+   On wide screens the photo is a sticky left column while the text scrolls;
+   on narrow screens it heads the card. The photo carries its own MAKE IT
+   entry into the making flow — the same photo the flow lands on at finish. */
+function mkHero(d,wrap){ return; /* REBASE 2027-01-01: hero provided by live ck-hero (Dec28) */
+  if(typeof DRINK_IMG_OK==='undefined'||!DRINK_IMG_OK[d.id]) return;
+  const card=wrap.querySelector('.card'); if(!card) return;
+  if(card.querySelector('.cardhero')) return;
+  const grid=document.createElement('div'); grid.className='cardgrid';
+  const body=document.createElement('div'); body.className='cardbody';
+  /* Move everything except the close/back buttons and the MAKE IT button
+     into the text column (so the sticky photo column spans nearly the whole
+     card). The make button stays a direct child of the card: the
+     variation-request box inserts itself before it via card.insertBefore
+     and depends on that parentage. MutationObserver callbacks run after
+     this task, so the final DOM is what they see. */
+  const kids=Array.from(card.childNodes);
+  for(const n of kids){
+    if(n.nodeType===1&&(n.classList.contains('x')||n.classList.contains('backpill')||n.classList.contains('makebtn'))) continue;
+    body.appendChild(n);
+  }
+  const fig=document.createElement('figure'); fig.className='cardhero';
+  const img=document.createElement('img'); img.src='img-drinks/'+d.id+'.webp'; img.alt=d.name; img.className='heroimg';
+  const btn=document.createElement('button'); btn.type='button'; btn.className='heromake'; btn.setAttribute('data-make',d.id);
+  btn.innerHTML=(CKT('makeIt')||'作ってみる<span class="en">MAKE IT</span>');
+  fig.appendChild(img); fig.appendChild(btn);
+  grid.appendChild(fig); grid.appendChild(body);
+  card.insertBefore(grid, card.firstChild);
+}
+function mkPhotoOff(){
+  if(MK.ph&&MK.ph.hidden) MK.ph.hidden.forEach(n=>{ n.style.display=''; });
+  document.querySelectorAll('.mkph').forEach(n=>n.remove());
+  MK.photo=false;
+}
+function mkPhotoScene(){
+  const ph=MK.ph; if(!ph) return;
+  const stage=document.getElementById('mk-stage'); if(!stage) return;
+  const svg=document.getElementById('mk-svg'); if(!svg) return;
+  ph.hidden=[];
+  const hide=ch=>{ ch.style.display='none'; ph.hidden.push(ch); };
+  const vessel=document.getElementById('mk-vessel');
+  if(vessel) Array.from(vessel.children).forEach(ch=>{
+    if(ch.id==='mk-spoon'||ch.id==='mk-strainer'||ch.id==='mk-vspin') return;
+    if(ch.tagName==='clipPath'||ch.tagName==='defs') return;
+    hide(ch);
+  });
+  Array.from(svg.children).forEach(g=>{
+    if(g.tagName==='ellipse'){ hide(g); return; }
+    if(g.tagName!=='g') return;
+    const liq=g.querySelector('[id$="-liq"],[id$="-surf"]');
+    if(!liq) return;
+    const prefix=liq.id.replace(/-(liq|surf)$/,'');
+    Array.from(g.children).forEach(ch=>{
+      if(ch.id===prefix+'-gar') return;
+      if(ch.tagName==='clipPath') return;
+      hide(ch);
+    });
+  });
+  stage.querySelectorAll('.mkph').forEach(n=>n.remove());
+  const e=ph.seq[MK.i];
+  const to=(e&&e.to&&MK_KEYS[ph.asset].indexOf(e.to)>=0)?e.to:ph.base;
+  ph.from=ph.base; ph.to=to;
+  const a=document.createElement('img'); a.className='mkph'; a.id='mk-ph-a'; a.alt=''; a.src=mkPhotoUrl(ph.asset,ph.base);
+  const b=document.createElement('img'); b.className='mkph'; b.id='mk-ph-b'; b.alt=''; b.src=mkPhotoUrl(ph.asset,to); b.style.opacity='0';
+  a.onerror=b.onerror=function(){ mkPhotoOff(); };
+  stage.insertBefore(a,stage.firstChild);
+  stage.insertBefore(b,a.nextSibling);
+}
+function mkPhotoTick(){
+  const ph=MK.ph; if(!ph) return;
+  const b=document.getElementById('mk-ph-b'); if(!b) return;
+  const step=MK.step; if(!step) return;
+  let f=0;
+  if(step.t==='liquid'||step.t==='topup'||step.t==='float'||step.t==='rinse') f=Math.max(0,Math.min(1,MK.prog||0));
+  else if((MK.prog||0)>0.55) f=Math.min(1,((MK.prog||0)-0.55)/0.45);
+  b.style.opacity=f.toFixed(3);
+  if(step.t==='shake'||step.t==='dry-shake'){
+    const c=MK.shakeCur||[0,0];
+    const tr='translate('+c[0].toFixed(1)+'px,'+c[1].toFixed(1)+'px)';
+    const a=document.getElementById('mk-ph-a'); if(a) a.style.transform=tr;
+    b.style.transform=tr;
+  }
+}
+function mkPhotoCommit(){
+  const ph=MK.ph; if(!ph) return;
+  const e=ph.seq[MK.i];
+  if(e&&e.to&&MK_KEYS[ph.asset].indexOf(e.to)>=0) ph.base=e.to;
+  const b=document.getElementById('mk-ph-b'); if(b) b.style.opacity='1';
+}
+(function(){
+  const _open=mkOpen;
+  mkOpen=function(d){ _open(d); try{ mkPhotoBegin(d); if(MK.photo) mkPhotoScene(); }catch(e){ MK.photo=false; } };
+  const _solo=sceneSolo;
+  sceneSolo=function(h,s){ _solo(h,s); if(MK.photo){ try{ mkPhotoScene(); }catch(e){ mkPhotoOff(); } } };
+  const _prep=scenePrep;
+  scenePrep=function(h,s){ _prep(h,s); if(MK.photo){ try{ mkPhotoScene(); }catch(e){ mkPhotoOff(); } } };
+  const _comp=completeStep;
+  completeStep=function(i){ _comp(i); if(MK.photo){ try{ mkPhotoCommit(); }catch(e){} } };
+  const _loop=mkLoop;
+  mkLoop=function(t){ _loop(t); if(MK.photo){ try{ mkPhotoTick(); }catch(e){} } };
+  const _fin=mkFinish;
+  mkFinish=function(){
+    const ph=MK.ph, asset=ph&&ph.asset, lastKey=ph&&ph.base;
+    _fin();
+    if(asset&&lastKey){ try{
+      const stage=document.getElementById('mk-stage'); if(!stage) return;
+      const ov=document.createElement('img'); ov.className='mkphfin'; ov.alt=''; ov.src=mkPhotoUrl(asset,lastKey);
+      stage.appendChild(ov);
+      requestAnimationFrame(()=>{ ov.style.opacity='0'; });
+      setTimeout(()=>{ ov.remove(); },750);
+    }catch(e){} }
+  };
+  const _close=mkClose;
+  mkClose=function(){ MK.ph=null; MK.photo=false; _close(); };
+  /* REBASE 2027-01-01: no renderCard wrap (removed in live base; hero via ck-hero/openCard) */
+  const _var=mkVarDrink;
+  mkVarDrink=function(p,v){
+    if(v.ing) return _var(p,v);
+    const xd=(typeof byId!=='undefined')?byId[v.id]:null;
+    if(!xd) return _var(p,v);
+    const vv=Object.assign({},v);
+    vv.ing=xd.ing; vv.method=xd._mEn||xd.method; vv._mEn=xd._mEn||xd.method;
+    vv.garnish=xd._gEn||xd.garnish; vv._gEn=xd._gEn||xd.garnish;
+    vv.glass=xd.glass; vv.ice=xd.ice; vv.col=xd.col;
+    const d=_var(p,vv);
+    d.foam=xd.foam||0; d.gar=xd.gar||[]; d.rim=xd.rim||null; d.straw=xd.straw||0; d.float=xd.float||null;
+    return d;
+  };
+})();
+</script>
+
 <script>window.__ptrExclude='.row,.mkstage';</script>
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. -->
 <style>
