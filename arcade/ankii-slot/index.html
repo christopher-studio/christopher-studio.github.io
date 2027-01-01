@@ -356,7 +356,7 @@ body.power-off.freeze-lock .reelarea{filter:brightness(.62) saturate(.85);}
             <div class="bigflash aim" id="flashAim"><div class="big">7を狙え！</div><div class="sub">光ったら止めろ！</div></div>
             <div class="bigflash awake" id="flashAwake"><div class="big">覚 醒</div><div class="sub" id="flashAwakeSub">黄金に輝け！</div></div>
             <div class="bigflash super" id="flashSuper"><div class="big">超 覚 醒</div><div class="sub">蒼天フルパワー！</div></div>
-            <div class="msg t-white" id="msg">叩け！発掘開始！</div>
+            <div class="msg t-white" id="msg">開け、太古の扉！</div>
             <div class="submsg" id="submsg"></div>
             <div class="itembar">
               <span style="white-space:nowrap;">化石</span>
@@ -430,7 +430,7 @@ body.power-off.freeze-lock .reelarea{filter:brightness(.62) saturate(.85);}
 <div class="modal" id="modalRules">
   <div class="sheet">
     <h2>ルール — 太古決戦 アンキィ覚醒</h2>
-    <p>太古の大地に眠る相棒「アンキィ」と一緒に化石を掘り、影の化石獣たちと戦う育成型ATスロットです。メダルはゲーム内通貨で、現実のお金はかかりません。</p>
+    <p>太古の大地に眠る相棒「アンキィ」と共に、化石アイテムを集め、影の化石獣たちと戦うATスロットです。メダルはゲーム内通貨で、現実のお金はかかりません。</p>
     <h4>基本の流れ</h4>
     <ul>
       <li>1ゲーム = <b>3枚ベット</b>。レバー（または Space）で回転、ストップボタン（A / S / D、またはリールをタップ）で止めます。中段ラインが有効ラインです。</li>
@@ -456,8 +456,8 @@ body.power-off.freeze-lock .reelarea{filter:brightness(.62) saturate(.85);}
     </ul>
     <h4>AT「太古代決戦」</h4>
     <ul>
-      <li>押し順ナビに従ってベルを揃え、メダルを増やします。小役で<b>化石アイテム</b>が掘れることがあり、種類ごとに残りゲーム数が増えます（爪+3G／羽+5G／盾+8G／牙+15G＋超覚醒ストック）。</li>
-      <li>化石を<b>5個</b>集めると<b>覚醒</b>：アンキィが黄金化し、ベルの払出と掘れる確率が上がります。</li>
+      <li>押し順ナビに従ってベルを揃え、メダルを増やします。小役で<b>化石アイテム</b>が当たることがあり、種類ごとに残りゲーム数が増えます（爪+3G／羽+5G／盾+8G／牙+15G＋超覚醒ストック）。</li>
+      <li>化石を<b>5個</b>集めると<b>覚醒</b>：アンキィが黄金化し、ベルの払出と化石アイテムの当選確率が上がります。</li>
       <li>25ゲームごとに<b>化石決戦</b>：敵のHPを5ゲーム以内に削り切れば段階アップ（全5段階）。段階が上がるごとに継続判定の確率が +2%（82%→90%）上がります。</li>
       <li>残りゲームが尽きた時、または決戦に負けた時は<b>継続判定</b>。失敗しても、牙のストックや覚醒の力で<b>超覚醒</b>（15ゲームの特大区間）に跳ね返ることがあります。</li>
       <li>AT終了後は20ゲームの<b>引き戻し</b>ゾーン（当選率アップ）があります。</li>
@@ -507,6 +507,7 @@ body.power-off.freeze-lock .reelarea{filter:brightness(.62) saturate(.85);}
       <p>管理コードを入力してください。</p>
       <input type="password" id="adminPass" placeholder="管理コード">
       <button class="close" id="adminUnlock">開く</button>
+      <button class="close" data-close="modalAdmin">閉じる</button>
       <p id="adminErr" style="color:#ff7a6e;"></p>
     </div>
     <div id="adminBody" style="display:none">
@@ -1984,7 +1985,7 @@ function setMsg(text, cls, sub){
 function defaultMsg(){
   if (S.mode === 'at' && S.at) return { text: '太古代決戦！', cls: 't-gold', sub: '' };
   if (S.mode === 'cz' || S.mode === 'aim7') return { text: '', cls: 't-white', sub: '' };
-  return { text: '叩け！発掘開始！', cls: 't-white', sub: '扉→7→決戦！' };
+  return { text: '開け、太古の扉！', cls: 't-white', sub: '扉→7→決戦！' };
 }
 function showDefaultMsg(){
   clearMsgTimers();
@@ -2082,10 +2083,10 @@ function updateHUD(){
 /* ---------- ranking ---------- */
 const NPCS = [
   { name:'常連のダイさん', pt: 21300, net: 15800, maxAt: 920 },
-  { name:'発掘屋ミナ', pt: 17450, net: 12100, maxAt: 860 },
+  { name:'化石屋ミナ', pt: 17450, net: 12100, maxAt: 860 },
   { name:'謎の紳士K', pt: 14980, net: 9400, maxAt: 905 },
   { name:'学生ルイ', pt: 11230, net: 6300, maxAt: 790 },
-  { name:'一掘り入魂タロ', pt: 8640, net: 4100, maxAt: 720 },
+  { name:'一撃入魂タロ', pt: 8640, net: 4100, maxAt: 720 },
   { name:'骨董好きのマダム', pt: 6210, net: 2600, maxAt: 640 },
 ];
 function allRanks(){
@@ -2347,7 +2348,7 @@ async function presentEvent(ev){
       sessionMaxAT = Math.max(sessionMaxAT, ev.medals);
       if (ev.suggestion === 'gold'){ flashMsg(`AT終了 ${fmt(ev.medals)}枚`, 't-gold', '瞳が金に光った…？（示唆）'); AU.sfx('fanfare'); }
       else if (ev.suggestion === 'red'){ flashMsg(`AT終了 ${fmt(ev.medals)}枚`, 't-red', '何か言いたげだ…（示唆）'); }
-      else { flashMsg(`AT終了 ${fmt(ev.medals)}枚`, 't-white', 'また掘ろう！'); AU.sfx('lose'); }
+      else { flashMsg(`AT終了 ${fmt(ev.medals)}枚`, 't-white', 'また挑もう！'); AU.sfx('lose'); }
       setLamps('normal'); await sleep(1000); break;
     }
   }
@@ -2444,7 +2445,7 @@ $('adminWipe').onclick = () => { localStorage.clear(); location.reload(); };
 $('sceneImg').src = ART[SCENES.valley.img];
 drawMemo();
 updateHUD();
-setMsg('叩け！発掘開始！', 't-white', '扉→7→決戦！');
+setMsg('開け、太古の扉！', 't-white', '扉→7→決戦！');
 </script>
 
 <script id="presentation">
