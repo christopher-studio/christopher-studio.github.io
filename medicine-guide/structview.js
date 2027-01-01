@@ -289,6 +289,56 @@
     }, 6000);
   }
 
+  /* Line draw (2026-12-31, studio-motion standard): when the 2D
+   * structure opens, its bonds draw themselves in (dash offset to
+   * zero, slight stagger), atom labels fade in after, and the figure
+   * then settles back to the plain static drawing — all dash state
+   * is removed again, so pan/zoom and later opens see the untouched
+   * SVG. Reduced motion = the static figure immediately. */
+  function drawStruct(card) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var svg = card.querySelector('svg');
+      if (!svg) return;
+      var lines = svg.querySelectorAll('line');
+      var texts = svg.querySelectorAll('text');
+      if (!lines.length || !lines[0].getTotalLength) return;
+      var total = 700;
+      var per = lines.length > 1 ? Math.min(26, 300 / lines.length) : 0;
+      lines.forEach(function (ln, i) {
+        var len = 0;
+        try { len = ln.getTotalLength(); } catch (e) { return; }
+        if (!len) return;
+        ln.style.strokeDasharray = len + ' ' + len;
+        ln.style.strokeDashoffset = String(len);
+        ln.style.transition = 'none';
+        ln.__svLen = len;
+        ln.__svDelay = Math.round(i * per);
+      });
+      texts.forEach(function (tx) { tx.style.opacity = '0'; tx.style.transition = 'none'; });
+      void svg.getBoundingClientRect();
+      lines.forEach(function (ln) {
+        if (!ln.__svLen) return;
+        ln.style.transition = 'stroke-dashoffset ' + total + 'ms cubic-bezier(.4,0,.2,1) ' + ln.__svDelay + 'ms';
+        ln.style.strokeDashoffset = '0';
+      });
+      texts.forEach(function (tx) {
+        tx.style.transition = 'opacity 320ms ease ' + Math.round(total * 0.55) + 'ms';
+        tx.style.opacity = '1';
+      });
+      setTimeout(function () {
+        lines.forEach(function (ln) {
+          ln.style.strokeDasharray = '';
+          ln.style.strokeDashoffset = '';
+          ln.style.transition = '';
+          delete ln.__svLen;
+          delete ln.__svDelay;
+        });
+        texts.forEach(function (tx) { tx.style.opacity = ''; tx.style.transition = ''; });
+      }, total + Math.round(lines.length * per) + 160);
+    } catch (e) {}
+  }
+
   function openViewer(thumb) {
     ensureLayer();
     var svg = thumb.querySelector('svg');
@@ -309,6 +359,7 @@
     resetCam();
     setMode('2d');
     applyLabels();
+    drawStruct(els.card);
     if (window.LayerFSGuard) fsgH = window.LayerFSGuard.lock(layer, { onReset: resetCam });
     try { els.close.focus({ preventScroll: true }); } catch (e) {}
   }
