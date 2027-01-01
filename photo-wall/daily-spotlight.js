@@ -1,4 +1,9 @@
 /* PHOTOS — 今日の1枚 (daily spotlight, C-fill 2026-12-26).
+   2026-12-31 (Ryuichi): the card shows the photo ONLY — the photo's
+   title line and the description line under the photo were removed at
+   his word (「写真の情報」全部いらない). Do not restore them. The card
+   heading (今日の1枚 / Today's Photo) stays: it is the card's own
+   label, not photo information.
    Same grammar as FILM 今日の一本 / BRAIN 今日の知識: one photo chosen
    deterministically by the local date seed, shown right after the hero
    wall, tap lands on that photo by clicking its own wall tile (which
@@ -80,13 +85,11 @@
     el.style.cssText = 'margin:18px auto 4px;max-width:1060px;padding:16px;border:1px solid #2A1D1722;border-radius:14px;background:var(--paper,#FFF8EB);color:var(--ink,#2A1D17)';
     el.innerHTML =
       '<div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink-soft,#6B584C)">' + esc(T.head[L]) + '</div>' +
-      '<button type="button" id="dsGo" style="display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0 0;cursor:pointer;color:inherit;font:inherit">' +
+      '<button type="button" id="dsGo" aria-label="' + esc(T.head[L]) + '" style="display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0 0;cursor:pointer;color:inherit;font:inherit">' +
       '<span style="display:block;position:relative;height:210px;border-radius:10px;overflow:hidden;background:#EDE3D0">' +
       '<img aria-hidden="true" src="' + esc(xs(p)) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px);opacity:.55">' +
-      '<img src="' + esc(xs(p)) + '" alt="' + esc(title(p)) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">' +
+      '<img src="' + esc(xs(p)) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">' +
       '</span>' +
-      '<span style="display:block;margin-top:10px;font-size:18px;font-weight:800;line-height:1.35">' + esc(title(p)) + '</span>' +
-      '<span style="display:block;margin-top:6px;font-size:12.5px;color:var(--ink-soft,#6B584C)">' + esc(T.sub[L]) + '</span>' +
       '</button>';
     hero.parentNode.insertBefore(el, hero.nextSibling);
     document.getElementById('dsGo').addEventListener('click', function () {
