@@ -7,6 +7,16 @@
    Strategy (BN-792): stale-while-revalidate for same-origin GETs. A
    repeat visit renders instantly from the runtime cache while a
    background fetch refreshes the entry, so the NEXT load is current.
+   [AMENDED 2026-12-31, catch-up fix — documents, scripts and JSON
+   data are now network-first within a 3000 ms budget
+   (networkFirstBudget in the fetch handler): the one-load lag let a
+   device stay on an old build indefinitely whenever the background
+   refresh kept being cut off (iOS app suspension). Media keeps the
+   SWR path below, which revalidates on every hit. The cache name is
+   deliberately NOT bumped for this sync: the bump convention existed
+   to force freshness, which the new strategy provides without
+   discarding the cache — bumping would delete the saved offline
+   library at activate and force a full re-precache.]
    The cache name carries the build round: every sync ships this file
    with a bumped round, the new worker installs with a fresh cache
    (CORE precached from the network at install time), activates
@@ -1253,26 +1263,61 @@ self.addEventListener("message", function (ev) {
   }));
 });
 
+/* Catch-up routing (2026-12-31): documents, scripts and JSON data
+   are freshness-critical — the network answer wins whenever it
+   arrives within DOC_FETCH_TIMEOUT_MS; the stored copy is only the
+   slow-network / offline fallback, and the fetch still lands behind
+   (its .then stores the bytes) so the next view is current either
+   way. Everything else (media and the rest) keeps the BN-792 SWR
+   path, which already revalidates on every hit. */
+var DOC_FETCH_TIMEOUT_MS = 3000;
+function isDocLikeReq(req, url) {
+  if (req.mode === "navigate") return true;
+  var dest = req.destination || "";
+  if (dest === "document" || dest === "script") return true;
+  return /\.(js|mjs|json)$/i.test(url.pathname);
+}
+function networkFirstBudget(ev, req, fetched) {
+  var budget = new Promise(function (resolve) {
+    setTimeout(function () { resolve(null); }, DOC_FETCH_TIMEOUT_MS);
+  });
+  return Promise.race([fetched, budget]).then(function (res) {
+    if (res) return res;
+    ev.waitUntil(fetched);
+    return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetched.then(function (res2) {
+        if (res2) return res2;
+        if (req.mode === "navigate") return caches.match("./space-6.html", { ignoreSearch: true });
+        return Response.error();
+      });
+    });
+  });
+}
 self.addEventListener("fetch", function (ev) {
   var req = ev.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* Firebase etc. pass through */
   if (req.mode === "navigate") ev.waitUntil(precacheRound(false));
+  var refresh = fetch(req).then(function (res) {
+    if (res && res.ok) {
+      /* Images land through the verification gate, so a good
+         copy replaces a bad one and a bad copy never lands. */
+      if (isImageReq(req.url, res)) putVerified(req, res);
+      else {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).then(function () { noteStored(req.url); }).catch(function () {});
+      }
+    }
+    return res;
+  }).catch(function () { return null; });
+  if (isDocLikeReq(req, url)) {
+    ev.respondWith(trackForeground(networkFirstBudget(ev, req, refresh)));
+    return;
+  }
   ev.respondWith(trackForeground(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      var refresh = fetch(req).then(function (res) {
-        if (res && res.ok) {
-          /* Images land through the verification gate, so a good
-             copy replaces a bad one and a bad copy never lands. */
-          if (isImageReq(req.url, res)) putVerified(req, res);
-          else {
-            var copy = res.clone();
-            caches.open(CACHE).then(function (c) { c.put(req, copy); }).then(function () { noteStored(req.url); }).catch(function () {});
-          }
-        }
-        return res;
-      }).catch(function () { return null; });
       if (hit) {
         /* Serve the cached copy now; the refresh above lands the new
            bytes in the cache for the next load. */
