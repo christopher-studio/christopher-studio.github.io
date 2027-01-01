@@ -1,0 +1,15 @@
+{
+ "target": "manner/data.js",
+ "sha256": "d0ff6c63484eab4ee616f4f7172a0ad764570800fece29c02b47a9ad2f1d6e32",
+ "parts": [
+  ".muse-ingest/chunks/manner_data.js.part000.b64",
+  ".muse-ingest/chunks/manner_data.js.part001.b64",
+  ".muse-ingest/chunks/manner_data.js.part002.b64",
+  ".muse-ingest/chunks/manner_data.js.part003.b64",
+  ".muse-ingest/chunks/manner_data.js.part004.b64",
+  ".muse-ingest/chunks/manner_data.js.part005.b64",
+  ".muse-ingest/chunks/manner_data.js.part006.b64",
+  ".muse-ingest/chunks/manner_data.js.part007.b64",
+  ".muse-ingest/chunks/manner_data.js.part008.b64"
+ ]
+}
