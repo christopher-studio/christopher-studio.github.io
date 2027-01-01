@@ -2214,6 +2214,18 @@ section.wmodel{content-visibility:auto;contain-intrinsic-size:auto 700px}
 footer.hg-host{content-visibility:auto;contain-intrinsic-size:auto 320px}
 #deskStrip{content-visibility:auto;contain-intrinsic-size:auto 760px}
 </style>
+<style id="portal-loadfix-style">
+/* portal-loadfix 2026-12-31 (DC-G12): navigation-pending feedback.
+   The bar animates a compositor-only property (transform) so it keeps
+   moving while the main thread is busy with the boot queues. */
+#navPend{position:fixed;top:0;left:0;right:0;height:3px;z-index:99001;pointer-events:none;opacity:0;transition:opacity .18s ease}
+#navPend.on{opacity:1}
+#navPend i{display:block;height:100%;width:38%;background:var(--rec,#FF3B30);transform:translateX(-110%);animation:navPendSlide 1.05s ease-in-out infinite}
+@keyframes navPendSlide{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
+.doors a.card.nav-pending .card-in{transform:translateY(-1px) scale(.988) rotate(0deg)}
+.doors a.card.nav-pending .tile-go{background:var(--rec,#FF3B30);border-color:var(--rec,#FF3B30);color:var(--void,#0A0A0B)}
+@media (prefers-reduced-motion: reduce){#navPend i{animation:none;transform:none;width:100%}}
+</style>
 </head>
 <body class="sq">
 <!-- LDG-BOOT v1 (2026-12-25): golden-door opening cover. The app icon is
@@ -2979,7 +2991,72 @@ a.ptab:focus-visible{outline:2px solid var(--amber,#FFB340);outline-offset:2px}
   </script>
   
 
-  <div class="doors">
+  <script id="portal-loadfix">
+/* portal-loadfix 2026-12-31 (DC-G12) — two guards, registered before the
+   doors grid is parsed so they hold for the whole boot window:
+   1) Entrance failsafe. The .rv rise starts at opacity 0, and the only
+      handover to the steady state (.rv-done) lived in door-magnet.js,
+      which runs at the END of the boot queue and returns early on touch
+      devices (its hover/fine-pointer gate) — so on a phone or tablet a
+      stalled or restarted rise left the doors as black boxes with no
+      fallback at all. This timer hands every card to .rv-done a bounded
+      time after the grid exists, whatever the main thread is doing; if
+      the rise already finished, the class is a no-op.
+   2) Navigation-pending feedback. A tap on a door during boot showed
+      nothing: the :active press style sits on a card that may still be
+      invisible, and the browser shows nothing until the (heavy) room
+      page paints, so a working tap felt ignored. A capture-phase
+      pointerdown now marks the tapped card and starts a
+      compositor-driven top bar, so the tap is visibly accepted while
+      the room loads. Navigation is never delayed or intercepted. */
+(function(){
+"use strict";
+function doneAll(){
+  var cs=document.querySelectorAll(".doors .card.rv");
+  for(var i=0;i<cs.length;i++) cs[i].classList.add("rv-done");
+}
+(function arm(){
+  if(document.querySelector(".doors .card")){
+    /* first pass after the designed cascade window (max delay .74s +
+       .55s rise), then repeat until load: cards that are parsed late,
+       or whose rise stalls under main-thread load, are handed over
+       within ~1.2s instead of whenever the compositor catches up. */
+    setTimeout(doneAll,1600);
+    var iv=setInterval(doneAll,1200);
+    window.addEventListener("load",function(){
+      setTimeout(function(){ doneAll(); clearInterval(iv); },500);
+    });
+    setTimeout(function(){ clearInterval(iv); },25000);
+  } else if(document.readyState!=="complete"){
+    setTimeout(arm,120);
+  }
+})();
+var bar=null;
+function ensureBar(){
+  if(bar||!document.body) return bar;
+  bar=document.createElement("div");
+  bar.id="navPend"; bar.setAttribute("aria-hidden","true");
+  bar.appendChild(document.createElement("i"));
+  document.body.appendChild(bar);
+  return bar;
+}
+document.addEventListener("pointerdown",function(ev){
+  var t=ev.target;
+  if(!t||!t.closest) return;
+  var a=t.closest("a.card")||t.closest("#deskStrip a[href]");
+  var hero=t.closest("#heroLogo");
+  if(!a&&!hero) return;
+  if(a&&a.classList) a.classList.add("nav-pending");
+  var b=ensureBar(); if(b) b.classList.add("on");
+},true);
+window.addEventListener("pagehide",function(){
+  if(bar) bar.classList.remove("on");
+  var p=document.querySelectorAll(".nav-pending");
+  for(var i=0;i<p.length;i++) p[i].classList.remove("nav-pending");
+});
+})();
+</script>
+<div class="doors">
 
     <!-- ================= STUDIO A · ARCADE ================= -->
     <a class="card rv tilt-a hero" style="--d:.19s" href="arcade/" aria-label="Enter ARCADE (Games), the game collection — a planet of games; look for the real mechanism under each machine's play">
