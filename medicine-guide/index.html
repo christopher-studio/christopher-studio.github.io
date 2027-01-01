@@ -169,6 +169,26 @@
       .st-more{ margin-top:12px; }
       .st-more > summary{ cursor:pointer; font-weight:700; font-size:.88rem; min-height:40px; display:flex; align-items:center; }
       .st-actions{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+      /* 学習カードの表裏フリップ (2026-12-31 studio-motion): 表=名前の暗記面、裏=全文。
+         高さは JS が面ごとに実測してアニメーションし、回転後は裏面を通常フローへ戻す。 */
+      .xf-stage{ perspective:1200px; }
+      .xf-in{ position:relative; transform-style:preserve-3d; transition:transform .55s var(--spring, cubic-bezier(.3,1.45,.55,1)), height .55s var(--spring, cubic-bezier(.3,1.45,.55,1)); }
+      .xf-in.flipped{ transform:rotateY(180deg); }
+      .xf-face{ backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+      .xf-front{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:26px 16px 20px; cursor:pointer; }
+      .xf-name{ font-size:1.45rem; font-weight:800; line-height:1.35; overflow-wrap:break-word; }
+      .xf-en{ color:var(--muted); font-size:.9rem; font-weight:600; margin-top:4px; }
+      .xf-cat{ display:inline-block; margin-top:10px; font-size:.78rem; font-weight:700; color:var(--accent); background:var(--accent-soft); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+      .xf-back{ position:absolute; top:0; left:0; width:100%; transform:rotateY(180deg); visibility:hidden; }
+      .xf-btn{ appearance:none; -webkit-appearance:none; background:none; border:1px solid var(--line); color:var(--accent); font:inherit; font-size:.85rem; font-weight:700; border-radius:999px; padding:8px 16px; min-height:40px; cursor:pointer; }
+      .xf-btn:active{ opacity:.65; }
+      .xf-backbtn{ display:block; margin:14px auto 2px; }
+      @media (prefers-reduced-motion: reduce){ .xf-in{ transition:none; } }
+      @media print{
+        .xf-in{ transform:none !important; height:auto !important; }
+        .xf-face{ position:static !important; visibility:visible !important; transform:none !important; }
+        .xf-btn{ display:none; }
+      }
       .st-rev-row{ display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); }
       .st-rev-stem{ flex:1; min-width:0; font-size:.9rem; }
       .st-rev-del{ padding:2px 10px; }
@@ -3548,17 +3568,23 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   function MC(key){ var o = MC_I18N[key]; return o ? (o[LANG] || o.en || o.ja) : key; }
   function mcCard(c){
     var traps = (c.traps || []).map(function(tr){ return "<li>" + esc(L(tr)) + "</li>"; }).join("");
-    var h = '<details class="xfold study-card">'
+    var h = '<details class="xfold study-card xflip">'
       + '<summary><span class="ftitle"><b>' + esc(L(c.title)) + '</b>'
       + (c.en && c.en !== L(c.title) ? ' <span class="st-en">' + esc(c.en) + '</span>' : '')
       + '</span><span class="tag">' + esc(L(c.tag)) + '</span></summary>'
-      + '<div class="foldbody st-body">'
+      + '<div class="foldbody st-body"><div class="xf-stage"><div class="xf-in">'
+      + '<div class="xf-face xf-front"><div class="xf-frontmain"><div class="xf-name">' + esc(L(c.title)) + '</div>'
+      + (c.en && c.en !== L(c.title) ? '<div class="xf-en">' + esc(c.en) + '</div>' : '')
+      + '<div class="xf-cat">' + esc(L(c.tag)) + '</div></div>'
+      + '<button type="button" class="xf-btn" data-xf-flip aria-expanded="false">' + esc(ST("stFlipHint")) + '</button></div>'
+      + '<div class="xf-face xf-back">'
       + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(L(c.mech)) + '</p></div>'
       + '<div class="st-sec"><span class="st-lbl">' + esc(L(c.twoLabel)) + '</span><p>' + esc(L(c.two)) + '</p></div>'
       + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span><p>' + esc(L(c.note)) + '</p></div>';
     if(traps) h += '<div class="st-sec st-trap"><span class="st-lbl">' + esc(ST("stTrap")) + '</span><ul style="margin:0;padding-left:1.2em">' + traps + '</ul></div>';
     h += '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + esc(L(c.src)) + '</p>'
-      + '</div></details>';
+      + '<button type="button" class="xf-btn xf-backbtn" data-xf-flip aria-expanded="true">' + esc(ST("stFlipBack")) + '</button>'
+      + '</div></div></div></div></details>';
     return h;
   }
   function renderMechCards(){
