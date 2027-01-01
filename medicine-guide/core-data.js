@@ -3566,6 +3566,8 @@ return out;
       stTrap:{ja:"間違えやすいポイント",en:"Easy to mix up",ko:"헷갈리기 쉬운 포인트",es:"Fácil de confundir",fr:"Facile à confondre",zh:"容易混淆的要点",zht:"容易混淆的要點",pt:"Fácil de confundir",de:"Leicht zu verwechseln",it:"Facile da confondere"},
       stQuizBtn:{ja:"この成分の問題を解く",en:"Quiz me on this one",ko:"이 성분 문제 풀기",es:"Preguntas sobre este ingrediente",fr:"Quiz sur cet ingrédient",zh:"做这个成分的题目",zht:"做這個成分的題目",pt:"Quiz deste ingrediente",de:"Fragen zu diesem Wirkstoff",it:"Quiz su questo ingrediente"},
       stDetailBtn:{ja:"成分詳細を見る",en:"Full details",ko:"성분 상세 보기",es:"Ver detalles completos",fr:"Voir tous les détails",zh:"查看成分详情",zht:"查看成分詳情",pt:"Ver detalhes completos",de:"Alle Details ansehen",it:"Vedi tutti i dettagli"},
+      stFlipHint:{ja:"タップで裏返す",en:"Tap to flip",ko:"눌러서 뒤집기",es:"Toca para voltear",fr:"Touchez pour retourner",zh:"点按翻面",zht:"點按翻面",pt:"Toque para virar",de:"Zum Umdrehen tippen",it:"Tocca per girare"},
+      stFlipBack:{ja:"表に戻る",en:"Back to the front",ko:"앞면으로 돌아가기",es:"Volver al frente",fr:"Retour au recto",zh:"回到正面",zht:"回到正面",pt:"Voltar à frente",de:"Zurück zur Vorderseite",it:"Torna al fronte"},
       stMore:{ja:"対象者・長く使うとき・副作用",en:"Who must be careful, long-term use, side effects",ko:"주의 대상·장기 사용·부작용",es:"Quién debe tener cuidado, uso prolongado, efectos secundarios",fr:"Personnes à risque, usage prolongé, effets secondaires",zh:"适用人群、长期使用、副作用",zht:"適用人群、長期使用、副作用",pt:"Quem deve ter cuidado, uso prolongado, efeitos colaterais",de:"Vorsichtige Gruppen, Langzeitanwendung, Nebenwirkungen",it:"Chi deve fare attenzione, uso prolungato, effetti collaterali"},
       stTrapCat:{ja:"同じ「{cat}」の成分と機序を取り違えやすい：{names}",en:"Easy to swap mechanisms with other “{cat}” ingredients: {names}",ko:"같은 '{cat}' 성분과 작용 기전을 헷갈리기 쉽습니다: {names}",es:"Es fácil confundir su mecanismo con otros ingredientes de «{cat}»: {names}",fr:"Mécanisme facile à confondre avec d'autres ingrédients « {cat} » : {names}",zh:"容易与同为「{cat}」的其他成分混淆作用机制：{names}",zht:"容易與同為「{cat}」的其他成分混淆作用機制：{names}",pt:"É fácil confundir o mecanismo com outros ingredientes de “{cat}”: {names}",de:"Wirkweise leicht mit anderen Wirkstoffen aus „{cat}“ zu verwechseln: {names}",it:"Meccanismo facile da confondere con altri ingredienti di «{cat}»: {names}"},
       stTrapNot:{ja:"「効く」と間違えやすい：{x}",en:"Often mistaken as something it treats: {x}",ko:"'효과 있다'고 헷갈리기 쉽습니다: {x}",es:"Se confunde a menudo con algo que sí trata: {x}",fr:"Souvent pris à tort pour efficace sur : {x}",zh:"容易误以为对它有效：{x}",zht:"容易誤以為對它有效：{x}",pt:"Muitas vezes confundido como eficaz para: {x}",de:"Wird oft fälschlich für wirksam gehalten bei: {x}",it:"Spesso scambiato per efficace contro: {x}"},
@@ -3653,6 +3655,72 @@ return out;
       return '<summary><span class="ftitle"><b>' + esc(name) + '</b>' + (en && en !== name ? ' <span class="st-en">' + esc(en) + '</span>' : '')
         + '</span><span class="tag">' + esc(catName(cat)) + '</span></summary>';
     }
+    /* ---------- 学習カードの表裏フリップ部品 (2026-12-31 studio-motion) ----------
+       表 = 名前だけの暗記カード面、裏 = 従来の foldbody 全文（内容は不変）。
+       高さは面ごとに実測してアニメーションし、回転が終わったら裏面を
+       通常フローに戻して height:auto にする（本文が伸びても追随する）。 */
+    function studyFlipFront(name, en, catLabel){
+      return '<div class="xf-face xf-front"><div class="xf-frontmain"><div class="xf-name">' + esc(name) + '</div>'
+        + (en && en !== name ? '<div class="xf-en">' + esc(en) + '</div>' : '')
+        + '<div class="xf-cat">' + esc(catLabel) + '</div></div>'
+        + '<button type="button" class="xf-btn" data-xf-flip aria-expanded="false">' + esc(ST("stFlipHint")) + '</button></div>';
+    }
+    function studyFlipBackBtn(){
+      return '<button type="button" class="xf-btn xf-backbtn" data-xf-flip aria-expanded="true">' + esc(ST("stFlipBack")) + '</button>';
+    }
+    function xfSettle(card, toBack){
+      var inner = card.querySelector('.xf-in');
+      var front = card.querySelector('.xf-front');
+      var back = card.querySelector('.xf-back');
+      if(!inner || !front || !back) return;
+      if(toBack){
+        back.style.position = 'relative'; back.style.visibility = 'visible';
+        front.style.position = 'absolute'; front.style.visibility = 'hidden';
+      } else {
+        front.style.position = 'relative'; front.style.visibility = 'visible';
+        back.style.position = 'absolute'; back.style.visibility = 'hidden';
+      }
+      inner.style.height = '';
+    }
+    function xfToggle(card){
+      var inner = card.querySelector('.xf-in');
+      var front = card.querySelector('.xf-front');
+      var back = card.querySelector('.xf-back');
+      if(!inner || !front || !back || inner.__xfBusy) return;
+      var toBack = !inner.classList.contains('flipped');
+      var cur = toBack ? front : back;
+      var nxt = toBack ? back : front;
+      inner.__xfBusy = true;
+      inner.style.height = cur.offsetHeight + 'px';
+      nxt.style.position = 'absolute'; nxt.style.visibility = 'visible';
+      if(!toBack) cur.style.position = 'absolute';
+      var targetH = nxt.scrollHeight;
+      void inner.offsetHeight;
+      inner.style.height = targetH + 'px';
+      inner.classList.toggle('flipped', toBack);
+      var btns = card.querySelectorAll('[data-xf-flip]');
+      for(var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-expanded', toBack ? 'true' : 'false');
+      var done = false;
+      function settle(){ if(done) return; done = true; inner.__xfBusy = false; xfSettle(card, toBack); }
+      function onEnd(e){ if(e.propertyName === 'transform'){ inner.removeEventListener('transitionend', onEnd); settle(); } }
+      inner.addEventListener('transitionend', onEnd);
+      setTimeout(settle, 720);
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-xf-flip]');
+      if(btn){
+        var c1 = btn.closest('.xflip');
+        if(c1){ e.preventDefault(); xfToggle(c1); }
+        return;
+      }
+      var fr = t.closest('.xf-front');
+      if(fr){
+        var c2 = fr.closest('.xflip');
+        if(c2) xfToggle(c2);
+      }
+    });
     /* ---------- §43 レンズ: 体の中の旅（ADME）／名前の由来 ---------- */
     function studyLensHtml(key){
       var d = (window.__LENS__ || {})[key]; if(!d) return "";
@@ -3689,9 +3757,11 @@ return out;
     }
     function studyCardIng(g){
       var key = "i:" + g.id;
-      var h = '<details class="xfold study-card ad-shift" data-cat="' + g.cat + '" data-q="' + esc((g.name.ja + " " + g.name.en + " " + L(g.name)).toLowerCase()) + '">'
+      var h = '<details class="xfold study-card xflip ad-shift" data-cat="' + g.cat + '" data-q="' + esc((g.name.ja + " " + g.name.en + " " + L(g.name)).toLowerCase()) + '">'
         + studyCardHead(L(g.name), g.name.en, g.cat)
-        + '<div class="foldbody st-body ad-shift-detail">'
+        + '<div class="foldbody st-body ad-shift-detail"><div class="xf-stage"><div class="xf-in">'
+        + studyFlipFront(L(g.name), g.name.en, catName(g.cat))
+        + '<div class="xf-face xf-back">'
         + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(L(g.mech)) + '</p></div>' + studyTermHtml(g)
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + studyDoseHtml(L(g.dose)) + '</div>'
         + '<div class="kv"><div class="cell"><b>' + esc(t("onsetL")) + '</b><span>' + esc(L(g.onset)) + '</span></div>'
@@ -3706,16 +3776,19 @@ return out;
         + '</details>'
         + '<div class="st-actions"><button type="button" class="chip" data-study-quiz="' + key + '">' + esc(ST("stQuizBtn")) + '</button>'
         + ' <button type="button" class="ghostbtn" data-study-detail="' + key + '">' + esc(ST("stDetailBtn")) + '</button></div>'
-        + '</div></details>';
+        + studyFlipBackBtn()
+        + '</div></div></div></div></details>';
       return h;
     }
     function studyCardX(x){
       var key = "x:" + x.id;
       var caut = [].concat(XSA(x.contra || []), XSA(x.caut || []));
       var colon = LANG === "ja" ? "：" : ": ";
-      var h = '<details class="xfold study-card ad-shift" data-cat="' + x.cat + '" data-q="' + esc((x.ja + " " + (x.en || "") + " " + xName(x)).toLowerCase()) + '">'
+      var h = '<details class="xfold study-card xflip ad-shift" data-cat="' + x.cat + '" data-q="' + esc((x.ja + " " + (x.en || "") + " " + xName(x)).toLowerCase()) + '">'
         + studyCardHead(xName(x), x.en, x.cat)
-        + '<div class="foldbody st-body ad-shift-detail">'
+        + '<div class="foldbody st-body ad-shift-detail"><div class="xf-stage"><div class="xf-in">'
+        + studyFlipFront(xName(x), x.en, catName(x.cat))
+        + '<div class="xf-face xf-back">'
         + (x.mech ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(XS(x.mech)) + '</p></div>' : '')
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + (x.dose ? studyDoseHtml(XS(x.dose)) : esc(t("labelCheck"))) + '</div></div>'
         + (caut.length ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span>' + li(caut) + '</div>' : '')
@@ -3732,7 +3805,8 @@ return out;
       h += '</details>'
         + '<div class="st-actions"><button type="button" class="chip" data-study-quiz="' + key + '">' + esc(ST("stQuizBtn")) + '</button>'
         + ' <button type="button" class="ghostbtn" data-study-detail="' + key + '">' + esc(ST("stDetailBtn")) + '</button></div>'
-        + '</div></details>';
+        + studyFlipBackBtn()
+        + '</div></div></div></div></details>';
       return h;
     }
 
