@@ -350,3 +350,166 @@
     })();
   } catch (e) {}
 })();
+
+/* =====================================================================
+ * studio-motion (2026-12-31, Ryuichi "5件実装する"): the motion
+ * standards adopted from the Charles Liu 20-effects study
+ * (~/workspace/site-design-study-2026-12-31-DgYO7KYRrdQ/STUDY.md).
+ * Appended to nav-warm.js — the one script the portal and every room
+ * already load — so the standards exist everywhere at once. The
+ * warming and cache-care code above is untouched.
+ *
+ *  1) Overshoot tokens: photo-wall's --spring / --spring-soft are
+ *     promoted to the shared :root tokens every room can use. Rooms
+ *     that defined their own --spring keep working; the shared value
+ *     is the standard landing curve (cubic-bezier(.3,1.45,.55,1)).
+ *  2) Pop-in: the standard appearance for overlay sheets / modals /
+ *     panels — scale .96 -> 1 with the spring landing, transform
+ *     kept on the independent `scale` property so it composes with
+ *     each element's own transform (centering translates etc.).
+ *     The animation (re)starts whenever a display:none overlay is
+ *     shown, which is exactly the appearance moment. Under
+ *     prefers-reduced-motion it degrades to a plain fade.
+ *  3) Count-up (portal + Universe only): a count that is shown for
+ *     the first time counts up once and always settles on the exact
+ *     final value (the element's original text is restored at the
+ *     end, so no rounded intermediate can survive). Reduced motion
+ *     or no IntersectionObserver = the static value, untouched.
+ * ===================================================================== */
+(function () {
+  "use strict";
+  try {
+    var seg = (location.pathname.split("/").filter(Boolean)[0] || "").replace(/\.html$/, "");
+    var ROOM = seg || "portal";
+    try { document.documentElement.classList.add("studio-pg-" + ROOM); } catch (e) {}
+
+    if (!document.getElementById("studio-motion-style")) {
+      var st = document.createElement("style");
+      st.id = "studio-motion-style";
+      st.textContent =
+        "html:root{--spring:cubic-bezier(.3,1.45,.55,1);--spring-soft:cubic-bezier(.3,1.22,.55,1)}" +
+        "@keyframes studio-pop-in{0%{opacity:0;scale:.96}100%{opacity:1;scale:1}}" +
+        "@keyframes studio-fade-in{0%{opacity:0}100%{opacity:1}}" +
+        ".studio-pop-in{animation:studio-pop-in .32s var(--spring) both}" +
+        ".modal-bg .modal{animation:studio-pop-in .32s var(--spring) both;transform-origin:50% 100%}" +
+        ".overlay .sheet{animation:studio-pop-in .32s var(--spring) both}" +
+        "#modal .sheet{animation:studio-pop-in .32s var(--spring) both}" +
+        ".rt-ovl .rt-panel{animation:studio-pop-in .32s var(--spring) both}" +
+        ".lpv .lpv-img{animation:studio-pop-in .3s var(--spring) both}" +
+        ".sv-layer .sv-2dcard{animation:studio-pop-in .3s var(--spring) both}" +
+        ".studio-pg-universe #card,.studio-pg-universe #pin-preview{animation:studio-pop-in .3s var(--spring) both}" +
+        ".studio-pg-portal #studio-lang-menu{animation:studio-pop-in .3s var(--spring) both}" +
+        ".studio-pg-portal #studio-acct-panel{transition:transform .34s var(--spring),opacity .34s var(--spring)}" +
+        "@media (prefers-reduced-motion: reduce){" +
+        ".studio-pop-in,.modal-bg .modal,.overlay .sheet,#modal .sheet,.rt-ovl .rt-panel," +
+        ".lpv .lpv-img,.sv-layer .sv-2dcard,.studio-pg-universe #card,.studio-pg-universe #pin-preview," +
+        ".studio-pg-portal #studio-lang-menu{animation:studio-fade-in .18s ease both}}";
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (reduced || !("requestAnimationFrame" in window)) return;
+
+    /* ---------------- count-up core ---------------- */
+    function fmt(n) { return n.toLocaleString("en-US"); }
+    function countUp(target, render) {
+      var t0 = null, DUR = 900;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DUR);
+        var e = 1 - Math.pow(1 - p, 3);
+        render(Math.round(target * e), p === 1);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    function makeIO(cb) {
+      if (!("IntersectionObserver" in window)) return null;
+      return new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { cb(en.target); }
+        });
+      }, { threshold: 0.2 });
+    }
+
+    /* ---------------- portal: .onair count badges ---------------- */
+    function setupPortalCounts() {
+      var io = makeIO(function (el) { if (io) io.unobserve(el); runOnAir(el); });
+      document.querySelectorAll(".onair").forEach(function (el) {
+        var node = null;
+        for (var i = 0; i < el.childNodes.length; i++) {
+          var nd = el.childNodes[i];
+          if (nd.nodeType === 3 && /\d/.test(nd.nodeValue || "")) { node = nd; break; }
+        }
+        if (!node) return;
+        var m = (node.nodeValue || "").match(/^(\s*)(\d[\d,]*)(\s+[\s\S]*)$/);
+        if (!m) return;
+        el.__cu = { node: node, pre: m[1], num: parseInt(m[2].replace(/,/g, ""), 10), rest: m[3], finalText: node.nodeValue };
+        if (io) io.observe(el); else runOnAir(el);
+      });
+    }
+    function runOnAir(el) {
+      var d = el.__cu;
+      if (!d || el.__cuDone) return;
+      el.__cuDone = true;
+      countUp(d.num, function (v, done) {
+        if (!d.node.parentNode) return; /* language switch replaced the text: leave it alone */
+        d.node.nodeValue = done ? d.finalText : d.pre + fmt(v) + d.rest;
+      });
+    }
+
+    /* ---------------- universe: legend .cnt counts ---------------- */
+    /* Both legends carry counts: #rooms (room legend, sky mode) and
+     * #genres (genre legend, earth mode) — the app toggles which one
+     * is shown, so the observer sits on their common parent #side
+     * and the scan covers both. */
+    function setupUniverseCounts() {
+      var box = document.getElementById("side") || document.getElementById("rooms");
+      if (!box) { setTimeout(setupUniverseCounts, 600); return; }
+      /* "already counted" is tracked per row element and per
+       * colour|value key — but only once a count actually ran.
+       * (The legend exists twice in the DOM, one list hidden; a
+       * seen-gate would let the hidden list consume the keys and
+       * starve the visible one.) */
+      var countedRows = new WeakSet();
+      var countedKeys = {};
+      var io = makeIO(function (el) { if (io) io.unobserve(el); runCnt(el); });
+      function scan() {
+        box.querySelectorAll("#rooms .cnt, #genres .cnt").forEach(function (c) {
+          if (c.__cuSeen) return;
+          var raw = (c.textContent || "").trim();
+          var v = parseInt(raw.replace(/[^\d]/g, ""), 10);
+          if (!isFinite(v) || String(v) !== raw.replace(/,/g, "")) return;
+          var row = c.parentElement;
+          var dot = row ? row.querySelector(".dot") : null;
+          var key = (dot ? dot.style.background : "") + "|" + v;
+          if ((row && countedRows.has(row)) || countedKeys[key]) { c.__cuSeen = true; return; }
+          c.__cuSeen = true;
+          c.__cu = { num: v, finalText: c.textContent, row: row, key: key, countedRows: countedRows, countedKeys: countedKeys };
+          if (io) io.observe(c); else runCnt(c);
+        });
+      }
+      if ("MutationObserver" in window) {
+        new MutationObserver(scan).observe(box, { childList: true, subtree: true, characterData: true });
+      }
+      scan();
+    }
+    function runCnt(c) {
+      var d = c.__cu;
+      if (!d || c.__cuDone) return;
+      c.__cuDone = true;
+      if (d.row && d.countedRows) d.countedRows.add(d.row);
+      if (d.key && d.countedKeys) d.countedKeys[d.key] = true;
+      countUp(d.num, function (v, done) {
+        c.textContent = done ? d.finalText : fmt(v);
+      });
+    }
+
+    function boot() {
+      if (ROOM === "portal") setupPortalCounts();
+      else if (ROOM === "universe") setupUniverseCounts();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  } catch (e) {}
+})();
