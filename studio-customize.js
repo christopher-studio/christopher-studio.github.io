@@ -102,7 +102,15 @@ function applyLayout(){
   push(S.portal.pinned);
   (S.portal.order||[]).forEach(push);
   list.forEach(function(c){ push(roomId(c)); });
-  seq.forEach(function(c){ d.appendChild(c); });
+  /* Move only when the order actually differs. appendChild on a card
+     that is already in place still detaches + reinserts it, which
+     restarts its CSS entrance animation (the .rv rise replays from
+     opacity 0 and every door flashes back to a black box near the end
+     of boot — DC-G12). When a real reorder does move cards, hand them
+     straight to the steady state (.rv-done) so they never re-blank. */
+  var same=(list.length===seq.length);
+  if(same){ for(var i=0;i<seq.length;i++){ if(list[i]!==seq[i]){ same=false; break; } } }
+  if(!same){ seq.forEach(function(c){ d.appendChild(c); c.classList.add("rv-done"); }); }
   list.forEach(function(c){
     var hid=(S.portal.hidden||[]).indexOf(roomId(c))>=0;
     c.style.display=hid?"none":"";
