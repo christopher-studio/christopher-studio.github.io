@@ -685,13 +685,13 @@
       <div id="countryNotice" class="alert info hidden" role="status"></div>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-check" aria-selected="true" data-view="view-check" data-i18n="tabCheck">症状チェック</button>
-        <button class="tab" role="tab" id="tab-lib" aria-selected="false" data-view="view-lib" data-i18n="tabLib">成分ライブラリ</button>
-        <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学ぶ</button>
         <button class="tab" role="tab" id="tab-mix" aria-selected="false" data-view="view-mix" data-i18n="tabMix">飲み合わせ</button>
         <button class="tab" role="tab" id="tab-supp" aria-selected="false" data-view="view-supp" data-i18n="tabSupp">サプリ</button>
+        <button class="tab" role="tab" id="tab-lib" aria-selected="false" data-view="view-lib" data-i18n="tabLib">成分ライブラリ</button>
+        <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学ぶ</button>
         <button class="tab" role="tab" id="tab-harmred" aria-selected="false" data-view="view-harmred" data-i18n="tabHarmred">ハームリダクション</button>
         <button class="tab" role="tab" id="tab-map3d" aria-selected="false" data-view="view-map3d" data-i18n="tabMap3d">構造式3Dマップ</button>
-        <a id="tab-atlas" href="body3d.html" data-i18n="tabAtlas" style="flex:1 1 0;min-width:max-content;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-weight:700;font-size:.92rem;border-radius:999px;padding:9px 4px;min-height:42px;text-decoration:none">人体の内側</a>
+        <button class="tab" role="tab" id="tab-atlas" aria-selected="false" data-view="view-atlas" data-i18n="tabAtlas">人体の内側</button>
       </div>
 
       <!-- ============ 症状チェック ============ -->
@@ -936,6 +936,11 @@
 
       </section>
 
+      <!-- ============ 人体の内側（body3d.html をその場表示。2027-01-01 ナビ改修） ============ -->
+      <section class="view" id="view-atlas">
+        <iframe id="atlasFrame" data-src="body3d.html" title="人体の内側" allowfullscreen style="width:100%;height:calc(100dvh - 28px);min-height:560px;max-height:980px;border:0;border-radius:12px;display:block"></iframe>
+      </section>
+
 <details class="xfold foldplain">
           <summary><span class="ftitle" data-i18n="regListT">飲んでいる薬リスト</span><span class="selsum" id="regSum"></span></summary>
           <div class="foldbody">
@@ -1033,8 +1038,36 @@
           document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
           var t = document.getElementById(tab.getAttribute("data-view"));
           if(t) t.classList.add("active");
+          /* atlas （人体の内側）: lazy-load body3d.html into the panel iframe
+             on first open. This hook lives HERE, in the early switcher, on
+             purpose: the main script that used to carry it sits behind the
+             parser-blocking data scripts, so a first tap landing in that
+             window would have been lost — the same failure this switcher
+             exists to prevent. body3d.html itself is not modified. */
+          if (tab.id === "tab-atlas") {
+            var f = document.getElementById("atlasFrame");
+            if (f && !f.getAttribute("src")) f.src = f.getAttribute("data-src");
+          }
           window.scrollTo({top:0});
         });
+      });
+    })();
+    /* atlas embed chrome (embedding side only): the viewer's own
+       "back to guide" link is hidden inside the embed — the visitor is
+       already in the guide. The standalone body3d.html keeps it.
+       The iframe is sized like a screen (see the style on #atlasFrame):
+       body3d.js scales its stage from the viewport height, so the embed
+       deliberately does NOT auto-grow to the content height — that
+       feedback ends in a multi-thousand-pixel stage. Inside the frame
+       the page behaves exactly as it does standalone. */
+    (function(){
+      var frame = document.getElementById("atlasFrame");
+      if (!frame) return;
+      frame.addEventListener("load", function(){
+        try {
+          var b = frame.contentDocument.getElementById("backLink");
+          if (b) b.style.display = "none";
+        } catch (e) {}
       });
     })();
     </script>
