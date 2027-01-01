@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T13:18:33.223Z",
+ "generatedAt": "2027-01-01T11:41:25.173Z",
  "signals": [
   {
    "id": "food-jp-winter-2026",
@@ -32,40 +32,6 @@
      "reason": {
       "ja": "冬の旬の信号から、熱いコーヒーにウイスキーとクリームを重ねた冬の夜の一杯。",
       "en": "The winter food-season signal — hot coffee with whiskey under cream, a winter-night cup from COCKTAILS."
-     }
-    }
-   ]
-  },
-  {
-   "id": "holiday-jp-yearend-2026",
-   "category": "holiday",
-   "layer": "country",
-   "cc": [
-    "JP"
-   ],
-   "lang": [],
-   "name": {
-    "ja": "年末",
-    "en": "Year-end in Japan"
-   },
-   "startsAt": "2026-12-25T00:00:00+09:00",
-   "endsAt": "2026-12-31T23:59:59+09:00",
-   "strength": 0.9,
-   "decay": {
-    "type": "window"
-   },
-   "candidates": [
-    {
-     "room": "film",
-     "href": "https://christopher-studio.github.io/film/#a=ac6",
-     "img": "https://image.tmdb.org/t/p/w500/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg",
-     "title": {
-      "ja": "東京ゴッドファーザーズ",
-      "en": "Tokyo Godfathers"
-     },
-     "reason": {
-      "ja": "日本は年末。クリスマスの夜の東京から大晦日へ向かう、今の暦に重なる一本です。",
-      "en": "Japan is in its year-end week — a Tokyo Christmas-night story that runs straight into New Year."
      }
     }
    ]
