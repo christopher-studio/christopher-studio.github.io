@@ -183,6 +183,45 @@
     ovl.querySelector('.rt-x').addEventListener('click', function () { ovl.remove(); });
     ovl.addEventListener('click', function (e) { if (e.target === ovl) ovl.remove(); });
     document.body.appendChild(ovl);
+    drawRoutes(ovl);
+  }
+
+  /* Line draw (2026-12-31, studio-motion standard): when a route
+   * panel opens, each day's polyline draws itself along the map
+   * (dash offset to zero, days staggered), then settles back to the
+   * plain static line — all dash state is removed again. Reduced
+   * motion = the static map immediately. */
+  function drawRoutes(ovl) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var lines = ovl.querySelectorAll('.rt-map polyline');
+      if (!lines.length || !lines[0].getTotalLength) return;
+      lines.forEach(function (pl, i) {
+        var len = 0;
+        try { len = pl.getTotalLength(); } catch (e) { return; }
+        if (!len) return;
+        pl.style.strokeDasharray = len + ' ' + len;
+        pl.style.strokeDashoffset = String(len);
+        pl.style.transition = 'none';
+        pl.__rtLen = len;
+        pl.__rtDelay = i * 160;
+      });
+      void ovl.getBoundingClientRect();
+      lines.forEach(function (pl) {
+        if (!pl.__rtLen) return;
+        pl.style.transition = 'stroke-dashoffset 800ms cubic-bezier(.4,0,.2,1) ' + pl.__rtDelay + 'ms';
+        pl.style.strokeDashoffset = '0';
+      });
+      setTimeout(function () {
+        lines.forEach(function (pl) {
+          pl.style.strokeDasharray = '';
+          pl.style.strokeDashoffset = '';
+          pl.style.transition = '';
+          delete pl.__rtLen;
+          delete pl.__rtDelay;
+        });
+      }, 800 + lines.length * 160 + 160);
+    } catch (e) {}
   }
 
   function cardsFor(unit) {
