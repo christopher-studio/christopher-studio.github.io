@@ -228,6 +228,80 @@ window.Body3DViewer = (function () {
       document.head.appendChild(sc);
     });
   }
+
+  /* ---------- data-file loading (2026-12-31 speed fix) ----------
+     Geometry packs used to load as classic scripts in a fully
+     serial chain (system after system, part after part), and every
+     pack file overwrites the same window[GEO_VAR] key, so downloads
+     could not overlap at all: 28 sequential downloads, each also
+     waiting for the previous chunk's geometry build. The packs are
+     plain text served with CORS, so fetch ALL of them in parallel,
+     keep the texts, and evaluate each part in order immediately
+     before its build (the shared-key hand-off stays race-free).
+     Boot-set texts (lo tier, meta, defs) are kept in Cache Storage
+     under a versioned cache name: the asset host sends max-age=0
+     and the site service worker does not intercept cross-origin
+     scripts, so without this every visit re-downloaded the full
+     set over the network. Bump DATA_VERSION when pack data is
+     regenerated; stale pack caches are pruned on boot. The hi tier
+     is fetched in parallel too but not stored (it is ~90 MB and
+     only pulled in on zoom). */
+  var DATA_VERSION = '20261231-1';
+  var PACK_CACHE = 'body3d-packs-' + DATA_VERSION;
+  var packTextMemo = {};
+  function pruneOldPackCaches() {
+    if (!('caches' in window)) return;
+    caches.keys().then(function (keys) {
+      keys.forEach(function (k) {
+        if (k.indexOf('body3d-packs-') === 0 && k !== PACK_CACHE) {
+          caches.delete(k).catch(function () {});
+        }
+      });
+    }).catch(function () {});
+  }
+  function fetchPackText(url, cacheable) {
+    if (packTextMemo[url]) return packTextMemo[url];
+    var p;
+    if (!window.fetch) {
+      p = Promise.resolve(null);
+    } else if (cacheable && 'caches' in window) {
+      p = caches.open(PACK_CACHE).then(function (cache) {
+        return cache.match(url).then(function (hit) {
+          if (hit) return hit.text();
+          return fetch(url).then(function (res) {
+            if (!res.ok) return null;
+            cache.put(url, res.clone()).catch(function () {});
+            return res.text();
+          });
+        });
+      }).catch(function () {
+        return fetch(url).then(function (res) { return res.ok ? res.text() : null; })
+          .catch(function () { return null; });
+      });
+    } else {
+      p = fetch(url).then(function (res) { return res.ok ? res.text() : null; })
+        .catch(function () { return null; });
+    }
+    packTextMemo[url] = p;
+    return p;
+  }
+  function evalPackText(text) {
+    var sc = document.createElement('script');
+    sc.textContent = text;
+    document.head.appendChild(sc);
+    sc.remove();
+  }
+  /* Load one ASSET data file (meta / defs / geometry pack): fetch
+     path with the pack cache, classic script tag as the fallback. */
+  function loadDataFile(url, cacheable) {
+    return fetchPackText(url, cacheable).then(function (text) {
+      if (text == null) return loadScript(url);
+      evalPackText(text);
+    }).catch(function () { return loadScript(url); });
+  }
+  function yieldMain() {
+    return new Promise(function (r) { setTimeout(r, 0); });
+  }
   function makeEnvTexture() {
     var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
     var x = c.getContext('2d');
@@ -482,7 +556,10 @@ window.Body3DViewer = (function () {
          sit slightly left of the plane). */
     var sysHalf = {}, sideByUid = {}, midX = 0;
     var presetOn = false, presetOrganSide = 'R';
-    var presetWanted = false; /* a preset tap received before meta loaded */
+    var presetOptOut = false; /* a preset tap received before meta loaded:
+       the preset is the DEFAULT view at open (owner directive
+       2026-12-31), so a pre-meta tap opts OUT of it */
+    var bootComplete = false; /* every lo system built (see start()) */
     function computeSides() {
       midX = (bodyBB[0][0] + bodyBB[1][0]) / 2;
       Object.keys(meta.structures).forEach(function (uid) {
@@ -749,20 +826,25 @@ window.Body3DViewer = (function () {
     function loadLod(sysid, lod, done) {
       var nparts = (meta.parts[sysid] && meta.parts[sysid][lod]) || 0;
       if (!nparts) { if (done) done(false); return; }
+      var cacheable = lod === 'lo';
+      var urls = [];
+      for (var pi = 0; pi < nparts; pi++) {
+        urls.push(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + pi + '.js');
+      }
+      /* start every download now (parallel); the builds below stay
+         in part order because each pack writes the same GEO key */
+      urls.forEach(function (u) { fetchPackText(u, cacheable); });
       var chain = Promise.resolve();
       var ok = true;
-      for (var pi = 0; pi < nparts; pi++) {
-        (function (p) {
-          chain = chain.then(function () {
-            return loadScript(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + p + '.js')
-              .then(function () {
-                var data = window[GEO_VAR] && window[GEO_VAR][sysid + '|' + lod];
-                if (data) addChunkMesh(sysid, lod, p, data);
-                else ok = false;
-              });
-          });
-        })(pi);
-      }
+      urls.forEach(function (u, p) {
+        chain = chain.then(function () {
+          return loadDataFile(u, cacheable).then(function () {
+            var data = window[GEO_VAR] && window[GEO_VAR][sysid + '|' + lod];
+            if (data) addChunkMesh(sysid, lod, p, data);
+            else ok = false;
+          }).then(yieldMain); /* let the page paint between chunks */
+        });
+      });
       chain.then(function () { if (done) done(ok); })
         .catch(function () { if (done) done(false); });
     }
@@ -1048,7 +1130,7 @@ window.Body3DViewer = (function () {
       if (window.BODY3D_UNI_DEFS) { defsLoaded = true; if (cb) cb(); return; }
       if (defsLoading) { if (cb) cb(); return; }
       defsLoading = true;
-      loadScript(ASSET + 'body3d-unified-defs.js').then(function () {
+      loadDataFile(ASSET + 'body3d-unified-defs.js', true).then(function () {
         defsLoaded = true; defsLoading = false; if (cb) cb();
       }).catch(function () { defsLoading = false; if (cb) cb(); });
     }
@@ -1212,10 +1294,11 @@ window.Body3DViewer = (function () {
     presetBtn.addEventListener('click', function () {
       /* Taps that arrive before the meta file has loaded must not be
          silently dropped (2026-12-31): remember the intent, show it on
-         the button, and apply it the moment meta lands (see start()). */
+         the button, and honour it the moment meta lands (see start()).
+         The preset is on by default, so a pre-meta tap opts out. */
       if (!meta) {
-        presetWanted = !presetWanted;
-        presetBtn.setAttribute('aria-pressed', presetWanted);
+        presetOptOut = !presetOptOut;
+        presetBtn.setAttribute('aria-pressed', String(!presetOptOut));
         return;
       }
       if (presetOn) clearPreset(); else applyPreset();
@@ -1984,10 +2067,28 @@ window.Body3DViewer = (function () {
     window.__body3dSetLang = window.__uniSetLang;
 
     /* ---------- boot sequence ---------- */
+    var progEl = null;
+    function showProgress(txt) {
+      if (!progEl) {
+        progEl = document.createElement('div');
+        progEl.id = 'b3prog';
+        progEl.style.cssText = 'position:absolute;left:50%;bottom:14px;' +
+          'transform:translateX(-50%);z-index:30;pointer-events:none;' +
+          'background:rgba(10,16,20,.78);color:#e8f0f2;padding:6px 14px;' +
+          'border-radius:999px;font-size:.82rem;letter-spacing:.02em;';
+        stageEl.appendChild(progEl);
+      }
+      progEl.textContent = txt;
+      progEl.style.display = 'block';
+    }
+    function hideProgress() { if (progEl) progEl.style.display = 'none'; }
     function start(wantStruct) {
+      bootComplete = false;
+      pruneOldPackCaches();
+      presetBtn.setAttribute('aria-pressed', 'true');
       loadEl.style.display = 'flex';
       loadEl.textContent = pick(UI.loading);
-      loadScript(ASSET + META_FILE).then(function () {
+      loadDataFile(ASSET + META_FILE, true).then(function () {
         meta = window[META_VAR];
         if (!meta) throw new Error('no meta');
         sysById = {};
@@ -2015,13 +2116,29 @@ window.Body3DViewer = (function () {
         cam = { target: home.target.clone(), radius: home.radius, theta: home.theta, phi: home.phi };
         buildChips(); renderPicked(); renderCrumbs(); renderHalf();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
-        if (presetWanted) applyPreset();
+        /* default view at open = the anatomy-model preset (owner
+           directive 2026-12-31): applied BEFORE the load queue starts,
+           so every system is built straight into the model view as its
+           data lands — never shown in the plain view first. A pre-meta
+           tap on the preset button opts out (presetOptOut). */
+        if (!presetOptOut) applyPreset();
         var queue = meta.systems.map(function (s2) { return s2.id; });
         queue.sort(function (a, b) { return (a === 'skin' ? 1 : 0) - (b === 'skin' ? 1 : 0); });
+        /* start every lo download now, in parallel; the builds in
+           next() consume the texts in system order as they land */
+        queue.forEach(function (sid2) {
+          var n = (meta.parts[sid2] && meta.parts[sid2].lo) || 0;
+          for (var p = 0; p < n; p++) {
+            fetchPackText(ASSET + PACK_PREFIX + sid2 + '-lo-p' + p + '.js', true);
+          }
+        });
         var idx = 0;
+        var revealed = false;
         function next() {
           if (idx >= queue.length) {
+            bootComplete = true;
             loadEl.style.display = 'none';
+            hideProgress();
             paintAll();
             if (wantStruct) {
               var uid = meta.structures[wantStruct] ? wantStruct
@@ -2032,8 +2149,22 @@ window.Body3DViewer = (function () {
             return;
           }
           var sysid = queue[idx++];
-          loadEl.textContent = pick(UI.loading) + ' ' + pick(sysById[sysid].names);
-          loadLod(sysid, 'lo', function () { resize(); next(); });
+          var label = pick(UI.loading) + ' ' + pick(sysById[sysid].names) +
+            ' (' + idx + '/' + queue.length + ')';
+          if (revealed) showProgress(label); else loadEl.textContent = label;
+          loadLod(sysid, 'lo', function () {
+            resize();
+            if (!revealed) {
+              /* first system is drawable: drop the blocking overlay
+                 and let the owner use the viewer while the rest
+                 streams in behind the progress pill */
+              revealed = true;
+              loadEl.style.display = 'none';
+              paintAll();
+            }
+            requestRender();
+            next();
+          });
         }
         next();
       }).catch(function () {
@@ -2117,7 +2248,7 @@ window.Body3DViewer = (function () {
           half: sysHalf, preset: presetOn, organSide: presetOrganSide,
           labelsOn: labelsOn, labelCount: labelSet.length, level: level, partsOpen: partsOpen };
       },
-      loaded: function () { return loadEl.style.display === 'none'; }
+      loaded: function () { return bootComplete; }
     };
   }
   return { boot: boot, UI: UI, UI_FEM: UI_FEM, model: MODEL, storedLang: storedLang };
