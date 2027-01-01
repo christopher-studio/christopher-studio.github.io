@@ -4392,6 +4392,33 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
    re-dispatched once at the end so load-guarded boots still run. */
 (function () {
   var Q2 = [{"src": "portal-late/studio-dict.js", "attrs": {}}, {"src": "portal-late/turntable.js", "attrs": {}}, {"src": "portal-late/spotlight-judge.js", "attrs": {}}, {"src": "uv-earth.js", "attrs": {}}, {"src": "portal-late/app-guide.js", "attrs": {}}, {"src": "portal-late/liquid-glass.js", "attrs": {}}, {"src": "portal-late/logos.js", "attrs": {}}, {"src": "portal-late/pull-refresh.js", "attrs": {}}, {"src": "shared/nav-warm.js", "attrs": {}}, {"src": "portal-late/cross-search.js", "attrs": {}}, {"src": "portal-late/mikata.js", "attrs": {}}, {"src": "portal-late/lines-left.js", "attrs": {}}, {"src": "portal-late/account-sync.js", "attrs": {}}, {"src": "portal-late/fresh-review.js", "attrs": {}}, {"src": "portal-late/door-magnet.js", "attrs": {}}, {"src": "portal-late/offline-bar.js", "attrs": {}}, {"src": "icon-picker.js", "attrs": {"data-room": "portal", "data-name": "STUDIO"}}, {"src": "studio-customize.js", "attrs": {}}, {"src": "studio-dual.js", "attrs": {}}];
+  /* S23 (2027-01-01, portal speed structure): parallel preload of every
+     queue script. The exec chain below stays strictly ordered and its
+     semantics are unchanged; the preloads only remove fetch
+     serialization -- on a real network each chained script otherwise
+     costs a full round trip before its bytes even start arriving.
+     Gate visits are the exception: when the entrance gate is going to
+     play, its own loads (door-gate pair, three.min.js, 110 frames)
+     own the network first, so the preload burst is deferred until
+     after the gate's window. The predicate mirrors LDG-EARLY /
+     LayerDoorGate.shouldPlay (kept in sync by design, same as
+     PORTAL-SNAP's copy). */
+  var __preloaded = {};
+  function preloadScript(src) {
+    if (!src || __preloaded[src]) return; __preloaded[src] = 1;
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'script'; l.href = src;
+    document.head.appendChild(l);
+  }
+  function preloadQ2() { Q2.forEach(function (item) { preloadScript(item.src); }); }
+  var __gateWillPlay = false;
+  try {
+    if (/[?&]gate(=|&|$)/.test(location.search)) __gateWillPlay = true;
+    else if (sessionStorage.getItem('ldg-played')) __gateWillPlay = false;
+    else if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) __gateWillPlay = true;
+    else if (!localStorage.getItem('ldg-seen')) __gateWillPlay = true;
+  } catch (e) { __gateWillPlay = false; }
+  if (__gateWillPlay) setTimeout(preloadQ2, 4000); else preloadQ2();
   window.__portalLoadMissed = false;
   window.addEventListener('load', function () {
     if (!window.__portalBooted) window.__portalLoadMissed = true;
@@ -4422,6 +4449,9 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
   function boot() {
     var p = window.__portalRestP || fetch('portal-rest.html').then(function (r) { return r.text(); });
     p.then(function (txt) {
+      (txt.match(/<script[^>]*\ssrc="[^"]+"/g) || []).forEach(function (tag) {
+        var mm = /src="([^"]+)"/.exec(tag); if (mm) preloadScript(mm[1]);
+      });
       var cut = txt.indexOf('</main>');
       var parts = [txt.slice(0, cut), txt.slice(cut + 7)];
       var q1 = [], templates = [];
@@ -4455,11 +4485,15 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
         if (mB) mB.replaceWith(templates[1].content);
         afterPaint(function () {
           runQueue(q1, 0, function () {
+            /* S23: yield once more before the Q2 queue so the freshly
+               inserted fragment can paint and take input first. */
+            afterPaint(function () {
             runQueue(Q2, 0, function () {
               window.__portalBooted = true;
               if (window.__portalLoadMissed) {
                 try { window.dispatchEvent(new Event('load')); } catch (e) {}
               }
+            });
             });
           });
         });
