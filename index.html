@@ -1081,7 +1081,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   background:linear-gradient(165deg,#F4EFE1,#E8E2D0);
   box-shadow:0 20px 38px rgba(11,12,14,.55);
 }
-.hero-inner{padding:clamp(12px,2.6vw,24px) clamp(14px,3.4vw,34px) clamp(9px,1.8vw,15px)}
+.hero-inner{position:relative;z-index:3;padding:clamp(12px,2.6vw,24px) clamp(14px,3.4vw,34px) clamp(9px,1.8vw,15px)}
 .hero-inner svg{display:block;width:100%;height:auto}
 .film-edge{
   height:15px;background-color:#161616;
@@ -1089,7 +1089,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   background-size:27px 100%;background-repeat:repeat-x;
 }
 .hero-hint{
-  position:absolute;top:9px;right:13px;pointer-events:none;
+  position:absolute;z-index:4;top:9px;right:13px;pointer-events:none;
   font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.2em;
   color:rgba(22,22,22,.55);
 }
@@ -1158,7 +1158,12 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 /* the entrance Earth (2026-12-25): uv-earth.js replaces the ringed
    pictogram planet with the canonical 3D Earth on a canvas laid over
    the hero; it rides the same orbit. z-index stays under the launch
-   veil (z 5). Without WebGL the pictogram simply stays. */
+   veil (z 5). Without WebGL the pictogram simply stays.
+   Layer order (2027-01-02, Ryuichi's order): the Earth rides BEHIND
+   the whole hero artwork — .hero-inner (z 3) sits above the canvas
+   (z 2), so wherever the Earth passes behind the mark, the building,
+   the pedestal, the notes or any other part of the illustration, the
+   artwork occludes it; it shows only through the SVG's open space. */
 #uvEarth{z-index:2}
 
 /* the doors' logo stages — each framed by its own logo's construction */
