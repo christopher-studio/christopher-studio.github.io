@@ -1523,6 +1523,7 @@ else init();
 <style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--paper)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--paper-dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--paper)}</style>
 
   <p data-i18n="foot">数字（売上・音域・記録）は出典のあるものだけを載せています。音域は測り方で変わるため、半音数と測り方を併記します。伝説として広まる未確認の数値は載せていません。ジャケット画像は Cover Art Archive（各レーベルの実物カバー）、歌手の写真は Wikipedia／Wikimedia Commons の実物で、出所は制作記録に全件記録しています。</p>
+  <p data-i18n="privacy">このページでは、利用状況を把握するために Cloudflare Web Analytics による集計計測を行っています。取得するのはページ単位の閲覧数などの集計データのみで、クッキーは使わず、個人を特定したり、端末をまたいで追跡したりすることはありません。</p>
   <!-- PAGE-REPORT-SNIPPET v3 (2026-12-21, Ryuichi directive — standing spec
      in STUDIO-CHROME.md 「全カードに報告・リクエストフォーム」):
      the PAGE-LEVEL Report / Request entry shared across STUDIO pages.
@@ -2391,5 +2392,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="soc-lens-data.js"></script>
 <script src="soc-lens-addon.js"></script>
 <script src="../shared/nav-warm.js" defer></script>
+<!-- Cloudflare Web Analytics beacon (U0 pilot, 2027-01-02; aggregate-only, no cookies — privacy note in the footer above) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "343015dee0094f899e0f6ca11b70d193"}'></script>
 </body>
 </html>
