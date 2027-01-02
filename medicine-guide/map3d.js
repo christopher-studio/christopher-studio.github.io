@@ -1239,6 +1239,8 @@ window.LayerFSGuard = (function () {
     else if (item.tier === "2d") src.textContent = tt("src2d", { cid: item.cid });
     else if (item.tier === "none") src.textContent = tt("srcNone", {});
     else src.textContent = tt("srcNote", { cid: item.cid });
+    var pn = (D.pnote || {})[item.key];
+    if (pn) src.textContent += " " + (pn[glang()] || pn.en || pn.ja || "");
     var recBtn = $("m3-detail-record");
     if (item.kind === "ing"){
       recBtn.style.display = "";
