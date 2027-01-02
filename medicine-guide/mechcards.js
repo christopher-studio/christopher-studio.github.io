@@ -9,10 +9,43 @@
 window.__MECHCARDS__ = [
   {
     "id": "autonomic-ed",
-    "tag": {"ja": "体の仕組み", "en": "How the body works", "ko": "몸의 작동 원리", "es": "Cómo funciona el cuerpo", "fr": "Comment le corps fonctionne", "zh": "身体的工作原理", "zht": "身體的工作原理", "pt": "Como o corpo funciona", "de": "So funktioniert der Körper", "it": "Come funziona il corpo"},
-    "title": {"ja": "自律神経と血流 — EDの2つの仕組み", "en": "Autonomic nerves & blood flow — the two mechanisms of ED", "ko": "자율신경과 혈류 — ED의 두 가지 메커니즘", "es": "Nervios autónomos y flujo sanguíneo: los dos mecanismos de la disfunción eréctil", "fr": "Nerfs autonomes et flux sanguin : les deux mécanismes de la dysfonction érectile", "zh": "自主神经与血流——ED的两种机制", "zht": "自主神經與血流——ED的兩種機制", "pt": "Nervos autônomos e fluxo sanguíneo — os dois mecanismos da disfunção erétil", "de": "Autonomes Nervensystem und Blutfluss — die zwei Mechanismen der ED", "it": "Nervi autonomi e flusso sanguigno — i due meccanismi della disfunzione erettile"},
+    "tag": {
+      "ja": "体の仕組み",
+      "en": "How the body works",
+      "ko": "몸의 작동 원리",
+      "es": "Cómo funciona el cuerpo",
+      "fr": "Comment le corps fonctionne",
+      "zh": "身体的工作原理",
+      "zht": "身體的工作原理",
+      "pt": "Como o corpo funciona",
+      "de": "So funktioniert der Körper",
+      "it": "Come funziona il corpo"
+    },
+    "title": {
+      "ja": "自律神経と血流 — EDの2つの仕組み",
+      "en": "Autonomic nerves & blood flow — the two mechanisms of ED",
+      "ko": "자율신경과 혈류 — ED의 두 가지 메커니즘",
+      "es": "Nervios autónomos y flujo sanguíneo: los dos mecanismos de la disfunción eréctil",
+      "fr": "Nerfs autonomes et flux sanguin : les deux mécanismes de la dysfonction érectile",
+      "zh": "自主神经与血流——ED的两种机制",
+      "zht": "自主神經與血流——ED的兩種機制",
+      "pt": "Nervos autônomos e fluxo sanguíneo — os dois mecanismos da disfunção erétil",
+      "de": "Autonomes Nervensystem und Blutfluss — die zwei Mechanismen der ED",
+      "it": "Nervi autonomi e flusso sanguigno — i due meccanismi della disfunzione erettile"
+    },
     "en": "Autonomic nerves & blood flow — the two mechanisms of ED",
-    "twoLabel": {"ja": "2つのタイプ（心因性と器質性）", "en": "The two patterns (psychogenic & organic)", "ko": "두 가지 유형 (심인성과 기질성)", "es": "Los dos tipos (psicógeno y orgánico)", "fr": "Les deux types (psychogène et organique)", "zh": "两种类型（心理性与器质性）", "zht": "兩種類型（心理性與器質性）", "pt": "Os dois tipos (psicogênico e orgânico)", "de": "Die zwei Typen (psychogen und organisch)", "it": "I due tipi (psicogeno e organico)"},
+    "twoLabel": {
+      "ja": "2つのタイプ（心因性と器質性）",
+      "en": "The two patterns (psychogenic & organic)",
+      "ko": "두 가지 유형 (심인성과 기질성)",
+      "es": "Los dos tipos (psicógeno y orgánico)",
+      "fr": "Les deux types (psychogène et organique)",
+      "zh": "两种类型（心理性与器质性）",
+      "zht": "兩種類型（心理性與器質性）",
+      "pt": "Os dois tipos (psicogênico e orgânico)",
+      "de": "Die zwei Typen (psychogen und organisch)",
+      "it": "I due tipi (psicogeno e organico)"
+    },
     "mech": {
       "ja": "体は自律神経によって自動で調節されている。交感神経は「緊張」の担当で、血管を締めて血を体の中心へ集める（強い動物に襲われたとき、傷ついても出血しにくくするための備え）。副交感神経は「休息」の担当で、血管をゆるめる。勃起は副交感神経の信号で始まる：一酸化窒素（NO）が出て cGMP という物質が増え、海綿体の平滑筋がゆるんで血が流れ込み、膨らんだ組織が流出する静脈を圧迫して血を溜める。緊張で交感神経が優位になると血管が締まったままになり、この流れが始まらない。cGMP は PDE5 という酵素に分解されて終わる。ED治療薬（PDE5阻害薬）は、この分解を遅らせることで効く。",
       "en": "The body is regulated automatically by the autonomic nervous system. The sympathetic nerves are the \"tension\" side: they tighten blood vessels and pull blood toward the core of the body (a safeguard, so that if a predator injures you, you bleed less). The parasympathetic nerves are the \"rest\" side: they relax blood vessels. An erection begins with a parasympathetic signal: nitric oxide (NO) is released, a messenger called cGMP increases, the smooth muscle of the corpora cavernosa relaxes so blood flows in, and the swollen tissue presses on the veins that carry blood away, trapping it. When tension makes the sympathetic side dominant, the vessels stay tight and this flow never starts. cGMP is broken down by an enzyme called PDE5, which ends the process. ED medicines (PDE5 inhibitors) work by slowing that breakdown.",
@@ -50,36 +83,42 @@ window.__MECHCARDS__ = [
       "it": "I farmaci per la disfunzione erettile (inibitori della PDE5 come il sildenafil) sono soggetti a prescrizione e sono fuori dall'ambito da banco di questa guida; serve la ricetta medica in Giappone, Canada e Stati Uniti. Non devono mai essere associati ai nitrati usati per il dolore toracico (come la nitroglicerina): insieme possono abbassare pericolosamente la pressione, quindi l'associazione è controindicata — dite sempre al medico o al farmacista tutto ciò che assumete. Gli avvisi ufficiali segnalano che i prodotti venduti tramite siti di importazione personale possono essere contraffatti; non usate nulla dal contenuto sconosciuto. La disfunzione erettile può anche essere il primo segno di diabete o malattie cardiovascolari, quindi rivolgetevi a un medico prima di pensare ai farmaci."
     },
     "traps": [
-      {"ja": "「興奮（交感神経）で勃起する」は逆。勃起は副交感神経＝リラックス側の働きで、緊張はむしろ妨げる",
-       "en": "\"Arousal (sympathetic nerves) causes erections\" is backwards. Erections are driven by the parasympathetic — relaxing — side; tension actually works against them",
-       "ko": "'흥분(교감신경)으로 발기한다'는 반대입니다. 발기는 부교감신경=이완 측의 작용이며, 긴장은 오히려 방해합니다",
-       "es": "«La excitación (nervios simpáticos) causa la erección» es al revés. Las erecciones las impulsa el lado parasimpático, el de la relajación; la tensión en realidad las obstaculiza",
-       "fr": "« L'excitation (nerfs sympathiques) provoque l'érection » est l'inverse. Les érections sont l'œuvre du côté parasympathique, celui de la détente ; la tension les gêne au contraire",
-       "zh": "\"兴奋（交感神经）导致勃起\"的说法正好相反。勃起由副交感神经即放松一侧驱动；紧张反而会妨碍它",
-       "zht": "「興奮（交感神經）導致勃起」的說法正好相反。勃起由副交感神經即放鬆一側驅動；緊張反而會妨礙它",
-       "pt": "«A excitação (nervos simpáticos) causa a ereção» é o contrário. As ereções são impulsionadas pelo lado parassimpático, o do relaxamento; a tensão na verdade as atrapalha",
-       "de": "„Erregung (Sympathikus) verursacht die Erektion“ ist verkehrt. Erektionen werden von der parasympathischen — entspannenden — Seite angetrieben; Anspannung wirkt ihnen entgegen",
-       "it": "«L'eccitazione (nervi simpatici) causa l'erezione» è il contrario. Le erezioni sono guidate dal lato parasimpatico, quello del rilassamento; la tensione in realtà le ostacola"},
-      {"ja": "若い人のEDは「年のせい」ではない。多くは緊張・ストレス側。ただし若くても血管やホルモンなどの器質性はありうるので、続く場合は受診を",
-       "en": "ED in young men is not \"just age\". It is usually on the tension/stress side — but organic causes (vessels, hormones) are possible at any age, so get checked if it persists",
-       "ko": "젊은 사람의 ED는 '나이 탓'이 아닙니다. 대부분은 긴장·스트레스 쪽입니다. 다만 젊어도 혈관이나 호르몬 등 기질성이 있을 수 있으니, 계속되면 진료를 받으세요",
-       "es": "La disfunción eréctil en hombres jóvenes no es «cosa de la edad». Suele estar del lado de la tensión y el estrés, pero las causas orgánicas (vasos, hormonas) son posibles a cualquier edad: consulte si persiste",
-       "fr": "La dysfonction érectile chez les jeunes n'est pas « une question d'âge ». Elle est le plus souvent du côté tension/stress, mais des causes organiques (vaisseaux, hormones) sont possibles à tout âge : consultez si cela persiste",
-       "zh": "年轻人的ED不是\"上了年纪\"。多数属于紧张、压力一侧；但任何年龄都可能有器质性原因（血管、激素等），若持续应就诊",
-       "zht": "年輕人的ED不是「上了年紀」。多數屬於緊張、壓力一側；但任何年齡都可能有器質性原因（血管、激素等），若持續應就診",
-       "pt": "A disfunção eréctil em jovens não é «coisa da idade». Geralmente está do lado da tensão e do estresse, mas causas orgânicas (vasos, hormônios) são possíveis em qualquer idade: procure avaliação se persistir",
-       "de": "ED bei jungen Männern ist nicht „einfach das Alter“. Sie liegt meist auf der Anspannungs-/Stressseite — aber organische Ursachen (Gefäße, Hormone) sind in jedem Alter möglich; bei Anhalten abklären lassen",
-       "it": "La disfunzione erettile nei giovani non è «questione di età». Di solito è dal lato tensione/stress, ma cause organiche (vasi, ormoni) sono possibili a qualsiasi età: fatevi valutare se persiste"},
-      {"ja": "ED治療薬を飲めば自動で勃起するわけではない。性的刺激でNOが出て初めて効く（添付文書の説明どおり）",
-       "en": "ED medicine does not produce an erection by itself. It works only when sexual stimulation triggers NO release (as the official label explains)",
-       "ko": "ED 치료제를 먹는다고 자동으로 발기하는 것은 아닙니다. 성적 자극으로 NO가 나와야 비로소 효과가 있습니다(첨부문서의 설명대로)",
-       "es": "El medicamento para la disfunción eréctil no produce una erección por sí solo. Solo actúa cuando la estimulación sexual desencadena la liberación de NO (como explica el prospecto oficial)",
-       "fr": "Le médicament contre la dysfonction érectile ne provoque pas d'érection à lui seul. Il n'agit que lorsque la stimulation sexuelle déclenche la libération de NO (comme l'explique la notice officielle)",
-       "zh": "ED治疗药并不会自行引起勃起。只有当性刺激引发NO释放时它才起效（如官方说明书所述）",
-       "zht": "ED治療藥並不會自行引起勃起。只有當性刺激引發NO釋放時它才起效（如官方說明書所述）",
-       "pt": "O medicamento para disfunção eréctil não produz uma ereção por si só. Ele só atua quando a estimulação sexual desencadeia a liberação de NO (como explica a bula oficial)",
-       "de": "Ein ED-Medikament erzeugt keine Erektion von selbst. Es wirkt nur, wenn sexuelle Stimulation die NO-Freisetzung auslöst (wie die offizielle Packungsbeilage erklärt)",
-       "it": "Il farmaco per la disfunzione erettile non produce un'erezione da solo. Agisce solo quando la stimolazione sessuale innesca il rilascio di NO (come spiega il foglietto ufficiale)"}
+      {
+        "ja": "「興奮（交感神経）で勃起する」は逆。勃起は副交感神経＝リラックス側の働きで、緊張はむしろ妨げる",
+        "en": "\"Arousal (sympathetic nerves) causes erections\" is backwards. Erections are driven by the parasympathetic — relaxing — side; tension actually works against them",
+        "ko": "'흥분(교감신경)으로 발기한다'는 반대입니다. 발기는 부교감신경=이완 측의 작용이며, 긴장은 오히려 방해합니다",
+        "es": "«La excitación (nervios simpáticos) causa la erección» es al revés. Las erecciones las impulsa el lado parasimpático, el de la relajación; la tensión en realidad las obstaculiza",
+        "fr": "« L'excitation (nerfs sympathiques) provoque l'érection » est l'inverse. Les érections sont l'œuvre du côté parasympathique, celui de la détente ; la tension les gêne au contraire",
+        "zh": "\"兴奋（交感神经）导致勃起\"的说法正好相反。勃起由副交感神经即放松一侧驱动；紧张反而会妨碍它",
+        "zht": "「興奮（交感神經）導致勃起」的說法正好相反。勃起由副交感神經即放鬆一側驅動；緊張反而會妨礙它",
+        "pt": "«A excitação (nervos simpáticos) causa a ereção» é o contrário. As ereções são impulsionadas pelo lado parassimpático, o do relaxamento; a tensão na verdade as atrapalha",
+        "de": "„Erregung (Sympathikus) verursacht die Erektion“ ist verkehrt. Erektionen werden von der parasympathischen — entspannenden — Seite angetrieben; Anspannung wirkt ihnen entgegen",
+        "it": "«L'eccitazione (nervi simpatici) causa l'erezione» è il contrario. Le erezioni sono guidate dal lato parasimpatico, quello del rilassamento; la tensione in realtà le ostacola"
+      },
+      {
+        "ja": "若い人のEDは「年のせい」ではない。多くは緊張・ストレス側。ただし若くても血管やホルモンなどの器質性はありうるので、続く場合は受診を",
+        "en": "ED in young men is not \"just age\". It is usually on the tension/stress side — but organic causes (vessels, hormones) are possible at any age, so get checked if it persists",
+        "ko": "젊은 사람의 ED는 '나이 탓'이 아닙니다. 대부분은 긴장·스트레스 쪽입니다. 다만 젊어도 혈관이나 호르몬 등 기질성이 있을 수 있으니, 계속되면 진료를 받으세요",
+        "es": "La disfunción eréctil en hombres jóvenes no es «cosa de la edad». Suele estar del lado de la tensión y el estrés, pero las causas orgánicas (vasos, hormonas) son posibles a cualquier edad: consulte si persiste",
+        "fr": "La dysfonction érectile chez les jeunes n'est pas « une question d'âge ». Elle est le plus souvent du côté tension/stress, mais des causes organiques (vaisseaux, hormones) sont possibles à tout âge : consultez si cela persiste",
+        "zh": "年轻人的ED不是\"上了年纪\"。多数属于紧张、压力一侧；但任何年龄都可能有器质性原因（血管、激素等），若持续应就诊",
+        "zht": "年輕人的ED不是「上了年紀」。多數屬於緊張、壓力一側；但任何年齡都可能有器質性原因（血管、激素等），若持續應就診",
+        "pt": "A disfunção eréctil em jovens não é «coisa da idade». Geralmente está do lado da tensão e do estresse, mas causas orgânicas (vasos, hormônios) são possíveis em qualquer idade: procure avaliação se persistir",
+        "de": "ED bei jungen Männern ist nicht „einfach das Alter“. Sie liegt meist auf der Anspannungs-/Stressseite — aber organische Ursachen (Gefäße, Hormone) sind in jedem Alter möglich; bei Anhalten abklären lassen",
+        "it": "La disfunzione erettile nei giovani non è «questione di età». Di solito è dal lato tensione/stress, ma cause organiche (vasi, ormoni) sono possibili a qualsiasi età: fatevi valutare se persiste"
+      },
+      {
+        "ja": "ED治療薬を飲めば自動で勃起するわけではない。性的刺激でNOが出て初めて効く（添付文書の説明どおり）",
+        "en": "ED medicine does not produce an erection by itself. It works only when sexual stimulation triggers NO release (as the official label explains)",
+        "ko": "ED 치료제를 먹는다고 자동으로 발기하는 것은 아닙니다. 성적 자극으로 NO가 나와야 비로소 효과가 있습니다(첨부문서의 설명대로)",
+        "es": "El medicamento para la disfunción eréctil no produce una erección por sí solo. Solo actúa cuando la estimulación sexual desencadena la liberación de NO (como explica el prospecto oficial)",
+        "fr": "Le médicament contre la dysfonction érectile ne provoque pas d'érection à lui seul. Il n'agit que lorsque la stimulation sexuelle déclenche la libération de NO (comme l'explique la notice officielle)",
+        "zh": "ED治疗药并不会自行引起勃起。只有当性刺激引发NO释放时它才起效（如官方说明书所述）",
+        "zht": "ED治療藥並不會自行引起勃起。只有當性刺激引發NO釋放時它才起效（如官方說明書所述）",
+        "pt": "O medicamento para disfunção eréctil não produz uma ereção por si só. Ele só atua quando a estimulação sexual desencadeia a liberação de NO (como explica a bula oficial)",
+        "de": "Ein ED-Medikament erzeugt keine Erektion von selbst. Es wirkt nur, wenn sexuelle Stimulation die NO-Freisetzung auslöst (wie die offizielle Packungsbeilage erklärt)",
+        "it": "Il farmaco per la disfunzione erettile non produce un'erezione da solo. Agisce solo quando la stimolazione sessuale innesca il rilascio di NO (come spiega il foglietto ufficiale)"
+      }
     ],
     "src": {
       "ja": "StatPearls『Physiology, Erection』『Erectile Dysfunction』（NCBI Bookshelf）／ 米国FDA承認添付文書（シルデナフィル、DailyMed）／ 厚生労働省：医薬品の個人輸入に関する注意喚起",
@@ -92,6 +131,236 @@ window.__MECHCARDS__ = [
       "pt": "StatPearls, «Physiology, Erection» e «Erectile Dysfunction» (NCBI Bookshelf) / Bula aprovada pela FDA para sildenafil (DailyMed) / Ministério da Saúde, Trabalho e Bem-Estar do Japão: avisos sobre importação pessoal de medicamentos",
       "de": "StatPearls, „Physiology, Erection“ und „Erectile Dysfunction“ (NCBI Bookshelf) / FDA-zugelassene Fachinformation für Sildenafil (DailyMed) / Japanisches Ministerium für Gesundheit, Arbeit und Soziales: Hinweise zum Eigenimport von Arzneimitteln",
       "it": "StatPearls, «Physiology, Erection» e «Erectile Dysfunction» (NCBI Bookshelf) / Foglio illustrativo approvato dalla FDA per il sildenafil (DailyMed) / Ministero giapponese della Salute, del Lavoro e del Welfare: avvertenze sull'importazione personale di medicinali"
+    }
+  },
+  {
+    "en": "Dosage forms — why tablets, OD tablets, extended-release and suppositories exist",
+    "id": "dosage-forms",
+    "mech": {
+      "en": "A dosage form is engineering: it controls when, where and how fast the ingredient is absorbed. A plain tablet dissolves in the stomach. An enteric-coated tablet survives stomach acid and dissolves in the intestine to protect the ingredient. An extended-release tablet releases the drug slowly to keep the effect going. An orally disintegrating (OD) tablet melts with saliva, so it can be taken without water. A suppository delivers the drug through the rectum when swallowing is impossible or nausea is present. Eye drops and inhalers exist to deliver the drug directly to the site that needs it.",
+      "ja": "薬の形（剤形）は、成分を「いつ・どこで・どの速さで」吸収させるかを設計した結果です。普通の錠剤は胃で溶けて吸収されます。腸溶錠は胃酸で壊れる成分を守るため腸で溶けるコーティングがされ、徐放錠は成分をゆっくり放出して効き目を長く保ちます。OD錠（口腔内崩壊錠）は口の水分で溶けるので水なしで飲め、坐薬は飲めないときや吐き気があるとき、直腸から吸収させるための形です。点眼薬や吸入薬は、効かせたい場所に直接届けるためにあります。"
+    },
+    "note": {
+      "en": "The per-form instructions on this guide's ingredient pages are the flip side of this design. Suppositories often need refrigeration and eye drops expire quickly after opening — storage and handling rules change with the form because the form is part of the design.",
+      "ja": "このガイドの成分ページにある「剤形ごとの飲み方」は、この設計の裏返しです。坐薬は冷蔵保存のものが多く、点眼薬は開封後の期限が短い——形ごとに保管と使い方の注意が変わるのも、剤形が設計の一部だからです。"
+    },
+    "src": {
+      "en": "FDA-approved labels via DailyMed (dosage forms and administration) / PMDA package inserts / this guide's own FORMHOW data",
+      "ja": "米国FDA 添付文書（DailyMed）の剤形・用法記載／ PMDA 医薬品添付文書の剤形欄／ このガイド FORMHOW データの整理"
+    },
+    "tag": {
+      "en": "Reading medicines",
+      "ja": "薬の読み方"
+    },
+    "title": {
+      "en": "Dosage forms — why tablets, OD tablets, extended-release and suppositories exist",
+      "ja": "剤形の違い — なぜ錠剤・OD錠・徐放・坐薬があるのか"
+    },
+    "traps": [
+      {
+        "en": "\"Extended-release means strong, so I'll split it\" is wrong — splitting destroys the release mechanism",
+        "ja": "「徐放錠は強い薬だから半分に割って調整」は誤り。割ると徐放の仕組みが壊れる"
+      },
+      {
+        "en": "\"OD tablets must not be taken with water\" is wrong — water is fine; they simply don't require it",
+        "ja": "「OD錠は水で飲んではいけない」は誤り。水で飲んでも問題ない（水なしでも飲める、という意味）"
+      },
+      {
+        "en": "\"Suppositories are for children\" is wrong — they are an absorption route also used for adults who cannot swallow or are vomiting",
+        "ja": "「坐薬は子どもの薬」は誤り。飲めない・吐く成人にも使う、吸収経路の選択肢"
+      }
+    ],
+    "two": {
+      "en": "Forms you must not crush: extended-release and enteric-coated tablets. Crushing an extended-release tablet can release a whole day's dose at once; crushing an enteric coating exposes the ingredient to stomach acid or the stomach to the ingredient. If swallowing is hard, ask the pharmacist before crushing — the same ingredient often exists in another form. Only tablets with a score line are designed to be split.",
+      "ja": "噛み砕いてはいけない形：徐放錠と腸溶錠は、砕くと設計が壊れます。徐放錠を砕くと1日分が一気に吸収されて危険なことがあり、腸溶錠を砕くと胃酸で成分が壊れたり胃を荒らしたりします。飲みにくいときは、砕く前に薬剤師へ（同じ成分で別の剤形があることが多い）。半分に割るための線（割線）がある錠剤だけが、分割を想定されています。"
+    },
+    "twoLabel": {
+      "en": "Common forms, and why each has its shape",
+      "ja": "代表的な剤形と、その形である理由"
+    }
+  },
+  {
+    "en": "Reading lab values — what HbA1c, CRP, eGFR and LDL actually measure",
+    "id": "lab-values",
+    "mech": {
+      "en": "A lab value measures the amount of some substance in blood or urine to infer how an organ is doing. HbA1c is the share of haemoglobin with sugar attached, reflecting average blood glucose over the past 1–2 months (today's meals do not move it). CRP is a protein the liver makes when there is inflammation somewhere — it tells you inflammation exists, not where. eGFR is an estimate of the kidneys' filtering capacity, calculated from creatinine. LDL cholesterol is the risk-side lipid for arterial disease. None of these names a disease alone; each is read together with symptoms and other tests.",
+      "ja": "検査値は「体のどこかから出てくる物質の量」を測って、臓器の働きを間接的に推し測る道具です。HbA1cは赤血球のヘモグロビンに付いた糖の割合で、過去1〜2か月の平均血糖を映します（その日の食事では動きません）。CRPは炎症があると肝臓が作るタンパクで、「どこかに炎症がある」ことは分かりますが場所までは特定しません。eGFRはクレアチニンの値から計算した腎臓のろ過能力の推定値。LDLコレステロールは動脈硬化のリスク側の脂質です。どれも単独で病名を決めるのではなく、症状や他の検査と合わせて読むものです。"
+    },
+    "note": {
+      "en": "Lab values and medicines are connected. When kidney function (eGFR) falls, drugs cleared by the kidneys may need dose adjustment; liver enzymes (AST, ALT) are often measured to watch a medicine's effect on the liver. Frequently the point is not \"taking medicine for a number\" but \"using numbers to take medicine safely.\"",
+      "ja": "薬と検査値は無関係ではありません。腎機能（eGFR）が下がると、腎臓から出ていく薬は量の調整が必要になりますし、肝臓の数値（AST・ALT）は薬の影響を見るためにも測られます。「検査値のために薬を飲む」のではなく、「薬を安全に使うために検査値を見る」場面が多いのです。"
+    },
+    "src": {
+      "en": "MedlinePlus — Laboratory Tests (US National Library of Medicine) / CDC — Diabetes and A1C",
+      "ja": "MedlinePlus — Laboratory Tests（米国国立医学図書館）／ CDC — 糖尿病とA1Cの解説"
+    },
+    "tag": {
+      "en": "Reading test results",
+      "ja": "検査の読み方"
+    },
+    "title": {
+      "en": "Reading lab values — what HbA1c, CRP, eGFR and LDL actually measure",
+      "ja": "検査値の読み方 — HbA1c・CRP・eGFR・LDLは何を見ているか"
+    },
+    "traps": [
+      {
+        "en": "\"Yesterday's meal raised my HbA1c\" is wrong — it reflects the average of the past 1–2 months",
+        "ja": "「HbA1cは昨日の食事で上がる」は誤り。映すのは過去1〜2か月の平均"
+      },
+      {
+        "en": "\"High CRP means bacterial infection\" is wrong — viruses, injuries and autoimmune inflammation raise it too",
+        "ja": "「CRPが高い＝細菌感染」は誤り。ウイルス感染やケガ、自己免疫の炎症でも上がる"
+      },
+      {
+        "en": "\"Inside the range = healthy, outside = disease\" is wrong — the range is a statistical band covering about 95% of healthy people",
+        "ja": "「基準範囲内なら全て正常、範囲外なら病気」は誤り。範囲は健康な人の約95%が入る統計的な幅"
+      }
+    ],
+    "two": {
+      "en": "A reference range is the interval containing about 95% of healthy people — not a line between safe and dangerous. Some healthy people sit just outside it, and some in-range changes still matter. What counts is the change from your previous result and why the test was ordered. Ranges also differ slightly between laboratories and methods, so read your result against the range printed on your own report.",
+      "ja": "基準範囲は「健康な人の多く（約95%）が入る範囲」であって、安全と危険の境界線ではありません。範囲をわずかに外れた健康な人もいれば、範囲内でも注意が要る変化もあります。大切なのは1回の値より「前回からの変化」と「なぜその検査をしたか」です。また基準範囲は検査機関や測定法で少しずつ違うため、結果票に印刷された範囲で読むのが原則です。"
+    },
+    "twoLabel": {
+      "en": "How to read a reference range",
+      "ja": "「基準範囲」をどう読むか"
+    }
+  },
+  {
+    "en": "How to read a package insert and label — indications, dosage, contraindications",
+    "id": "reading-leaflet",
+    "mech": {
+      "en": "Medicine information follows a fixed layout. On an OTC box or label, the skeleton is: indications (what it treats), directions (how much, how often), and warnings (do not use / ask a doctor). A prescription package insert is the formal document for professionals, with separate headings for contraindications (who must never use it), indications, dosage, interactions and side effects. The practical trick: first check whether your own situation — pregnancy, breastfeeding, conditions, other medicines — appears under contraindications or cautions.",
+      "ja": "薬の情報は、決まった並びで書かれています。市販薬の箱・ラベルでは「効能・効果（何に効くか）」「用法・用量（何回・いくつ）」「使用上の注意（してはいけないこと・相談すること）」が骨格です。処方薬の添付文書は医療者向けの正式文書で、「禁忌（絶対に使ってはいけない人）」「効能又は効果」「用法及び用量」「相互作用」「副作用」が独立した見出しで並びます。読み方のコツは、まず自分の条件（妊娠・授乳、持病、併用薬）が「禁忌」と「注意」に触れていないかを確認することです。"
+    },
+    "note": {
+      "en": "Japan's package inserts are publicly searchable on the PMDA website, and US approved labels are published on DailyMed. This guide's ingredient pages are built on those primary documents — when a summary online disagrees with the insert, the insert wins.",
+      "ja": "日本の添付文書はPMDAのサイトで誰でも検索でき、米国の承認ラベルはDailyMedで公開されています。このガイドの成分ページの情報も、こうした一次文書を土台にしています。「ネットのまとめ」と食い違うときは、添付文書が正です。"
+    },
+    "src": {
+      "en": "PMDA package-insert search and writing standards / FDA DailyMed approved labels",
+      "ja": "PMDA 医薬品添付文書の検索・記載要領／ 米国FDA DailyMed（承認ラベル）"
+    },
+    "tag": {
+      "en": "Reading medicines",
+      "ja": "薬の読み方"
+    },
+    "title": {
+      "en": "How to read a package insert and label — indications, dosage, contraindications",
+      "ja": "添付文書・薬のラベルの読み方 — 効能・用法・禁忌はどこを見る"
+    },
+    "traps": [
+      {
+        "en": "\"My symptom is close to the indication, so it should work\" is wrong — indications declare the approved scope",
+        "ja": "「効能に近い症状だから効くはず」は誤り。効能は承認された範囲の宣言"
+      },
+      {
+        "en": "\"A listed side effect will definitely happen\" is wrong — the rule is to list everything, including the very rare",
+        "ja": "「副作用欄に書いてある症状は必ず出る」は誤り。まれなものも含めて全部載せるのがルール"
+      },
+      {
+        "en": "\"Contraindications are just cautions for the elderly\" is wrong — they are absolute: people meeting the condition must not use the drug",
+        "ja": "「禁忌は高齢者向けの注意」は誤り。禁忌は年齢を問わず、その条件の人は使ってはいけないという宣言"
+      }
+    ],
+    "two": {
+      "en": "\"Listed in the indications\" does not guarantee it fits your case — the same headache has many causes, and the indications state the approved scope. The side-effects section mixes common effects with extremely rare ones; read it together with the frequency information rather than fearing the list itself. If a listed symptom actually happens to you, take the document to your pharmacist or doctor.",
+      "ja": "「効能に書いてある＝自分の症状にも効く」とは限りません。同じ頭痛でも原因は違い、効能は承認された範囲を書いたものです。また「副作用」欄に並ぶ症状は、頻度が高いものから極めてまれなものまで混ざって書かれています。並んでいること自体に怯えるのではなく、頻度の表示とセットで読むのが読み方です。気になる症状が実際に起きたら、文書を持って薬剤師・医師へ。"
+    },
+    "twoLabel": {
+      "en": "OTC labels vs prescription package inserts",
+      "ja": "市販薬のラベルと、処方薬の添付文書の違い"
+    }
+  },
+  {
+    "en": "Types of pain — why the same word \"pain\" needs different medicines",
+    "id": "pain-types",
+    "mech": {
+      "en": "Pain is not one thing. Pain from a cut or bruise (nociceptive pain) is picked up by damage sensors in the tissue, usually with inflammation — this is where anti-inflammatory painkillers such as NSAIDs work. The burning, tingling pain after shingles or in diabetic neuropathy (neuropathic pain) comes from damaged nerves themselves; ordinary painkillers often fail, and a different class that calms nerve excitability is used. Visceral pain comes from inner organs, and for cramping pain an antispasmodic is an option. \"The painkiller didn't work\" is often a mismatch of type, not of strength.",
+      "ja": "痛みは1種類ではありません。切り傷や打ち身の痛み（侵害受容性疼痛）は、組織の傷をセンサー（侵害受容器）が拾う痛みで、炎症を伴うことが多く、NSAIDsなどの抗炎症の痛み止めが効きます。帯状疱疹のあとのピリピリや糖尿病のしびれ痛（神経障害性疼痛）は、神経そのものの障害による痛みで、普通の痛み止めが効きにくく、神経の興奮を抑える別の系統の薬が使われます。内臓痛は胃腸などの内側の痛みで、けいれん性の痛みには鎮痙薬という選択肢があります。「痛み止めが効かない」は、薬の強さより種類のミスマッチが原因のことがあります。"
+    },
+    "note": {
+      "en": "OTC medicines mainly cover nociceptive pain. Neuropathic-pain medicines are prescription-only, and taking more OTC painkiller does not get you closer. When a painkiller keeps failing, the right move is reviewing the type — that means a consultation — not raising the dose.",
+      "ja": "市販薬で扱えるのは主に侵害受容性疼痛の範囲です。神経障害性疼痛に使う薬は処方が前提で、市販の痛み止めを増量しても近づけません。「痛み止めを飲んでも効かない痛み」が続くときは、量を増やす前に種類の見直し（＝受診）が正解です。"
+    },
+    "src": {
+      "en": "StatPearls, \"Pain Pathways\" and \"Neuropathic Pain\" (NCBI Bookshelf) / IASP pain classification",
+      "ja": "StatPearls『Pain Pathways』『Neuropathic Pain』（NCBI Bookshelf）／ 国際疼痛学会（IASP）の痛みの分類"
+    },
+    "tag": {
+      "en": "How the body works",
+      "ja": "体の仕組み"
+    },
+    "title": {
+      "en": "Types of pain — why the same word \"pain\" needs different medicines",
+      "ja": "痛みの種類 — 同じ「痛い」でも薬が違う理由"
+    },
+    "traps": [
+      {
+        "en": "\"If it doesn't work I need a stronger one\" is wrong — it may be the wrong type, not a weak dose",
+        "ja": "「痛み止めが効かない＝もっと強い薬が要る」は誤り。種類の違いで効かないことがある"
+      },
+      {
+        "en": "\"Rest and painkillers will fix nerve pain too\" is wrong — neuropathic pain needs a different class of medicine",
+        "ja": "「湿布や痛み止めで様子を見れば神経の痛みも治る」は誤り。神経障害性疼痛は別の系統の薬が要る"
+      },
+      {
+        "en": "\"Stronger pain means a worse injury\" is wrong — visceral and nerve pain can be severe with no visible damage",
+        "ja": "「痛みの強さとケガの重さは比例する」は誤り。内臓痛や神経の痛みは、見た目の傷と無関係に強く出る"
+      }
+    ],
+    "two": {
+      "en": "Clues to tell them apart: neuropathic pain is described as burning, electric shocks, or pain from a light touch. Nociceptive pain throbs or aches, is well localised, and worsens with movement. Visceral pain is vague in location and may come with nausea or cold sweat. The words a patient uses lead directly to the choice of medicine.",
+      "ja": "見分けの手がかり：神経障害性疼痛は「焼けるような」「電気が走る」「触れただけでも痛い」という表現と結びつきます。侵害受容性疼痛は「ずきずき」「うずく」で、場所がはっきりし、動かすと悪化するのが典型です。内臓痛は場所がぼんやりして、吐き気や冷汗を伴うことがあります。表現の違いが、そのまま薬の選択の違いにつながります。"
+    },
+    "twoLabel": {
+      "en": "Three kinds of pain (nociceptive, neuropathic, visceral)",
+      "ja": "3つの痛み（侵害受容性・神経障害性・内臓痛）"
+    }
+  },
+  {
+    "en": "Medicines with food and drink — grapefruit, natto, alcohol",
+    "id": "food-interactions",
+    "mech": {
+      "en": "Food affects medicines through three main routes. (1) Blocking metabolism: compounds in grapefruit inhibit an intestinal enzyme (CYP3A4), so some medicines are not broken down and blood levels climb too high — the FDA's flagship example, and spacing the timing does not avoid it. (2) Opposing the drug's purpose: vitamin K (natto, green juices) works directly against warfarin's goal. (3) Blocking absorption: minerals such as calcium and iron bind certain antibiotics and thyroid medicines and reduce uptake. Alcohol stands apart, amplifying drowsiness, low blood sugar and liver strain across many medicines.",
+      "ja": "食べ物が薬に影響する経路は主に3つあります。①代謝を止める：グレープフルーツの成分は小腸の酵素（CYP3A4）を妨げ、一部の薬が分解されず血中濃度が上がりすぎます（FDAが注意喚起する代表例で、時間を空けても避けきれません）。②効き目を打ち消す：ワルファリン服用中のビタミンK（納豆・青汁など）は、薬の目的そのものと逆向きに働きます。③吸収を邪魔する：カルシウムや鉄などのミネラルは、一部の抗菌薬や甲状腺薬とくっついて吸収を下げます。お酒は眠気・低血糖・肝臓への負担など、多くの薬の副作用を増幅する別格の存在です。"
+    },
+    "note": {
+      "en": "This guide's Interactions tab checks medicine-versus-medicine pairs. Food interactions are also written into ingredient pages — search them for \"grapefruit,\" \"natto\" or \"alcohol.\" Supplements count too: St John's wort is known for strong interactions by moving the same metabolic enzymes.",
+      "ja": "このガイドの「飲み合わせ」タブは薬同士の組み合わせを調べる道具です。食べ物との組み合わせは成分ページの注意書きにも散らばっているので、「グレープフルーツ」「納豆」「アルコール」の語で探すと見つかります。セント・ジョーンズ・ワート（西洋オトギリソウ）のようなサプリメントも、代謝酵素を動かす強い相互作用で知られます。"
+    },
+    "src": {
+      "en": "FDA Consumer Update, \"Grapefruit Juice and Some Drugs Don't Mix\" / FDA, \"Avoiding Drug Interactions\"",
+      "ja": "米国FDA Consumer Update「Grapefruit Juice and Some Drugs Don't Mix」／ 米国FDA「Avoiding Drug Interactions」"
+    },
+    "tag": {
+      "en": "Reading medicines",
+      "ja": "薬の読み方"
+    },
+    "title": {
+      "en": "Medicines with food and drink — grapefruit, natto, alcohol",
+      "ja": "薬と食べ物・飲み物 — グレープフルーツ、納豆、お酒"
+    },
+    "traps": [
+      {
+        "en": "\"Grapefruit in the morning, medicine at night\" is wrong — the enzyme effect lasts over a day",
+        "ja": "「グレープフルーツは朝、薬は夜なら大丈夫」は誤り。酵素への影響は1日以上続く"
+      },
+      {
+        "en": "\"Natto is healthy, so it's fine with warfarin\" is wrong — its vitamin K opposes the drug's purpose",
+        "ja": "「納豆は体に良いから、ワルファリン中でも問題ない」は誤り。ビタミンKが薬の目的と逆に働く"
+      },
+      {
+        "en": "\"Supplements are food, so interactions don't apply\" is wrong — enzyme-moving supplements change drug levels",
+        "ja": "「サプリメントは食品だから飲み合わせは関係ない」は誤り。酵素を動かすサプリは薬の濃度を変える"
+      }
+    ],
+    "two": {
+      "en": "Whether \"just separate the timing\" works depends on the route. Absorption blocking (3) can often be managed by spacing 2–4 hours. Grapefruit's enzyme effect (1) lasts a day or more, so spacing does not solve it. Vitamin K (2) is about amount and consistency, not timing. To find which route applies to your medicine, check the interactions section of the insert, or ask a pharmacist.",
+      "ja": "「時間をずらせば大丈夫」が通用するかどうかは経路で違います。吸収の邪魔（③）は、2〜4時間空けることで避けられる場合があります。一方グレープフルーツ（①）の酵素への影響は1日以上続くため、ずらしても解決しません。納豆（②）も「量と継続」の問題で、時間の問題ではありません。自分の薬がどの経路に当たるかは、添付文書の「相互作用」と薬剤師への確認が確実です。"
+    },
+    "twoLabel": {
+      "en": "Combinations that make medicines too strong — and too weak",
+      "ja": "効きすぎる組み合わせと、効かなくなる組み合わせ"
     }
   }
 ];
