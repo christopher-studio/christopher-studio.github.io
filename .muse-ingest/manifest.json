@@ -1,0 +1,7 @@
+{
+ "target": "universe/universe-cards-0.json",
+ "sha256": "217a3f63f36aa672ab919a5acfdb2fa654a6ea8c7e507532fbe2a60b8c571cfa",
+ "parts": [
+  ".muse-ingest/chunks/universe_universe-cards-0.json.part000.b64"
+ ]
+}
