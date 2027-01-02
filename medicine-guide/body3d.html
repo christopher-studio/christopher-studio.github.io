@@ -133,6 +133,14 @@
     border-top:1px solid rgba(255,255,255,.16);margin-top:0}
   .b3-stage.infs #b3searchwrap{position:absolute;top:54px;left:8px;z-index:7;width:min(340px,86vw);
     background:rgba(10,18,22,.93);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+  /* 2027-01-02: fullscreen panels are collapsed by default so they never
+     cover the model or eat its touches — the info panel appears only
+     when a structure is picked (.has-sel), and search only when its
+     toggle button opens it (.searchopen on the stage). */
+  .b3-stage.infs #b3picked{display:none}
+  .b3-stage.infs #b3picked.has-sel{display:block}
+  .b3-stage.infs #b3searchwrap{display:none}
+  .b3-stage.infs.searchopen #b3searchwrap{display:block}
   .b3-stage.infs .b3-results{max-height:38vh}
   .b3-stage.infs .b3-pname{color:#f2f7f8}
   .b3-stage.infs .b3-prompt,.b3-stage.infs .b3-player{color:#c3d2d7}

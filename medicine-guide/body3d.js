@@ -246,7 +246,14 @@ window.Body3DViewer = (function () {
      regenerated; stale pack caches are pruned on boot. The hi tier
      is fetched in parallel too but not stored (it is ~90 MB and
      only pulled in on zoom). */
-  var DATA_VERSION = '20261231-1';
+  /* 2027-01-02: geometry packs ship as binary B3D1 files (.bin.js —
+     the .js suffix is deliberate: the asset host only applies
+     gzip/brotli to compressible content types, and a bare .bin is
+     served as uncompressed application/octet-stream) alongside the
+     legacy JS packs. The loader fetches the binary first and only
+     falls back to the JS pack when the binary is missing, so
+     DATA_VERSION also keys the binary cache entries. */
+  var DATA_VERSION = '20270102-1';
   var PACK_CACHE = 'body3d-packs-' + DATA_VERSION;
   var packTextMemo = {};
   function pruneOldPackCaches() {
@@ -290,6 +297,38 @@ window.Body3DViewer = (function () {
     sc.textContent = text;
     document.head.appendChild(sc);
     sc.remove();
+  }
+  /* Binary twin of fetchPackText (2027-01-02): same Cache Storage
+     policy (boot set cached under the versioned cache name), but the
+     payload stays an ArrayBuffer end to end — no JS parse of tens of
+     MB of base64, no atob pass. Resolves null on any failure so the
+     caller can fall back to the legacy JS pack. */
+  var packBufMemo = {};
+  function fetchPackBuffer(url, cacheable) {
+    if (packBufMemo[url]) return packBufMemo[url];
+    var p;
+    if (!window.fetch) {
+      p = Promise.resolve(null);
+    } else if (cacheable && 'caches' in window) {
+      p = caches.open(PACK_CACHE).then(function (cache) {
+        return cache.match(url).then(function (hit) {
+          if (hit) return hit.arrayBuffer();
+          return fetch(url).then(function (res) {
+            if (!res.ok) return null;
+            cache.put(url, res.clone()).catch(function () {});
+            return res.arrayBuffer();
+          });
+        });
+      }).catch(function () {
+        return fetch(url).then(function (res) { return res.ok ? res.arrayBuffer() : null; })
+          .catch(function () { return null; });
+      });
+    } else {
+      p = fetch(url).then(function (res) { return res.ok ? res.arrayBuffer() : null; })
+        .catch(function () { return null; });
+    }
+    packBufMemo[url] = p;
+    return p;
   }
   /* Load one ASSET data file (meta / defs / geometry pack): fetch
      path with the pack cache, classic script tag as the fallback. */
@@ -360,6 +399,7 @@ window.Body3DViewer = (function () {
       '<div id="b3load" class="b3-load">' + pick(UI.loading) + '</div>' +
       '<div class="b3-tools">' +
       '<button type="button" id="b3dockbtn" class="b3-tool b3-fsonly">' + pick(UI.dockBtn) + '</button>' +
+      '<button type="button" id="b3searchbtn" class="b3-tool b3-fsonly" aria-pressed="false">' + pick(UI.searchLbl) + '</button>' +
       '<button type="button" id="b3reset" class="b3-tool">' + pick(UI.reset) + '</button>' +
       '<button type="button" id="b3fs" class="b3-tool">' + pick(UI.fullscreen) + '</button>' +
       '<button type="button" id="b3fsclose" class="b3-tool b3-fsonly">' + pick(UI.close) + '</button>' +
@@ -381,7 +421,6 @@ window.Body3DViewer = (function () {
       '<button type="button" class="b3-mode" data-m="system">' + pick(UI.modeSystem) + '</button>' +
       '</span>' +
       '<button type="button" class="b3-chip b3-onlysys" id="b3onlysys" aria-pressed="false">' + pick(UI.onlySys) + '</button>' +
-      '<button type="button" class="b3-chip" id="b3preset" aria-pressed="false">' + pick(UI.preset) + '</button>' +
       '<button type="button" class="b3-chip" id="b3halfbtn" aria-pressed="false">' + pick(UI.half) + '</button>' +
       '<button type="button" class="b3-chip" id="b3partsbtn" aria-pressed="false">' + pick(UI.parts) + '</button>' +
       '<button type="button" class="b3-chip" id="b3labelbtn" aria-pressed="false">' + pick(UI.labels) + '</button>' +
@@ -420,7 +459,9 @@ window.Body3DViewer = (function () {
     var partsBtn = document.getElementById('b3partsbtn');
     var labelBtn = document.getElementById('b3labelbtn');
     var levelsEl = document.getElementById('b3levels');
-    var presetBtn = document.getElementById('b3preset');
+    var presetBtn = null; /* the anatomy-model toolbar button was removed
+      (owner directive 2027-01-02); refreshPresetFlag() still tracks the
+      half-view state for the flip control in the half panel. */
     var halfBtn = document.getElementById('b3halfbtn');
     var halfEl = document.getElementById('b3half');
     var lsvg = document.getElementById('b3lsvg');
@@ -556,9 +597,6 @@ window.Body3DViewer = (function () {
          sit slightly left of the plane). */
     var sysHalf = {}, sideByUid = {}, midX = 0;
     var presetOn = false, presetOrganSide = 'R';
-    var presetOptOut = false; /* a preset tap received before meta loaded:
-       the preset is the DEFAULT view at open (owner directive
-       2026-12-31), so a pre-meta tap opts OUT of it */
     var bootComplete = false; /* every lo system built (see start()) */
     function computeSides() {
       midX = (bodyBB[0][0] + bodyBB[1][0]) / 2;
@@ -732,6 +770,89 @@ window.Body3DViewer = (function () {
       g.userData.sidBase = sidF;
       return g;
     }
+    /* Binary pack build (2027-01-02): B3D1 container — 48-byte
+       header (magic, version, flags bit0 = index is uint32, nv, ni,
+       float64 origin[3], float64 scale; float64 because the legacy
+       build computes o + q*s in double precision) followed by the
+       exact byte payloads the JS packs carry base64-encoded
+       (positions uint16 x3, octahedral normals uint8 x2, sid uint16,
+       offsets int8 x3 + x3, index uint16/uint32). The produced
+       attributes are element-for-element identical to buildGeometry
+       (verified offline over all 124 packs); what disappears is the
+       cost around them: ~38 MB of JS source parse, the atob pass and
+       the per-vertex array allocation in octDecode. */
+    function buildGeometryBin(buf) {
+      var dv = new DataView(buf);
+      if (dv.getUint8(0) !== 0x42 || dv.getUint8(1) !== 0x33 ||
+          dv.getUint8(2) !== 0x44 || dv.getUint8(3) !== 0x31) return null;
+      var flags = dv.getUint16(6, true);
+      var nv = dv.getUint32(8, true);
+      var ni = dv.getUint32(12, true);
+      var o = [dv.getFloat64(16, true), dv.getFloat64(24, true), dv.getFloat64(32, true)];
+      var s = dv.getFloat64(40, true);
+      var offP = 48, offN = offP + nv * 6, offSid = offN + nv * 2,
+        offOff = offSid + nv * 2, offOffB = offOff + nv * 3,
+        offI = (offOffB + nv * 3 + 3) & ~3;
+      var pq = new Uint16Array(buf, offP, nv * 3);
+      var pos = new Float32Array(nv * 3);
+      for (var i = 0; i < nv; i++) {
+        pos[i * 3] = o[0] + pq[i * 3] * s;
+        pos[i * 3 + 1] = o[1] + pq[i * 3 + 1] * s;
+        pos[i * 3 + 2] = o[2] + pq[i * 3 + 2] * s;
+      }
+      var nb = new Uint8Array(buf, offN, nv * 2);
+      var nrm = new Float32Array(nv * 3);
+      for (var j = 0; j < nv; j++) {
+        var x = nb[j * 2] / 127 - 1, z = nb[j * 2 + 1] / 127 - 1;
+        var y = 1 - Math.abs(x) - Math.abs(z);
+        if (y < 0) {
+          var ox = x;
+          x = (1 - Math.abs(z)) * (ox < 0 ? -1 : 1);
+          z = (1 - Math.abs(ox)) * (z < 0 ? -1 : 1);
+        }
+        var l = Math.sqrt(x * x + y * y + z * z) || 1;
+        nrm[j * 3] = x / l; nrm[j * 3 + 1] = y / l; nrm[j * 3 + 2] = z / l;
+      }
+      var sidU = new Uint16Array(buf, offSid, nv);
+      var sidF = new Float32Array(nv);
+      for (var k = 0; k < nv; k++) sidF[k] = sidU[k];
+      var oiA = new Int8Array(buf, offOff, nv * 3);
+      var offA = new Float32Array(nv * 3);
+      for (var m = 0; m < nv * 3; m++) offA[m] = oiA[m] * 4.0;
+      var oiB = new Int8Array(buf, offOffB, nv * 3);
+      var offB = new Float32Array(nv * 3);
+      for (var n2 = 0; n2 < nv * 3; n2++) offB[n2] = oiB[n2] * 4.0;
+      var idx = (flags & 1)
+        ? new Uint32Array(buf, offI, ni)
+        : new Uint16Array(buf, offI, ni);
+      var col = new Float32Array(nv * 4);
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+      g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+      g.setAttribute('aSid', new THREE.BufferAttribute(sidF, 1));
+      g.setAttribute('aSidPick', new THREE.BufferAttribute(new Float32Array(sidF), 1));
+      g.setAttribute('aOff', new THREE.BufferAttribute(offA, 3));
+      g.setAttribute('aOffB', new THREE.BufferAttribute(offB, 3));
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
+      g.userData.baseColors = new Float32Array(nv * 4);
+      g.userData.sidBase = sidF;
+      return g;
+    }
+    function addChunkMeshBin(sysid, lod, chunkIdx, buf) {
+      var geo = buildGeometryBin(buf);
+      if (!geo) return false;
+      paintBaseColors(sysid, lod, chunkIdx, geo);
+      computeOffs(sysid, lod, chunkIdx, geo);
+      var mesh = new THREE.Mesh(geo, materialFor(sysid));
+      mesh.userData.sys = sysid;
+      if (sysid === 'skin') mesh.renderOrder = 10;
+      scene.add(mesh);
+      mesh.visible = (lod === meshes[sysid].cur) && !!sysVisible[sysid];
+      meshes[sysid][lod].push(mesh);
+      paintSystem(sysid);
+      return true;
+    }
     function paintBaseColors(sysid, lod, chunkIdx, geo) {
       var base = geo.userData.baseColors;
       (sysStructs[sysid] || []).forEach(function (uid) {
@@ -827,21 +948,26 @@ window.Body3DViewer = (function () {
       var nparts = (meta.parts[sysid] && meta.parts[sysid][lod]) || 0;
       if (!nparts) { if (done) done(false); return; }
       var cacheable = lod === 'lo';
-      var urls = [];
+      var binUrls = [], jsUrls = [];
       for (var pi = 0; pi < nparts; pi++) {
-        urls.push(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + pi + '.js');
+        binUrls.push(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + pi + '.bin.js');
+        jsUrls.push(ASSET + PACK_PREFIX + sysid + '-' + lod + '-p' + pi + '.js');
       }
-      /* start every download now (parallel); the builds below stay
-         in part order because each pack writes the same GEO key */
-      urls.forEach(function (u) { fetchPackText(u, cacheable); });
+      /* start every binary download now (parallel); the builds below
+         stay in part order. The legacy JS pack is only touched when
+         a binary is missing or malformed (fallback, 2027-01-02). */
+      binUrls.forEach(function (u) { fetchPackBuffer(u, cacheable); });
       var chain = Promise.resolve();
       var ok = true;
-      urls.forEach(function (u, p) {
+      binUrls.forEach(function (u, p) {
         chain = chain.then(function () {
-          return loadDataFile(u, cacheable).then(function () {
-            var data = window[GEO_VAR] && window[GEO_VAR][sysid + '|' + lod];
-            if (data) addChunkMesh(sysid, lod, p, data);
-            else ok = false;
+          return fetchPackBuffer(u, cacheable).then(function (buf) {
+            if (buf && addChunkMeshBin(sysid, lod, p, buf)) return;
+            return loadDataFile(jsUrls[p], cacheable).then(function () {
+              var data = window[GEO_VAR] && window[GEO_VAR][sysid + '|' + lod];
+              if (data) addChunkMesh(sysid, lod, p, data);
+              else ok = false;
+            });
           }).then(yieldMain); /* let the page paint between chunks */
         });
       });
@@ -996,6 +1122,33 @@ window.Body3DViewer = (function () {
          exploded body (EXPLODE_MAX 2.0) still fits in frame. */
       return Math.max(minRadius(), Math.min(5200, r));
     }
+    /* Home framing (2027-01-02): the radius is DERIVED from the body
+       bounding box, the camera fov and the current stage aspect so
+       the whole model fits inside the frame, centred, as large as
+       the frame allows — in the embed and in fullscreen alike. The
+       old fixed multiple (height x 1.72) left the model small with
+       large empty margins, and in a stage whose size settled late
+       (the guide embeds this page in a lazily-shown iframe) it could
+       sit off-centre and cropped. The depth term keeps the front
+       surface inside the frustum, not just the centre plane. */
+    function fitHomeRadius() {
+      if (!bodyBB || !camera) return 2900;
+      var w = bodyBB[1][0] - bodyBB[0][0];
+      var h = bodyBB[1][1] - bodyBB[0][1];
+      var d = bodyBB[1][2] - bodyBB[0][2];
+      var tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      var aspect = camera.aspect || 1;
+      var rH = (h / 2) / tanH + d / 2;
+      var rW = (w / 2) / (tanH * aspect) + d / 2;
+      return clampRadius(Math.max(rH, rW) * 1.05);
+    }
+    function camAtHome() {
+      if (!home || !cam) return false;
+      return Math.abs(cam.radius - home.radius) < 0.5 &&
+        Math.abs(cam.theta - home.theta) < 0.001 &&
+        Math.abs(cam.phi - home.phi) < 0.001 &&
+        cam.target.distanceTo(home.target) < 0.5;
+    }
     function applyCam() {
       if (!cam) return;
       cam.radius = clampRadius(cam.radius);
@@ -1014,6 +1167,14 @@ window.Body3DViewer = (function () {
       if (!w || !h) return;
       renderer.setSize(w, h);
       camera.aspect = w / h; camera.updateProjectionMatrix();
+      /* while the camera still sits at the home pose, re-derive the
+         home radius for the new aspect — this is what fixes the
+         embed case, where the stage only gets its real size when the
+         guide tab is shown, and the fullscreen enter/exit resize. */
+      if (home && camAtHome()) {
+        home.radius = fitHomeRadius();
+        cam.radius = home.radius;
+      }
       requestRender();
     }
     function animateCam(target, radius, theta, phi) {
@@ -1135,6 +1296,10 @@ window.Body3DViewer = (function () {
       }).catch(function () { defsLoading = false; if (cb) cb(); });
     }
     function renderPicked() {
+      /* In fullscreen the info panel is an overlay: it must stay out of
+         the way (and off the model's touch surface) until a structure is
+         actually picked (owner report 2027-01-02). */
+      pickedEl.classList.toggle('has-sel', !!(selected && meta && meta.structures[selected]));
       if (!selected || !meta.structures[selected]) {
         pickedEl.innerHTML = '<p class="b3-prompt">' + pick(FEM ? UI_FEM.pickPrompt : UI.pickPrompt) + '</p>';
         return;
@@ -1291,18 +1456,6 @@ window.Body3DViewer = (function () {
       opaLbl.textContent = pick(UI.opacity) + '（' + pick(sysById[t].names) + '）';
       opaEl.value = Math.round(sysOpacity[t] * 100);
     }
-    presetBtn.addEventListener('click', function () {
-      /* Taps that arrive before the meta file has loaded must not be
-         silently dropped (2026-12-31): remember the intent, show it on
-         the button, and honour it the moment meta lands (see start()).
-         The preset is on by default, so a pre-meta tap opts out. */
-      if (!meta) {
-        presetOptOut = !presetOptOut;
-        presetBtn.setAttribute('aria-pressed', String(!presetOptOut));
-        return;
-      }
-      if (presetOn) clearPreset(); else applyPreset();
-    });
     halfBtn.addEventListener('click', function () {
       var open = halfEl.hidden;
       halfEl.hidden = !open;
@@ -1986,6 +2139,7 @@ window.Body3DViewer = (function () {
       renderCrumbs();
       renderParts();
       refreshLabels();
+      home.radius = fitHomeRadius();
       animateCam(home.target.clone(), home.radius, home.theta, home.phi);
     }
     document.getElementById('b3reset').addEventListener('click', resetView);
@@ -1997,6 +2151,13 @@ window.Body3DViewer = (function () {
       fsLayer.classList.add('open');
       fsLayer.appendChild(stageEl);
       stageEl.classList.add('infs');
+      /* panels start collapsed in fullscreen so the model owns the
+         screen and its touch surface (owner report 2027-01-02): the
+         dock is hidden (toggle: 操作 button), search is hidden
+         (toggle: 構造を検索 button), and the info panel only appears
+         once a structure is picked (see renderPicked / .has-sel). */
+      stageEl.classList.add('dockhide');
+      stageEl.classList.remove('searchopen');
       stageEl.appendChild(dockEl);
       stageEl.appendChild(pickedEl);
       stageEl.appendChild(searchWrap);
@@ -2012,6 +2173,7 @@ window.Body3DViewer = (function () {
       fsLayer.classList.remove('open');
       stageEl.classList.remove('infs');
       stageEl.classList.remove('dockhide');
+      stageEl.classList.remove('searchopen');
       app.appendChild(stageEl);
       app.appendChild(dockEl);
       app.appendChild(pickedEl);
@@ -2022,6 +2184,12 @@ window.Body3DViewer = (function () {
     document.getElementById('b3fsclose').addEventListener('click', closeFs);
     document.getElementById('b3dockbtn').addEventListener('click', function () {
       stageEl.classList.toggle('dockhide');
+      setTimeout(resize, 30);
+    });
+    document.getElementById('b3searchbtn').addEventListener('click', function () {
+      var open = stageEl.classList.toggle('searchopen');
+      this.setAttribute('aria-pressed', String(open));
+      if (open) { try { qEl.focus({ preventScroll: true }); } catch (e) {} }
       setTimeout(resize, 30);
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && inFs) closeFs(); });
@@ -2049,7 +2217,7 @@ window.Body3DViewer = (function () {
         b.textContent = pick(m === 'all' ? UI.modeAll : m === 'region' ? UI.modeRegion : UI.modeSystem);
       });
       onlySysEl.textContent = pick(UI.onlySys);
-      presetBtn.textContent = pick(UI.preset);
+      document.getElementById('b3searchbtn').textContent = pick(UI.searchLbl);
       halfBtn.textContent = pick(UI.half);
       document.querySelector('.b3-sellbl').textContent = pick(UI.searchLbl);
       partsBtn.textContent = pick(UI.parts);
@@ -2085,7 +2253,6 @@ window.Body3DViewer = (function () {
     function start(wantStruct) {
       bootComplete = false;
       pruneOldPackCaches();
-      presetBtn.setAttribute('aria-pressed', 'true');
       loadEl.style.display = 'flex';
       loadEl.textContent = pick(UI.loading);
       loadDataFile(ASSET + META_FILE, true).then(function () {
@@ -2111,25 +2278,25 @@ window.Body3DViewer = (function () {
         var cy = (bodyBB[0][1] + bodyBB[1][1]) / 2;
         home = {
           target: new THREE.Vector3((bodyBB[0][0] + bodyBB[1][0]) / 2, cy, (bodyBB[0][2] + bodyBB[1][2]) / 2),
-          radius: (bodyBB[1][1] - bodyBB[0][1]) * 1.72, theta: 0, phi: 1.42
+          radius: fitHomeRadius(), theta: 0, phi: 1.42
         };
         cam = { target: home.target.clone(), radius: home.radius, theta: home.theta, phi: home.phi };
         buildChips(); renderPicked(); renderCrumbs(); renderHalf();
         countEl.textContent = pick(UI.countLine).replace('{n}', meta.total.toLocaleString());
-        /* default view at open = the anatomy-model preset (owner
-           directive 2026-12-31): applied BEFORE the load queue starts,
-           so every system is built straight into the model view as its
-           data lands — never shown in the plain view first. A pre-meta
-           tap on the preset button opts out (presetOptOut). */
-        if (!presetOptOut) applyPreset();
+        /* initial view at open = the plain full view (all systems
+           visible, no half split). The anatomy-model preset is no
+           longer applied at open and its toolbar button is gone
+           (owner directive 2027-01-02); the half-view panel keeps its
+           per-system whole/left/right controls and the side flip. */
         var queue = meta.systems.map(function (s2) { return s2.id; });
         queue.sort(function (a, b) { return (a === 'skin' ? 1 : 0) - (b === 'skin' ? 1 : 0); });
         /* start every lo download now, in parallel; the builds in
-           next() consume the texts in system order as they land */
+           next() consume the binary packs in system order as they
+           land (2027-01-02: binary first, JS pack is the fallback) */
         queue.forEach(function (sid2) {
           var n = (meta.parts[sid2] && meta.parts[sid2].lo) || 0;
           for (var p = 0; p < n; p++) {
-            fetchPackText(ASSET + PACK_PREFIX + sid2 + '-lo-p' + p + '.js', true);
+            fetchPackBuffer(ASSET + PACK_PREFIX + sid2 + '-lo-p' + p + '.bin.js', true);
           }
         });
         var idx = 0;
