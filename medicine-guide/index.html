@@ -219,7 +219,15 @@
         background:var(--surface); border-top:1px solid var(--line);
         box-shadow:0 -6px 18px rgba(10,40,36,.14);
         padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        transition:transform .32s ease;
       }
+      /* Band fix (2027-01-02, owner directive: fixed bands must not
+         squeeze the content): while the reader scrolls down through a
+         long view, the bar slides away; scrolling up, reaching the
+         top, or reaching the end of the page brings it back, so the
+         check CTA is never more than a flick away. Driven by the
+         small script right after the #runBar element. */
+      #runBar.rb-hide{ transform:translateY(115%); }
       #runBar .runbar-in{ max-width:828px; margin:0 auto; display:flex; gap:10px; }
       #runBar .cta{ margin-top:0; flex:1 1 auto; }
       #runBar .runbar-reset{ flex:0 0 auto; min-height:52px; padding:8px 20px; font-size:.95rem; border-radius:14px; }
@@ -780,6 +788,25 @@
           <button class="ghostbtn runbar-reset" id="resetCheck" type="button" data-i18n="resetBtn">リセット</button>
         </div>
       </div>
+<script>
+/* Band fix companion (2027-01-02): auto-hide #runBar on scroll down.
+   Passive only; never intercepts gestures. Restores on scroll up,
+   near the top, or at the page end. */
+(function(){
+  var bar=document.getElementById('runBar'); if(!bar) return;
+  var lastY=window.scrollY||0, hidden=false;
+  function setH(h){ if(h===hidden) return; hidden=h; bar.classList.toggle('rb-hide',h); }
+  function onS(){
+    var y=window.scrollY||0;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    if(y<80||y>=max-40) setH(false);
+    else if(y>lastY+6&&y>240) setH(true);
+    else if(y<lastY-6) setH(false);
+    lastY=y;
+  }
+  window.addEventListener('scroll',onS,{passive:true});
+})();
+</script>
 
       <!-- ============ 成分ライブラリ ============ -->
       <section class="view" id="view-lib">

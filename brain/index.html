@@ -6502,7 +6502,46 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 #studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
 html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
 html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+/* BRAIN band extension (2027-01-02, owner: 「この動かない上と下が邪魔」):
+   on this app-shell page the signbar (top) and the body-level bottom
+   strips — the cache-care strip from nav-warm.js and #studio-rpt-foot —
+   are flex bands that stay put while the view scrolls, squeezing main
+   to ~63% of the viewport (measured 513/820px at 1180px wide). Under
+   the same studio-chrome-hidden state the signbar now collapses to
+   zero height and the bottom strips leave the flow entirely, so the
+   view owns the full height while reading; scrolling back up (or to
+   the top) restores everything. The fixed back pill never hides, the
+   language pill still drives this page's selector, so no control is
+   lost. main keeps a 54px top pad in the hidden state so the view's
+   own head row never slides under the always-visible back pill
+   (STUDIO-CHROME §3b band logic). The signbar collapse animates
+   max-height; --sb-h is its measured natural height (script below),
+   with a safe fallback. */
+.signbar{max-height:var(--sb-h,240px);overflow:hidden;transition:max-height .34s ease,padding-top .34s ease,padding-bottom .34s ease,opacity .28s ease}
+html.studio-chrome-hidden .signbar{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-bottom-color:transparent}
+html.studio-chrome-hidden #studio-rpt-foot,html.studio-chrome-hidden .studio-cache-care,html.studio-chrome-hidden .lai-bar{display:none}
+main{transition:padding-top .34s ease}
+html.studio-chrome-hidden main{padding-top:54px}
 </style>
+<script>
+/* band extension companion: keep --sb-h at the signbar's natural
+   height so its collapse animation is exact at every width. Measured
+   with max-height temporarily lifted; skipped while hidden (the
+   resting height is what a later restore must return to). */
+(function(){
+  var sb=document.querySelector('.signbar'); if(!sb) return;
+  function m(){
+    if(document.documentElement.classList.contains('studio-chrome-hidden')) return;
+    var prev=sb.style.maxHeight; sb.style.maxHeight='none';
+    var h=sb.offsetHeight; sb.style.maxHeight=prev;
+    if(h>0) sb.style.setProperty('--sb-h',h+'px');
+  }
+  window.addEventListener('resize',m);
+  document.addEventListener('studio-lang-change',function(){ setTimeout(m,60); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',m); else m();
+  setTimeout(m,900);
+})();
+</script>
 <script>
 (function(){
   if(window.__studioChromeHide) return; window.__studioChromeHide=true;

@@ -3087,6 +3087,14 @@ render();
 #studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
 html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
 html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+/* COCKTAILS band extension (2027-01-02, owner directive: fixed bands
+   must not squeeze the content): the room's tab bar (.nav) is sticky
+   and otherwise rides the top of the viewport for the whole page
+   (measured 59px tall at 1180px). Under the same studio-chrome-hidden
+   state it now slides up out of view while scrolling down and returns
+   on scroll up / at the top, like the pills and disc already do. */
+.nav{transition:transform .34s ease,opacity .3s ease}
+html.studio-chrome-hidden .nav{transform:translateY(-130%);opacity:0;pointer-events:none}
 </style>
 <script>
 (function(){

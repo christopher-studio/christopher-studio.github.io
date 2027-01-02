@@ -669,6 +669,17 @@
 #studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
 html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
 html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+/* PHOTO-WALL band extension (2027-01-02, owner directive: fixed bands
+   must not squeeze/cover the content): the fixed brand nav (measured
+   80px tall) and its 54px scroll veil otherwise stay over the photos
+   for the whole page. Under the same studio-chrome-hidden state they
+   fade out while scrolling down and return on scroll up / at the top.
+   The veil's opacity is driven inline by its own scroll handler,
+   hence !important. The footer nav (.sf-links) is NOT the fixed band
+   and is excluded. */
+nav:not(.sf-links){transition:opacity .3s ease}
+html.studio-chrome-hidden nav:not(.sf-links){opacity:0;pointer-events:none}
+html.studio-chrome-hidden .nav-veil{opacity:0!important}
 </style>
 <script>
 (function(){
