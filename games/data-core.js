@@ -515,7 +515,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 455,
+  "added": 454,
   "esrb": null,
   "website": "",
   "img": "img/g52512.jpg",
@@ -1626,7 +1626,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 1365,
+  "added": 1366,
   "esrb": "Everyone",
   "website": "",
   "img": "img/g25096.jpg",
@@ -2862,7 +2862,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 1131,
+  "added": 1130,
   "esrb": null,
   "website": "http://www.pokemon.com/us/pokemon-video-games/pokemon-red-version-and-pokemon-blue-version/",
   "img": "img/g23762.jpg",
@@ -3015,7 +3015,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 5475,
+  "added": 5476,
   "esrb": "Mature",
   "website": "",
   "img": "img/g3449.jpg",
@@ -3559,7 +3559,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 11584,
+  "added": 11586,
   "esrb": "Mature",
   "website": "https://www.half-life.com/en/halflife",
   "img": "img/g18080.jpg",
@@ -3709,7 +3709,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 1930,
+  "added": 1931,
   "esrb": "Everyone",
   "website": "",
   "img": "img/g25097.jpg",
@@ -4178,7 +4178,7 @@ window.GAMES_CORE = [
     "slug": "apple-appstore"
    }
   ],
-  "added": 7360,
+  "added": 7361,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/grandtheftauto3",
   "img": "img/g432.jpg",
@@ -4319,7 +4319,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 88,
   "rating": 4.22,
-  "ratingsCount": 472,
+  "ratingsCount": 473,
   "playtime": 1,
   "stores": [
    {
@@ -4331,7 +4331,7 @@ window.GAMES_CORE = [
     "slug": "gog"
    }
   ],
-  "added": 2389,
+  "added": 2390,
   "esrb": "Mature",
   "website": "",
   "img": "img/g17604.jpg",
@@ -4965,7 +4965,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 12275,
+  "added": 12276,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/sanandreas/pc",
   "img": "img/g416.jpg",
@@ -5023,7 +5023,7 @@ window.GAMES_CORE = [
     "slug": "google-play"
    }
   ],
-  "added": 16206,
+  "added": 16207,
   "esrb": "Mature",
   "website": "http://www.half-life2.com",
   "img": "img/g13537.jpg",
@@ -5136,7 +5136,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 7100,
+  "added": 7102,
   "esrb": "Mature",
   "website": "https://www.residentevil.com/4/",
   "img": "img/g56184.jpg",
@@ -5640,7 +5640,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 91,
   "rating": 4.08,
-  "ratingsCount": 1970,
+  "ratingsCount": 1971,
   "playtime": 4,
   "stores": [
    {
@@ -5660,7 +5660,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 6748,
+  "added": 6749,
   "esrb": "Mature",
   "website": "http://fallout.bethsoft.com",
   "img": "img/g5562.jpg",
@@ -5704,7 +5704,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 95,
   "rating": 4.26,
-  "ratingsCount": 3131,
+  "ratingsCount": 3132,
   "playtime": 10,
   "stores": [
    {
@@ -5724,7 +5724,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 13282,
+  "added": 13284,
   "esrb": "Mature",
   "website": "http://www.rockstargames.com/iv",
   "img": "img/g4459.jpg",
@@ -5851,7 +5851,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 6149,
+  "added": 6150,
   "esrb": "Teen",
   "website": "http://www.batmanarkhamasylum.com",
   "img": "img/g4123.jpg",
@@ -5909,7 +5909,7 @@ window.GAMES_CORE = [
     "slug": "xbox360"
    }
   ],
-  "added": 17556,
+  "added": 17557,
   "esrb": "Mature",
   "website": "http://www.l4d.com",
   "img": "img/g12020.jpg",
@@ -5961,7 +5961,7 @@ window.GAMES_CORE = [
   ],
   "metacritic": 83,
   "rating": 4.44,
-  "ratingsCount": 3186,
+  "ratingsCount": 3187,
   "playtime": 26,
   "stores": [
    {
@@ -7924,7 +7924,7 @@ window.GAMES_CORE = [
     "slug": "steam"
    }
   ],
-  "added": 11312,
+  "added": 11313,
   "esrb": "Mature",
   "website": "",
   "img": "img/g2551.jpg",
@@ -8518,7 +8518,7 @@ window.GAMES_CORE = [
     "slug": "nintendo"
    }
   ],
-  "added": 6474,
+  "added": 6475,
   "esrb": "Everyone 10+",
   "website": "https://www.nintendo.com/games/detail/the-legend-of-zelda-breath-of-the-wild-switch",
   "img": "img/g22511.jpg",
